@@ -3,6 +3,7 @@ import { Err, ErrorCode } from "./error";
 export interface Migration {
     from: string;
     to: string;
+    appliesTo?: (kind: string, raw: any) => boolean;
     transforms: {
         [kind: string]: {
             up: (inp: any, kind?: string) => any;
@@ -87,11 +88,23 @@ export const MIGRATIONS: Migration[] = [
             },
         },
     },
+    {
+        from: "4.0.0",
+        to: "4.4.0",
+        // Older servers must reject encrypted passkey vault uploads before updating the vault.
+        appliesTo: (kind, raw) => kind === "vault" && raw.passkeyFormat === true,
+        transforms: {},
+    },
 ];
 
 export const EARLIEST_VERSION = MIGRATIONS[0].from;
 export const VERSIONS = [EARLIEST_VERSION, ...MIGRATIONS.map((m) => m.to)];
 export const LATEST_VERSION = MIGRATIONS[MIGRATIONS.length - 1].to;
+const MIGRATIONS_NEWEST_FIRST = [...MIGRATIONS].reverse();
+
+function versionFor(kind: string, raw: any): string {
+    return MIGRATIONS_NEWEST_FIRST.find(({ appliesTo }) => !appliesTo || appliesTo(kind, raw))!.to;
+}
 
 function norm(version: string = EARLIEST_VERSION): string {
     return version
@@ -100,7 +113,7 @@ function norm(version: string = EARLIEST_VERSION): string {
         .join();
 }
 
-export function upgrade(kind: string, raw: any, version: string = LATEST_VERSION): any {
+export function upgrade(kind: string, raw: any, version: string = versionFor(kind, raw)): any {
     if (!raw.version) {
         raw.version = EARLIEST_VERSION;
     }
@@ -130,9 +143,14 @@ export function upgrade(kind: string, raw: any, version: string = LATEST_VERSION
     return upgrade(kind, raw, version);
 }
 
-export function downgrade(kind: string, raw: any, version: string = LATEST_VERSION): any {
+export function downgrade(kind: string, raw: any, version?: string): any {
+    const currentVersion = versionFor(kind, raw);
     if (!raw.version) {
-        raw.version = LATEST_VERSION;
+        raw.version = currentVersion;
+    }
+
+    if (!version || norm(version) > norm(currentVersion)) {
+        version = currentVersion;
     }
 
     const targetVersion = [...VERSIONS].reverse().find((v) => norm(v) <= norm(version)) || EARLIEST_VERSION;

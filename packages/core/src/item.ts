@@ -1,4 +1,5 @@
 import { translate as $l } from "@padloc/locale/src/translate";
+import { Passkey } from "./passkey";
 import { base32ToBytes, Serializable, AsSerializable, AsDate } from "./encoding";
 import { totp } from "./otp";
 import { uuid } from "./util";
@@ -333,6 +334,9 @@ export class VaultItem extends Serializable {
     /** item fields */
     @AsSerializable(Field)
     fields: Field[] = [];
+
+    @AsSerializable(Passkey)
+    passkey?: Passkey = undefined;
 
     /** array of tags assigned with this item */
     tags: Tag[] = [];

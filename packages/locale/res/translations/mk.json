@@ -300,6 +300,10 @@
     "ВНИМАНИЕ: Извезување во CSV формат ќе ги зачува вашите податоци без никаква енкрипција што значи можат да бидат прочитани од било кого. Силно ви препорачуваме да ги извезите како безбедна, енкриптирана наместо тоа!"
   ],
   [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    ""
+  ],
+  [
     "Export {0} Items",
     "Извези {0} Ставки"
   ],
@@ -748,6 +752,10 @@
     "Додади Поле"
   ],
   [
+    "Passkey",
+    ""
+  ],
+  [
     "Attachments",
     "Прилози"
   ],
@@ -806,6 +814,10 @@
   [
     "Remove Field",
     "Отстрани Поле"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it in the website's security settings.",
+    ""
   ],
   [
     "Are you sure you want to delete this item?",
@@ -2580,6 +2592,46 @@
     "Достано Ажурирање"
   ],
   [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    ""
+  ],
+  [
+    "Passkey saved",
+    ""
+  ],
+  [
+    "Open item",
+    ""
+  ],
+  [
+    "Save a passkey in Padloc",
+    ""
+  ],
+  [
+    "Sign in with a Padloc passkey",
+    ""
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    ""
+  ],
+  [
+    "Working…",
+    ""
+  ],
+  [
+    "Save passkey",
+    ""
+  ],
+  [
+    "Sign in",
+    ""
+  ],
+  [
+    "Use another provider",
+    ""
+  ],
+  [
     "Created",
     ""
   ],
@@ -2718,6 +2770,10 @@
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",
     "Синхронизација на локални промени не успеа бидејќи немате дозвола за пишување на овој сеф."
+  ],
+  [
+    "Passkeys require a personal vault.",
+    ""
   ],
   [
     "This group name is not available!",

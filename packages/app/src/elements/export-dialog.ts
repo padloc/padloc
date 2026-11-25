@@ -27,6 +27,8 @@ export class ExportDialog extends Dialog<void, void> {
         const totalCount = app.vaults.reduce((count, vault) => count + vault.items.size, 0);
         const itemCount = vault instanceof Vault ? vault.items.size : totalCount;
 
+        const vaults = vault instanceof Vault ? [vault] : app.vaults;
+        const hasPasskeys = vaults.some((vault) => [...vault.items].some((item) => !!item.passkey));
         return html`
             ${this.renderHeader($l("Export Data"), "export")}
             <div class="dialog-body">
@@ -63,8 +65,9 @@ export class ExportDialog extends Dialog<void, void> {
 
                     <div class="small padded" ?hidden=${this._formatSelect && this._formatSelect.value !== CSV.value}>
                         ${$l(
-                            `WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!`
+                            `WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!` 
                         )}
+                        ${hasPasskeys ? $l("CSV exports omit passkeys. Choose encrypted export to back them up.") : ""}
                     </div>
                 </div>
             </div>

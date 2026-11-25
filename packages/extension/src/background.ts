@@ -9,6 +9,7 @@ import { FetchSender } from "./fetch";
 import { isMessage, Message, messageTab } from "./message";
 import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "./unlock-state";
 import { ExtensionSessionStorage } from "./storage";
+import { PasskeyProvider } from "./passkeys/provider";
 
 setPlatform(new BackgroundPlatform());
 
@@ -16,10 +17,21 @@ class ExtensionBackground {
     app = new App(new FetchSender(process.env.PL_SERVER_URL!));
     private _unlockStateStore = new UnlockStateStore(new ExtensionSessionStorage(), browser.alarms);
     private _biometricHandoff = new BiometricHandoff(browser, uuid);
+    private _passkeys =
+        process.env.PL_EXTENSION_BROWSER === "chromium"
+            ? new PasskeyProvider(
+                  this.app,
+                  (fn) => this._run(fn),
+                  async () => (await this._restoreUnlockState())?.unlockId
+              )
+            : undefined;
     private _queue: Promise<unknown> = Promise.resolve();
     private _ready: Promise<void>;
 
     constructor() {
+        if (this._passkeys) {
+            browser.runtime.onConnect.addListener((port) => this._passkeys?.connect(port));
+        }
         // Register listeners synchronously on every worker start. Every handler
         // waits for initialization and runs serially to avoid lock/unlock races.
         browser.runtime.onMessage.addListener((msg: unknown, sender: Runtime.MessageSender) => {
@@ -101,12 +113,12 @@ class ExtensionBackground {
         const unlockState = await this._unlockStateStore.read();
         if (!unlockState) {
             if (!this.app.state.locked) {
-                await this._lock();
+                await this._lock(false);
             }
             return null;
         }
         if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-            await this._lock();
+            await this._lock(false);
             return null;
         }
         try {
@@ -117,23 +129,37 @@ class ExtensionBackground {
             }
             // Crypto/storage operations can outlast the deadline too.
             if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-                await this._lock();
+                await this._lock(false);
                 return null;
             }
         } catch (e) {
-            await this._lock();
+            await this._lock(false);
             return null;
         }
         await this._unlockStateStore.schedule(unlockState);
         return unlockState;
     }
 
-    private async _lock() {
+    private async _lock(includeLockedRequests = true) {
+        this._passkeys?.cancelAll(includeLockedRequests);
         await this._biometricHandoff.cancel();
         await this._unlockStateStore.clear();
         await this.app.lock();
         await browser.runtime.sendMessage({ type: "unlockStateCleared" }).catch(() => {});
         await this._update();
+    }
+
+    private async _rememberUnlock(accountId: string, masterKey: string) {
+        const unlockState = new UnlockState({
+            unlockId: await uuid(),
+            accountId,
+            masterKey,
+            lastActivity: Date.now(),
+            expiresAt: null,
+        });
+        if (!(await this._touch(unlockState))) return;
+        await this._update();
+        return unlockState.unlockId;
     }
 
     private async _touch(unlockState: UnlockState) {
@@ -184,18 +210,8 @@ class ExtensionBackground {
                     return null;
                 }
                 await this.app.unlockWithMasterKey(base64ToBytes(msg.masterKey), false);
-                const unlockState = new UnlockState({
-                    unlockId: await uuid(),
-                    accountId: msg.accountId,
-                    masterKey: msg.masterKey,
-                    lastActivity: Date.now(),
-                    expiresAt: null,
-                });
-                if (!(await this._touch(unlockState))) {
-                    return null;
-                }
-                await this._update();
-                return { id: unlockState.unlockId };
+                const id = await this._rememberUnlock(msg.accountId, msg.masterKey);
+                return id ? { id } : null;
             }
             case "requestMasterKey": {
                 const unlockState = await this._restoreUnlockState();

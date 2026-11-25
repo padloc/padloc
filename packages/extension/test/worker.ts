@@ -66,6 +66,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
             id: "padloc-test",
             getURL: (path: string) => `${extensionScheme}://padloc-test/${path}`,
             onMessage: event(),
+            onConnect: event(),
             sendMessage: async (msg: unknown) => {
                 notifications.push(msg);
             },
@@ -482,6 +483,11 @@ describe(`${browserTarget} MV3 package`, () => {
         assert.ok(manifest.content_security_policy.extension_pages.includes("frame-src 'self' blob:"));
         for (const resource of manifest.web_accessible_resources[0].resources) {
             assert.ok(existsSync(resolve(directory, resource)), `Missing content resource: ${resource}`);
+        }
+        for (const { js } of manifest.content_scripts || []) {
+            for (const script of js) {
+                assert.ok(existsSync(resolve(directory, script)), `Missing content script: ${script}`);
+            }
         }
     });
 });

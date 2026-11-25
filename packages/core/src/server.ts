@@ -1471,8 +1471,9 @@ export class Controller extends API {
         return vault;
     }
 
-    async updateVault({ id, keyParams, encryptionParams, accessors, encryptedData, revision }: Vault) {
+    async updateVault({ id, keyParams, encryptionParams, accessors, encryptedData, revision, passkeyFormat }: Vault) {
         const { account, provisioning } = this._requireAuth();
+        const supportsPasskeys = passkeyFormat === true;
 
         const vault = await this.storage.get(Vault, id);
         const org = vault.org && (await this.storage.get(Org, vault.org.id));
@@ -1502,6 +1503,13 @@ export class Controller extends API {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
         }
 
+        if (supportsPasskeys && (vault.org || id !== account.mainVault.id)) {
+            throw new Err(ErrorCode.BAD_REQUEST, "Passkeys require a personal vault.");
+        }
+        if (vault.passkeyFormat && !supportsPasskeys) {
+            throw new Err(ErrorCode.BAD_REQUEST, "Update Padloc on this device to edit this vault.");
+        }
+
         if (prov.status === ProvisioningStatus.Frozen) {
             throw new Err(
                 ErrorCode.PROVISIONING_NOT_ALLOWED,
@@ -1520,7 +1528,13 @@ export class Controller extends API {
         }
 
         // Update vault properties
-        Object.assign(vault, { keyParams, encryptionParams, accessors, encryptedData });
+        Object.assign(vault, {
+            keyParams,
+            encryptionParams,
+            accessors,
+            encryptedData,
+            passkeyFormat: supportsPasskeys,
+        });
 
         // update revision
         vault.revision = await uuid();
@@ -1554,6 +1568,9 @@ export class Controller extends API {
         // organization (private vaults are created automatically)
         if (!vault.org) {
             throw new Err(ErrorCode.BAD_REQUEST, "Shared vaults have to be attached to an organization.");
+        }
+        if (vault.passkeyFormat) {
+            throw new Err(ErrorCode.BAD_REQUEST, "Passkeys require a personal vault.");
         }
 
         const org = await this.storage.get(Org, vault.org.id);

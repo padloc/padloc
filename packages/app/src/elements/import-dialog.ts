@@ -58,6 +58,7 @@ export class ImportDialog extends Dialog<File, void> {
     ];
 
     renderContent() {
+ const hasPasskeys = this._items.some((item) => !!item.passkey);
         const csvHasColumnsOnFirstRow = this._csvHasColumnsOnFirstRowButton?.active;
         const hasChosenCsvSupportedFormat = Boolean(
             this._formatSelect?.value && csvSupportedFormatValues.includes(this._formatSelect?.value)
@@ -173,7 +174,7 @@ export class ImportDialog extends Dialog<File, void> {
 
                     <pl-select
                         id="vaultSelect"
-                        .options=${app.vaults.map((vault) => vaultOption(vault, "write"))}
+                        .options=${app.vaults.filter((vault) => !vault.org || !hasPasskeys).map((vault) => vaultOption(vault, "write"))}
                         .label=${$l("Target Vault")}
                     ></pl-select>
                 </div>
@@ -365,7 +366,12 @@ export class ImportDialog extends Dialog<File, void> {
 
     private async _import() {
         const vault = this._vaultSelect.value!;
-        app.addItems(this._items, vault);
+        try {
+            await app.addItems(this._items, vault);
+        } catch (error) {
+            await alert(error.message, { type: "warning" });
+            return;
+        }
         this.done();
         alert($l("Successfully imported {0} items.", this._items.length.toString()), {
             title: $l("Import Complete"),

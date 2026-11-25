@@ -20,6 +20,7 @@
         "npm": "11.20.0"
     },
     "dependencies": {
+        "@levischuck/tiny-cbor": "0.2.11",
         "@padloc/app": "4.4.0",
         "@padloc/core": "4.4.0",
         "@webcomponents/webcomponentsjs": "2.5.0",
@@ -49,7 +50,7 @@
     },
     "scripts": {
         "build": "webpack",
-        "test": "node test/manifest.js && TS_NODE_PROJECT=test/tsconfig.json mocha --no-experimental-strip-types -r ts-node/register test/unlock-state.ts test/fetch.ts test/route.ts test/biometric.ts test/biometric-handoff.ts test/safari-biometric.ts",
+        "test": "node test/manifest.js && TS_NODE_PROJECT=test/tsconfig.json mocha --no-experimental-strip-types -r ts-node/register test/unlock-state.ts test/fetch.ts test/route.ts test/biometric.ts test/biometric-handoff.ts test/safari-biometric.ts test/passkeys.ts",
         "test:worker": "TS_NODE_PROJECT=test/tsconfig.json mocha --no-experimental-strip-types -r ts-node/register test/worker.ts",
         "build:safari": "PL_EXTENSION_BROWSER=safari webpack",
         "safari:project": "node scripts/safari-project.js"

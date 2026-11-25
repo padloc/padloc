@@ -12,6 +12,7 @@ assert.deepEqual(safari.commands._execute_action.suggested_key, { mac: "Command+
 assert.equal(safari.action.default_popup, "popup.html");
 assert.ok(safari.permissions.includes("scripting"));
 assert.ok(safari.permissions.includes("nativeMessaging"));
+assert.equal(safari.content_scripts, undefined);
 assert.deepEqual(safari.host_permissions, ["https://vault.example/*"]);
 assert.ok(safari.content_security_policy.extension_pages.includes("https://vault.example:8443"));
 assert.ok(!safari.content_security_policy.extension_pages.includes("unsafe-eval"));
@@ -23,8 +24,22 @@ assert.equal(chromium.minimum_chrome_version, "127");
 assert.ok(chromium.commands._execute_action.suggested_key.windows);
 assert.equal(chromium.browser_specific_settings, undefined);
 assert.ok(!chromium.permissions.includes("nativeMessaging"));
+assert.deepEqual(chromium.content_scripts, [
+    {
+        matches: ["https://*/*", "http://localhost/*"],
+        js: ["passkey-bridge.js"],
+        run_at: "document_start",
+    },
+    {
+        matches: ["https://*/*", "http://localhost/*"],
+        js: ["passkey-page.js"],
+        run_at: "document_start",
+        world: "MAIN",
+    },
+]);
 const firefox = build("firefox");
 assert.ok(!firefox.permissions.includes("nativeMessaging"));
+assert.equal(firefox.content_scripts, undefined);
 assert.deepEqual(firefox.background, { scripts: ["background.js"], persistent: false });
 assert.equal(firefox.browser_specific_settings.gecko.id, "test@example.com");
 assert.equal(firefox.browser_specific_settings.safari, undefined);

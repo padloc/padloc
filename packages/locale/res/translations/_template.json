@@ -300,6 +300,10 @@
     ""
   ],
   [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    ""
+  ],
+  [
     "Export {0} Items",
     ""
   ],
@@ -748,6 +752,10 @@
     ""
   ],
   [
+    "Passkey",
+    ""
+  ],
+  [
     "Attachments",
     ""
   ],
@@ -805,6 +813,10 @@
   ],
   [
     "Remove Field",
+    ""
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it in the website's security settings.",
     ""
   ],
   [
@@ -2580,6 +2592,46 @@
     ""
   ],
   [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    ""
+  ],
+  [
+    "Passkey saved",
+    ""
+  ],
+  [
+    "Open item",
+    ""
+  ],
+  [
+    "Save a passkey in Padloc",
+    ""
+  ],
+  [
+    "Sign in with a Padloc passkey",
+    ""
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    ""
+  ],
+  [
+    "Working…",
+    ""
+  ],
+  [
+    "Save passkey",
+    ""
+  ],
+  [
+    "Sign in",
+    ""
+  ],
+  [
+    "Use another provider",
+    ""
+  ],
+  [
     "Created",
     ""
   ],
@@ -2717,6 +2769,10 @@
   ],
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",
+    ""
+  ],
+  [
+    "Passkeys require a personal vault.",
     ""
   ],
   [

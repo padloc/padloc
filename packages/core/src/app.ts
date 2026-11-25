@@ -1656,6 +1656,9 @@ export class App {
     /** Adds a number of `items` to the given `vault` */
     async addItems(items: VaultItem[], { id }: { id: VaultID }) {
         const vault = this.getVault(id)!;
+        if (vault.org && items.some((item) => !!item.passkey)) {
+            throw new Err(ErrorCode.BAD_REQUEST, $l("Passkeys require a personal vault."));
+        }
         vault.items.update(...items);
 
         await this.saveVault(vault);

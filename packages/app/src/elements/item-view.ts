@@ -401,6 +401,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
         const attachments = this._item!.attachments || [];
         const history = this._item!.history || [];
+        const passkey = this._item!.passkey;
         const isFavorite = app.account!.favorites.has(this.itemId);
 
         const isExpired = this._isExpired();
@@ -598,6 +599,22 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                 </pl-button>
                             </div>
                         </div>
+
+                        ${passkey
+                            ? html`
+                                  <div class="vertically-margined">
+                                      <h2 class="section-title section-header">
+                                          <pl-icon icon="lock" class="inline small light"></pl-icon>
+                                          ${$l("Passkey")}
+                                      </h2>
+                                      <div class="border-top double-padded vertical half-spacing layout" style="overflow-wrap: anywhere">
+                                          <bdi class="bold">${passkey.userName}</bdi>
+                                          <bdi dir="ltr">${passkey.rpId}</bdi>
+                                          <div class="small subtle">${formatDateTime(passkey.created)}</div>
+                                      </div>
+                                  </div>
+                              `
+                            : ""}
 
                         <div class="attachments">
                             <h2 class="section-title section-header">
@@ -834,7 +851,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     }
 
     private async _deleteItem() {
-        const confirmed = await confirm($l("Are you sure you want to delete this item?"), $l("Delete"), $l("Cancel"), {
+        const message = this._item?.passkey
+            ? $l("Delete this passkey from Padloc? To revoke it, also remove it in the website's security settings.")
+            : $l("Are you sure you want to delete this item?");
+        const confirmed = await confirm(message, $l("Delete"), $l("Cancel"), {
             title: $l("Delete Vault Item"),
             type: "destructive",
         });

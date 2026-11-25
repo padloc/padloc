@@ -9,11 +9,13 @@ import { Err, ErrorCode } from "@padloc/core/src/error";
 import { AuditType, Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { StubMessenger } from "@padloc/core/src/messenger";
 import { Org } from "@padloc/core/src/org";
-import { getPlatform, setPlatform } from "@padloc/core/src/platform";
+import { Passkey } from "@padloc/core/src/passkey";
+import { DeviceInfo, getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Controller, Server, ServerConfig } from "@padloc/core/src/server";
 import { Session } from "@padloc/core/src/session";
 import { MemoryStorage } from "@padloc/core/src/storage";
+import { Request } from "@padloc/core/src/transport";
 import { Vault } from "@padloc/core/src/vault";
 import { NodePlatform } from "../src/platform/node";
 
@@ -62,10 +64,17 @@ async function fixture() {
             session: new Session(),
             provisioning,
         });
+    const updateVault = async (raw: any) => {
+        const request = new Request();
+        request.method = "updateVault";
+        request.params = [raw];
+        request.device = Object.assign(new DeviceInfo(), { appVersion: "4.3.1" });
+        return new Vault().fromRaw(await (await controller()).process(request));
+    };
     const api = {
         getOrg: async (id: string) => (await controller()).getOrg(id),
         getVault: async (id: string) => (await controller()).getVault(id),
-        updateVault: async (vault: Vault) => (await controller()).updateVault(new Vault().fromJSON(vault.toJSON())),
+        updateVault: (vault: Vault) => updateVault(vault.toRaw()),
     };
 
     const app = new App({
@@ -135,12 +144,37 @@ async function fixture() {
         await vault.unlock(reader as UnlockedAccount);
         return vault.items.get(`item-${id}`)!;
     };
-    return { app, local, remote, platform, api, edit, restart, remoteItem, secondClient };
+    return { app, local, remote, platform, api, edit, restart, remoteItem, secondClient, updateVault };
 }
 
 suite("Vault sync integrity", () => {
     const previousPlatform = getPlatform();
     afterEach(() => setPlatform(previousPlatform));
+
+    test("syncs passkeys across clients and rejects writes from clients on the old protocol", async () => {
+        const { app, api, secondClient, updateVault } = await fixture();
+        const second = await secondClient();
+        const vault = app.mainVault!;
+        assert.equal(vault.toRaw().version, "4.0.0");
+        const passkey = new Passkey({ credentialId: "test-credential", rpId: "example.test", privateKey: "test-key" });
+        const item = new VaultItem({ id: "passkey", passkey });
+        vault.items.update(item);
+        await app.saveVault(vault);
+        assert.equal(vault.toRaw().version, "4.4.0");
+        await app.syncVault({ id: vault.id });
+        const encrypted = await api.getVault(vault.id);
+        assert.equal(encrypted.passkeyFormat, true);
+        assert.equal(encrypted.toJSON().includes(passkey.privateKey), false);
+        const { passkeyFormat: _passkeyFormat, ...legacyUpdate } = encrypted.toRaw("4.3.1");
+        assert.equal(legacyUpdate.version, "4.0.0");
+        await assert.rejects(updateVault(legacyUpdate), (error: Err) => error.code === ErrorCode.BAD_REQUEST);
+        await second.syncVault({ id: vault.id });
+        assert.deepEqual(second.mainVault!.items.get(item.id)?.passkey, passkey);
+        await second.updateItem(second.mainVault!.items.get(item.id)!, { name: "Renamed" });
+        await app.syncVault({ id: vault.id });
+        assert.equal(app.mainVault!.items.get(item.id)?.name, "Renamed");
+        assert.deepEqual(app.mainVault!.items.get(item.id)?.passkey, passkey);
+    });
 
     for (const id of ["private", "shared"]) {
         test(`auditing a stale ${id} password preserves the synced rotation and history`, async () => {

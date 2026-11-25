@@ -22,6 +22,35 @@ Load `packages/extension/dist` as an unpacked extension in
 `chrome://extensions`. Retain the extension's signing key and ID when
 distributing updates.
 
+#### Website passkey prototype
+
+Build against a local or test Padloc server from the same checkout. The Chromium
+build includes website passkey support for HTTPS sites and HTTP localhost. Grant
+the extension access to the site you want to test.
+
+```sh
+PL_SERVER_URL=http://localhost:3000 npm run web-extension:build
+```
+
+Load the unpacked extension, sign in to a test account, and unlock the vault. On
+a supported website, start registration of a discoverable passkey using ES256
+and no attestation. Choose **Save passkey** in the Padloc toolbar popup. For a
+sign-in test, unlock the same account in a second Chrome profile and start an
+explicit passkey sign-in on the site. The prototype uses the current vault
+unlock for user verification and asks you to approve each request in the popup.
+Dismiss the popup to cancel, or choose **Use another provider** to continue in
+Chrome.
+
+If the vault is locked, the toolbar popup shows Padloc's usual unlock screen.
+After unlocking, the popup shows matching passkeys and continues the current
+request. Credential details stay encrypted until the vault is unlocked.
+
+Each credential appears as an item in the personal vault. Use an encrypted
+Padloc export to back it up. Once a vault stores a passkey, it uses an updated
+write protocol, and older clients need to be upgraded to edit that vault. Use
+another provider for conditional autofill, cross-origin frames, parent domain RP
+IDs, or unsupported WebAuthn options.
+
 ### Firefox
 
 Firefox 128 or newer; biometric unlock requires Firefox 150 or newer and a
