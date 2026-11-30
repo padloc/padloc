@@ -1300,6 +1300,14 @@
     "Recherche..."
   ],
   [
+    "No matching invites.",
+    "Aucune invitation correspondante."
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "Cette organisation n'a pas encore d'invitations."
+  ],
+  [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
     "Êtes-vous sûr de vouloir supprimer cette organisation ? Tous les coffres-forts associés et les données qu'ils contiennent seront perdus ! Cette action ne peut pas être annulée."
   ],

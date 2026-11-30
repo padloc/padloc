@@ -1,4 +1,5 @@
 import { Group } from "@padloc/core/src/org";
+import { translate as $l } from "@padloc/locale/src/translate";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
 import { shared } from "../styles";
@@ -76,21 +77,36 @@ export class OrgGroupsView extends Routing(StateMixin(LitElement)) {
                         </pl-button>
                     </header>
 
-                    <pl-scroller class="stretch">
-                        <pl-list>
-                            ${groups.map(
-                                (group) => html`
-                                    <div
-                                        class="double-padded list-item hover click"
-                                        aria-selected=${group.name === this.groupName}
-                                        @click=${() => this._toggleGroup(group)}
-                                    >
-                                        <pl-group-item .group=${group}></pl-group-item>
-                                    </div>
-                                `
-                            )}
-                        </pl-list>
-                    </pl-scroller>
+                    ${groups.length
+                        ? html`
+                              <pl-scroller class="stretch">
+                                  <pl-list>
+                                      ${groups.map(
+                                          (group) => html`
+                                              <div
+                                                  class="double-padded list-item hover click"
+                                                  aria-selected=${group.name === this.groupName}
+                                                  @click=${() => this._toggleGroup(group)}
+                                              >
+                                                  <pl-group-item .group=${group}></pl-group-item>
+                                              </div>
+                                          `
+                                      )}
+                                  </pl-list>
+                              </pl-scroller>
+                          `
+                        : html`
+                              <div class="stretch centering double-padded text-centering vertical layout">
+                                  <pl-icon icon="group" class="enormous thin subtle" aria-hidden="true"></pl-icon>
+                                  <div class="subtle double-margined">
+                                      ${$l("This organization does not have any groups yet.")}
+                                  </div>
+                                  <pl-button class="slim ghost" @click=${() => this._createGroup()} ?hidden=${!isAdmin}>
+                                      <pl-icon icon="add" class="right-margined"></pl-icon>
+                                      <div>${$l("Create Group")}</div>
+                                  </pl-button>
+                              </div>
+                          `}
                 </div>
 
                 <pl-group-view></pl-group-view>

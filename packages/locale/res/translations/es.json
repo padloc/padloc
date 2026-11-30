@@ -1281,23 +1281,31 @@
   ],
   [
     "This organization does not have any groups yet.",
-    ""
+    "Esta organización aún no tiene grupos."
   ],
   [
     "Create Group",
-    ""
+    "Crear grupo"
   ],
   [
     "This organization does not have any vaults yet.",
-    ""
+    "Esta organización aún no tiene almacenes."
   ],
   [
     "Create Vault",
-    ""
+    "Crear almacén"
   ],
   [
     "Search...",
     "Buscar..."
+  ],
+  [
+    "No matching invites.",
+    "No se encontraron invitaciones que coincidan."
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "Esta organización aún no tiene invitaciones."
   ],
   [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",

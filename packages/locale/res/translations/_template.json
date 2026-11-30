@@ -1300,6 +1300,14 @@
     ""
   ],
   [
+    "No matching invites.",
+    ""
+  ],
+  [
+    "This organization does not have any invites yet.",
+    ""
+  ],
+  [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
     ""
   ],

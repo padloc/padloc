@@ -128,7 +128,7 @@ export class OrgInvitesView extends Routing(StateMixin(LitElement)) {
                         </pl-input>
                     </header>
 
-                    <pl-scroller class="stretch">
+                    <pl-scroller class="stretch" ?hidden=${!invites.length}>
                         <pl-list>
                             ${invites.map(
                                 (invite) => html`
@@ -143,6 +143,26 @@ export class OrgInvitesView extends Routing(StateMixin(LitElement)) {
                             )}
                         </pl-list>
                     </pl-scroller>
+
+                    <div
+                        class="stretch centering double-padded text-centering vertical layout"
+                        ?hidden=${!!invites.length}
+                    >
+                        <pl-icon icon="mail" class="enormous thin subtle" aria-hidden="true"></pl-icon>
+                        <div class="subtle double-margined">
+                            ${org.invites.length
+                                ? $l("No matching invites.")
+                                : $l("This organization does not have any invites yet.")}
+                        </div>
+                        <pl-button
+                            class="slim ghost"
+                            @click=${() => this._createInvite()}
+                            ?hidden=${!isOwner || !!org.invites.length}
+                        >
+                            <pl-icon icon="add" class="right-margined"></pl-icon>
+                            <div>${$l("Invite New Members")}</div>
+                        </pl-button>
+                    </div>
                 </div>
 
                 <pl-invite-view></pl-invite-view>

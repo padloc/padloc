@@ -1300,6 +1300,14 @@
     "Пребарувај..."
   ],
   [
+    "No matching invites.",
+    "Нема покани што одговараат на пребарувањето."
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "Оваа организација сè уште нема покани."
+  ],
+  [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
     "Дали сте сигурни дека сакате да ја избришете организацијата? Сите асоцирани сефови и податоци во неа ќе бидат избришани! Оваа акција не може да се врати."
   ],

@@ -1300,6 +1300,14 @@
     "Поиск..."
   ],
   [
+    "No matching invites.",
+    "Подходящих приглашений нет."
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "В этой организации пока нет приглашений."
+  ],
+  [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
     "Вы уверены, что хотите удалить эту организацию? Все хранилища организации и данные в них будут утеряны! Эта операция необратима!"
   ],

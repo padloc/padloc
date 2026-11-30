@@ -1300,6 +1300,14 @@
     "Suche..."
   ],
   [
+    "No matching invites.",
+    "Keine passenden Einladungen gefunden."
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "Diese Organisation hat noch keine Einladungen."
+  ],
+  [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
     "Bist du sicher, dass du diese Organisation löschen möchtest? Alle verknüpften Tresore und die darin enthaltenen Daten gehen dabei verloren und können nicht wiederhergestellt werden!"
   ],

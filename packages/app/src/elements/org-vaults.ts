@@ -1,4 +1,5 @@
 import { VaultID } from "@padloc/core/src/vault";
+import { translate as $l } from "@padloc/locale/src/translate";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
 import { app } from "../globals";
@@ -75,21 +76,36 @@ export class OrgVaultsView extends Routing(StateMixin(LitElement)) {
                         </pl-button>
                     </header>
 
-                    <pl-scroller class="stretch">
-                        <pl-list>
-                            ${vaults.map(
-                                (vault) => html`
-                                    <div
-                                        class="double-padded list-item hover click"
-                                        aria-selected=${vault.id === this.vaultId}
-                                        @click=${() => this._toggleVault(vault)}
-                                    >
-                                        <pl-vault-item .vault=${vault} .org=${this._org}></pl-vault-item>
-                                    </div>
-                                `
-                            )}
-                        </pl-list>
-                    </pl-scroller>
+                    ${vaults.length
+                        ? html`
+                              <pl-scroller class="stretch">
+                                  <pl-list>
+                                      ${vaults.map(
+                                          (vault) => html`
+                                              <div
+                                                  class="double-padded list-item hover click"
+                                                  aria-selected=${vault.id === this.vaultId}
+                                                  @click=${() => this._toggleVault(vault)}
+                                              >
+                                                  <pl-vault-item .vault=${vault} .org=${org}></pl-vault-item>
+                                              </div>
+                                          `
+                                      )}
+                                  </pl-list>
+                              </pl-scroller>
+                          `
+                        : html`
+                              <div class="stretch centering double-padded text-centering vertical layout">
+                                  <pl-icon icon="vault" class="enormous thin subtle" aria-hidden="true"></pl-icon>
+                                  <div class="subtle double-margined">
+                                      ${$l("This organization does not have any vaults yet.")}
+                                  </div>
+                                  <pl-button class="slim ghost" @click=${() => this._createVault()} ?hidden=${!isAdmin}>
+                                      <pl-icon icon="add" class="right-margined"></pl-icon>
+                                      <div>${$l("Create Vault")}</div>
+                                  </pl-button>
+                              </div>
+                          `}
                 </div>
 
                 <pl-vault-view></pl-vault-view>
