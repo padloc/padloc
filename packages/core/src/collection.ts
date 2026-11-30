@@ -1,5 +1,5 @@
 import { Serializable } from "./encoding";
-import { VaultItem } from "./item";
+import { AuditResult, VaultItem } from "./item";
 
 /**
  * A collection of vault items items, used for consolidating changes made independently
@@ -49,6 +49,16 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
             this._items.set(item.id, item);
             this._changes.set(item.id, item.updated);
         }
+    }
+
+    /** Cache derived audit metadata only while the audited item is still current. */
+    setAuditResults(item: VaultItem, results: AuditResult[]): boolean {
+        if (this.get(item.id) !== item) {
+            return false;
+        }
+        item.auditResults = results;
+        item.lastAudited = new Date();
+        return true;
     }
 
     /**

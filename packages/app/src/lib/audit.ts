@@ -105,7 +105,7 @@ export async function auditVaults(
     const now = new Date();
     const oneWeekAgo = sub(new Date(), { weeks: 1 });
 
-    let resultsFound = false;
+    let auditedItems = false;
 
     for (const vault of vaults) {
         const feature = vault.org
@@ -119,8 +119,6 @@ export async function auditVaults(
         ) {
             continue;
         }
-
-        let vaultResultsFound = false;
 
         for (const item of vault.items) {
             if (updateOnlyItemWithId) {
@@ -164,8 +162,6 @@ export async function auditVaults(
                             fieldIndex: passwordField.fieldIndex,
                         });
                     }
-
-                    vaultResultsFound = true;
                 }
 
                 if (app.account?.settings.securityReport.weakPasswords) {
@@ -181,8 +177,6 @@ export async function auditVaults(
                             type: AuditType.WeakPassword,
                             fieldIndex: passwordField.fieldIndex,
                         });
-
-                        vaultResultsFound = true;
                     }
                 }
 
@@ -199,8 +193,6 @@ export async function auditVaults(
                             type: AuditType.CompromisedPassword,
                             fieldIndex: passwordField.fieldIndex,
                         });
-
-                        vaultResultsFound = true;
                     }
                 }
             }
@@ -213,25 +205,17 @@ export async function auditVaults(
                         type: AuditType.ExpiredItem,
                         fieldIndex: -1,
                     });
-
-                    vaultResultsFound = true;
                 }
             }
 
-            item.auditResults = auditResults;
-            item.lastAudited = new Date();
-            vault.items.update(item);
+            if (vault.items.setAuditResults(item, auditResults)) {
+                auditedItems = true;
+            }
         }
-
-        if (!vaultResultsFound) {
-            await app.saveVault(vault);
-        }
-
-        resultsFound = resultsFound || vaultResultsFound;
     }
 
-    if (resultsFound) {
-        await app.save();
+    if (auditedItems) {
+        app.publish();
     }
 
     return {

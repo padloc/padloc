@@ -6,7 +6,7 @@ import { MemoryAttachmentStorage } from "@padloc/core/src/attachment";
 import { Auth } from "@padloc/core/src/auth";
 import { RSAEncryptionParams, AESEncryptionParams } from "@padloc/core/src/crypto";
 import { Err, ErrorCode } from "@padloc/core/src/error";
-import { VaultItem } from "@padloc/core/src/item";
+import { AuditType, Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { StubMessenger } from "@padloc/core/src/messenger";
 import { Org } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
@@ -143,6 +143,34 @@ suite("Vault sync integrity", () => {
     afterEach(() => setPlatform(previousPlatform));
 
     for (const id of ["private", "shared"]) {
+        test(`auditing a stale ${id} password preserves the synced rotation and history`, async () => {
+            const { app, secondClient, remoteItem } = await fixture();
+            const itemId = `item-${id}`;
+            const fields = (value: string) => [new Field({ type: FieldType.Password, value })];
+            await app.updateItem(app.getItem(itemId)!.item, { fields: fields("original") });
+            const second = await secondClient();
+            const stale = second.getItem(itemId)!.item;
+            const timestamp = stale.updated.getTime();
+            await app.updateItem(app.getItem(itemId)!.item, { fields: fields("rotated") });
+            const expected = app.getItem(itemId)!.item.toJSON();
+            const items = second.getVault(id)!.items;
+            const results = [{ type: AuditType.WeakPassword, fieldIndex: 0 }];
+            assert.ok(items.setAuditResults(stale, results));
+            assert.deepEqual(stale.auditResults, results);
+            assert.ok(stale.lastAudited);
+            assert.equal(stale.updated.getTime(), timestamp);
+            assert.equal(items.hasChanges, false);
+
+            await second.syncVault({ id });
+            await app.syncVault({ id });
+            for (const item of [second.getItem(itemId)!.item, app.getItem(itemId)!.item, await remoteItem(id)]) {
+                assert.equal(item.fields[0].value, "rotated");
+                assert.equal(item.history[0].fields[0].value, "original");
+                assert.equal(item.toJSON(), expected);
+            }
+            assert.equal(second.getVault(id)!.items.setAuditResults(stale, results), false);
+        });
+
         test(`stale ${id} upload merges edits from two clients and retries`, async () => {
             const { app, api, edit, secondClient, remote } = await fixture();
             const second = await secondClient();
