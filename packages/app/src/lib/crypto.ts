@@ -247,7 +247,8 @@ export class WebCryptoProvider implements CryptoProvider {
     }
 
     private async _signHMAC(key: HMACKey, data: Uint8Array, params: HMACParams): Promise<Uint8Array> {
-        const p = Object.assign({}, params, { name: params.algorithm, length: params.keySize });
+        // SRP encodes session keys as integers, so leading zero bytes can be absent.
+        const p = { name: params.algorithm, hash: params.hash };
         const k = await webCrypto.importKey("raw", key, p, false, ["sign"]);
         const signature = await webCrypto.sign(p, k, data);
         return new Uint8Array(signature);
@@ -259,7 +260,7 @@ export class WebCryptoProvider implements CryptoProvider {
         data: Uint8Array,
         params: HMACParams
     ): Promise<boolean> {
-        const p = Object.assign({}, params, { name: params.algorithm, length: params.keySize });
+        const p = { name: params.algorithm, hash: params.hash };
         const k = await webCrypto.importKey("raw", key, p, false, ["verify"]);
         return await webCrypto.verify(p, k, signature, data);
     }
