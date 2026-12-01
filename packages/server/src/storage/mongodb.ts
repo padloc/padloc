@@ -80,13 +80,6 @@ export class MongoDBStorage implements Storage {
         this.config = config;
         let { username, password, host, port, protocol = "mongodb", authDatabase, tls, tlsCAFile } = config;
         tlsCAFile = tlsCAFile && path.resolve(process.cwd(), tlsCAFile);
-        console.log(
-            `${protocol}://${host}${authDatabase ? `/${authDatabase}` : ""}${port ? `:${port}` : ""}`,
-            username,
-            password,
-            tls,
-            tlsCAFile
-        );
         this._client = new MongoClient(
             `${protocol}://${host}${authDatabase ? `/${authDatabase}` : ""}${port ? `:${port}` : ""}`,
             {
