@@ -27,6 +27,12 @@ and this project adheres to
     ([#728](https://github.com/padloc/padloc/pull/728),
     [#730](https://github.com/padloc/padloc/pull/730))
 
+### Security fixes
+
+-   Restrict access to SCIM credentials to non-suspended organization owners and
+    admins. After upgrading, rotate existing SCIM tokens by disabling and
+    re-enabling SCIM, then update the identity provider with the new token.
+
 ## 4.3.1
 
 ### Security fixes
