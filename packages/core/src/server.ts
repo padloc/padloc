@@ -45,7 +45,7 @@ import {
 import { Request, Response } from "./transport";
 import { Err, ErrorCode } from "./error";
 import { Vault, VaultID } from "./vault";
-import { Org, OrgDirectorySettings, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
+import { Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
 import { Invite } from "./invite";
 import {
     ConfirmMembershipInviteMessage,
@@ -1032,10 +1032,10 @@ export class Controller extends API {
         this.log("account.delete");
     }
 
-    async createOrg(org: Org) {
+    async createOrg({ name }: Org) {
         const { account, provisioning } = this._requireAuth();
 
-        if (!org.name) {
+        if (!name) {
             throw new Err(ErrorCode.BAD_REQUEST, "Please provide an organization name!");
         }
 
@@ -1049,11 +1049,12 @@ export class Controller extends API {
             );
         }
 
+        const org = new Org();
+        org.name = name;
         org.id = await uuid();
         org.revision = await uuid();
         org.created = new Date();
         org.updated = new Date();
-        org.directory = new OrgDirectorySettings();
         org.members = [
             new OrgMember({
                 accountId: account.id,
@@ -1406,8 +1407,24 @@ export class Controller extends API {
             this._requireAuth(true);
         }
 
-        // Delete all associated vaults
-        await Promise.all(org.vaults.map((v) => this.storage.delete(Object.assign(new Vault(), v))));
+        // Check ownership using the stored vault, since the organization may contain stale references.
+        await Promise.all(
+            [...new Set(org.vaults.map(({ id }) => id))].map(async (id) => {
+                let vault: Vault;
+                try {
+                    vault = await this.storage.get(Vault, id);
+                } catch (e) {
+                    if (e.code === ErrorCode.NOT_FOUND) {
+                        return;
+                    }
+                    throw e;
+                }
+
+                if (vault.org?.id === org.id) {
+                    await this.storage.delete(vault);
+                }
+            })
+        );
 
         // Remove org from all member accounts
         await Promise.all(
