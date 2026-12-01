@@ -45,7 +45,7 @@ import {
 import { Request, Response } from "./transport";
 import { Err, ErrorCode } from "./error";
 import { Vault, VaultID } from "./vault";
-import { Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
+import { Org, OrgDirectorySettings, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
 import { Invite } from "./invite";
 import {
     ConfirmMembershipInviteMessage,
@@ -1053,6 +1053,7 @@ export class Controller extends API {
         org.revision = await uuid();
         org.created = new Date();
         org.updated = new Date();
+        org.directory = new OrgDirectorySettings();
         org.members = [
             new OrgMember({
                 accountId: account.id,
@@ -1084,7 +1085,17 @@ export class Controller extends API {
 
         this.log("org.get", { org: { name: org.name, id: org.id, owner: org.owner } });
 
-        return org;
+        return this._orgForClient(org, account);
+    }
+
+    private _orgForClient(org: Org, account: Account): Org {
+        if (!org.directory.scim || (org.isAdmin(account) && !org.isSuspended(account))) {
+            return org;
+        }
+
+        const result = org.clone();
+        result.directory.scim = undefined;
+        return result;
     }
 
     async updateOrg({
@@ -1192,6 +1203,9 @@ export class Controller extends API {
         if (vaults.some((vault) => !existingVaultIds.has(vault.id))) {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Cannot add vaults through an organization update.");
         }
+
+        // SCIM credentials are managed by the server.
+        directory.scim = org.directory.scim;
 
         if (
             !this.server.directory &&
@@ -1380,7 +1394,7 @@ export class Controller extends API {
 
         this.log("org.update", { org: orgInfo });
 
-        return org;
+        return this._orgForClient(org, account);
     }
 
     async deleteOrg(id: OrgID) {
@@ -1973,10 +1987,14 @@ export class Controller extends API {
     }
 
     async listOrgs(params: ListParams) {
-        this._requireAuth(true);
+        const { account } = this._requireAuth(true);
         const items = await this.storage.list(Org, params);
         const total = await this.storage.count(Org, params.query);
-        return new ListResponse<Org>({ items, offset: params.offset, total });
+        return new ListResponse<Org>({
+            items: items.map((org) => this._orgForClient(org, account)),
+            offset: params.offset,
+            total,
+        });
     }
 
     async listChangeLogEntries(params: ListParams) {
