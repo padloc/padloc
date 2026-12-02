@@ -16,6 +16,14 @@ on:
                 description: "Build number (int, 3 max digits) for the release."
                 default: "0"
                 required: true
+            include_electron:
+                type: boolean
+                description: "Build Electron desktop artifacts as well."
+                default: false
+
+concurrency:
+    group: padloc-release
+    cancel-in-progress: false
 
 jobs:
     create_release_tag:
@@ -32,6 +40,34 @@ jobs:
             release_id: ${{ steps.create_release.outputs.id }}
         steps:
             - uses: actions/checkout@v4
+            - name: Validate release version and destination
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  RELEASE_ENVIRONMENT: ${{ inputs.environment }}
+              run: |
+                  set -euo pipefail
+                  if [[ ! "$PL_VENDOR_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+                      echo "::error::Use a numeric major.minor.patch version."
+                      exit 1
+                  fi
+                  if [[ "$RELEASE_ENVIRONMENT" == Production && "$PL_VENDOR_VERSION" != "$(jq -er .version package.json)" ]]; then
+                      echo "::error::The Production release version must match package.json."
+                      exit 1
+                  fi
+                  tag="v$PL_VENDOR_VERSION"
+                  refs=$(git ls-remote --tags origin "refs/tags/$tag" "refs/tags/$tag^{}")
+                  if [[ -n "$refs" ]]; then
+                      tagged_commit=$(awk 'END { print $1 }' <<<"$refs")
+                      if [[ "$tagged_commit" != "$GITHUB_SHA" ]]; then
+                          echo "::error::$tag already points to a different commit."
+                          exit 1
+                      fi
+                  fi
+                  if gh release view "$tag" --json isDraft,isPrerelease > "$RUNNER_TEMP/existing-release.json" &&
+                      ! jq -e '.isDraft or .isPrerelease' "$RUNNER_TEMP/existing-release.json" >/dev/null; then
+                      echo "::error::$tag has already been published as a stable release."
+                      exit 1
+                  fi
             - uses: softprops/action-gh-release@v2
               id: create_release
               name: Create release
@@ -44,6 +80,8 @@ jobs:
                   draft: false
 
     release_web_extension:
+        permissions:
+            contents: write
         name: "Release web extension"
         environment: ${{ github.event.inputs.environment || 'Beta' }}
         needs: create_release_tag
@@ -90,6 +128,7 @@ jobs:
                   file: packages/extension/padloc-firefox.zip
                   asset_name: padloc_${{ env.PL_VENDOR_VERSION }}_web-extension_firefox_unsigned.zip
                   prerelease: true
+                  overwrite: true
             # - name: Sign for Firefox
             #   run: cd packages/extension/dist-firefox && web-ext sign --id="${{ secrets.PL_WEB_EXTENSION_FIREFOX_ID }}" --channel=unlisted --api-key=${{ secrets.PL_WEB_EXTENSION_FIREFOX_API_KEY }} --api-secret=${{ secrets.PL_WEB_EXTENSION_FIREFOX_API_SECRET }}
             # - name: Upload Signed Web Extension (Firefox)
@@ -114,6 +153,7 @@ jobs:
                   file: packages/extension/padloc.zip
                   asset_name: padloc_${{ env.PL_VENDOR_VERSION }}_web-extension_unsigned.zip
                   prerelease: true
+                  overwrite: true
             - name: Sign for Chrome/Edge
               uses: cardinalby/webext-buildtools-chrome-crx-action@v2
               with:
@@ -128,6 +168,7 @@ jobs:
                   file: packages/extension/padloc-signed.crx
                   asset_name: padloc_${{ env.PL_VENDOR_VERSION }}_web-extension_chrome.crx
                   prerelease: true
+                  overwrite: true
             # - name: Generate checksum (xpi)
             #   run: |
             #       cd packages/extension/dist-firefox/web-ext-artifacts
@@ -152,6 +193,7 @@ jobs:
                   file: packages/extension/sha256sum-crx.txt
                   asset_name: sha256sum-crx.txt
                   prerelease: true
+                  overwrite: true
 
     release_tauri:
         name: "Build signed Tauri apps"
@@ -274,13 +316,10 @@ jobs:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: gh release upload "v$PL_VENDOR_VERSION" packages/tauri/tauri-update.json --clobber
 
-            - name: Promote complete production release
-              if: github.event.inputs.environment == 'Production'
-              env:
-                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              run: gh release edit "v$PL_VENDOR_VERSION" --prerelease=false --latest
-
     release_electron:
+        if: inputs.include_electron
+        permissions:
+            contents: write
         name: "Release Electron apps"
         environment: ${{ github.event.inputs.environment || 'Beta' }}
         needs: create_release_tag
@@ -350,6 +389,7 @@ jobs:
                   file: packages/electron/dist/sha256sum-appimage.txt
                   asset_name: sha256sum-electron-appimage.txt
                   prerelease: true
+                  overwrite: true
             - name: Generate checksum (deb)
               if: matrix.platform == 'ubuntu-latest'
               run: |
@@ -364,6 +404,7 @@ jobs:
                   file: packages/electron/dist/sha256sum-deb.txt
                   asset_name: sha256sum-electron-deb.txt
                   prerelease: true
+                  overwrite: true
             - name: Generate checksum (snap)
               if: matrix.platform == 'ubuntu-latest'
               run: |
@@ -378,6 +419,7 @@ jobs:
                   file: packages/electron/dist/sha256sum-snap.txt
                   asset_name: sha256sum-electron-snap.txt
                   prerelease: true
+                  overwrite: true
             - name: Generate checksum (flatpak)
               if: matrix.platform == 'ubuntu-latest'
               run: |
@@ -392,6 +434,7 @@ jobs:
                   file: packages/electron/dist/sha256sum-flatpak.txt
                   asset_name: sha256sum-electron-flatpak.txt
                   prerelease: true
+                  overwrite: true
             - name: Generate checksum (dmg)
               if: matrix.platform == 'macos-latest'
               run: |
@@ -406,6 +449,7 @@ jobs:
                   file: packages/electron/dist/sha256sum-dmg.txt
                   asset_name: sha256sum-electron-dmg.txt
                   prerelease: true
+                  overwrite: true
             - name: Generate checksum (exe)
               if: matrix.platform == 'windows-latest'
               run: |
@@ -420,6 +464,7 @@ jobs:
                   file: packages/electron/dist/sha256sum-exe.txt
                   asset_name: sha256sum-electron-exe.txt
                   prerelease: true
+                  overwrite: true
 
     # Deprecated: mobile releases use Tauri; retain the Cordova job for reference.
     # release_cordova:
@@ -590,6 +635,8 @@ jobs:
     #         #       rm -f ~/Library/MobileDevice/Provisioning\ Profiles/build_pp.mobileprovision
 
     release_web_checksums:
+        permissions:
+            contents: write
         name: "Release web checksums"
         environment: ${{ github.event.inputs.environment || 'Beta' }}
         needs: create_release_tag
@@ -629,6 +676,7 @@ jobs:
                   file: packages/pwa/pwa.tar.gz
                   asset_name: padloc_${{ env.PL_VENDOR_VERSION }}_pwa.tar.gz
                   prerelease: true
+                  overwrite: true
             - name: Generate checksums
               run: |
                   cd packages/pwa/dist
@@ -641,6 +689,7 @@ jobs:
                   file: packages/pwa/dist/sha256sums-web.txt
                   asset_name: sha256sums-web.txt
                   prerelease: true
+                  overwrite: true
             - name: Upload CSP parser
               uses: svenstaro/upload-release-action@2.2.1
               with:
@@ -649,10 +698,15 @@ jobs:
                   file: docs/checksums/web/parse-csp.ts
                   asset_name: parse-csp.ts
                   prerelease: true
+                  overwrite: true
 
     update_dockerhub:
-        name: "Update DockerHub"
+        name: "Publish versioned Docker images"
+        needs: create_release_tag
         runs-on: ubuntu-latest
+        outputs:
+            server_digest: ${{ steps.server.outputs.digest }}
+            pwa_digest: ${{ steps.pwa.outputs.digest }}
         steps:
             - name: Check out the repo
               uses: actions/checkout@v4
@@ -664,6 +718,7 @@ jobs:
                   password: ${{ secrets.DOCKER_PASSWORD }}
 
             - name: Build and push Docker image (server)
+              id: server
               uses: docker/build-push-action@v6
               with:
                   push: true
@@ -671,45 +726,47 @@ jobs:
                   file: Dockerfile-server
 
             - name: Build and push Docker image (pwa)
+              id: pwa
               uses: docker/build-push-action@v6
               with:
                   push: true
                   tags: padloc/pwa:v${{ github.event.inputs.vendor_version || '0.0.1' }}
                   file: Dockerfile-pwa
 
-    update_docs:
-        name: "Update Docs"
-        needs: publish_tauri
+    record_candidate:
+        name: Record complete production candidate
+        if: >-
+            ${{ !cancelled() && inputs.environment == 'Production' &&
+                needs.publish_tauri.result == 'success' &&
+                needs.release_web_extension.result == 'success' &&
+                needs.release_web_checksums.result == 'success' &&
+                needs.update_dockerhub.result == 'success' &&
+                (needs.release_electron.result == 'success' ||
+                 (!inputs.include_electron && needs.release_electron.result == 'skipped')) }}
+        needs: [publish_tauri, release_web_extension, release_web_checksums, update_dockerhub, release_electron]
+        permissions:
+            contents: read
         runs-on: ubuntu-latest
         env:
-            PL_VENDOR_VERSION: ${{ github.event.inputs.vendor_version || '0.0.1' }}
-            DOCS_GITHUB_REPO: ${{ secrets.DOCS_GITHUB_REPO }}
+            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            PL_VENDOR_VERSION: ${{ inputs.vendor_version }}
+            SERVER_DIGEST: ${{ needs.update_dockerhub.outputs.server_digest }}
+            PWA_DIGEST: ${{ needs.update_dockerhub.outputs.pwa_digest }}
         steps:
-            - name: Call the GitHub Action to update docs
-              if: github.event.inputs.environment == 'Production' && env.DOCS_GITHUB_REPO != ''
+            - name: Record the exact release assets
               run: |
-                  curl --request POST \
-                    --url https://api.github.com/repos/${{ env.DOCS_GITHUB_REPO }}/actions/workflows/update-downloads-urls.yml/dispatches \
-                    --header 'Authorization: Basic ${{ secrets.DEVOPS_BASIC_AUTH_TOKEN }}' \
-                    --header 'Content-Type: application/json' \
-                    --data '{
-                        "ref": "main",
-                        "inputs": {
-                            "version": "${{ env.PL_VENDOR_VERSION }}"
-                        }
-                    }'
-            - name: Sleep for 1min
-              if: github.event.inputs.environment == 'Production' && env.DOCS_GITHUB_REPO != ''
-              run: sleep 60s
-              shell: bash
-            - name: Rebuild the docs page
-              if: github.event.inputs.environment == 'Production' && env.DOCS_GITHUB_REPO != ''
-              run: |
-                  curl --request POST \
-                    --url https://api.github.com/repos/${{ env.DOCS_GITHUB_REPO }}/actions/workflows/deploy.yml/dispatches \
-                    --header 'Authorization: Basic ${{ secrets.DEVOPS_BASIC_AUTH_TOKEN }}' \
-                    --header 'Content-Type: application/json' \
-                    --data '{
-                        "ref": "main",
-                        "inputs": {}
-                    }'
+                  set -euo pipefail
+                  tag="v$PL_VENDOR_VERSION"
+                  release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq .id)
+                  assets=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" |
+                      jq 'add | map({id, name, size}) | sort_by(.name)')
+                  [[ "$SERVER_DIGEST" =~ ^sha256:[0-9a-f]{64}$ && "$PWA_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+                  jq -n --arg tag "$tag" --arg commit "$GITHUB_SHA" --argjson assets "$assets" \
+                      --arg server "$SERVER_DIGEST" --arg pwa "$PWA_DIGEST" \
+                      '{tag: $tag, commit: $commit, assets: $assets, docker: {server: $server, pwa: $pwa}}' \
+                      > release-candidate.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: release-candidate
+                  path: release-candidate.json
+                  if-no-files-found: error

@@ -1,6 +1,6 @@
 {
     "name": "@padloc/app",
-    "version": "4.3.1",
+    "version": "4.4.0",
     "author": "Martin Kleinschrodt <martin@maklesoft.com>",
     "license": "AGPL-3.0-only",
     "private": true,
@@ -20,8 +20,8 @@
         "npm": "11.20.0"
     },
     "dependencies": {
-        "@padloc/core": "4.3.1",
-        "@padloc/locale": "4.3.1",
+        "@padloc/core": "4.4.0",
+        "@padloc/locale": "4.4.0",
         "@simplewebauthn/browser": "14.0.0",
         "@tiptap/core": "3.32.0",
         "@tiptap/starter-kit": "3.32.0",

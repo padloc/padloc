@@ -1,6 +1,6 @@
 {
     "name": "@padloc/core",
-    "version": "4.3.1",
+    "version": "4.4.0",
     "description": "padloc core module",
     "main": "index.js",
     "author": "Martin Kleinschrodt <martin@maklesoft.com>",
@@ -11,7 +11,7 @@
         "tsconfig.json"
     ],
     "dependencies": {
-        "@padloc/locale": "4.3.1",
+        "@padloc/locale": "4.4.0",
         "typescript": "5.6.3"
     },
     "devDependencies": {

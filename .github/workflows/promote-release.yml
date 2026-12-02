@@ -1,0 +1,100 @@
+name: Promote Release
+
+on:
+    workflow_dispatch:
+        inputs:
+            candidate_run_id:
+                type: string
+                description: "Successful Production Publish Release run ID."
+                required: true
+
+concurrency:
+    group: padloc-release
+    cancel-in-progress: false
+
+jobs:
+    promote:
+        name: Promote a verified release candidate
+        runs-on: ubuntu-latest
+        environment: Production
+        permissions:
+            actions: read
+            contents: write
+        env:
+            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+            DOCS_GITHUB_REPO: ${{ secrets.DOCS_GITHUB_REPO }}
+        steps:
+            - name: Verify the candidate
+              id: candidate
+              run: |
+                  set -euo pipefail
+                  [[ "$CANDIDATE_RUN_ID" =~ ^[0-9]+$ ]]
+                  run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID")
+                  jq -e --arg repo "$GITHUB_REPOSITORY" '
+                      .path == ".github/workflows/publish-release.yml" and
+                      .event == "workflow_dispatch" and .conclusion == "success" and
+                      .head_branch == "main" and
+                      .head_repository.full_name == $repo
+                  ' <<<"$run" >/dev/null
+                  gh run download "$CANDIDATE_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+                      --name release-candidate --dir "$RUNNER_TEMP/candidate"
+                  candidate="$RUNNER_TEMP/candidate/release-candidate.json"
+                  tag=$(jq -er .tag "$candidate")
+                  [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+                  commit=$(jq -er .commit "$candidate")
+                  run_commit=$(jq -er .head_sha <<<"$run")
+                  tagged_commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+                  if [[ "$commit" != "$run_commit" || "$commit" != "$tagged_commit" ]]; then
+                      echo "::error::The release tag does not match the candidate commit."
+                      exit 1
+                  fi
+                  release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag")
+                  jq -e '.draft == false' <<<"$release" >/dev/null
+                  release_id=$(jq -er .id <<<"$release")
+                  assets=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" |
+                      jq 'add | map({id, name, size}) | sort_by(.name)')
+                  if ! jq -e --argjson actual "$assets" '.assets == $actual' "$candidate" >/dev/null; then
+                      echo "::error::Release assets changed after the candidate build."
+                      exit 1
+                  fi
+                  latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+                  if [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$tag" != "$latest" &&
+                      "$(printf '%s\n%s\n' "$latest" "$tag" | sort -V | tail -n 1)" != "$tag" ]]; then
+                      echo "::error::A newer release is already marked latest."
+                      exit 1
+                  fi
+                  server=$(jq -er .docker.server "$candidate")
+                  pwa=$(jq -er .docker.pwa "$candidate")
+                  [[ "$server" =~ ^sha256:[0-9a-f]{64}$ && "$pwa" =~ ^sha256:[0-9a-f]{64}$ ]]
+                  printf 'tag=%s\nversion=%s\nserver=%s\npwa=%s\n' "$tag" "${tag#v}" "$server" "$pwa" >> "$GITHUB_OUTPUT"
+            - name: Log in to Docker Hub
+              uses: docker/login-action@v3
+              with:
+                  username: ${{ secrets.DOCKER_USERNAME }}
+                  password: ${{ secrets.DOCKER_PASSWORD }}
+            - name: Promote the candidate Docker images
+              env:
+                  SERVER_DIGEST: ${{ steps.candidate.outputs.server }}
+                  PWA_DIGEST: ${{ steps.candidate.outputs.pwa }}
+              run: |
+                  set -euo pipefail
+                  docker buildx imagetools create --prefer-index=false --tag padloc/server:latest "padloc/server@$SERVER_DIGEST"
+                  docker buildx imagetools create --prefer-index=false --tag padloc/pwa:latest "padloc/pwa@$PWA_DIGEST"
+            - name: Promote the release
+              env:
+                  RELEASE_TAG: ${{ steps.candidate.outputs.tag }}
+              run: gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest
+            - name: Dispatch the downloads site update
+              if: env.DOCS_GITHUB_REPO != ''
+              env:
+                  DOCS_AUTH: ${{ secrets.DEVOPS_BASIC_AUTH_TOKEN }}
+                  RELEASE_VERSION: ${{ steps.candidate.outputs.version }}
+              run: |
+                  set -euo pipefail
+                  jq -n --arg version "$RELEASE_VERSION" '{ref: "main", inputs: {version: $version}}' |
+                      curl --fail-with-body --silent --show-error \
+                          --url "https://api.github.com/repos/$DOCS_GITHUB_REPO/actions/workflows/update-downloads-urls.yml/dispatches" \
+                          --header "Authorization: Basic $DOCS_AUTH" \
+                          --header "Content-Type: application/json" \
+                          --data-binary @-

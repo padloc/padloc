@@ -14,8 +14,9 @@ and this project adheres to
     update support. ([#789](https://github.com/padloc/padloc/pull/789))
 -   Add Tauri-based iOS and Android builds with biometric key storage, native
     file sharing, QR scanning and a background privacy screen. Deprecate the
-    Cordova package; migration of existing Cordova local data is not included.
-    ([#798](https://github.com/padloc/padloc/pull/798))
+    Cordova package and migrate existing local data on iOS and Android.
+    ([#798](https://github.com/padloc/padloc/pull/798),
+    [#800](https://github.com/padloc/padloc/pull/800))
 -   Migrate browser extensions to Manifest V3, preserving unlock sessions across
     background restarts. ([#785](https://github.com/padloc/padloc/pull/785))
 -   Add Safari extension support on macOS with Safari 16.4 or newer.
