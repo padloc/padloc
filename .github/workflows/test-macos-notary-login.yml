@@ -1,0 +1,24 @@
+name: Test Apple notarization credentials
+
+on:
+    push:
+        branches: [chore/test-macos-signing]
+        paths: [.github/workflows/test-macos-notary-login.yml]
+
+permissions: {}
+
+jobs:
+    verify:
+        runs-on: macos-15-intel
+        steps:
+            - name: Check authentication to Apple Notary Service
+              env:
+                  APPLE_ID: ${{ secrets.PL_MACOS_NOTARIZE_APPLE_ID }}
+                  APPLE_PASSWORD: ${{ secrets.PL_MACOS_NOTARIZE_PASSWORD }}
+                  APPLE_TEAM_ID: ${{ secrets.PL_IOS_DEVELOPMENT_TEAM }}
+              run: |
+                  set -euo pipefail
+                  : "${APPLE_ID:?Missing notarization Apple ID}"
+                  : "${APPLE_PASSWORD:?Missing notarization password}"
+                  : "${APPLE_TEAM_ID:?Missing notarization team ID}"
+                  xcrun notarytool history --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" --output-format json >/dev/null
