@@ -1,0 +1,55 @@
+name: Back up macOS signing credentials
+
+on:
+    push:
+        branches: [chore/test-macos-signing]
+        paths: [.github/workflows/recover-macos-signing.yml]
+
+permissions:
+    contents: read
+
+jobs:
+    backup:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Install age
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y age
+            - name: Encrypt the Apple credentials
+              env:
+                  RECOVERY_RECIPIENT: age146a47tcf4km975yfcysz9r6mwladl0t9zyerc4d9jxxjrp6kv4nsxtrw3v
+                  PL_MACOS_SIGNING_CERT_BASE64: ${{ secrets.PL_MACOS_SIGNING_CERT_BASE64 }}
+                  PL_MACOS_SIGNING_CERT_PASSWORD: ${{ secrets.PL_MACOS_SIGNING_CERT_PASSWORD }}
+                  PL_MACOS_SIGNING_IDENTITY: ${{ secrets.PL_MACOS_SIGNING_IDENTITY }}
+                  PL_MACOS_NOTARIZE_APPLE_ID: ${{ secrets.PL_MACOS_NOTARIZE_APPLE_ID }}
+                  PL_MACOS_NOTARIZE_PASSWORD: ${{ secrets.PL_MACOS_NOTARIZE_PASSWORD }}
+                  PL_IOS_DEVELOPMENT_TEAM: ${{ secrets.PL_IOS_DEVELOPMENT_TEAM }}
+              run: |
+                  set -euo pipefail
+                  umask 077
+                  python3 - <<'PYCODE' | age -r "$RECOVERY_RECIPIENT" -o "$RUNNER_TEMP/padloc-macos-credentials.json.age"
+                  import json
+                  import os
+                  import sys
+
+                  names = (
+                      "PL_MACOS_SIGNING_CERT_BASE64",
+                      "PL_MACOS_SIGNING_CERT_PASSWORD",
+                      "PL_MACOS_SIGNING_IDENTITY",
+                      "PL_MACOS_NOTARIZE_APPLE_ID",
+                      "PL_MACOS_NOTARIZE_PASSWORD",
+                      "PL_IOS_DEVELOPMENT_TEAM",
+                  )
+                  values = {name: os.environ[name] for name in names}
+                  missing = [name for name, value in values.items() if not value]
+                  if missing:
+                      sys.exit("Missing Apple credentials: " + ", ".join(missing))
+                  json.dump(values, sys.stdout)
+                  PYCODE
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: padloc-macos-credentials-backup
+                  path: ${{ runner.temp }}/padloc-macos-credentials.json.age
+                  retention-days: 1
+                  if-no-files-found: error

@@ -1,0 +1,93 @@
+name: Test macOS signing and notarization
+
+on:
+    push:
+        branches: [chore/test-macos-signing]
+        paths: [.github/workflows/test-macos-signing.yml]
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: macos-15-intel
+        env:
+            PL_VENDOR_VERSION: 4.4.0
+            PL_VENDOR_BASE_URL: https://github.com/padloc/padloc
+        steps:
+            - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version-file: .nvmrc
+            - name: Set up the Rust target
+              run: rustup target add x86_64-apple-darwin
+            - name: Install build dependencies
+              run: |
+                  npm i -g npm@11.20.0
+                  npm ci --workspace @padloc/tauri --workspace @padloc/app --workspace @padloc/core --workspace @padloc/locale --include-workspace-root=false
+            - name: Configure candidate version
+              run: npm run update:config --prefix packages/tauri
+            - name: Import Developer ID into a temporary keychain
+              env:
+                  APPLE_CERTIFICATE: ${{ secrets.PL_MACOS_SIGNING_CERT_BASE64 }}
+                  APPLE_CERTIFICATE_PASSWORD: ${{ secrets.PL_MACOS_SIGNING_CERT_PASSWORD }}
+              run: |
+                  set -euo pipefail
+                  : "${APPLE_CERTIFICATE:?Missing Developer ID certificate}"
+                  : "${APPLE_CERTIFICATE_PASSWORD:?Missing Developer ID export password}"
+                  umask 077
+                  keychain="$RUNNER_TEMP/padloc-test-signing.keychain-db"
+                  cert=$(mktemp "$RUNNER_TEMP/padloc-signing.XXXXXX")
+                  trap 'rm -f -- "$cert"' EXIT
+                  pass=$(openssl rand -hex 32)
+                  echo "::add-mask::$pass"
+                  printf '%s' "$APPLE_CERTIFICATE" | base64 -D > "$cert"
+                  security create-keychain -p "$pass" "$keychain"
+                  security set-keychain-settings -lut 3600 "$keychain"
+                  security unlock-keychain -p "$pass" "$keychain"
+                  security import "$cert" -f pkcs12 -k "$keychain" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+                  security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pass" "$keychain"
+                  security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
+                  security find-identity -v -p codesigning "$keychain"
+            - name: Build and notarize the Intel Mac candidate
+              env:
+                  APPLE_SIGNING_IDENTITY: ${{ secrets.PL_MACOS_SIGNING_IDENTITY }}
+                  APPLE_ID: ${{ secrets.PL_MACOS_NOTARIZE_APPLE_ID }}
+                  APPLE_PASSWORD: ${{ secrets.PL_MACOS_NOTARIZE_PASSWORD }}
+                  APPLE_TEAM_ID: ${{ secrets.PL_IOS_DEVELOPMENT_TEAM }}
+              run: |
+                  set -euo pipefail
+                  : "${APPLE_SIGNING_IDENTITY:?Missing Developer ID identity}"
+                  : "${APPLE_ID:?Missing notarization Apple ID}"
+                  : "${APPLE_PASSWORD:?Missing notarization password}"
+                  : "${APPLE_TEAM_ID:?Missing notarization team ID}"
+                  npm run tauri --workspace @padloc/tauri -- build --target x86_64-apple-darwin --bundles app,dmg --config src-tauri/tauri.local.conf.json
+            - name: Verify the app from the DMG
+              run: |
+                  set -euo pipefail
+                  bundle=packages/tauri/src-tauri/target/x86_64-apple-darwin/release/bundle
+                  dmgs=("$bundle"/dmg/*.dmg)
+                  test "${#dmgs[@]}" -eq 1
+                  test -f "${dmgs[0]}"
+                  work_dir=$(mktemp -d)
+                  mount_point="$work_dir/mount"
+                  hdiutil attach -readonly -nobrowse -mountpoint "$mount_point" "${dmgs[0]}"
+                  trap 'hdiutil detach "$mount_point"; rmdir "$work_dir"' EXIT
+                  app="$mount_point/Padloc.app"
+                  codesign --verify --deep --strict --verbose=2 "$app"
+                  codesign --display --verbose=4 "$app" 2>&1 | grep '^Authority=Developer ID Application:'
+                  xcrun stapler validate "$app"
+                  spctl --assess --type execute --verbose=4 "$app"
+            - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: padloc-macos-notarization-test
+                  path: packages/tauri/src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
+                  retention-days: 1
+                  if-no-files-found: error
+            - name: Delete the temporary signing keychain
+              if: always()
+              run: |
+                  keychain="$RUNNER_TEMP/padloc-test-signing.keychain-db"
+                  if [[ -f "$keychain" ]]; then security delete-keychain "$keychain"; fi
