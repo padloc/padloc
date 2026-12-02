@@ -11,11 +11,13 @@ and this project adheres to
 ### New stuff & Improvements
 
 -   Migrate the desktop app to Tauri 2, including native menus and automatic
-    update support. ([#789](https://github.com/padloc/padloc/pull/789))
+    update support, and add a native Apple Silicon build.
+    ([#789](https://github.com/padloc/padloc/pull/789))
 -   Add Tauri-based iOS and Android builds with biometric key storage, native
     file sharing, QR scanning and a background privacy screen. Deprecate the
-    Cordova package; migration of existing Cordova local data is not included.
-    ([#798](https://github.com/padloc/padloc/pull/798))
+    Cordova package and migrate existing local data on iOS and Android.
+    ([#798](https://github.com/padloc/padloc/pull/798),
+    [#800](https://github.com/padloc/padloc/pull/800))
 -   Migrate browser extensions to Manifest V3, preserving unlock sessions across
     background restarts. ([#785](https://github.com/padloc/padloc/pull/785))
 -   Add Safari extension support on macOS with Safari 16.4 or newer.
@@ -23,15 +25,51 @@ and this project adheres to
 -   Add biometric unlock to Chromium, Firefox 150+ and Safari extensions,
     including Touch ID support for Safari on macOS.
     ([#801](https://github.com/padloc/padloc/pull/801))
+-   Introduce a new Padloc icon set across the app.
+    ([#811](https://github.com/padloc/padloc/pull/811))
+-   Add guidance when an organization has no groups, vaults, or pending invites.
 -   Update German and Russian translations.
     ([#728](https://github.com/padloc/padloc/pull/728),
     [#730](https://github.com/padloc/padloc/pull/730))
+
+### Bug fixes
+
+-   Preserve vault changes when locking the app, saving concurrently, or running
+    a security audit while edits sync from another device.
+    ([#815](https://github.com/padloc/padloc/pull/815),
+    [#821](https://github.com/padloc/padloc/pull/821))
+-   Include attachments in encrypted vault backups.
+    ([#818](https://github.com/padloc/padloc/pull/818))
+-   Preserve one-time password fields when importing Bitwarden exports,
+    including entries stored as bare TOTP secrets.
+    ([#812](https://github.com/padloc/padloc/pull/812))
+-   Fix intermittent sign-in failures when an SRP session key is shorter than
+    expected. ([#822](https://github.com/padloc/padloc/pull/822))
 
 ### Security fixes
 
 -   Restrict access to SCIM credentials to non-suspended organization owners and
     admins. After upgrading, rotate existing SCIM tokens by disabling and
     re-enabling SCIM, then update the identity provider with the new token.
+    ([#824](https://github.com/padloc/padloc/pull/824))
+-   Enforce vault ownership when deleting an organization so it can only delete
+    its own vaults. ([#825](https://github.com/padloc/padloc/pull/825))
+
+### Self-hosting
+
+-   Add optional automatic DB-IP City Lite database updates for geolocation in
+    login notifications and session details. See the
+    [server configuration guide](packages/server/README.md#ip-geolocation).
+    ([#813](https://github.com/padloc/padloc/pull/813))
+-   Separate the community server and enterprise components. Deployments using
+    SCIM, directory synchronization, or other enterprise services should use the
+    [enterprise server](enterprise/packages/server/README.md).
+    ([#814](https://github.com/padloc/padloc/pull/814))
+
+### Development & Build
+
+-   Separate release candidate builds from promotion to `latest` on GitHub and
+    Docker Hub. Automatic Docker builds from `main` publish to `edge`.
 
 ## 4.3.1
 

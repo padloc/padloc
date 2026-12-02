@@ -1,4 +1,4 @@
-name: Update Dockerhub
+name: Update Docker Hub edge images
 
 on:
     workflow_dispatch:
@@ -32,12 +32,12 @@ jobs:
               uses: docker/build-push-action@v3
               with:
                   push: true
-                  tags: padloc/server:latest
+                  tags: padloc/server:edge
                   file: Dockerfile-server
 
             - name: Build and push Docker image (pwa)
               uses: docker/build-push-action@v3
               with:
                   push: true
-                  tags: padloc/pwa:latest
+                  tags: padloc/pwa:edge
                   file: Dockerfile-pwa

@@ -1,6 +1,6 @@
 [package]
 name = "padloc"
-version = "4.3.1"
+version = "4.4.0"
 description = "Padloc"
 authors = [ "Martin Kleinschrodt <martin@maklesoft.com>" ]
 license = "AGPL-3.0-only"

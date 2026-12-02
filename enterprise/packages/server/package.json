@@ -1,6 +1,6 @@
 {
     "name": "@padloc/server-enterprise",
-    "version": "4.3.1",
+    "version": "4.4.0",
     "private": true,
     "description": "Padloc enterprise server composition",
     "license": "SEE LICENSE IN ../../../LICENSE-ENTERPRISE.txt",
@@ -14,8 +14,8 @@
         "npm": "11.20.0"
     },
     "dependencies": {
-        "@padloc/core": "4.3.1",
-        "@padloc/server": "4.3.1",
+        "@padloc/core": "4.4.0",
+        "@padloc/server": "4.4.0",
         "stripe": "8.212.0",
         "@types/stripe": "8.0.416"
     },

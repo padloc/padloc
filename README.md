@@ -164,16 +164,18 @@ rejected.
 
 ### Deployment / Publishing
 
-Padloc has a lot of different components that all need to be
-built/released/published in different ways. To manage this complexitiy, we have
-compiled all deployment steps for all components in a single Github Workflow. To
-release a new version, simply:
+Run
+[Publish Release](https://github.com/padloc/padloc/actions/workflows/publish-release.yml)
+on `main` with the `Production` environment, the version in `package.json`, and
+the browser extension build number. This creates a GitHub prerelease and
+publishes versioned Docker images. Electron artifacts are opt-in.
 
-Run the
-[Publish Release](https://github.com/padloc/padloc/actions?workflow=Publish+Release)
-action for the desired commit, specifying the environment, `vendor_version`, and
-build number. The workflow uses that version for the release tag and app
-artifacts.
+After verifying the candidate, run
+[Promote Release](https://github.com/padloc/padloc/actions/workflows/promote-release.yml)
+with the successful candidate run ID. Promotion verifies the tag and release
+assets, promotes the Docker images and GitHub release to `latest`, and
+dispatches the downloads site update. Automatic Docker builds from `main`
+publish to `edge`. Hosted PWA deployment and store submissions run separately.
 
 ## Licensing
 
