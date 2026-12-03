@@ -24,6 +24,7 @@ jobs:
               with:
                   distribution: temurin
                   java-version: "21"
+            - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
             - name: Install build dependencies
               run: |
                   sdkmanager 'platforms;android-37' 'build-tools;37.0.0' 'ndk;28.2.13676358'
@@ -32,11 +33,11 @@ jobs:
             - name: Build universal APK
               working-directory: packages/tauri
               env:
-                  NDK_HOME: /usr/local/lib/android/sdk/ndk/28.2.13676358
                   PL_SERVER_URL: https://api.padloc.app
                   PL_VENDOR_VERSION: 4.4.0
                   RELEASE_BUILD: "0"
               run: |
+                  export NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
                   npm run android:init -- --ci
                   sh scripts/android.sh build --apk --ci
             - name: Sign and validate the APK
