@@ -1,0 +1,71 @@
+name: Build v4.4.0 Android APK
+
+on:
+    push:
+        branches: [chore/v4.4.0-android-apk]
+        paths: [.github/workflows/build-v440-android.yml]
+
+permissions:
+    contents: read
+
+jobs:
+    apk:
+        runs-on: ubuntu-latest
+        timeout-minutes: 50
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  ref: b1390aff5623af609d72fc682e56a12b618ff0fa
+                  persist-credentials: false
+            - uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+            - uses: actions/setup-java@v4
+              with:
+                  distribution: temurin
+                  java-version: "21"
+            - name: Install build dependencies
+              run: |
+                  sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+                  rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+                  npm ci --workspace @padloc/tauri --workspace @padloc/app --workspace @padloc/core --workspace @padloc/locale --include-workspace-root=false
+            - name: Build universal APK
+              working-directory: packages/tauri
+              env:
+                  NDK_HOME: /usr/local/lib/android/sdk/ndk/28.2.13676358
+                  PL_SERVER_URL: https://api.padloc.app
+                  PL_VENDOR_VERSION: 4.4.0
+                  RELEASE_BUILD: "0"
+              run: |
+                  npm run android:init -- --ci
+                  sh scripts/android.sh build --apk --ci
+            - name: Sign and validate the APK
+              env:
+                  ANDROID_KEYSTORE: ${{ secrets.PL_ANDROID_UPLOAD_KEY_BASE64 }}
+                  ANDROID_KEY_ALIAS: ${{ secrets.PL_ANDROID_KEYSTORE_ALIAS }}
+                  ANDROID_KEY_PASSWORD: ${{ secrets.PL_ANDROID_STORE_PASSWORD }}
+              run: |
+                  set -euo pipefail
+                  : "${ANDROID_KEYSTORE:?missing Android keystore}" "${ANDROID_KEY_ALIAS:?missing Android alias}" "${ANDROID_KEY_PASSWORD:?missing Android password}"
+                  umask 077
+                  keystore=$(mktemp)
+                  trap 'rm -f "$keystore"' EXIT
+                  printf '%s' "$ANDROID_KEYSTORE" | base64 --decode > "$keystore"
+                  unset ANDROID_KEYSTORE
+                  tools="$ANDROID_HOME/build-tools/36.0.0"
+                  unsigned=packages/tauri/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk
+                  mkdir -p dist-android
+                  apk=dist-android/padloc_4.4.0_android.apk
+                  "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+                      --ks-pass env:ANDROID_KEY_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --out "$apk" "$unsigned"
+                  "$tools/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/apk-cert.txt"
+                  grep -F 'certificate SHA-256 digest: 430dee61701f057e682251090987203a8f2e0ca53f79284ea97697a641b8d92f' "$RUNNER_TEMP/apk-cert.txt"
+                  "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/apk-badging.txt"
+                  grep -F "package: name='app.padloc' versionCode='4040000' versionName='4.4.0'" "$RUNNER_TEMP/apk-badging.txt"
+                  cd dist-android
+                  sha256sum padloc_4.4.0_android.apk > sha256sum-apk.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: padloc-v4.4.0-android
+                  path: dist-android
+                  if-no-files-found: error
