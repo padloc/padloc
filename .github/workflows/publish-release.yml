@@ -466,6 +466,83 @@ jobs:
                   prerelease: true
                   overwrite: true
 
+    release_android:
+        name: Release Android APK
+        if: inputs.environment == 'Production'
+        needs: create_release_tag
+        environment: Production
+        permissions:
+            contents: write
+        env:
+            PL_VENDOR_VERSION: ${{ inputs.vendor_version }}
+            RELEASE_BUILD: ${{ inputs.build }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 50
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+            - uses: actions/setup-java@v4
+              with:
+                  distribution: temurin
+                  java-version: "21"
+            - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+            - name: Install build dependencies
+              run: |
+                  sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;28.2.13676358'
+                  rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+                  npm ci --workspace @padloc/tauri --workspace @padloc/app --workspace @padloc/core --workspace @padloc/locale --include-workspace-root=false
+            - name: Build universal APK
+              working-directory: packages/tauri
+              env:
+                  PL_SERVER_URL: ${{ secrets.PL_SERVER_URL }}
+                  PL_BUILD_ENV: ${{ secrets.PL_BUILD_ENV }}
+              run: |
+                  if [[ "$PL_SERVER_URL" != https://?* ]]; then
+                      echo "::error::Set PL_SERVER_URL to the production HTTPS endpoint."
+                      exit 1
+                  fi
+                  export NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+                  npm run android:init -- --ci
+                  sh scripts/android.sh build --apk --ci
+            - name: Sign and validate the APK
+              env:
+                  ANDROID_KEYSTORE: ${{ secrets.PL_ANDROID_UPLOAD_KEY_BASE64 }}
+                  ANDROID_KEY_ALIAS: ${{ secrets.PL_ANDROID_KEYSTORE_ALIAS }}
+                  ANDROID_KEY_PASSWORD: ${{ secrets.PL_ANDROID_STORE_PASSWORD }}
+              run: |
+                  set -euo pipefail
+                  : "${ANDROID_KEYSTORE:?missing Android keystore}" "${ANDROID_KEY_ALIAS:?missing Android alias}" "${ANDROID_KEY_PASSWORD:?missing Android password}"
+                  umask 077
+                  keystore=$(mktemp)
+                  trap 'rm -f "$keystore"' EXIT
+                  printf '%s' "$ANDROID_KEYSTORE" | base64 --decode > "$keystore"
+                  unset ANDROID_KEYSTORE
+                  tools="$ANDROID_HOME/build-tools/37.0.0"
+                  unsigned=packages/tauri/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk
+                  output="$RUNNER_TEMP/android-release"
+                  mkdir -p "$output"
+                  apk="padloc_${PL_VENDOR_VERSION}_android.apk"
+                  "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+                      --ks-pass env:ANDROID_KEY_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --out "$output/$apk" "$unsigned"
+                  cd "$output"
+                  "$tools/zipalign" -c -P 16 4 "$apk"
+                  "$tools/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/apk-cert.txt"
+                  grep -F 'certificate SHA-256 digest: 430dee61701f057e682251090987203a8f2e0ca53f79284ea97697a641b8d92f' "$RUNNER_TEMP/apk-cert.txt"
+                  "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/apk-badging.txt"
+                  grep '^package: name=' "$RUNNER_TEMP/apk-badging.txt" | grep -F "name='app.padloc'" | grep -F "versionName='$PL_VENDOR_VERSION'"
+                  grep -Fx "native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'" "$RUNNER_TEMP/apk-badging.txt"
+                  sha256sum "$apk" > sha256sum-apk.txt
+            - name: Upload signed APK and checksum
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  output="$RUNNER_TEMP/android-release"
+                  gh release upload "v$PL_VENDOR_VERSION" "$output/padloc_${PL_VENDOR_VERSION}_android.apk" "$output/sha256sum-apk.txt" --clobber
+
     # Deprecated: mobile releases use Tauri; retain the Cordova job for reference.
     # release_cordova:
     #     name: "Release Cordova apps"
@@ -738,12 +815,21 @@ jobs:
         if: >-
             ${{ !cancelled() && inputs.environment == 'Production' &&
                 needs.publish_tauri.result == 'success' &&
+                needs.release_android.result == 'success' &&
                 needs.release_web_extension.result == 'success' &&
                 needs.release_web_checksums.result == 'success' &&
                 needs.update_dockerhub.result == 'success' &&
                 (needs.release_electron.result == 'success' ||
                  (!inputs.include_electron && needs.release_electron.result == 'skipped')) }}
-        needs: [publish_tauri, release_web_extension, release_web_checksums, update_dockerhub, release_electron]
+        needs:
+            [
+                publish_tauri,
+                release_android,
+                release_web_extension,
+                release_web_checksums,
+                update_dockerhub,
+                release_electron,
+            ]
         permissions:
             contents: read
         runs-on: ubuntu-latest
