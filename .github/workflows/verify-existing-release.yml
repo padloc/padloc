@@ -1,0 +1,55 @@
+name: Verify Existing Release
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: "Existing production prerelease tag."
+                required: true
+                type: string
+            commit:
+                description: "Expected full commit SHA for the release tag."
+                required: true
+                type: string
+            assets_sha256:
+                description: "SHA-256 of the reviewed, sorted release asset inventory."
+                required: true
+                type: string
+            server_digest:
+                description: "Expected versioned padloc/server image digest."
+                required: true
+                type: string
+            pwa_digest:
+                description: "Expected versioned padloc/pwa image digest."
+                required: true
+                type: string
+
+concurrency:
+    group: padloc-release
+    cancel-in-progress: false
+
+jobs:
+    verify:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        environment: Production
+        permissions:
+            contents: read
+        env:
+            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            RELEASE_TAG: ${{ inputs.tag }}
+            RELEASE_COMMIT: ${{ inputs.commit }}
+            ASSETS_SHA256: ${{ inputs.assets_sha256 }}
+            SERVER_DIGEST: ${{ inputs.server_digest }}
+            PWA_DIGEST: ${{ inputs.pwa_digest }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - name: Verify the prerelease and record the candidate
+              run: bash scripts/verify-existing-release.sh
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: release-candidate
+                  path: release-candidate.json
+                  if-no-files-found: error

@@ -5,7 +5,7 @@ on:
         inputs:
             candidate_run_id:
                 type: string
-                description: "Successful Production Publish Release run ID."
+                description: "Successful Production Publish Release or Verify Existing Release run ID."
                 required: true
 
 concurrency:
@@ -32,7 +32,8 @@ jobs:
                   [[ "$CANDIDATE_RUN_ID" =~ ^[0-9]+$ ]]
                   run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID")
                   jq -e --arg repo "$GITHUB_REPOSITORY" '
-                      .path == ".github/workflows/publish-release.yml" and
+                      (.path == ".github/workflows/publish-release.yml" or
+                       .path == ".github/workflows/verify-existing-release.yml") and
                       .event == "workflow_dispatch" and .conclusion == "success" and
                       .head_branch == "main" and
                       .head_repository.full_name == $repo
@@ -45,7 +46,9 @@ jobs:
                   commit=$(jq -er .commit "$candidate")
                   run_commit=$(jq -er .head_sha <<<"$run")
                   tagged_commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
-                  if [[ "$commit" != "$run_commit" || "$commit" != "$tagged_commit" ]]; then
+                  workflow=$(jq -er .path <<<"$run")
+                  if [[ "$commit" != "$tagged_commit" ||
+                      ( "$workflow" == ".github/workflows/publish-release.yml" && "$commit" != "$run_commit" ) ]]; then
                       echo "::error::The release tag does not match the candidate commit."
                       exit 1
                   fi
@@ -53,7 +56,14 @@ jobs:
                   jq -e '.draft == false' <<<"$release" >/dev/null
                   release_id=$(jq -er .id <<<"$release")
                   assets=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" |
-                      jq 'add | map({id, name, size}) | sort_by(.name)')
+                      jq --arg workflow "$workflow" '
+                          add | map(
+                              if $workflow == ".github/workflows/verify-existing-release.yml"
+                              then {id, name, size, digest}
+                              else {id, name, size}
+                              end
+                          ) | sort_by(.name)
+                      ')
                   if ! jq -e --argjson actual "$assets" '.assets == $actual' "$candidate" >/dev/null; then
                       echo "::error::Release assets changed after the candidate build."
                       exit 1
