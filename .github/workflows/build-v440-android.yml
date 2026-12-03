@@ -26,7 +26,7 @@ jobs:
                   java-version: "21"
             - name: Install build dependencies
               run: |
-                  sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+                  sdkmanager 'platforms;android-37' 'build-tools;37.0.0' 'ndk;28.2.13676358'
                   rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
                   npm ci --workspace @padloc/tauri --workspace @padloc/app --workspace @padloc/core --workspace @padloc/locale --include-workspace-root=false
             - name: Build universal APK
@@ -52,7 +52,7 @@ jobs:
                   trap 'rm -f "$keystore"' EXIT
                   printf '%s' "$ANDROID_KEYSTORE" | base64 --decode > "$keystore"
                   unset ANDROID_KEYSTORE
-                  tools="$ANDROID_HOME/build-tools/36.0.0"
+                  tools="$ANDROID_HOME/build-tools/37.0.0"
                   unsigned=packages/tauri/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk
                   mkdir -p dist-android
                   apk=dist-android/padloc_4.4.0_android.apk
