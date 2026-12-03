@@ -27,7 +27,7 @@ jobs:
             - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
             - name: Install build dependencies
               run: |
-                  sdkmanager 'platforms;android-37' 'build-tools;37.0.0' 'ndk;28.2.13676358'
+                  sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;28.2.13676358'
                   rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
                   npm ci --workspace @padloc/tauri --workspace @padloc/app --workspace @padloc/core --workspace @padloc/locale --include-workspace-root=false
             - name: Build universal APK
