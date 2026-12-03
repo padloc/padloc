@@ -27,7 +27,7 @@ async function main() {
         size = width + 2 * padding;
     const { icon_background: background } = JSON.parse(fs.readFileSync(path.join(assets, "manifest.json"), "utf8"));
     if (!background) throw new Error("Missing icon_background in the assets manifest.");
-    const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "padloc-ios-icons-"));
+    const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "padloc-icons-"));
     try {
         await run(["icon", source, "--output", output]);
         const padded = path.join(temporary, "ios.svg");
@@ -49,6 +49,29 @@ async function main() {
         // of --output; keep those actual build inputs in sync as well.
         const catalog = path.resolve(__dirname, "../src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset");
         if (fs.existsSync(catalog)) fs.cpSync(path.join(generated, "ios"), catalog, { recursive: true });
+
+        if (process.env.TAURI_ENV_PLATFORM === "android") {
+            const androidManifest = path.join(temporary, "android.json");
+            const foreground = path.join(temporary, "android-foreground.svg");
+            // Center the logo within the 66dp safe zone on the 108dp adaptive canvas.
+            fs.writeFileSync(
+                foreground,
+                `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="108" height="108" viewBox="0 0 108 108"><image x="25" y="25" width="58" height="58" xlink:href="data:image/png;base64,${png.toString(
+                    "base64"
+                )}"/></svg>`
+            );
+            fs.writeFileSync(
+                androidManifest,
+                JSON.stringify({
+                    default: path.basename(padded),
+                    bg_color: background,
+                    android_fg: path.basename(foreground),
+                })
+            );
+            await run(["icon", androidManifest, "--output", generated]);
+            const resources = path.resolve(__dirname, "../src-tauri/gen/android/app/src/main/res");
+            if (fs.existsSync(resources)) fs.cpSync(path.join(generated, "android"), resources, { recursive: true });
+        }
     } finally {
         fs.rmSync(temporary, { recursive: true, force: true });
     }

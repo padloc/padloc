@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
+import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
@@ -17,11 +18,11 @@ class MainActivity : TauriActivity() {
     // Insets change with rotation and the user's navigation mode.
     val content = findViewById<View>(android.R.id.content)
     ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
-      val safe = insets.getInsets(
-        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
-      )
+      val handled = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+      val safe = insets.getInsets(handled)
       view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
-      insets
+      // Forward keyboard insets while preventing the WebView from adding system padding again.
+      WindowInsetsCompat.Builder(insets).setInsets(handled, Insets.NONE).build()
     }
     ViewCompat.requestApplyInsets(content)
   }
