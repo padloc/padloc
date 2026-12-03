@@ -1,6 +1,7 @@
 import { Platform, StubBiometricKeyStore } from "@padloc/core/src/platform";
 import { WebPlatform } from "@padloc/app/src/lib/platform";
-import { AuthType } from "@padloc/core/src/auth";
+import { AuthPurpose, AuthType } from "@padloc/core/src/auth";
+import { Err, ErrorCode } from "@padloc/core/src/error";
 import { PublicKeyAuthClient } from "@padloc/core/src/auth/public-key";
 import { StartRegisterAuthenticatorResponse, StartAuthRequestResponse } from "@padloc/core/src/api";
 import { NativeBiometricKeyStore } from "./biometric";
@@ -48,6 +49,7 @@ export class TauriPlatform extends WebPlatform implements Platform {
     }
 
     biometricKeyStore = isMobile ? new NativeBiometricKeyStore() : new StubBiometricKeyStore();
+    legacyBiometricAuthenticatorId?: string;
     private _publicKeyAuthClient = new PublicKeyAuthClient(this.biometricKeyStore);
     readonly platformAuthType = isMobile ? AuthType.PublicKey : AuthType.WebAuthnPlatform;
 
@@ -66,6 +68,16 @@ export class TauriPlatform extends WebPlatform implements Platform {
     }
 
     protected async _prepareCompleteAuthRequest(res: StartAuthRequestResponse) {
+        // Cordova's protected secret is stored by a different native plugin.
+        if (
+            isMobile &&
+            res.type === AuthType.PublicKey &&
+            res.purpose === AuthPurpose.AccessKeyStore &&
+            res.authenticatorId &&
+            res.authenticatorId === this.legacyBiometricAuthenticatorId
+        ) {
+            throw new Err(ErrorCode.NOT_FOUND);
+        }
         return isMobile && res.type === AuthType.PublicKey
             ? this._publicKeyAuthClient.prepareAuthentication(res.data)
             : super._prepareCompleteAuthRequest(res);

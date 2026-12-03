@@ -8,6 +8,7 @@ export type Marker = {
     status: "migrated" | "absent";
     digest: string;
     count: number;
+    legacyBiometricAuthenticatorId?: string;
 };
 
 export function canonical(value: unknown): string {
@@ -79,7 +80,11 @@ export function validMarker(value: unknown, origins: readonly LegacyOrigin[]): v
         /^[a-f0-9]{64}$/.test(m.digest) &&
         Number.isInteger(m.count) &&
         m.count >= 0 &&
-        m.count <= 1000
+        m.count <= 1000 &&
+        (m.legacyBiometricAuthenticatorId === undefined ||
+            (m.status === "migrated" &&
+                typeof m.legacyBiometricAuthenticatorId === "string" &&
+                m.legacyBiometricAuthenticatorId.length > 0))
     );
 }
 
@@ -87,7 +92,7 @@ export async function migrateStorage(deps: {
     origins: readonly LegacyOrigin[];
     marker(): Promise<unknown>;
     readLegacy(): Promise<unknown>;
-    validateState(raw: unknown): void;
+    validateState(raw: unknown): string | undefined;
     digest(value: string): Promise<string>;
     commit(entries: Entry[], marker: Marker): Promise<void>;
 }): Promise<"already-complete" | "migrated" | "absent"> {
@@ -102,6 +107,7 @@ export async function migrateStorage(deps: {
     if (!deps.origins.includes(origin)) throw new Error("Invalid legacy storage origin.");
     const entries: Entry[] = [];
     const keys = new Set<string>();
+    let legacyBiometricAuthenticatorId: string | undefined;
     if (source.status === "found") {
         if (
             !Array.isArray(source.entries) ||
@@ -130,7 +136,7 @@ export async function migrateStorage(deps: {
                 const bytes = Uint8Array.from(value);
                 decoded = type === "u8" ? bytes : bytes.buffer;
             } else throw new Error("Unsupported legacy record value.");
-            if (key === STATE_KEY) deps.validateState(decoded);
+            if (key === STATE_KEY) legacyBiometricAuthenticatorId = deps.validateState(decoded);
             entries.push([key, decoded]);
         }
         // An empty database or auxiliary records alone must not masquerade as
@@ -144,6 +150,7 @@ export async function migrateStorage(deps: {
         status,
         digest: await deps.digest(canonical(entries)),
         count: entries.length,
+        ...(legacyBiometricAuthenticatorId ? { legacyBiometricAuthenticatorId } : {}),
     };
     await deps.commit(entries, marker);
     return status;

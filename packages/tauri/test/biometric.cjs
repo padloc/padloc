@@ -78,6 +78,7 @@ function load(file, dependencies, platform = "ios") {
     await assert.rejects(store.getKey(""), (e) => e.code === codes.INVALID_RESPONSE);
 
     const AuthType = { Email: "email", Totp: "totp", PublicKey: "public-key", WebAuthnPlatform: "webauthn" };
+    const AuthPurpose = { AccessKeyStore: "access-key-store", Login: "login" };
     class StubBiometricKeyStore {
         async isSupported() {
             return false;
@@ -111,7 +112,8 @@ function load(file, dependencies, platform = "ios") {
     const dependencies = {
         "@padloc/core/src/platform": { StubBiometricKeyStore },
         "@padloc/app/src/lib/platform": { WebPlatform },
-        "@padloc/core/src/auth": { AuthType },
+        "@padloc/core/src/auth": { AuthPurpose, AuthType },
+        "@padloc/core/src/error": { Err, ErrorCode: codes },
         "@padloc/core/src/auth/public-key": { PublicKeyAuthClient },
         "./biometric": { NativeBiometricKeyStore },
         "./files": { shareFile: async () => {} },
@@ -134,6 +136,24 @@ function load(file, dependencies, platform = "ios") {
         "web-auth",
         3,
     ]);
+    ios.legacyBiometricAuthenticatorId = "cordova-authenticator";
+    const migratedUnlock = {
+        type: AuthType.PublicKey,
+        purpose: AuthPurpose.AccessKeyStore,
+        authenticatorId: "cordova-authenticator",
+        data: 4,
+    };
+    await assert.rejects(ios._prepareCompleteAuthRequest(migratedUnlock), (error) => error.code === codes.NOT_FOUND);
+    assert.deepEqual(
+        Array.from(
+            await ios._prepareCompleteAuthRequest({ ...migratedUnlock, authenticatorId: "tauri-authenticator" })
+        ),
+        ["public-auth", 4]
+    );
+    assert.deepEqual(
+        Array.from(await ios._prepareCompleteAuthRequest({ ...migratedUnlock, purpose: AuthPurpose.Login })),
+        ["public-auth", 4]
+    );
     const android = new (load("platform.ts", dependencies, "android").TauriPlatform)();
     assert.equal(android.platformAuthType, AuthType.PublicKey);
     assert.ok(android.biometricKeyStore instanceof NativeBiometricKeyStore);
