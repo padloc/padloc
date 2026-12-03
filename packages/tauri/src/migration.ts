@@ -74,7 +74,7 @@ export function commitMigration(db: IDBDatabase, entries: Entry[], marker: Marke
     });
 }
 
-export async function migrateCordovaStorage(): Promise<void> {
+export async function migrateCordovaStorage(): Promise<Marker> {
     await localforage.ready();
     if (localforage.driver() !== localforage.INDEXEDDB) throw new Error("Unsupported destination storage driver.");
     const db = await openDatabase();
@@ -96,7 +96,8 @@ export async function migrateCordovaStorage(): Promise<void> {
                     throw new Error("Invalid legacy app state.");
                 // Schema upgrades performed by fromRaw must not alter the raw
                 // record we copy and verify. This clone is validation-only.
-                new AppState().fromRaw(JSON.parse(JSON.stringify(raw)));
+                const state = new AppState().fromRaw(JSON.parse(JSON.stringify(raw)));
+                return state.rememberedMasterKey?.authenticatorId;
             },
             async digest(value) {
                 const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -104,6 +105,7 @@ export async function migrateCordovaStorage(): Promise<void> {
             },
             commit: (entries, marker) => commitMigration(db, entries, marker),
         });
+        return (await localforage.getItem(MIGRATION_KEY)) as Marker;
     } finally {
         db.close();
     }

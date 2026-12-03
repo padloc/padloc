@@ -89,7 +89,13 @@ class DB {
     }
 }
 const digest = async (text) => crypto.createHash("sha256").update(text).digest("hex");
-const raw = { id: "app-state", kind: "appstate", settings: { theme: "dark" }, vaults: [] };
+const raw = {
+    id: "app-state",
+    kind: "appstate",
+    settings: { theme: "dark" },
+    vaults: [],
+    rememberedMasterKey: { authenticatorId: "cordova-authenticator" },
+};
 const source = {
     status: "found",
     entries: [
@@ -106,7 +112,10 @@ function deps(db, input = source, origins = ["ionic://localhost"]) {
         origins,
         marker: async () => db.data.get(state.MIGRATION_KEY),
         readLegacy: async () => structuredClone(input),
-        validateState: (s) => assert.equal(s.id, "app-state"),
+        validateState: (s) => {
+            assert.equal(s.id, "app-state");
+            return s.rememberedMasterKey?.authenticatorId;
+        },
         digest,
         commit: (e, m) => commitMigration(db, e, m),
     };
@@ -118,6 +127,7 @@ function deps(db, input = source, origins = ["ionic://localhost"]) {
     assert.deepEqual(db.data.get(state.STATE_KEY), raw);
     assert.deepEqual([...db.data.get("binary")], [0, 255, 128, 42]);
     assert.ok(state.validMarker(db.data.get(state.MIGRATION_KEY), ["ionic://localhost"]));
+    assert.equal(db.data.get(state.MIGRATION_KEY).legacyBiometricAuthenticatorId, "cordova-authenticator");
     assert.equal(JSON.stringify(source), untouched);
     const again = deps(db);
     again.readLegacy = async () => {

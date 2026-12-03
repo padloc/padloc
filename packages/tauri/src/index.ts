@@ -16,13 +16,15 @@ function createApp() {
 }
 
 (async () => {
-    setPlatform(new TauriPlatform());
+    const platform = new TauriPlatform();
+    setPlatform(platform);
     initializeExternalLinks();
 
     if (process.env.PL_PLATFORM === "ios" || process.env.PL_PLATFORM === "android") {
         try {
             const { migrateCordovaStorage } = await import("./migration");
-            await migrateCordovaStorage();
+            const marker = await migrateCordovaStorage();
+            platform.legacyBiometricAuthenticatorId = marker.legacyBiometricAuthenticatorId;
         } catch {
             // Do not initialize App: its normal load path can persist a blank
             // state after a storage error. Preserve both origins for recovery.
