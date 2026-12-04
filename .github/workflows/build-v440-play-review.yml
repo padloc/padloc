@@ -1,0 +1,68 @@
+name: Build v4.4.0 Play review bundle
+
+on:
+    push:
+        branches: [chore/v4.4.0-play-review]
+        paths: [.github/workflows/build-v440-play-review.yml]
+
+permissions:
+    contents: read
+
+jobs:
+    apk:
+        runs-on: ubuntu-latest
+        timeout-minutes: 50
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  ref: 258bf4f0fb1d92dcdade5792b45dece84be57071
+                  persist-credentials: false
+            - uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+            - uses: actions/setup-java@v4
+              with:
+                  distribution: temurin
+                  java-version: "21"
+            - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+            - name: Install build dependencies
+              run: |
+                  sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;28.2.13676358'
+                  rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+                  npm ci --workspace @padloc/tauri --workspace @padloc/app --workspace @padloc/core --workspace @padloc/locale --include-workspace-root=false
+            - name: Build Android App Bundle
+              working-directory: packages/tauri
+              env:
+                  PL_SERVER_URL: https://web.padloc.app/server
+                  PL_VENDOR_VERSION: 4.4.0
+                  RELEASE_BUILD: "2"
+              run: |
+                  export NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+                  npm run android:init -- --ci
+                  sh scripts/android.sh build --aab --ci
+            - name: Sign the Play bundle
+              env:
+                  ANDROID_KEYSTORE: ${{ secrets.PL_ANDROID_UPLOAD_KEY_BASE64 }}
+                  ANDROID_KEY_ALIAS: ${{ secrets.PL_ANDROID_KEYSTORE_ALIAS }}
+                  ANDROID_KEY_PASSWORD: ${{ secrets.PL_ANDROID_STORE_PASSWORD }}
+              run: |
+                  set -euo pipefail
+                  : "${ANDROID_KEYSTORE:?missing Android keystore}" "${ANDROID_KEY_ALIAS:?missing Android alias}" "${ANDROID_KEY_PASSWORD:?missing Android password}"
+                  umask 077
+                  keystore=$(mktemp)
+                  trap 'rm -f "$keystore"' EXIT
+                  printf '%s' "$ANDROID_KEYSTORE" | base64 --decode > "$keystore"
+                  unset ANDROID_KEYSTORE
+                  unsigned=$(find packages/tauri/src-tauri/gen/android/app/build/outputs/bundle -type f -name '*.aab')
+                  test -f "$unsigned"
+                  mkdir -p dist-android
+                  bundle=dist-android/padloc_4.4.0_4040002_play.aab
+                  jarsigner -keystore "$keystore" -storepass:env ANDROID_KEY_PASSWORD -keypass:env ANDROID_KEY_PASSWORD -signedjar "$bundle" "$unsigned" "$ANDROID_KEY_ALIAS"
+                  jarsigner -verify "$bundle"
+                  keytool -printcert -jarfile "$bundle" > "$RUNNER_TEMP/bundle-cert.txt"
+                  grep -F '43:0D:EE:61:70:1F:05:7E:68:22:51:09:09:87:20:3A:8F:2E:0C:A5:3F:79:28:4E:A9:76:97:A6:41:B8:D9:2F' "$RUNNER_TEMP/bundle-cert.txt"
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: padloc-v4.4.0-play
+                  path: dist-android
+                  if-no-files-found: error
