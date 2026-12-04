@@ -29,7 +29,7 @@
         "@types/pg": "8.6.1",
         "ansi-colors": "4.1.1",
         "date-fns": "2.22.1",
-        "dompurify": "3.4.17",
+        "dompurify": "3.5.0",
         "dotenv": "16.0.0",
         "fs-extra": "10.0.0",
         "jsdom": "19.0.0",
