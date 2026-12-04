@@ -255,9 +255,9 @@ body.theme-dark {
     --color-shade-6: rgba(255, 255, 255, 0.3);
 }
 
-/* Arabic: Nunito has no Arabic glyphs, so use system Arabic fonts first. No letter-spacing (it breaks joining). */
+/* Arabic: Nunito has no Arabic glyphs, so use the bundled Noto Sans Arabic first, then system Arabic fonts. No letter-spacing (it breaks joining). */
 :lang(ar) body {
-    --font-family: system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic";
+    --font-family: "Noto Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
     --letter-spacing: 0;
     line-height: 1.7;
 }
