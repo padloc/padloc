@@ -5,7 +5,7 @@ services:
         env_file: ./server.env
         mem_limit: ${PADLOC_SERVER_MEMORY:-512m}
         environment:
-            PL_SERVER_CLIENT_URL: https://${DEPLOY_HOST:-${STAGING_HOST:?required}}
+            PL_SERVER_CLIENT_URL: https://${DEPLOY_HOST:?required}
         volumes:
             - data:/data
             - attachments:/attachments
@@ -14,7 +14,7 @@ services:
         image: caddy:2
         mem_limit: ${PADLOC_CADDY_MEMORY:-128m}
         environment:
-            SITE_HOST: ${DEPLOY_HOST:-${STAGING_HOST:?required}}
+            SITE_HOST: ${DEPLOY_HOST:?required}
         ports:
             - "80:80"
             - "443:443"
