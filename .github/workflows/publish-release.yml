@@ -817,7 +817,6 @@ jobs:
                   file: Dockerfile-pwa
 
             - name: Build and push Docker image (enterprise server)
-              if: inputs.portable_pwa
               id: enterprise
               uses: docker/build-push-action@v6
               with:
