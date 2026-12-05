@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the Padloc release channel for %i
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=2min
+RandomizedDelaySec=15s
+Unit=padloc-deploy@%i.service
+
+[Install]
+WantedBy=timers.target
