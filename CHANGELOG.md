@@ -34,11 +34,13 @@ and this project adheres to
 
 ### Bug fixes
 
--   Preserve vault changes when locking the app, saving concurrently, or running
-    a security audit while edits sync from another device.
-    ([#815](https://github.com/padloc/padloc/pull/815),
-    [#821](https://github.com/padloc/padloc/pull/821))
--   Include attachments in encrypted vault backups.
+-   Preserve vault changes when locking the app or saving concurrently.
+    ([#815](https://github.com/padloc/padloc/pull/815))
+-   Prevent security audits from rolling back newer edits synced from another
+    device, preserving item history in both private and shared vaults.
+    ([#821](https://github.com/padloc/padloc/pull/821))
+-   Keep existing vault attachments intact when exporting an encrypted backup.
+    Backup files still omit attachments.
     ([#818](https://github.com/padloc/padloc/pull/818))
 -   Preserve one-time password fields when importing Bitwarden exports,
     including entries stored as bare TOTP secrets.
