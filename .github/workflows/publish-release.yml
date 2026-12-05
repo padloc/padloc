@@ -16,6 +16,10 @@ on:
                 description: "Build number (int, 3 max digits) for the release."
                 default: "0"
                 required: true
+            portable_pwa:
+                type: boolean
+                description: "Build a same-origin PWA archive with a deploy-time CSP header template."
+                default: false
             include_electron:
                 type: boolean
                 description: "Build Electron desktop artifacts as well."
@@ -740,7 +744,8 @@ jobs:
                   npm run pwa:build
               env:
                   PL_PWA_URL: ${{ secrets.PL_PWA_URL }}
-                  PL_SERVER_URL: ${{ secrets.PL_SERVER_URL }}
+                  PL_SERVER_URL: ${{ inputs.portable_pwa && '/server' || secrets.PL_SERVER_URL }}
+                  PL_PWA_PORTABLE_CSP: ${{ inputs.portable_pwa }}
             - name: Generate pwa.tar.gz
               run: |
                   cd packages/pwa/dist

@@ -16,6 +16,8 @@ const out = process.env.PL_PWA_DIR || resolve(__dirname, "dist");
 const serverUrl = removeTrailingSlash(
     process.env.PL_SERVER_URL || `http://0.0.0.0:${process.env.PL_SERVER_PORT || 3000}`
 );
+// CSP accepts 'self' for a same-origin API, but not a relative path source.
+const serverCspSource = serverUrl.startsWith("/") && !serverUrl.startsWith("//") ? "'self'" : serverUrl;
 const pwaUrl = removeTrailingSlash(process.env.PL_PWA_URL || `http://localhost:${process.env.PL_PWA_PORT || 8080}`);
 const rootDir = resolve(__dirname, "../..");
 const assetsDir = resolve(rootDir, process.env.PL_ASSETS_DIR || "assets");
@@ -25,12 +27,24 @@ const { name, terms_of_service } = require(join(assetsDir, "manifest.json"));
 
 const isBuildingLocally = pwaUrl.startsWith("http://localhost");
 
+const portableCsp = process.env.PL_PWA_PORTABLE_CSP === "true";
+if (portableCsp && (disableCsp || isBuildingLocally || serverCspSource !== "'self'")) {
+    throw new Error("Portable CSP requires CSP enabled, a non-local PL_PWA_URL, and a relative PL_SERVER_URL.");
+}
+
+const cspOrigin = portableCsp ? "__PADLOC_PWA_ORIGIN__" : pwaUrl;
+const cspTemplate = `default-src 'none'; base-uri 'none'; script-src blob: [REPLACE_SCRIPT]; connect-src ${serverCspSource} https://api.pwnedpasswords.com [REPLACE_CONNECT]; style-src 'unsafe-inline'; font-src [REPLACE_FONT]; object-src blob:; frame-src blob:; img-src [REPLACE_IMG] blob: data: https://icons.duckduckgo.com; manifest-src [REPLACE_MANIFEST]; worker-src ${cspOrigin}/sw.js;`;
 const htmlMetaTags = disableCsp
     ? {}
     : {
           "Content-Security-Policy": {
               "http-equiv": "Content-Security-Policy",
-              content: `default-src 'none'; base-uri 'none'; script-src blob: [REPLACE_SCRIPT]; connect-src ${serverUrl} https://api.pwnedpasswords.com [REPLACE_CONNECT]; style-src 'unsafe-inline'; font-src [REPLACE_FONT]; object-src blob:; frame-src blob:; img-src [REPLACE_IMG] blob: data: https://icons.duckduckgo.com; manifest-src [REPLACE_MANIFEST]; worker-src ${pwaUrl}/sw.js;`,
+              content: portableCsp
+                  ? cspTemplate
+                        .replaceAll(/\[REPLACE_(SCRIPT|FONT|IMG|MANIFEST)\]/g, "'self'")
+                        .replace("[REPLACE_CONNECT]", "")
+                        .replace(`${cspOrigin}/sw.js`, "'self'")
+                  : cspTemplate,
           },
       };
 
@@ -118,7 +132,7 @@ module.exports = {
 
                                 data.html = data.html.replace(
                                     `[REPLACE_${cspRule.replace("-src", "").toUpperCase()}]`,
-                                    `${files.map((file) => `${pwaUrl}/${file}`).join(" ")}`
+                                    `${files.map((file) => `${cspOrigin}/${file}`).join(" ")}`
                                 );
                             }
 
@@ -203,7 +217,7 @@ module.exports = {
                     const assets = compilation.getAssets();
 
                     const htmlFilePath = resolve(out, "index.html");
-                    let htmlFileContents = readFileSync(htmlFilePath, "utf-8");
+                    let policyOutput = portableCsp ? cspTemplate : readFileSync(htmlFilePath, "utf-8");
 
                     for (const asset of assets) {
                         // Skip the file we're writing to!
@@ -236,16 +250,16 @@ module.exports = {
                         const files = builtFilesForCsp.get(cspRule);
                         files.sort();
 
-                        htmlFileContents = htmlFileContents.replace(
+                        policyOutput = policyOutput.replace(
                             `[REPLACE_${cspRule.replace("-src", "").toUpperCase()}]`,
-                            `${files.map((file) => `${pwaUrl}/${file}`).join(" ")}`
+                            `${files.map((file) => `${cspOrigin}/${file}`).join(" ")}`
                         );
                     }
 
                     // Nothing more to connect to, in non-dev
-                    htmlFileContents = htmlFileContents.replace("[REPLACE_CONNECT]", "");
+                    policyOutput = policyOutput.replace("[REPLACE_CONNECT]", "");
 
-                    writeFileSync(htmlFilePath, htmlFileContents, "utf-8");
+                    writeFileSync(portableCsp ? resolve(out, "csp-header.txt") : htmlFilePath, policyOutput, "utf-8");
 
                     return true;
                 });
