@@ -1,22 +1,18 @@
-name: padloc-staging
+name: ${PADLOC_COMPOSE_PROJECT:-padloc}
 services:
     server:
         image: ${SERVER_IMAGE:?required}
-        mem_limit: 512m
+        env_file: ./server.env
+        mem_limit: ${PADLOC_SERVER_MEMORY:-512m}
         environment:
             PL_SERVER_CLIENT_URL: https://${DEPLOY_HOST:-${STAGING_HOST:?required}}
-            PL_DATA_BACKEND: leveldb
-            PL_DATA_LEVELDB_DIR: /data
-            PL_ATTACHMENTS_BACKEND: fs
-            PL_ATTACHMENTS_FS_DIR: /attachments
-            PL_EMAIL_BACKEND: console
         volumes:
             - data:/data
             - attachments:/attachments
         restart: unless-stopped
     pwa:
         image: ${PWA_IMAGE:?required}
-        mem_limit: 1024m
+        mem_limit: ${PADLOC_PWA_MEMORY:-1024m}
         entrypoint: ["/bin/sh", "-c"]
         command:
             - npm run build && exec ../../node_modules/.bin/http-server /pwa -s -p 8080 --proxy http://127.0.0.1:8080?
@@ -28,9 +24,9 @@ services:
         restart: unless-stopped
     caddy:
         image: caddy:2
-        mem_limit: 128m
+        mem_limit: ${PADLOC_CADDY_MEMORY:-128m}
         environment:
-            STAGING_HOST: ${DEPLOY_HOST:-${STAGING_HOST:?required}}
+            SITE_HOST: ${DEPLOY_HOST:-${STAGING_HOST:?required}}
         ports:
             - "80:80"
             - "443:443"

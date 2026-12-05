@@ -1,4 +1,4 @@
-{$STAGING_HOST} {
+{$SITE_HOST} {
     encode gzip zstd
     handle_path /server/* {
         reverse_proxy server:3000

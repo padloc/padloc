@@ -51,16 +51,21 @@ Install Docker Engine, the Compose plugin, Python 3, curl and util-linux
 Only publish an AAAA record if IPv6 is configured. Verify administrative SSH
 separately; keep its private key on your computer.
 
-Install `compose.yml` and `Caddyfile` under `/opt/padloc-staging`, owned by
-root. Install `pull.py` and the shared `../compose/deploy.py` and
-`../compose/deploy.sh` under `/usr/local/lib/padloc-staging`, owned by root.
-Install the service and timer under `/etc/systemd/system`, then run:
+Install the [shared Compose deployment files](../compose/README.md) for site
+`padloc-staging`. Copy `server.env.example` to `server.env` and configure
+`/opt/padloc-staging/channel.env` as follows:
 
-```sh
-sudo systemctl daemon-reload
-sudo systemctl enable --now padloc-staging.timer
-sudo systemctl start padloc-staging.service
+```dotenv
+PADLOC_COMPOSE_PROJECT=padloc-staging
+PADLOC_DEPLOY_HOST=staging.padloc.app
+PADLOC_CHANNEL_URL=https://api.github.com/repos/padloc/padloc/releases/tags/padloc-staging-channel
+PADLOC_CHANNEL_TAG_PREFIX=staging-
+PADLOC_SERVER_REPOSITORY=ghcr.io/padloc/padloc-staging-server
+PADLOC_PWA_REPOSITORY=ghcr.io/padloc/padloc-staging-pwa
 ```
+
+Disable the previous `padloc-staging.timer` if it is installed, then enable
+`padloc-deploy@padloc-staging.timer`.
 
 Create the public `padloc-staging-channel` prerelease once, with an empty body
 and `make_latest=false`. The publishing workflow updates this existing release.
@@ -79,10 +84,10 @@ blocked release, remove `failed.json` on the droplet and start the service
 manually.
 
 ```sh
-sudo systemctl status padloc-staging.timer padloc-staging.service
-sudo journalctl -u padloc-staging.service --since today
+sudo systemctl status padloc-deploy@padloc-staging.timer padloc-deploy@padloc-staging.service
+sudo journalctl -u padloc-deploy@padloc-staging.service --since today
 sudo cat /opt/padloc-staging/deployed.json
-sudo docker compose --env-file /opt/padloc-staging/.env -f /opt/padloc-staging/compose.yml ps
+sudo docker compose -p padloc-staging --env-file /opt/padloc-staging/.env -f /opt/padloc-staging/compose.yml ps
 ```
 
 GitHub's workflow success confirms publication, not deployment. The service

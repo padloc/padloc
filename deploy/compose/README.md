@@ -23,3 +23,28 @@ The schema-1 manifest contains `schema`, a positive increasing `sequence`,
 existing `.env` for the previous images if automatic rollback is needed.
 Rollback restores the previous Compose configuration and images. Persistent data
 requires its own backup and recovery procedure.
+
+## Poll a release channel with systemd
+
+Install the three scripts under `/usr/local/lib/padloc-deploy` and the
+`padloc-deploy@.service` and `padloc-deploy@.timer` templates under
+`/etc/systemd/system`. Keep the scripts, unit files, and site configuration
+root-owned. For instance `example`, copy `compose.yml` and `Caddyfile` into
+`/opt/example`. Copy `server.env.example` to `server.env` or provide your own
+backend settings. Add any required storage mounts to the site Compose file.
+
+Create `/opt/example/channel.env` with `PADLOC_DEPLOY_HOST`,
+`PADLOC_CHANNEL_URL`, `PADLOC_SERVER_REPOSITORY`, and `PADLOC_PWA_REPOSITORY`.
+The URL must return a GitHub release object with the manifest in its body. Set
+`PADLOC_COMPOSE_PROJECT` to a unique project name. If migrating an existing
+deployment, use its existing project name to preserve volume names.
+`PADLOC_CHANNEL_TAG_PREFIX` optionally restricts the channel to a tag prefix.
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable --now padloc-deploy@example.timer
+```
+
+For direct deployment with the example Compose file, export
+`PADLOC_COMPOSE_PROJECT` before invoking `deploy.py` so updates and rollbacks
+use the same project.

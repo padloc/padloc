@@ -1,11 +1,11 @@
 [Unit]
-Description=Check for a new Padloc staging every two minutes
+Description=Check the Padloc release channel for %i
 
 [Timer]
 OnBootSec=30s
 OnUnitInactiveSec=2min
 RandomizedDelaySec=15s
-Unit=padloc-staging.service
+Unit=padloc-deploy@%i.service
 
 [Install]
 WantedBy=timers.target
