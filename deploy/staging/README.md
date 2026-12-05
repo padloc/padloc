@@ -52,9 +52,9 @@ Only publish an AAAA record if IPv6 is configured. Verify administrative SSH
 separately; keep its private key on your computer.
 
 Install `compose.yml` and `Caddyfile` under `/opt/padloc-staging`, owned by
-root. Install `pull.py` and `deploy.sh` under `/usr/local/lib/padloc-staging`,
-owned by root. Install the service and timer under `/etc/systemd/system`, then
-run:
+root. Install `pull.py` and the shared `../compose/deploy.py` and
+`../compose/deploy.sh` under `/usr/local/lib/padloc-staging`, owned by root.
+Install the service and timer under `/etc/systemd/system`, then run:
 
 ```sh
 sudo systemctl daemon-reload

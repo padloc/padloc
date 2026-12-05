@@ -4,7 +4,7 @@ services:
         image: ${SERVER_IMAGE:?required}
         mem_limit: 512m
         environment:
-            PL_SERVER_CLIENT_URL: https://${STAGING_HOST:?required}
+            PL_SERVER_CLIENT_URL: https://${DEPLOY_HOST:-${STAGING_HOST:?required}}
             PL_DATA_BACKEND: leveldb
             PL_DATA_LEVELDB_DIR: /data
             PL_ATTACHMENTS_BACKEND: fs
@@ -22,15 +22,15 @@ services:
             - npm run build && exec ../../node_modules/.bin/http-server /pwa -s -p 8080 --proxy http://127.0.0.1:8080?
         environment:
             NODE_OPTIONS: --max-old-space-size=768
-            PL_SERVER_URL: https://${STAGING_HOST}/server
-            PL_PWA_URL: https://${STAGING_HOST}
+            PL_SERVER_URL: https://${DEPLOY_HOST:-${STAGING_HOST:?required}}/server
+            PL_PWA_URL: https://${DEPLOY_HOST:-${STAGING_HOST:?required}}
             PL_PWA_DIR: /pwa
         restart: unless-stopped
     caddy:
         image: caddy:2
         mem_limit: 128m
         environment:
-            STAGING_HOST: ${STAGING_HOST}
+            STAGING_HOST: ${DEPLOY_HOST:-${STAGING_HOST:?required}}
         ports:
             - "80:80"
             - "443:443"
