@@ -16,25 +16,12 @@ Creating a tag deploys to the single shared staging instance and its test data.
 
 ## How it works
 
-GitHub Actions tests core/server, builds both Docker images and pushes them to
-public GHCR packages `padloc-staging-server` and `padloc-staging-pwa`. Only
-after both pushes succeed does it update the JSON body of the
-`padloc-staging-channel` prerelease. The body contains the request sequence,
-tag, commit and exact image digests. The channel tag is bookkeeping, not an
-application release tag. The workflow uses its short-lived `GITHUB_TOKEN`; it
-has no SSH credentials. An older workflow rerun cannot replace a newer requested
-or published staging.
-
-A systemd timer on the droplet polls that public manifest every two minutes. It
-validates the manifest, pulls exact image digests and updates Compose. The
-droplet has no GitHub or registry credential. Public images contain code and
-assets, so never bake secrets into them. New GHCR packages default to private:
-make both packages public before the initial deployment.
-
-If organization policy blocks public packages, temporarily allow public package
-creation in organization Settings → Packages, make only these two packages
-public, then restore the restriction. Existing public packages retain their
-visibility.
+GitHub Actions builds the enterprise server image and publishes it to
+`ghcr.io/padloc/padloc-staging-server`. It uploads the portable PWA archive to
+the `padloc-staging-channel` prerelease and records both digests in the channel
+manifest. A systemd timer polls the manifest every two minutes. The shared
+deployer verifies the archive, renders the CSP for the staging hostname, and
+starts Compose. Caddy serves the static files directly and proxies `/server`.
 
 The droplet's scripts, Compose and Caddy configuration are installed separately
 as root-owned files. The puller never downloads or executes deployment scripts
@@ -61,7 +48,7 @@ PADLOC_DEPLOY_HOST=staging.padloc.app
 PADLOC_CHANNEL_URL=https://api.github.com/repos/padloc/padloc/releases/tags/padloc-staging-channel
 PADLOC_CHANNEL_TAG_PREFIX=staging-
 PADLOC_SERVER_REPOSITORY=ghcr.io/padloc/padloc-staging-server
-PADLOC_PWA_REPOSITORY=ghcr.io/padloc/padloc-staging-pwa
+PADLOC_RELEASE_REPOSITORY=padloc/padloc
 ```
 
 Disable the previous `padloc-staging.timer` if it is installed, then enable

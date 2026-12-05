@@ -10,18 +10,6 @@ services:
             - data:/data
             - attachments:/attachments
         restart: unless-stopped
-    pwa:
-        image: ${PWA_IMAGE:?required}
-        mem_limit: ${PADLOC_PWA_MEMORY:-1024m}
-        entrypoint: ["/bin/sh", "-c"]
-        command:
-            - npm run build && exec ../../node_modules/.bin/http-server /pwa -s -p 8080 --proxy http://127.0.0.1:8080?
-        environment:
-            NODE_OPTIONS: --max-old-space-size=768
-            PL_SERVER_URL: https://${DEPLOY_HOST:-${STAGING_HOST:?required}}/server
-            PL_PWA_URL: https://${DEPLOY_HOST:-${STAGING_HOST:?required}}
-            PL_PWA_DIR: /pwa
-        restart: unless-stopped
     caddy:
         image: caddy:2
         mem_limit: ${PADLOC_CADDY_MEMORY:-128m}
@@ -31,6 +19,8 @@ services:
             - "80:80"
             - "443:443"
         volumes:
+            - ./${PWA_RELEASE:?required}/site:/pwa:ro
+            - ./${PWA_RELEASE:?required}/pwa.caddy:/etc/caddy/pwa.caddy:ro
             - ./Caddyfile:/etc/caddy/Caddyfile:ro
             - caddy_data:/data
             - caddy_config:/config

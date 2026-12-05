@@ -8,6 +8,9 @@
         reverse_proxy server:3000
     }
     handle {
-        reverse_proxy pwa:8080
+        import /etc/caddy/pwa.caddy
+        root * /pwa
+        try_files {path} /index.html
+        file_server
     }
 }

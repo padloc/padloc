@@ -22,9 +22,8 @@ jobs:
                   node-version-file: .nvmrc
             - name: Test core and backend
               run: |
-                  npm install --global npm@8.2.0
+                  npm install --global npm@11.20.0
                   CYPRESS_INSTALL_BINARY=0 npm ci --ignore-scripts
-                  npx --no-install lerna bootstrap --ci --scope '@padloc/{locale,core,server}'
                   npm test
     publish:
         needs: test
@@ -36,17 +35,29 @@ jobs:
             - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
               with:
                   persist-credentials: false
-            - name: Build staging images
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version-file: .nvmrc
+            - name: Build portable PWA archive
+              env:
+                  PL_SERVER_URL: /server
+                  PL_PWA_URL: https://staging.padloc.app
+                  PL_PWA_PORTABLE_CSP: "true"
               run: |
-                  docker build -f Dockerfile-server -t ghcr.io/padloc/padloc-staging-server:$GITHUB_SHA --label org.opencontainers.image.source=https://github.com/padloc/padloc .
-                  docker build -f Dockerfile-pwa -t ghcr.io/padloc/padloc-staging-pwa:$GITHUB_SHA --label org.opencontainers.image.source=https://github.com/padloc/padloc .
+                  npm install --global npm@11.20.0
+                  CYPRESS_INSTALL_BINARY=0 npm ci
+                  npm run pwa:build
+                  tar -C packages/pwa/dist -czf "padloc-staging-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}_pwa.tar.gz" .
+            - name: Build staging server image
+              run: |
+                  docker build -f enterprise/Dockerfile-server -t ghcr.io/padloc/padloc-staging-server:$GITHUB_SHA --label org.opencontainers.image.source=https://github.com/padloc/padloc .
             - name: Publish images and deployment manifest
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
                   printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
                   docker push ghcr.io/padloc/padloc-staging-server:$GITHUB_SHA
-                  docker push ghcr.io/padloc/padloc-staging-pwa:$GITHUB_SHA
+                  gh release upload padloc-staging-channel "padloc-staging-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}_pwa.tar.gz"
                   python3 deploy/staging/publish.py
             - name: Log out of registry
               if: always()

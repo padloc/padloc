@@ -22,7 +22,7 @@ def main():
         raise ValueError("Invalid channel tag")
     deploy(
         manifest, Path(os.environ["PADLOC_DEPLOY_ROOT"]), os.environ["PADLOC_DEPLOY_HOST"],
-        os.environ["PADLOC_SERVER_REPOSITORY"], os.environ["PADLOC_PWA_REPOSITORY"],
+        os.environ["PADLOC_SERVER_REPOSITORY"], os.environ["PADLOC_RELEASE_REPOSITORY"],
     )
 
 

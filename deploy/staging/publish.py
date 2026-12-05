@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the staging channel only after both images are pushed."""
+"""Publish the staging channel only after the server image and PWA archive are published."""
 import json
 import os
 import re
@@ -31,16 +31,23 @@ def main():
     old = json.loads(release["body"]) if release.get("body") else {}
     if old.get("sequence", 0) > run["run_number"]:
         raise SystemExit("Refusing to replace a newer published staging.")
-    manifest = {"schema": 1, "sequence": run["run_number"],
+    manifest = {"schema": 2, "sequence": run["run_number"],
                 "tag": os.environ["GITHUB_REF_NAME"], "sha": os.environ["GITHUB_SHA"]}
-    for component in ("server", "pwa"):
-        image = "ghcr.io/padloc/padloc-staging-" + component
-        inspection = json.loads(subprocess.check_output(
-            ["docker", "image", "inspect", image + ":" + manifest["sha"]]))[0]
-        digest = next(value for value in inspection["RepoDigests"] if value.startswith(image + "@"))
-        if not re.fullmatch(re.escape(image) + r"@sha256:[0-9a-f]{64}", digest):
-            raise SystemExit("Invalid image digest")
-        manifest[component + "_image"] = digest
+    image = "ghcr.io/padloc/padloc-staging-server"
+    inspection = json.loads(subprocess.check_output(
+        ["docker", "image", "inspect", image + ":" + manifest["sha"]]))[0]
+    digest = next(value for value in inspection["RepoDigests"] if value.startswith(image + "@"))
+    if not re.fullmatch(re.escape(image) + r"@sha256:[0-9a-f]{64}", digest):
+        raise SystemExit("Invalid image digest")
+    manifest["server_image"] = digest
+    name = f"padloc-staging-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}_pwa.tar.gz"
+    assets = api(f"releases/{release['id']}/assets?per_page=100")
+    if len(assets) == 100 and not any(asset["name"] == name for asset in assets):
+        raise SystemExit("Staging release asset listing exceeded one page")
+    asset = next(asset for asset in assets if asset["name"] == name)
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", asset.get("digest") or ""):
+        raise SystemExit("Missing or invalid PWA archive digest")
+    manifest["pwa_archive"] = {key: asset[key] for key in ("id", "name", "digest")}
     api("releases/" + str(release["id"]),
         {"body": json.dumps(manifest, indent=2), "prerelease": True, "make_latest": "false"}, "PATCH")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
