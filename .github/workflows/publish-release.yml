@@ -782,12 +782,16 @@ jobs:
                   prerelease: true
                   overwrite: true
 
-    update_dockerhub:
+    publish_container_images:
         name: "Publish versioned Docker images"
         needs: create_release_tag
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            packages: write
         outputs:
             server_digest: ${{ steps.server.outputs.digest }}
+            enterprise_digest: ${{ steps.enterprise.outputs.digest }}
             pwa_digest: ${{ steps.pwa.outputs.digest }}
         steps:
             - name: Check out the repo
@@ -799,12 +803,22 @@ jobs:
                   username: ${{ secrets.DOCKER_USERNAME }}
                   password: ${{ secrets.DOCKER_PASSWORD }}
 
+            - name: Log in to GHCR
+              uses: docker/login-action@v3
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ github.token }}
+
             - name: Build and push Docker image (server)
               id: server
               uses: docker/build-push-action@v6
               with:
                   push: true
-                  tags: padloc/server:v${{ github.event.inputs.vendor_version || '0.0.1' }}
+                  tags: |
+                      padloc/server:v${{ inputs.vendor_version }}
+                      ghcr.io/padloc/server:v${{ inputs.vendor_version }}
+                  labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
                   file: Dockerfile-server
 
             - name: Build and push Docker image (pwa)
@@ -815,6 +829,15 @@ jobs:
                   tags: padloc/pwa:v${{ github.event.inputs.vendor_version || '0.0.1' }}
                   file: Dockerfile-pwa
 
+            - name: Build and push Docker image (enterprise server)
+              id: enterprise
+              uses: docker/build-push-action@v6
+              with:
+                  push: true
+                  tags: ghcr.io/padloc/server-enterprise:v${{ inputs.vendor_version }}
+                  labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+                  file: enterprise/Dockerfile-server
+
     record_candidate:
         name: Record complete production candidate
         if: >-
@@ -823,7 +846,7 @@ jobs:
                 needs.release_android.result == 'success' &&
                 needs.release_web_extension.result == 'success' &&
                 needs.release_web_checksums.result == 'success' &&
-                needs.update_dockerhub.result == 'success' &&
+                needs.publish_container_images.result == 'success' &&
                 (needs.release_electron.result == 'success' ||
                  (!inputs.include_electron && needs.release_electron.result == 'skipped')) }}
         needs:
@@ -832,7 +855,7 @@ jobs:
                 release_android,
                 release_web_extension,
                 release_web_checksums,
-                update_dockerhub,
+                publish_container_images,
                 release_electron,
             ]
         permissions:
@@ -841,8 +864,10 @@ jobs:
         env:
             GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
             PL_VENDOR_VERSION: ${{ inputs.vendor_version }}
-            SERVER_DIGEST: ${{ needs.update_dockerhub.outputs.server_digest }}
-            PWA_DIGEST: ${{ needs.update_dockerhub.outputs.pwa_digest }}
+            SERVER_DIGEST: ${{ needs.publish_container_images.outputs.server_digest }}
+            ENTERPRISE_DIGEST: ${{ needs.publish_container_images.outputs.enterprise_digest }}
+            PORTABLE_PWA: ${{ inputs.portable_pwa }}
+            PWA_DIGEST: ${{ needs.publish_container_images.outputs.pwa_digest }}
         steps:
             - name: Record the exact release assets
               run: |
@@ -856,6 +881,20 @@ jobs:
                       --arg server "$SERVER_DIGEST" --arg pwa "$PWA_DIGEST" \
                       '{tag: $tag, commit: $commit, assets: $assets, docker: {server: $server, pwa: $pwa}}' \
                       > release-candidate.json
+                  if [[ "$PORTABLE_PWA" == true ]]; then
+                      [[ "$ENTERPRISE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+                      archive=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" |
+                          jq -cer --arg name "padloc_${PL_VENDOR_VERSION}_pwa.tar.gz" '
+                              add | map(select(.name == $name and .state == "uploaded")) |
+                              if length == 1 and (.[0].digest | test("^sha256:[0-9a-f]{64}$"))
+                              then .[0] | {id, name, digest}
+                              else error("Expected one uploaded portable PWA archive with a digest")
+                              end')
+                      jq --arg enterprise "ghcr.io/padloc/server-enterprise@$ENTERPRISE_DIGEST" --argjson archive "$archive" \
+                          '. + {deployment: {server_image: $enterprise, pwa_archive: $archive}}' \
+                          release-candidate.json > deployment-candidate.tmp
+                      mv deployment-candidate.tmp release-candidate.json
+                  fi
             - uses: actions/upload-artifact@v4
               with:
                   name: release-candidate

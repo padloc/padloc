@@ -1,0 +1,16 @@
+{$SITE_HOST} {
+    encode gzip zstd
+    handle_path /server/* {
+        reverse_proxy server:3000
+    }
+    handle /server {
+        rewrite * /
+        reverse_proxy server:3000
+    }
+    handle {
+        import /etc/caddy/pwa.caddy
+        root * /pwa
+        try_files {path} /index.html
+        file_server
+    }
+}

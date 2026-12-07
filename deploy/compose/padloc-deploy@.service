@@ -1,0 +1,15 @@
+[Unit]
+Description=Pull and deploy the approved Padloc release for %i
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/%i
+Environment=PADLOC_DEPLOY_ROOT=/opt/%i
+EnvironmentFile=/opt/%i/channel.env
+ExecStart=/usr/bin/python3 /usr/local/lib/padloc-deploy/pull.py
+TimeoutStartSec=15min
+UMask=0077

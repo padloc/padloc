@@ -1,0 +1,82 @@
+name: Promote deployment
+
+on:
+    workflow_dispatch:
+        inputs:
+            candidate_run_id:
+                type: string
+                description: Successful main-branch Publish Release run with a portable PWA
+                required: true
+            target:
+                type: choice
+                options: [Staging, Production]
+                required: true
+
+concurrency:
+    group: padloc-deployment-channels
+    cancel-in-progress: false
+
+jobs:
+    publish:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        environment: ${{ inputs.target }}
+        permissions:
+            actions: read
+            contents: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+            TARGET: ${{ inputs.target }}
+        steps:
+            - name: Verify the release candidate and publish its deployment manifest
+              run: |
+                  set -euo pipefail
+                  [[ "$CANDIDATE_RUN_ID" =~ ^[0-9]+$ ]]
+                  run_commit=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID" |
+                      jq -er --arg repo "$GITHUB_REPOSITORY" '
+                          select(.path == ".github/workflows/publish-release.yml" and
+                              .event == "workflow_dispatch" and .conclusion == "success" and
+                              .head_branch == "main" and .head_repository.full_name == $repo) | .head_sha
+                      ')
+                  gh run download "$CANDIDATE_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+                      --name release-candidate --dir "$RUNNER_TEMP/candidate"
+                  candidate="$RUNNER_TEMP/candidate/release-candidate.json"
+                  tag=$(jq -er .tag "$candidate")
+                  sha=$(jq -er .commit "$candidate")
+                  [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+                  [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$run_commit" ]]
+                  [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" == "$sha" ]]
+                  deployment=$(jq -ce '.deployment | select(
+                      (.server_image | test("^ghcr\\.io/padloc/server-enterprise@sha256:[0-9a-f]{64}$")) and
+                      (.pwa_archive.digest | test("^sha256:[0-9a-f]{64}$")) and
+                      (.pwa_archive.id | type == "number" and . > 0 and floor == .)
+                  )' "$candidate")
+                  release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq 'select(.draft == false) | .id')
+                  gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" |
+                      jq -e --argjson archive "$(jq -c .pwa_archive <<<"$deployment")" '
+                          add | any(.state == "uploaded" and ({id, name, digest} == $archive))
+                      ' >/dev/null
+
+                  stage_tag="staging-$tag"
+                  channel=padloc-staging-channel
+                  if [[ "$TARGET" == Production ]]; then
+                      gh api "repos/$GITHUB_REPOSITORY/releases/tags/$channel" |
+                          jq -e --arg tag "$stage_tag" --arg sha "$sha" --argjson deployment "$deployment" '
+                              .body | fromjson |
+                              .tag == $tag and .sha == $sha and
+                              ({server_image, pwa_archive} == $deployment)
+                          ' >/dev/null
+                      channel=padloc-production-channel
+                  else
+                      tag="$stage_tag"
+                  fi
+                  current=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$channel")
+                  jq -e '.prerelease and (.draft | not)' <<<"$current" >/dev/null
+                  sequence=$(jq -er 'if .body == null or .body == "" then 1
+                      else (.body | fromjson | .sequence + 1) end' <<<"$current")
+                  body=$(jq --arg tag "$tag" --arg sha "$sha" --argjson sequence "$sequence" \
+                      '. + {schema: 2, sequence: $sequence, tag: $tag, sha: $sha}' <<<"$deployment")
+                  gh api "repos/$GITHUB_REPOSITORY/releases/$(jq -er .id <<<"$current")" \
+                      --method PATCH -f body="$body" --silent
+                  printf 'Published %s to %s. Verify deployment on the host.\n' "$tag" "$channel" >> "$GITHUB_STEP_SUMMARY"
