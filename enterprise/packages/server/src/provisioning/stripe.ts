@@ -876,50 +876,80 @@ export class StripeProvisioner extends BasicProvisioner {
             return session.url;
         }
 
-        const session = await this._stripe.billingPortal.sessions.create({
+        const flowData = this._getPortalFlow(action, tier, subscription);
+        // Stripe 8 forwards flow_data even though its session types predate portal flows.
+        const params = {
             customer: customer.id,
             return_url: `${this.config.url}/callback`,
-        });
+            ...(flowData && { flow_data: flowData }),
+        };
+        try {
+            const session = await this._stripe.billingPortal.sessions.create(params);
+            return session.url;
+        } catch (error) {
+            if (
+                flowData?.type !== "subscription_update_confirm" ||
+                !(error instanceof Stripe.errors.StripeInvalidRequestError)
+            ) {
+                throw error;
+            }
 
+            // Portal configuration can exclude a particular price. Open the plan selector in that case.
+            const fallback = {
+                ...params,
+                flow_data: {
+                    type: "subscription_update",
+                    subscription_update: { subscription: flowData.subscription_update_confirm.subscription },
+                },
+            };
+            const session = await this._stripe.billingPortal.sessions.create(fallback);
+            return session.url;
+        }
+    }
+
+    private _getPortalFlow(action?: PortalAction, tier?: Tier, subscription?: Stripe.Subscription | null) {
         switch (action) {
-            case PortalAction.UpdateSubscription:
-                if (!subscription) {
-                    return null;
-                }
-
-                if (!tier) {
-                    return `${session.url}/subscriptions/${subscription.id}/update`;
-                }
-
-                const prod = this._getProduct(tier);
-                if (!prod) {
-                    return null;
-                }
-                const { priceMonthly, priceAnnual } = prod;
-                const currentPrice = subscription!.items.data[0].price;
-                const price = currentPrice.recurring?.interval === "month" ? priceMonthly : priceAnnual;
-
-                if (!price) {
-                    return null;
-                }
-
-                return `${session.url}/subscriptions/${subscription.id}/preview/${price.id}`;
-            case PortalAction.CancelSubscription:
-                if (!subscription) {
-                    return null;
-                }
-                return `${session.url}/subscriptions/${subscription.id}/cancel`;
-            case PortalAction.ReactivateSubscription:
-                if (!subscription) {
-                    return null;
-                }
-                return `${session.url}/subscriptions/${subscription.id}/reactivate`;
             case PortalAction.UpdateBillingInfo:
-                return `${session.url}/customer/update`;
+                return { type: "customer_update" } as const;
             case PortalAction.AddPaymentMethod:
-                return `${session.url}/payment_methods`;
-            default:
-                return session.url;
+                return { type: "payment_method_update" } as const;
+            case PortalAction.CancelSubscription:
+                return subscription
+                    ? ({
+                          type: "subscription_cancel",
+                          subscription_cancel: { subscription: subscription.id },
+                      } as const)
+                    : undefined;
+            case PortalAction.UpdateSubscription: {
+                if (!subscription) {
+                    return;
+                }
+                if (tier === Tier.Free) {
+                    return {
+                        type: "subscription_cancel",
+                        subscription_cancel: { subscription: subscription.id },
+                    } as const;
+                }
+                const [item] = subscription.items.data;
+                const product = tier && this._getProduct(tier);
+                const price =
+                    item?.price.recurring?.interval === "month"
+                        ? product && product.priceMonthly
+                        : product && product.priceAnnual;
+                if (subscription.items.data.length === 1 && item && price && price.id !== item.price.id) {
+                    return {
+                        type: "subscription_update_confirm",
+                        subscription_update_confirm: {
+                            subscription: subscription.id,
+                            items: [{ id: item.id, price: price.id }],
+                        },
+                    } as const;
+                }
+                return {
+                    type: "subscription_update",
+                    subscription_update: { subscription: subscription.id },
+                } as const;
+            }
         }
     }
 
