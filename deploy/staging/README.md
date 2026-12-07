@@ -61,14 +61,15 @@ point at the default branch; the manifest determines the deployed commit.
 
 ## Verification and failures
 
-The puller verifies the API health endpoint and the PWA HTML over HTTPS. A
-successful update records `.env` and `deployed.json` on the droplet. If startup
-or health checks fail, it attempts to restore the previous images and records
-`failed.json`. It will not retry that failed sequence automatically.
-Registry/network failures before startup are retried on the next timer tick.
-Push a new staging tag to try a corrected release. To deliberately retry a
-blocked release, remove `failed.json` on the droplet and start the service
-manually.
+The puller verifies the API health endpoint, the PWA HTML, the CSP header, and
+the service worker over HTTPS. A successful update records `.env` and
+`deployed.json` on the droplet. If startup or verification fails, it restores
+the prior server image and PWA archive, checks both over HTTPS, and records
+`failed.json`. Check the service journal for the rollback result. It will not
+retry that failed sequence automatically. Registry/network failures before
+startup are retried on the next timer tick. Push a new staging tag to try a
+corrected release. To deliberately retry a blocked release, remove `failed.json`
+on the droplet and start the service manually.
 
 ```sh
 sudo systemctl status padloc-deploy@padloc-staging.timer padloc-deploy@padloc-staging.service

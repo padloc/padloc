@@ -107,8 +107,10 @@ def deploy(manifest, root, hostname, server_repository, release_repository):
             if result.returncode == 0:
                 save(root / "deployed.json", manifest)
                 (root / "failed.json").unlink(missing_ok=True)
-            elif result.returncode == 10:
+            elif result.returncode in (10, 11):
                 save(root / "failed.json", manifest)
+                if result.returncode == 11:
+                    raise SystemExit("Deployment and rollback verification failed; operator intervention required.")
                 raise SystemExit("Deployment health checks failed; release blocked until a new tag or manual retry.")
             else:
                 raise SystemExit(result.returncode)

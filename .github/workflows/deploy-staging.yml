@@ -6,8 +6,8 @@ on:
 permissions:
     contents: read
 concurrency:
-    group: padloc-staging-publish
-    cancel-in-progress: true
+    group: padloc-deployment-channels
+    cancel-in-progress: false
 jobs:
     test:
         runs-on: ubuntu-22.04

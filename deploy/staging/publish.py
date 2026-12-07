@@ -29,9 +29,7 @@ def main():
         raise SystemExit("A newer staging tag has been requested; refusing to publish this run.")
     release = api("releases/tags/" + CHANNEL)
     old = json.loads(release["body"]) if release.get("body") else {}
-    if old.get("sequence", 0) > run["run_number"]:
-        raise SystemExit("Refusing to replace a newer published staging.")
-    manifest = {"schema": 2, "sequence": run["run_number"],
+    manifest = {"schema": 2, "sequence": old.get("sequence", 0) + 1,
                 "tag": os.environ["GITHUB_REF_NAME"], "sha": os.environ["GITHUB_SHA"]}
     image = "ghcr.io/padloc/server-enterprise"
     inspection = json.loads(subprocess.check_output(

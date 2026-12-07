@@ -51,3 +51,20 @@ sudo systemctl enable --now padloc-deploy@example.timer
 For direct deployment with the example Compose file, export
 `PADLOC_COMPOSE_PROJECT` before invoking `deploy.py` so updates and rollbacks
 use the same project.
+
+## Promote the same artifacts from staging to production
+
+Create a `padloc-production-channel` prerelease with an empty body and
+`make_latest=false`. Configure the production host to poll that release with
+`PADLOC_CHANNEL_TAG_PREFIX=v` and the enterprise GHCR repository. Configure the
+GitHub Actions `Production` environment with required reviewers and restrict
+deployments to `main`.
+
+Run **Promote deployment** on `main` with the successful portable **Publish
+Release** run ID and select **Staging**. Wait for staging to report the new
+manifest in `deployed.json` and smoke-test the release. Then run the same
+workflow with the same run ID and select **Production**. The production job
+requires the staging channel to name the same commit, image digest and archive.
+Confirm the staging host applied that manifest before approving production. This
+workflow updates deployment channels independently of the public app release and
+Docker Hub tags.
