@@ -83,17 +83,20 @@ journal and HTTPS checks confirm deployment. Updates may briefly interrupt
 service. A rollback restores application images, not database changes. To deploy
 an older commit deliberately, create a new staging tag at that commit.
 
-## Persistent data
+## Storage and email
 
-Named volumes `padloc-staging_data` and `padloc-staging_attachments` persist
-through updates, along with Caddy certificate storage. Never run
-`docker compose down --volumes`. Back up data off the droplet; stop the backend
-while copying LevelDB for a consistent snapshot. Retained images consume disk;
-inspect usage and remove obsolete images deliberately without deleting volumes.
+Staging stores application data in hosted PostgreSQL and attachments in S3. Keep
+the database connection and CA certificate, S3 settings, and SMTP settings in
+the host's `/opt/padloc-staging/server.env`. The Compose example defaults to
+local storage and console email, so supply the staging configuration when
+setting up a replacement host. SMTP sends verification codes to the test inbox.
 
-Console email is enabled. Test verification codes appear in backend logs; keep
-those logs private. Configure SMTP before expecting inbox delivery. Use test
-data only. The repository's existing Dockerfiles use Node 16, and the current
-droplet uses Ubuntu 20.04; upgrading those runtimes is separate work.
+Back up PostgreSQL and S3 separately. Rolling back Compose leaves both data
+stores at their current state. Preserve Caddy's local volumes for TLS state.
+Retained images consume disk, so remove obsolete images without deleting
+volumes. Use test data only.
+
+The repository's existing Dockerfiles use Node 16, and the current droplet uses
+Ubuntu 20.04; upgrading those runtimes is separate work.
 
 Container memory limits reserve room for the host on the 2 GB droplet.
