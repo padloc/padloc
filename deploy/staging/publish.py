@@ -33,9 +33,9 @@ def main():
         raise SystemExit("Refusing to replace a newer published staging.")
     manifest = {"schema": 2, "sequence": run["run_number"],
                 "tag": os.environ["GITHUB_REF_NAME"], "sha": os.environ["GITHUB_SHA"]}
-    image = "ghcr.io/padloc/padloc-staging-server"
+    image = "ghcr.io/padloc/server-enterprise"
     inspection = json.loads(subprocess.check_output(
-        ["docker", "image", "inspect", image + ":" + manifest["sha"]]))[0]
+        ["docker", "image", "inspect", image + ":" + manifest["tag"]]))[0]
     digest = next(value for value in inspection["RepoDigests"] if value.startswith(image + "@"))
     if not re.fullmatch(re.escape(image) + r"@sha256:[0-9a-f]{64}", digest):
         raise SystemExit("Invalid image digest")

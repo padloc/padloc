@@ -17,8 +17,8 @@ Creating a tag deploys to the single shared staging instance and its test data.
 ## How it works
 
 GitHub Actions builds the enterprise server image and publishes it to
-`ghcr.io/padloc/padloc-staging-server`. It uploads the portable PWA archive to
-the `padloc-staging-channel` prerelease and records both digests in the channel
+`ghcr.io/padloc/server-enterprise`. It uploads the portable PWA archive to the
+`padloc-staging-channel` prerelease and records both digests in the channel
 manifest. A systemd timer polls the manifest every two minutes. The shared
 deployer verifies the archive, renders the CSP for the staging hostname, and
 starts Compose. Caddy serves the static files directly and proxies `/server`.
@@ -47,7 +47,7 @@ PADLOC_COMPOSE_PROJECT=padloc-staging
 PADLOC_DEPLOY_HOST=staging.padloc.app
 PADLOC_CHANNEL_URL=https://api.github.com/repos/padloc/padloc/releases/tags/padloc-staging-channel
 PADLOC_CHANNEL_TAG_PREFIX=staging-
-PADLOC_SERVER_REPOSITORY=ghcr.io/padloc/padloc-staging-server
+PADLOC_SERVER_REPOSITORY=ghcr.io/padloc/server-enterprise
 PADLOC_RELEASE_REPOSITORY=padloc/padloc
 ```
 
@@ -95,7 +95,4 @@ those logs private. Configure SMTP before expecting inbox delivery. Use test
 data only. The repository's existing Dockerfiles use Node 16, and the current
 droplet uses Ubuntu 20.04; upgrading those runtimes is separate work.
 
-Container memory limits reserve room for the host on the 2 GB droplet. The PWA
-uses an HTTP 200 fallback through its loopback address for client routes, rather
-than proxying missing paths back through the public hostname. Its build heap is
-capped at 768 MB.
+Container memory limits reserve room for the host on the 2 GB droplet.

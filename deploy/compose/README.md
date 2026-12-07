@@ -12,7 +12,7 @@ approved for the site.
 python3 deploy.py candidate.json \
     --root /opt/padloc \
     --hostname padloc.example.com \
-    --server-repository docker.io/padloc/server \
+    --server-repository ghcr.io/padloc/server-enterprise \
     --release-repository padloc/padloc
 ```
 
@@ -37,10 +37,11 @@ backend settings. Add any required storage mounts to the site Compose file.
 Create `/opt/example/channel.env` with `PADLOC_DEPLOY_HOST`,
 `PADLOC_CHANNEL_URL`, `PADLOC_SERVER_REPOSITORY`, and
 `PADLOC_RELEASE_REPOSITORY`. The URL must return a GitHub release object with
-the manifest in its body. Set `PADLOC_COMPOSE_PROJECT` to a unique project name.
-If migrating an existing deployment, use its existing project name to preserve
-volume names. `PADLOC_CHANNEL_TAG_PREFIX` optionally restricts the channel to a
-tag prefix.
+the manifest in its body. For Padloc enterprise deployments, set
+`PADLOC_SERVER_REPOSITORY=ghcr.io/padloc/server-enterprise`. Set
+`PADLOC_COMPOSE_PROJECT` to a unique project name. If migrating an existing
+deployment, use its existing project name to preserve volume names.
+`PADLOC_CHANNEL_TAG_PREFIX` optionally restricts the channel to a tag prefix.
 
 ```sh
 sudo systemctl daemon-reload

@@ -50,13 +50,13 @@ jobs:
                   tar -C packages/pwa/dist -czf "padloc-staging-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}_pwa.tar.gz" .
             - name: Build staging server image
               run: |
-                  docker build -f enterprise/Dockerfile-server -t ghcr.io/padloc/padloc-staging-server:$GITHUB_SHA --label org.opencontainers.image.source=https://github.com/padloc/padloc .
+                  docker build -f enterprise/Dockerfile-server -t ghcr.io/padloc/server-enterprise:$GITHUB_REF_NAME --label org.opencontainers.image.source=https://github.com/padloc/padloc .
             - name: Publish images and deployment manifest
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
                   printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-                  docker push ghcr.io/padloc/padloc-staging-server:$GITHUB_SHA
+                  docker push ghcr.io/padloc/server-enterprise:$GITHUB_REF_NAME
                   gh release upload padloc-staging-channel "padloc-staging-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}_pwa.tar.gz"
                   python3 deploy/staging/publish.py
             - name: Log out of registry
