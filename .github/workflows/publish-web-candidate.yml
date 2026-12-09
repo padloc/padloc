@@ -1,0 +1,67 @@
+name: Publish web deployment candidate
+
+on:
+    workflow_dispatch:
+
+jobs:
+    publish:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            packages: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            PL_PWA_URL: https://web.padloc.app
+            PL_SERVER_URL: /server
+            PL_PWA_PORTABLE_CSP: "true"
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+            - name: Test and build the portable PWA
+              run: |
+                  npm install --global npm@11.20.0
+                  CYPRESS_INSTALL_BINARY=0 npm ci
+                  npm test
+                  npm run pwa:build
+                  tar -C packages/pwa/dist -czf padloc-pwa.tar.gz .
+            - name: Log in to GHCR
+              uses: docker/login-action@v3
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ github.token }}
+            - name: Publish the enterprise server image
+              id: enterprise
+              uses: docker/build-push-action@v6
+              with:
+                  push: true
+                  file: enterprise/Dockerfile-server
+                  tags: ghcr.io/padloc/server-enterprise:web-${{ github.run_id }}-${{ github.run_attempt }}
+                  labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            - name: Publish the archive and record the candidate
+              env:
+                  IMAGE_DIGEST: ${{ steps.enterprise.outputs.digest }}
+              run: |
+                  set -euo pipefail
+                  [[ "$IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+                  tag="v$(jq -er .version package.json)-web.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"
+                  gh release create "$tag" padloc-pwa.tar.gz --target "$GITHUB_SHA" \
+                      --title "Web deployment candidate $tag" --prerelease --latest=false
+                  archive=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" |
+                      jq -ce '.assets[] | select(.name == "padloc-pwa.tar.gz" and .state == "uploaded") | {id, name, digest}')
+                  checksum=$(sha256sum padloc-pwa.tar.gz)
+                  [[ "$(jq -er .digest <<<"$archive")" == "sha256:${checksum%% *}" ]]
+                  jq -n --arg tag "$tag" --arg commit "$GITHUB_SHA" \
+                      --arg image "ghcr.io/padloc/server-enterprise@$IMAGE_DIGEST" --argjson archive "$archive" \
+                      '{tag: $tag, commit: $commit, deployment: {server_image: $image, pwa_archive: $archive}}' \
+                      > release-candidate.json
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: release-candidate
+                  path: release-candidate.json
+                  if-no-files-found: error
