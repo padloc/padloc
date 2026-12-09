@@ -5,7 +5,7 @@ on:
         inputs:
             candidate_run_id:
                 type: string
-                description: Successful main-branch Publish Release run with a portable PWA
+                description: Successful main-branch web candidate or portable Publish Release run
                 required: true
             target:
                 type: choice
@@ -33,18 +33,25 @@ jobs:
               run: |
                   set -euo pipefail
                   [[ "$CANDIDATE_RUN_ID" =~ ^[0-9]+$ ]]
-                  run_commit=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID" |
-                      jq -er --arg repo "$GITHUB_REPOSITORY" '
-                          select(.path == ".github/workflows/publish-release.yml" and
+                  run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID")
+                  run_commit=$(jq -er --arg repo "$GITHUB_REPOSITORY" '
+                          select((.path == ".github/workflows/publish-release.yml" or
+                                  .path == ".github/workflows/publish-web-candidate.yml") and
                               .event == "workflow_dispatch" and .conclusion == "success" and
                               .head_branch == "main" and .head_repository.full_name == $repo) | .head_sha
-                      ')
+                      ' <<<"$run")
                   gh run download "$CANDIDATE_RUN_ID" --repo "$GITHUB_REPOSITORY" \
                       --name release-candidate --dir "$RUNNER_TEMP/candidate"
                   candidate="$RUNNER_TEMP/candidate/release-candidate.json"
                   tag=$(jq -er .tag "$candidate")
                   sha=$(jq -er .commit "$candidate")
-                  [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+                  version='v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)'
+                  if [[ "$(jq -er .path <<<"$run")" == ".github/workflows/publish-web-candidate.yml" ]]; then
+                      attempt=$(jq -er .run_attempt <<<"$run")
+                      [[ "$tag" =~ ^${version}-web\.${CANDIDATE_RUN_ID}\.${attempt}$ ]]
+                  else
+                      [[ "$tag" =~ ^${version}$ ]]
+                  fi
                   [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$run_commit" ]]
                   [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" == "$sha" ]]
                   deployment=$(jq -ce '.deployment | select(

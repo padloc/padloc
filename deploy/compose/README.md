@@ -60,8 +60,10 @@ Create a `padloc-production-channel` prerelease with an empty body and
 GitHub Actions `Production` environment with required reviewers and restrict
 deployments to `main`.
 
-Run **Promote deployment** on `main` with the successful portable **Publish
-Release** run ID and select **Staging**. Wait for staging to report the new
+Run **Publish web deployment candidate** on `main` to build the portable PWA and
+enterprise server without building app releases. Run **Promote deployment** on
+`main` with that run ID and select **Staging**. A successful portable **Publish
+Release** run also provides a candidate. Wait for staging to report the new
 manifest in `deployed.json` and smoke-test the release. Then run the same
 workflow with the same run ID and select **Production**. The production job
 requires the staging channel to name the same commit, image digest and archive.
