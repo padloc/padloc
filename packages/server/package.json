@@ -34,7 +34,7 @@
         "jsdom": "19.0.0",
         "level": "7.0.0",
         "maxmind": "4.3.2",
-        "mongodb": "4.17.2",
+        "mongodb": "7.9.0",
         "nodemailer": "10.2.1",
         "pg": "8.7.1",
         "ts-node": "10.9.2",
