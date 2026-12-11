@@ -10,12 +10,13 @@ import { LevelDBStorageConfig } from "./storage/leveldb";
 import { MongoDBStorageConfig } from "./storage/mongodb";
 import { AuthType } from "@padloc/core/src/auth";
 import { TotpAuthConfig } from "@padloc/core/src/auth/totp";
-import { MixpanelConfig } from "./logging/mixpanel";
 import { HTTPReceiverConfig } from "./transport/http";
 import { PostgresConfig } from "./storage/postgres";
 import dotenv from "dotenv";
 import { resolve } from "path";
 import { BasicProvisionerConfig } from "@padloc/core/src/provisioning";
+
+export type EnterpriseLoggingBackend = "betterstack";
 
 export class GeoIPConfig extends Config {
     @ConfigParam("boolean")
@@ -100,10 +101,10 @@ export class LoggingConfig extends Config {
     }
 
     @ConfigParam()
-    backend: "void" | "mongodb" | "postgres" | "leveldb" | "mixpanel" = "void";
+    backend: "void" | "std" | "mongodb" | "postgres" | "leveldb" | EnterpriseLoggingBackend = "void";
 
     @ConfigParam()
-    secondaryBackend?: "mongodb" | "mixpanel";
+    secondaryBackend?: "mongodb" | "std" | EnterpriseLoggingBackend;
 
     @ConfigParam(MongoDBStorageConfig)
     mongodb?: MongoDBStorageConfig;
@@ -113,9 +114,6 @@ export class LoggingConfig extends Config {
 
     @ConfigParam(LevelDBStorageConfig)
     leveldb?: LevelDBStorageConfig;
-
-    @ConfigParam(MixpanelConfig)
-    mixpanel?: MixpanelConfig;
 }
 
 export class AuthConfig extends Config {

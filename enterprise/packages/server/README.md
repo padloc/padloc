@@ -48,6 +48,22 @@ services and rejects enterprise-only settings with an explanatory error. Switch
 existing deployments using those settings to the enterprise entry point. OAuth
 authentication does not replace vault decryption or unlock behavior.
 
+## Logging
+
+Create an HTTP log source in Better Stack, then configure the loggers:
+
+```dotenv
+PL_LOGGING_BACKEND=std
+PL_LOGGING_SECONDARY_BACKEND=betterstack
+PL_LOGGING_BETTER_STACK_HOST=<ingest hostname>
+PL_LOGGING_BETTER_STACK_TOKEN=<source token>
+```
+
+The primary logger keeps full error messages and stack traces in the local
+container logs. Better Stack receives the kind, Padloc error code, and
+recognized API method for reportable request errors and uncaught exceptions. The
+existing `PL_SERVER_REPORT_ERRORS` email setting is independent.
+
 ## Docker
 
 Build from the repository root so the image can include the community packages:

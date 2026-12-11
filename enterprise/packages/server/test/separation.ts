@@ -1,5 +1,6 @@
 import { suite, test } from "mocha";
 import { assert } from "chai";
+import { rejects } from "assert";
 import { AuthType } from "@padloc/core/src/auth";
 import { Org, OrgMember, OrgMemberStatus } from "@padloc/core/src/org";
 import { ChangeLogEntry } from "@padloc/core/src/logging";
@@ -36,6 +37,10 @@ suite("Server edition separation", () => {
             PL_PROVISIONING_STRIPE_SECRET_KEY: "stripe-placeholder",
             PL_DIRECTORY_SCIM_PORT: "6789",
             PL_CHANGE_LOG_ENABLED: "true",
+            PL_LOGGING_BACKEND: "std",
+            PL_LOGGING_SECONDARY_BACKEND: "betterstack",
+            PL_LOGGING_BETTER_STACK_HOST: "test.betterstackdata.com",
+            PL_LOGGING_BETTER_STACK_TOKEN: "better-stack-placeholder",
         };
         const enterprise = new EnterpriseConfig().fromEnv(env);
         const community = new PadlocConfig().fromEnv(env);
@@ -44,20 +49,39 @@ suite("Server edition separation", () => {
         assert.equal(enterprise.provisioning.api!.port, 4001);
         assert.equal(enterprise.directory.scim.port, 6789);
         assert.isTrue(enterprise.changeLog.enabled);
+        assert.equal(enterprise.logging.betterStack?.host, "test.betterstackdata.com");
         assert.notInclude(JSON.stringify(enterprise.toRaw()), "secret-value");
         assert.notInclude(JSON.stringify(enterprise.toRaw()), "api-placeholder");
         assert.notInclude(JSON.stringify(enterprise.toRaw()), "stripe-placeholder");
+        assert.notInclude(JSON.stringify(enterprise.toRaw()), "better-stack-placeholder");
         assert.notProperty(community.auth, "oauth");
         assert.notProperty(community.provisioning, "oauth");
         assert.notProperty(community.provisioning, "api");
         assert.notProperty(community.provisioning, "stripe");
         assert.notProperty(community, "directory");
         assert.notProperty(community, "changeLog");
+        assert.notProperty(community.logging, "betterStack");
         assert.isFalse(Object.keys(community.toEnv()).some((key) => key.startsWith("PL_DIRECTORY_")));
         const restored = new EnterpriseConfig().fromRaw(enterprise.toRaw());
         assert.instanceOf(restored, EnterpriseConfig);
         assert.equal(restored.directory.scim.port, 6789);
         assert.equal(restored.provisioning.oauth!.resyncAfter, 42);
+    });
+
+    test("selects Better Stack in enterprise and rejects it in the community runtime", async () => {
+        const env = {
+            PL_LOGGING_BACKEND: "std",
+            PL_LOGGING_SECONDARY_BACKEND: "betterstack",
+            PL_LOGGING_BETTER_STACK_HOST: "test.betterstackdata.com",
+            PL_LOGGING_BETTER_STACK_TOKEN: "test-token",
+        };
+        const config = memoryConfig(new EnterpriseConfig().fromEnv(env));
+        const server = await init(config, new EnterpriseExtension(config), { dryRun: true });
+        assert.isFunction(server.logger.flush);
+        await rejects(
+            init(memoryConfig(new PadlocConfig().fromEnv(env)), undefined, { dryRun: true }),
+            /enterprise server/
+        );
     });
 
     test("community runtime has no enterprise services", async () => {

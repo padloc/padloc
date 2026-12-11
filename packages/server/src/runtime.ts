@@ -21,6 +21,7 @@ import {
     AttachmentStorageConfig,
     DataStorageConfig,
     EmailConfig,
+    EnterpriseLoggingBackend,
     getConfig,
     GeoIPConfig,
     LoggingConfig,
@@ -34,11 +35,12 @@ import { EmailAuthServer } from "@padloc/core/src/auth/email";
 import { PublicKeyAuthServer } from "@padloc/core/src/auth/public-key";
 import { resolve, join } from "path";
 import { MongoDBLogger } from "./logging/mongodb";
-import { MixpanelLogger } from "./logging/mixpanel";
 import { PostgresStorage } from "./storage/postgres";
 import { stripPropertiesRecursive, removeTrailingSlash } from "@padloc/core/src/util";
 import { PostgresLogger } from "./logging/postgres";
 import { LevelDBLogger } from "./logging/leveldb";
+import { StdLogger } from "./logging/std";
+import { ErrorCode } from "@padloc/core/src/error";
 
 const rootDir = resolve(__dirname, "../../..");
 const assetsDir = resolve(rootDir, process.env.PL_ASSETS_DIR || "assets");
@@ -76,7 +78,16 @@ export async function initDataStorage(config: DataStorageConfig) {
     }
 }
 
-async function initLogger({ backend, secondaryBackend, mongodb, postgres, leveldb, mixpanel }: LoggingConfig) {
+async function initLogger(
+    { backend, secondaryBackend, mongodb, postgres, leveldb }: LoggingConfig,
+    extension?: ServerExtension
+) {
+    const createEnterpriseLogger = (backend: EnterpriseLoggingBackend) => {
+        if (!extension?.createLogger) {
+            throw new Error(`The ${backend} logging backend requires the enterprise server.`);
+        }
+        return extension.createLogger(backend);
+    };
     let primaryLogger: Logger;
 
     switch (backend) {
@@ -101,10 +112,17 @@ async function initLogger({ backend, secondaryBackend, mongodb, postgres, leveld
             primaryLogger = new LevelDBLogger(new LevelDBStorage(leveldb));
             break;
         case "void":
-            primaryLogger = new VoidLogger();
+            // Preserve local diagnostics even when event history is disabled.
+            primaryLogger = secondaryBackend === "std" ? new VoidLogger() : new StdLogger(true);
+            break;
+        case "std":
+            primaryLogger = new StdLogger();
+            break;
+        case "betterstack":
+            primaryLogger = createEnterpriseLogger(backend);
             break;
         default:
-            throw `Invalid value for PL_LOGGING_BACKEND: ${backend}! Supported values: void, mongodb, postgres, leveldb`;
+            throw `Invalid value for PL_LOGGING_BACKEND: ${backend}! Supported values: void, std, mongodb, postgres, leveldb`;
     }
 
     if (secondaryBackend) {
@@ -118,14 +136,14 @@ async function initLogger({ backend, secondaryBackend, mongodb, postgres, leveld
                 await storage.init();
                 secondaryLogger = new MongoDBLogger(storage);
                 break;
-            case "mixpanel":
-                if (!mixpanel) {
-                    throw "PL_LOGGING_SECONDARY_BACKEND was set to 'mixpanel', but no related configuration was found!";
-                }
-                secondaryLogger = new MixpanelLogger(mixpanel);
+            case "std":
+                secondaryLogger = new StdLogger();
+                break;
+            case "betterstack":
+                secondaryLogger = createEnterpriseLogger(secondaryBackend);
                 break;
             default:
-                throw `Invalid value for PL_LOGGING_SECONDARY_BACKEND: ${backend}! Supported values: mixpanel, mongodb`;
+                throw `Invalid value for PL_LOGGING_SECONDARY_BACKEND: ${secondaryBackend}! Supported values: std, mongodb, betterstack`;
         }
         return new MultiLogger(primaryLogger, secondaryLogger);
     } else {
@@ -259,7 +277,7 @@ export async function init(
 
     const emailSender = await initEmailSender(config.email);
     const storage = await initDataStorage(config.data);
-    const logger = await initLogger(config.logging);
+    const logger = await initLogger(config.logging, extension);
     const attachmentStorage = await initAttachmentStorage(config.attachments);
     const services = extension ? await extension.initialize(storage, { dryRun }) : {};
     let authEmailSender = emailSender;
@@ -313,10 +331,26 @@ export async function init(
     new HTTPReceiver(config.transport.http, healthChecks).listen((req) => server.handle(req));
 
     // Notify admin if any uncaught exceptions cause the program to restart
-    process.on("uncaughtException", async (err: Error) => {
-        console.error("uncaught exception: ", err.message, err.stack, "exiting...");
-        if (config.server.reportErrors) {
-            try {
+    let exiting = false;
+    process.on("uncaughtException", async (error: unknown) => {
+        if (exiting) {
+            return;
+        }
+        exiting = true;
+        const err = error instanceof Error ? error : new Error(typeof error === "string" ? error : "Unknown exception");
+        const exitTimeout = setTimeout(() => process.exit(1), 5000);
+        await Promise.allSettled([
+            (async () => {
+                logger.log("error", {
+                    kind: "uncaught_exception",
+                    error: { code: ErrorCode.SERVER_ERROR, message: err.message, stack: err.stack },
+                });
+                await logger.flush?.();
+            })(),
+            (async () => {
+                if (!config.server.reportErrors) {
+                    return;
+                }
                 await emailSender.send(
                     config.server.reportErrors,
                     new PlainMessage({
@@ -325,8 +359,9 @@ export async function init(
                         }`,
                     })
                 );
-            } catch (e) {}
-        }
+            })(),
+        ]);
+        clearTimeout(exitTimeout);
         process.exit(1);
     });
     return server;

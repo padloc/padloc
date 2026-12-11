@@ -6,6 +6,7 @@ import { uuid } from "@padloc/core/src/util";
 import { BasicProvisioner } from "@padloc/core/src/provisioning";
 import { Storage } from "@padloc/core/src/storage";
 import { ExtensionContext, ServerExtension, ServerServices } from "@padloc/server/src/extensions";
+import { EnterpriseLoggingBackend } from "@padloc/server/src/config";
 import { initDataStorage } from "@padloc/server/src/runtime";
 import { EnterpriseConfig } from "./config";
 import { OauthServer } from "./auth/oauth";
@@ -16,9 +17,20 @@ import { OauthProvisioner, OauthProvisionerConfig } from "./provisioning/oauth";
 import { ChangeLogger, RequestLogger } from "./logging";
 import { ApiProvisioner } from "./provisioning/api";
 import { StripeProvisioner } from "./provisioning/stripe";
+import { BetterStackLogger } from "./logging/better-stack";
 
 export class EnterpriseExtension implements ServerExtension {
     constructor(private readonly config: EnterpriseConfig) {}
+
+    createLogger(_backend: EnterpriseLoggingBackend) {
+        const { betterStack } = this.config.logging;
+        if (!betterStack) {
+            throw new Error(
+                "The betterstack logger requires PL_LOGGING_BETTER_STACK_HOST and PL_LOGGING_BETTER_STACK_TOKEN."
+            );
+        }
+        return new BetterStackLogger(betterStack);
+    }
 
     async initialize(storage: Storage, { dryRun }: ExtensionContext): Promise<ServerServices> {
         const { config } = this;

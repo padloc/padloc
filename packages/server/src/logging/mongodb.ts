@@ -15,7 +15,7 @@ export class MongoDBLogger implements Logger {
         event.id = new ObjectId().toString();
         (async () => {
             try {
-                this._storage.save(event, { useObjectId: true, acknowledge: false });
+                await this._storage.save(event, { useObjectId: true, acknowledge: false });
             } catch (e) {}
         })();
         return event;
