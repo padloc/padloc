@@ -2,6 +2,7 @@ import { Config, ConfigParam } from "@padloc/core/src/config";
 import {
     AuthConfig as CommunityAuthConfig,
     ProvisioningConfig as CommunityProvisioningConfig,
+    LoggingConfig as CommunityLoggingConfig,
     PadlocConfig,
     DataStorageConfig,
 } from "@padloc/server/src/config";
@@ -13,6 +14,7 @@ import { ApiProvisionerConfig } from "./provisioning/api";
 import { StripeProvisionerConfig } from "./provisioning/stripe";
 import { ScimServerConfig } from "./scim";
 import { ChangeLoggerConfig, RequestLoggerConfig } from "./logging";
+import { BetterStackLoggerConfig } from "./logging/better-stack";
 
 export class AuthConfig extends CommunityAuthConfig {
     @ConfigParam(OauthConfig)
@@ -59,7 +61,15 @@ export class ServerConfig extends CommunityServerConfig {
     scimServerUrl = "http://localhost:5000";
 }
 
+export class LoggingConfig extends CommunityLoggingConfig {
+    @ConfigParam(BetterStackLoggerConfig)
+    betterStack?: BetterStackLoggerConfig;
+}
+
 export class EnterpriseConfig extends PadlocConfig {
+    @ConfigParam(LoggingConfig)
+    logging = new LoggingConfig();
+
     @ConfigParam(ServerConfig)
     server = new ServerConfig();
 

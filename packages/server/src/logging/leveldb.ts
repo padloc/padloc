@@ -14,7 +14,7 @@ export class LevelDBLogger implements Logger {
         event.id = `${event.time.getTime()}_${Math.floor(Math.random() * 1e6)}`;
         (async () => {
             try {
-                this._storage.save(event);
+                await this._storage.save(event);
             } catch (e) {}
         })();
         return event;

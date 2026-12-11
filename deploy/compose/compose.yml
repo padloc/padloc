@@ -11,7 +11,7 @@ services:
             - attachments:/attachments
         restart: unless-stopped
     caddy:
-        image: caddy:2
+        image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
         mem_limit: ${PADLOC_CADDY_MEMORY:-128m}
         environment:
             SITE_HOST: ${DEPLOY_HOST:?required}

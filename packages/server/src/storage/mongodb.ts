@@ -137,6 +137,10 @@ export class MongoDBStorage implements Storage {
         this._db = this._client.db(this.config.database);
     }
 
+    async checkHealth() {
+        await this._db.command({ ping: 1 }, { maxTimeMS: 4000 });
+    }
+
     async get<T extends Storable>(
         cls: StorableConstructor<T> | T,
         id: string,

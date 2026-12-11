@@ -70,6 +70,8 @@ export interface Logger {
     list(opts: LoggerListOptions): Promise<LogEvent[]>;
 
     withContext(context: Context): Logger;
+
+    flush?(): Promise<void>;
 }
 
 export class VoidLogger implements Logger {
@@ -111,6 +113,10 @@ export class MultiLogger implements Logger {
 
     list(opts: LoggerListOptions) {
         return this._loggers[0].list(opts);
+    }
+
+    async flush() {
+        await Promise.allSettled(this._loggers.map(async (logger) => logger.flush?.()));
     }
 }
 

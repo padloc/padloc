@@ -38,6 +38,7 @@ export class SMTPConfig extends Config {
 
 export class SMTPSender implements Messenger {
     private _transporter: Transporter;
+    private _healthTransporter: Transporter;
 
     private _templates = new Map<string, string>();
 
@@ -49,15 +50,27 @@ export class SMTPSender implements Messenger {
                 pass: config.password,
             };
         }
-        this._transporter = createTransport({
+        const options = {
             host: config.host,
             port: config.port,
             secure: config.secure,
             auth: auth,
             ignoreTLS: config.ignoreTLS,
+        };
+        this._transporter = createTransport(options as TransportOptions);
+        this._healthTransporter = createTransport({
+            ...options,
+            dnsTimeout: 2000,
+            connectionTimeout: 2000,
+            greetingTimeout: 2000,
+            socketTimeout: 3000,
         } as TransportOptions);
 
         this._loadTemplates(this.config.templateDir);
+    }
+
+    async checkHealth() {
+        await this._healthTransporter.verify();
     }
 
     private _loadTemplates(templateDir: string) {

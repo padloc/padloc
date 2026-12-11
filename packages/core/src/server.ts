@@ -2348,10 +2348,8 @@ export class Server {
         };
 
         if (e.report) {
-            console.error(error);
-
             const evt = this.log("error", context, {
-                error: e.toRaw(),
+                error: { ...e.toRaw(), message: e.originalError?.message ?? e.message },
                 request: {
                     method: req.method,
                     params: e.report ? req.params : undefined,

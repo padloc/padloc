@@ -1,4 +1,4 @@
-import { Pool } from "pg";
+import { Client, ClientConfig, Pool } from "pg";
 import { Storable, StorableConstructor, Storage, StorageListOptions, StorageQuery } from "@padloc/core/src/storage";
 import { ConfigParam } from "@padloc/core/src/config";
 import { Config } from "@padloc/core/src/config";
@@ -72,6 +72,7 @@ function queryToSQL(query: StorageQuery): string {
 
 export class PostgresStorage implements Storage {
     private _pool: Pool;
+    private _connection: ClientConfig;
 
     private _ensuredTables = new Map<string, Promise<void>>();
 
@@ -80,7 +81,7 @@ export class PostgresStorage implements Storage {
             config;
         const tlsCAFilePath = tlsCAFile && resolve(process.cwd(), tlsCAFile);
         const ca = tlsCAFileContents || (tlsCAFilePath && readFileSync(tlsCAFilePath).toString());
-        this._pool = new Pool({
+        this._connection = {
             host,
             user,
             password,
@@ -92,7 +93,18 @@ export class PostgresStorage implements Storage {
                       ca,
                   }
                 : undefined,
-        });
+        };
+        this._pool = new Pool(this._connection);
+    }
+
+    async checkHealth() {
+        const client = new Client({ ...this._connection, connectionTimeoutMillis: 2000, query_timeout: 2000 });
+        await client.connect();
+        try {
+            await client.query("SELECT 1");
+        } finally {
+            await client.end();
+        }
     }
 
     private _ensureTable(kind: string) {
