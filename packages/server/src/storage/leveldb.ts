@@ -24,6 +24,16 @@ export class LevelDBStorage implements Storage {
         this._db = level(`${this.config.dir}`);
     }
 
+    async checkHealth() {
+        try {
+            await this._db.get("__padloc_healthcheck__");
+        } catch (error) {
+            if (!error.notFound) {
+                throw error;
+            }
+        }
+    }
+
     async get<T extends Storable>(cls: StorableConstructor<T> | T, id: string) {
         const res = cls instanceof Storable ? cls : new cls();
         try {

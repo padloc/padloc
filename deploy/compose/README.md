@@ -19,7 +19,11 @@ python3 deploy.py candidate.json \
 The schema-2 manifest contains `schema`, a positive increasing `sequence`,
 `tag`, the full commit hash in `sha`, a digest-pinned `server_image`, and a
 `pwa_archive` object with the GitHub asset ID and SHA-256 digest. The command
-checks the HTTPS home page and `/server/healthcheck`. The first managed
+checks the HTTPS home page and `/server/healthcheck`. The health endpoint
+returns HTTP 503 when a configured dependency fails its check or the check times
+out. It probes database connectivity, attachment storage access, and SMTP
+connectivity and authentication without sending email. The checks do not verify
+database writes, S3 object writes, or mail delivery. The first managed
 deployment should start with an existing `.env` for the previous server image
 and archive if automatic rollback is needed. Rollback restores the previous
 Compose configuration and images. Persistent data requires its own backup and

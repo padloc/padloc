@@ -15,7 +15,7 @@ import { AuthServer, AuthType } from "@padloc/core/src/auth";
 import { WebAuthnConfig, WebAuthnServer } from "./auth/webauthn";
 import { SMTPSender } from "./email/smtp";
 import { MongoDBStorage } from "./storage/mongodb";
-import { ConsoleMessenger, PlainMessage } from "@padloc/core/src/messenger";
+import { ConsoleMessenger, Messenger, PlainMessage } from "@padloc/core/src/messenger";
 import { FSAttachmentStorage, FSAttachmentStorageConfig } from "./attachments/fs";
 import {
     AttachmentStorageConfig,
@@ -190,15 +190,12 @@ async function initAttachmentStorage(config: AttachmentStorageConfig) {
     }
 }
 
-async function initAuthServers(config: PadlocConfig, additional: AuthServer[] = []) {
+async function initAuthServers(config: PadlocConfig, authEmailSender: Messenger, additional: AuthServer[] = []) {
     const servers: AuthServer[] = [];
     for (const type of config.auth.types) {
         switch (type) {
             case AuthType.Email:
-                if (!config.auth.email) {
-                    config.auth.email = config.email;
-                }
-                servers.push(new EmailAuthServer(await initEmailSender(config.auth.email)));
+                servers.push(new EmailAuthServer(authEmailSender));
                 break;
             case AuthType.Totp:
                 if (!config.auth.totp) {
@@ -265,7 +262,14 @@ export async function init(
     const logger = await initLogger(config.logging);
     const attachmentStorage = await initAttachmentStorage(config.attachments);
     const services = extension ? await extension.initialize(storage, { dryRun }) : {};
-    const authServers = await initAuthServers(config, services.authServers);
+    let authEmailSender = emailSender;
+    if (config.auth.types.includes(AuthType.Email)) {
+        config.auth.email ??= config.email;
+        if (config.auth.email !== config.email) {
+            authEmailSender = await initEmailSender(config.auth.email);
+        }
+    }
+    const authServers = await initAuthServers(config, authEmailSender, services.authServers);
     const provisioner = services.provisioner || (await initProvisioner(config, storage));
 
     let legacyServer: NodeLegacyServer | undefined = undefined;
@@ -301,8 +305,12 @@ export async function init(
         return server;
     }
 
+    const dependencies = [storage, attachmentStorage, ...new Set([emailSender, authEmailSender])];
+    const healthChecks = dependencies.flatMap((dependency) =>
+        "checkHealth" in dependency ? [() => dependency.checkHealth()] : []
+    );
     console.log(`Starting server on port ${config.transport.http.port}`);
-    new HTTPReceiver(config.transport.http).listen((req) => server.handle(req));
+    new HTTPReceiver(config.transport.http, healthChecks).listen((req) => server.handle(req));
 
     // Notify admin if any uncaught exceptions cause the program to restart
     process.on("uncaughtException", async (err: Error) => {

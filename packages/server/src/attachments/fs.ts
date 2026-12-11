@@ -1,4 +1,5 @@
-import { join } from "path";
+import { dirname, join, resolve } from "path";
+import { constants, promises as fs } from "fs";
 import { readFile, writeFile, ensureDir, remove, readdir, stat } from "fs-extra";
 import { Attachment, AttachmentID, AttachmentStorage } from "@padloc/core/src/attachment";
 import { VaultID } from "@padloc/core/src/vault";
@@ -12,6 +13,26 @@ export class FSAttachmentStorageConfig extends Config {
 
 export class FSAttachmentStorage implements AttachmentStorage {
     constructor(public config: FSAttachmentStorageConfig) {}
+
+    async checkHealth() {
+        // The attachment directory is created lazily on the first upload.
+        let directory = resolve(this.config.dir);
+        while (true) {
+            try {
+                if (!(await fs.stat(directory)).isDirectory()) {
+                    throw new Error("Attachment storage is not a directory");
+                }
+                await fs.access(directory, constants.R_OK | constants.W_OK | constants.X_OK);
+                return;
+            } catch (error) {
+                const parent = dirname(directory);
+                if (error.code !== "ENOENT" || parent === directory) {
+                    throw error;
+                }
+                directory = parent;
+            }
+        }
+    }
 
     private _validateID(id: string) {
         // IDs are single path components, never paths (on either POSIX or Windows).

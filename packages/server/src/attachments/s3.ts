@@ -52,6 +52,13 @@ export class S3AttachmentStorage implements AttachmentStorage {
         });
     }
 
+    async checkHealth() {
+        await this._client.send(
+            new ListObjectsCommand({ Bucket: this.config.bucket, Prefix: "__padloc_healthcheck__/", MaxKeys: 1 }),
+            { abortSignal: AbortSignal.timeout(4000) }
+        );
+    }
+
     async get(vault: VaultID, id: AttachmentID) {
         const obj = await this._client.send(
             new GetObjectCommand({

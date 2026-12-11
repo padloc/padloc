@@ -42,15 +42,44 @@ export class HTTPReceiverConfig extends Config {
     @ConfigParam()
     allowOrigin: string = "*";
 
-    /** Path on the HTTP server for responding with 200, to be used in health checks (e.g. load balancers) */
+    /** Path on the HTTP server for checking readiness, e.g. before routing traffic */
     @ConfigParam()
     healthCheckPath = "/healthcheck";
 }
 
 export class HTTPReceiver implements Receiver {
-    constructor(public readonly config: HTTPReceiverConfig) {}
+    private _healthCheck?: Promise<boolean>;
+    private _lastHealthCheck?: { healthy: boolean; expiresAt: number };
 
-    async listen(handler: (req: Request) => Promise<Response>) {
+    constructor(
+        public readonly config: HTTPReceiverConfig,
+        private readonly healthChecks: (() => Promise<void>)[] = []
+    ) {}
+
+    private _isHealthy() {
+        if (this._lastHealthCheck && Date.now() < this._lastHealthCheck.expiresAt) {
+            return this._lastHealthCheck.healthy;
+        }
+
+        if (!this._healthCheck) {
+            // Share the probes across callers and keep them in flight after a response timeout.
+            this._healthCheck = new Promise<boolean>((resolve) => {
+                const timeout = setTimeout(() => resolve(false), 5000);
+                void Promise.allSettled(this.healthChecks.map((check) => Promise.resolve().then(check))).then(
+                    (results) => {
+                        clearTimeout(timeout);
+                        const healthy = results.every((result) => result.status === "fulfilled");
+                        this._lastHealthCheck = { healthy, expiresAt: Date.now() + 5000 };
+                        this._healthCheck = undefined;
+                        resolve(healthy);
+                    }
+                );
+            });
+        }
+        return this._healthCheck;
+    }
+
+    listen(handler: (req: Request) => Promise<Response>) {
         const server = createServer(async (httpReq, httpRes) => {
             httpRes.on("error", (e) => {
                 // todo
@@ -69,7 +98,8 @@ export class HTTPReceiver implements Receiver {
                     // httpReq.url will include searchParams, so we parse the pathname properly
                     const url = new URL(`http://localhost${httpReq.url || ""}`);
                     if (url.pathname === this.config.healthCheckPath) {
-                        httpRes.statusCode = 200;
+                        httpRes.setHeader("Cache-Control", "no-store");
+                        httpRes.statusCode = (await this._isHealthy()) ? 200 : 503;
                     } else {
                         // Legacy server response for GET requests
                         httpRes.statusCode = 405;
@@ -100,7 +130,7 @@ export class HTTPReceiver implements Receiver {
             }
         });
 
-        server.listen(this.config.port, this.config.host);
+        return server.listen(this.config.port, this.config.host);
     }
 }
 
