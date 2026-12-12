@@ -40,38 +40,26 @@ export function loadScript(src: string, global?: string): Promise<any> {
     return p;
 }
 
-async function loadDateFnsLocale(lang: string): Promise<Locale | undefined> {
-    const code = lang.toLowerCase();
-    switch (/^zh-(tw|hant)(-|$)/.test(code) ? "tw" : code.split("-")[0]) {
-        case "ru":
-            return (await import("date-fns/locale/ru")).default;
-        case "de":
-            return (await import("date-fns/locale/de")).default;
-        case "es":
-            return (await import("date-fns/locale/es")).default;
-        case "fr":
-            return (await import("date-fns/locale/fr")).default;
-        case "it":
-            return (await import("date-fns/locale/it")).default;
-        case "mk":
-            return (await import("date-fns/locale/mk")).default;
-        case "pl":
-            return (await import("date-fns/locale/pl")).default;
-        case "tr":
-            return (await import("date-fns/locale/tr")).default;
-        case "tw":
-            return (await import("date-fns/locale/zh-TW")).default;
-        default:
-            return undefined;
-    }
-}
+const dateLocaleLoaders = new Map<string, () => Promise<{ default: Locale }>>([
+    ["de", () => import("date-fns/locale/de")],
+    ["es", () => import("date-fns/locale/es")],
+    ["fr", () => import("date-fns/locale/fr")],
+    ["it", () => import("date-fns/locale/it")],
+    ["mk", () => import("date-fns/locale/mk")],
+    ["pl", () => import("date-fns/locale/pl")],
+    ["ru", () => import("date-fns/locale/ru")],
+    ["tr", () => import("date-fns/locale/tr")],
+    ["tw", () => import("date-fns/locale/zh-TW")],
+]);
 
 export async function formatDateFromNow(date: Date | string | number, addSuffix = true) {
     const [{ formatDistanceToNow }, locale] = await Promise.all([
         import(/* webpackChunkName: "date-fns" */ "date-fns"),
-        loadDateFnsLocale(getDefaultLanguage()).catch(() => undefined),
+        dateLocaleLoaders
+            .get(getDefaultLanguage())?.()
+            .catch(() => undefined),
     ]);
-    return formatDistanceToNow(new Date(date), { addSuffix, locale });
+    return formatDistanceToNow(new Date(date), { addSuffix, locale: locale?.default });
 }
 
 export function formatTheme(theme: string) {
