@@ -2496,6 +2496,66 @@
     "Доступно обновление"
   ],
   [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Не удалось включить аутентификатор: неверный код активации."
+  ],
+  [
+    "Incorrect verification code.",
+    "Неверный код подтверждения."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Не удалось включить аутентификатор: неверная подпись."
+  ],
+  [
+    "Invalid signature.",
+    "Неверная подпись."
+  ],
+  [
+    "Incorrect verification code!",
+    "Неверный код подтверждения."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Запрос аутентификации отклонён. Дождитесь следующего кода."
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "С запросом что-то не так. Попробуйте ещё раз."
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Адрес электронной почты от аутентификатора не совпадает."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Не удалось получить токен аутентификации."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Этот тип аутентификации можно включить только для активного аккаунта."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Не указан идентификатор пользователя аутентификатора."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Не удалось включить аутентификатор: нет параметров регистрации."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Не удалось включить аутентификатор: не удалось проверить параметры регистрации."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Аутентификатор зарегистрирован не до конца."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Не удалось завершить запрос аутентификации."
+  ],
+  [
     "Created",
     "Создано"
   ],
@@ -2636,246 +2696,6 @@
     "Не удалось отправить письмо на {0}."
   ],
   [
-    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
-    "При обработке вашего запроса произошла ошибка. Мы уже сообщили об этом нашей команде. Она решит проблему как можно скорее!"
-  ],
-  [
-    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
-    "Запрос отклонён: его отметка времени слишком старая. Проверьте время на устройстве и повторите попытку."
-  ],
-  [
-    "Failed to activate authenticator. Incorrect activation code!",
-    "Не удалось включить аутентификатор: неверный код активации."
-  ],
-  [
-    "Incorrect verification code.",
-    "Неверный код подтверждения."
-  ],
-  [
-    "Failed to activate authenticator. Invalid signature!",
-    "Не удалось включить аутентификатор: неверная подпись."
-  ],
-  [
-    "Invalid signature.",
-    "Неверная подпись."
-  ],
-  [
-    "Authentication request denied. Please wait for the next time window!",
-    "Запрос аутентификации отклонён. Дождитесь следующего кода."
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Смена адреса электронной почты пользователя пока не поддерживается."
-  ],
-  [
-    "Failed to verify request signature!",
-    "Не удалось проверить подпись запроса."
-  ],
-  [
-    "Failed to complete authenticator registration.",
-    "Не удалось завершить регистрацию аутентификатора."
-  ],
-  [
-    "An authenticator with this ID does not exist!",
-    "Аутентификатор с таким идентификатором не найден."
-  ],
-  [
-    "No appropriate authenticator found!",
-    "Подходящий аутентификатор не найден."
-  ],
-  [
-    "Failed to complete auth request.",
-    "Не удалось завершить запрос аутентификации."
-  ],
-  [
-    "You have exceeded your allowed number of tries!",
-    "Превышено допустимое число попыток."
-  ],
-  [
-    "Failed to start auth request.",
-    "Не удалось начать запрос аутентификации."
-  ],
-  [
-    "The auth request type and authenticator type do not match!",
-    "Тип запроса не совпадает с типом аутентификатора."
-  ],
-  [
-    "No trusted device with this ID was found!",
-    "Доверенное устройство с таким идентификатором не найдено."
-  ],
-  [
-    "This feature is only available for service administrators.",
-    "Эта функция доступна только администраторам сервиса."
-  ],
-  [
-    "An account with this email does not exist!",
-    "Аккаунта с этим адресом электронной почты не существует."
-  ],
-  [
-    "No SRP session with the given ID found!",
-    "Сеанс SRP с указанным идентификатором не найден."
-  ],
-  [
-    "This account already exists!",
-    "Этот аккаунт уже существует."
-  ],
-  [
-    "You are not allowed to change your email address.",
-    "Вам нельзя изменить адрес электронной почты."
-  ],
-  [
-    "There already exists an account with this email address!",
-    "Аккаунт с этим адресом электронной почты уже существует."
-  ],
-  [
-    "There is no account with this email address!",
-    "Аккаунта с этим адресом электронной почты нет."
-  ],
-  [
-    "Please provide an organization name!",
-    "Укажите название организации."
-  ],
-  [
-    "You're not allowed to create an organization right now.",
-    "Сейчас вам нельзя создать организацию."
-  ],
-  [
-    "Could not find provisioning for this organization!",
-    "Не найдены настройки выделения ресурсов для этой организации."
-  ],
-  [
-    "Only admins can make changes to organizations!",
-    "Изменять организацию могут только администраторы."
-  ],
-  [
-    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
-    "Значение minMemberUpdated должно быть не меньше предыдущего."
-  ],
-  [
-    "Only organization owners can add or remove members, change roles or create invites!",
-    "Добавлять и удалять участников, менять роли и создавать приглашения может только владелец организации."
-  ],
-  [
-    "You have reached the maximum number of members for this organization!",
-    "Достигнут предел числа участников организации."
-  ],
-  [
-    "You have reached the maximum number of groups for this organization!",
-    "Достигнут предел числа групп организации."
-  ],
-  [
-    "This vault cannot be synchronized because you're suspended from its organization.",
-    "Синхронизация хранилища невозможна: ваше участие в организации приостановлено."
-  ],
-  [
-    "No provisioning found for this vault!",
-    "Не найдены настройки выделения ресурсов для этого хранилища."
-  ],
-  [
-    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
-    "Нельзя изменять хранилище, пока его организация заморожена."
-  ],
-  [
-    "You can't make any updates to your vault while your account is in \"frozen\" state!",
-    "Нельзя изменять хранилище, пока аккаунт заморожен."
-  ],
-  [
-    "Shared vaults have to be attached to an organization.",
-    "Общее хранилище должно принадлежать организации."
-  ],
-  [
-    "You have reached the maximum number of vaults for this organization!",
-    "Достигнут предел числа хранилищ организации."
-  ],
-  [
-    "Only the invite recipient can accept the invite.",
-    "Принять приглашение может только тот, кому оно адресовано."
-  ],
-  [
-    "You have reached the file storage limit for this org!",
-    "Достигнут предел хранилища файлов организации."
-  ],
-  [
-    "You have reached the file storage limit for this account!",
-    "Достигнут предел хранилища файлов аккаунта."
-  ],
-  [
-    "This Padloc instance does not support this feature!",
-    "Этот сервер Padloc не поддерживает эту функцию."
-  ],
-  [
-    "No legacy account found.",
-    "Старый аккаунт не найден."
-  ],
-  [
-    "No suitable authenticator found!",
-    "Подходящий аутентификатор не найден."
-  ],
-  [
-    "You don't have the necessary permissions to perform this action!",
-    "Недостаточно прав для этого действия."
-  ],
-  [
-    "You don't have the necessary permissions to use this feature!",
-    "Недостаточно прав для этой функции."
-  ],
-  [
-    "Your current session is not valid in this context!",
-    "Текущий сеанс недействителен в этом контексте."
-  ],
-  [
-    "This multi factor authentication type is not supported by this server!",
-    "Этот сервер не поддерживает такой тип многофакторной аутентификации."
-  ],
-  [
-    "Failed to verify auth token",
-    "Не удалось проверить токен аутентификации."
-  ],
-  [
-    "There was something wrong with this request. Please try again!",
-    "С запросом что-то не так. Попробуйте ещё раз."
-  ],
-  [
-    "Email returned from authenticator does not match.",
-    "Адрес электронной почты от аутентификатора не совпадает."
-  ],
-  [
-    "Failed to retrieve auth token.",
-    "Не удалось получить токен аутентификации."
-  ],
-  [
-    "This authentication type can only be initialized for active accounts.",
-    "Этот тип аутентификации можно включить только для активного аккаунта."
-  ],
-  [
-    "Failed to activate authenticator. No registration options provided.",
-    "Не удалось включить аутентификатор: нет параметров регистрации."
-  ],
-  [
-    "Failed to activate authenticator. Failed to verify registration options.",
-    "Не удалось включить аутентификатор: не удалось проверить параметры регистрации."
-  ],
-  [
-    "Authenticator not fully registered.",
-    "Аутентификатор зарегистрирован не до конца."
-  ],
-  [
-    "Failed to complete authentication request.",
-    "Не удалось завершить запрос аутентификации."
-  ],
-  [
-    "Missing authenticator user handle.",
-    "Не указан идентификатор пользователя аутентификатора."
-  ],
-  [
-    "Cannot add vaults through an organization update.",
-    "Нельзя добавлять хранилища при обновлении организации."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Для синхронизации каталога нужен сервер Enterprise."
-  ],
-  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Вам выдан доступ к этому хранилищу, но чтобы увидеть содержимое, сначала должен войти другой пользователь, у которого доступ уже есть. Когда доступ будет готов, это предупреждение исчезнет само."
   ],
@@ -3006,6 +2826,190 @@
   [
     "No signed public key provided!",
     "Нет подписанного открытого ключа."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Не удалось проверить подпись запроса."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Запрос отклонён: его отметка времени слишком старая. Проверьте время на устройстве и повторите попытку."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Не удалось завершить регистрацию аутентификатора."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Аутентификатор с таким идентификатором не найден."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Подходящий аутентификатор не найден."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Не удалось завершить запрос аутентификации."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Превышено допустимое число попыток."
+  ],
+  [
+    "Failed to start auth request.",
+    "Не удалось начать запрос аутентификации."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Тип запроса не совпадает с типом аутентификатора."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Доверенное устройство с таким идентификатором не найдено."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Эта функция доступна только администраторам сервиса."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Аккаунта с этим адресом электронной почты не существует."
+  ],
+  [
+    "No srp session with the given id found!",
+    "Сеанс SRP с указанным идентификатором не найден."
+  ],
+  [
+    "This account already exists!",
+    "Этот аккаунт уже существует."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Вам нельзя изменить адрес электронной почты."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Аккаунт с этим адресом электронной почты уже существует."
+  ],
+  [
+    "There is no account with this email address!",
+    "Аккаунта с этим адресом электронной почты нет."
+  ],
+  [
+    "Please provide an organization name!",
+    "Укажите название организации."
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "Сейчас вам нельзя создать организацию."
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "Не найдены настройки выделения ресурсов для этой организации."
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "Изменять организацию могут только администраторы."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Значение minMemberUpdated должно быть не меньше предыдущего."
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "Добавлять и удалять участников, менять роли и создавать приглашения может только владелец организации."
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "Достигнут предел числа участников организации."
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "Достигнут предел числа групп организации."
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "Нельзя добавлять хранилища при обновлении организации."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Для синхронизации каталога нужен сервер Enterprise."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from it's organization.",
+    "Синхронизация хранилища невозможна: ваше участие в организации приостановлено."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Не найдены настройки выделения ресурсов для этого хранилища."
+  ],
+  [
+    "You can not make any updates to a vault while it's organization is in \"frozen\" state!",
+    "Нельзя изменять хранилище, пока его организация заморожена."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Нельзя изменять хранилище, пока аккаунт заморожен."
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "Общее хранилище должно принадлежать организации."
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "Достигнут предел числа хранилищ организации."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Принять приглашение может только тот, кому оно адресовано."
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "Достигнут предел хранилища файлов организации."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Достигнут предел хранилища файлов аккаунта."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Этот сервер Padloc не поддерживает эту функцию."
+  ],
+  [
+    "No legacy account found.",
+    "Старый аккаунт не найден."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Подходящий аутентификатор не найден."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Недостаточно прав для этого действия."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Недостаточно прав для этой функции."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Текущий сеанс недействителен в этом контексте."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Этот сервер не поддерживает такой тип многофакторной аутентификации."
+  ],
+  [
+    "Failed to verify auth token",
+    "Не удалось проверить токен аутентификации."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "При обработке вашего запроса произошла ошибка. Мы уже сообщили об этом нашей команде. Она решит проблему как можно скорее!"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Смена адреса электронной почты пользователя пока не поддерживается."
   ],
   [
     "Please enter the six digit verification code sent to {0}!",

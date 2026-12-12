@@ -45,7 +45,8 @@ function extract(files: ts.SourceFile[]) {
         function traverseNode(node: ts.Node) {
             if (node.kind === ts.SyntaxKind.CallExpression) {
                 const call = node as ts.CallExpression;
-                if ((call.expression as ts.Identifier).escapedText === "$l") {
+                const name = (call.expression as ts.Identifier).escapedText;
+                if (name === "$l" || name === "$msg") {
                     const fileText = file.getText();
                     const { line, character } = file.getLineAndCharacterOfPosition(call.getFullStart());
                     const keyExpr = call.arguments[0];

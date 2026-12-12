@@ -2496,6 +2496,66 @@
     "Güncelleme Mevcut"
   ],
   [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Doğrulayıcı etkinleştirilemedi. Etkinleştirme kodu yanlış!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Doğrulama kodu yanlış."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Doğrulayıcı etkinleştirilemedi. İmza geçersiz!"
+  ],
+  [
+    "Invalid signature.",
+    "Geçersiz imza."
+  ],
+  [
+    "Incorrect verification code!",
+    "Doğrulama kodu yanlış."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Kimlik doğrulama isteği reddedildi. Lütfen bir sonraki zaman aralığını bekleyin!"
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "Bu istekle ilgili bir sorun oluştu. Lütfen tekrar deneyin!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Doğrulayıcının döndürdüğü e-posta adresi eşleşmiyor."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Kimlik doğrulama belirteci alınamadı."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Bu kimlik doğrulama türü yalnızca etkin hesaplar için başlatılabilir."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Doğrulayıcının kullanıcı kimliği eksik."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Doğrulayıcı etkinleştirilemedi. Kayıt seçenekleri belirtilmedi."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Doğrulayıcı etkinleştirilemedi. Kayıt seçenekleri doğrulanamadı."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Doğrulayıcı kaydı tamamlanmamış."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Kimlik doğrulama isteği tamamlanamadı."
+  ],
+  [
     "Created",
     "Oluşturulma Tarihi"
   ],
@@ -2636,246 +2696,6 @@
     "{0} adresine e-posta gönderilemedi."
   ],
   [
-    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
-    "İsteğiniz işlenirken bir hata oluştu. Ekibimiz bilgilendirildi ve sorunu en kısa sürede çözecek!"
-  ],
-  [
-    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
-    "Zaman damgası çok eski olduğu için istek reddedildi. Yerel saatinizin doğru ayarlandığından emin olun ve tekrar deneyin!"
-  ],
-  [
-    "Failed to activate authenticator. Incorrect activation code!",
-    "Doğrulayıcı etkinleştirilemedi. Etkinleştirme kodu yanlış!"
-  ],
-  [
-    "Incorrect verification code.",
-    "Doğrulama kodu yanlış."
-  ],
-  [
-    "Failed to activate authenticator. Invalid signature!",
-    "Doğrulayıcı etkinleştirilemedi. İmza geçersiz!"
-  ],
-  [
-    "Invalid signature.",
-    "Geçersiz imza."
-  ],
-  [
-    "Authentication request denied. Please wait for the next time window!",
-    "Kimlik doğrulama isteği reddedildi. Lütfen bir sonraki zaman aralığını bekleyin!"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Kullanıcıların e-posta adreslerini değiştirme şu anda desteklenmiyor."
-  ],
-  [
-    "Failed to verify request signature!",
-    "İstek imzası doğrulanamadı."
-  ],
-  [
-    "Failed to complete authenticator registration.",
-    "Doğrulayıcı kaydı tamamlanamadı."
-  ],
-  [
-    "An authenticator with this ID does not exist!",
-    "Bu kimliğe sahip bir doğrulayıcı yok."
-  ],
-  [
-    "No appropriate authenticator found!",
-    "Uygun doğrulayıcı bulunamadı."
-  ],
-  [
-    "Failed to complete auth request.",
-    "Kimlik doğrulama isteği tamamlanamadı."
-  ],
-  [
-    "You have exceeded your allowed number of tries!",
-    "İzin verilen deneme sayısını aştınız!"
-  ],
-  [
-    "Failed to start auth request.",
-    "Kimlik doğrulama isteği başlatılamadı."
-  ],
-  [
-    "The auth request type and authenticator type do not match!",
-    "Kimlik doğrulama isteğinin türü ile doğrulayıcının türü eşleşmiyor."
-  ],
-  [
-    "No trusted device with this ID was found!",
-    "Bu kimliğe sahip güvenilir bir cihaz bulunamadı."
-  ],
-  [
-    "This feature is only available for service administrators.",
-    "Bu özellik yalnızca hizmet yöneticileri tarafından kullanılabilir."
-  ],
-  [
-    "An account with this email does not exist!",
-    "Bu e-posta adresine sahip bir hesap yok."
-  ],
-  [
-    "No SRP session with the given ID found!",
-    "Belirtilen kimliğe sahip SRP oturumu bulunamadı."
-  ],
-  [
-    "This account already exists!",
-    "Bu hesap zaten var."
-  ],
-  [
-    "You are not allowed to change your email address.",
-    "E-posta adresinizi değiştirme izniniz yok."
-  ],
-  [
-    "There already exists an account with this email address!",
-    "Bu e-posta adresiyle kayıtlı bir hesap zaten var."
-  ],
-  [
-    "There is no account with this email address!",
-    "Bu e-posta adresiyle kayıtlı bir hesap yok."
-  ],
-  [
-    "Please provide an organization name!",
-    "Lütfen bir organizasyon adı girin!"
-  ],
-  [
-    "You're not allowed to create an organization right now.",
-    "Şu anda organizasyon oluşturma izniniz yok."
-  ],
-  [
-    "Could not find provisioning for this organization!",
-    "Bu organizasyon için kaynak sağlama ayarları bulunamadı."
-  ],
-  [
-    "Only admins can make changes to organizations!",
-    "Organizasyonlarda yalnızca yöneticiler değişiklik yapabilir."
-  ],
-  [
-    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
-    "`minMemberUpdated` değeri önceki değere eşit veya ondan büyük olmalıdır."
-  ],
-  [
-    "Only organization owners can add or remove members, change roles or create invites!",
-    "Yalnızca organizasyon sahipleri üye ekleyebilir veya kaldırabilir, rolleri değiştirebilir ya da davet oluşturabilir."
-  ],
-  [
-    "You have reached the maximum number of members for this organization!",
-    "Bu organizasyon için üye sınırına ulaştınız."
-  ],
-  [
-    "You have reached the maximum number of groups for this organization!",
-    "Bu organizasyon için grup sınırına ulaştınız."
-  ],
-  [
-    "This vault cannot be synchronized because you're suspended from its organization.",
-    "Bu kasanın bağlı olduğu organizasyondaki üyeliğiniz askıya alındığı için kasa eşitlenemiyor."
-  ],
-  [
-    "No provisioning found for this vault!",
-    "Bu kasa için kaynak sağlama ayarları bulunamadı."
-  ],
-  [
-    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
-    "Bağlı olduğu organizasyon dondurulmuşken kasada değişiklik yapamazsınız."
-  ],
-  [
-    "You can't make any updates to your vault while your account is in \"frozen\" state!",
-    "Hesabınız dondurulmuşken kasanızda değişiklik yapamazsınız."
-  ],
-  [
-    "Shared vaults have to be attached to an organization.",
-    "Paylaşılan kasalar bir organizasyona bağlı olmalıdır."
-  ],
-  [
-    "You have reached the maximum number of vaults for this organization!",
-    "Bu organizasyon için kasa sınırına ulaştınız."
-  ],
-  [
-    "Only the invite recipient can accept the invite.",
-    "Daveti yalnızca davetin alıcısı kabul edebilir."
-  ],
-  [
-    "You have reached the file storage limit for this org!",
-    "Bu organizasyonun dosya depolama sınırına ulaştınız."
-  ],
-  [
-    "You have reached the file storage limit for this account!",
-    "Bu hesabın dosya depolama sınırına ulaştınız."
-  ],
-  [
-    "This Padloc instance does not support this feature!",
-    "Bu Padloc kurulumu bu özelliği desteklemiyor."
-  ],
-  [
-    "No legacy account found.",
-    "Eski hesap bulunamadı."
-  ],
-  [
-    "No suitable authenticator found!",
-    "Uygun doğrulayıcı bulunamadı."
-  ],
-  [
-    "You don't have the necessary permissions to perform this action!",
-    "Bu işlem için gerekli izinlere sahip değilsiniz."
-  ],
-  [
-    "You don't have the necessary permissions to use this feature!",
-    "Bu özelliği kullanmak için gerekli izinlere sahip değilsiniz."
-  ],
-  [
-    "Your current session is not valid in this context!",
-    "Geçerli oturumunuz bu bağlamda geçersiz."
-  ],
-  [
-    "This multi factor authentication type is not supported by this server!",
-    "Bu sunucu bu çok faktörlü kimlik doğrulama türünü desteklemiyor."
-  ],
-  [
-    "Failed to verify auth token",
-    "Kimlik doğrulama belirteci doğrulanamadı."
-  ],
-  [
-    "There was something wrong with this request. Please try again!",
-    "Bu istekle ilgili bir sorun oluştu. Lütfen tekrar deneyin!"
-  ],
-  [
-    "Email returned from authenticator does not match.",
-    "Doğrulayıcının döndürdüğü e-posta adresi eşleşmiyor."
-  ],
-  [
-    "Failed to retrieve auth token.",
-    "Kimlik doğrulama belirteci alınamadı."
-  ],
-  [
-    "This authentication type can only be initialized for active accounts.",
-    "Bu kimlik doğrulama türü yalnızca etkin hesaplar için başlatılabilir."
-  ],
-  [
-    "Failed to activate authenticator. No registration options provided.",
-    "Doğrulayıcı etkinleştirilemedi. Kayıt seçenekleri belirtilmedi."
-  ],
-  [
-    "Failed to activate authenticator. Failed to verify registration options.",
-    "Doğrulayıcı etkinleştirilemedi. Kayıt seçenekleri doğrulanamadı."
-  ],
-  [
-    "Authenticator not fully registered.",
-    "Doğrulayıcı kaydı tamamlanmamış."
-  ],
-  [
-    "Failed to complete authentication request.",
-    "Kimlik doğrulama isteği tamamlanamadı."
-  ],
-  [
-    "Missing authenticator user handle.",
-    "Doğrulayıcının kullanıcı kimliği eksik."
-  ],
-  [
-    "Cannot add vaults through an organization update.",
-    "Organizasyon güncellenerek kasa eklenemez."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Dizin eşitleme için Enterprise sunucusu gerekir."
-  ],
-  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Bu kasaya erişim izniniz var ancak içeriğini görebilmeniz için önce kasaya erişimi olan başka birinin kendi hesabına giriş yapması gerekiyor. Tam erişim sağladığınızda bu uyarı kendiliğinden kaybolacak."
   ],
@@ -3006,6 +2826,190 @@
   [
     "No signed public key provided!",
     "İmzalı açık anahtar sağlanmadı."
+  ],
+  [
+    "Failed to verify request signature!",
+    "İstek imzası doğrulanamadı."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Zaman damgası çok eski olduğu için istek reddedildi. Yerel saatinizin doğru ayarlandığından emin olun ve tekrar deneyin!"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Doğrulayıcı kaydı tamamlanamadı."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Bu kimliğe sahip bir doğrulayıcı yok."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Uygun doğrulayıcı bulunamadı."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Kimlik doğrulama isteği tamamlanamadı."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "İzin verilen deneme sayısını aştınız!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Kimlik doğrulama isteği başlatılamadı."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Kimlik doğrulama isteğinin türü ile doğrulayıcının türü eşleşmiyor."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Bu kimliğe sahip güvenilir bir cihaz bulunamadı."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Bu özellik yalnızca hizmet yöneticileri tarafından kullanılabilir."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Bu e-posta adresine sahip bir hesap yok."
+  ],
+  [
+    "No srp session with the given id found!",
+    "Belirtilen kimliğe sahip SRP oturumu bulunamadı."
+  ],
+  [
+    "This account already exists!",
+    "Bu hesap zaten var."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "E-posta adresinizi değiştirme izniniz yok."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Bu e-posta adresiyle kayıtlı bir hesap zaten var."
+  ],
+  [
+    "There is no account with this email address!",
+    "Bu e-posta adresiyle kayıtlı bir hesap yok."
+  ],
+  [
+    "Please provide an organization name!",
+    "Lütfen bir organizasyon adı girin!"
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "Şu anda organizasyon oluşturma izniniz yok."
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "Bu organizasyon için kaynak sağlama ayarları bulunamadı."
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "Organizasyonlarda yalnızca yöneticiler değişiklik yapabilir."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "`minMemberUpdated` değeri önceki değere eşit veya ondan büyük olmalıdır."
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "Yalnızca organizasyon sahipleri üye ekleyebilir veya kaldırabilir, rolleri değiştirebilir ya da davet oluşturabilir."
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "Bu organizasyon için üye sınırına ulaştınız."
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "Bu organizasyon için grup sınırına ulaştınız."
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "Organizasyon güncellenerek kasa eklenemez."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Dizin eşitleme için Enterprise sunucusu gerekir."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from it's organization.",
+    "Bu kasanın bağlı olduğu organizasyondaki üyeliğiniz askıya alındığı için kasa eşitlenemiyor."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Bu kasa için kaynak sağlama ayarları bulunamadı."
+  ],
+  [
+    "You can not make any updates to a vault while it's organization is in \"frozen\" state!",
+    "Bağlı olduğu organizasyon dondurulmuşken kasada değişiklik yapamazsınız."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Hesabınız dondurulmuşken kasanızda değişiklik yapamazsınız."
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "Paylaşılan kasalar bir organizasyona bağlı olmalıdır."
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "Bu organizasyon için kasa sınırına ulaştınız."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Daveti yalnızca davetin alıcısı kabul edebilir."
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "Bu organizasyonun dosya depolama sınırına ulaştınız."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Bu hesabın dosya depolama sınırına ulaştınız."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Bu Padloc kurulumu bu özelliği desteklemiyor."
+  ],
+  [
+    "No legacy account found.",
+    "Eski hesap bulunamadı."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Uygun doğrulayıcı bulunamadı."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Bu işlem için gerekli izinlere sahip değilsiniz."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Bu özelliği kullanmak için gerekli izinlere sahip değilsiniz."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Geçerli oturumunuz bu bağlamda geçersiz."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Bu sunucu bu çok faktörlü kimlik doğrulama türünü desteklemiyor."
+  ],
+  [
+    "Failed to verify auth token",
+    "Kimlik doğrulama belirteci doğrulanamadı."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "İsteğiniz işlenirken bir hata oluştu. Ekibimiz bilgilendirildi ve sorunu en kısa sürede çözecek!"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Kullanıcıların e-posta adreslerini değiştirme şu anda desteklenmiyor."
   ],
   [
     "Please enter the six digit verification code sent to {0}!",

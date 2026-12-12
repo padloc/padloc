@@ -2496,6 +2496,66 @@
     "Dostępna aktualizacja"
   ],
   [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Nie udało się aktywować autentykatora. Błędny kod aktywacyjny!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Błędny kod weryfikacyjny."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Nie udało się aktywować autentykatora. Nieprawidłowy podpis!"
+  ],
+  [
+    "Invalid signature.",
+    "Nieprawidłowy podpis."
+  ],
+  [
+    "Incorrect verification code!",
+    "Błędny kod weryfikacyjny."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Odrzucono żądanie uwierzytelnienia. Poczekaj na następny przedział czasu."
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "Wystąpił problem z żądaniem. Spróbuj ponownie!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Adres e-mail zwrócony przez autentykator nie jest zgodny z oczekiwanym."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Nie udało się pobrać tokenu uwierzytelniania."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Ten typ uwierzytelniania można zainicjować tylko dla aktywnych kont."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Brak identyfikatora użytkownika autentykatora."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Nie udało się aktywować autentykatora. Brak opcji rejestracji."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Nie udało się aktywować autentykatora. Nie można zweryfikować opcji rejestracji."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Rejestracja autentykatora jest niepełna."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Nie udało się dokończyć żądania uwierzytelnienia."
+  ],
+  [
     "Created",
     "Utworzone"
   ],
@@ -2636,246 +2696,6 @@
     "Nie udało się wysłać wiadomości na adres {0}."
   ],
   [
-    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
-    "Podczas przetwarzania żądania wystąpił błąd. Nasz zespół został powiadomiony i jak najszybciej rozwiąże problem!"
-  ],
-  [
-    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
-    "Żądanie odrzucono, ponieważ jego znacznik czasu jest zbyt stary. Sprawdź, czy lokalny zegar pokazuje właściwą godzinę, i spróbuj ponownie!"
-  ],
-  [
-    "Failed to activate authenticator. Incorrect activation code!",
-    "Nie udało się aktywować autentykatora. Błędny kod aktywacyjny!"
-  ],
-  [
-    "Incorrect verification code.",
-    "Błędny kod weryfikacyjny."
-  ],
-  [
-    "Failed to activate authenticator. Invalid signature!",
-    "Nie udało się aktywować autentykatora. Nieprawidłowy podpis!"
-  ],
-  [
-    "Invalid signature.",
-    "Nieprawidłowy podpis."
-  ],
-  [
-    "Authentication request denied. Please wait for the next time window!",
-    "Odrzucono żądanie uwierzytelnienia. Poczekaj na następny przedział czasu."
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Zmiana adresów e-mail użytkowników nie jest obecnie obsługiwana."
-  ],
-  [
-    "Failed to verify request signature!",
-    "Nie udało się zweryfikować podpisu żądania."
-  ],
-  [
-    "Failed to complete authenticator registration.",
-    "Nie udało się ukończyć rejestracji autentykatora."
-  ],
-  [
-    "An authenticator with this ID does not exist!",
-    "Autentykator o tym identyfikatorze nie istnieje."
-  ],
-  [
-    "No appropriate authenticator found!",
-    "Nie znaleziono odpowiedniego autentykatora."
-  ],
-  [
-    "Failed to complete auth request.",
-    "Nie udało się dokończyć żądania uwierzytelnienia."
-  ],
-  [
-    "You have exceeded your allowed number of tries!",
-    "Przekroczono dopuszczalną liczbę prób!"
-  ],
-  [
-    "Failed to start auth request.",
-    "Nie udało się zainicjować żądania uwierzytelnienia."
-  ],
-  [
-    "The auth request type and authenticator type do not match!",
-    "Typ żądania uwierzytelnienia nie pasuje do typu autentykatora."
-  ],
-  [
-    "No trusted device with this ID was found!",
-    "Nie znaleziono zaufanego urządzenia o tym identyfikatorze."
-  ],
-  [
-    "This feature is only available for service administrators.",
-    "Ta funkcja jest dostępna tylko dla administratorów usługi."
-  ],
-  [
-    "An account with this email does not exist!",
-    "Nie ma konta z tym adresem e-mail."
-  ],
-  [
-    "No SRP session with the given ID found!",
-    "Nie znaleziono sesji SRP o podanym identyfikatorze."
-  ],
-  [
-    "This account already exists!",
-    "To konto już istnieje."
-  ],
-  [
-    "You are not allowed to change your email address.",
-    "Nie masz uprawnień do zmiany adresu e-mail."
-  ],
-  [
-    "There already exists an account with this email address!",
-    "Konto z tym adresem e-mail już istnieje."
-  ],
-  [
-    "There is no account with this email address!",
-    "Nie ma konta z tym adresem e-mail."
-  ],
-  [
-    "Please provide an organization name!",
-    "Podaj nazwę organizacji!"
-  ],
-  [
-    "You're not allowed to create an organization right now.",
-    "Nie możesz teraz utworzyć organizacji."
-  ],
-  [
-    "Could not find provisioning for this organization!",
-    "Nie znaleziono ustawień przydzielania zasobów dla tej organizacji."
-  ],
-  [
-    "Only admins can make changes to organizations!",
-    "Tylko administratorzy mogą wprowadzać zmiany w organizacjach."
-  ],
-  [
-    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
-    "Wartość `minMemberUpdated` musi być co najmniej równa poprzedniej."
-  ],
-  [
-    "Only organization owners can add or remove members, change roles or create invites!",
-    "Tylko właściciele organizacji mogą dodawać lub usuwać członków, zmieniać role i tworzyć zaproszenia."
-  ],
-  [
-    "You have reached the maximum number of members for this organization!",
-    "Osiągnięto maksymalną liczbę członków tej organizacji."
-  ],
-  [
-    "You have reached the maximum number of groups for this organization!",
-    "Osiągnięto maksymalną liczbę grup w tej organizacji."
-  ],
-  [
-    "This vault cannot be synchronized because you're suspended from its organization.",
-    "Nie można zsynchronizować sejfu, ponieważ Twoje członkostwo w jego organizacji jest zawieszone."
-  ],
-  [
-    "No provisioning found for this vault!",
-    "Nie znaleziono ustawień przydzielania zasobów dla tego sejfu."
-  ],
-  [
-    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
-    "Nie możesz zmieniać sejfu, gdy jego organizacja jest zamrożona."
-  ],
-  [
-    "You can't make any updates to your vault while your account is in \"frozen\" state!",
-    "Nie możesz zmieniać sejfu, gdy Twoje konto jest zamrożone."
-  ],
-  [
-    "Shared vaults have to be attached to an organization.",
-    "Współdzielone sejfy muszą być przypisane do organizacji."
-  ],
-  [
-    "You have reached the maximum number of vaults for this organization!",
-    "Osiągnięto maksymalną liczbę sejfów w tej organizacji."
-  ],
-  [
-    "Only the invite recipient can accept the invite.",
-    "Tylko adresat może przyjąć zaproszenie."
-  ],
-  [
-    "You have reached the file storage limit for this org!",
-    "Osiągnięto limit miejsca na pliki tej organizacji."
-  ],
-  [
-    "You have reached the file storage limit for this account!",
-    "Osiągnięto limit miejsca na pliki tego konta."
-  ],
-  [
-    "This Padloc instance does not support this feature!",
-    "Ta instancja Padloc nie obsługuje tej funkcji."
-  ],
-  [
-    "No legacy account found.",
-    "Nie znaleziono konta starszego typu."
-  ],
-  [
-    "No suitable authenticator found!",
-    "Nie znaleziono odpowiedniego autentykatora."
-  ],
-  [
-    "You don't have the necessary permissions to perform this action!",
-    "Nie masz uprawnień do wykonania tej czynności."
-  ],
-  [
-    "You don't have the necessary permissions to use this feature!",
-    "Nie masz uprawnień do korzystania z tej funkcji."
-  ],
-  [
-    "Your current session is not valid in this context!",
-    "Bieżąca sesja jest nieważna w tym kontekście."
-  ],
-  [
-    "This multi factor authentication type is not supported by this server!",
-    "Ten serwer nie obsługuje tego typu uwierzytelniania wieloskładnikowego."
-  ],
-  [
-    "Failed to verify auth token",
-    "Nie udało się zweryfikować tokenu uwierzytelniania."
-  ],
-  [
-    "There was something wrong with this request. Please try again!",
-    "Wystąpił problem z żądaniem. Spróbuj ponownie!"
-  ],
-  [
-    "Email returned from authenticator does not match.",
-    "Adres e-mail zwrócony przez autentykator nie jest zgodny z oczekiwanym."
-  ],
-  [
-    "Failed to retrieve auth token.",
-    "Nie udało się pobrać tokenu uwierzytelniania."
-  ],
-  [
-    "This authentication type can only be initialized for active accounts.",
-    "Ten typ uwierzytelniania można zainicjować tylko dla aktywnych kont."
-  ],
-  [
-    "Failed to activate authenticator. No registration options provided.",
-    "Nie udało się aktywować autentykatora. Brak opcji rejestracji."
-  ],
-  [
-    "Failed to activate authenticator. Failed to verify registration options.",
-    "Nie udało się aktywować autentykatora. Nie można zweryfikować opcji rejestracji."
-  ],
-  [
-    "Authenticator not fully registered.",
-    "Rejestracja autentykatora jest niepełna."
-  ],
-  [
-    "Failed to complete authentication request.",
-    "Nie udało się dokończyć żądania uwierzytelnienia."
-  ],
-  [
-    "Missing authenticator user handle.",
-    "Brak identyfikatora użytkownika autentykatora."
-  ],
-  [
-    "Cannot add vaults through an organization update.",
-    "Nie można dodawać sejfów przez aktualizację organizacji."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Synchronizacja katalogu wymaga serwera Enterprise."
-  ],
-  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Otrzymałeś dostęp do tego sejfu, ale zanim będziesz mógł zobaczyć jego zawartość, ktoś inny z dostępem do niego musi najpierw zalogować się na swoje konto. Gdy uzyskasz pełny dostęp, to ostrzeżenie zniknie automatycznie."
   ],
@@ -3006,6 +2826,190 @@
   [
     "No signed public key provided!",
     "Nie podano podpisanego klucza publicznego."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Nie udało się zweryfikować podpisu żądania."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Żądanie odrzucono, ponieważ jego znacznik czasu jest zbyt stary. Sprawdź, czy lokalny zegar pokazuje właściwą godzinę, i spróbuj ponownie!"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Nie udało się ukończyć rejestracji autentykatora."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Autentykator o tym identyfikatorze nie istnieje."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Nie znaleziono odpowiedniego autentykatora."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Nie udało się dokończyć żądania uwierzytelnienia."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Przekroczono dopuszczalną liczbę prób!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Nie udało się zainicjować żądania uwierzytelnienia."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Typ żądania uwierzytelnienia nie pasuje do typu autentykatora."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Nie znaleziono zaufanego urządzenia o tym identyfikatorze."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Ta funkcja jest dostępna tylko dla administratorów usługi."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Nie ma konta z tym adresem e-mail."
+  ],
+  [
+    "No srp session with the given id found!",
+    "Nie znaleziono sesji SRP o podanym identyfikatorze."
+  ],
+  [
+    "This account already exists!",
+    "To konto już istnieje."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Nie masz uprawnień do zmiany adresu e-mail."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Konto z tym adresem e-mail już istnieje."
+  ],
+  [
+    "There is no account with this email address!",
+    "Nie ma konta z tym adresem e-mail."
+  ],
+  [
+    "Please provide an organization name!",
+    "Podaj nazwę organizacji!"
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "Nie możesz teraz utworzyć organizacji."
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "Nie znaleziono ustawień przydzielania zasobów dla tej organizacji."
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "Tylko administratorzy mogą wprowadzać zmiany w organizacjach."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Wartość `minMemberUpdated` musi być co najmniej równa poprzedniej."
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "Tylko właściciele organizacji mogą dodawać lub usuwać członków, zmieniać role i tworzyć zaproszenia."
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "Osiągnięto maksymalną liczbę członków tej organizacji."
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "Osiągnięto maksymalną liczbę grup w tej organizacji."
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "Nie można dodawać sejfów przez aktualizację organizacji."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Synchronizacja katalogu wymaga serwera Enterprise."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from it's organization.",
+    "Nie można zsynchronizować sejfu, ponieważ Twoje członkostwo w jego organizacji jest zawieszone."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Nie znaleziono ustawień przydzielania zasobów dla tego sejfu."
+  ],
+  [
+    "You can not make any updates to a vault while it's organization is in \"frozen\" state!",
+    "Nie możesz zmieniać sejfu, gdy jego organizacja jest zamrożona."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Nie możesz zmieniać sejfu, gdy Twoje konto jest zamrożone."
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "Współdzielone sejfy muszą być przypisane do organizacji."
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "Osiągnięto maksymalną liczbę sejfów w tej organizacji."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Tylko adresat może przyjąć zaproszenie."
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "Osiągnięto limit miejsca na pliki tej organizacji."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Osiągnięto limit miejsca na pliki tego konta."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Ta instancja Padloc nie obsługuje tej funkcji."
+  ],
+  [
+    "No legacy account found.",
+    "Nie znaleziono konta starszego typu."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Nie znaleziono odpowiedniego autentykatora."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Nie masz uprawnień do wykonania tej czynności."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Nie masz uprawnień do korzystania z tej funkcji."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Bieżąca sesja jest nieważna w tym kontekście."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Ten serwer nie obsługuje tego typu uwierzytelniania wieloskładnikowego."
+  ],
+  [
+    "Failed to verify auth token",
+    "Nie udało się zweryfikować tokenu uwierzytelniania."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Podczas przetwarzania żądania wystąpił błąd. Nasz zespół został powiadomiony i jak najszybciej rozwiąże problem!"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Zmiana adresów e-mail użytkowników nie jest obecnie obsługiwana."
   ],
   [
     "Please enter the six digit verification code sent to {0}!",

@@ -79,4 +79,9 @@ export function translate(msg: string, ...fmtArgs: string[]) {
     return res.replace(/\{(\d+)\}/g, (placeholder, index) => fmtArgs[index] ?? placeholder);
 }
 
+/** Mark a message for extraction without translating it until the client receives it. */
+export function $msg(message: string): string {
+    return message;
+}
+
 export { translate as $l };

@@ -2496,6 +2496,66 @@
     "有更新可用"
   ],
   [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "無法啟用驗證器。啟用碼錯誤！"
+  ],
+  [
+    "Incorrect verification code.",
+    "驗證碼錯誤。"
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "無法啟用驗證器。簽章無效！"
+  ],
+  [
+    "Invalid signature.",
+    "簽章無效。"
+  ],
+  [
+    "Incorrect verification code!",
+    "驗證碼錯誤。"
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "驗證要求遭拒。請等到下一個時段再試！"
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "此要求發生問題。請再試一次！"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "驗證器傳回的電子郵件地址不符。"
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "無法取得身分驗證權杖。"
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "只有使用中的帳戶才能初始化這種驗證方式。"
+  ],
+  [
+    "Missing authenticator user handle.",
+    "缺少驗證器的使用者識別碼。"
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "無法啟用驗證器。未提供註冊選項。"
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "無法啟用驗證器。無法驗證註冊選項。"
+  ],
+  [
+    "Authenticator not fully registered.",
+    "驗證器尚未完成註冊。"
+  ],
+  [
+    "Failed to complete authentication request.",
+    "無法完成驗證要求。"
+  ],
+  [
     "Created",
     "已創建"
   ],
@@ -2636,246 +2696,6 @@
     "無法寄送電子郵件至 {0}。"
   ],
   [
-    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
-    "處理您的請求時發生錯誤。我們的團隊已收到通知，會盡快解決問題！"
-  ],
-  [
-    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
-    "要求的時間戳記過舊，因此遭到拒絕。請確認本機時鐘的時間正確，然後再試一次！"
-  ],
-  [
-    "Failed to activate authenticator. Incorrect activation code!",
-    "無法啟用驗證器。啟用碼錯誤！"
-  ],
-  [
-    "Incorrect verification code.",
-    "驗證碼錯誤。"
-  ],
-  [
-    "Failed to activate authenticator. Invalid signature!",
-    "無法啟用驗證器。簽章無效！"
-  ],
-  [
-    "Invalid signature.",
-    "簽章無效。"
-  ],
-  [
-    "Authentication request denied. Please wait for the next time window!",
-    "驗證要求遭拒。請等到下一個時段再試！"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "目前不支援變更使用者的電子郵件地址。"
-  ],
-  [
-    "Failed to verify request signature!",
-    "無法驗證要求的簽章！"
-  ],
-  [
-    "Failed to complete authenticator registration.",
-    "無法完成驗證器註冊。"
-  ],
-  [
-    "An authenticator with this ID does not exist!",
-    "此 ID 的驗證器不存在！"
-  ],
-  [
-    "No appropriate authenticator found!",
-    "找不到合適的驗證器！"
-  ],
-  [
-    "Failed to complete auth request.",
-    "無法完成驗證要求。"
-  ],
-  [
-    "You have exceeded your allowed number of tries!",
-    "已超過允許的嘗試次數！"
-  ],
-  [
-    "Failed to start auth request.",
-    "無法啟動驗證要求。"
-  ],
-  [
-    "The auth request type and authenticator type do not match!",
-    "驗證要求類型與驗證器類型不符！"
-  ],
-  [
-    "No trusted device with this ID was found!",
-    "找不到此 ID 的受信任裝置！"
-  ],
-  [
-    "This feature is only available for service administrators.",
-    "只有服務管理員可以使用此功能。"
-  ],
-  [
-    "An account with this email does not exist!",
-    "此電子郵件地址沒有對應的帳戶！"
-  ],
-  [
-    "No SRP session with the given ID found!",
-    "找不到指定 ID 的 SRP 工作階段！"
-  ],
-  [
-    "This account already exists!",
-    "此帳戶已存在！"
-  ],
-  [
-    "You are not allowed to change your email address.",
-    "您沒有權限變更電子郵件地址。"
-  ],
-  [
-    "There already exists an account with this email address!",
-    "已有帳戶使用此電子郵件地址！"
-  ],
-  [
-    "There is no account with this email address!",
-    "沒有帳戶使用此電子郵件地址！"
-  ],
-  [
-    "Please provide an organization name!",
-    "請提供組織名稱！"
-  ],
-  [
-    "You're not allowed to create an organization right now.",
-    "您目前沒有權限建立組織。"
-  ],
-  [
-    "Could not find provisioning for this organization!",
-    "找不到此組織的佈建設定！"
-  ],
-  [
-    "Only admins can make changes to organizations!",
-    "只有管理員可以修改組織！"
-  ],
-  [
-    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
-    "`minMemberUpdated` 屬性的值必須大於或等於先前的值！"
-  ],
-  [
-    "Only organization owners can add or remove members, change roles or create invites!",
-    "只有組織擁有者可以新增或移除成員、變更角色或建立邀請！"
-  ],
-  [
-    "You have reached the maximum number of members for this organization!",
-    "已達此組織的成員人數上限！"
-  ],
-  [
-    "You have reached the maximum number of groups for this organization!",
-    "已達此組織的群組數量上限！"
-  ],
-  [
-    "This vault cannot be synchronized because you're suspended from its organization.",
-    "您在此密碼庫所屬組織的成員資格已暫停，因此無法同步此密碼庫。"
-  ],
-  [
-    "No provisioning found for this vault!",
-    "找不到此密碼庫的佈建設定！"
-  ],
-  [
-    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
-    "密碼庫所屬的組織遭凍結時，您無法更新該密碼庫！"
-  ],
-  [
-    "You can't make any updates to your vault while your account is in \"frozen\" state!",
-    "帳戶遭凍結時，您無法更新密碼庫！"
-  ],
-  [
-    "Shared vaults have to be attached to an organization.",
-    "共用密碼庫必須隸屬於某個組織。"
-  ],
-  [
-    "You have reached the maximum number of vaults for this organization!",
-    "已達此組織的密碼庫數量上限！"
-  ],
-  [
-    "Only the invite recipient can accept the invite.",
-    "只有受邀者可以接受邀請。"
-  ],
-  [
-    "You have reached the file storage limit for this org!",
-    "已達此組織的檔案儲存空間上限！"
-  ],
-  [
-    "You have reached the file storage limit for this account!",
-    "已達此帳戶的檔案儲存空間上限！"
-  ],
-  [
-    "This Padloc instance does not support this feature!",
-    "此 Padloc 執行個體不支援此功能！"
-  ],
-  [
-    "No legacy account found.",
-    "找不到舊版帳戶。"
-  ],
-  [
-    "No suitable authenticator found!",
-    "找不到合適的驗證器！"
-  ],
-  [
-    "You don't have the necessary permissions to perform this action!",
-    "您沒有執行此操作所需的權限！"
-  ],
-  [
-    "You don't have the necessary permissions to use this feature!",
-    "您沒有使用此功能所需的權限！"
-  ],
-  [
-    "Your current session is not valid in this context!",
-    "您目前的工作階段在此情境下無效！"
-  ],
-  [
-    "This multi factor authentication type is not supported by this server!",
-    "此伺服器不支援這種多重要素驗證方式！"
-  ],
-  [
-    "Failed to verify auth token",
-    "無法驗證身分驗證權杖。"
-  ],
-  [
-    "There was something wrong with this request. Please try again!",
-    "此要求發生問題。請再試一次！"
-  ],
-  [
-    "Email returned from authenticator does not match.",
-    "驗證器傳回的電子郵件地址不符。"
-  ],
-  [
-    "Failed to retrieve auth token.",
-    "無法取得身分驗證權杖。"
-  ],
-  [
-    "This authentication type can only be initialized for active accounts.",
-    "只有使用中的帳戶才能初始化這種驗證方式。"
-  ],
-  [
-    "Failed to activate authenticator. No registration options provided.",
-    "無法啟用驗證器。未提供註冊選項。"
-  ],
-  [
-    "Failed to activate authenticator. Failed to verify registration options.",
-    "無法啟用驗證器。無法驗證註冊選項。"
-  ],
-  [
-    "Authenticator not fully registered.",
-    "驗證器尚未完成註冊。"
-  ],
-  [
-    "Failed to complete authentication request.",
-    "無法完成驗證要求。"
-  ],
-  [
-    "Missing authenticator user handle.",
-    "缺少驗證器的使用者識別碼。"
-  ],
-  [
-    "Cannot add vaults through an organization update.",
-    "無法透過更新組織來新增密碼庫。"
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "目錄同步需要企業版伺服器。"
-  ],
-  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "您已獲得此密碼庫的存取權。但在您可以看見其內容之前，任何一位有存取權的用戶必須登入帳戶。一旦您有完全存取權，此警告將自動消失。"
   ],
@@ -3006,6 +2826,190 @@
   [
     "No signed public key provided!",
     "未提供已簽署的公開金鑰！"
+  ],
+  [
+    "Failed to verify request signature!",
+    "無法驗證要求的簽章！"
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "要求的時間戳記過舊，因此遭到拒絕。請確認本機時鐘的時間正確，然後再試一次！"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "無法完成驗證器註冊。"
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "此 ID 的驗證器不存在！"
+  ],
+  [
+    "No appropriate authenticator found!",
+    "找不到合適的驗證器！"
+  ],
+  [
+    "Failed to complete auth request.",
+    "無法完成驗證要求。"
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "已超過允許的嘗試次數！"
+  ],
+  [
+    "Failed to start auth request.",
+    "無法啟動驗證要求。"
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "驗證要求類型與驗證器類型不符！"
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "找不到此 ID 的受信任裝置！"
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "只有服務管理員可以使用此功能。"
+  ],
+  [
+    "An account with this email does not exist!",
+    "此電子郵件地址沒有對應的帳戶！"
+  ],
+  [
+    "No srp session with the given id found!",
+    "找不到指定 ID 的 SRP 工作階段！"
+  ],
+  [
+    "This account already exists!",
+    "此帳戶已存在！"
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "您沒有權限變更電子郵件地址。"
+  ],
+  [
+    "There already exists an account with this email address!",
+    "已有帳戶使用此電子郵件地址！"
+  ],
+  [
+    "There is no account with this email address!",
+    "沒有帳戶使用此電子郵件地址！"
+  ],
+  [
+    "Please provide an organization name!",
+    "請提供組織名稱！"
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "您目前沒有權限建立組織。"
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "找不到此組織的佈建設定！"
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "只有管理員可以修改組織！"
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "`minMemberUpdated` 屬性的值必須大於或等於先前的值！"
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "只有組織擁有者可以新增或移除成員、變更角色或建立邀請！"
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "已達此組織的成員人數上限！"
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "已達此組織的群組數量上限！"
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "無法透過更新組織來新增密碼庫。"
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "目錄同步需要企業版伺服器。"
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from it's organization.",
+    "您在此密碼庫所屬組織的成員資格已暫停，因此無法同步此密碼庫。"
+  ],
+  [
+    "No provisioning found for this vault!",
+    "找不到此密碼庫的佈建設定！"
+  ],
+  [
+    "You can not make any updates to a vault while it's organization is in \"frozen\" state!",
+    "密碼庫所屬的組織遭凍結時，您無法更新該密碼庫！"
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "帳戶遭凍結時，您無法更新密碼庫！"
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "共用密碼庫必須隸屬於某個組織。"
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "已達此組織的密碼庫數量上限！"
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "只有受邀者可以接受邀請。"
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "已達此組織的檔案儲存空間上限！"
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "已達此帳戶的檔案儲存空間上限！"
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "此 Padloc 執行個體不支援此功能！"
+  ],
+  [
+    "No legacy account found.",
+    "找不到舊版帳戶。"
+  ],
+  [
+    "No suitable authenticator found!",
+    "找不到合適的驗證器！"
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "您沒有執行此操作所需的權限！"
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "您沒有使用此功能所需的權限！"
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "您目前的工作階段在此情境下無效！"
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "此伺服器不支援這種多重要素驗證方式！"
+  ],
+  [
+    "Failed to verify auth token",
+    "無法驗證身分驗證權杖。"
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "處理您的請求時發生錯誤。我們的團隊已收到通知，會盡快解決問題！"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "目前不支援變更使用者的電子郵件地址。"
   ],
   [
     "Please enter the six digit verification code sent to {0}!",

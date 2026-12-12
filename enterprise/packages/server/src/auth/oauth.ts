@@ -2,7 +2,7 @@ import { Auth } from "@padloc/core/src/auth";
 import { Config, ConfigParam } from "@padloc/core/src/config";
 import { AuthRequest, AuthServer, AuthType, Authenticator } from "@padloc/core/src/auth";
 import { request } from "@padloc/server/src/transport/http";
-import { Err, ErrorCode } from "@padloc/core/src/error";
+import { $msg, Err, ErrorCode } from "@padloc/core/src/error";
 import { bytesToBase64, stringToBytes } from "@padloc/core/src/encoding";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { HashParams } from "@padloc/core/src/crypto";
@@ -69,7 +69,7 @@ export class OauthServer implements AuthServer {
         if (state !== authenticator.id) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "There was something wrong with this request. Please try again!"
+                $msg("There was something wrong with this request. Please try again!")
             );
         }
         const { userInfo } = await this._getTokens({
@@ -77,7 +77,7 @@ export class OauthServer implements AuthServer {
             codeVerifier: authenticator.state.activationParams.codeVerifier,
         });
         if (userInfo.email.toLowerCase() !== authenticator.state?.email.toLowerCase()) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Email returned from authenticator does not match.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, $msg("Email returned from authenticator does not match."));
         }
     }
 
@@ -94,12 +94,12 @@ export class OauthServer implements AuthServer {
         if (state !== request.id) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "There was something wrong with this request. Please try again!"
+                $msg("There was something wrong with this request. Please try again!")
             );
         }
         const res = await this._getTokens({ code, codeVerifier: request.state.codeVerifier });
         if (res.userInfo.email.toLowerCase() !== authenticator.state?.email.toLowerCase()) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Email returned from authenticator does not match.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, $msg("Email returned from authenticator does not match."));
         }
         return { oauth: res };
     }
@@ -172,7 +172,7 @@ export class OauthServer implements AuthServer {
 
             return { tokens, userInfo: JSON.parse(userInfo) };
         } catch (e) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to retrieve auth token.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, $msg("Failed to retrieve auth token."));
         }
     }
 }

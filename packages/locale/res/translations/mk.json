@@ -2496,6 +2496,66 @@
     "Достано Ажурирање"
   ],
   [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Автентикаторот не може да се активира. Погрешен код за активација!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Погрешен код за потврда."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Автентикаторот не може да се активира. Невалиден потпис!"
+  ],
+  [
+    "Invalid signature.",
+    "Невалиден потпис."
+  ],
+  [
+    "Incorrect verification code!",
+    "Погрешен код за потврда."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Барањето за автентикација е одбиено. Почекајте го следниот временски интервал."
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "Настана проблем со барањето. Обидете се повторно!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Адресата за е-пошта што ја врати автентикаторот не се совпаѓа."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Не може да се добие токенот за автентикација."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Овој вид автентикација може да се започне само за активни сметки."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Недостига корисничкиот идентификатор на автентикаторот."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Автентикаторот не може да се активира. Недостигаат опции за регистрација."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Автентикаторот не може да се активира. Неуспешна проверка на опциите за регистрација."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Регистрацијата на автентикаторот не е завршена."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Не може да се заврши барањето за автентикација."
+  ],
+  [
     "Created",
     "Датум на создавање"
   ],
@@ -2636,246 +2696,6 @@
     "Не може да се испрати е-пошта до {0}."
   ],
   [
-    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
-    "Настана грешка при обработката на вашето барање. Нашиот тим е известен и ќе го реши проблемот во најкус можен рок!"
-  ],
-  [
-    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
-    "Барањето е одбиено бидејќи временската ознака е премногу стара. Проверете дали локалниот часовник го покажува точното време и обидете се повторно!"
-  ],
-  [
-    "Failed to activate authenticator. Incorrect activation code!",
-    "Автентикаторот не може да се активира. Погрешен код за активација!"
-  ],
-  [
-    "Incorrect verification code.",
-    "Погрешен код за потврда."
-  ],
-  [
-    "Failed to activate authenticator. Invalid signature!",
-    "Автентикаторот не може да се активира. Невалиден потпис!"
-  ],
-  [
-    "Invalid signature.",
-    "Невалиден потпис."
-  ],
-  [
-    "Authentication request denied. Please wait for the next time window!",
-    "Барањето за автентикација е одбиено. Почекајте го следниот временски интервал."
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Во моментов не е поддржана промена на адресите за е-пошта на корисниците."
-  ],
-  [
-    "Failed to verify request signature!",
-    "Не може да се потврди потписот на барањето."
-  ],
-  [
-    "Failed to complete authenticator registration.",
-    "Не може да се заврши регистрацијата на автентикаторот."
-  ],
-  [
-    "An authenticator with this ID does not exist!",
-    "Нема автентикатор со овој идентификатор."
-  ],
-  [
-    "No appropriate authenticator found!",
-    "Не е пронајден соодветен автентикатор."
-  ],
-  [
-    "Failed to complete auth request.",
-    "Не може да се заврши барањето за автентикација."
-  ],
-  [
-    "You have exceeded your allowed number of tries!",
-    "Го надминавте дозволениот број обиди!"
-  ],
-  [
-    "Failed to start auth request.",
-    "Не може да се започне барањето за автентикација."
-  ],
-  [
-    "The auth request type and authenticator type do not match!",
-    "Видот на барањето за автентикација не одговара на видот на автентикаторот."
-  ],
-  [
-    "No trusted device with this ID was found!",
-    "Не е пронајден доверлив уред со овој идентификатор."
-  ],
-  [
-    "This feature is only available for service administrators.",
-    "Оваа функција е достапна само за администраторите на услугата."
-  ],
-  [
-    "An account with this email does not exist!",
-    "Нема сметка со оваа адреса за е-пошта."
-  ],
-  [
-    "No SRP session with the given ID found!",
-    "Нема SRP-сесија со наведениот идентификатор."
-  ],
-  [
-    "This account already exists!",
-    "Оваа сметка веќе постои."
-  ],
-  [
-    "You are not allowed to change your email address.",
-    "Немате дозвола да ја промените адресата за е-пошта."
-  ],
-  [
-    "There already exists an account with this email address!",
-    "Веќе постои сметка со оваа адреса за е-пошта."
-  ],
-  [
-    "There is no account with this email address!",
-    "Нема сметка со оваа адреса за е-пошта."
-  ],
-  [
-    "Please provide an organization name!",
-    "Внесете име на организацијата!"
-  ],
-  [
-    "You're not allowed to create an organization right now.",
-    "Во моментов немате дозвола да создадете организација."
-  ],
-  [
-    "Could not find provisioning for this organization!",
-    "Не се пронајдени поставки за доделување ресурси за оваа организација."
-  ],
-  [
-    "Only admins can make changes to organizations!",
-    "Само администраторите може да ги менуваат организациите."
-  ],
-  [
-    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
-    "Вредноста на `minMemberUpdated` мора да биде еднаква на претходната или поголема."
-  ],
-  [
-    "Only organization owners can add or remove members, change roles or create invites!",
-    "Само сопствениците на организацијата може да додаваат или отстрануваат членови, да менуваат улоги или да создаваат покани."
-  ],
-  [
-    "You have reached the maximum number of members for this organization!",
-    "Го достигнавте максималниот број членови на оваа организација."
-  ],
-  [
-    "You have reached the maximum number of groups for this organization!",
-    "Го достигнавте максималниот број групи на оваа организација."
-  ],
-  [
-    "This vault cannot be synchronized because you're suspended from its organization.",
-    "Сефот не може да се синхронизира бидејќи вашето членство во неговата организација е суспендирано."
-  ],
-  [
-    "No provisioning found for this vault!",
-    "Не се пронајдени поставки за доделување ресурси за овој сеф."
-  ],
-  [
-    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
-    "Не може да менувате сеф додека неговата организација е замрзната."
-  ],
-  [
-    "You can't make any updates to your vault while your account is in \"frozen\" state!",
-    "Не може да го менувате сефот додека сметката ви е замрзната."
-  ],
-  [
-    "Shared vaults have to be attached to an organization.",
-    "Споделените сефови мора да бидат поврзани со организација."
-  ],
-  [
-    "You have reached the maximum number of vaults for this organization!",
-    "Го достигнавте максималниот број сефови на оваа организација."
-  ],
-  [
-    "Only the invite recipient can accept the invite.",
-    "Само примачот може да ја прифати поканата."
-  ],
-  [
-    "You have reached the file storage limit for this org!",
-    "Го достигнавте ограничувањето за складирање датотеки на оваа организација."
-  ],
-  [
-    "You have reached the file storage limit for this account!",
-    "Го достигнавте ограничувањето за складирање датотеки на оваа сметка."
-  ],
-  [
-    "This Padloc instance does not support this feature!",
-    "Оваа инсталација на Padloc не ја поддржува оваа функција."
-  ],
-  [
-    "No legacy account found.",
-    "Не е пронајдена стара сметка."
-  ],
-  [
-    "No suitable authenticator found!",
-    "Не е пронајден соодветен автентикатор."
-  ],
-  [
-    "You don't have the necessary permissions to perform this action!",
-    "Ги немате потребните дозволи за ова дејство."
-  ],
-  [
-    "You don't have the necessary permissions to use this feature!",
-    "Ги немате потребните дозволи за користење на оваа функција."
-  ],
-  [
-    "Your current session is not valid in this context!",
-    "Тековната сесија не е валидна во овој контекст."
-  ],
-  [
-    "This multi factor authentication type is not supported by this server!",
-    "Овој сервер не го поддржува овој вид повеќефакторска автентикација."
-  ],
-  [
-    "Failed to verify auth token",
-    "Не може да се потврди токенот за автентикација."
-  ],
-  [
-    "There was something wrong with this request. Please try again!",
-    "Настана проблем со барањето. Обидете се повторно!"
-  ],
-  [
-    "Email returned from authenticator does not match.",
-    "Адресата за е-пошта што ја врати автентикаторот не се совпаѓа."
-  ],
-  [
-    "Failed to retrieve auth token.",
-    "Не може да се добие токенот за автентикација."
-  ],
-  [
-    "This authentication type can only be initialized for active accounts.",
-    "Овој вид автентикација може да се започне само за активни сметки."
-  ],
-  [
-    "Failed to activate authenticator. No registration options provided.",
-    "Автентикаторот не може да се активира. Недостигаат опции за регистрација."
-  ],
-  [
-    "Failed to activate authenticator. Failed to verify registration options.",
-    "Автентикаторот не може да се активира. Неуспешна проверка на опциите за регистрација."
-  ],
-  [
-    "Authenticator not fully registered.",
-    "Регистрацијата на автентикаторот не е завршена."
-  ],
-  [
-    "Failed to complete authentication request.",
-    "Не може да се заврши барањето за автентикација."
-  ],
-  [
-    "Missing authenticator user handle.",
-    "Недостига корисничкиот идентификатор на автентикаторот."
-  ],
-  [
-    "Cannot add vaults through an organization update.",
-    "Не може да се додаваат сефови со ажурирање на организацијата."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "За синхронизација на директориумот е потребен серверот Enterprise."
-  ],
-  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Даден ви е пристап до Сефот, но пред да можете да ја видите содржината некој друг со пристап треба да се најави прв. Откако имате неограничен пристап, ова предупредување автоматски ќе исчезне."
   ],
@@ -3006,6 +2826,190 @@
   [
     "No signed public key provided!",
     "Не е доставен потпишан јавен клуч."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Не може да се потврди потписот на барањето."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Барањето е одбиено бидејќи временската ознака е премногу стара. Проверете дали локалниот часовник го покажува точното време и обидете се повторно!"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Не може да се заврши регистрацијата на автентикаторот."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Нема автентикатор со овој идентификатор."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Не е пронајден соодветен автентикатор."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Не може да се заврши барањето за автентикација."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Го надминавте дозволениот број обиди!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Не може да се започне барањето за автентикација."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Видот на барањето за автентикација не одговара на видот на автентикаторот."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Не е пронајден доверлив уред со овој идентификатор."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Оваа функција е достапна само за администраторите на услугата."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Нема сметка со оваа адреса за е-пошта."
+  ],
+  [
+    "No srp session with the given id found!",
+    "Нема SRP-сесија со наведениот идентификатор."
+  ],
+  [
+    "This account already exists!",
+    "Оваа сметка веќе постои."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Немате дозвола да ја промените адресата за е-пошта."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Веќе постои сметка со оваа адреса за е-пошта."
+  ],
+  [
+    "There is no account with this email address!",
+    "Нема сметка со оваа адреса за е-пошта."
+  ],
+  [
+    "Please provide an organization name!",
+    "Внесете име на организацијата!"
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "Во моментов немате дозвола да создадете организација."
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "Не се пронајдени поставки за доделување ресурси за оваа организација."
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "Само администраторите може да ги менуваат организациите."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Вредноста на `minMemberUpdated` мора да биде еднаква на претходната или поголема."
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "Само сопствениците на организацијата може да додаваат или отстрануваат членови, да менуваат улоги или да создаваат покани."
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "Го достигнавте максималниот број членови на оваа организација."
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "Го достигнавте максималниот број групи на оваа организација."
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "Не може да се додаваат сефови со ажурирање на организацијата."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "За синхронизација на директориумот е потребен серверот Enterprise."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from it's organization.",
+    "Сефот не може да се синхронизира бидејќи вашето членство во неговата организација е суспендирано."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Не се пронајдени поставки за доделување ресурси за овој сеф."
+  ],
+  [
+    "You can not make any updates to a vault while it's organization is in \"frozen\" state!",
+    "Не може да менувате сеф додека неговата организација е замрзната."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Не може да го менувате сефот додека сметката ви е замрзната."
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "Споделените сефови мора да бидат поврзани со организација."
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "Го достигнавте максималниот број сефови на оваа организација."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Само примачот може да ја прифати поканата."
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "Го достигнавте ограничувањето за складирање датотеки на оваа организација."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Го достигнавте ограничувањето за складирање датотеки на оваа сметка."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Оваа инсталација на Padloc не ја поддржува оваа функција."
+  ],
+  [
+    "No legacy account found.",
+    "Не е пронајдена стара сметка."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Не е пронајден соодветен автентикатор."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Ги немате потребните дозволи за ова дејство."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Ги немате потребните дозволи за користење на оваа функција."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Тековната сесија не е валидна во овој контекст."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Овој сервер не го поддржува овој вид повеќефакторска автентикација."
+  ],
+  [
+    "Failed to verify auth token",
+    "Не може да се потврди токенот за автентикација."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Настана грешка при обработката на вашето барање. Нашиот тим е известен и ќе го реши проблемот во најкус можен рок!"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Во моментов не е поддржана промена на адресите за е-пошта на корисниците."
   ],
   [
     "Please enter the six digit verification code sent to {0}!",

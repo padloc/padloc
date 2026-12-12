@@ -2496,6 +2496,66 @@
     ""
   ],
   [
+    "Failed to activate authenticator. Incorrect activation code!",
+    ""
+  ],
+  [
+    "Incorrect verification code.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    ""
+  ],
+  [
+    "Invalid signature.",
+    ""
+  ],
+  [
+    "Incorrect verification code!",
+    ""
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    ""
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    ""
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    ""
+  ],
+  [
+    "Failed to retrieve auth token.",
+    ""
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    ""
+  ],
+  [
+    "Missing authenticator user handle.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    ""
+  ],
+  [
+    "Authenticator not fully registered.",
+    ""
+  ],
+  [
+    "Failed to complete authentication request.",
+    ""
+  ],
+  [
     "Created",
     ""
   ],
@@ -2636,246 +2696,6 @@
     ""
   ],
   [
-    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
-    ""
-  ],
-  [
-    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
-    ""
-  ],
-  [
-    "Failed to activate authenticator. Incorrect activation code!",
-    ""
-  ],
-  [
-    "Incorrect verification code.",
-    ""
-  ],
-  [
-    "Failed to activate authenticator. Invalid signature!",
-    ""
-  ],
-  [
-    "Invalid signature.",
-    ""
-  ],
-  [
-    "Authentication request denied. Please wait for the next time window!",
-    ""
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    ""
-  ],
-  [
-    "Failed to verify request signature!",
-    ""
-  ],
-  [
-    "Failed to complete authenticator registration.",
-    ""
-  ],
-  [
-    "An authenticator with this ID does not exist!",
-    ""
-  ],
-  [
-    "No appropriate authenticator found!",
-    ""
-  ],
-  [
-    "Failed to complete auth request.",
-    ""
-  ],
-  [
-    "You have exceeded your allowed number of tries!",
-    ""
-  ],
-  [
-    "Failed to start auth request.",
-    ""
-  ],
-  [
-    "The auth request type and authenticator type do not match!",
-    ""
-  ],
-  [
-    "No trusted device with this ID was found!",
-    ""
-  ],
-  [
-    "This feature is only available for service administrators.",
-    ""
-  ],
-  [
-    "An account with this email does not exist!",
-    ""
-  ],
-  [
-    "No SRP session with the given ID found!",
-    ""
-  ],
-  [
-    "This account already exists!",
-    ""
-  ],
-  [
-    "You are not allowed to change your email address.",
-    ""
-  ],
-  [
-    "There already exists an account with this email address!",
-    ""
-  ],
-  [
-    "There is no account with this email address!",
-    ""
-  ],
-  [
-    "Please provide an organization name!",
-    ""
-  ],
-  [
-    "You're not allowed to create an organization right now.",
-    ""
-  ],
-  [
-    "Could not find provisioning for this organization!",
-    ""
-  ],
-  [
-    "Only admins can make changes to organizations!",
-    ""
-  ],
-  [
-    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
-    ""
-  ],
-  [
-    "Only organization owners can add or remove members, change roles or create invites!",
-    ""
-  ],
-  [
-    "You have reached the maximum number of members for this organization!",
-    ""
-  ],
-  [
-    "You have reached the maximum number of groups for this organization!",
-    ""
-  ],
-  [
-    "This vault cannot be synchronized because you're suspended from its organization.",
-    ""
-  ],
-  [
-    "No provisioning found for this vault!",
-    ""
-  ],
-  [
-    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
-    ""
-  ],
-  [
-    "You can't make any updates to your vault while your account is in \"frozen\" state!",
-    ""
-  ],
-  [
-    "Shared vaults have to be attached to an organization.",
-    ""
-  ],
-  [
-    "You have reached the maximum number of vaults for this organization!",
-    ""
-  ],
-  [
-    "Only the invite recipient can accept the invite.",
-    ""
-  ],
-  [
-    "You have reached the file storage limit for this org!",
-    ""
-  ],
-  [
-    "You have reached the file storage limit for this account!",
-    ""
-  ],
-  [
-    "This Padloc instance does not support this feature!",
-    ""
-  ],
-  [
-    "No legacy account found.",
-    ""
-  ],
-  [
-    "No suitable authenticator found!",
-    ""
-  ],
-  [
-    "You don't have the necessary permissions to perform this action!",
-    ""
-  ],
-  [
-    "You don't have the necessary permissions to use this feature!",
-    ""
-  ],
-  [
-    "Your current session is not valid in this context!",
-    ""
-  ],
-  [
-    "This multi factor authentication type is not supported by this server!",
-    ""
-  ],
-  [
-    "Failed to verify auth token",
-    ""
-  ],
-  [
-    "There was something wrong with this request. Please try again!",
-    ""
-  ],
-  [
-    "Email returned from authenticator does not match.",
-    ""
-  ],
-  [
-    "Failed to retrieve auth token.",
-    ""
-  ],
-  [
-    "This authentication type can only be initialized for active accounts.",
-    ""
-  ],
-  [
-    "Failed to activate authenticator. No registration options provided.",
-    ""
-  ],
-  [
-    "Failed to activate authenticator. Failed to verify registration options.",
-    ""
-  ],
-  [
-    "Authenticator not fully registered.",
-    ""
-  ],
-  [
-    "Failed to complete authentication request.",
-    ""
-  ],
-  [
-    "Missing authenticator user handle.",
-    ""
-  ],
-  [
-    "Cannot add vaults through an organization update.",
-    ""
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    ""
-  ],
-  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     ""
   ],
@@ -3005,6 +2825,190 @@
   ],
   [
     "No signed public key provided!",
+    ""
+  ],
+  [
+    "Failed to verify request signature!",
+    ""
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    ""
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    ""
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    ""
+  ],
+  [
+    "No appropriate authenticator found!",
+    ""
+  ],
+  [
+    "Failed to complete auth request.",
+    ""
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    ""
+  ],
+  [
+    "Failed to start auth request.",
+    ""
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    ""
+  ],
+  [
+    "No trusted device with this ID was found!",
+    ""
+  ],
+  [
+    "This feature is only available for service administrators.",
+    ""
+  ],
+  [
+    "An account with this email does not exist!",
+    ""
+  ],
+  [
+    "No srp session with the given id found!",
+    ""
+  ],
+  [
+    "This account already exists!",
+    ""
+  ],
+  [
+    "You are not allowed to change your email address.",
+    ""
+  ],
+  [
+    "There already exists an account with this email address!",
+    ""
+  ],
+  [
+    "There is no account with this email address!",
+    ""
+  ],
+  [
+    "Please provide an organization name!",
+    ""
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    ""
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    ""
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    ""
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    ""
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    ""
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    ""
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    ""
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    ""
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    ""
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from it's organization.",
+    ""
+  ],
+  [
+    "No provisioning found for this vault!",
+    ""
+  ],
+  [
+    "You can not make any updates to a vault while it's organization is in \"frozen\" state!",
+    ""
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    ""
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    ""
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    ""
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    ""
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    ""
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    ""
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    ""
+  ],
+  [
+    "No legacy account found.",
+    ""
+  ],
+  [
+    "No suitable authenticator found!",
+    ""
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    ""
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    ""
+  ],
+  [
+    "Your current session is not valid in this context!",
+    ""
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    ""
+  ],
+  [
+    "Failed to verify auth token",
+    ""
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    ""
+  ],
+  [
+    "Updating user emails is not supported at this time",
     ""
   ],
   [

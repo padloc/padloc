@@ -1,6 +1,6 @@
 import { Auth, Authenticator, AuthenticatorStatus, AuthRequest, AuthServer, AuthType } from "../auth";
 import { Messenger, EmailAuthMessage } from "../messenger";
-import { ErrorCode, Err } from "../error";
+import { $msg, ErrorCode, Err } from "../error";
 import { randomNumber } from "../util";
 
 export class EmailAuthServer implements AuthServer {
@@ -34,7 +34,7 @@ export class EmailAuthServer implements AuthServer {
         if (activationCode !== authenticator.state.activationCode) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "Failed to activate authenticator. Incorrect activation code!"
+                $msg("Failed to activate authenticator. Incorrect activation code!")
             );
         }
         authenticator.description = authenticator.state.email;
@@ -68,7 +68,7 @@ export class EmailAuthServer implements AuthServer {
             !!verificationCode &&
             request.state.verificationCode === verificationCode;
         if (!verified) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Incorrect verification code.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, $msg("Incorrect verification code."));
         }
     }
 
