@@ -45,6 +45,15 @@ import { SimpleContainer } from "./container";
 import { AESKeyParams, PBKDF2Params } from "./crypto";
 import { AccountFeatures, AccountProvisioning, OrgFeatures, OrgProvisioning, ProvisioningStatus } from "./provisioning";
 
+// Localize wire messages on the client; the server handles multiple locales concurrently.
+function localizeServerError(message: string) {
+    const emailPrefix = "Failed to send email to ";
+    if (message.startsWith(emailPrefix)) {
+        return $l("Failed to send email to {0}", message.slice(emailPrefix.length));
+    }
+    return $l(message);
+}
+
 /** Various usage stats */
 export class Stats extends Serializable {
     /** Time of last sync */
@@ -344,7 +353,10 @@ export class App {
         /** Data transport provider */
         sender: Sender
     ) {
-        this.api = new Client(this.state, sender, (_req, _res, err) => {
+        this.api = new Client(this.state, sender, (_req, res, err) => {
+            if (res?.error && err) {
+                err.message = localizeServerError(err.message);
+            }
             const offline = err?.code === ErrorCode.FAILED_CONNECTION;
             if (offline !== this.state.offline) {
                 this.setState({ offline });
@@ -1923,7 +1935,7 @@ export class App {
         // Verify that the updated organization object has a `minMemberUpdated`
         // property equal to or higher than the previous (local) one.
         if (existing && org.minMemberUpdated < existing.minMemberUpdated) {
-            throw new Err(ErrorCode.VERIFICATION_ERROR, "'minMemberUpdated' property may not decrease!");
+            throw new Err(ErrorCode.VERIFICATION_ERROR, $l("'minMemberUpdated' property may not decrease!"));
         }
 
         const account = this.account;
@@ -2199,7 +2211,7 @@ export class App {
 
         // Verify invitee information
         if (!(await invite.verifyInvitee())) {
-            throw new Err(ErrorCode.VERIFICATION_ERROR, "Failed to verify invitee information!");
+            throw new Err(ErrorCode.VERIFICATION_ERROR, $l("Failed to verify invitee information!"));
         }
 
         // Add member and update organization

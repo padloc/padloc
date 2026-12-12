@@ -75,7 +75,7 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                 await app.changeEmail(this._emailInput.value);
                 await alert($l("Your email address has been changed successfully!"), {
                     type: "success",
-                    title: "Change Email Address",
+                    title: $l("Change Email Address"),
                 });
             } catch (e) {
                 await alert(e.message, { type: "warning" });
@@ -150,7 +150,7 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                 ${ownedOrgs.length
                     ? html`
                           <div class="padded top-margined negative highlighted box">
-                              <strong>WARNING:</strong> ${$l(
+                              <strong>${$l("WARNING:")}</strong> ${$l(
                                   "The following organizations are owned by you and will be deleted along with your account:"
                               )}
                               <strong>${ownedOrgs.map((org) => org.name).join(", ")}</strong>

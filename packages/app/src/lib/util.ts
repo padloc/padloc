@@ -1,6 +1,25 @@
+import { translate as $l, getDefaultLanguage } from "@padloc/locale/src/translate";
+import type { Locale } from "date-fns";
 import DOMPurify from "dompurify";
-import { html } from "lit";
+import { html, type TemplateResult } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
+
+// Parse only the translated template. Values must stay literal, even if they contain markers.
+export function formatInline(
+    message: string,
+    { values = [], link }: { values?: string[]; link?: (label: string) => TemplateResult } = {}
+) {
+    const fill = (text: string) => text.replace(/\{(\d+)\}/g, (match, index) => values[index] ?? match);
+    return message.split(/(\*\*[^*]+\*\*|\[[^\]]+\])/g).map((part, index) => {
+        if (index % 2 === 0) {
+            return fill(part);
+        }
+        if (part.startsWith("**")) {
+            return html`<strong>${fill(part.slice(2, -2))}</strong>`;
+        }
+        return link ? link(fill(part.slice(1, -1))) : fill(part);
+    });
+}
 
 const loaded: Map<string, Promise<any>> = new Map<string, Promise<any>>();
 export function loadScript(src: string, global?: string): Promise<any> {
@@ -21,9 +40,37 @@ export function loadScript(src: string, global?: string): Promise<any> {
     return p;
 }
 
+const dateLocaleLoaders = new Map<string, () => Promise<{ default: Locale }>>([
+    ["de", () => import("date-fns/locale/de")],
+    ["es", () => import("date-fns/locale/es")],
+    ["fr", () => import("date-fns/locale/fr")],
+    ["it", () => import("date-fns/locale/it")],
+    ["mk", () => import("date-fns/locale/mk")],
+    ["pl", () => import("date-fns/locale/pl")],
+    ["ru", () => import("date-fns/locale/ru")],
+    ["tr", () => import("date-fns/locale/tr")],
+    ["tw", () => import("date-fns/locale/zh-TW")],
+]);
+
 export async function formatDateFromNow(date: Date | string | number, addSuffix = true) {
-    const { formatDistanceToNow } = await import(/* webpackChunkName: "date-fns" */ "date-fns");
-    return formatDistanceToNow(new Date(date), { addSuffix });
+    const [{ formatDistanceToNow }, locale] = await Promise.all([
+        import(/* webpackChunkName: "date-fns" */ "date-fns"),
+        dateLocaleLoaders
+            .get(getDefaultLanguage())?.()
+            .catch(() => undefined),
+    ]);
+    return formatDistanceToNow(new Date(date), { addSuffix, locale: locale?.default });
+}
+
+export function formatTheme(theme: string) {
+    switch (theme) {
+        case "light":
+            return $l("Light");
+        case "dark":
+            return $l("Dark");
+        default:
+            return $l("Auto");
+    }
 }
 
 export function formatDate(date: Date | string | number) {

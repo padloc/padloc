@@ -1,3 +1,5 @@
+export { $msg } from "@padloc/locale/src/translate";
+
 /**
  * Error codes used within Padloc
  */

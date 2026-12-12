@@ -45,7 +45,8 @@ function extract(files: ts.SourceFile[]) {
         function traverseNode(node: ts.Node) {
             if (node.kind === ts.SyntaxKind.CallExpression) {
                 const call = node as ts.CallExpression;
-                if ((call.expression as ts.Identifier).escapedText === "$l") {
+                const name = (call.expression as ts.Identifier).escapedText;
+                if (name === "$l" || name === "$msg") {
                     const fileText = file.getText();
                     const { line, character } = file.getLineAndCharacterOfPosition(call.getFullStart());
                     const keyExpr = call.arguments[0];
@@ -81,8 +82,6 @@ function extract(files: ts.SourceFile[]) {
                         }
 
                         item.sources.push(source);
-
-                        return;
                     }
                 }
             }
@@ -231,7 +230,7 @@ function main() {
 
     if (!files.length) {
         // Match the historical shell expansion: one subdirectory first, then src roots.
-        for (const pattern of ["*/src/*/*.ts", "*/src/*.ts"]) {
+        for (const pattern of ["*/src/*/*.ts", "*/src/*.ts", "*/src/*/*/**/*.ts"]) {
             files.push(
                 ...["packages", "enterprise/packages"]
                     .flatMap((directory) =>

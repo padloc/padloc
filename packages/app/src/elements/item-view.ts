@@ -504,7 +504,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                             @click=${() => this.addAttachment()}
                                         >
                                             <pl-icon icon="attachment"></pl-icon>
-                                            <div class="ellipsis">Attachment</div>
+                                            <div class="ellipsis">${$l("Attachment")}</div>
                                         </div>
                                     </pl-list>
                                 </div>
@@ -930,7 +930,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         const att = await this._uploadDialog.show({ item: this.itemId, file });
         if (att) {
             this.requestUpdate();
-            await alert($l("File uploaded successfully!"), { type: "success", title: "Upload Complete" });
+            await alert($l("File uploaded successfully!"), { type: "success", title: $l("Upload Complete") });
         }
     }
 
@@ -955,7 +955,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 this._fields[index] = new Field({ ...this._fields[index], value: secret });
                 this.requestUpdate();
             } catch (e) {
-                await alert("Invalid Code! Please try again!", { type: "warning" });
+                await alert($l("Invalid Code! Please try again!"), { type: "warning" });
                 return this._getTotpQR(index);
             }
         }

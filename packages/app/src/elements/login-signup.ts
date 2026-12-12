@@ -12,7 +12,7 @@ import { customElement, property, query, state } from "lit/decorators.js";
 import { css, html } from "lit";
 import { completeAuthRequest, startAuthRequest } from "@padloc/core/src/platform";
 import { mixins } from "../styles";
-import { isTouch, passwordStrength } from "../lib/util";
+import { formatInline, isTouch, passwordStrength } from "../lib/util";
 import { generatePassphrase } from "@padloc/core/src/diceware";
 import { GeneratorDialog } from "./generator-dialog";
 import "./scroller";
@@ -500,7 +500,7 @@ export class LoginOrSignup extends StartForm {
         if (this._password !== this._repeatPasswordInput.value) {
             await alert($l("You didn't repeat your master password correctly. Try again!"), {
                 type: "warning",
-                title: "Incorrect Master Password",
+                title: $l("Incorrect Master Password"),
             });
             return;
         }
@@ -568,7 +568,7 @@ export class LoginOrSignup extends StartForm {
                     "Would you like to migrate your account to Padloc 4 now?"
             ),
             {
-                title: "Account Migration",
+                title: $l("Account Migration"),
                 icon: "user",
                 options: [$l("Migrate"), $l("Learn More"), $l("Cancel")],
             }
@@ -709,24 +709,25 @@ export class LoginOrSignup extends StartForm {
                                   class="double-padded small box background animated"
                                   style="max-width: 25em; margin-bottom: 1.5em"
                               >
-                                  Hi there! <strong>${invite.invitor}</strong>
+                                  ${$l("Hi there!")} <strong>${invite.invitor}</strong>
                                   <span>${$l("has invited you to join their organization")}</span>
                                   <strong class="highlighted">${invite.orgName}</strong>.
                                   ${this._page === "signup"
-                                      ? html`
-                                            Before you can accept, we'll need to <strong>create an account</strong> for
-                                            you. This will only take a few moments.
-                                        `
-                                      : html`
-                                            Before you can accept, you'll need to
-                                            <strong>login</strong>.
-                                        `}
+                                      ? formatInline(
+                                            $l(
+                                                "Before you can accept, we'll need to **create an account** for you. This will only take a few moments."
+                                            )
+                                        )
+                                      : formatInline($l("Before you can accept, you'll need to **log in**."))}
                                   ${this._emailInput && invite.email !== this._emailInput.value
                                       ? html`
                                             <div class="negative highlight top-margined">
-                                                <strong>Warning:</strong> This invite is meant for
-                                                <strong>${invite.email}</strong>, but you've entered
-                                                <strong>${this._emailInput.value}</strong>.
+                                                ${formatInline(
+                                                    $l(
+                                                        "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**."
+                                                    ),
+                                                    { values: [invite.email, this._emailInput.value] }
+                                                )}
                                                 <a
                                                     href="#"
                                                     @click=${() => {
@@ -737,8 +738,10 @@ export class LoginOrSignup extends StartForm {
                                                         this._emailInput.value = invite.email;
                                                     }}
                                                 >
-                                                    <pl-icon icon="arrow-right" class="inline"></pl-icon>Switch to
-                                                    ${invite.email}
+                                                    <pl-icon icon="arrow-right" class="inline"></pl-icon> ${$l(
+                                                        "Switch to {0}",
+                                                        invite.email
+                                                    )}
                                                 </a>
                                             </div>
                                         `
@@ -790,9 +793,12 @@ export class LoginOrSignup extends StartForm {
                             <div class="spacer"></div>
 
                             <div class="hint">
-                                Hi there, <strong class="break-words">${this._nameInput?.value || "Stranger"}</strong>!
-                                Let's set up your brand new ${process.env.PL_APP_NAME} account! (This will only take a
-                                few moments.)
+                                ${$l("Hi there,")}
+                                <strong class="break-words">${this._nameInput?.value || $l("Stranger")}</strong>!
+                                ${$l(
+                                    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+                                    process.env.PL_APP_NAME || "Padloc"
+                                )}
                             </div>
 
                             <pl-input
@@ -814,8 +820,10 @@ export class LoginOrSignup extends StartForm {
                             <div class="small padded">
                                 <label>
                                     <input type="checkbox" id="tosCheckbox" @input=${() => this.requestUpdate()} />
-                                    I have read and agree to the
-                                    <a href="${process.env.PL_TERMS_OF_SERVICE || "#"}">Terms of Service</a>
+                                    ${formatInline($l("I have read and agree to the [Terms of Service]"), {
+                                        link: (label) =>
+                                            html`<a href="${process.env.PL_TERMS_OF_SERVICE || "#"}">${label}</a>`,
+                                    })}
                                 </label>
                             </div>
 

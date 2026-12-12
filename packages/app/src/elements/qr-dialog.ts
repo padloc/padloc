@@ -68,7 +68,7 @@ export class QRDialog extends Dialog<void, string> {
             (err: Error) => {
                 if (generation !== this._scanGeneration) return;
                 this.done();
-                alert($l("Failed to scan QR code. Error: " + err.toString()), {
+                alert($l("Failed to scan QR code. Error: {0}", err.toString()), {
                     type: "warning",
                 });
             }

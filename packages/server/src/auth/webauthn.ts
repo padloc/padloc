@@ -12,7 +12,7 @@ import {
     PublicKeyCredentialRequestOptionsJSON,
     AuthenticationResponseJSON,
 } from "@simplewebauthn/server";
-import { Err, ErrorCode } from "@padloc/core/src/error";
+import { $msg, Err, ErrorCode } from "@padloc/core/src/error";
 import { base64ToBytes, bytesToBase64 } from "@padloc/core/src/encoding";
 import { Auth } from "@padloc/core/src/auth";
 import { Config, ConfigParam } from "@padloc/core/src/config";
@@ -74,7 +74,7 @@ export class WebAuthnServer implements AuthServer {
         if (!auth.account) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "This authentication type can only be initialized for active accounts."
+                $msg("This authentication type can only be initialized for active accounts.")
             );
         }
 
@@ -92,7 +92,7 @@ export class WebAuthnServer implements AuthServer {
         const userHandle = authenticator.purposes.includes(AuthPurpose.AccessKeyStore)
             ? authenticator.id
             : auth.account;
-        if (!userHandle) throw new Err(ErrorCode.BAD_REQUEST, "Missing authenticator user handle.");
+        if (!userHandle) throw new Err(ErrorCode.BAD_REQUEST, $msg("Missing authenticator user handle."));
 
         const registrationOptions = await generateRegistrationOptions({
             ...this.config,
@@ -129,7 +129,7 @@ export class WebAuthnServer implements AuthServer {
         if (!authenticator.state?.registrationOptions) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "Failed to activate authenticator. No registration options provided."
+                $msg("Failed to activate authenticator. No registration options provided.")
             );
         }
         const { verified, registrationInfo } = await verifyRegistrationResponse({
@@ -142,7 +142,7 @@ export class WebAuthnServer implements AuthServer {
         if (!verified) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "Failed to activate authenticator. Failed to verify Registration options."
+                $msg("Failed to activate authenticator. Failed to verify Registration options.")
             );
         }
 
@@ -167,7 +167,7 @@ export class WebAuthnServer implements AuthServer {
         request: AuthRequest<WebAuthnRequestData>
     ) {
         if (!authenticator.state?.registrationInfo) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Authenticator not fully registered.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, $msg("Authenticator not fully registered."));
         }
 
         const { credentialID, transports } = authenticator.state.registrationInfo;
@@ -198,7 +198,7 @@ export class WebAuthnServer implements AuthServer {
         credential: AuthenticationResponseJSON
     ) {
         if (!authenticator.state?.registrationInfo || !request.state?.authenticationOptions) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to complete authentication request.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, $msg("Failed to complete authentication request."));
         }
 
         const { credentialPublicKey, credentialID, ...rest } = authenticator.state.registrationInfo;
@@ -216,7 +216,7 @@ export class WebAuthnServer implements AuthServer {
         });
 
         if (!verified || !authenticationInfo) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to complete authentication request.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, $msg("Failed to complete authentication request."));
         }
         authenticator.state.registrationInfo.counter = authenticationInfo.newCounter;
     }

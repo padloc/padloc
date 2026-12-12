@@ -2,7 +2,7 @@ import { AuthClient, AuthType, AuthServer, Authenticator, AuthRequest } from "..
 import { SimpleContainer } from "../container";
 import { RSASigningParams, RSAPublicKey, RSAPrivateKey, RSAKeyParams, AESKeyParams } from "../crypto";
 import { Serializable, AsBytes, AsSerializable, Exclude, bytesToBase64, base64ToBytes } from "../encoding";
-import { Err, ErrorCode } from "../error";
+import { $msg, Err, ErrorCode } from "../error";
 import { getCryptoProvider, BiometricKeyStore, getStorage } from "../platform";
 import { Storable } from "../storage";
 
@@ -112,7 +112,10 @@ export class PublicKeyAuthServer implements AuthServer {
     ): Promise<any> {
         const challenge = new PublicKeyAuthChallenge().fromRaw(authenticator.state.activationChallenge);
         if (!(await this._verify(base64ToBytes(publicKey), challenge, base64ToBytes(signedChallenge)))) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to activate authenticator. Invalid signature!");
+            throw new Err(
+                ErrorCode.AUTHENTICATION_FAILED,
+                $msg("Failed to activate authenticator. Invalid signature!")
+            );
         }
         authenticator.state = { publicKey };
         return {};
@@ -138,7 +141,7 @@ export class PublicKeyAuthServer implements AuthServer {
         const verified = await this._verify(publicKey, challenge, signedChallenge);
 
         if (!verified) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Invalid signature.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, $msg("Invalid signature."));
         }
     }
 

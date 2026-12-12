@@ -9,15 +9,15 @@
   ],
   [
     "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
-    "Выглядит так, будто приложение не может соединиться с {0} серверами в данный момент, возможно из-за отсутствующего интернет-соединения. Вы все так же имеете доступ к своим хранилищам и даже можете создавать или изменять записи, но изменения не будут синхронизированы, пока соединение не будет восстановлено"
+    "Похоже, приложение сейчас не может подключиться к серверам {0}, скорее всего из-за отсутствия интернета. Хранилища по-прежнему доступны, записи можно создавать и изменять, но изменения не синхронизируются, пока соединение не восстановится."
   ],
   [
     "You're Offline",
-    "Нет соединения с интернетом"
+    "Вы не в сети"
   ],
   [
     "Biometric unlock is not supported on this device.",
-    "Биометрическая разблокировка не поддерживается на данном устройстве"
+    "Биометрическая разблокировка не поддерживается на этом устройстве."
   ],
   [
     "Device Not Supported",
@@ -25,7 +25,7 @@
   ],
   [
     "Do you want to enable biometric unlock for this device?",
-    "Хотите включить биометрическую разблокировку для этого устройства?"
+    "Включить биометрическую разблокировку на этом устройстве?"
   ],
   [
     "Setup",
@@ -41,11 +41,11 @@
   ],
   [
     "Biometric authentication failed! Canceling Setup. (Reason: {0})",
-    "Аутентификация по биометрии провалилась! Отменяем настройку (Причина: {0})"
+    "Биометрическая аутентификация не выполнена. Настройка отменена. (Причина: {0})"
   ],
   [
     "Setup Failed",
-    "Настройка не удалась"
+    "Не удалось выполнить настройку"
   ],
   [
     "Please enter your master password!",
@@ -53,19 +53,19 @@
   ],
   [
     "Enter Master Password",
-    "Ввод мастер пароля"
+    "Введите мастер-пароль"
   ],
   [
     "Wrong password! Please try again!",
-    "Неверный пароль! Попробуйте снова!"
+    "Неверный пароль. Попробуйте ещё раз!"
   ],
   [
     "Biometric unlock activated successfully!",
-    "Биометрическая разблокировка активирована успешно!"
+    "Биометрическая разблокировка включена."
   ],
   [
     "Are you sure you want to delete this attachment?",
-    "Вы уверены, что хотите удалить это вложение?"
+    "Удалить это вложение?"
   ],
   [
     "Delete",
@@ -77,11 +77,15 @@
   ],
   [
     "Download failed!",
-    "Загрузка не удалась!"
+    "Не удалось скачать файл!"
+  ],
+  [
+    "Need to download attachment first!",
+    "Сначала скачайте вложение."
   ],
   [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
-    "Хотите сохранить этот файл на диск? ВНИМАНИЕ: Файл, сохраненный на диске будет не зашифрован и не защищен от просмотра!"
+    "Сохранить этот файл на диск? ВНИМАНИЕ: файл останется на диске без шифрования, и его сможет прочитать кто угодно."
   ],
   [
     "Save",
@@ -93,7 +97,7 @@
   ],
   [
     "Edit Name",
-    "Редактировать название"
+    "Изменить название"
   ],
   [
     "Attachment Name",
@@ -101,7 +105,7 @@
   ],
   [
     "Please enter an attachment name!",
-    "Введите название вложения"
+    "Введите название вложения!"
   ],
   [
     "Unknown File Type",
@@ -109,11 +113,11 @@
   ],
   [
     "downloading... {0}/{1}",
-    "загрузка... {0}/{1}"
+    "скачивание... {0}/{1}"
   ],
   [
     "No preview available.",
-    "Превью недоступно"
+    "Предпросмотр недоступен."
   ],
   [
     "Enter Attachment Name",
@@ -125,15 +129,15 @@
   ],
   [
     "View",
-    "Посмотреть"
+    "Просмотреть"
   ],
   [
     "Download",
-    "Загрузить"
+    "Скачать"
   ],
   [
     "Email Address",
-    "Email адрес"
+    "Адрес электронной почты"
   ],
   [
     "Continue",
@@ -141,19 +145,19 @@
   ],
   [
     "Authentication Failed",
-    "Аутентификация не удалась"
+    "Ошибка аутентификации"
   ],
   [
     "Try Again",
-    "Попробуйте снова"
+    "Повторить"
   ],
   [
     "Try Another Method",
-    "Попробуйте другой способ"
+    "Другой способ"
   ],
   [
     "Please enter a valid email address!",
-    "Введите действительный email!"
+    "Введите корректный адрес электронной почты!"
   ],
   [
     "Copied To Clipboard",
@@ -161,43 +165,43 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Не удалось скопировать в буфер обмена. Попробуйте ещё раз."
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Не удалось очистить буфер обмена. Попробуйте ещё раз."
   ],
   [
-    "More",
-    "Больше"
+    "More colors",
+    "Ещё"
   ],
   [
     "Please enter at least one email address!",
-    "Введите как минимум один email адрес!"
+    "Введите хотя бы один адрес электронной почты!"
   ],
   [
     "You have entered too many email addresses! Please delete some before submitting!",
-    "Вы ввели слишком много адресов! Удалите некоторые перед отправкой!"
+    "Слишком много адресов. Удалите лишние перед отправкой!"
   ],
   [
     "Some of the emails you entered appear to be invalid!",
-    "Некоторые из введенных адресов некорректны!"
+    "Некоторые из указанных адресов выглядят некорректными!"
   ],
   [
     "Something went wrong! Please try again later!",
-    "Что-то пошло не так! Попробуйте позже!"
+    "Что-то пошло не так. Попробуйте позже!"
   ],
   [
     "Invite New Members",
-    "Пригласить новых членов"
+    "Пригласить участников"
   ],
   [
     "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
-    "Введите до {0} email адресов людей, которых вы хотите пригласить, разделяя адреса пробелом или запятой!"
+    "Введите не больше {0} адресов электронной почты людей, которых хотите пригласить. Разделяйте адреса пробелом или запятой."
   ],
   [
     "Enter Email Address",
-    "Введите email адрес"
+    "Введите адрес электронной почты"
   ],
   [
     "Submit",
@@ -205,15 +209,15 @@
   ],
   [
     "New Vault Item",
-    "Новая запись в хранилище"
+    "Новая запись"
   ],
   [
     "Select Vault",
-    "Выбрать хранилище"
+    "Выберите хранилище"
   ],
   [
     "What kind of item you would like to add?",
-    "Какой тип записи вы хотите добавить?"
+    "Какую запись вы хотите добавить?"
   ],
   [
     "Create",
@@ -241,7 +245,7 @@
   ],
   [
     "Something went wrong. Please try again later!",
-    "Что-то пошло не так. Попробуйте позже!"
+    "Что-то пошло не так. Попробуйте позже."
   ],
   [
     "Create Organization",
@@ -257,7 +261,7 @@
   ],
   [
     "Export Data",
-    "Экспортировать данные"
+    "Экспорт данных"
   ],
   [
     "Target Vault",
@@ -269,19 +273,23 @@
   ],
   [
     "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
-    "ВНИМАНИЕ: Экспорт в CSV-формате сохранит ваши данные без шифрования, что означает, что кто угодно сможет их прочитать. Вместо этого мы настойчиво рекомендуем экспортировать данные в безопасном, зашифрованном файле!"
+    "ВНИМАНИЕ: при экспорте в CSV данные сохраняются без шифрования, и их сможет прочитать кто угодно. Лучше экспортировать данные в защищённый зашифрованный файл."
   ],
   [
     "Export {0} Items",
-    "Экспорт {0} записей"
+    "Экспортировать {0} записей"
   ],
   [
     "Please choose a password to protect this backup with!",
-    "Задайте пароль для защиты этого архива"
+    "Задайте пароль для защиты этой резервной копии!"
   ],
   [
     "Choose Password",
     "Задайте пароль"
+  ],
+  [
+    "Enter Password",
+    "Введите пароль"
   ],
   [
     "Please choose a password!",
@@ -290,6 +298,10 @@
   [
     "Please repeat the password!",
     "Повторите пароль!"
+  ],
+  [
+    "Repeat Password",
+    "Повторите пароль"
   ],
   [
     "Password not repeated correctly!",
@@ -301,11 +313,11 @@
   ],
   [
     "What kind of field you would like to add?",
-    "Какого типа поле вы хотите добавить?"
+    "Какое поле вы хотите добавить?"
   ],
   [
     "Expand",
-    "Раскрыть"
+    "Развернуть"
   ],
   [
     "Copy",
@@ -328,10 +340,6 @@
     "Сканировать QR-код"
   ],
   [
-    "Enter Password",
-    "Введите пароль"
-  ],
-  [
     "Enter Value Here",
     "Введите значение"
   ],
@@ -349,23 +357,23 @@
   ],
   [
     "Discard",
-    "Отменить"
+    "Не использовать"
   ],
   [
     "Password Generator",
-    "Генератор пароля"
+    "Генератор паролей"
   ],
   [
     "Dash",
-    "Тире"
+    "Дефис"
   ],
   [
     "Underscore",
-    "Подчеркивание"
+    "Подчёркивание"
   ],
   [
     "Slash",
-    "Слэш"
+    "Косая черта"
   ],
   [
     "Space",
@@ -397,19 +405,19 @@
   ],
   [
     "Please enter a Group name!",
-    "Введите название группы"
+    "Введите название группы!"
   ],
   [
     "Group name required!",
-    "Требуется название группы"
+    "Нужно название группы!"
   ],
   [
     "Are you sure you want to remove this group from this organization?",
-    "Вы уверены, что хотите удалить эту группу из организации?"
+    "Удалить эту группу из организации?"
   ],
   [
     "Remove",
-    "Удалить"
+    "Убрать"
   ],
   [
     "Remove Group",
@@ -417,7 +425,11 @@
   ],
   [
     "No group selected.",
-    "Группы не выбраны."
+    "Группа не выбрана."
+  ],
+  [
+    "Enter Group Name",
+    "Введите название группы"
   ],
   [
     "Duplicate",
@@ -425,19 +437,19 @@
   ],
   [
     "Members",
-    "Члены организации"
+    "Участники"
   ],
   [
     "No more Members available",
-    "Больше членов недоступно"
+    "Больше нет доступных участников"
   ],
   [
     "Remove Member",
-    "Удалить члена организации"
+    "Удалить участника"
   ],
   [
     "This group does not have any members yet.",
-    "В этой группе пока нет ни одного члена"
+    "В этой группе пока нет участников."
   ],
   [
     "Vaults",
@@ -445,27 +457,31 @@
   ],
   [
     "No more Vaults available",
-    "Больше хранилищ недоступно"
+    "Больше нет доступных хранилищ"
   ],
   [
     "Remove Vault",
-    "Удалить хранилище"
+    "Убрать хранилище"
   ],
   [
     "Write Permission",
-    "Право на запись"
+    "Право на изменение"
   ],
   [
     "Allow Editing",
-    "Разрешить редактирование"
+    "Разрешить изменение"
   ],
   [
     "This group does not have access to any vaults yet.",
-    "У этой группы пока нет доступа ни к одному хранилищу"
+    "У этой группы пока нет доступа к хранилищам."
   ],
   [
     "by {0}",
-    "по {0}"
+    "от {0}"
+  ],
+  [
+    "You",
+    "Вы"
   ],
   [
     "Name",
@@ -473,7 +489,7 @@
   ],
   [
     "<Unnamed>",
-    "<Безымянный>"
+    "<Без названия>"
   ],
   [
     "Restore",
@@ -485,7 +501,7 @@
   ],
   [
     "None",
-    "Ни один"
+    "Нет"
   ],
   [
     "Fields",
@@ -497,7 +513,7 @@
   ],
   [
     "Are you sure you want to restore your item to this version?",
-    "Вы уверены, что хотите восстановить вашу запись до этой версии?"
+    "Восстановить запись до этой версии?"
   ],
   [
     "Restore Version",
@@ -509,7 +525,7 @@
   ],
   [
     "Choose the correct column names and types for each column below.",
-    "Выберите правильные названия и типы для каждого столбца ниже."
+    "Укажите название и тип для каждого столбца ниже."
   ],
   [
     "First row contains field names",
@@ -517,11 +533,11 @@
   ],
   [
     "Name Column",
-    "Название столбца"
+    "Столбец названия"
   ],
   [
     "Tags Column",
-    "Теги столбца"
+    "Столбец тегов"
   ],
   [
     "Column {0}",
@@ -537,11 +553,11 @@
   ],
   [
     "Import {0} Items",
-    "Импорт {0} записей"
+    "Импортировать {0} записей"
   ],
   [
     "This file is protected by a password.",
-    "Этот файл защищен паролем."
+    "Этот файл защищён паролем."
   ],
   [
     "Wrong Password",
@@ -549,11 +565,11 @@
   ],
   [
     "Successfully imported {0} items.",
-    "Успешно импортировано {0} записей."
+    "Импортировано записей: {0}."
   ],
   [
     "expired",
-    "устарел"
+    "истёк"
   ],
   [
     "accepted",
@@ -569,7 +585,7 @@
   ],
   [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Вы успешно подтвердили приглашение. Вы будете уведомлены, как только получите доступ."
+    "Вы приняли приглашение. Мы сообщим, когда вам откроют доступ."
   ],
   [
     "Invite Accepted",
@@ -577,11 +593,11 @@
   ],
   [
     "Wrong confirmation code. Please try again!",
-    "Неверный код подтверждения. Попробуйте снова!"
+    "Неверный код подтверждения. Попробуйте ещё раз!"
   ],
   [
     "Are you sure you want to dismiss this invite?",
-    "Вы уверены, что хотите отклонить это приглашение?"
+    "Отклонить это приглашение?"
   ],
   [
     "Dismiss",
@@ -593,15 +609,15 @@
   ],
   [
     "Invite",
-    "Пригласить"
+    "Приглашение"
   ],
   [
     "Invite not found.",
-    "Приглашение не найдено"
+    "Приглашение не найдено."
   ],
   [
     "This invite has expired",
-    "Срок действия этого приглашения истек"
+    "Срок этого приглашения истёк"
   ],
   [
     "Accepted",
@@ -613,11 +629,11 @@
   ],
   [
     "{0} requested to confirm your membership with",
-    "{0} запросил подтвердить ваше членство в"
+    "{0} просит подтвердить ваше членство в"
   ],
   [
     "{0} invited to join",
-    "{0} пригласил присоединиться"
+    "{0} приглашает вас присоединиться к"
   ],
   [
     "You have already accepted this invite!",
@@ -625,11 +641,11 @@
   ],
   [
     "This invite has expired!",
-    "Это приглашение истекло!"
+    "Срок этого приглашения истёк!"
   ],
   [
     "Please enter the confirmation code provided to you by the organization owner!",
-    "Введите код подтверждения, предоставленный вам главой организации!"
+    "Введите код подтверждения, который вам передал владелец организации!"
   ],
   [
     "Confirmation Code",
@@ -637,7 +653,7 @@
   ],
   [
     "Are you sure you want to delete this invite?",
-    "Вы уверены, что хотите удалить это приглашение?"
+    "Удалить это приглашение?"
   ],
   [
     "Delete Invite",
@@ -645,19 +661,39 @@
   ],
   [
     "{0} was successfully added to your organization!",
-    "{0} успешно присоединился к вашей организации!"
+    "{0} теперь в организации."
+  ],
+  [
+    "Member Added",
+    "Участник добавлен"
   ],
   [
     "No invite selected.",
     "Приглашение не выбрано."
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Запрос на подтверждение участия отправлен:"
+  ],
+  [
+    "An invite was sent to:",
+    "Приглашение отправлено:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
-    "Им также потребуется следующий код подтверждения, который вы должны сообщать им отдельно:"
+    "Им также понадобится этот код подтверждения. Сообщите его отдельно:"
+  ],
+  [
+    "Confirm",
+    "Подтвердить"
+  ],
+  [
+    "Add Member",
+    "Добавить участника"
   ],
   [
     "Resend",
-    "Послать повторно"
+    "Отправить снова"
   ],
   [
     "No item selected.",
@@ -676,8 +712,12 @@
     "Поле"
   ],
   [
+    "Attachment",
+    "Вложение"
+  ],
+  [
     "More Options",
-    "Больше настроек"
+    "Другие действия"
   ],
   [
     "Move To Vault ...",
@@ -701,23 +741,23 @@
   ],
   [
     "Click or drag files here to add an attachment!",
-    "Нажмите или перетяните файлы сюда, чтобы добавить вложения!"
+    "Нажмите или перетащите файлы сюда, чтобы добавить вложение."
   ],
   [
     "Expiration",
-    "Срок истечения"
+    "Срок действия"
   ],
   [
     "Expire",
-    "Устареет"
+    "Истекает через"
   ],
   [
     "days after being updated.",
-    "дней после обновления."
+    "дн. после изменения."
   ],
   [
     "Remove Expiration",
-    "Удалить срок истечения"
+    "Убрать срок действия"
   ],
   [
     "Expires",
@@ -725,11 +765,11 @@
   ],
   [
     "Expired",
-    "Истек"
+    "Просрочено"
   ],
   [
     "Add Expiration",
-    "Добавить срок истечения"
+    "Добавить срок действия"
   ],
   [
     "History",
@@ -741,15 +781,15 @@
   ],
   [
     "Are you sure you want to remove this field?",
-    "Вы уверены, что хотите удалить это поле?"
+    "Убрать это поле?"
   ],
   [
     "Remove Field",
-    "Удалить поле"
+    "Убрать поле"
   ],
   [
     "Are you sure you want to delete this item?",
-    "Вы уверены, что хотите удалить эту запись?"
+    "Удалить эту запись?"
   ],
   [
     "Delete Vault Item",
@@ -757,15 +797,23 @@
   ],
   [
     "Items with attachments cannot be moved!",
-    "Записи с вложениями не могут быть перемещены!"
+    "Записи с вложениями нельзя переместить."
   ],
   [
     "The selected file is too large! Only files of up to 5 MB are supported.",
-    "Выбранный файл слишком большой! Поддерживаются файлы до 5Мб."
+    "Файл слишком большой. Поддерживаются файлы не больше 5 МБ."
   ],
   [
     "File uploaded successfully!",
-    "Файл закачен успешно!"
+    "Файл загружен."
+  ],
+  [
+    "Upload Complete",
+    "Загрузка завершена"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Неверный код. Попробуйте ещё раз!"
   ],
   [
     "New Item",
@@ -781,31 +829,31 @@
   ],
   [
     "This item has no fields.",
-    "Эта запись не имеет полей."
+    "У этой записи нет полей."
   ],
   [
     "Your search did not match any items.",
-    "Поиск не дал результатов."
+    "Ничего не найдено."
   ],
   [
     "This vault does not have any items yet.",
-    "В этом хранилище нет записей."
+    "В этом хранилище пока нет записей."
   ],
   [
     "You don't have any attachments yet.",
-    "У вас нет ни одного вложения."
+    "Вложений пока нет."
   ],
   [
     "You don't have any favorites yet.",
-    "У вас нет элементов в избранном."
+    "В избранном пока ничего нет."
   ],
   [
     "You don't have any recently used items!",
-    "У вас нет недавно использованных записей!"
+    "Недавно использованных записей нет."
   ],
   [
     "You don't have any items yet.",
-    "У вас нет записей."
+    "Записей пока нет."
   ],
   [
     "Favorites",
@@ -817,15 +865,15 @@
   ],
   [
     "Type To Search",
-    "Введите для поиска"
+    "Введите текст для поиска"
   ],
   [
     "{0} items selected",
-    "{0} записей выбрано"
+    "Выбрано записей: {0}"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
-    "Некоторые выбранные записи находятся в хранилищах, к которым у вас нет доступа на запись, и не могут быть удалены. Удалить остальные записи?"
+    "Часть выбранных записей лежит в хранилищах, где у вас нет права на изменение, и их нельзя удалить. Удалить остальные?"
   ],
   [
     "Yes",
@@ -837,7 +885,7 @@
   ],
   [
     "Are you sure you want to delete these items? This action can not be undone!",
-    "Вы уверены, что следует удалить эти записи? Это действие необратимо!"
+    "Удалить эти записи? Это действие нельзя отменить."
   ],
   [
     "Delete {0} Items",
@@ -845,15 +893,15 @@
   ],
   [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
-    "Некоторые выбранные записи имеют вложения и не могут быть перемещены. Переместить оставшиеся?"
+    "У части выбранных записей есть вложения, и их нельзя переместить. Переместить остальные?"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
-    "Некоторые выбранные записи находятся в хранилищах, к которым у вас нет доступа на запись, и не могут быть перемещены. Продолжить перемещение оставшихся?"
+    "Часть выбранных записей лежит в хранилищах, где у вас нет права на изменение, и их нельзя переместить. Переместить остальные?"
   ],
   [
     "An account with this email address does not exist!",
-    "Аккаунт с указанным адресом не существует!"
+    "Аккаунта с этим адресом электронной почты не существует."
   ],
   [
     "Sign Up",
@@ -861,7 +909,7 @@
   ],
   [
     "Do you want to add this device as a trusted device?",
-    "Вы хотите добавить это устройство как доверенное?"
+    "Добавить это устройство в доверенные?"
   ],
   [
     "Add Trusted Device",
@@ -869,15 +917,15 @@
   ],
   [
     "We failed to verify your email address. Please start over!",
-    "Нам не удалось подтвердить вашу электронную почту. Попробуйте еще раз!"
+    "Не удалось подтвердить адрес электронной почты. Начните сначала."
   ],
   [
     "Wrong master password. Please try again!",
-    "Неправильный мастер-пароль. Попробуйте еще раз!"
+    "Неверный мастер-пароль. Попробуйте ещё раз!"
   ],
   [
     "Can't remember your master password?",
-    "Не можете вспомнить ваш мастер-пароль?"
+    "Не можете вспомнить мастер-пароль?"
   ],
   [
     "Recover Account",
@@ -885,15 +933,15 @@
   ],
   [
     "We failed to verify your session. Please start over!",
-    "Не удалось подтвердить вашу сессию. Поробуйте еще раз!"
+    "Не удалось подтвердить сеанс. Начните сначала."
   ],
   [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
-    "Мы рекомендуем использовать случайно сгенерированный надежный пароль, который легко запомнить."
+    "Рекомендуем случайный пароль: он надёжный, и его несложно запомнить."
   ],
   [
     "Keep This One",
-    "Использовать этот"
+    "Оставить этот"
   ],
   [
     "Generate Another",
@@ -901,7 +949,7 @@
   ],
   [
     "Choose My Own",
-    "Задать мой собственный"
+    "Задать свой"
   ],
   [
     "Want A Different Master Password?",
@@ -909,27 +957,31 @@
   ],
   [
     "Choose Own Master Password",
-    "Задайте свой мастер-пароль"
+    "Задать свой мастер-пароль"
   ],
   [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
-    "Вы ввели слабый пароль, что может позволить злоумышленникам взломать защиту ваших данных. Попробуйте использовать более длинный пароль или включить в него различные символы в разных регистрах и специальные символы!"
+    "Вы ввели слабый пароль. Злоумышленникам будет проще взломать шифрование, защищающее ваши данные. Попробуйте выбрать более длинный пароль или сочетать прописные и строчные буквы, цифры и специальные символы."
   ],
   [
     "Choose Different Password",
-    "Выберите другой пароль"
+    "Выбрать другой пароль"
   ],
   [
     "Use Anyway",
-    "Использовать этот"
+    "Всё равно использовать"
   ],
   [
     "WARNING: Weak Password",
-    "ВНИМАНИЕ: Слабый пароль"
+    "ВНИМАНИЕ: слабый пароль"
   ],
   [
     "You didn't repeat your master password correctly. Try again!",
-    "Повторно введенный мастер-пароль не совпадает с первоначальным. Попробуйте снова!"
+    "Повтор мастер-пароля не совпал. Попробуйте ещё раз."
+  ],
+  [
+    "Incorrect Master Password",
+    "Неверный мастер-пароль"
   ],
   [
     "Server error.",
@@ -937,71 +989,111 @@
   ],
   [
     "An account with this email address already exists!",
-    "Аккаунт с этим email уже существует!"
+    "Аккаунт с этим адресом электронной почты уже существует."
   ],
   [
     "Login",
-    "Логин"
+    "Войти"
   ],
   [
     "Change Email",
-    "Сменить email"
+    "Изменить почту"
   ],
   [
     "Account Exists",
-    "Аккаунт существует"
+    "Аккаунт уже есть"
   ],
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
-    "У вас еще нет аккаунта Padloc 4, но мы нашли аккаунт предыдущей версии. Хотите сейчас мигрировать ваш аккаунт на Padloc 4?"
+    "Аккаунта Padloc 4 ещё нет, но найден аккаунт старой версии. Перенести его в Padloc 4 сейчас?"
+  ],
+  [
+    "Account Migration",
+    "Перенос аккаунта"
   ],
   [
     "Migrate",
-    "Мигрировать"
+    "Перенести"
   ],
   [
     "Learn More",
-    "Узнать больше"
+    "Подробнее"
   ],
   [
     "Migrating Account",
-    "Мигрировать аккаунт"
+    "Перенос аккаунта"
   ],
   [
     "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
-    "Ваш аккаунт и все связанные данные успешно мигрировали! Хотите теперь удалить ваш старый аккаунт?"
+    "Аккаунт и все связанные данные перенесены. Удалить старый аккаунт сейчас?"
   ],
   [
     "Delete Legacy Account",
-    "Удалить устаревший аккаунт"
+    "Удалить старый аккаунт"
   ],
   [
     "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
-    "Все готово! Пожалуйста, обратите внимание, что вы не сможете получить доступ к вашему аккаунту Padloc 4 из приложения старой версии, так что убедитесь, что на всех ваших устройствах установлен Padloc последней версии! (Найти ссылки для загрузки под все платформы, вы можете здесь: https://padloc.app/downloads/). Наслаждайтесь Padloc 4!"
+    "Готово! Аккаунт Padloc 4 нельзя открыть в старых версиях приложения, поэтому установите последнюю версию на все устройства. Ссылки для скачивания: https://padloc.app/downloads/. Приятной работы в Padloc 4!"
   ],
   [
     "Migration Complete",
-    "Миграция завершена"
+    "Перенос завершён"
   ],
   [
     "Unfortunately we could not complete migration of your data.",
-    "К несчастью нам не удалось завершить миграцию ваших данных."
+    "К сожалению, не удалось завершить перенос данных."
   ],
   [
     "Admin Portal",
     "Портал администратора"
   ],
   [
+    "Hi there!",
+    "Здравствуйте!"
+  ],
+  [
     "has invited you to join their organization",
-    "пригласил вас присоединиться к его организации"
+    "приглашает вас в организацию"
+  ],
+  [
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Чтобы принять приглашение, сначала нужно **создать аккаунт**. Это быстро."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "Чтобы принять приглашение, сначала **войдите в аккаунт**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Внимание:** приглашение отправлено на **{0}**, а вы указали **{1}**."
+  ],
+  [
+    "Switch to {0}",
+    "Переключиться на {0}"
   ],
   [
     "Welcome! Please enter your email address to continue.",
-    "Добро пожаловать! Введите вашу электронную почту, чтобы продолжить."
+    "Добро пожаловать! Введите адрес электронной почты, чтобы продолжить."
+  ],
+  [
+    "Hi there,",
+    "Здравствуйте,"
+  ],
+  [
+    "Stranger",
+    "гость"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Давайте настроим ваш новый аккаунт {0}! Это займёт всего пару минут."
   ],
   [
     "Your Name (Optional)",
-    "Ваше имя (опционально)"
+    "Ваше имя (необязательно)"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Я прочитал(а) и принимаю [Условия использования]"
   ],
   [
     "Create Account",
@@ -1013,19 +1105,19 @@
   ],
   [
     "Say hello to your",
-    "Скажите Привет вашему"
+    "знакомьтесь: ваш"
   ],
   [
     "[Tap To Reveal]",
-    "[Нажмите чтобы показать]"
+    "[Нажмите, чтобы показать]"
   ],
   [
     "[Hover To Reveal]",
-    "[Наведите мышь, чтобы показать]"
+    "[Наведите курсор, чтобы показать]"
   ],
   [
     "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
-    "Эта случайная парольная фраза была сгенировано только что для вас и сделана одновременно безопасной и легкой для запоминания."
+    "Эта парольная фраза сгенерирована случайным образом специально для вас. Она надёжная, и её легко запомнить."
   ],
   [
     "Don't like it?",
@@ -1033,15 +1125,15 @@
   ],
   [
     "Try Another One",
-    "Попробуйте другой"
+    "Другой вариант"
   ],
   [
     "Choose Your Own",
-    "Задайте свой"
+    "Задать свой"
   ],
   [
     "Change Name",
-    "Сменить имя"
+    "Изменить имя"
   ],
   [
     "Repeat Master Password",
@@ -1049,23 +1141,23 @@
   ],
   [
     "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
-    "Ваш мастер-пароль - последний, который придется вам когда-либо запомнить! Пожалуйста, запомните его и никогда не раскрывайте кому бы то ни было - даже нам! Рекомендуем записать на кусочек бумаги и сохранить где-то в безопасном месте, по-крайней мере, пока вы его не выучите."
+    "Мастер-пароль — последний пароль, который нужно запомнить. Никому его не сообщайте, даже нам. Пока не запомните его надёжно, запишите пароль на бумаге и храните её в безопасном месте."
   ],
   [
     "Change Password",
-    "Сменить пароль"
+    "Изменить пароль"
   ],
   [
     "All set!",
-    "Все готово!"
+    "Всё готово!"
   ],
   [
     "Your account was created successfully. Enjoy using {0}!",
-    "Ваш аккаунт был успешно создан. Наслаждайтесь {0}!"
+    "Аккаунт создан. Приятной работы в {0}!"
   ],
   [
     "Get Started",
-    "Начать"
+    "Начать работу"
   ],
   [
     "Owner",
@@ -1085,51 +1177,51 @@
   ],
   [
     "Something went wrong while processing your request. Please try again later!",
-    "Что-то пошло не так в процессе обработки вашего запроса. Попробуйте позже!"
+    "Не удалось обработать запрос. Попробуйте позже."
   ],
   [
     "Are you sure you want to remove this member from this organization?",
-    "Вы уверены, что хотите удалить этого члена организации?"
+    "Удалить этого участника из организации?"
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
-    "Вы уверены, что хотите предоставить этому члену организации права администратора? Администратор может управлять хранилищами, группами и правами."
+    "Назначить этого участника администратором? Администраторы управляют хранилищами, группами и правами."
   ],
   [
     "Make Admin",
-    "Дать права администратора"
+    "Назначить администратором"
   ],
   [
     "Are you sure you want to transfer this organization's ownership to {0}?",
-    "Вы уверены, что хотите передать владение этой организацией {0}"
+    "Передать владение этой организацией пользователю {0}?"
   ],
   [
     "Make Owner",
-    "Сделать владельцем"
+    "Назначить владельцем"
   ],
   [
     "The organization ownership was transferred successfully!",
-    "Владение организацией было успешно передано!"
+    "Владение организацией передано."
   ],
   [
     "Are you sure you want to remove this member as admin?",
-    "Вы уверены, что хотите убрать у этого пользователя права администратора?"
+    "Снять с этого участника права администратора?"
   ],
   [
     "Remove Admin",
-    "Убрать права администратора"
+    "Снять права администратора"
   ],
   [
     "Are you sure you want to suspend this member?",
-    "Вы уверены, что хотите приостановить членство этого пользователя в организации?"
+    "Приостановить участие этого пользователя?"
   ],
   [
     "Suspend Member",
-    "Приостановить членство пользователя"
+    "Приостановить участие"
   ],
   [
     "No member selected.",
-    "Члены не выбраны."
+    "Участник не выбран."
   ],
   [
     "Suspend",
@@ -1137,7 +1229,7 @@
   ],
   [
     "Unsuspend",
-    "Возобновить"
+    "Снять приостановку"
   ],
   [
     "Groups",
@@ -1145,15 +1237,15 @@
   ],
   [
     "No more Groups available",
-    "Не выбрана ни одна группа"
+    "Больше нет доступных групп"
   ],
   [
     "Remove From Group",
-    "Удалить из группы"
+    "Убрать из группы"
   ],
   [
     "This member is not part of any groups yet.",
-    "Этот член еще не принадлежит ни к одной группе."
+    "Этот участник пока не состоит ни в одной группе."
   ],
   [
     "Via Groups",
@@ -1161,7 +1253,7 @@
   ],
   [
     "This member does not have access to any vaults yet.",
-    "Этот член пока не имеет доступа к хранилищам."
+    "У этого участника пока нет доступа к хранилищам."
   ],
   [
     "Close",
@@ -1169,7 +1261,7 @@
   ],
   [
     "Dashboard",
-    "Панель"
+    "Обзор"
   ],
   [
     "Settings",
@@ -1181,19 +1273,27 @@
   ],
   [
     "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
-    "Новая версия {0} требует синхронизации этого хранилища. Обновите до последней версии прямо сейчас!"
+    "Для синхронизации этого хранилища нужна более новая версия {0}. Обновите приложение."
+  ],
+  [
+    "Update Required",
+    "Требуется обновление"
   ],
   [
     "This vault could not be synchronized because you no longer have access to it.",
-    "Это хранилище не могло быть синхронизировано, потому что у вас больше нет доступа к нему."
+    "Не удалось синхронизировать хранилище: у вас больше нет к нему доступа."
+  ],
+  [
+    "Sync Failed",
+    "Синхронизация не удалась"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
-    "Это хранилище не могло быть синхронизировано, потому что у вас больше нет доступа к данным в нем."
+    "Не удалось синхронизировать хранилище: сейчас у вас нет доступа к его данным."
   ],
   [
     "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
-    "Неизвестная ошибка произошла во время синхронизации хранилища. Если проблема повторяется, пожалуйста, обратитесь к службе поддержки."
+    "При синхронизации этого хранилища произошла неизвестная ошибка. Если она повторяется, обратитесь в поддержку."
   ],
   [
     "Vaults & Items",
@@ -1201,7 +1301,7 @@
   ],
   [
     "My Vault",
-    "Мое хранилище"
+    "Моё хранилище"
   ],
   [
     "New Vault",
@@ -1209,7 +1309,7 @@
   ],
   [
     "Manage Tags",
-    "Управлять тегами"
+    "Управление тегами"
   ],
   [
     "Orgs & Teams",
@@ -1220,8 +1320,12 @@
     "Новая организация"
   ],
   [
+    "More",
+    "Прочее"
+  ],
+  [
     "Security Report",
-    "Отчет о безопасности"
+    "Отчёт о безопасности"
   ],
   [
     "Support",
@@ -1229,11 +1333,23 @@
   ],
   [
     "Lock App",
-    "Заблокировать приложение"
+    "Заблокировать"
+  ],
+  [
+    "Lock",
+    "Блокировка"
   ],
   [
     "Theme:",
     "Тема:"
+  ],
+  [
+    "Theme",
+    "Тема"
+  ],
+  [
+    "Sync",
+    "Синхронизация"
   ],
   [
     "Last Sync:",
@@ -1253,7 +1369,7 @@
   ],
   [
     "No target vaults available!",
-    "Нет доступных целевых хранилищ!"
+    "Нет хранилищ, куда можно переместить."
   ],
   [
     "Vault",
@@ -1269,11 +1385,23 @@
   ],
   [
     "Successfully created {0} invites!",
-    "{0} приглашений созданы успешно!"
+    "Создано приглашений: {0}."
+  ],
+  [
+    "New Member",
+    "Новый участник"
+  ],
+  [
+    "New Group",
+    "Новая группа"
   ],
   [
     "This org is frozen",
-    "Эта организация заморожена"
+    "Организация заморожена"
+  ],
+  [
+    "Review Billing",
+    "Проверить оплату"
   ],
   [
     "Show All",
@@ -1309,7 +1437,7 @@
   ],
   [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
-    "Вы уверены, что хотите удалить эту организацию? Все хранилища организации и данные в них будут утеряны! Эта операция необратима!"
+    "Удалить эту организацию? Все её хранилища и данные в них будут потеряны. Это действие нельзя отменить."
   ],
   [
     "Delete Organization",
@@ -1317,11 +1445,11 @@
   ],
   [
     "Type 'DELETE' to confirm",
-    "Введите 'DELETE' для подтверждения"
+    "Для подтверждения введите «DELETE»"
   ],
   [
     "Organization deleted successfully.",
-    "Организация успешно удалена."
+    "Организация удалена."
   ],
   [
     "Rename Organization",
@@ -1333,27 +1461,23 @@
   ],
   [
     "Please enter a name!",
-    "Пожалуйста, введите название!"
+    "Введите название!"
   ],
   [
     "Do you want to rotate this organization's cryptographic keys? All organization memberships will have to be reconfirmed but no data will be lost.",
-    "Вы хотите сменить криптографический ключ организации? Все члены организации должны будут заново подтвердить членство но все данные будут сохранены."
-  ],
-  [
-    "Confirm",
-    "Подтвердить"
+    "Сменить криптографические ключи организации? Всем участникам придётся заново подтвердить участие, но данные не пропадут."
   ],
   [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
-    "Криптографический ключ организации изменен успешно, запросы на подтверждение разосланы членам организации."
+    "Криптографические ключи организации сменены. Всем участникам отправлены запросы на подтверждение участия."
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Вы хотите включить синхронизацию папки через SCIM для этой организации? Вам будет дан уникальный URL для предоставления вашей активной папке или LDAP серверу для синхронизации и подготовки членов."
+    "Включить синхронизацию каталога через SCIM для этой организации? Вы получите уникальный URL для сервера Active Directory или LDAP, чтобы синхронизировать и создавать участников."
   ],
   [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Вы хотите выключить синхронизацию папки? Ваши члены больше не будут автоматически синхронизированы и подготовлены."
+    "Отключить синхронизацию каталога? Участники больше не будут синхронизироваться и создаваться автоматически."
   ],
   [
     "Security",
@@ -1361,19 +1485,19 @@
   ],
   [
     "Rotate Cryptographic Keys",
-    "Сменить криптографический ключ"
+    "Сменить криптографические ключи"
   ],
   [
     "Change Organization Name",
-    "Сменить название организации"
+    "Изменить название организации"
   ],
   [
     "Directory Sync",
-    "Синхронизация папки"
+    "Синхронизация каталога"
   ],
   [
     "Enable Directory Sync",
-    "Включить синхронизацию папки"
+    "Включить синхронизацию каталога"
   ],
   [
     "SCIM Tenant Url",
@@ -1393,27 +1517,27 @@
   ],
   [
     "Organizations allow you to securely share passwords, documents and other data within your family, team or any other kind of group!",
-    "Организации позволяют безопасно совместно использовать пароли, документы и другие данные в вашей семье, команде и любых других группах!"
+    "Организации позволяют безопасно делиться паролями, документами и другими данными с семьёй, командой или любой другой группой."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "Не удалось отсканировать QR-код. Ошибка: "
+    "Failed to scan QR code. Error: {0}",
+    "Не удалось отсканировать QR-код. Ошибка: {0}"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "Не удалось остановить сканер QR-кодов. Закройте приложение и откройте его снова."
   ],
   [
     "Public Key Fingerprint",
-    "Отпечаток пальца с открытым ключом"
+    "Отпечаток открытого ключа"
   ],
   [
     "Back To Login",
-    "Вернуться ко входу в систему"
+    "Назад ко входу"
   ],
   [
     "Please enter your email address and new master password.",
-    "Введите ваш email адрес и новый мастер-пароль."
+    "Введите адрес электронной почты и новый мастер-пароль."
   ],
   [
     "New Master Password",
@@ -1421,59 +1545,83 @@
   ],
   [
     "WARNING: Weak Password!",
-    "ВНИМАНИЕ: Слабый пароль!"
+    "ВНИМАНИЕ: слабый пароль!"
   ],
   [
     "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
-    "ВАЖНО! ЧИТАЙТЕ ВНИМАТЕЛЬНО: {0} азработан таким образом, что мы не можем получить доступ к данным, зашифрованным в любом из ваших хранилищ, даже если бы захотели. Хотя это важно для обеспечения безопасности ваших данных, это также имеет следующие последствия:"
+    "ВАЖНО, ПРОЧТИТЕ ВНИМАТЕЛЬНО. {0} устроен так, что мы не можем прочитать данные, зашифрованные в ваших хранилищах, даже если захотим. Это нужно для безопасности, но из этого следует:"
   ],
   [
     "Any data stored in your private vault can not be recovered and will be permantently lost.",
-    "Все данные в вашем приватном хранилище не могут быть восстановлены и будут утеряны навсегда."
+    "Данные в личном хранилище нельзя восстановить: они будут потеряны безвозвратно."
   ],
   [
     "All your organization memberships will be suspended temporarily until confirmed by the organization owner.",
-    "Ваше членство во всех организациях будет приостановлено до подтверждения владельцем организации."
+    "Ваше участие во всех организациях будет временно приостановлено, пока владелец организации его не подтвердит."
   ],
   [
     "All members of organizations you own will be suspended temporarily until confirmed by you.",
-    "Членство всех пользователей в ваших организациях будет приостановлено до подтверждения вами."
+    "Участие всех пользователей в организациях, которыми вы владеете, будет временно приостановлено, пока вы его не подтвердите."
   ],
   [
     "Please enter a master password!",
-    "Введите ваш мастер-пароль!"
+    "Введите мастер-пароль!"
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    "Все данные в вашем личном хранилище **БУДУТ УДАЛЕНЫ** и не смогут быть восстановлены!"
+    "Все данные в личном хранилище **БУДУТ УДАЛЕНЫ** без возможности восстановления!"
   ],
   [
     "Delete data and recover account",
-    "Удалить данные и восстановить аккаунты"
+    "Удалить данные и восстановить аккаунт"
   ],
   [
     "Account recovery successful!",
-    "Аккаунт успешно восстановлен!"
+    "Аккаунт восстановлен."
   ],
   [
     "Account Recovery",
     "Восстановление аккаунта"
   ],
   [
+    "Padloc Error Report",
+    "Отчёт об ошибках Padloc"
+  ],
+  [
+    "----- enter your comment above -----",
+    "----- введите комментарий выше -----"
+  ],
+  [
+    "IMPORTANT: Please verify that the message below does not contain any sensitive data before sending this email!",
+    "ВАЖНО: перед отправкой убедитесь, что в письме ниже нет конфиденциальных данных."
+  ],
+  [
+    "The following errors occurred:",
+    "Произошли следующие ошибки:"
+  ],
+  [
+    "Device Info:",
+    "Сведения об устройстве:"
+  ],
+  [
     "Report Errors",
-    "Сообщить об ошибке"
+    "Сообщить об ошибках"
   ],
   [
     "{0} Errors Detected",
-    "Ошибок обнаружено: {0}"
+    "Обнаружено ошибок: {0}"
   ],
   [
     "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
-    "Padloc обнаружил {0} ошибок в работе приложения. Эти ошибки могут не оказывать влияния на функционал и скорее всего могут быть проигнорированы, но если вы сообщите нам о них, это поможет диагностировать возможные проблемы и улучшить функциональность и стабильность приложения."
+    "За время работы Padloc зафиксировал ошибки ({0}). Они могут не влиять на функции, и часто их можно не учитывать, но отчёт поможет найти причину и сделать приложение стабильнее."
+  ],
+  [
+    "Report",
+    "Отправить"
   ],
   [
     "All Security Reports have been disabled.",
-    "Все отчеты о безопасности были заблокированы"
+    "Все отчёты о безопасности отключены."
   ],
   [
     "Enable In Settings",
@@ -1489,7 +1637,7 @@
   ],
   [
     "Bold",
-    "Жирный"
+    "Полужирный"
   ],
   [
     "Italic",
@@ -1497,7 +1645,7 @@
   ],
   [
     "Strikethrough",
-    "Перечеркнутый"
+    "Зачёркнутый"
   ],
   [
     "Unordered List",
@@ -1509,7 +1657,7 @@
   ],
   [
     "Blockquote",
-    "Кавычка"
+    "Цитата"
   ],
   [
     "Code Block",
@@ -1521,19 +1669,19 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    "Вы уверены, что хотите сменить адрес вашей электронной почты на {0}? Введите ваш мастер-пароль, чтобы продолжить."
+    "Изменить адрес электронной почты на {0}? Чтобы продолжить, введите мастер-пароль."
   ],
   [
     "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    "ВНИМАНИЕ: Ваше членство будет приостановлено во всех организациях, в которых вы не являетесь владельцем, а также потеряете доступ ко всем общим хранилищам, до тех пор пока владелец не включит вас в организацию обратно. "
+    "ВНИМАНИЕ: ваше членство во всех организациях, которыми вы не владеете, будет приостановлено. Вы потеряете доступ к общим хранилищам каждой из этих организаций, пока её владелец не восстановит ваше членство."
   ],
   [
     "Change Email Address",
-    "Сменить адрес электронной почты"
+    "Изменить адрес электронной почты"
   ],
   [
     "Your email address has been changed successfully!",
-    "Ваша электронная почта успешно была изменена!"
+    "Адрес электронной почты изменён."
   ],
   [
     "Do you really want to log out?",
@@ -1545,7 +1693,7 @@
   ],
   [
     "Please enter your master password to proceed.",
-    "Введите ваш мастер-пароль для продолжения."
+    "Введите мастер-пароль, чтобы продолжить."
   ],
   [
     "Delete Account",
@@ -1553,11 +1701,15 @@
   ],
   [
     "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
-    "Вы уверены, что хотите удалить этот аккаунт? Все хранилища этого аккаунта и данные в них будут потеряны, все активные подписки будут отменены. Эта операция необратима!"
+    "Удалить этот аккаунт? Все связанные хранилища и данные в них будут потеряны, а активные подписки сразу отменятся. Это действие нельзя отменить."
+  ],
+  [
+    "WARNING:",
+    "ВНИМАНИЕ:"
   ],
   [
     "The following organizations are owned by you and will be deleted along with your account:",
-    "Вы являетесь владельцем следующих организаций и они будут удалены вместе с вашим аккаунтом:"
+    "Вместе с аккаунтом будут удалены организации, которыми вы владеете:"
   ],
   [
     "Account",
@@ -1569,67 +1721,75 @@
   ],
   [
     "Email",
-    "Электронная почта"
+    "Эл. почта"
   ],
   [
     "Display Name",
-    "Отобразить имя"
+    "Отображаемое имя"
   ],
   [
     "Billing",
-    "Биллинг"
+    "Оплата"
   ],
   [
     "Display",
-    "Отображение"
+    "Оформление"
   ],
   [
-    "Theme",
-    "Тема"
+    "Auto",
+    "Авто"
+  ],
+  [
+    "Light",
+    "Светлая"
+  ],
+  [
+    "Dark",
+    "Тёмная"
   ],
   [
     "Favicons",
-    "Иконки Favicon"
+    "Значки сайтов"
   ],
   [
     "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
-    "Если эта настройка включена, {0} автоматически загрузит и отобразит иконки сайтов для всех записей, имеющих по крайней мере одно поле URL."
+    "Если параметр включён, {0} будет загружать и показывать значки сайтов у записей, в которых есть хотя бы одно поле URL."
   ],
   [
     "Enable Favicons",
-    "Включить иконки Favicon"
+    "Показывать значки сайтов"
   ],
   [
     "Masked Fields",
-    "Поля с маской"
+    "Скрытые поля"
   ],
   [
     "If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.",
-    "Елс эта настройка включена, поля с маской, такие как пароли или номера банковских карт, будут раскрыты, когда вы переместите курсор поверх них. Выключите эту настройку, если вы хотели бы использовать для этого кнопку."
+    "Если параметр включён, скрытые поля, например пароли или номера карт, открываются при наведении курсора. Отключите его, если хотите открывать поля только кнопкой."
   ],
   [
     "Reveal On Hover",
-    "Раскрывать, когда курсор поверх поля"
+    "Показывать при наведении"
   ],
   [
     "Extension",
-    "Расширения"
+    "Расширение"
   ],
   [
     "Badge",
-    "Значок"
+    "Счётчик"
   ],
   [
     "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Если эта настройка включена, иконка расширения будет показывать значок с количеством подходящих записей (если есть такие) для текущей активной вкладки. Заметьте: применение изменений этой настройки может занять какое-то время."
+    "Если параметр включён, на значке расширения показывается число подходящих записей для текущей вкладки, если они есть. ПРИМЕЧАНИЕ: изменение может примениться в течение минуты."
   ],
   [
     "Enable Badge",
-    "Включить значок"
+    "Показывать счётчик"
   ],
   [
     "Please enter your current password!",
-    "Введите ваш текущий пароль!"
+    "Введите текущий пароль!"
   ],
   [
     "Change Master Password",
@@ -1637,35 +1797,35 @@
   ],
   [
     "Enter Current Password",
-    "Ввод текущего пароля"
+    "Введите текущий пароль"
   ],
   [
     "Now choose a new master password!",
-    "Выберите новый мастер-пароль!"
+    "Теперь задайте новый мастер-пароль."
   ],
   [
     "Enter New Password",
-    "Ввод нового пароля"
+    "Введите новый пароль"
   ],
   [
     "Please enter a password!",
-    "Пожалуйста введите пароль!"
+    "Введите пароль!"
   ],
   [
     "Please confirm your new password!",
-    "Подтвердите ваш новый пароль!"
+    "Подтвердите новый пароль!"
   ],
   [
     "Repeat New Password",
-    "Подтверждение пароля"
+    "Повторите новый пароль"
   ],
   [
     "Master password changed successfully.",
-    "Мастер-пароль изменен успешно."
+    "Мастер-пароль изменён."
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
-    "Вы уверены, что хотите отключить биометрическую разблокировку для данного устройства?"
+    "Отключить биометрическую разблокировку на этом устройстве?"
   ],
   [
     "Disable",
@@ -1676,8 +1836,28 @@
     "Отключить биометрическую разблокировку"
   ],
   [
+    "Hardware Key",
+    "Аппаратный ключ"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan и другие"
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy и другие"
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
-    "Какой тип многофакторной аутентификации вы бы хотели добавить?"
+    "Какой способ многофакторной аутентификации добавить?"
+  ],
+  [
+    "Add MFA Method",
+    "Добавить способ MFA"
   ],
   [
     "Failed to add authenticator",
@@ -1685,7 +1865,7 @@
   ],
   [
     "Are you sure you want to delete this authenticator?",
-    "Вы уверены, что хотите удалить этот аутентификатор?"
+    "Удалить этот аутентификатор?"
   ],
   [
     "Delete Authenticator",
@@ -1693,7 +1873,7 @@
   ],
   [
     "Are you sure you want to revoke this session?",
-    "Вы уверены, что хотите отозвать эту сессию?"
+    "Отозвать этот сеанс?"
   ],
   [
     "Revoke",
@@ -1701,11 +1881,11 @@
   ],
   [
     "Revoke Session",
-    "Отозвать сессию"
+    "Отозвать сеанс"
   ],
   [
     "Are you sure you want to remove this device from your trusted devices?",
-    "Вы уверены, что хотите убрать это устройство из списка доверенных?"
+    "Убрать это устройство из доверенных?"
   ],
   [
     "Remove Trusted Device",
@@ -1713,23 +1893,27 @@
   ],
   [
     "The test was successfull!",
-    "Успешный тест!"
+    "Проверка прошла успешно."
   ],
   [
     "Test Authenticator",
-    "Тестовый аутентификатор"
+    "Проверить аутентификатор"
   ],
   [
     "Test failed!",
-    "Тест провалился!"
+    "Проверка не пройдена."
   ],
   [
     "Test failed! Error: {0}",
-    "Тест провалился! Ошибка: {0}"
+    "Проверка не пройдена. Ошибка: {0}"
   ],
   [
     "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
-    "Вы уверены, что хотите отозвать биометрическую разблокировку для устройства \"{0}\"?"
+    "Отозвать биометрическую разблокировку для устройства «{0}»?"
+  ],
+  [
+    "Unknown Device",
+    "Неизвестное устройство"
   ],
   [
     "Revoke Biometric Unlock",
@@ -1741,11 +1925,15 @@
   ],
   [
     "not activated",
-    "не активирован"
+    "не включена"
   ],
   [
     "revoked",
-    "отозван"
+    "отозвана"
+  ],
+  [
+    "Last Used: {0}",
+    "Последнее использование: {0}"
   ],
   [
     "never",
@@ -1753,19 +1941,15 @@
   ],
   [
     "Test",
-    "Тест"
-  ],
-  [
-    "Add MFA Method",
-    "Добавить метод MFA"
+    "Проверить"
   ],
   [
     "Active Sessions",
-    "Активные сессии"
+    "Активные сеансы"
   ],
   [
     "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
-    "Активные сессии показывают, какие устройства или браузеры в данный момент авторизованы в ваш аккаунт. Заметьте, что сессии не отзываются автоматически, если вы закрываете или удаляете приложение Padloc (или закрываете вкладку браузера, если вы пользовались веб-приложением). Таким образом некоторые устройства, на которых вы не использовали Padloc какое-то время, будут также показываться как активные сессии. Если вы не уверены, с каким устройством связана сессия, просто отзовите ее."
+    "Активные сеансы показывают, с каких устройств и браузеров сейчас выполнен вход. Сеанс не отзывается сам, если закрыть или удалить приложение Padloc или закрыть вкладку браузера. Поэтому в списке могут оставаться устройства, на которых вы давно не открывали Padloc. Если не уверены, какому устройству принадлежит сеанс, просто отзовите его."
   ],
   [
     "Unknown",
@@ -1780,12 +1964,16 @@
     "Неизвестная страна"
   ],
   [
-    "Unknown Device",
-    "неизвестное устройство"
+    "Current Session",
+    "Текущий сеанс"
   ],
   [
-    "Current Session",
-    "Текущая сессия"
+    "Last Active: {0}",
+    "Последняя активность: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Последнее известное местоположение: {0}"
   ],
   [
     "Trusted Devices",
@@ -1793,23 +1981,43 @@
   ],
   [
     "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
-    "Доверенные устройства - это устройства, для которых сделано исключение многофакторной аутентификации, что означает, что вход на этих устройствах будет требовать только электронную почту и мастер-пароль. Если вы потеряли или не можете узнать какие-то из устройств, уберите их."
+    "Для входа с доверенного устройства не нужна многофакторная аутентификация: достаточно адреса электронной почты и мастер-пароля. Если устройство потеряно или вы его не узнаёте, уберите его из списка."
   ],
   [
     "Current Device",
-    "Текущее устройство"
+    "Это устройство"
+  ],
+  [
+    "Last Login: {0}",
+    "Последний вход: {0}"
   ],
   [
     "You don't have any trusted devices yet.",
-    "У вас пока нет доверенных устройств."
+    "Доверенных устройств пока нет."
+  ],
+  [
+    "Supported on this device.",
+    "Поддерживается на этом устройстве."
   ],
   [
     "Supported",
     "Поддерживается"
   ],
   [
+    "Not supported on this device.",
+    "Не поддерживается на этом устройстве."
+  ],
+  [
     "Not Supported",
-    "Не подерживается"
+    "Не поддерживается"
+  ],
+  [
+    "Enable",
+    "Включить"
+  ],
+  [
+    "Enabled",
+    "Включено"
   ],
   [
     "Weak Passwords",
@@ -1817,7 +2025,7 @@
   ],
   [
     "Reused Passwords",
-    "Переиспользуемые пароли"
+    "Повторяющиеся пароли"
   ],
   [
     "Compromised Passwords",
@@ -1825,7 +2033,7 @@
   ],
   [
     "Expiring or Expired Items",
-    "Истекаюие или истекшие записи"
+    "Истекающие и просроченные записи"
   ],
   [
     "Email Notifications",
@@ -1833,15 +2041,15 @@
   ],
   [
     "Failed Login Attempts",
-    "Не удавшиеся попытки входа"
+    "Неудачные попытки входа"
   ],
   [
     "New Logins (on new or untrusted devices)",
-    "Новые входы в приложение (на новых или не доверенных устройствах)"
+    "Новые входы с новых или недоверенных устройств"
   ],
   [
     "Auto Lock",
-    "Автоматическая блокировка"
+    "Автоблокировка"
   ],
   [
     "Lock Automatically",
@@ -1853,11 +2061,11 @@
   ],
   [
     "After",
-    "После"
+    "Через"
   ],
   [
     "Please enter the new tag name.",
-    "Введите новый тег."
+    "Введите новое название тега."
   ],
   [
     "Rename Tag",
@@ -1869,7 +2077,7 @@
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    "Вы уверены, что хотите удалить этот тег? Это удалит тег из всех записей хранилища."
+    "Удалить этот тег? Он будет снят со всех записей."
   ],
   [
     "Delete Tag",
@@ -1877,7 +2085,7 @@
   ],
   [
     "You don't have any tags yet.",
-    "У вас нет ни одного тега."
+    "Тегов пока нет."
   ],
   [
     "Rename",
@@ -1885,7 +2093,7 @@
   ],
   [
     "Unlist",
-    "Скрыть"
+    "Скрыть из списка"
   ],
   [
     "Unlisted",
@@ -1893,15 +2101,15 @@
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    "Скрытые теги будут показываться в записях хранилища, но будут скрыты из главного меню и предложений."
+    "Скрытые теги остаются на записях, но не показываются в главном меню и в подсказках."
   ],
   [
     "You don't have any unlisted tags.",
-    "У вас нет скрытых тегов."
+    "Скрытых тегов нет."
   ],
   [
     "Remove From Unlisted",
-    "Убрать из скрытых"
+    "Вернуть в список"
   ],
   [
     "Tools",
@@ -1909,7 +2117,7 @@
   ],
   [
     "Import / Export",
-    "Импорт / Экспорт"
+    "Импорт / экспорт"
   ],
   [
     "Import...",
@@ -1920,8 +2128,12 @@
     "Экспорт..."
   ],
   [
+    "Add Tag...",
+    "Добавить тег..."
+  ],
+  [
     "Type tag name...",
-    "Введите название тег..."
+    "Введите название тега..."
   ],
   [
     "Choose A Template",
@@ -1932,12 +2144,28 @@
     "Неверный код"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Чтобы принять приглашение, сначала нужно **разблокировать приложение**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Внимание:** приглашение отправлено на **{0}**, а вы вошли как **{1}**."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "Чтобы принять приглашение, сначала [выйдите] из текущего аккаунта."
+  ],
+  [
     "Welcome back! Please enter your master password to unlock the app.",
     "С возвращением! Введите мастер-пароль, чтобы разблокировать приложение."
   ],
   [
     "Logged In As",
-    "Войти как"
+    "Вы вошли как"
+  ],
+  [
+    "Forgot Password",
+    "Забыли пароль?"
   ],
   [
     "Unlock",
@@ -1945,47 +2173,47 @@
   ],
   [
     "Failed to unlock too many times. You will have to login again.",
-    "Слишком много попыток разблокировки. Вам придется войти снова."
+    "Слишком много неудачных попыток. Войдите заново."
   ],
   [
     "Failed To Unlock",
-    "Разблокировка не удалась"
+    "Не удалось разблокировать"
   ],
   [
     "Wrong password! Please try again.",
-    "Неверный пароль! Попробуйте снова."
+    "Неверный пароль. Попробуйте ещё раз."
   ],
   [
     "Are you sure you want to log out of this account?",
-    "Вы уверены, что хотите выйти из этого аккаунта?"
+    "Выйти из этого аккаунта?"
   ],
   [
     "Biometric unlock expired. Complete setup to reeneable.",
-    "Биометрическая разблокировка устарела. Настройте ее заново."
+    "Срок биометрической разблокировки истёк. Настройте её заново."
   ],
   [
     "Biometric Unlock Failed",
-    "Не удалось разблокировать по биометрии"
+    "Биометрическая разблокировка не выполнена"
   ],
   [
     "Biometric unlock failed! Reason: {0}",
-    "Не удалось разблокировать по биометрии! Причина: {0}"
+    "Биометрическая разблокировка не выполнена. Причина: {0}"
   ],
   [
     "Storage limit exceeded!",
-    "Превышен лимит хранения!"
+    "Превышен лимит хранилища."
   ],
   [
     "Upload failed! Please try again!",
-    "Закачка не удалась! Попробуйте снова!"
+    "Не удалось загрузить файл. Попробуйте ещё раз."
   ],
   [
     "Upload Attachment",
-    "Закачка вложения"
+    "Загрузить вложение"
   ],
   [
     "uploading... {0}/{1}",
-    "закачка... {0}/{1}"
+    "загрузка... {0}/{1}"
   ],
   [
     "Unkown File Type",
@@ -1993,11 +2221,11 @@
   ],
   [
     "Retry Upload",
-    "Повторить закачку"
+    "Повторить загрузку"
   ],
   [
     "Upload",
-    "Закачка"
+    "Загрузить"
   ],
   [
     "Please enter a Vault name!",
@@ -2005,23 +2233,23 @@
   ],
   [
     "Vault name required!",
-    "Название хранилища обязательно!"
+    "Нужно название хранилища."
   ],
   [
     "Please enter a different Vault name!",
-    "Введите другое название хранилища!"
+    "Введите другое название хранилища."
   ],
   [
     "Reserved Name!",
-    "Название зарезервировано!"
+    "Это название зарезервировано."
   ],
   [
     "Please assign at least one member or group to this vault!",
-    "Присвойте по крайней мере одного члена или группу к этому хранилищу!"
+    "Назначьте хранилищу хотя бы одного участника или одну группу."
   ],
   [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
-    "Вы уверены, что хотите удалить это хранилище? Все данные в хранилище будут потеряны! Это действие необратимо."
+    "Удалить это хранилище? Все данные в нём будут потеряны. Это действие нельзя отменить."
   ],
   [
     "Delete Vault",
@@ -2029,67 +2257,71 @@
   ],
   [
     "Vault deleted successfully!",
-    "Хранилище успешно удалено!"
+    "Хранилище удалено."
   ],
   [
     "No vault selected.",
     "Хранилище не выбрано."
   ],
   [
+    "Enter Vault Name",
+    "Введите название хранилища"
+  ],
+  [
     "No Groups have been given access to this vault yet.",
-    "Пока ни одной группе не был дан доступ к этому хранилищу."
+    "Группам пока не дан доступ к этому хранилищу."
   ],
   [
     "No Members have been given access to this vault yet.",
-    "Пока ни одному члену не был дан доступ к этому хранилищу."
+    "Участникам пока не дан доступ к этому хранилищу."
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
-    "Приложение не может установить соединение с нашими серверами, проверьте ваше интернет-соединение или попробуйте позже!"
+    "Не удалось подключиться к серверам. Проверьте интернет и повторите попытку позже."
   ],
   [
     "You don't have any items with weak passwords!",
-    "У вас нет записей со слабыми паролями!"
+    "Нет записей со слабыми паролями."
   ],
   [
     "You don't have any items with reused passwords!",
-    "У вас нет записей с переиспользуемыми паролями!"
+    "Нет записей с повторяющимися паролями."
   ],
   [
     "You don't have any items with compromised passwords!",
-    "У вас нет записей со скомпрометированными паролями!"
+    "Нет записей со скомпрометированными паролями."
   ],
   [
     "You don't have any expired items!",
-    "У вас нет истекших записей!"
+    "Нет просроченных записей."
   ],
   [
     "You don't have any insecure items!",
-    "У вас нет небезопасных записей!"
+    "Нет ненадёжных записей."
   ],
   [
     "Expired Items",
-    "Истекшие записи"
+    "Просроченные записи"
   ],
   [
     "Insecure",
-    "Небезопасные"
+    "Ненадёжные"
   ],
   [
     "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
-    "Пароли считаются слабыми, если они слишком короткие, однообразны или содержат часто используемые слава или фразы. Эти пароли обычно не предлагают достаточной защиты против автоматизированных попыток угадывания и должны быть заменены надежные, случайно генерируемыми паролями."
+    "Пароль считается слабым, если он слишком короткий, состоит из однообразных символов или содержит распространённые слова или фразы. Такой пароль плохо защищает от автоматического подбора. Замените его надёжным случайным паролем."
   ],
   [
     "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
-    "Использование одного пароля в нескольких местах настоятельно не рекомендуется из-за того что утечка данных из одного места автоматически компрометирует другие аккаунты/логины использующие одни и те же пароли. Мы рекомендуем генерировать надежные, случайные и уникальные пароли для каждой записи в хранилище."
+    "Не используйте один и тот же пароль в нескольких местах. При утечке пароля на одном сервисе под угрозой окажутся все остальные аккаунты с этим же паролем. Для каждой записи в хранилище рекомендуем генерировать свой надёжный случайный пароль."
   ],
   [
     "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
-    "Скомпрометированные пароли - это те, которые идентифицированы как утекшие в прошлом путем сравнения их с базой данных известных утечек данных. Эти пароли больше не могут считаться безопасными и должны быть немедленно заменены."
+    "Пароль считается скомпрометированным, если при сравнении с базой данных известных утечек найдено совпадение. Такой пароль больше нельзя считать надёжным. Немедленно смените его."
   ],
   [
     "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
-    "Истекшие записи - это те, которые были идентифицированы, как имеющие дату истечения, и которые не обновлялись в течение указанного количества дней. Эти записи должны быть заменены как можно скорее."
+    "Срок действия записи истекает, если с момента её последнего обновления прошло заданное число дней. Обновите просроченные записи как можно скорее."
   ],
   [
     "One-Time Password",
@@ -2105,27 +2337,47 @@
   ],
   [
     "Valid Until",
-    "Действительно до"
+    "Действительна до"
   ],
   [
     "CVC",
     "CVC"
   ],
   [
+    "Encrypted Container",
+    "Зашифрованный контейнер"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Не удалось разобрать файл CSV."
+  ],
+  [
+    "No rows found in .csv file.",
+    "В файле CSV нет строк."
+  ],
+  [
     "Notes",
     "Заметки"
   ],
   [
+    "Failed to parse .1pux file.",
+    "Не удалось разобрать файл 1pux."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Не удалось разобрать JSON-файл Bitwarden."
+  ],
+  [
     "Other Username",
-    "Другие имена пользователя"
+    "Другое имя пользователя"
   ],
   [
     "Cardholder Name",
-    "Имя владельца карты"
+    "Имя держателя карты"
   ],
   [
     "Expiry Date",
-    "Дата истечения"
+    "Срок действия"
   ],
   [
     "Zip Code",
@@ -2141,11 +2393,11 @@
   ],
   [
     "Address 1",
-    "Адрес 1"
+    "Адрес, строка 1"
   ],
   [
     "Address 2",
-    "Адрес 2"
+    "Адрес, строка 2"
   ],
   [
     "City",
@@ -2157,7 +2409,7 @@
   ],
   [
     "State",
-    "Штат"
+    "Регион"
   ],
   [
     "{0} on {1}",
@@ -2165,11 +2417,11 @@
   ],
   [
     "{0} Device",
-    "{0} Устройств"
+    "Устройство {0}"
   ],
   [
     "Authentication type not supported!",
-    "Тип аутентификации не поддерживается!"
+    "Этот тип аутентификации не поддерживается."
   ],
   [
     "Setup Canceled",
@@ -2177,27 +2429,27 @@
   ],
   [
     "The request was canceled.",
-    "Запрос был отменен."
+    "Запрос отменён."
   ],
   [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
-    "Ваш аккаунт был заморожен, что означает, что вы также можете получить доступ к существующим данным, но не сможете создать новое хранилище записей или изменять существующее."
+    "Аккаунт заморожен: существующие данные доступны, но создавать новые записи и изменять старые нельзя."
   ],
   [
     "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
-    "Ваш аккаунт был заблокирован, что означает, что вы больше не можете пользоваться этим сервисом. Если вы считаете, что аккаунт был заблокирован по ошибке, обратитесь к администратору сервиса или службе поддержки."
+    "Аккаунт приостановлен, и пользоваться сервисом больше нельзя. Если считаете, что это ошибка, обратитесь к администратору сервиса или в поддержку."
   ],
   [
     "You don't currently have permission to use this service. Please contact the service administrator to request access.",
-    "В данный момент у вас нет права пользоваться этим сервисом. Свяжитесь с администратором сервиса, чтобы получить доступ."
+    "Сейчас у вас нет права пользоваться этим сервисом. Обратитесь к администратору сервиса и запросите доступ."
   ],
   [
     "Active",
-    "Активный"
+    "Активен"
   ],
   [
     "Account Deleted",
-    "Аккаунт удален"
+    "Аккаунт удалён"
   ],
   [
     "Account Frozen",
@@ -2205,31 +2457,27 @@
   ],
   [
     "Account Suspended",
-    "Аккаунт отозван"
+    "Аккаунт приостановлен"
   ],
   [
     "Access Denied",
-    "Доступ запрещен"
+    "Доступ запрещён"
   ],
   [
     "Your session has expired. Please log in again!",
-    "Ваша сессия устарела. Повторите вход!"
+    "Срок сеанса истёк. Войдите снова."
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    "Некоторые данные, связанные с вашим аккаунтом были сохранены с новой версией приложения и не могут быть расшифрованы. Установите последнюю версию приложения!"
-  ],
-  [
-    "Update Required",
-    "Требуется обновление"
+    "Часть данных аккаунта сохранена более новой версией приложения, и её нельзя прочитать. Установите последнюю версию."
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
-    "Вы уверены, что хотите покинуть эту страницу? Изменения будут утеряны."
+    "Покинуть эту страницу? Несохранённые изменения будут потеряны."
   ],
   [
     "A new update is ready to install! Do you want to install it now?",
-    "Новые обновления готовы к установке! Хотите установить их сейчас?"
+    "Обновление готово к установке. Установить его сейчас?"
   ],
   [
     "Install & Reload",
@@ -2244,8 +2492,68 @@
     "Доступно обновление"
   ],
   [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Не удалось включить аутентификатор: неверный код активации."
+  ],
+  [
+    "Incorrect verification code.",
+    "Неверный код подтверждения."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Не удалось включить аутентификатор: неверная подпись."
+  ],
+  [
+    "Invalid signature.",
+    "Неверная подпись."
+  ],
+  [
+    "Incorrect verification code!",
+    "Неверный код подтверждения."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Запрос аутентификации отклонён. Дождитесь следующего кода."
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "С запросом что-то не так. Попробуйте ещё раз."
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Адрес электронной почты от аутентификатора не совпадает."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Не удалось получить токен аутентификации."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Этот тип аутентификации можно включить только для активного аккаунта."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Не указан идентификатор пользователя аутентификатора."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Не удалось включить аутентификатор: нет параметров регистрации."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Не удалось включить аутентификатор: не удалось проверить параметры регистрации."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Аутентификатор зарегистрирован не до конца."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Не удалось завершить запрос аутентификации."
+  ],
+  [
     "Created",
-    "Создан"
+    "Создано"
   ],
   [
     "Orgs",
@@ -2257,7 +2565,7 @@
   ],
   [
     "Raw Data",
-    "Неструктурированные данные"
+    "Исходные данные"
   ],
   [
     "Done",
@@ -2269,11 +2577,11 @@
   ],
   [
     "Logs",
-    "Логи"
+    "Журналы"
   ],
   [
     "lines",
-    "линий"
+    "строк"
   ],
   [
     "Time",
@@ -2297,11 +2605,11 @@
   ],
   [
     "Location",
-    "Местоположение"
+    "Место"
   ],
   [
     "Unknown Location",
-    "Неизвестное местоположение"
+    "Неизвестное место"
   ],
   [
     "Changes",
@@ -2313,19 +2621,19 @@
   ],
   [
     "Audit Logs",
-    "Аудит логов"
+    "Журнал аудита"
   ],
   [
     "API Requests",
-    "API запросы"
+    "Запросы API"
   ],
   [
     "Display events between",
-    "Отобразить события между"
+    "Показывать события с"
   ],
   [
     "and",
-    "и"
+    "по"
   ],
   [
     "Apply",
@@ -2333,7 +2641,7 @@
   ],
   [
     "Filter By Email Address...",
-    "Фильтровать по электронной почте..."
+    "Фильтр по адресу электронной почты..."
   ],
   [
     "Action",
@@ -2372,24 +2680,44 @@
     "Параметры"
   ],
   [
+    "Account is not a member.",
+    "Аккаунт не является участником."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Не удалось проверить открытый ключ {0}."
+  ],
+  [
+    "Failed to send email to {0}",
+    "Не удалось отправить письмо на {0}."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
-    "Вам был предоставлен доступ к этому хранилищу, но до того как вы сможете увидеть его содержимое, кто-то другой с доступом к нему сначала должен зайти в свой аккаунт. Как только вы получите полный доступ, это предупреждение исчезнет автоматически."
+    "Вам выдан доступ к этому хранилищу, но чтобы увидеть содержимое, сначала должен войти другой пользователь, у которого доступ уже есть. Когда доступ будет готов, это предупреждение исчезнет само."
   ],
   [
     "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!",
-    "Локальные изменения в этом хранилище не могут быть синхронизированы, потому что возникла проблема с получением информации об организации этого хранилища. Если проблема повторяется, пожалуйста, обратитесь в службу поддержки!"
+    "Не удалось синхронизировать локальные изменения: не получилось получить данные организации этого хранилища. Если проблема не исчезнет, обратитесь в поддержку."
   ],
   [
     "Syncing local changes failed because the organization this vault belongs to is frozen.",
-    "Не удалось синхронизировать локальные изменения, потому что организация, которой принадлежит это хранилище, была заморожена."
+    "Не удалось синхронизировать локальные изменения: организация, которой принадлежит хранилище, заморожена."
   ],
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",
-    "Не удалось синхронизировать локальные изменения, потому что у вас нет прав на запись в это хранилище."
+    "Не удалось синхронизировать локальные изменения: у вас нет права изменять это хранилище."
+  ],
+  [
+    "'minMemberUpdated' property may not decrease!",
+    "Значение minMemberUpdated нельзя уменьшить."
   ],
   [
     "This group name is not available!",
-    "Это название группы недоступно!"
+    "Это название группы уже занято."
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Не удалось проверить данные приглашённого."
   ],
   [
     "Open",
@@ -2405,7 +2733,7 @@
   ],
   [
     "Credit Card Number",
-    "Номер кредитной карты"
+    "Номер карты"
   ],
   [
     "PIN",
@@ -2413,15 +2741,15 @@
   ],
   [
     "Plain Text",
-    "Обычный текст"
+    "Простой текст"
   ],
   [
     "Richtext / Markdown",
-    "Расширенный текст / Markdown"
+    "Форматированный текст / Markdown"
   ],
   [
     "Website / App",
-    "Сайт / Приложение"
+    "Сайт / приложение"
   ],
   [
     "Computer",
@@ -2433,11 +2761,11 @@
   ],
   [
     "Bank Account",
-    "Номер счета"
+    "Банковский счёт"
   ],
   [
     "Account Owner",
-    "Владелец счета"
+    "Владелец счёта"
   ],
   [
     "IBAN",
@@ -2445,15 +2773,15 @@
   ],
   [
     "BIC",
-    "БИК"
+    "BIC"
   ],
   [
     "Card PIN",
-    "PIN карты"
+    "PIN-код карты"
   ],
   [
     "WIFI Password",
-    "Пароль WiFi"
+    "Пароль Wi-Fi"
   ],
   [
     "Passport",
@@ -2473,11 +2801,11 @@
   ],
   [
     "Issued On",
-    "Выдан"
+    "Дата выдачи"
   ],
   [
     "Note",
-    "Заметки"
+    "Заметка"
   ],
   [
     "Authenticator",
@@ -2489,6 +2817,246 @@
   ],
   [
     "Custom",
-    "Другое"
+    "Свой тип"
+  ],
+  [
+    "No signed public key provided!",
+    "Нет подписанного открытого ключа."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Не удалось проверить подпись запроса."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Запрос отклонён: его отметка времени слишком старая. Проверьте время на устройстве и повторите попытку."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Не удалось завершить регистрацию аутентификатора."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Аутентификатор с таким идентификатором не найден."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Подходящий аутентификатор не найден."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Не удалось завершить запрос аутентификации."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Превышено допустимое число попыток."
+  ],
+  [
+    "Failed to start auth request.",
+    "Не удалось начать запрос аутентификации."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Тип запроса не совпадает с типом аутентификатора."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Доверенное устройство с таким идентификатором не найдено."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Эта функция доступна только администраторам сервиса."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Аккаунта с этим адресом электронной почты не существует."
+  ],
+  [
+    "No srp session with the given id found!",
+    "Сеанс SRP с указанным идентификатором не найден."
+  ],
+  [
+    "This account already exists!",
+    "Этот аккаунт уже существует."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Вам нельзя изменить адрес электронной почты."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Аккаунт с этим адресом электронной почты уже существует."
+  ],
+  [
+    "There is no account with this email address!",
+    "Аккаунта с этим адресом электронной почты нет."
+  ],
+  [
+    "Please provide an organization name!",
+    "Укажите название организации."
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "Сейчас вам нельзя создать организацию."
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "Не найдены настройки выделения ресурсов для этой организации."
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "Изменять организацию могут только администраторы."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Значение minMemberUpdated должно быть не меньше предыдущего."
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "Добавлять и удалять участников, менять роли и создавать приглашения может только владелец организации."
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "Достигнут предел числа участников организации."
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "Достигнут предел числа групп организации."
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "Нельзя добавлять хранилища при обновлении организации."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Для синхронизации каталога нужен сервер Enterprise."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from it's organization.",
+    "Синхронизация хранилища невозможна: ваше участие в организации приостановлено."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Не найдены настройки выделения ресурсов для этого хранилища."
+  ],
+  [
+    "You can not make any updates to a vault while it's organization is in \"frozen\" state!",
+    "Нельзя изменять хранилище, пока его организация заморожена."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Нельзя изменять хранилище, пока аккаунт заморожен."
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "Общее хранилище должно принадлежать организации."
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "Достигнут предел числа хранилищ организации."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Принять приглашение может только тот, кому оно адресовано."
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "Достигнут предел хранилища файлов организации."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Достигнут предел хранилища файлов аккаунта."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Этот сервер Padloc не поддерживает эту функцию."
+  ],
+  [
+    "No legacy account found.",
+    "Старый аккаунт не найден."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Подходящий аутентификатор не найден."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Недостаточно прав для этого действия."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Недостаточно прав для этой функции."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Текущий сеанс недействителен в этом контексте."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Этот сервер не поддерживает такой тип многофакторной аутентификации."
+  ],
+  [
+    "Failed to verify auth token",
+    "Не удалось проверить токен аутентификации."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "При обработке вашего запроса произошла ошибка. Мы уже сообщили об этом нашей команде. Она решит проблему как можно скорее!"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Смена адреса электронной почты пользователя пока не поддерживается."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Введите шестизначный код, отправленный на {0}!"
+  ],
+  [
+    "Sent:",
+    "Отправлено:"
+  ],
+  [
+    "Subject:",
+    "Тема:"
+  ],
+  [
+    "Email Authentication",
+    "Подтверждение по почте"
+  ],
+  [
+    "Enter Verification Code",
+    "Введите код подтверждения"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Введите 6-значный код подтверждения!"
+  ],
+  [
+    "Redirecting you to",
+    "Сейчас откроется"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Не удалось открыть окно аутентификации."
+  ],
+  [
+    "The authentication process was canceled.",
+    "Аутентификация отменена."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Отсканируйте этот QR-код в приложении-аутентификаторе и введите показанный код для подтверждения."
+  ],
+  [
+    "Secret:",
+    "Секрет:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Введите код из приложения-аутентификатора, чтобы продолжить."
+  ],
+  [
+    "TOTP Authentication",
+    "Аутентификация TOTP"
   ]
 ]
