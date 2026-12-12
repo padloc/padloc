@@ -335,8 +335,16 @@ export async function asPBES2Container(file: File, password: string): Promise<Va
  * We're parsing that information to retrieve the individual fields
  */
 function lpParseNotes(str: string): Field[] {
+    // A plain secure note is free text, only typed notes ("NoteType:...") are lists of fields
+    if (!str.startsWith("NoteType:")) {
+        return [new Field({ name: $l("Notes"), value: str, type: FieldType.Note })];
+    }
+
     const lines = str.split("\n");
+    // 'Notes' is the last field of a typed note and may span several lines
+    const notesStart = lines.findIndex((line) => line.startsWith("Notes:"));
     const fields = lines
+        .slice(0, notesStart === -1 ? lines.length : notesStart)
         .filter((line) => !!line)
         .map((line) => {
             const split = line.indexOf(":");
@@ -346,6 +354,10 @@ function lpParseNotes(str: string): Field[] {
                 type: FieldType.Text,
             });
         });
+    if (notesStart !== -1) {
+        const notes = lines.slice(notesStart).join("\n").substring("Notes:".length);
+        fields.push(new Field({ name: $l("Notes"), value: notes, type: FieldType.Note }));
+    }
     return fields;
 }
 
@@ -387,7 +399,7 @@ async function lpParseRow(row: string[], legacyFormat: boolean): Promise<VaultIt
         // we'll have to parse the 'extra' column to retrieve the individual fields
         fields.push(...lpParseNotes(notes));
         // In case of 'secure notes' we don't want the url and NoteType field
-        fields = fields.filter((f) => f.name != "url" && f.name != "NoteType");
+        fields = fields.filter((f) => f.type !== FieldType.Url && f.name != "NoteType");
     } else {
         // We've got a regular 'site' item, so the 'extra' column simply contains notes
         fields.push(new Field({ name: $l("Notes"), value: notes, type: FieldType.Note }));
