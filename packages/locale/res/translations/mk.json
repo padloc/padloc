@@ -161,11 +161,11 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Копирањето во привремената меморија не успеа. Обидете се повторно."
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Празнењето на привремената меморија не успеа. Обидете се повторно."
   ],
   [
     "More",
@@ -989,7 +989,7 @@
   ],
   [
     "Admin Portal",
-    ""
+    "Администраторски портал"
   ],
   [
     "has invited you to join their organization",
@@ -1209,7 +1209,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "Управувај со ознаките"
   ],
   [
     "Orgs & Teams",
@@ -1401,7 +1401,7 @@
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "Не може да се запре скенерот за QR-кодови. Затворете ја апликацијата и отворете ја повторно."
   ],
   [
     "Public Key Fingerprint",
@@ -1445,11 +1445,11 @@
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "Сите податоци во вашиот личен сеф **ЌЕ БИДАТ ИЗБРИШАНИ** и нема да може да се вратат!"
   ],
   [
     "Delete data and recover account",
-    ""
+    "Избриши ги податоците и обнови ја сметката"
   ],
   [
     "Account recovery successful!",
@@ -1521,19 +1521,19 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "Дали сте сигурни дека сакате да ја промените адресата на е-поштата во {0}? Внесете ја главната лозинка за да продолжите."
   ],
   [
     "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    ""
+    "ПРЕДУПРЕДУВАЊЕ: Вашето членство ќе биде суспендирано во сите организации чиј сопственик не сте. Ќе го изгубите пристапот до нивните споделени сефови сè додека сопственикот на соодветната организација не ви го обнови членството."
   ],
   [
     "Change Email Address",
-    ""
+    "Промени ја адресата на е-поштата"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "Адресата на е-поштата е успешно променета!"
   ],
   [
     "Do you really want to log out?",
@@ -1857,23 +1857,23 @@
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "Внесете го новото име на ознаката."
   ],
   [
     "Rename Tag",
-    ""
+    "Преименувај ја ознаката"
   ],
   [
     "Create Tag",
-    ""
+    "Создај ознака"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "Дали сте сигурни дека сакате да ја избришете оваа ознака? Таа ќе се отстрани од сите ставки во сефовите."
   ],
   [
     "Delete Tag",
-    ""
+    "Избриши ја ознаката"
   ],
   [
     "You don't have any tags yet.",
@@ -1881,27 +1881,27 @@
   ],
   [
     "Rename",
-    ""
+    "Преименувај"
   ],
   [
     "Unlist",
-    ""
+    "Скриј од списокот"
   ],
   [
     "Unlisted",
-    ""
+    "Скриени"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "Скриените ознаки сè уште се прикажуваат на ставките во сефовите, но не се појавуваат во главното мени и во предлозите."
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "Немате скриени ознаки."
   ],
   [
     "Remove From Unlisted",
-    ""
+    "Прикажи повторно во списокот"
   ],
   [
     "Tools",
@@ -2217,7 +2217,7 @@
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
+    "Дел од податоците поврзани со вашата сметка се зачувани со понова верзија на апликацијата и не може да се декодираат. Инсталирајте ја најновата верзија!"
   ],
   [
     "Update Required",
@@ -2245,131 +2245,131 @@
   ],
   [
     "Created",
-    ""
+    "Датум на создавање"
   ],
   [
     "Orgs",
-    ""
+    "Организации"
   ],
   [
     "owner",
-    ""
+    "сопственик"
   ],
   [
     "Raw Data",
-    ""
+    "Необработени податоци"
   ],
   [
     "Done",
-    ""
+    "Готово"
   ],
   [
     "Accounts",
-    ""
+    "Сметки"
   ],
   [
     "Logs",
-    ""
+    "Дневници"
   ],
   [
     "lines",
-    ""
+    "редови"
   ],
   [
     "Time",
-    ""
+    "Време"
   ],
   [
     "Class",
-    ""
+    "Класа"
   ],
   [
     "User",
-    ""
+    "Корисник"
   ],
   [
     "Device",
-    ""
+    "Уред"
   ],
   [
     "App Version",
-    ""
+    "Верзија на апликацијата"
   ],
   [
     "Location",
-    ""
+    "Локација"
   ],
   [
     "Unknown Location",
-    ""
+    "Непозната локација"
   ],
   [
     "Changes",
-    ""
+    "Промени"
   ],
   [
     "Object",
-    ""
+    "Објект"
   ],
   [
     "Audit Logs",
-    ""
+    "Дневници за ревизија"
   ],
   [
     "API Requests",
-    ""
+    "Барања до API"
   ],
   [
     "Display events between",
-    ""
+    "Прикажи настани од"
   ],
   [
     "and",
-    ""
+    "до"
   ],
   [
     "Apply",
-    ""
+    "Примени"
   ],
   [
     "Filter By Email Address...",
-    ""
+    "Филтрирај по адреса на е-пошта..."
   ],
   [
     "Action",
-    ""
+    "Дејство"
   ],
   [
     "Endpoint",
-    ""
+    "Крајна точка"
   ],
   [
     "Response Time",
-    ""
+    "Време на одговор"
   ],
   [
     "Delete Org",
-    ""
+    "Избриши ја организацијата"
   ],
   [
     "Org",
-    ""
+    "Организација"
   ],
   [
     "admin",
-    ""
+    "администратор"
   ],
   [
     "Request",
-    ""
+    "Барање"
   ],
   [
     "Method",
-    ""
+    "Метод"
   ],
   [
     "Params",
-    ""
+    "Параметри"
   ],
   [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",

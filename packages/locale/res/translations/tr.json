@@ -161,11 +161,11 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Panoya kopyalanamadı. Lütfen tekrar deneyin."
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Pano temizlenemedi. Lütfen tekrar deneyin."
   ],
   [
     "More",
@@ -269,7 +269,7 @@
   ],
   [
     "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
-    ""
+    "UYARI: CSV biçiminde dışa aktardığınız veriler şifrelenmeden kaydedilir ve herkes tarafından okunabilir. Bunun yerine verilerinizi güvenli, şifrelenmiş bir dosyaya aktarmanızı önemle tavsiye ederiz!"
   ],
   [
     "Export {0} Items",
@@ -473,11 +473,11 @@
   ],
   [
     "<Unnamed>",
-    ""
+    "<Adsız>"
   ],
   [
     "Restore",
-    ""
+    "Geri Yükle"
   ],
   [
     "Tags",
@@ -493,15 +493,15 @@
   ],
   [
     "restore",
-    ""
+    "geri yükle"
   ],
   [
     "Are you sure you want to restore your item to this version?",
-    ""
+    "Kaydı bu sürüme geri yüklemek istediğinizden emin misiniz?"
   ],
   [
     "Restore Version",
-    ""
+    "Sürümü Geri Yükle"
   ],
   [
     "Import Data",
@@ -705,19 +705,19 @@
   ],
   [
     "Expiration",
-    ""
+    "Geçerlilik Süresi"
   ],
   [
     "Expire",
-    ""
+    "Son güncellemeden"
   ],
   [
     "days after being updated.",
-    ""
+    "gün sonra süresi dolsun."
   ],
   [
     "Remove Expiration",
-    ""
+    "Geçerlilik Süresini Kaldır"
   ],
   [
     "Expires",
@@ -725,19 +725,19 @@
   ],
   [
     "Expired",
-    ""
+    "Süresi Doldu"
   ],
   [
     "Add Expiration",
-    ""
+    "Geçerlilik Süresi Ekle"
   ],
   [
     "History",
-    ""
+    "Geçmiş"
   ],
   [
     "Current Version",
-    ""
+    "Geçerli Sürüm"
   ],
   [
     "Are you sure you want to remove this field?",
@@ -885,7 +885,7 @@
   ],
   [
     "We failed to verify your session. Please start over!",
-    ""
+    "Oturumunuz doğrulanamadı. Lütfen baştan başlayın!"
   ],
   [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
@@ -989,7 +989,7 @@
   ],
   [
     "Admin Portal",
-    ""
+    "Yönetim Paneli"
   ],
   [
     "has invited you to join their organization",
@@ -1209,7 +1209,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "Etiketleri Yönet"
   ],
   [
     "Orgs & Teams",
@@ -1401,7 +1401,7 @@
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "QR kod tarayıcısı durdurulamadı. Lütfen uygulamayı kapatıp yeniden açın."
   ],
   [
     "Public Key Fingerprint",
@@ -1445,11 +1445,11 @@
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "Kişisel kasanızdaki tüm veriler **SİLİNECEK** ve geri getirilemeyecek!"
   ],
   [
     "Delete data and recover account",
-    ""
+    "Verileri sil ve hesabı kurtar"
   ],
   [
     "Account recovery successful!",
@@ -1521,19 +1521,19 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "E-posta adresinizi {0} olarak değiştirmek istediğinizden emin misiniz? Devam etmek için ana parolanızı girin."
   ],
   [
     "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    ""
+    "UYARI: Sahibi olmadığınız tüm organizasyonlarda üyeliğiniz askıya alınacak. Her organizasyonun paylaşılan kasalarına ancak o organizasyonun sahibi üyeliğinizi yeniden etkinleştirdiğinde tekrar erişebileceksiniz."
   ],
   [
     "Change Email Address",
-    ""
+    "E-posta Adresini Değiştir"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "E-posta adresiniz başarıyla değiştirildi!"
   ],
   [
     "Do you really want to log out?",
@@ -1765,7 +1765,7 @@
   ],
   [
     "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
-    ""
+    "Etkin oturumlar, hesabınızın hangi cihaz veya tarayıcılarda açık olduğunu gösterir. Padloc uygulamasını kapattığınızda veya kaldırdığınızda (web uygulamasını kullanıyorsanız tarayıcı sekmesini kapattığınızda) oturumlar otomatik olarak sonlandırılmaz. Bu nedenle, bir süredir Padloc kullanmadığınız cihazlarda hâlâ etkin oturumlar görebilirsiniz. Bir oturumun hangi cihaza ait olduğundan emin değilseniz o oturumu sonlandırın."
   ],
   [
     "Unknown",
@@ -1793,7 +1793,7 @@
   ],
   [
     "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
-    ""
+    "Güvenilen cihazlarda çok faktörlü kimlik doğrulaması gerekmez. Bu cihazlardan giriş yapmak için e-posta adresiniz ve ana parolanız yeterlidir. Kaybettiğiniz veya tanımadığınız cihazları listeden kaldırın."
   ],
   [
     "Current Device",
@@ -1801,15 +1801,15 @@
   ],
   [
     "You don't have any trusted devices yet.",
-    ""
+    "Henüz güvenilen bir cihazınız yok."
   ],
   [
     "Supported",
-    ""
+    "Destekleniyor"
   ],
   [
     "Not Supported",
-    ""
+    "Desteklenmiyor"
   ],
   [
     "Weak Passwords",
@@ -1825,19 +1825,19 @@
   ],
   [
     "Expiring or Expired Items",
-    ""
+    "Süresi Dolmak Üzere Olan veya Dolmuş Kayıtlar"
   ],
   [
     "Email Notifications",
-    ""
+    "E-posta Bildirimleri"
   ],
   [
     "Failed Login Attempts",
-    ""
+    "Başarısız Giriş Denemeleri"
   ],
   [
     "New Logins (on new or untrusted devices)",
-    ""
+    "Yeni Girişler (yeni veya güvenilmeyen cihazlardan)"
   ],
   [
     "Auto Lock",
@@ -1857,23 +1857,23 @@
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "Yeni etiket adını girin."
   ],
   [
     "Rename Tag",
-    ""
+    "Etiketi Yeniden Adlandır"
   ],
   [
     "Create Tag",
-    ""
+    "Etiket Oluştur"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "Bu etiketi silmek istediğinizden emin misiniz? Etiket tüm kasa kayıtlarından kaldırılacak."
   ],
   [
     "Delete Tag",
-    ""
+    "Etiketi Sil"
   ],
   [
     "You don't have any tags yet.",
@@ -1881,27 +1881,27 @@
   ],
   [
     "Rename",
-    ""
+    "Yeniden Adlandır"
   ],
   [
     "Unlist",
-    ""
+    "Listeden Gizle"
   ],
   [
     "Unlisted",
-    ""
+    "Gizlenenler"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "Gizlenen etiketler kasa kayıtlarında görünmeye devam eder ancak ana menüde ve önerilerde gösterilmez."
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "Gizlenmiş etiketiniz yok."
   ],
   [
     "Remove From Unlisted",
-    ""
+    "Listede Tekrar Göster"
   ],
   [
     "Tools",
@@ -1945,7 +1945,7 @@
   ],
   [
     "Failed to unlock too many times. You will have to login again.",
-    ""
+    "Çok fazla başarısız kilit açma denemesi yapıldı. Yeniden giriş yapmanız gerekiyor."
   ],
   [
     "Failed To Unlock",
@@ -2061,7 +2061,7 @@
   ],
   [
     "You don't have any expired items!",
-    ""
+    "Süresi dolmuş kaydınız yok!"
   ],
   [
     "You don't have any insecure items!",
@@ -2069,7 +2069,7 @@
   ],
   [
     "Expired Items",
-    ""
+    "Süresi Dolmuş Kayıtlar"
   ],
   [
     "Insecure",
@@ -2089,7 +2089,7 @@
   ],
   [
     "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
-    ""
+    "Belirlenen gün sayısı içinde güncellenmeyen kayıtların geçerlilik süresi dolar. Bu kayıtları en kısa sürede yenileyin."
   ],
   [
     "One-Time Password",
@@ -2117,19 +2117,19 @@
   ],
   [
     "Other Username",
-    ""
+    "Diğer Kullanıcı Adı"
   ],
   [
     "Cardholder Name",
-    ""
+    "Kart Sahibinin Adı"
   ],
   [
     "Expiry Date",
-    ""
+    "Son Kullanma Tarihi"
   ],
   [
     "Zip Code",
-    ""
+    "Posta Kodu"
   ],
   [
     "Full Name",
@@ -2141,15 +2141,15 @@
   ],
   [
     "Address 1",
-    ""
+    "Adres Satırı 1"
   ],
   [
     "Address 2",
-    ""
+    "Adres Satırı 2"
   ],
   [
     "City",
-    ""
+    "Şehir"
   ],
   [
     "Country",
@@ -2157,7 +2157,7 @@
   ],
   [
     "State",
-    ""
+    "Eyalet"
   ],
   [
     "{0} on {1}",
@@ -2217,7 +2217,7 @@
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
+    "Hesabınızla ilişkili bazı veriler bu uygulamanın daha yeni bir sürümüyle kaydedildiği için çözümlenemiyor. Lütfen en son sürümü yükleyin!"
   ],
   [
     "Update Required",
@@ -2245,135 +2245,135 @@
   ],
   [
     "Created",
-    ""
+    "Oluşturulma Tarihi"
   ],
   [
     "Orgs",
-    ""
+    "Organizasyonlar"
   ],
   [
     "owner",
-    ""
+    "sahip"
   ],
   [
     "Raw Data",
-    ""
+    "Ham Veriler"
   ],
   [
     "Done",
-    ""
+    "Bitti"
   ],
   [
     "Accounts",
-    ""
+    "Hesaplar"
   ],
   [
     "Logs",
-    ""
+    "Günlükler"
   ],
   [
     "lines",
-    ""
+    "satır"
   ],
   [
     "Time",
-    ""
+    "Saat"
   ],
   [
     "Class",
-    ""
+    "Sınıf"
   ],
   [
     "User",
-    ""
+    "Kullanıcı"
   ],
   [
     "Device",
-    ""
+    "Cihaz"
   ],
   [
     "App Version",
-    ""
+    "Uygulama Sürümü"
   ],
   [
     "Location",
-    ""
+    "Konum"
   ],
   [
     "Unknown Location",
-    ""
+    "Bilinmeyen Konum"
   ],
   [
     "Changes",
-    ""
+    "Değişiklikler"
   ],
   [
     "Object",
-    ""
+    "Nesne"
   ],
   [
     "Audit Logs",
-    ""
+    "Denetim Günlükleri"
   ],
   [
     "API Requests",
-    ""
+    "API İstekleri"
   ],
   [
     "Display events between",
-    ""
+    "Etkinlikleri şu tarihler arasında göster:"
   ],
   [
     "and",
-    ""
+    "ve"
   ],
   [
     "Apply",
-    ""
+    "Uygula"
   ],
   [
     "Filter By Email Address...",
-    ""
+    "E-posta adresine göre filtrele..."
   ],
   [
     "Action",
-    ""
+    "İşlem"
   ],
   [
     "Endpoint",
-    ""
+    "Uç Nokta"
   ],
   [
     "Response Time",
-    ""
+    "Yanıt Süresi"
   ],
   [
     "Delete Org",
-    ""
+    "Organizasyonu Sil"
   ],
   [
     "Org",
-    ""
+    "Organizasyon"
   ],
   [
     "admin",
-    ""
+    "yönetici"
   ],
   [
     "Request",
-    ""
+    "İstek"
   ],
   [
     "Method",
-    ""
+    "Yöntem"
   ],
   [
     "Params",
-    ""
+    "Parametreler"
   ],
   [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
-    ""
+    "Bu kasaya erişim izniniz var ancak içeriğini görebilmeniz için önce kasaya erişimi olan başka birinin kendi hesabına giriş yapması gerekiyor. Tam erişim sağladığınızda bu uyarı kendiliğinden kaybolacak."
   ],
   [
     "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!",

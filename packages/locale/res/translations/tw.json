@@ -161,11 +161,11 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "無法複製到剪貼簿，請再試一次。"
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "無法清空剪貼簿，請再試一次。"
   ],
   [
     "More",
@@ -1209,7 +1209,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "管理標籤"
   ],
   [
     "Orgs & Teams",
@@ -1401,7 +1401,7 @@
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "無法停止掃描 QR 碼。請關閉應用程式後再重新開啟。"
   ],
   [
     "Public Key Fingerprint",
@@ -1445,11 +1445,11 @@
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "個人密碼庫中的所有資料**都將遭到刪除**，且無法復原！"
   ],
   [
     "Delete data and recover account",
-    ""
+    "刪除資料並復原帳號"
   ],
   [
     "Account recovery successful!",
@@ -1521,19 +1521,19 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "確定要將電子郵件地址變更為 {0} 嗎？請輸入主密碼以繼續。"
   ],
   [
     "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    ""
+    "警告：在所有非由您擁有的組織中，您的成員資格都將暫停。您將無法存取這些組織的共用密碼庫，直到各組織的擁有者恢復您的成員資格為止。"
   ],
   [
     "Change Email Address",
-    ""
+    "變更電子郵件地址"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "已成功變更電子郵件地址！"
   ],
   [
     "Do you really want to log out?",
@@ -1857,23 +1857,23 @@
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "請輸入新的標籤名稱。"
   ],
   [
     "Rename Tag",
-    ""
+    "重新命名標籤"
   ],
   [
     "Create Tag",
-    ""
+    "建立標籤"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "確定要刪除此標籤嗎？所有密碼庫項目中的此標籤都會一併移除。"
   ],
   [
     "Delete Tag",
-    ""
+    "刪除標籤"
   ],
   [
     "You don't have any tags yet.",
@@ -1881,27 +1881,27 @@
   ],
   [
     "Rename",
-    ""
+    "重新命名"
   ],
   [
     "Unlist",
-    ""
+    "從清單中隱藏"
   ],
   [
     "Unlisted",
-    ""
+    "已隱藏"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "已隱藏的標籤仍會顯示在密碼庫項目中，但不會出現在主選單或建議清單中。"
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "您沒有已隱藏的標籤。"
   ],
   [
     "Remove From Unlisted",
-    ""
+    "重新顯示於清單中"
   ],
   [
     "Tools",
@@ -2217,7 +2217,7 @@
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
+    "部分帳號資料是以較新版本的應用程式儲存的，目前無法解碼。請安裝最新版本！"
   ],
   [
     "Update Required",

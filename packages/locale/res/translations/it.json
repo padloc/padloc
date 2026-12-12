@@ -161,11 +161,11 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Impossibile copiare negli appunti. Riprova."
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Impossibile svuotare gli appunti. Riprova."
   ],
   [
     "More",
@@ -269,7 +269,7 @@
   ],
   [
     "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
-    ""
+    "ATTENZIONE: se esporti i dati in formato CSV, verranno salvati senza alcuna cifratura e chiunque potrà leggerli. Ti consigliamo vivamente di esportarli in un file sicuro e cifrato!"
   ],
   [
     "Export {0} Items",
@@ -473,11 +473,11 @@
   ],
   [
     "<Unnamed>",
-    ""
+    "<Senza nome>"
   ],
   [
     "Restore",
-    ""
+    "Ripristina"
   ],
   [
     "Tags",
@@ -493,15 +493,15 @@
   ],
   [
     "restore",
-    ""
+    "ripristina"
   ],
   [
     "Are you sure you want to restore your item to this version?",
-    ""
+    "Vuoi davvero ripristinare questa versione dell’elemento?"
   ],
   [
     "Restore Version",
-    ""
+    "Ripristina versione"
   ],
   [
     "Import Data",
@@ -705,19 +705,19 @@
   ],
   [
     "Expiration",
-    ""
+    "Scadenza"
   ],
   [
     "Expire",
-    ""
+    "Scade"
   ],
   [
     "days after being updated.",
-    ""
+    "giorni dopo l’aggiornamento."
   ],
   [
     "Remove Expiration",
-    ""
+    "Rimuovi scadenza"
   ],
   [
     "Expires",
@@ -725,19 +725,19 @@
   ],
   [
     "Expired",
-    ""
+    "Scaduto"
   ],
   [
     "Add Expiration",
-    ""
+    "Aggiungi scadenza"
   ],
   [
     "History",
-    ""
+    "Cronologia"
   ],
   [
     "Current Version",
-    ""
+    "Versione corrente"
   ],
   [
     "Are you sure you want to remove this field?",
@@ -885,7 +885,7 @@
   ],
   [
     "We failed to verify your session. Please start over!",
-    ""
+    "Impossibile verificare la sessione. Ricomincia da capo!"
   ],
   [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
@@ -989,7 +989,7 @@
   ],
   [
     "Admin Portal",
-    ""
+    "Portale di amministrazione"
   ],
   [
     "has invited you to join their organization",
@@ -1209,7 +1209,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "Gestisci etichette"
   ],
   [
     "Orgs & Teams",
@@ -1401,7 +1401,7 @@
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "Impossibile arrestare lo scanner di codici QR. Chiudi e riapri l’app."
   ],
   [
     "Public Key Fingerprint",
@@ -1445,11 +1445,11 @@
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "Tutti i dati del tuo archivio personale **VERRANNO ELIMINATI** e non potranno essere recuperati!"
   ],
   [
     "Delete data and recover account",
-    ""
+    "Elimina i dati e recupera l’account"
   ],
   [
     "Account recovery successful!",
@@ -1521,19 +1521,19 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "Vuoi davvero cambiare il tuo indirizzo email in {0}? Inserisci la password principale per continuare."
   ],
   [
     "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    ""
+    "ATTENZIONE: la tua partecipazione verrà sospesa in tutte le organizzazioni di cui non sei titolare. Perderai l’accesso agli archivi condivisi di ciascuna organizzazione finché il titolare non revocherà la sospensione."
   ],
   [
     "Change Email Address",
-    ""
+    "Cambia indirizzo email"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "Indirizzo email modificato con successo!"
   ],
   [
     "Do you really want to log out?",
@@ -1765,7 +1765,7 @@
   ],
   [
     "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
-    ""
+    "Le sessioni attive indicano da quali dispositivi o browser è stato effettuato l’accesso al tuo account. Le sessioni non vengono revocate automaticamente quando chiudi o disinstalli Padloc o, se usi l’app web, quando chiudi la scheda del browser. Potresti quindi vedere sessioni attive anche su dispositivi su cui non usi Padloc da tempo. Se non sai a quale dispositivo corrisponde una sessione, puoi revocarla."
   ],
   [
     "Unknown",
@@ -1793,7 +1793,7 @@
   ],
   [
     "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
-    ""
+    "I dispositivi sicuri sono esenti dall’autenticazione a più fattori. Per accedere da questi dispositivi bastano l’indirizzo email e la password principale. Rimuovi dall’elenco i dispositivi che hai perso o che non riconosci."
   ],
   [
     "Current Device",
@@ -1801,15 +1801,15 @@
   ],
   [
     "You don't have any trusted devices yet.",
-    ""
+    "Non hai ancora dispositivi sicuri."
   ],
   [
     "Supported",
-    ""
+    "Supportato"
   ],
   [
     "Not Supported",
-    ""
+    "Non supportato"
   ],
   [
     "Weak Passwords",
@@ -1825,19 +1825,19 @@
   ],
   [
     "Expiring or Expired Items",
-    ""
+    "Elementi scaduti o in scadenza"
   ],
   [
     "Email Notifications",
-    ""
+    "Notifiche via email"
   ],
   [
     "Failed Login Attempts",
-    ""
+    "Tentativi di accesso non riusciti"
   ],
   [
     "New Logins (on new or untrusted devices)",
-    ""
+    "Nuovi accessi (da dispositivi nuovi o non contrassegnati come sicuri)"
   ],
   [
     "Auto Lock",
@@ -1857,23 +1857,23 @@
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "Inserisci il nuovo nome dell’etichetta."
   ],
   [
     "Rename Tag",
-    ""
+    "Rinomina etichetta"
   ],
   [
     "Create Tag",
-    ""
+    "Crea etichetta"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "Vuoi davvero eliminare questa etichetta? Verrà rimossa da tutti gli elementi degli archivi."
   ],
   [
     "Delete Tag",
-    ""
+    "Elimina etichetta"
   ],
   [
     "You don't have any tags yet.",
@@ -1881,27 +1881,27 @@
   ],
   [
     "Rename",
-    ""
+    "Rinomina"
   ],
   [
     "Unlist",
-    ""
+    "Nascondi dall’elenco"
   ],
   [
     "Unlisted",
-    ""
+    "Nascoste"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "Le etichette nascoste restano visibili sugli elementi degli archivi, ma non compaiono nel menu principale né tra i suggerimenti."
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "Non hai etichette nascoste."
   ],
   [
     "Remove From Unlisted",
-    ""
+    "Mostra di nuovo nell’elenco"
   ],
   [
     "Tools",
@@ -1945,7 +1945,7 @@
   ],
   [
     "Failed to unlock too many times. You will have to login again.",
-    ""
+    "Troppi tentativi di sblocco non riusciti. Devi accedere di nuovo."
   ],
   [
     "Failed To Unlock",
@@ -2061,7 +2061,7 @@
   ],
   [
     "You don't have any expired items!",
-    ""
+    "Non hai elementi scaduti!"
   ],
   [
     "You don't have any insecure items!",
@@ -2069,7 +2069,7 @@
   ],
   [
     "Expired Items",
-    ""
+    "Elementi scaduti"
   ],
   [
     "Insecure",
@@ -2089,7 +2089,7 @@
   ],
   [
     "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
-    ""
+    "Gli elementi scaduti hanno superato la data di scadenza perché non sono stati aggiornati entro il numero di giorni stabilito. Rinnovali il prima possibile."
   ],
   [
     "One-Time Password",
@@ -2117,19 +2117,19 @@
   ],
   [
     "Other Username",
-    ""
+    "Altro nome utente"
   ],
   [
     "Cardholder Name",
-    ""
+    "Nome del titolare della carta"
   ],
   [
     "Expiry Date",
-    ""
+    "Data di scadenza"
   ],
   [
     "Zip Code",
-    ""
+    "CAP"
   ],
   [
     "Full Name",
@@ -2141,15 +2141,15 @@
   ],
   [
     "Address 1",
-    ""
+    "Indirizzo (riga 1)"
   ],
   [
     "Address 2",
-    ""
+    "Indirizzo (riga 2)"
   ],
   [
     "City",
-    ""
+    "Città"
   ],
   [
     "Country",
@@ -2157,7 +2157,7 @@
   ],
   [
     "State",
-    ""
+    "Stato o provincia"
   ],
   [
     "{0} on {1}",
@@ -2245,135 +2245,135 @@
   ],
   [
     "Created",
-    ""
+    "Data di creazione"
   ],
   [
     "Orgs",
-    ""
+    "Organizzazioni"
   ],
   [
     "owner",
-    ""
+    "proprietario"
   ],
   [
     "Raw Data",
-    ""
+    "Dati grezzi"
   ],
   [
     "Done",
-    ""
+    "Fine"
   ],
   [
     "Accounts",
-    ""
+    "Account"
   ],
   [
     "Logs",
-    ""
+    "Registri"
   ],
   [
     "lines",
-    ""
+    "righe"
   ],
   [
     "Time",
-    ""
+    "Ora"
   ],
   [
     "Class",
-    ""
+    "Classe"
   ],
   [
     "User",
-    ""
+    "Utente"
   ],
   [
     "Device",
-    ""
+    "Dispositivo"
   ],
   [
     "App Version",
-    ""
+    "Versione dell’app"
   ],
   [
     "Location",
-    ""
+    "Posizione"
   ],
   [
     "Unknown Location",
-    ""
+    "Posizione sconosciuta"
   ],
   [
     "Changes",
-    ""
+    "Modifiche"
   ],
   [
     "Object",
-    ""
+    "Oggetto"
   ],
   [
     "Audit Logs",
-    ""
+    "Registri di controllo"
   ],
   [
     "API Requests",
-    ""
+    "Richieste API"
   ],
   [
     "Display events between",
-    ""
+    "Mostra eventi tra"
   ],
   [
     "and",
-    ""
+    "e"
   ],
   [
     "Apply",
-    ""
+    "Applica"
   ],
   [
     "Filter By Email Address...",
-    ""
+    "Filtra per indirizzo email..."
   ],
   [
     "Action",
-    ""
+    "Azione"
   ],
   [
     "Endpoint",
-    ""
+    "Punto di accesso"
   ],
   [
     "Response Time",
-    ""
+    "Tempo di risposta"
   ],
   [
     "Delete Org",
-    ""
+    "Elimina organizzazione"
   ],
   [
     "Org",
-    ""
+    "Organizzazione"
   ],
   [
     "admin",
-    ""
+    "amministratore"
   ],
   [
     "Request",
-    ""
+    "Richiesta"
   ],
   [
     "Method",
-    ""
+    "Metodo"
   ],
   [
     "Params",
-    ""
+    "Parametri"
   ],
   [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
-    ""
+    "Ti è stato concesso l’accesso a questo archivio, ma per poterne vedere il contenuto devi attendere che un’altra persona con accesso all’archivio acceda al proprio account. Questo avviso scomparirà automaticamente quando avrai accesso completo."
   ],
   [
     "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!",

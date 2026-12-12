@@ -161,11 +161,11 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Impossible de copier dans le presse-papiers. Veuillez réessayer."
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Impossible de vider le presse-papiers. Veuillez réessayer."
   ],
   [
     "More",
@@ -269,7 +269,7 @@
   ],
   [
     "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
-    ""
+    "ATTENTION : lors d’un export au format CSV, vos données sont enregistrées sans chiffrement. N’importe qui peut donc les lire. Nous vous recommandons vivement de les exporter plutôt dans un fichier sécurisé et chiffré !"
   ],
   [
     "Export {0} Items",
@@ -473,11 +473,11 @@
   ],
   [
     "<Unnamed>",
-    ""
+    "<Sans nom>"
   ],
   [
     "Restore",
-    ""
+    "Restaurer"
   ],
   [
     "Tags",
@@ -493,15 +493,15 @@
   ],
   [
     "restore",
-    ""
+    "restaurer"
   ],
   [
     "Are you sure you want to restore your item to this version?",
-    ""
+    "Voulez-vous vraiment restaurer cette version de l’élément ?"
   ],
   [
     "Restore Version",
-    ""
+    "Restaurer cette version"
   ],
   [
     "Import Data",
@@ -705,19 +705,19 @@
   ],
   [
     "Expiration",
-    ""
+    "Expiration"
   ],
   [
     "Expire",
-    ""
+    "Expire"
   ],
   [
     "days after being updated.",
-    ""
+    "jours après la mise à jour."
   ],
   [
     "Remove Expiration",
-    ""
+    "Supprimer la date d’expiration"
   ],
   [
     "Expires",
@@ -725,19 +725,19 @@
   ],
   [
     "Expired",
-    ""
+    "Expiré"
   ],
   [
     "Add Expiration",
-    ""
+    "Ajouter une date d’expiration"
   ],
   [
     "History",
-    ""
+    "Historique"
   ],
   [
     "Current Version",
-    ""
+    "Version actuelle"
   ],
   [
     "Are you sure you want to remove this field?",
@@ -885,7 +885,7 @@
   ],
   [
     "We failed to verify your session. Please start over!",
-    ""
+    "Impossible de vérifier votre session. Veuillez recommencer !"
   ],
   [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
@@ -989,7 +989,7 @@
   ],
   [
     "Admin Portal",
-    ""
+    "Portail d’administration"
   ],
   [
     "has invited you to join their organization",
@@ -1209,7 +1209,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "Gérer les étiquettes"
   ],
   [
     "Orgs & Teams",
@@ -1401,7 +1401,7 @@
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "Impossible d’arrêter le lecteur de codes QR. Veuillez fermer puis rouvrir l’application."
   ],
   [
     "Public Key Fingerprint",
@@ -1445,11 +1445,11 @@
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "Toutes les données de votre coffre-fort personnel **SERONT SUPPRIMÉES** et ne pourront pas être récupérées !"
   ],
   [
     "Delete data and recover account",
-    ""
+    "Supprimer les données et récupérer le compte"
   ],
   [
     "Account recovery successful!",
@@ -1521,19 +1521,19 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "Voulez-vous vraiment remplacer votre adresse e-mail par {0} ? Saisissez votre mot de passe principal pour continuer."
   ],
   [
     "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    ""
+    "ATTENTION : votre participation sera suspendue dans toutes les organisations dont vous n’êtes pas propriétaire. Vous perdrez l’accès aux coffres-forts partagés de chaque organisation jusqu’à ce que son propriétaire lève la suspension."
   ],
   [
     "Change Email Address",
-    ""
+    "Modifier l’adresse e-mail"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "Votre adresse e-mail a bien été modifiée !"
   ],
   [
     "Do you really want to log out?",
@@ -1801,7 +1801,7 @@
   ],
   [
     "You don't have any trusted devices yet.",
-    ""
+    "Vous n’avez pas encore d’appareil de confiance."
   ],
   [
     "Supported",
@@ -1825,19 +1825,19 @@
   ],
   [
     "Expiring or Expired Items",
-    ""
+    "Éléments expirés ou sur le point d’expirer"
   ],
   [
     "Email Notifications",
-    ""
+    "Notifications par e-mail"
   ],
   [
     "Failed Login Attempts",
-    ""
+    "Échecs de connexion"
   ],
   [
     "New Logins (on new or untrusted devices)",
-    ""
+    "Nouvelles connexions (sur des appareils nouveaux ou non approuvés)"
   ],
   [
     "Auto Lock",
@@ -1857,23 +1857,23 @@
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "Saisissez le nouveau nom de l’étiquette."
   ],
   [
     "Rename Tag",
-    ""
+    "Renommer l’étiquette"
   ],
   [
     "Create Tag",
-    ""
+    "Créer une étiquette"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "Voulez-vous vraiment supprimer cette étiquette ? Elle sera retirée de tous les éléments des coffres-forts."
   ],
   [
     "Delete Tag",
-    ""
+    "Supprimer l’étiquette"
   ],
   [
     "You don't have any tags yet.",
@@ -1881,27 +1881,27 @@
   ],
   [
     "Rename",
-    ""
+    "Renommer"
   ],
   [
     "Unlist",
-    ""
+    "Masquer dans la liste"
   ],
   [
     "Unlisted",
-    ""
+    "Masquées"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "Les étiquettes masquées restent visibles sur les éléments des coffres-forts, mais n’apparaissent ni dans le menu principal ni dans les suggestions."
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "Vous n’avez aucune étiquette masquée."
   ],
   [
     "Remove From Unlisted",
-    ""
+    "Réafficher dans la liste"
   ],
   [
     "Tools",
@@ -1945,7 +1945,7 @@
   ],
   [
     "Failed to unlock too many times. You will have to login again.",
-    ""
+    "Trop de tentatives de déverrouillage ont échoué. Vous devez vous reconnecter."
   ],
   [
     "Failed To Unlock",
@@ -1969,7 +1969,7 @@
   ],
   [
     "Biometric unlock failed! Reason: {0}",
-    "Le déverrouillage biométrique a échoué ! La raison: "
+    "Le déverrouillage biométrique a échoué ! Motif : {0}"
   ],
   [
     "Storage limit exceeded!",
@@ -2061,7 +2061,7 @@
   ],
   [
     "You don't have any expired items!",
-    ""
+    "Vous n’avez aucun élément expiré !"
   ],
   [
     "You don't have any insecure items!",
@@ -2069,7 +2069,7 @@
   ],
   [
     "Expired Items",
-    ""
+    "Éléments expirés"
   ],
   [
     "Insecure",
@@ -2089,7 +2089,7 @@
   ],
   [
     "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
-    ""
+    "Les éléments expirés n’ont pas été mis à jour dans le délai prévu et ont donc dépassé leur date d’expiration. Renouvelez-les dès que possible."
   ],
   [
     "One-Time Password",
@@ -2117,19 +2117,19 @@
   ],
   [
     "Other Username",
-    ""
+    "Autre nom d’utilisateur"
   ],
   [
     "Cardholder Name",
-    ""
+    "Nom du titulaire de la carte"
   ],
   [
     "Expiry Date",
-    ""
+    "Date d’expiration"
   ],
   [
     "Zip Code",
-    ""
+    "Code postal"
   ],
   [
     "Full Name",
@@ -2141,15 +2141,15 @@
   ],
   [
     "Address 1",
-    ""
+    "Adresse (ligne 1)"
   ],
   [
     "Address 2",
-    ""
+    "Adresse (ligne 2)"
   ],
   [
     "City",
-    ""
+    "Ville"
   ],
   [
     "Country",
@@ -2157,7 +2157,7 @@
   ],
   [
     "State",
-    ""
+    "État ou région"
   ],
   [
     "{0} on {1}",
@@ -2245,131 +2245,131 @@
   ],
   [
     "Created",
-    ""
+    "Date de création"
   ],
   [
     "Orgs",
-    ""
+    "Organisations"
   ],
   [
     "owner",
-    ""
+    "propriétaire"
   ],
   [
     "Raw Data",
-    ""
+    "Données brutes"
   ],
   [
     "Done",
-    ""
+    "Terminé"
   ],
   [
     "Accounts",
-    ""
+    "Comptes"
   ],
   [
     "Logs",
-    ""
+    "Journaux"
   ],
   [
     "lines",
-    ""
+    "lignes"
   ],
   [
     "Time",
-    ""
+    "Heure"
   ],
   [
     "Class",
-    ""
+    "Classe"
   ],
   [
     "User",
-    ""
+    "Utilisateur"
   ],
   [
     "Device",
-    ""
+    "Appareil"
   ],
   [
     "App Version",
-    ""
+    "Version de l’application"
   ],
   [
     "Location",
-    ""
+    "Lieu"
   ],
   [
     "Unknown Location",
-    ""
+    "Lieu inconnu"
   ],
   [
     "Changes",
-    ""
+    "Modifications"
   ],
   [
     "Object",
-    ""
+    "Objet"
   ],
   [
     "Audit Logs",
-    ""
+    "Journaux d’audit"
   ],
   [
     "API Requests",
-    ""
+    "Requêtes API"
   ],
   [
     "Display events between",
-    ""
+    "Afficher les événements entre"
   ],
   [
     "and",
-    ""
+    "et"
   ],
   [
     "Apply",
-    ""
+    "Appliquer"
   ],
   [
     "Filter By Email Address...",
-    ""
+    "Filtrer par adresse e-mail..."
   ],
   [
     "Action",
-    ""
+    "Action"
   ],
   [
     "Endpoint",
-    ""
+    "Point de terminaison"
   ],
   [
     "Response Time",
-    ""
+    "Temps de réponse"
   ],
   [
     "Delete Org",
-    ""
+    "Supprimer l’organisation"
   ],
   [
     "Org",
-    ""
+    "Organisation"
   ],
   [
     "admin",
-    ""
+    "administrateur"
   ],
   [
     "Request",
-    ""
+    "Requête"
   ],
   [
     "Method",
-    ""
+    "Méthode"
   ],
   [
     "Params",
-    ""
+    "Paramètres"
   ],
   [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",

@@ -161,11 +161,11 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Nie udało się skopiować do schowka. Spróbuj ponownie."
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Nie udało się wyczyścić schowka. Spróbuj ponownie."
   ],
   [
     "More",
@@ -1209,7 +1209,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "Zarządzaj znacznikami"
   ],
   [
     "Orgs & Teams",
@@ -1401,7 +1401,7 @@
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "Nie udało się zatrzymać skanera kodów QR. Zamknij aplikację i otwórz ją ponownie."
   ],
   [
     "Public Key Fingerprint",
@@ -1521,19 +1521,19 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "Czy na pewno chcesz zmienić adres e-mail na {0}? Aby kontynuować, wpisz hasło główne."
   ],
   [
     "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    ""
+    "UWAGA: Twoje członkostwo w organizacjach, których nie jesteś właścicielem, zostanie zawieszone. Utracisz dostęp do ich udostępnionych sejfów do czasu przywrócenia członkostwa przez właściciela danej organizacji."
   ],
   [
     "Change Email Address",
-    ""
+    "Zmień adres e-mail"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "Adres e-mail został zmieniony!"
   ],
   [
     "Do you really want to log out?",
@@ -1685,7 +1685,7 @@
   ],
   [
     "Are you sure you want to delete this authenticator?",
-    ""
+    "Czy na pewno chcesz usunąć ten autentykator?"
   ],
   [
     "Delete Authenticator",
@@ -1857,23 +1857,23 @@
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "Wpisz nową nazwę znacznika."
   ],
   [
     "Rename Tag",
-    ""
+    "Zmień nazwę znacznika"
   ],
   [
     "Create Tag",
-    ""
+    "Utwórz znacznik"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "Czy na pewno chcesz usunąć ten znacznik? Zostanie on usunięty ze wszystkich elementów w sejfach."
   ],
   [
     "Delete Tag",
-    ""
+    "Usuń znacznik"
   ],
   [
     "You don't have any tags yet.",
@@ -1881,27 +1881,27 @@
   ],
   [
     "Rename",
-    ""
+    "Zmień nazwę"
   ],
   [
     "Unlist",
-    ""
+    "Ukryj na liście"
   ],
   [
     "Unlisted",
-    ""
+    "Ukryte"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "Ukryte znaczniki są nadal widoczne przy elementach w sejfach, ale nie pojawiają się w menu głównym ani w podpowiedziach."
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "Nie masz ukrytych znaczników."
   ],
   [
     "Remove From Unlisted",
-    ""
+    "Pokaż na liście"
   ],
   [
     "Tools",

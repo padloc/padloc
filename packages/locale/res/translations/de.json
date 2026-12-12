@@ -161,11 +161,11 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Kopieren in die Zwischenablage fehlgeschlagen. Bitte versuche es erneut."
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Die Zwischenablage konnte nicht geleert werden. Bitte versuche es erneut."
   ],
   [
     "More",
@@ -1357,7 +1357,7 @@
   ],
   [
     "Security",
-    ""
+    "Sicherheit"
   ],
   [
     "Rotate Cryptographic Keys",
@@ -1401,7 +1401,7 @@
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "Der QR-Scanner konnte nicht angehalten werden. Bitte schließe die App und öffne sie erneut."
   ],
   [
     "Public Key Fingerprint",
