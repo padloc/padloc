@@ -1056,15 +1056,15 @@
     ""
   ],
   [
-    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
     ""
   ],
   [
-    "Before you can accept, you'll need to log in.",
+    "Before you can accept, you'll need to **log in**.",
     ""
   ],
   [
-    "Warning: This invite is meant for {0}, but you've entered {1}.",
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
     ""
   ],
   [
@@ -1092,11 +1092,7 @@
     ""
   ],
   [
-    "I have read and agree to the",
-    ""
-  ],
-  [
-    "Terms of Service",
+    "I have read and agree to the [Terms of Service]",
     ""
   ],
   [
@@ -2148,15 +2144,15 @@
     ""
   ],
   [
-    "Before you can accept, you'll need to unlock the app.",
+    "Before you can accept, you'll need to **unlock the app**.",
     ""
   ],
   [
-    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
     ""
   ],
   [
-    "To accept the invite, first log out of the current account.",
+    "To accept the invite, first [log out] of the current account.",
     ""
   ],
   [

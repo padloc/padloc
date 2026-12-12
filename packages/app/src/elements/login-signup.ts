@@ -12,7 +12,7 @@ import { customElement, property, query, state } from "lit/decorators.js";
 import { css, html } from "lit";
 import { completeAuthRequest, startAuthRequest } from "@padloc/core/src/platform";
 import { mixins } from "../styles";
-import { isTouch, passwordStrength } from "../lib/util";
+import { formatInline, isTouch, passwordStrength } from "../lib/util";
 import { generatePassphrase } from "@padloc/core/src/diceware";
 import { GeneratorDialog } from "./generator-dialog";
 import "./scroller";
@@ -713,17 +713,20 @@ export class LoginOrSignup extends StartForm {
                                   <span>${$l("has invited you to join their organization")}</span>
                                   <strong class="highlighted">${invite.orgName}</strong>.
                                   ${this._page === "signup"
-                                      ? $l(
-                                            "Before you can accept, we'll need to create an account for you. This will only take a few moments."
+                                      ? formatInline(
+                                            $l(
+                                                "Before you can accept, we'll need to **create an account** for you. This will only take a few moments."
+                                            )
                                         )
-                                      : $l("Before you can accept, you'll need to log in.")}
+                                      : formatInline($l("Before you can accept, you'll need to **log in**."))}
                                   ${this._emailInput && invite.email !== this._emailInput.value
                                       ? html`
                                             <div class="negative highlight top-margined">
-                                                ${$l(
-                                                    "Warning: This invite is meant for {0}, but you've entered {1}.",
-                                                    invite.email,
-                                                    this._emailInput.value
+                                                ${formatInline(
+                                                    $l(
+                                                        "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**."
+                                                    ),
+                                                    { values: [invite.email, this._emailInput.value] }
                                                 )}
                                                 <a
                                                     href="#"
@@ -817,8 +820,10 @@ export class LoginOrSignup extends StartForm {
                             <div class="small padded">
                                 <label>
                                     <input type="checkbox" id="tosCheckbox" @input=${() => this.requestUpdate()} />
-                                    ${$l("I have read and agree to the")}
-                                    <a href="${process.env.PL_TERMS_OF_SERVICE || "#"}">${$l("Terms of Service")}</a>
+                                    ${formatInline($l("I have read and agree to the [Terms of Service]"), {
+                                        link: (label) =>
+                                            html`<a href="${process.env.PL_TERMS_OF_SERVICE || "#"}">${label}</a>`,
+                                    })}
                                 </label>
                             </div>
 

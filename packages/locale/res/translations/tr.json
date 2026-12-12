@@ -1056,16 +1056,16 @@
     "sizi organizasyonuna katılmaya davet etti"
   ],
   [
-    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
-    "Daveti kabul edebilmeniz için önce size bir hesap açmamız gerekiyor. Bu yalnızca birkaç saniye sürecek."
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Daveti kabul edebilmeniz için önce size **bir hesap açmamız** gerekiyor. Bu yalnızca birkaç saniye sürecek."
   ],
   [
-    "Before you can accept, you'll need to log in.",
-    "Daveti kabul etmek için önce oturum açın."
+    "Before you can accept, you'll need to **log in**.",
+    "Daveti kabul etmek için önce **oturum açın**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you've entered {1}.",
-    "Uyarı: Bu davet {0} için, ancak siz {1} girdiniz."
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Uyarı:** Bu davet **{0}** için, ancak siz **{1}** girdiniz."
   ],
   [
     "Switch to {0}",
@@ -1092,12 +1092,8 @@
     "Adınız (İsteğe Bağlı)"
   ],
   [
-    "I have read and agree to the",
-    "Okudum ve kabul ediyorum:"
-  ],
-  [
-    "Terms of Service",
-    "Hizmet Koşulları"
+    "I have read and agree to the [Terms of Service]",
+    "[Hizmet Koşulları]’nı okudum ve kabul ediyorum"
   ],
   [
     "Create Account",
@@ -2148,16 +2144,16 @@
     "Geçersiz Kod"
   ],
   [
-    "Before you can accept, you'll need to unlock the app.",
-    "Daveti kabul etmek için önce uygulamanın kilidini açın."
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Daveti kabul etmek için önce **uygulamanın kilidini açın**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
-    "Uyarı: Bu davet {0} için, ancak {1} olarak oturum açtınız."
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Uyarı:** Bu davet **{0}** için, ancak **{1}** olarak oturum açtınız."
   ],
   [
-    "To accept the invite, first log out of the current account.",
-    "Daveti kabul etmek için önce geçerli hesaptan çıkış yapın."
+    "To accept the invite, first [log out] of the current account.",
+    "Daveti kabul etmek için önce geçerli hesaptan [çıkış yapın]."
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",

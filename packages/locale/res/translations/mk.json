@@ -1056,16 +1056,16 @@
     "ве покани да се придружите на нивната организација"
   ],
   [
-    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
-    "Пред да ја прифатите поканата, треба да ви направиме сметка. Ќе ни требаат само неколку мигови."
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Пред да ја прифатите поканата, треба да **ви направиме сметка**. Ќе ни требаат само неколку мигови."
   ],
   [
-    "Before you can accept, you'll need to log in.",
-    "За да ја прифатите поканата, прво најавете се."
+    "Before you can accept, you'll need to **log in**.",
+    "За да ја прифатите поканата, прво **најавете се**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you've entered {1}.",
-    "Внимание: поканата е за {0}, но внесовте {1}."
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Внимание:** поканата е за **{0}**, но внесовте **{1}**."
   ],
   [
     "Switch to {0}",
@@ -1092,12 +1092,8 @@
     "Вашето Име (Опционално)"
   ],
   [
-    "I have read and agree to the",
-    "Ги прочитав и ги прифаќам"
-  ],
-  [
-    "Terms of Service",
-    "Условите за користење"
+    "I have read and agree to the [Terms of Service]",
+    "Ги прочитав и ги прифаќам [Условите за користење]"
   ],
   [
     "Create Account",
@@ -2148,16 +2144,16 @@
     "Невалиден Код"
   ],
   [
-    "Before you can accept, you'll need to unlock the app.",
-    "За да ја прифатите поканата, прво отклучете ја апликацијата."
+    "Before you can accept, you'll need to **unlock the app**.",
+    "За да ја прифатите поканата, прво **отклучете ја апликацијата**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
-    "Внимание: поканата е за {0}, но најавени сте како {1}."
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Внимание:** поканата е за **{0}**, но најавени сте како **{1}**."
   ],
   [
-    "To accept the invite, first log out of the current account.",
-    "За да ја прифатите поканата, прво одјавете се од тековната сметка."
+    "To accept the invite, first [log out] of the current account.",
+    "За да ја прифатите поканата, прво [одјавете се] од тековната сметка."
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",

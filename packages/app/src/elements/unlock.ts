@@ -1,7 +1,7 @@
 import { translate as $l } from "@padloc/locale/src/translate";
 import { ErrorCode } from "@padloc/core/src/error";
 import { app, router } from "../globals";
-import { isTouch } from "../lib/util";
+import { formatInline, isTouch } from "../lib/util";
 import { StartForm } from "./start-form";
 import { PasswordInput } from "./password-input";
 import { Button } from "./button";
@@ -116,16 +116,24 @@ export class Unlock extends StartForm {
                               <span>${$l("has invited you to join their organization")}</span>
                               <strong class="highlighted">${invite.orgName}</strong>.
                               ${invite.email === email
-                                  ? $l("Before you can accept, you'll need to unlock the app.")
+                                  ? formatInline($l("Before you can accept, you'll need to **unlock the app**."))
                                   : html`
                                         <div class="negative highlight top-margined">
-                                            ${$l(
-                                                "Warning: This invite is meant for {0}, but you're logged in as {1}.",
-                                                invite.email,
-                                                email || ""
+                                            ${formatInline(
+                                                $l(
+                                                    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**."
+                                                ),
+                                                { values: [invite.email, email || ""] }
                                             )}
-                                            ${$l("To accept the invite, first log out of the current account.")}
-                                            <a href="#" class="bold" @click=${this._logout}>${$l("Log Out")}</a>
+                                            ${formatInline(
+                                                $l("To accept the invite, first [log out] of the current account."),
+                                                {
+                                                    link: (label) =>
+                                                        html`<a href="#" class="bold" @click=${this._logout}
+                                                            >${label}</a
+                                                        >`,
+                                                }
+                                            )}
                                         </div>
                                     `}
                           </div>

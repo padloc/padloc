@@ -1056,16 +1056,16 @@
     "приглашает вас в организацию"
   ],
   [
-    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
-    "Чтобы принять приглашение, сначала нужно создать аккаунт. Это быстро."
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Чтобы принять приглашение, сначала нужно **создать аккаунт**. Это быстро."
   ],
   [
-    "Before you can accept, you'll need to log in.",
-    "Чтобы принять приглашение, сначала войдите в аккаунт."
+    "Before you can accept, you'll need to **log in**.",
+    "Чтобы принять приглашение, сначала **войдите в аккаунт**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you've entered {1}.",
-    "Внимание: приглашение отправлено на {0}, а вы указали {1}."
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Внимание:** приглашение отправлено на **{0}**, а вы указали **{1}**."
   ],
   [
     "Switch to {0}",
@@ -1092,12 +1092,8 @@
     "Ваше имя (необязательно)"
   ],
   [
-    "I have read and agree to the",
-    "Я прочитал(а) и принимаю"
-  ],
-  [
-    "Terms of Service",
-    "Условия использования"
+    "I have read and agree to the [Terms of Service]",
+    "Я прочитал(а) и принимаю [Условия использования]"
   ],
   [
     "Create Account",
@@ -2148,16 +2144,16 @@
     "Неверный код"
   ],
   [
-    "Before you can accept, you'll need to unlock the app.",
-    "Чтобы принять приглашение, сначала нужно разблокировать приложение."
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Чтобы принять приглашение, сначала нужно **разблокировать приложение**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
-    "Внимание: приглашение отправлено на {0}, а вы вошли как {1}."
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Внимание:** приглашение отправлено на **{0}**, а вы вошли как **{1}**."
   ],
   [
-    "To accept the invite, first log out of the current account.",
-    "Чтобы принять приглашение, сначала выйдите из текущего аккаунта."
+    "To accept the invite, first [log out] of the current account.",
+    "Чтобы принять приглашение, сначала [выйдите] из текущего аккаунта."
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",

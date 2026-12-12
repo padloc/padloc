@@ -1056,16 +1056,16 @@
     "已邀請您加入他們的組織"
   ],
   [
-    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
-    "您必須先建立帳戶才能接受邀請。我們只需片刻就能為您建立帳戶。"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "您必須先**建立帳戶**才能接受邀請。我們只需片刻就能為您建立帳戶。"
   ],
   [
-    "Before you can accept, you'll need to log in.",
-    "請先登入才能接受邀請。"
+    "Before you can accept, you'll need to **log in**.",
+    "請先**登入**才能接受邀請。"
   ],
   [
-    "Warning: This invite is meant for {0}, but you've entered {1}.",
-    "警告：這封邀請是寄給 {0} 的，但您輸入的是 {1}。"
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**警告：**這封邀請是寄給 **{0}** 的，但您輸入的是 **{1}**。"
   ],
   [
     "Switch to {0}",
@@ -1092,12 +1092,8 @@
     "你的名稱 (非必要)"
   ],
   [
-    "I have read and agree to the",
-    "我已閱讀並同意"
-  ],
-  [
-    "Terms of Service",
-    "服務條款"
+    "I have read and agree to the [Terms of Service]",
+    "我已閱讀並同意[服務條款]"
   ],
   [
     "Create Account",
@@ -2148,16 +2144,16 @@
     "無效的代碼"
   ],
   [
-    "Before you can accept, you'll need to unlock the app.",
-    "請先解鎖應用程式才能接受邀請。"
+    "Before you can accept, you'll need to **unlock the app**.",
+    "請先**解鎖應用程式**才能接受邀請。"
   ],
   [
-    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
-    "警告：這封邀請是寄給 {0} 的，但您目前登入的帳戶是 {1}。"
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**警告：**這封邀請是寄給 **{0}** 的，但您目前登入的帳戶是 **{1}**。"
   ],
   [
-    "To accept the invite, first log out of the current account.",
-    "若要接受邀請，請先登出目前的帳戶。"
+    "To accept the invite, first [log out] of the current account.",
+    "若要接受邀請，請先[登出]目前的帳戶。"
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",

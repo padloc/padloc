@@ -1056,16 +1056,16 @@
     "zaprosił cię do przyłączenia się do ich organizacji"
   ],
   [
-    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
-    "Zanim przyjmiesz zaproszenie, musimy utworzyć dla Ciebie konto. Zajmie to tylko chwilę."
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Zanim przyjmiesz zaproszenie, musimy **utworzyć dla Ciebie konto**. Zajmie to tylko chwilę."
   ],
   [
-    "Before you can accept, you'll need to log in.",
-    "Aby przyjąć zaproszenie, najpierw się zaloguj."
+    "Before you can accept, you'll need to **log in**.",
+    "Aby przyjąć zaproszenie, najpierw **się zaloguj**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you've entered {1}.",
-    "Uwaga: zaproszenie jest dla {0}, ale wpisany adres to {1}."
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Uwaga:** zaproszenie jest dla **{0}**, ale wpisany adres to **{1}**."
   ],
   [
     "Switch to {0}",
@@ -1092,12 +1092,8 @@
     "Twoja nazwa (opcjonalnie)"
   ],
   [
-    "I have read and agree to the",
-    "Potwierdzam, że znam i akceptuję"
-  ],
-  [
-    "Terms of Service",
-    "Warunki korzystania z usługi"
+    "I have read and agree to the [Terms of Service]",
+    "Potwierdzam, że znam i akceptuję [Warunki korzystania z usługi]"
   ],
   [
     "Create Account",
@@ -2148,16 +2144,16 @@
     "Niepoprawny kod"
   ],
   [
-    "Before you can accept, you'll need to unlock the app.",
-    "Aby przyjąć zaproszenie, najpierw odblokuj aplikację."
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Aby przyjąć zaproszenie, najpierw **odblokuj aplikację**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
-    "Uwaga: zaproszenie jest dla {0}, ale korzystasz z konta {1}."
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Uwaga:** zaproszenie jest dla **{0}**, ale korzystasz z konta **{1}**."
   ],
   [
-    "To accept the invite, first log out of the current account.",
-    "Aby przyjąć zaproszenie, najpierw wyloguj się z obecnego konta."
+    "To accept the invite, first [log out] of the current account.",
+    "Aby przyjąć zaproszenie, najpierw [wyloguj się] z obecnego konta."
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",

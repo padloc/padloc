@@ -1056,16 +1056,16 @@
     "ti ha invitato ad unirti alla loro organizzazione"
   ],
   [
-    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
-    "Prima che tu possa accettare, dobbiamo creare un account per te. Ci vorranno solo pochi istanti."
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Prima che tu possa accettare, dobbiamo **creare un account** per te. Ci vorranno solo pochi istanti."
   ],
   [
-    "Before you can accept, you'll need to log in.",
-    "Per accettare, devi prima accedere."
+    "Before you can accept, you'll need to **log in**.",
+    "Per accettare, devi prima **accedere**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you've entered {1}.",
-    "Attenzione: questo invito è destinato a {0}, ma hai inserito {1}."
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Attenzione:** questo invito è destinato a **{0}**, ma hai inserito **{1}**."
   ],
   [
     "Switch to {0}",
@@ -1092,12 +1092,8 @@
     "Il tuo Nome (Opzionale)"
   ],
   [
-    "I have read and agree to the",
-    "Ho letto e accetto i"
-  ],
-  [
-    "Terms of Service",
-    "Termini di servizio"
+    "I have read and agree to the [Terms of Service]",
+    "Ho letto e accetto i [Termini di servizio]"
   ],
   [
     "Create Account",
@@ -2148,16 +2144,16 @@
     "Codice non valido"
   ],
   [
-    "Before you can accept, you'll need to unlock the app.",
-    "Per accettare, devi prima sbloccare l’app."
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Per accettare, devi prima **sbloccare l’app**."
   ],
   [
-    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
-    "Attenzione: questo invito è destinato a {0}, ma hai effettuato l’accesso come {1}."
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Attenzione:** questo invito è destinato a **{0}**, ma hai effettuato l’accesso come **{1}**."
   ],
   [
-    "To accept the invite, first log out of the current account.",
-    "Per accettare l’invito, esci prima dall’account attuale."
+    "To accept the invite, first [log out] of the current account.",
+    "Per accettare l’invito, [esci] prima dall’account attuale."
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
