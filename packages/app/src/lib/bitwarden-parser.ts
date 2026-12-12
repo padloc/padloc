@@ -161,6 +161,13 @@ export function parseToRowData(
         extraFields: [],
     };
 
+    // The first URI is the item's URL, keep the others as extra URL fields
+    for (const uri of item.login?.uris?.slice(1) || []) {
+        if (uri?.uri) {
+            rowData.extraFields.push({ name: $l("URL"), type: "url", value: uri.uri });
+        }
+    }
+
     if (item.login?.totp) {
         rowData.extraFields.push({
             name: $l("One-Time Password"),
