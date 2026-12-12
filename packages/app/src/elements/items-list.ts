@@ -115,12 +115,13 @@ export class VaultItemListItem extends LitElement {
 
     private _moveRight(e: Event) {
         e.stopPropagation();
-        const { scrollLeft, offsetWidth: scrollerWidth, offsetLeft: scrollerLeft } = this._scroller;
+        const { scrollLeft, offsetWidth: scrollerWidth, offsetLeft: scrollerLeft, scrollWidth } = this._scroller;
         const field = [...this._fields].find(
             ({ offsetLeft, offsetWidth }) => offsetLeft + offsetWidth > scrollerWidth + scrollLeft
         );
         const { offsetLeft: buttonLeft, offsetWidth: buttonWidth } = this._moveLeftButton;
-        this._scroller.scrollLeft = field ? field.offsetLeft - buttonLeft - buttonWidth + scrollerLeft : 0;
+        const target = field && field.offsetLeft - buttonLeft - buttonWidth + scrollerLeft;
+        this._scroller.scrollLeft = target && target > scrollLeft ? target : scrollWidth - scrollerWidth;
     }
 
     private async _copyField({ item }: ListItem, index: number, e: Event) {
