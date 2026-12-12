@@ -80,6 +80,10 @@
     "Преземањето беше неуспешно!"
   ],
   [
+    "Need to download attachment first!",
+    "Прво преземете го прилогот!"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Дали сакате да ја зачувате датотеката на диск? ВНИМАНИЕ: Датотеката ќе биде откриена и незаштитена на хард дискот!"
   ],
@@ -168,8 +172,8 @@
     "Празнењето на привремената меморија не успеа. Обидете се повторно."
   ],
   [
-    "More",
-    "Повеќе"
+    "More colors",
+    "Повеќе бои"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,20 @@
     "Избрете Лозинка"
   ],
   [
+    "Enter Password",
+    "Внеси Лозинка"
+  ],
+  [
     "Please choose a password!",
     "Ве молиме изберете лозинка!"
   ],
   [
     "Please repeat the password!",
     "Ве молиме повторете ја лозинката!"
+  ],
+  [
+    "Repeat Password",
+    "Повторете ја лозинката"
   ],
   [
     "Password not repeated correctly!",
@@ -326,10 +338,6 @@
   [
     "Scan QR Code",
     "Скенирај QR код"
-  ],
-  [
-    "Enter Password",
-    "Внеси Лозинка"
   ],
   [
     "Enter Value Here",
@@ -420,6 +428,10 @@
     "Нема избрана група."
   ],
   [
+    "Enter Group Name",
+    "Внесете име на групата"
+  ],
+  [
     "Duplicate",
     "Дуплирај"
   ],
@@ -466,6 +478,10 @@
   [
     "by {0}",
     "од {0}"
+  ],
+  [
+    "You",
+    "Вие"
   ],
   [
     "Name",
@@ -648,12 +664,32 @@
     "{0} беше успешно додаден во вашата организација!"
   ],
   [
+    "Member Added",
+    "Додаден е член"
+  ],
+  [
     "No invite selected.",
     "Нема избрана покана."
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Испратено е барање за потврда на членството до:"
+  ],
+  [
+    "An invite was sent to:",
+    "Испратена е покана до:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Исто така ќе им е потребен кодот за поврда, кој треба да го искомуницирате до нив посебно:"
+  ],
+  [
+    "Confirm",
+    "Потврди"
+  ],
+  [
+    "Add Member",
+    "Додај член"
   ],
   [
     "Resend",
@@ -674,6 +710,10 @@
   [
     "Field",
     "Поле"
+  ],
+  [
+    "Attachment",
+    "Прилог"
   ],
   [
     "More Options",
@@ -766,6 +806,14 @@
   [
     "File uploaded successfully!",
     "Датотеката беше успешно прикачена!"
+  ],
+  [
+    "Upload Complete",
+    "Прикачувањето заврши"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Невалиден код! Обидете се повторно."
   ],
   [
     "New Item",
@@ -932,6 +980,10 @@
     "Неточно ја повторивте главната лозинка. Обидете се повторно!"
   ],
   [
+    "Incorrect Master Password",
+    "Погрешна главна лозинка"
+  ],
+  [
     "Server error.",
     "Серверска грешка."
   ],
@@ -954,6 +1006,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Сеуште немате Padloc 4 сметка но пронајдовме сметка од постара верзија. Дали би сакале да ја мигрирате вашата сметка на Padloc 4 сега?"
+  ],
+  [
+    "Account Migration",
+    "Миграција на сметката"
   ],
   [
     "Migrate",
@@ -992,16 +1048,56 @@
     "Администраторски портал"
   ],
   [
+    "Hi there!",
+    "Здраво!"
+  ],
+  [
     "has invited you to join their organization",
     "ве покани да се придружите на нивната организација"
+  ],
+  [
+    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
+    "Пред да ја прифатите поканата, треба да ви направиме сметка. Ќе ни требаат само неколку мигови."
+  ],
+  [
+    "Before you can accept, you'll need to log in.",
+    "За да ја прифатите поканата, прво најавете се."
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you've entered {1}.",
+    "Внимание: поканата е за {0}, но внесовте {1}."
+  ],
+  [
+    "Switch to {0}",
+    "Префрли се на {0}"
   ],
   [
     "Welcome! Please enter your email address to continue.",
     "Добредојдовте! Внесета ја вашата емаил адреса да продолжите."
   ],
   [
+    "Hi there,",
+    "Здраво,"
+  ],
+  [
+    "Stranger",
+    "гостин"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Да ја поставиме вашата нова сметка на {0}! (Ќе бидат потребни само неколку мигови.)"
+  ],
+  [
     "Your Name (Optional)",
     "Вашето Име (Опционално)"
+  ],
+  [
+    "I have read and agree to the",
+    "Ги прочитав и ги прифаќам"
+  ],
+  [
+    "Terms of Service",
+    "Условите за користење"
   ],
   [
     "Create Account",
@@ -1184,8 +1280,16 @@
     "Понова верзија од {0} е потребна за да се синхронизира сефот. Ве молиме ажурирајте до најновата верзија!"
   ],
   [
+    "Update Required",
+    "Ажурирање Задолжително"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Овој сеф не може да се синхронозира бидејќи немате веќе пристап до него."
+  ],
+  [
+    "Sync Failed",
+    "Неуспешна синхронизација"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1220,6 +1324,10 @@
     "Нова Организација"
   ],
   [
+    "More",
+    "Повеќе"
+  ],
+  [
     "Security Report",
     "Безбедносен Извештај"
   ],
@@ -1232,8 +1340,20 @@
     "Заклучи Апликација"
   ],
   [
+    "Lock",
+    "Заклучи"
+  ],
+  [
     "Theme:",
     "Тема:"
+  ],
+  [
+    "Theme",
+    "Тема"
+  ],
+  [
+    "Sync",
+    "Синхронизирај"
   ],
   [
     "Last Sync:",
@@ -1272,8 +1392,20 @@
     "Успешно направени {0} покани!"
   ],
   [
+    "New Member",
+    "Нов член"
+  ],
+  [
+    "New Group",
+    "Нова група"
+  ],
+  [
     "This org is frozen",
     "Оваа организација е замрзната!"
+  ],
+  [
+    "Review Billing",
+    "Преглед на наплатата"
   ],
   [
     "Show All",
@@ -1317,7 +1449,7 @@
   ],
   [
     "Type 'DELETE' to confirm",
-    "Напишете „ИЗБРИШИ“ за да потврдите"
+    "Напишете „DELETE“ за да потврдите"
   ],
   [
     "Organization deleted successfully.",
@@ -1338,10 +1470,6 @@
   [
     "Do you want to rotate this organization's cryptographic keys? All organization memberships will have to be reconfirmed but no data will be lost.",
     "Дали сакате да ги ротирате криптографскиte клучеви на организацијата? Сите организациски членства ќе мора да бидат одново потврдени, но нема да биде изгубени податоци."
-  ],
-  [
-    "Confirm",
-    "Потврди"
   ],
   [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
@@ -1396,8 +1524,8 @@
     "Организации ви дозволуваат безбедно да споделувате лозинки, документи и други податоци во вашата фамилија, екипа или било кој друг вид на група!"
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "Неуспешно скенирање на QR код. Грешка: "
+    "Failed to scan QR code. Error: {0}",
+    "Не може да се скенира QR-кодот. Грешка: {0}"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
@@ -1460,6 +1588,26 @@
     "Врати Сметка"
   ],
   [
+    "Padloc Error Report",
+    "Извештај за грешки во Padloc"
+  ],
+  [
+    "----- enter your comment above -----",
+    "----- внесете го вашиот коментар погоре -----"
+  ],
+  [
+    "IMPORTANT: Please verify that the message below does not contain any sensitive data before sending this email!",
+    "ВАЖНО: пред да ја испратите е-поштата, проверете дали пораката подолу содржи чувствителни податоци!"
+  ],
+  [
+    "The following errors occurred:",
+    "Се појавија следниве грешки:"
+  ],
+  [
+    "Device Info:",
+    "Податоци за уредот:"
+  ],
+  [
     "Report Errors",
     "Пријави Грешки"
   ],
@@ -1470,6 +1618,10 @@
   [
     "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
     "Padloc регистрираше {0} грешки додека ја користевте апликацијата. Овие грешки може да немаат влијание на функционалноста и често може да се игнорираат, но нивнитот пријавување може да ни помогне да ги дијагнозираме, да идентификуваме потенцијални неуспешни режими и генерално да ја подобриме стабилноста на апликацијата."
+  ],
+  [
+    "Report",
+    "Пријави"
   ],
   [
     "All Security Reports have been disabled.",
@@ -1556,6 +1708,10 @@
     "Дали сте сигурни дека сакате да ја избришите сметката? Сите поврзани сефови и податоци во нив ќе бидат изгубени и сите активни претплати ќе бидат веднаш откажани. Оваа акција не може да се врати!"
   ],
   [
+    "WARNING:",
+    "ПРЕДУПРЕДУВАЊЕ:"
+  ],
+  [
     "The following organizations are owned by you and will be deleted along with your account:",
     "Следниве организации се под ваше сопственишво и ќе бидат избришани заедно со вашата сметка:"
   ],
@@ -1584,8 +1740,16 @@
     "Екран"
   ],
   [
-    "Theme",
-    "Тема"
+    "Auto",
+    "Автоматска"
+  ],
+  [
+    "Light",
+    "Светла"
+  ],
+  [
+    "Dark",
+    "Темна"
   ],
   [
     "Favicons",
@@ -1676,8 +1840,28 @@
     "Исклучи Биометриска Автентикација"
   ],
   [
+    "Hardware Key",
+    "Хардверски клуч"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan итн."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy итн."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Каков тип на мулти-фактор автентикатор би сакале да додадете?"
+  ],
+  [
+    "Add MFA Method",
+    "Додади МФА Метода"
   ],
   [
     "Failed to add authenticator",
@@ -1732,6 +1916,10 @@
     "Дали сте сигурни дека сакате да го откажете биометриското отклучување на уредот \"{0}\"?"
   ],
   [
+    "Unknown Device",
+    "Непознат Уред"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Откажи Биометриско Отклучување"
   ],
@@ -1748,16 +1936,16 @@
     "откажано"
   ],
   [
+    "Last Used: {0}",
+    "Последно користење: {0}"
+  ],
+  [
     "never",
     "никогаш"
   ],
   [
     "Test",
     "Тестирај"
-  ],
-  [
-    "Add MFA Method",
-    "Додади МФА Метода"
   ],
   [
     "Active Sessions",
@@ -1780,12 +1968,16 @@
     "Непозната Држава"
   ],
   [
-    "Unknown Device",
-    "Непознат Уред"
-  ],
-  [
     "Current Session",
     "Моментална Сесија"
+  ],
+  [
+    "Last Active: {0}",
+    "Последна активност: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Последна позната локација: {0}"
   ],
   [
     "Trusted Devices",
@@ -1800,16 +1992,36 @@
     "Моментален Уред"
   ],
   [
+    "Last Login: {0}",
+    "Последна најава: {0}"
+  ],
+  [
     "You don't have any trusted devices yet.",
     "Сеуште немате доверливи уреди."
+  ],
+  [
+    "Supported on this device.",
+    "Поддржано на овој уред."
   ],
   [
     "Supported",
     "Поддржано"
   ],
   [
+    "Not supported on this device.",
+    "Не е поддржано на овој уред."
+  ],
+  [
     "Not Supported",
     "Не е Поддржано"
+  ],
+  [
+    "Enable",
+    "Овозможи"
+  ],
+  [
+    "Enabled",
+    "Овозможено"
   ],
   [
     "Weak Passwords",
@@ -1920,6 +2132,10 @@
     "Извези..."
   ],
   [
+    "Add Tag...",
+    "Додај ознака…"
+  ],
+  [
     "Type tag name...",
     "Напиши име на ознака..."
   ],
@@ -1932,12 +2148,28 @@
     "Невалиден Код"
   ],
   [
+    "Before you can accept, you'll need to unlock the app.",
+    "За да ја прифатите поканата, прво отклучете ја апликацијата."
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
+    "Внимание: поканата е за {0}, но најавени сте како {1}."
+  ],
+  [
+    "To accept the invite, first log out of the current account.",
+    "За да ја прифатите поканата, прво одјавете се од тековната сметка."
+  ],
+  [
     "Welcome back! Please enter your master password to unlock the app.",
     "Добредојдовте назад! Ве молиме внесете главна лозинка да ја отклучите апликацијата."
   ],
   [
     "Logged In As",
     "Најавени Како"
+  ],
+  [
+    "Forgot Password",
+    "Ја заборавивте лозинката?"
   ],
   [
     "Unlock",
@@ -2036,6 +2268,10 @@
     "Нема избран сеф."
   ],
   [
+    "Enter Vault Name",
+    "Внесете име на сефот"
+  ],
+  [
     "No Groups have been given access to this vault yet.",
     "Ниедна група не и е дадено пристап до овој сеф."
   ],
@@ -2112,8 +2348,28 @@
     "CVC"
   ],
   [
+    "Encrypted Container",
+    "Шифриран контејнер"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Не може да се обработи датотеката .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Нема редови во датотеката .csv."
+  ],
+  [
     "Notes",
     "Белешки"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "Не може да се обработи датотеката .1pux."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Не може да се обработи датотеката .json од Bitwarden."
   ],
   [
     "Other Username",
@@ -2218,10 +2474,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Дел од податоците поврзани со вашата сметка се зачувани со понова верзија на апликацијата и не може да се декодираат. Инсталирајте ја најновата верзија!"
-  ],
-  [
-    "Update Required",
-    "Ажурирање Задолжително"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2372,6 +2624,258 @@
     "Параметри"
   ],
   [
+    "Account is not a member.",
+    "Сметката не е член."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Не може да се потврди јавниот клуч на {0}."
+  ],
+  [
+    "Failed to send email to {0}",
+    "Не може да се испрати е-пошта до {0}."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Настана грешка при обработката на вашето барање. Нашиот тим е известен и ќе го реши проблемот во најкус можен рок!"
+  ],
+  [
+    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Барањето е одбиено бидејќи временската ознака е премногу стара. Проверете дали локалниот часовник го покажува точното време и обидете се повторно!"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Автентикаторот не може да се активира. Погрешен код за активација!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Погрешен код за потврда."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Автентикаторот не може да се активира. Невалиден потпис!"
+  ],
+  [
+    "Invalid signature.",
+    "Невалиден потпис."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Барањето за автентикација е одбиено. Почекајте го следниот временски интервал."
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Во моментов не е поддржана промена на адресите за е-пошта на корисниците."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Не може да се потврди потписот на барањето."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Не може да се заврши регистрацијата на автентикаторот."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Нема автентикатор со овој идентификатор."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Не е пронајден соодветен автентикатор."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Не може да се заврши барањето за автентикација."
+  ],
+  [
+    "You have exceeded your allowed number of tries!",
+    "Го надминавте дозволениот број обиди!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Не може да се започне барањето за автентикација."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Видот на барањето за автентикација не одговара на видот на автентикаторот."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Не е пронајден доверлив уред со овој идентификатор."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Оваа функција е достапна само за администраторите на услугата."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Нема сметка со оваа адреса за е-пошта."
+  ],
+  [
+    "No SRP session with the given ID found!",
+    "Нема SRP-сесија со наведениот идентификатор."
+  ],
+  [
+    "This account already exists!",
+    "Оваа сметка веќе постои."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Немате дозвола да ја промените адресата за е-пошта."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Веќе постои сметка со оваа адреса за е-пошта."
+  ],
+  [
+    "There is no account with this email address!",
+    "Нема сметка со оваа адреса за е-пошта."
+  ],
+  [
+    "Please provide an organization name!",
+    "Внесете име на организацијата!"
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "Во моментов немате дозвола да создадете организација."
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "Не се пронајдени поставки за доделување ресурси за оваа организација."
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "Само администраторите може да ги менуваат организациите."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Вредноста на `minMemberUpdated` мора да биде еднаква на претходната или поголема."
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "Само сопствениците на организацијата може да додаваат или отстрануваат членови, да менуваат улоги или да создаваат покани."
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "Го достигнавте максималниот број членови на оваа организација."
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "Го достигнавте максималниот број групи на оваа организација."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its organization.",
+    "Сефот не може да се синхронизира бидејќи вашето членство во неговата организација е суспендирано."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Не се пронајдени поставки за доделување ресурси за овој сеф."
+  ],
+  [
+    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
+    "Не може да менувате сеф додека неговата организација е замрзната."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Не може да го менувате сефот додека сметката ви е замрзната."
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "Споделените сефови мора да бидат поврзани со организација."
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "Го достигнавте максималниот број сефови на оваа организација."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Само примачот може да ја прифати поканата."
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "Го достигнавте ограничувањето за складирање датотеки на оваа организација."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Го достигнавте ограничувањето за складирање датотеки на оваа сметка."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Оваа инсталација на Padloc не ја поддржува оваа функција."
+  ],
+  [
+    "No legacy account found.",
+    "Не е пронајдена стара сметка."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Не е пронајден соодветен автентикатор."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Ги немате потребните дозволи за ова дејство."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Ги немате потребните дозволи за користење на оваа функција."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Тековната сесија не е валидна во овој контекст."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Овој сервер не го поддржува овој вид повеќефакторска автентикација."
+  ],
+  [
+    "Failed to verify auth token",
+    "Не може да се потврди токенот за автентикација."
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "Настана проблем со барањето. Обидете се повторно!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Адресата за е-пошта што ја врати автентикаторот не се совпаѓа."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Не може да се добие токенот за автентикација."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Овој вид автентикација може да се започне само за активни сметки."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Автентикаторот не може да се активира. Недостигаат опции за регистрација."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify registration options.",
+    "Автентикаторот не може да се активира. Неуспешна проверка на опциите за регистрација."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Регистрацијата на автентикаторот не е завршена."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Не може да се заврши барањето за автентикација."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Недостига корисничкиот идентификатор на автентикаторот."
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "Не може да се додаваат сефови со ажурирање на организацијата."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "За синхронизација на директориумот е потребен серверот Enterprise."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Даден ви е пристап до Сефот, но пред да можете да ја видите содржината некој друг со пристап треба да се најави прв. Откако имате неограничен пристап, ова предупредување автоматски ќе исчезне."
   ],
@@ -2388,8 +2892,16 @@
     "Синхронизација на локални промени не успеа бидејќи немате дозвола за пишување на овој сеф."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "Вредноста на `minMemberUpdated` не смее да се намали."
+  ],
+  [
     "This group name is not available!",
     "Името на групата не е достапно!"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Не може да се потврдат податоците за поканетото лице."
   ],
   [
     "Open",
@@ -2490,5 +3002,61 @@
   [
     "Custom",
     "Останато"
+  ],
+  [
+    "No signed public key provided!",
+    "Не е доставен потпишан јавен клуч."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Внесете го шестцифрениот код за потврда испратен до {0}!"
+  ],
+  [
+    "Sent:",
+    "Испратено:"
+  ],
+  [
+    "Subject:",
+    "Предмет:"
+  ],
+  [
+    "Email Authentication",
+    "Автентикација преку е-пошта"
+  ],
+  [
+    "Enter Verification Code",
+    "Внесете код за потврда"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Внесете го шестцифрениот код за потврда!"
+  ],
+  [
+    "Redirecting you to",
+    "Пренасочување кон"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Не може да се отвори прозорецот за автентикација."
+  ],
+  [
+    "The authentication process was canceled.",
+    "Автентикацијата е откажана."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Скенирајте го следниов QR-код со апликацијата за автентикација, па внесете го прикажаниот код за потврда!"
+  ],
+  [
+    "Secret:",
+    "Таен клуч:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "За да продолжите, внесете го кодот прикажан во апликацијата за автентикација!"
+  ],
+  [
+    "TOTP Authentication",
+    "Автентикација со TOTP"
   ]
 ]

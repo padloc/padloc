@@ -73,14 +73,10 @@ export function translate(msg: string, ...fmtArgs: string[]) {
     const lang = languages.get(defaultLanguage);
 
     // Look up translation. If no translation is found, use the original message.
-    let res = (lang && lang.get(msg)) || msg;
+    const res = (lang && lang.get(msg)) || msg;
 
-    // Replace placeholders with function arguments
-    for (let i = 0; i < fmtArgs.length; i++) {
-        res = res.replace(new RegExp(`\\{${i}\\}`, "g"), fmtArgs[i]);
-    }
-
-    return res;
+    // Substitute once so arguments containing dollar signs or placeholders stay literal.
+    return res.replace(/\{(\d+)\}/g, (placeholder, index) => fmtArgs[index] ?? placeholder);
 }
 
 export { translate as $l };

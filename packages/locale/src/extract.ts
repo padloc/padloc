@@ -81,8 +81,6 @@ function extract(files: ts.SourceFile[]) {
                         }
 
                         item.sources.push(source);
-
-                        return;
                     }
                 }
             }
@@ -231,7 +229,7 @@ function main() {
 
     if (!files.length) {
         // Match the historical shell expansion: one subdirectory first, then src roots.
-        for (const pattern of ["*/src/*/*.ts", "*/src/*.ts"]) {
+        for (const pattern of ["*/src/*/*.ts", "*/src/*.ts", "*/src/*/*/**/*.ts"]) {
             files.push(
                 ...["packages", "enterprise/packages"]
                     .flatMap((directory) =>

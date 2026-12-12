@@ -80,6 +80,10 @@
     "İndirme başarısız!"
   ],
   [
+    "Need to download attachment first!",
+    "Önce eki indirin!"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Bu dosyayı diskinize kaydetmek istiyor musunuz? UYARI: Bunu yapmak dosyayı harddiskinizde korumasız bırakacak!"
   ],
@@ -168,8 +172,8 @@
     "Pano temizlenemedi. Lütfen tekrar deneyin."
   ],
   [
-    "More",
-    "Daha"
+    "More colors",
+    "Daha fazla renk"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,20 @@
     "Parola Seç"
   ],
   [
+    "Enter Password",
+    "Parola Gir"
+  ],
+  [
     "Please choose a password!",
     "Lütfen bir parola seçin!"
   ],
   [
     "Please repeat the password!",
     "Lütfen parolayı tekrarlayın!"
+  ],
+  [
+    "Repeat Password",
+    "Parolayı tekrarlayın"
   ],
   [
     "Password not repeated correctly!",
@@ -326,10 +338,6 @@
   [
     "Scan QR Code",
     "QR Kod Tara"
-  ],
-  [
-    "Enter Password",
-    "Parola Gir"
   ],
   [
     "Enter Value Here",
@@ -420,6 +428,10 @@
     "Grup seçilmedi."
   ],
   [
+    "Enter Group Name",
+    "Grup adını girin"
+  ],
+  [
     "Duplicate",
     "Kopyala"
   ],
@@ -466,6 +478,10 @@
   [
     "by {0}",
     "{0} tarafından"
+  ],
+  [
+    "You",
+    "Siz"
   ],
   [
     "Name",
@@ -648,12 +664,32 @@
     "{0} başarıyla organizasyonuna eklendi!"
   ],
   [
+    "Member Added",
+    "Üye eklendi"
+  ],
+  [
     "No invite selected.",
     "Davet seçilmedi"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Üyelik onayı isteği şu adrese gönderildi:"
+  ],
+  [
+    "An invite was sent to:",
+    "Şu adrese davet gönderildi:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Onlara ayrıca göndermeniz gereken şu onay koduna da ihtiyaç duyacaklar:"
+  ],
+  [
+    "Confirm",
+    "Onayla"
+  ],
+  [
+    "Add Member",
+    "Üye ekle"
   ],
   [
     "Resend",
@@ -674,6 +710,10 @@
   [
     "Field",
     "Alan"
+  ],
+  [
+    "Attachment",
+    "Ek"
   ],
   [
     "More Options",
@@ -766,6 +806,14 @@
   [
     "File uploaded successfully!",
     "Dosya başarıyla yüklendi!"
+  ],
+  [
+    "Upload Complete",
+    "Yükleme tamamlandı"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Geçersiz kod! Lütfen tekrar deneyin."
   ],
   [
     "New Item",
@@ -932,6 +980,10 @@
     "Ana parolanızı doğru bir şekilde tekrarlamadınız. Tekrar deneyin!"
   ],
   [
+    "Incorrect Master Password",
+    "Ana parola yanlış"
+  ],
+  [
     "Server error.",
     "Sunucu hatası."
   ],
@@ -954,6 +1006,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Henüz Padloc 4 hesabınız yok ancak eski versiyondan bir hesap bulduk. Hesabınızı şimdi Padloc 4'e aktarmak ister misiniz?"
+  ],
+  [
+    "Account Migration",
+    "Hesap taşıma"
   ],
   [
     "Migrate",
@@ -992,16 +1048,56 @@
     "Yönetim Paneli"
   ],
   [
+    "Hi there!",
+    "Merhaba!"
+  ],
+  [
     "has invited you to join their organization",
     "sizi organizasyonuna katılmaya davet etti"
+  ],
+  [
+    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
+    "Daveti kabul edebilmeniz için önce size bir hesap açmamız gerekiyor. Bu yalnızca birkaç saniye sürecek."
+  ],
+  [
+    "Before you can accept, you'll need to log in.",
+    "Daveti kabul etmek için önce oturum açın."
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you've entered {1}.",
+    "Uyarı: Bu davet {0} için, ancak siz {1} girdiniz."
+  ],
+  [
+    "Switch to {0}",
+    "{0} hesabına geç"
   ],
   [
     "Welcome! Please enter your email address to continue.",
     "Hoşgeldiniz! Lütfen devam etmek için eposta adresinizi girin."
   ],
   [
+    "Hi there,",
+    "Merhaba"
+  ],
+  [
+    "Stranger",
+    "misafir"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Yeni {0} hesabınızı ayarlayalım! (Bu yalnızca birkaç saniye sürecek.)"
+  ],
+  [
     "Your Name (Optional)",
     "Adınız (İsteğe Bağlı)"
+  ],
+  [
+    "I have read and agree to the",
+    "Okudum ve kabul ediyorum:"
+  ],
+  [
+    "Terms of Service",
+    "Hizmet Koşulları"
   ],
   [
     "Create Account",
@@ -1184,8 +1280,16 @@
     "Bu kasayı senkronize etmek için daha yeni bir {0} versiyonu gerekli. Lütfen şimdi en son versiyona güncelleyin!"
   ],
   [
+    "Update Required",
+    "Güncelleme Gerekli"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Bu kasa senkronize edilemedi çünkü artık ona erişiminiz yok."
+  ],
+  [
+    "Sync Failed",
+    "Eşitleme başarısız"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1220,6 +1324,10 @@
     "Yeni Organizasyon"
   ],
   [
+    "More",
+    "Daha"
+  ],
+  [
     "Security Report",
     "Güvenlik Raporları"
   ],
@@ -1232,8 +1340,20 @@
     "Uygulamayı Kilitle"
   ],
   [
+    "Lock",
+    "Kilitle"
+  ],
+  [
     "Theme:",
     "Tema:"
+  ],
+  [
+    "Theme",
+    "Tema"
+  ],
+  [
+    "Sync",
+    "Eşitle"
   ],
   [
     "Last Sync:",
@@ -1272,8 +1392,20 @@
     "{0} davet başarıyla oluşturuldu!"
   ],
   [
+    "New Member",
+    "Yeni üye"
+  ],
+  [
+    "New Group",
+    "Yeni grup"
+  ],
+  [
     "This org is frozen",
     "Bu organizasyonun dondurulmuş"
+  ],
+  [
+    "Review Billing",
+    "Faturalandırmayı incele"
   ],
   [
     "Show All",
@@ -1340,10 +1472,6 @@
     "Bu organizasyonun kriptografik anahtarlarını döndürmek istiyor musunuz? Tüm organizasyon üyeleri yeniden onaylanmalı ancak veri kaybı olmayacak."
   ],
   [
-    "Confirm",
-    "Onayla"
-  ],
-  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
     "Organizasyonun kriptografik anahtarları başarıyla döndürüldü ve tüm üyeler için onay istekleri gönderildi."
   ],
@@ -1396,8 +1524,8 @@
     "Organizasyonlar aileniz, takımınız veya herhangi bir grup içinde şifrelerinizi, belgelerinizi veya diğer verileri güvenli bir şekilde paylaşmanızı sağlar!"
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "QR kod tarama başarısız. Hata: "
+    "Failed to scan QR code. Error: {0}",
+    "QR kodu taranamadı. Hata: {0}"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
@@ -1460,6 +1588,26 @@
     "Hesap Kurtarma"
   ],
   [
+    "Padloc Error Report",
+    "Padloc hata raporu"
+  ],
+  [
+    "----- enter your comment above -----",
+    "----- yorumunuzu yukarıya yazın -----"
+  ],
+  [
+    "IMPORTANT: Please verify that the message below does not contain any sensitive data before sending this email!",
+    "ÖNEMLİ: Bu e-postayı göndermeden önce aşağıdaki iletinin hassas veri içermediğinden emin olun!"
+  ],
+  [
+    "The following errors occurred:",
+    "Şu hatalar oluştu:"
+  ],
+  [
+    "Device Info:",
+    "Cihaz bilgileri:"
+  ],
+  [
     "Report Errors",
     "Hataları Raporla"
   ],
@@ -1470,6 +1618,10 @@
   [
     "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
     "Padloc uygulamayı kullandığınız süreçte {0} hata kaydetti. Bu hatalar kullanıma etki etmeyebilir ve genellikle göz ardı edilebilir. Ancak bunları raporlamanız bizim sorunları teşhis etmemize, olası başarısız modları bulmamıza ve genellikle uygulamanın kararlılığını geliştirmemize yardım eder."
+  ],
+  [
+    "Report",
+    "Bildir"
   ],
   [
     "All Security Reports have been disabled.",
@@ -1556,6 +1708,10 @@
     "Bu hesabı silmek istediğinize emin misiniz? İlgili tüm kasalar ve içerdiği tüm veriler kaybolacak ve aktif bir abonelik varsa hemen iptal edilecek. Bu işlem geri alınamaz!"
   ],
   [
+    "WARNING:",
+    "UYARI:"
+  ],
+  [
     "The following organizations are owned by you and will be deleted along with your account:",
     "Aşağıdaki organizasyonlar size ait ve hesabınızla birlikte silinecekler:"
   ],
@@ -1584,8 +1740,16 @@
     "Görüntü"
   ],
   [
-    "Theme",
-    "Tema"
+    "Auto",
+    "Otomatik"
+  ],
+  [
+    "Light",
+    "Açık"
+  ],
+  [
+    "Dark",
+    "Koyu"
   ],
   [
     "Favicons",
@@ -1676,8 +1840,28 @@
     "Biyometrik Kilit Açmayı Devre Dışı Bırak"
   ],
   [
+    "Hardware Key",
+    "Donanım anahtarı"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan vb."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy vb."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Ne tür bir çok faktörlü doğrulayıcı eklemek istersiniz?"
+  ],
+  [
+    "Add MFA Method",
+    "ÇFD Metodu Ekle"
   ],
   [
     "Failed to add authenticator",
@@ -1732,6 +1916,10 @@
     "\"{0}\" cihazı için biyometrik kilit açmayı iptal etmek istediğinize emin misiniz?"
   ],
   [
+    "Unknown Device",
+    "Bilinmeyen Cihaz"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Biyometrik Kilit Açmayı İptal Et"
   ],
@@ -1748,16 +1936,16 @@
     "iptal edildi"
   ],
   [
+    "Last Used: {0}",
+    "Son kullanım: {0}"
+  ],
+  [
     "never",
     "asla"
   ],
   [
     "Test",
     "Test"
-  ],
-  [
-    "Add MFA Method",
-    "ÇFD Metodu Ekle"
   ],
   [
     "Active Sessions",
@@ -1780,12 +1968,16 @@
     "Bilinmeyen Ülke"
   ],
   [
-    "Unknown Device",
-    "Bilinmeyen Cihaz"
-  ],
-  [
     "Current Session",
     "Mevcut Oturum"
+  ],
+  [
+    "Last Active: {0}",
+    "Son etkinlik: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Bilinen son konum: {0}"
   ],
   [
     "Trusted Devices",
@@ -1800,16 +1992,36 @@
     "Mevcut Cihazlar"
   ],
   [
+    "Last Login: {0}",
+    "Son oturum açma: {0}"
+  ],
+  [
     "You don't have any trusted devices yet.",
     "Henüz güvenilen bir cihazınız yok."
+  ],
+  [
+    "Supported on this device.",
+    "Bu cihazda destekleniyor."
   ],
   [
     "Supported",
     "Destekleniyor"
   ],
   [
+    "Not supported on this device.",
+    "Bu cihazda desteklenmiyor."
+  ],
+  [
     "Not Supported",
     "Desteklenmiyor"
+  ],
+  [
+    "Enable",
+    "Etkinleştir"
+  ],
+  [
+    "Enabled",
+    "Etkin"
   ],
   [
     "Weak Passwords",
@@ -1920,6 +2132,10 @@
     "Dışa Aktar..."
   ],
   [
+    "Add Tag...",
+    "Etiket ekle…"
+  ],
+  [
     "Type tag name...",
     "Etiket adı yazın..."
   ],
@@ -1932,12 +2148,28 @@
     "Geçersiz Kod"
   ],
   [
+    "Before you can accept, you'll need to unlock the app.",
+    "Daveti kabul etmek için önce uygulamanın kilidini açın."
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
+    "Uyarı: Bu davet {0} için, ancak {1} olarak oturum açtınız."
+  ],
+  [
+    "To accept the invite, first log out of the current account.",
+    "Daveti kabul etmek için önce geçerli hesaptan çıkış yapın."
+  ],
+  [
     "Welcome back! Please enter your master password to unlock the app.",
     "Tekrar Hoşgeldiniz! Lütfen uygulamanın kilidini açmak için ana parolanızı girin."
   ],
   [
     "Logged In As",
     "Oturum Açılan Hesap"
+  ],
+  [
+    "Forgot Password",
+    "Parolanızı mı unuttunuz?"
   ],
   [
     "Unlock",
@@ -2036,6 +2268,10 @@
     "Kasa seçilmedi."
   ],
   [
+    "Enter Vault Name",
+    "Kasa adını girin"
+  ],
+  [
     "No Groups have been given access to this vault yet.",
     "Henüz bir gruba bu kasanın erişimi verilmedi."
   ],
@@ -2112,8 +2348,28 @@
     "CVC"
   ],
   [
+    "Encrypted Container",
+    "Şifreli kapsayıcı"
+  ],
+  [
+    "Failed to parse .csv file.",
+    ".csv dosyası ayrıştırılamadı."
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv dosyasında satır bulunamadı."
+  ],
+  [
     "Notes",
     "Notlar"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    ".1pux dosyası ayrıştırılamadı."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Bitwarden .json dosyası ayrıştırılamadı."
   ],
   [
     "Other Username",
@@ -2218,10 +2474,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Hesabınızla ilişkili bazı veriler bu uygulamanın daha yeni bir sürümüyle kaydedildiği için çözümlenemiyor. Lütfen en son sürümü yükleyin!"
-  ],
-  [
-    "Update Required",
-    "Güncelleme Gerekli"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2372,6 +2624,258 @@
     "Parametreler"
   ],
   [
+    "Account is not a member.",
+    "Hesap üye değil."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "{0} için açık anahtar doğrulanamadı."
+  ],
+  [
+    "Failed to send email to {0}",
+    "{0} adresine e-posta gönderilemedi."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "İsteğiniz işlenirken bir hata oluştu. Ekibimiz bilgilendirildi ve sorunu en kısa sürede çözecek!"
+  ],
+  [
+    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Zaman damgası çok eski olduğu için istek reddedildi. Yerel saatinizin doğru ayarlandığından emin olun ve tekrar deneyin!"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Doğrulayıcı etkinleştirilemedi. Etkinleştirme kodu yanlış!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Doğrulama kodu yanlış."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Doğrulayıcı etkinleştirilemedi. İmza geçersiz!"
+  ],
+  [
+    "Invalid signature.",
+    "Geçersiz imza."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Kimlik doğrulama isteği reddedildi. Lütfen bir sonraki zaman aralığını bekleyin!"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Kullanıcıların e-posta adreslerini değiştirme şu anda desteklenmiyor."
+  ],
+  [
+    "Failed to verify request signature!",
+    "İstek imzası doğrulanamadı."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Doğrulayıcı kaydı tamamlanamadı."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Bu kimliğe sahip bir doğrulayıcı yok."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Uygun doğrulayıcı bulunamadı."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Kimlik doğrulama isteği tamamlanamadı."
+  ],
+  [
+    "You have exceeded your allowed number of tries!",
+    "İzin verilen deneme sayısını aştınız!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Kimlik doğrulama isteği başlatılamadı."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Kimlik doğrulama isteğinin türü ile doğrulayıcının türü eşleşmiyor."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Bu kimliğe sahip güvenilir bir cihaz bulunamadı."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Bu özellik yalnızca hizmet yöneticileri tarafından kullanılabilir."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Bu e-posta adresine sahip bir hesap yok."
+  ],
+  [
+    "No SRP session with the given ID found!",
+    "Belirtilen kimliğe sahip SRP oturumu bulunamadı."
+  ],
+  [
+    "This account already exists!",
+    "Bu hesap zaten var."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "E-posta adresinizi değiştirme izniniz yok."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Bu e-posta adresiyle kayıtlı bir hesap zaten var."
+  ],
+  [
+    "There is no account with this email address!",
+    "Bu e-posta adresiyle kayıtlı bir hesap yok."
+  ],
+  [
+    "Please provide an organization name!",
+    "Lütfen bir organizasyon adı girin!"
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "Şu anda organizasyon oluşturma izniniz yok."
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "Bu organizasyon için kaynak sağlama ayarları bulunamadı."
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "Organizasyonlarda yalnızca yöneticiler değişiklik yapabilir."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "`minMemberUpdated` değeri önceki değere eşit veya ondan büyük olmalıdır."
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "Yalnızca organizasyon sahipleri üye ekleyebilir veya kaldırabilir, rolleri değiştirebilir ya da davet oluşturabilir."
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "Bu organizasyon için üye sınırına ulaştınız."
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "Bu organizasyon için grup sınırına ulaştınız."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its organization.",
+    "Bu kasanın bağlı olduğu organizasyondaki üyeliğiniz askıya alındığı için kasa eşitlenemiyor."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Bu kasa için kaynak sağlama ayarları bulunamadı."
+  ],
+  [
+    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
+    "Bağlı olduğu organizasyon dondurulmuşken kasada değişiklik yapamazsınız."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Hesabınız dondurulmuşken kasanızda değişiklik yapamazsınız."
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "Paylaşılan kasalar bir organizasyona bağlı olmalıdır."
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "Bu organizasyon için kasa sınırına ulaştınız."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Daveti yalnızca davetin alıcısı kabul edebilir."
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "Bu organizasyonun dosya depolama sınırına ulaştınız."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Bu hesabın dosya depolama sınırına ulaştınız."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Bu Padloc kurulumu bu özelliği desteklemiyor."
+  ],
+  [
+    "No legacy account found.",
+    "Eski hesap bulunamadı."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Uygun doğrulayıcı bulunamadı."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Bu işlem için gerekli izinlere sahip değilsiniz."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Bu özelliği kullanmak için gerekli izinlere sahip değilsiniz."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Geçerli oturumunuz bu bağlamda geçersiz."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Bu sunucu bu çok faktörlü kimlik doğrulama türünü desteklemiyor."
+  ],
+  [
+    "Failed to verify auth token",
+    "Kimlik doğrulama belirteci doğrulanamadı."
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "Bu istekle ilgili bir sorun oluştu. Lütfen tekrar deneyin!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Doğrulayıcının döndürdüğü e-posta adresi eşleşmiyor."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Kimlik doğrulama belirteci alınamadı."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Bu kimlik doğrulama türü yalnızca etkin hesaplar için başlatılabilir."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Doğrulayıcı etkinleştirilemedi. Kayıt seçenekleri belirtilmedi."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify registration options.",
+    "Doğrulayıcı etkinleştirilemedi. Kayıt seçenekleri doğrulanamadı."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Doğrulayıcı kaydı tamamlanmamış."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Kimlik doğrulama isteği tamamlanamadı."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Doğrulayıcının kullanıcı kimliği eksik."
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "Organizasyon güncellenerek kasa eklenemez."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Dizin eşitleme için Enterprise sunucusu gerekir."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Bu kasaya erişim izniniz var ancak içeriğini görebilmeniz için önce kasaya erişimi olan başka birinin kendi hesabına giriş yapması gerekiyor. Tam erişim sağladığınızda bu uyarı kendiliğinden kaybolacak."
   ],
@@ -2388,8 +2892,16 @@
     "Yerel değişiklikler senkronize edilemedi çünkü bu kasaya yazma izniniz yok."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "`minMemberUpdated` değeri azaltılamaz."
+  ],
+  [
     "This group name is not available!",
     "Bu grup adı mevcut değil!"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Davet edilen kişinin bilgileri doğrulanamadı."
   ],
   [
     "Open",
@@ -2490,5 +3002,61 @@
   [
     "Custom",
     "Özel"
+  ],
+  [
+    "No signed public key provided!",
+    "İmzalı açık anahtar sağlanmadı."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Lütfen {0} adresine gönderilen altı basamaklı doğrulama kodunu girin!"
+  ],
+  [
+    "Sent:",
+    "Gönderim zamanı:"
+  ],
+  [
+    "Subject:",
+    "Konu:"
+  ],
+  [
+    "Email Authentication",
+    "E-posta ile kimlik doğrulama"
+  ],
+  [
+    "Enter Verification Code",
+    "Doğrulama kodunu girin"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Lütfen altı basamaklı doğrulama kodunu girin!"
+  ],
+  [
+    "Redirecting you to",
+    "Yönlendirildiğiniz adres:"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Kimlik doğrulama penceresi açılamadı."
+  ],
+  [
+    "The authentication process was canceled.",
+    "Kimlik doğrulama işlemi iptal edildi."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Lütfen aşağıdaki QR kodunu doğrulayıcı uygulamanızla tarayın ve onaylamak için gösterilen kodu girin!"
+  ],
+  [
+    "Secret:",
+    "Gizli anahtar:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Devam etmek için doğrulayıcı uygulamanızda gösterilen kodu girin!"
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP ile kimlik doğrulama"
   ]
 ]

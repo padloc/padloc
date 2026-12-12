@@ -80,6 +80,10 @@
     ""
   ],
   [
+    "Need to download attachment first!",
+    ""
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     ""
   ],
@@ -168,7 +172,7 @@
     ""
   ],
   [
-    "More",
+    "More colors",
     ""
   ],
   [
@@ -284,11 +288,19 @@
     ""
   ],
   [
+    "Enter Password",
+    ""
+  ],
+  [
     "Please choose a password!",
     ""
   ],
   [
     "Please repeat the password!",
+    ""
+  ],
+  [
+    "Repeat Password",
     ""
   ],
   [
@@ -325,10 +337,6 @@
   ],
   [
     "Scan QR Code",
-    ""
-  ],
-  [
-    "Enter Password",
     ""
   ],
   [
@@ -420,6 +428,10 @@
     ""
   ],
   [
+    "Enter Group Name",
+    ""
+  ],
+  [
     "Duplicate",
     ""
   ],
@@ -465,6 +477,10 @@
   ],
   [
     "by {0}",
+    ""
+  ],
+  [
+    "You",
     ""
   ],
   [
@@ -648,11 +664,31 @@
     ""
   ],
   [
+    "Member Added",
+    ""
+  ],
+  [
     "No invite selected.",
     ""
   ],
   [
+    "A membership confirmation request was sent to:",
+    ""
+  ],
+  [
+    "An invite was sent to:",
+    ""
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
+    ""
+  ],
+  [
+    "Confirm",
+    ""
+  ],
+  [
+    "Add Member",
     ""
   ],
   [
@@ -673,6 +709,10 @@
   ],
   [
     "Field",
+    ""
+  ],
+  [
+    "Attachment",
     ""
   ],
   [
@@ -765,6 +805,14 @@
   ],
   [
     "File uploaded successfully!",
+    ""
+  ],
+  [
+    "Upload Complete",
+    ""
+  ],
+  [
+    "Invalid Code! Please try again!",
     ""
   ],
   [
@@ -932,6 +980,10 @@
     ""
   ],
   [
+    "Incorrect Master Password",
+    ""
+  ],
+  [
     "Server error.",
     ""
   ],
@@ -953,6 +1005,10 @@
   ],
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    ""
+  ],
+  [
+    "Account Migration",
     ""
   ],
   [
@@ -992,7 +1048,27 @@
     ""
   ],
   [
+    "Hi there!",
+    ""
+  ],
+  [
     "has invited you to join their organization",
+    ""
+  ],
+  [
+    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
+    ""
+  ],
+  [
+    "Before you can accept, you'll need to log in.",
+    ""
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you've entered {1}.",
+    ""
+  ],
+  [
+    "Switch to {0}",
     ""
   ],
   [
@@ -1000,7 +1076,27 @@
     ""
   ],
   [
+    "Hi there,",
+    ""
+  ],
+  [
+    "Stranger",
+    ""
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    ""
+  ],
+  [
     "Your Name (Optional)",
+    ""
+  ],
+  [
+    "I have read and agree to the",
+    ""
+  ],
+  [
+    "Terms of Service",
     ""
   ],
   [
@@ -1184,7 +1280,15 @@
     ""
   ],
   [
+    "Update Required",
+    ""
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
+    ""
+  ],
+  [
+    "Sync Failed",
     ""
   ],
   [
@@ -1220,6 +1324,10 @@
     ""
   ],
   [
+    "More",
+    ""
+  ],
+  [
     "Security Report",
     ""
   ],
@@ -1232,7 +1340,19 @@
     ""
   ],
   [
+    "Lock",
+    ""
+  ],
+  [
     "Theme:",
+    ""
+  ],
+  [
+    "Theme",
+    ""
+  ],
+  [
+    "Sync",
     ""
   ],
   [
@@ -1272,7 +1392,19 @@
     ""
   ],
   [
+    "New Member",
+    ""
+  ],
+  [
+    "New Group",
+    ""
+  ],
+  [
     "This org is frozen",
+    ""
+  ],
+  [
+    "Review Billing",
     ""
   ],
   [
@@ -1340,10 +1472,6 @@
     ""
   ],
   [
-    "Confirm",
-    ""
-  ],
-  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
     ""
   ],
@@ -1396,7 +1524,7 @@
     ""
   ],
   [
-    "Failed to scan QR code. Error: ",
+    "Failed to scan QR code. Error: {0}",
     ""
   ],
   [
@@ -1460,6 +1588,26 @@
     ""
   ],
   [
+    "Padloc Error Report",
+    ""
+  ],
+  [
+    "----- enter your comment above -----",
+    ""
+  ],
+  [
+    "IMPORTANT: Please verify that the message below does not contain any sensitive data before sending this email!",
+    ""
+  ],
+  [
+    "The following errors occurred:",
+    ""
+  ],
+  [
+    "Device Info:",
+    ""
+  ],
+  [
     "Report Errors",
     ""
   ],
@@ -1469,6 +1617,10 @@
   ],
   [
     "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
+    ""
+  ],
+  [
+    "Report",
     ""
   ],
   [
@@ -1556,6 +1708,10 @@
     ""
   ],
   [
+    "WARNING:",
+    ""
+  ],
+  [
     "The following organizations are owned by you and will be deleted along with your account:",
     ""
   ],
@@ -1584,7 +1740,15 @@
     ""
   ],
   [
-    "Theme",
+    "Auto",
+    ""
+  ],
+  [
+    "Light",
+    ""
+  ],
+  [
+    "Dark",
     ""
   ],
   [
@@ -1676,7 +1840,27 @@
     ""
   ],
   [
+    "Hardware Key",
+    ""
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    ""
+  ],
+  [
+    "TOTP",
+    ""
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    ""
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
+    ""
+  ],
+  [
+    "Add MFA Method",
     ""
   ],
   [
@@ -1732,6 +1916,10 @@
     ""
   ],
   [
+    "Unknown Device",
+    ""
+  ],
+  [
     "Revoke Biometric Unlock",
     ""
   ],
@@ -1748,15 +1936,15 @@
     ""
   ],
   [
+    "Last Used: {0}",
+    ""
+  ],
+  [
     "never",
     ""
   ],
   [
     "Test",
-    ""
-  ],
-  [
-    "Add MFA Method",
     ""
   ],
   [
@@ -1780,11 +1968,15 @@
     ""
   ],
   [
-    "Unknown Device",
+    "Current Session",
     ""
   ],
   [
-    "Current Session",
+    "Last Active: {0}",
+    ""
+  ],
+  [
+    "Last Known Location: {0}",
     ""
   ],
   [
@@ -1800,7 +1992,15 @@
     ""
   ],
   [
+    "Last Login: {0}",
+    ""
+  ],
+  [
     "You don't have any trusted devices yet.",
+    ""
+  ],
+  [
+    "Supported on this device.",
     ""
   ],
   [
@@ -1808,7 +2008,19 @@
     ""
   ],
   [
+    "Not supported on this device.",
+    ""
+  ],
+  [
     "Not Supported",
+    ""
+  ],
+  [
+    "Enable",
+    ""
+  ],
+  [
+    "Enabled",
     ""
   ],
   [
@@ -1920,6 +2132,10 @@
     ""
   ],
   [
+    "Add Tag...",
+    ""
+  ],
+  [
     "Type tag name...",
     ""
   ],
@@ -1932,11 +2148,27 @@
     ""
   ],
   [
+    "Before you can accept, you'll need to unlock the app.",
+    ""
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
+    ""
+  ],
+  [
+    "To accept the invite, first log out of the current account.",
+    ""
+  ],
+  [
     "Welcome back! Please enter your master password to unlock the app.",
     ""
   ],
   [
     "Logged In As",
+    ""
+  ],
+  [
+    "Forgot Password",
     ""
   ],
   [
@@ -2036,6 +2268,10 @@
     ""
   ],
   [
+    "Enter Vault Name",
+    ""
+  ],
+  [
     "No Groups have been given access to this vault yet.",
     ""
   ],
@@ -2112,7 +2348,27 @@
     ""
   ],
   [
+    "Encrypted Container",
+    ""
+  ],
+  [
+    "Failed to parse .csv file.",
+    ""
+  ],
+  [
+    "No rows found in .csv file.",
+    ""
+  ],
+  [
     "Notes",
+    ""
+  ],
+  [
+    "Failed to parse .1pux file.",
+    ""
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
     ""
   ],
   [
@@ -2217,10 +2473,6 @@
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
-  ],
-  [
-    "Update Required",
     ""
   ],
   [
@@ -2372,6 +2624,258 @@
     ""
   ],
   [
+    "Account is not a member.",
+    ""
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    ""
+  ],
+  [
+    "Failed to send email to {0}",
+    ""
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    ""
+  ],
+  [
+    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    ""
+  ],
+  [
+    "Incorrect verification code.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    ""
+  ],
+  [
+    "Invalid signature.",
+    ""
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    ""
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    ""
+  ],
+  [
+    "Failed to verify request signature!",
+    ""
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    ""
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    ""
+  ],
+  [
+    "No appropriate authenticator found!",
+    ""
+  ],
+  [
+    "Failed to complete auth request.",
+    ""
+  ],
+  [
+    "You have exceeded your allowed number of tries!",
+    ""
+  ],
+  [
+    "Failed to start auth request.",
+    ""
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    ""
+  ],
+  [
+    "No trusted device with this ID was found!",
+    ""
+  ],
+  [
+    "This feature is only available for service administrators.",
+    ""
+  ],
+  [
+    "An account with this email does not exist!",
+    ""
+  ],
+  [
+    "No SRP session with the given ID found!",
+    ""
+  ],
+  [
+    "This account already exists!",
+    ""
+  ],
+  [
+    "You are not allowed to change your email address.",
+    ""
+  ],
+  [
+    "There already exists an account with this email address!",
+    ""
+  ],
+  [
+    "There is no account with this email address!",
+    ""
+  ],
+  [
+    "Please provide an organization name!",
+    ""
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    ""
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    ""
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    ""
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    ""
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    ""
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    ""
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    ""
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its organization.",
+    ""
+  ],
+  [
+    "No provisioning found for this vault!",
+    ""
+  ],
+  [
+    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
+    ""
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    ""
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    ""
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    ""
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    ""
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    ""
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    ""
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    ""
+  ],
+  [
+    "No legacy account found.",
+    ""
+  ],
+  [
+    "No suitable authenticator found!",
+    ""
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    ""
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    ""
+  ],
+  [
+    "Your current session is not valid in this context!",
+    ""
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    ""
+  ],
+  [
+    "Failed to verify auth token",
+    ""
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    ""
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    ""
+  ],
+  [
+    "Failed to retrieve auth token.",
+    ""
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify registration options.",
+    ""
+  ],
+  [
+    "Authenticator not fully registered.",
+    ""
+  ],
+  [
+    "Failed to complete authentication request.",
+    ""
+  ],
+  [
+    "Missing authenticator user handle.",
+    ""
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    ""
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    ""
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     ""
   ],
@@ -2388,7 +2892,15 @@
     ""
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    ""
+  ],
+  [
     "This group name is not available!",
+    ""
+  ],
+  [
+    "Failed to verify invitee information!",
     ""
   ],
   [
@@ -2489,6 +3001,62 @@
   ],
   [
     "Custom",
+    ""
+  ],
+  [
+    "No signed public key provided!",
+    ""
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    ""
+  ],
+  [
+    "Sent:",
+    ""
+  ],
+  [
+    "Subject:",
+    ""
+  ],
+  [
+    "Email Authentication",
+    ""
+  ],
+  [
+    "Enter Verification Code",
+    ""
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    ""
+  ],
+  [
+    "Redirecting you to",
+    ""
+  ],
+  [
+    "Failed to open authentication window!",
+    ""
+  ],
+  [
+    "The authentication process was canceled.",
+    ""
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    ""
+  ],
+  [
+    "Secret:",
+    ""
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    ""
+  ],
+  [
+    "TOTP Authentication",
     ""
   ]
 ]

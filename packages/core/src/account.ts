@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { stringToBytes, concatBytes, Serializable, AsBytes, AsDate, AsSet, Exclude, AsSerializable } from "./encoding";
 import { RSAPublicKey, RSAPrivateKey, RSAKeyParams, HMACKey, HMACParams, HMACKeyParams } from "./crypto";
 import { getCryptoProvider as getProvider } from "./platform";
@@ -234,7 +235,7 @@ export class Account extends PBES2Container implements Storable {
         const member = org.getMember(this);
 
         if (!member) {
-            throw new Err(ErrorCode.VERIFICATION_ERROR, "Account is not a member.");
+            throw new Err(ErrorCode.VERIFICATION_ERROR, $l("Account is not a member."));
         }
 
         const verified =
@@ -247,7 +248,7 @@ export class Account extends PBES2Container implements Storable {
             ));
 
         if (!verified) {
-            throw new Err(ErrorCode.VERIFICATION_ERROR, `Failed to verify public key of ${org.name}!`);
+            throw new Err(ErrorCode.VERIFICATION_ERROR, $l("Failed to verify public key of {0}!", org.name));
         }
     }
 

@@ -80,6 +80,10 @@
     "下載失敗！"
   ],
   [
+    "Need to download attachment first!",
+    "請先下載附件！"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "您要將此檔案保存到儲存空間嗎？ 警告：此行為會讓您的檔案失去保護並處風險當中！"
   ],
@@ -168,8 +172,8 @@
     "無法清空剪貼簿，請再試一次。"
   ],
   [
-    "More",
-    "更多"
+    "More colors",
+    "更多顏色"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,20 @@
     "選擇密碼"
   ],
   [
+    "Enter Password",
+    "輸入密碼"
+  ],
+  [
     "Please choose a password!",
     "請選擇一個密碼！"
   ],
   [
     "Please repeat the password!",
     "請重複一次密碼！"
+  ],
+  [
+    "Repeat Password",
+    "再次輸入密碼"
   ],
   [
     "Password not repeated correctly!",
@@ -326,10 +338,6 @@
   [
     "Scan QR Code",
     "掃描QR碼"
-  ],
-  [
-    "Enter Password",
-    "輸入密碼"
   ],
   [
     "Enter Value Here",
@@ -420,6 +428,10 @@
     "沒有已選擇的團隊。"
   ],
   [
+    "Enter Group Name",
+    "輸入群組名稱"
+  ],
+  [
     "Duplicate",
     "重複"
   ],
@@ -466,6 +478,10 @@
   [
     "by {0}",
     "由 {0}"
+  ],
+  [
+    "You",
+    "您"
   ],
   [
     "Name",
@@ -648,12 +664,32 @@
     "{0} 已成功加入到您的組織！"
   ],
   [
+    "Member Added",
+    "已新增成員"
+  ],
+  [
     "No invite selected.",
     "沒有已選擇的邀請。"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "已將成員資格確認要求傳送至："
+  ],
+  [
+    "An invite was sent to:",
+    "已將邀請傳送至："
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "他們會需要以下的確認碼，因此您應該分開發送給他們："
+  ],
+  [
+    "Confirm",
+    "確認"
+  ],
+  [
+    "Add Member",
+    "新增成員"
   ],
   [
     "Resend",
@@ -674,6 +710,10 @@
   [
     "Field",
     "表格"
+  ],
+  [
+    "Attachment",
+    "附件"
   ],
   [
     "More Options",
@@ -766,6 +806,14 @@
   [
     "File uploaded successfully!",
     "檔案上傳成功"
+  ],
+  [
+    "Upload Complete",
+    "上傳完成"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "代碼無效！請再試一次。"
   ],
   [
     "New Item",
@@ -932,6 +980,10 @@
     "您沒有正確的重複主密碼。請重試！"
   ],
   [
+    "Incorrect Master Password",
+    "主密碼錯誤"
+  ],
+  [
     "Server error.",
     "伺服器錯誤。"
   ],
@@ -954,6 +1006,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "您沒有 Padloc 4 的帳戶，但在我們在舊版本找到您的帳戶。您是否要將帳號轉移至 Padloc 4 ？"
+  ],
+  [
+    "Account Migration",
+    "帳戶移轉"
   ],
   [
     "Migrate",
@@ -992,16 +1048,56 @@
     "管理員入口"
   ],
   [
+    "Hi there!",
+    "您好！"
+  ],
+  [
     "has invited you to join their organization",
     "已邀請您加入他們的組織"
+  ],
+  [
+    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
+    "您必須先建立帳戶才能接受邀請。我們只需片刻就能為您建立帳戶。"
+  ],
+  [
+    "Before you can accept, you'll need to log in.",
+    "請先登入才能接受邀請。"
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you've entered {1}.",
+    "警告：這封邀請是寄給 {0} 的，但您輸入的是 {1}。"
+  ],
+  [
+    "Switch to {0}",
+    "切換至 {0}"
   ],
   [
     "Welcome! Please enter your email address to continue.",
     "歡迎！請輸入您的Email地址以繼續。"
   ],
   [
+    "Hi there,",
+    "您好，"
+  ],
+  [
+    "Stranger",
+    "訪客"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "讓我們設定您的新 {0} 帳戶！（只需片刻。）"
+  ],
+  [
     "Your Name (Optional)",
     "你的名稱 (非必要)"
+  ],
+  [
+    "I have read and agree to the",
+    "我已閱讀並同意"
+  ],
+  [
+    "Terms of Service",
+    "服務條款"
   ],
   [
     "Create Account",
@@ -1184,8 +1280,16 @@
     "必須要使用新版本的 {0} 才能同步此密碼庫。請立即更新至最新版本！"
   ],
   [
+    "Update Required",
+    "需要更新"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "因您不再有存取權限，此密碼庫無法同步"
+  ],
+  [
+    "Sync Failed",
+    "同步失敗"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1220,6 +1324,10 @@
     "新團隊"
   ],
   [
+    "More",
+    "更多"
+  ],
+  [
     "Security Report",
     "安全性報告"
   ],
@@ -1232,8 +1340,20 @@
     "鎖定應用程式"
   ],
   [
+    "Lock",
+    "鎖定"
+  ],
+  [
     "Theme:",
     "主題："
+  ],
+  [
+    "Theme",
+    "主題"
+  ],
+  [
+    "Sync",
+    "同步"
   ],
   [
     "Last Sync:",
@@ -1272,8 +1392,20 @@
     "成功創建 {0} 個邀請！"
   ],
   [
+    "New Member",
+    "新增成員"
+  ],
+  [
+    "New Group",
+    "新增群組"
+  ],
+  [
     "This org is frozen",
     "此組織已凍結"
+  ],
+  [
+    "Review Billing",
+    "查看帳單"
   ],
   [
     "Show All",
@@ -1340,10 +1472,6 @@
     "您確定要倒換此組織的密鑰？所有組織成員會需要重新確認，但不會對資料產生任何影響。"
   ],
   [
-    "Confirm",
-    "確認"
-  ],
-  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
     "組織的密鑰已倒換成功，且所有成員的確認請求也已經送出。"
   ],
@@ -1396,8 +1524,8 @@
     "您可以透過組織在家庭、團隊或任何團隊中安全地分享密碼、文件與其他資料！"
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "QR碼掃描失敗。錯誤："
+    "Failed to scan QR code. Error: {0}",
+    "無法掃描 QR 碼。錯誤：{0}"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
@@ -1460,6 +1588,26 @@
     "復原帳戶"
   ],
   [
+    "Padloc Error Report",
+    "Padloc 錯誤報告"
+  ],
+  [
+    "----- enter your comment above -----",
+    "----- 請在上方輸入您的意見 -----"
+  ],
+  [
+    "IMPORTANT: Please verify that the message below does not contain any sensitive data before sending this email!",
+    "重要：寄出這封電子郵件前，請確認以下訊息不含任何敏感資料！"
+  ],
+  [
+    "The following errors occurred:",
+    "發生下列錯誤："
+  ],
+  [
+    "Device Info:",
+    "裝置資訊："
+  ],
+  [
     "Report Errors",
     "錯誤回報"
   ],
@@ -1470,6 +1618,10 @@
   [
     "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
     "Padloc 在您使用的過程中記錄下了 {0} 錯誤。這些錯誤或許不會有任何影響且可以被忽略，但將回報它們可以幫助我們找出問題，並以此改進應用程式的穩定性。"
+  ],
+  [
+    "Report",
+    "回報"
   ],
   [
     "All Security Reports have been disabled.",
@@ -1556,6 +1708,10 @@
     "您是否確定要刪除此帳戶？所有相關的密碼庫與其中的資料將會消失，所有現有訂閱也將被取消。此動作無法被還原。"
   ],
   [
+    "WARNING:",
+    "警告："
+  ],
+  [
     "The following organizations are owned by you and will be deleted along with your account:",
     "以下的組織由您擁有，因此也將隨您的帳號同時被刪除："
   ],
@@ -1584,8 +1740,16 @@
     "顯示"
   ],
   [
-    "Theme",
-    "主題"
+    "Auto",
+    "自動"
+  ],
+  [
+    "Light",
+    "淺色"
+  ],
+  [
+    "Dark",
+    "深色"
   ],
   [
     "Favicons",
@@ -1676,8 +1840,28 @@
     "停用生物識別解鎖"
   ],
   [
+    "Hardware Key",
+    "硬體安全金鑰"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey、Google Titan 等"
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator、Authy 等"
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "您要新增什麼類型的多重要素驗證？"
+  ],
+  [
+    "Add MFA Method",
+    "新增多重要素驗證方式"
   ],
   [
     "Failed to add authenticator",
@@ -1732,6 +1916,10 @@
     "您是否要從裝置 \"{0}\" 撤回生物識別解鎖？"
   ],
   [
+    "Unknown Device",
+    "未知裝置"
+  ],
+  [
     "Revoke Biometric Unlock",
     "撤回生物識別解鎖"
   ],
@@ -1748,16 +1936,16 @@
     "已撤回"
   ],
   [
+    "Last Used: {0}",
+    "上次使用：{0}"
+  ],
+  [
     "never",
     "永不"
   ],
   [
     "Test",
     "測試"
-  ],
-  [
-    "Add MFA Method",
-    "新增多重要素驗證方式"
   ],
   [
     "Active Sessions",
@@ -1780,12 +1968,16 @@
     "未知國家"
   ],
   [
-    "Unknown Device",
-    "未知裝置"
-  ],
-  [
     "Current Session",
     "當前的連線階段"
+  ],
+  [
+    "Last Active: {0}",
+    "上次活動：{0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "最後已知位置：{0}"
   ],
   [
     "Trusted Devices",
@@ -1800,16 +1992,36 @@
     "當前的裝置"
   ],
   [
+    "Last Login: {0}",
+    "上次登入：{0}"
+  ],
+  [
     "You don't have any trusted devices yet.",
     "您目前沒有任何信任的裝置。"
+  ],
+  [
+    "Supported on this device.",
+    "此裝置支援。"
   ],
   [
     "Supported",
     "支援"
   ],
   [
+    "Not supported on this device.",
+    "此裝置不支援。"
+  ],
+  [
     "Not Supported",
     "不支援"
+  ],
+  [
+    "Enable",
+    "啟用"
+  ],
+  [
+    "Enabled",
+    "已啟用"
   ],
   [
     "Weak Passwords",
@@ -1920,6 +2132,10 @@
     "匯出..."
   ],
   [
+    "Add Tag...",
+    "新增標籤…"
+  ],
+  [
     "Type tag name...",
     "輸入標籤名稱..."
   ],
@@ -1932,12 +2148,28 @@
     "無效的代碼"
   ],
   [
+    "Before you can accept, you'll need to unlock the app.",
+    "請先解鎖應用程式才能接受邀請。"
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
+    "警告：這封邀請是寄給 {0} 的，但您目前登入的帳戶是 {1}。"
+  ],
+  [
+    "To accept the invite, first log out of the current account.",
+    "若要接受邀請，請先登出目前的帳戶。"
+  ],
+  [
     "Welcome back! Please enter your master password to unlock the app.",
     "歡迎回來！請輸入您的主密碼以解鎖應用程式。"
   ],
   [
     "Logged In As",
     "登入為"
+  ],
+  [
+    "Forgot Password",
+    "忘記密碼？"
   ],
   [
     "Unlock",
@@ -2036,6 +2268,10 @@
     "沒有已選擇的密碼庫。"
   ],
   [
+    "Enter Vault Name",
+    "輸入密碼庫名稱"
+  ],
+  [
     "No Groups have been given access to this vault yet.",
     "尚未授予任何團隊此密碼庫的存取權。"
   ],
@@ -2112,8 +2348,28 @@
     "安全碼"
   ],
   [
+    "Encrypted Container",
+    "加密容器"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "無法剖析 .csv 檔案。"
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv 檔案中找不到任何資料列。"
+  ],
+  [
     "Notes",
     "筆記"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "無法剖析 .1pux 檔案。"
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "無法剖析 Bitwarden 的 .json 檔案。"
   ],
   [
     "Other Username",
@@ -2218,10 +2474,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "部分帳號資料是以較新版本的應用程式儲存的，目前無法解碼。請安裝最新版本！"
-  ],
-  [
-    "Update Required",
-    "需要更新"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2372,6 +2624,258 @@
     "參數"
   ],
   [
+    "Account is not a member.",
+    "此帳戶不是成員。"
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "無法驗證 {0} 的公開金鑰！"
+  ],
+  [
+    "Failed to send email to {0}",
+    "無法寄送電子郵件至 {0}。"
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "處理您的請求時發生錯誤。我們的團隊已收到通知，會盡快解決問題！"
+  ],
+  [
+    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "要求的時間戳記過舊，因此遭到拒絕。請確認本機時鐘的時間正確，然後再試一次！"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "無法啟用驗證器。啟用碼錯誤！"
+  ],
+  [
+    "Incorrect verification code.",
+    "驗證碼錯誤。"
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "無法啟用驗證器。簽章無效！"
+  ],
+  [
+    "Invalid signature.",
+    "簽章無效。"
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "驗證要求遭拒。請等到下一個時段再試！"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "目前不支援變更使用者的電子郵件地址。"
+  ],
+  [
+    "Failed to verify request signature!",
+    "無法驗證要求的簽章！"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "無法完成驗證器註冊。"
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "此 ID 的驗證器不存在！"
+  ],
+  [
+    "No appropriate authenticator found!",
+    "找不到合適的驗證器！"
+  ],
+  [
+    "Failed to complete auth request.",
+    "無法完成驗證要求。"
+  ],
+  [
+    "You have exceeded your allowed number of tries!",
+    "已超過允許的嘗試次數！"
+  ],
+  [
+    "Failed to start auth request.",
+    "無法啟動驗證要求。"
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "驗證要求類型與驗證器類型不符！"
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "找不到此 ID 的受信任裝置！"
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "只有服務管理員可以使用此功能。"
+  ],
+  [
+    "An account with this email does not exist!",
+    "此電子郵件地址沒有對應的帳戶！"
+  ],
+  [
+    "No SRP session with the given ID found!",
+    "找不到指定 ID 的 SRP 工作階段！"
+  ],
+  [
+    "This account already exists!",
+    "此帳戶已存在！"
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "您沒有權限變更電子郵件地址。"
+  ],
+  [
+    "There already exists an account with this email address!",
+    "已有帳戶使用此電子郵件地址！"
+  ],
+  [
+    "There is no account with this email address!",
+    "沒有帳戶使用此電子郵件地址！"
+  ],
+  [
+    "Please provide an organization name!",
+    "請提供組織名稱！"
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "您目前沒有權限建立組織。"
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "找不到此組織的佈建設定！"
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "只有管理員可以修改組織！"
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "`minMemberUpdated` 屬性的值必須大於或等於先前的值！"
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "只有組織擁有者可以新增或移除成員、變更角色或建立邀請！"
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "已達此組織的成員人數上限！"
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "已達此組織的群組數量上限！"
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its organization.",
+    "您在此密碼庫所屬組織的成員資格已暫停，因此無法同步此密碼庫。"
+  ],
+  [
+    "No provisioning found for this vault!",
+    "找不到此密碼庫的佈建設定！"
+  ],
+  [
+    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
+    "密碼庫所屬的組織遭凍結時，您無法更新該密碼庫！"
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "帳戶遭凍結時，您無法更新密碼庫！"
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "共用密碼庫必須隸屬於某個組織。"
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "已達此組織的密碼庫數量上限！"
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "只有受邀者可以接受邀請。"
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "已達此組織的檔案儲存空間上限！"
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "已達此帳戶的檔案儲存空間上限！"
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "此 Padloc 執行個體不支援此功能！"
+  ],
+  [
+    "No legacy account found.",
+    "找不到舊版帳戶。"
+  ],
+  [
+    "No suitable authenticator found!",
+    "找不到合適的驗證器！"
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "您沒有執行此操作所需的權限！"
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "您沒有使用此功能所需的權限！"
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "您目前的工作階段在此情境下無效！"
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "此伺服器不支援這種多重要素驗證方式！"
+  ],
+  [
+    "Failed to verify auth token",
+    "無法驗證身分驗證權杖。"
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "此要求發生問題。請再試一次！"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "驗證器傳回的電子郵件地址不符。"
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "無法取得身分驗證權杖。"
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "只有使用中的帳戶才能初始化這種驗證方式。"
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "無法啟用驗證器。未提供註冊選項。"
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify registration options.",
+    "無法啟用驗證器。無法驗證註冊選項。"
+  ],
+  [
+    "Authenticator not fully registered.",
+    "驗證器尚未完成註冊。"
+  ],
+  [
+    "Failed to complete authentication request.",
+    "無法完成驗證要求。"
+  ],
+  [
+    "Missing authenticator user handle.",
+    "缺少驗證器的使用者識別碼。"
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "無法透過更新組織來新增密碼庫。"
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "目錄同步需要企業版伺服器。"
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "您已獲得此密碼庫的存取權。但在您可以看見其內容之前，任何一位有存取權的用戶必須登入帳戶。一旦您有完全存取權，此警告將自動消失。"
   ],
@@ -2388,8 +2892,16 @@
     "對此密碼庫的本機變更無法被同步，因為您沒有此密碼庫的寫入權限。"
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "`minMemberUpdated` 屬性的值不得減少！"
+  ],
+  [
     "This group name is not available!",
     "此團隊名稱不可用！"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "無法驗證受邀者的資訊！"
   ],
   [
     "Open",
@@ -2490,5 +3002,61 @@
   [
     "Custom",
     "自訂"
+  ],
+  [
+    "No signed public key provided!",
+    "未提供已簽署的公開金鑰！"
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "請輸入寄至 {0} 的六位數驗證碼！"
+  ],
+  [
+    "Sent:",
+    "寄送時間："
+  ],
+  [
+    "Subject:",
+    "主旨："
+  ],
+  [
+    "Email Authentication",
+    "電子郵件驗證"
+  ],
+  [
+    "Enter Verification Code",
+    "輸入驗證碼"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "請輸入六位數驗證碼！"
+  ],
+  [
+    "Redirecting you to",
+    "正在重新導向至"
+  ],
+  [
+    "Failed to open authentication window!",
+    "無法開啟驗證視窗！"
+  ],
+  [
+    "The authentication process was canceled.",
+    "已取消驗證程序。"
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "請使用驗證器應用程式掃描下方的 QR 碼，然後輸入顯示的代碼以確認！"
+  ],
+  [
+    "Secret:",
+    "密鑰："
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "請輸入驗證器應用程式中顯示的代碼以繼續！"
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP 驗證"
   ]
 ]

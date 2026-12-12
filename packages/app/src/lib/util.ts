@@ -1,3 +1,5 @@
+import { translate as $l, getDefaultLanguage } from "@padloc/locale/src/translate";
+import type { Locale } from "date-fns";
 import DOMPurify from "dompurify";
 import { html } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
@@ -21,9 +23,49 @@ export function loadScript(src: string, global?: string): Promise<any> {
     return p;
 }
 
+async function loadDateFnsLocale(lang: string): Promise<Locale | undefined> {
+    const code = lang.toLowerCase();
+    switch (/^zh-(tw|hant)(-|$)/.test(code) ? "tw" : code.split("-")[0]) {
+        case "ru":
+            return (await import("date-fns/locale/ru")).default;
+        case "de":
+            return (await import("date-fns/locale/de")).default;
+        case "es":
+            return (await import("date-fns/locale/es")).default;
+        case "fr":
+            return (await import("date-fns/locale/fr")).default;
+        case "it":
+            return (await import("date-fns/locale/it")).default;
+        case "mk":
+            return (await import("date-fns/locale/mk")).default;
+        case "pl":
+            return (await import("date-fns/locale/pl")).default;
+        case "tr":
+            return (await import("date-fns/locale/tr")).default;
+        case "tw":
+            return (await import("date-fns/locale/zh-TW")).default;
+        default:
+            return undefined;
+    }
+}
+
 export async function formatDateFromNow(date: Date | string | number, addSuffix = true) {
-    const { formatDistanceToNow } = await import(/* webpackChunkName: "date-fns" */ "date-fns");
-    return formatDistanceToNow(new Date(date), { addSuffix });
+    const [{ formatDistanceToNow }, locale] = await Promise.all([
+        import(/* webpackChunkName: "date-fns" */ "date-fns"),
+        loadDateFnsLocale(getDefaultLanguage()).catch(() => undefined),
+    ]);
+    return formatDistanceToNow(new Date(date), { addSuffix, locale });
+}
+
+export function formatTheme(theme: string) {
+    switch (theme) {
+        case "light":
+            return $l("Light");
+        case "dark":
+            return $l("Dark");
+        default:
+            return $l("Auto");
+    }
 }
 
 export function formatDate(date: Date | string | number) {

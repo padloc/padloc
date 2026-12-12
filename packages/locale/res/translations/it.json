@@ -80,6 +80,10 @@
     "Download fallito!"
   ],
   [
+    "Need to download attachment first!",
+    "Prima scarica l’allegato!"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Vuoi salvare questo file sul tuo disco? ATTENZIONE: in questo modo il file rimarrà sospeso e non protetto sul tuo hard disk!"
   ],
@@ -168,8 +172,8 @@
     "Impossibile svuotare gli appunti. Riprova."
   ],
   [
-    "More",
-    "Altro"
+    "More colors",
+    "Altri colori"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,20 @@
     "Scegli una password"
   ],
   [
+    "Enter Password",
+    "Inserisci password"
+  ],
+  [
     "Please choose a password!",
     "Si prega di scegliere una password!"
   ],
   [
     "Please repeat the password!",
     "Si prega di ripetere la password!"
+  ],
+  [
+    "Repeat Password",
+    "Ripeti password"
   ],
   [
     "Password not repeated correctly!",
@@ -326,10 +338,6 @@
   [
     "Scan QR Code",
     "Scansiona codice QR"
-  ],
-  [
-    "Enter Password",
-    "Inserisci password"
   ],
   [
     "Enter Value Here",
@@ -420,6 +428,10 @@
     "Nessun gruppo selezionato."
   ],
   [
+    "Enter Group Name",
+    "Inserisci il nome del gruppo"
+  ],
+  [
     "Duplicate",
     "Duplica"
   ],
@@ -466,6 +478,10 @@
   [
     "by {0}",
     "di {0}"
+  ],
+  [
+    "You",
+    "Tu"
   ],
   [
     "Name",
@@ -648,12 +664,32 @@
     "{0} è stato aggiunto con successo alla tua organizzazione!"
   ],
   [
+    "Member Added",
+    "Membro aggiunto"
+  ],
+  [
     "No invite selected.",
     "Nessun invito selezionato."
   ],
   [
+    "A membership confirmation request was sent to:",
+    "È stata inviata una richiesta di conferma dell’adesione a:"
+  ],
+  [
+    "An invite was sent to:",
+    "È stato inviato un invito a:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Avranno anche bisogno del seguente codice di conferma, che si dovrebbe comunicare loro separatamente:"
+  ],
+  [
+    "Confirm",
+    "Conferma"
+  ],
+  [
+    "Add Member",
+    "Aggiungi membro"
   ],
   [
     "Resend",
@@ -674,6 +710,10 @@
   [
     "Field",
     "Campo"
+  ],
+  [
+    "Attachment",
+    "Allegato"
   ],
   [
     "More Options",
@@ -766,6 +806,14 @@
   [
     "File uploaded successfully!",
     "File caricato con successo!"
+  ],
+  [
+    "Upload Complete",
+    "Caricamento completato"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Codice non valido! Riprova."
   ],
   [
     "New Item",
@@ -932,6 +980,10 @@
     "Non hai ripetuto correttamente la password principale. Riprova!"
   ],
   [
+    "Incorrect Master Password",
+    "Password principale errata"
+  ],
+  [
     "Server error.",
     "Errore Server."
   ],
@@ -954,6 +1006,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Non hai ancora un account Padloc 4 ma abbiamo trovato un account da una versione precedente. Vuoi migrare il tuo account su Padloc 4 adesso?"
+  ],
+  [
+    "Account Migration",
+    "Migrazione dell’account"
   ],
   [
     "Migrate",
@@ -992,16 +1048,56 @@
     "Portale di amministrazione"
   ],
   [
+    "Hi there!",
+    "Ciao!"
+  ],
+  [
     "has invited you to join their organization",
     "ti ha invitato ad unirti alla loro organizzazione"
+  ],
+  [
+    "Before you can accept, we'll need to create an account for you. This will only take a few moments.",
+    "Prima che tu possa accettare, dobbiamo creare un account per te. Ci vorranno solo pochi istanti."
+  ],
+  [
+    "Before you can accept, you'll need to log in.",
+    "Per accettare, devi prima accedere."
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you've entered {1}.",
+    "Attenzione: questo invito è destinato a {0}, ma hai inserito {1}."
+  ],
+  [
+    "Switch to {0}",
+    "Passa a {0}"
   ],
   [
     "Welcome! Please enter your email address to continue.",
     "Benvenuto! Inserisci il tuo indirizzo email per continuare."
   ],
   [
+    "Hi there,",
+    "Ciao,"
+  ],
+  [
+    "Stranger",
+    "ospite"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Configuriamo il tuo nuovo account {0}! (Ci vorranno solo pochi istanti.)"
+  ],
+  [
     "Your Name (Optional)",
     "Il tuo Nome (Opzionale)"
+  ],
+  [
+    "I have read and agree to the",
+    "Ho letto e accetto i"
+  ],
+  [
+    "Terms of Service",
+    "Termini di servizio"
   ],
   [
     "Create Account",
@@ -1184,8 +1280,16 @@
     "Per sincronizzare questo archivio è necessaria una versione più recente di {0} . Aggiorna ora all'ultima versione!"
   ],
   [
+    "Update Required",
+    "Aggiornamento Richiesto"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Questo archivio non può essere sincronizzato perché non è più possibile accedervi."
+  ],
+  [
+    "Sync Failed",
+    "Sincronizzazione non riuscita"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1220,6 +1324,10 @@
     "Nuova Organizzazione"
   ],
   [
+    "More",
+    "Altro"
+  ],
+  [
     "Security Report",
     "Report Sicurezza"
   ],
@@ -1232,8 +1340,20 @@
     "Blocca Applicazione"
   ],
   [
+    "Lock",
+    "Blocca"
+  ],
+  [
     "Theme:",
     "Tema:"
+  ],
+  [
+    "Theme",
+    "Tema"
+  ],
+  [
+    "Sync",
+    "Sincronizza"
   ],
   [
     "Last Sync:",
@@ -1272,8 +1392,20 @@
     "Creati {0} inviti con successo!"
   ],
   [
+    "New Member",
+    "Nuovo membro"
+  ],
+  [
+    "New Group",
+    "Nuovo gruppo"
+  ],
+  [
     "This org is frozen",
     "Questa organizzazione è congelata"
+  ],
+  [
+    "Review Billing",
+    "Controlla fatturazione"
   ],
   [
     "Show All",
@@ -1340,10 +1472,6 @@
     "Vuoi ruotare queste chiavi crittografiche delle organizzazioni? Tutte le appartenenze dell'organizzazione dovranno essere riconfermate ma nessun dato verrà perso."
   ],
   [
-    "Confirm",
-    "Conferma"
-  ],
-  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
     "Le chiavi crittografiche delle organizzazioni sono state ruotate con successo e sono state inviate richieste di conferma di appartenenza per tutti i membri."
   ],
@@ -1396,8 +1524,8 @@
     "Le organizzazioni ti consentono di condividere in modo sicuro password, documenti e altri dati all'interno della tua famiglia, del tuo team o di qualsiasi altro tipo di gruppo!"
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "Scansione del codice QR non riuscita. Errore: "
+    "Failed to scan QR code. Error: {0}",
+    "Impossibile scansionare il codice QR. Errore: {0}"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
@@ -1460,6 +1588,26 @@
     "Recupera Account"
   ],
   [
+    "Padloc Error Report",
+    "Segnalazione errori di Padloc"
+  ],
+  [
+    "----- enter your comment above -----",
+    "----- inserisci il tuo commento qui sopra -----"
+  ],
+  [
+    "IMPORTANT: Please verify that the message below does not contain any sensitive data before sending this email!",
+    "IMPORTANTE: prima di inviare questa email, verifica che il messaggio qui sotto non contenga dati sensibili!"
+  ],
+  [
+    "The following errors occurred:",
+    "Si sono verificati i seguenti errori:"
+  ],
+  [
+    "Device Info:",
+    "Informazioni sul dispositivo:"
+  ],
+  [
     "Report Errors",
     "Segnala Errori"
   ],
@@ -1470,6 +1618,10 @@
   [
     "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
     "Padloc ha registrato {0} errori durante l'utilizzo dell'app. Questi errori possono non avere alcun impatto sulla funzionalità e spesso possono essere ignorati, ma segnalarli può aiutarci a diagnosticare i problemi, identificare possibili modalità di guasto e in generale migliorare la stabilità dell'app."
+  ],
+  [
+    "Report",
+    "Segnala"
   ],
   [
     "All Security Reports have been disabled.",
@@ -1556,6 +1708,10 @@
     "Sei sicuro di voler eliminare questo account? Tutti gli archivi associati e i dati al loro interno andranno persi e tutte le sottoscrizioni attive verranno cancellate immediatamente. Questa azione non può essere annullata!"
   ],
   [
+    "WARNING:",
+    "ATTENZIONE:"
+  ],
+  [
     "The following organizations are owned by you and will be deleted along with your account:",
     "Le seguenti organizzazioni sono di tua proprietà e verranno eliminate insieme al tuo account:"
   ],
@@ -1584,8 +1740,16 @@
     "Display"
   ],
   [
-    "Theme",
-    "Tema"
+    "Auto",
+    "Automatico"
+  ],
+  [
+    "Light",
+    "Chiaro"
+  ],
+  [
+    "Dark",
+    "Scuro"
   ],
   [
     "Favicons",
@@ -1676,8 +1840,28 @@
     "Disabilita Riconoscimento Biometrico"
   ],
   [
+    "Hardware Key",
+    "Chiave hardware"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan ecc."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy ecc."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Che tipo di metodo di autenticazione a più fattori vuoi aggiungere?"
+  ],
+  [
+    "Add MFA Method",
+    "Aggiungi Metodo MFA"
   ],
   [
     "Failed to add authenticator",
@@ -1732,6 +1916,10 @@
     "Sei sicuro di voler revocare il riconoscimento biometrico per il dispositivo \"{0}\"?"
   ],
   [
+    "Unknown Device",
+    "Dispositivo sconosciuto"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Revoca Riconoscimento Biometrico"
   ],
@@ -1748,16 +1936,16 @@
     "revocata"
   ],
   [
+    "Last Used: {0}",
+    "Ultimo utilizzo: {0}"
+  ],
+  [
     "never",
     "mai"
   ],
   [
     "Test",
     "Test"
-  ],
-  [
-    "Add MFA Method",
-    "Aggiungi Metodo MFA"
   ],
   [
     "Active Sessions",
@@ -1780,12 +1968,16 @@
     "Paese Sconosciuto"
   ],
   [
-    "Unknown Device",
-    "Dispositivo sconosciuto"
-  ],
-  [
     "Current Session",
     "Sessione corrente"
+  ],
+  [
+    "Last Active: {0}",
+    "Ultima attività: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Ultima posizione nota: {0}"
   ],
   [
     "Trusted Devices",
@@ -1800,16 +1992,36 @@
     "Dispositivo Corrente"
   ],
   [
+    "Last Login: {0}",
+    "Ultimo accesso: {0}"
+  ],
+  [
     "You don't have any trusted devices yet.",
     "Non hai ancora dispositivi sicuri."
+  ],
+  [
+    "Supported on this device.",
+    "Supportato su questo dispositivo."
   ],
   [
     "Supported",
     "Supportato"
   ],
   [
+    "Not supported on this device.",
+    "Non supportato su questo dispositivo."
+  ],
+  [
     "Not Supported",
     "Non supportato"
+  ],
+  [
+    "Enable",
+    "Attiva"
+  ],
+  [
+    "Enabled",
+    "Attivato"
   ],
   [
     "Weak Passwords",
@@ -1920,6 +2132,10 @@
     "Esporta..."
   ],
   [
+    "Add Tag...",
+    "Aggiungi tag…"
+  ],
+  [
     "Type tag name...",
     "Inserisci nome etichetta..."
   ],
@@ -1932,12 +2148,28 @@
     "Codice non valido"
   ],
   [
+    "Before you can accept, you'll need to unlock the app.",
+    "Per accettare, devi prima sbloccare l’app."
+  ],
+  [
+    "Warning: This invite is meant for {0}, but you're logged in as {1}.",
+    "Attenzione: questo invito è destinato a {0}, ma hai effettuato l’accesso come {1}."
+  ],
+  [
+    "To accept the invite, first log out of the current account.",
+    "Per accettare l’invito, esci prima dall’account attuale."
+  ],
+  [
     "Welcome back! Please enter your master password to unlock the app.",
     "Bentornato! Inserisci la tua password principale per sbloccare l'applicazione."
   ],
   [
     "Logged In As",
     "Autenticato come"
+  ],
+  [
+    "Forgot Password",
+    "Password dimenticata?"
   ],
   [
     "Unlock",
@@ -2036,6 +2268,10 @@
     "Nessun archivio selezionato."
   ],
   [
+    "Enter Vault Name",
+    "Inserisci il nome dell’archivio"
+  ],
+  [
     "No Groups have been given access to this vault yet.",
     "Nessun gruppo ha accesso a questo archivio ancora."
   ],
@@ -2112,8 +2348,28 @@
     "CVC"
   ],
   [
+    "Encrypted Container",
+    "Contenitore cifrato"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Impossibile analizzare il file .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Nessuna riga trovata nel file .csv."
+  ],
+  [
     "Notes",
     "Note"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "Impossibile analizzare il file .1pux."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Impossibile analizzare il file .json di Bitwarden."
   ],
   [
     "Other Username",
@@ -2218,10 +2474,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Alcuni dati associati al tuo account sono stati salvati con una versione più recente e non possono essere decodificati. Installa l'ultima versione!"
-  ],
-  [
-    "Update Required",
-    "Aggiornamento Richiesto"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2372,6 +2624,258 @@
     "Parametri"
   ],
   [
+    "Account is not a member.",
+    "L’account non è un membro."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Impossibile verificare la chiave pubblica di {0}."
+  ],
+  [
+    "Failed to send email to {0}",
+    "Impossibile inviare l’email a {0}."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Si è verificato un errore durante l’elaborazione della tua richiesta. Il nostro team è stato avvisato e risolverà il problema il prima possibile!"
+  ],
+  [
+    "The request was rejected because its timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "La richiesta è stata rifiutata perché la data e l’ora indicate sono troppo remote. Controlla che l’orologio locale sia impostato correttamente e riprova!"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Impossibile attivare il metodo di autenticazione. Codice di attivazione errato!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Codice di verifica errato."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Impossibile attivare il metodo di autenticazione. Firma non valida!"
+  ],
+  [
+    "Invalid signature.",
+    "Firma non valida."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Richiesta di autenticazione rifiutata. Attendi il prossimo intervallo di tempo."
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "La modifica degli indirizzi email degli utenti non è attualmente supportata."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Impossibile verificare la firma della richiesta."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Impossibile completare la registrazione del metodo di autenticazione."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Non esiste un metodo di autenticazione con questo ID."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Nessun metodo di autenticazione appropriato trovato."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Impossibile completare la richiesta di autenticazione."
+  ],
+  [
+    "You have exceeded your allowed number of tries!",
+    "Hai superato il numero di tentativi consentiti!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Impossibile avviare la richiesta di autenticazione."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Il tipo di richiesta di autenticazione non corrisponde al tipo di metodo di autenticazione."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Nessun dispositivo attendibile trovato con questo ID."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Questa funzione è disponibile solo per gli amministratori del servizio."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Non esiste un account con questa email."
+  ],
+  [
+    "No SRP session with the given ID found!",
+    "Nessuna sessione SRP trovata con l’ID indicato."
+  ],
+  [
+    "This account already exists!",
+    "Questo account esiste già."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Non hai il permesso di modificare il tuo indirizzo email."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Esiste già un account con questo indirizzo email."
+  ],
+  [
+    "There is no account with this email address!",
+    "Non esiste un account con questo indirizzo email."
+  ],
+  [
+    "Please provide an organization name!",
+    "Inserisci il nome dell’organizzazione!"
+  ],
+  [
+    "You're not allowed to create an organization right now.",
+    "Al momento non hai il permesso di creare un’organizzazione."
+  ],
+  [
+    "Could not find provisioning for this organization!",
+    "Configurazione di provisioning non trovata per questa organizzazione."
+  ],
+  [
+    "Only admins can make changes to organizations!",
+    "Solo gli amministratori possono modificare le organizzazioni."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Il valore di `minMemberUpdated` deve essere maggiore o uguale al precedente."
+  ],
+  [
+    "Only organization owners can add or remove members, change roles or create invites!",
+    "Solo i proprietari dell’organizzazione possono aggiungere o rimuovere membri, cambiare ruoli o creare inviti."
+  ],
+  [
+    "You have reached the maximum number of members for this organization!",
+    "Hai raggiunto il numero massimo di membri per questa organizzazione."
+  ],
+  [
+    "You have reached the maximum number of groups for this organization!",
+    "Hai raggiunto il numero massimo di gruppi per questa organizzazione."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its organization.",
+    "Impossibile sincronizzare questo archivio perché il tuo accesso alla relativa organizzazione è sospeso."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Configurazione di provisioning non trovata per questo archivio."
+  ],
+  [
+    "You can not make any updates to a vault while its organization is in \"frozen\" state!",
+    "Non puoi modificare un archivio finché la relativa organizzazione è congelata."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Non puoi modificare il tuo archivio finché il tuo account è congelato."
+  ],
+  [
+    "Shared vaults have to be attached to an organization.",
+    "Gli archivi condivisi devono essere associati a un’organizzazione."
+  ],
+  [
+    "You have reached the maximum number of vaults for this organization!",
+    "Hai raggiunto il numero massimo di archivi per questa organizzazione."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Solo il destinatario può accettare l’invito."
+  ],
+  [
+    "You have reached the file storage limit for this org!",
+    "Hai raggiunto il limite di spazio per i file di questa organizzazione."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Hai raggiunto il limite di spazio per i file di questo account."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Questa istanza di Padloc non supporta questa funzione."
+  ],
+  [
+    "No legacy account found.",
+    "Nessun account precedente trovato."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Nessun metodo di autenticazione adatto trovato."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Non hai i permessi necessari per eseguire questa azione."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Non hai i permessi necessari per usare questa funzione."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "La sessione attuale non è valida in questo contesto."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Questo server non supporta questo tipo di autenticazione a più fattori."
+  ],
+  [
+    "Failed to verify auth token",
+    "Impossibile verificare il token di autenticazione."
+  ],
+  [
+    "There was something wrong with this request. Please try again!",
+    "Si è verificato un problema con questa richiesta. Riprova!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "L’email restituita dal metodo di autenticazione non corrisponde."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Impossibile recuperare il token di autenticazione."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Questo tipo di autenticazione può essere inizializzato solo per gli account attivi."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Impossibile attivare il metodo di autenticazione. Mancano le opzioni di registrazione."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify registration options.",
+    "Impossibile attivare il metodo di autenticazione. Verifica delle opzioni di registrazione non riuscita."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Registrazione del metodo di autenticazione incompleta."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Impossibile completare la richiesta di autenticazione."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Manca l’identificativo utente del metodo di autenticazione."
+  ],
+  [
+    "Cannot add vaults through an organization update.",
+    "Non puoi aggiungere archivi aggiornando un’organizzazione."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "La sincronizzazione delle directory richiede il server Enterprise."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Ti è stato concesso l’accesso a questo archivio, ma per poterne vedere il contenuto devi attendere che un’altra persona con accesso all’archivio acceda al proprio account. Questo avviso scomparirà automaticamente quando avrai accesso completo."
   ],
@@ -2388,8 +2892,16 @@
     "Sincronizzazione delle modifiche locali non riuscita perché non si dispone delle autorizzazioni di scrittura per questo archivio."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "Il valore di `minMemberUpdated` non può diminuire."
+  ],
+  [
     "This group name is not available!",
     "Questo nome gruppo non è disponibile!"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Impossibile verificare i dati della persona invitata."
   ],
   [
     "Open",
@@ -2490,5 +3002,61 @@
   [
     "Custom",
     "Personalizzato"
+  ],
+  [
+    "No signed public key provided!",
+    "Nessuna chiave pubblica firmata fornita."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Inserisci il codice di verifica a sei cifre inviato a {0}!"
+  ],
+  [
+    "Sent:",
+    "Inviato:"
+  ],
+  [
+    "Subject:",
+    "Oggetto:"
+  ],
+  [
+    "Email Authentication",
+    "Autenticazione tramite email"
+  ],
+  [
+    "Enter Verification Code",
+    "Inserisci il codice di verifica"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Inserisci il codice di verifica a sei cifre!"
+  ],
+  [
+    "Redirecting you to",
+    "Reindirizzamento a"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Impossibile aprire la finestra di autenticazione."
+  ],
+  [
+    "The authentication process was canceled.",
+    "L’autenticazione è stata annullata."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Scansiona il seguente codice QR con l’app di autenticazione, poi inserisci il codice visualizzato per confermare!"
+  ],
+  [
+    "Secret:",
+    "Segreto:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Per continuare, inserisci il codice visualizzato nell’app di autenticazione!"
+  ],
+  [
+    "TOTP Authentication",
+    "Autenticazione TOTP"
   ]
 ]
