@@ -1,4 +1,4 @@
-const loadLanguagePromises = new Map<string, Promise<void>>();
+const loadLanguagePromises = new Map<string, Promise<string>>();
 const languages = new Map<string, Map<string, string>>();
 let defaultLanguage = "en";
 
@@ -11,10 +11,16 @@ export function getDefaultLanguage() {
 }
 
 export async function loadLanguage(lang: string, setDefault = true): Promise<void> {
-    lang = lang.toLowerCase();
+    const resolved = await loadCatalog(/^zh-(tw|hant)(-|$)/i.test(lang) ? "tw" : lang.toLowerCase());
+    if (setDefault) {
+        defaultLanguage = resolved;
+    }
+}
 
-    if (loadLanguagePromises.has(lang)) {
-        return loadLanguagePromises.get(lang);
+function loadCatalog(lang: string): Promise<string> {
+    const cached = loadLanguagePromises.get(lang);
+    if (cached) {
+        return cached;
     }
 
     const promise = (async () => {
@@ -23,13 +29,11 @@ export async function loadLanguage(lang: string, setDefault = true): Promise<voi
 
             languages.set(lang, new Map<string, string>(items));
 
-            if (setDefault) {
-                defaultLanguage = lang;
-            }
+            return lang;
         } catch (e) {
             const dashIndex = lang.lastIndexOf("-");
             if (dashIndex !== -1) {
-                return loadLanguage(lang.substring(0, dashIndex));
+                return loadCatalog(lang.substring(0, dashIndex));
             } else {
                 throw e;
             }

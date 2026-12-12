@@ -550,8 +550,7 @@ export class App {
         Object.assign(this.state.device, rest);
 
         try {
-            const locale = this.state.device.locale;
-            await loadLanguage(/^zh-(tw|hant)(-|$)/i.test(locale) ? "tw" : locale);
+            await loadLanguage(this.state.device.locale);
         } catch (e) {
             // Failed to load language, so we'll fallback to default (English)
         }

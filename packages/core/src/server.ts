@@ -2295,7 +2295,7 @@ export class Server {
             context.device = req.device;
             context.location = req.location;
             try {
-                await loadLanguage((context.device && context.device.locale) || "en");
+                await loadLanguage((context.device && context.device.locale) || "en", false);
             } catch (e) {}
 
             const controller = this.makeController(context);
