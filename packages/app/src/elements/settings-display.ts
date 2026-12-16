@@ -45,25 +45,30 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                     <pl-button class="transparent slim back-button" @click=${() => router.go("settings")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
-                    <pl-icon icon="display" class="left-margined vertically-padded wide-only"></pl-icon>
-                    <div class="padded stretch ellipsis">${$l("Display")}</div>
+                    <div
+                        class="header-title settings-title half-margined stretch horizontal spacing center-aligning layout"
+                    >
+                        <pl-icon icon="display" class="wide-only"></pl-icon>
+                        <div class="stretch ellipsis">${$l("Display")}</div>
+                    </div>
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="double-margined box">
-                        <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Theme")}</h2>
+                    <section class="double-margined">
+                        <h2 class="padded uppercase semibold section-title">${$l("Theme")}</h2>
+                        <div class="box">
+                            <pl-select
+                                class="transparent"
+                                .options=${[{ value: "auto" }, { value: "light" }, { value: "dark" }]}
+                                id="themeSelect"
+                                .value=${this.state.settings.theme as any}
+                            ></pl-select>
+                        </div>
+                    </section>
 
-                        <pl-select
-                            class="transparent"
-                            .options=${[{ value: "auto" }, { value: "light" }, { value: "dark" }]}
-                            id="themeSelect"
-                            .value=${this.state.settings.theme as any}
-                        ></pl-select>
-                    </div>
-
-                    <div class="double-margined box">
-                        <h2 class="padded bg-dark border-bottom semibold horizontal center-aligning layout">
-                            <div class="uppercase stretch">${$l("Favicons")}</div>
+                    <section class="double-margined">
+                        <h2 class="padded semibold horizontal center-aligning layout">
+                            <div class="uppercase stretch section-title">${$l("Favicons")}</div>
                             <pl-icon icon="info-round" class="subtle"></pl-icon>
                             <pl-popover trigger="hover" class="small double-padded regular" style="max-width: 20em">
                                 ${$l(
@@ -72,22 +77,23 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                                 )}
                             </pl-popover>
                         </h2>
-
-                        <div>
-                            <pl-toggle-button
-                                class="transparent"
-                                id="faviconsButton"
-                                .active=${this.state.settings.favicons}
-                                .label=${$l("Enable Favicons")}
-                                reverse
-                            >
-                            </pl-toggle-button>
+                        <div class="box">
+                            <div>
+                                <pl-toggle-button
+                                    class="transparent"
+                                    id="faviconsButton"
+                                    .active=${this.state.settings.favicons}
+                                    .label=${$l("Enable Favicons")}
+                                    reverse
+                                >
+                                </pl-toggle-button>
+                            </div>
                         </div>
-                    </div>
+                    </section>
 
-                    <div class="double-margined box">
-                        <h2 class="padded bg-dark border-bottom semibold horizontal center-aligning layout">
-                            <div class="uppercase stretch">${$l("Masked Fields")}</div>
+                    <section class="double-margined">
+                        <h2 class="padded semibold horizontal center-aligning layout">
+                            <div class="uppercase stretch section-title">${$l("Masked Fields")}</div>
                             <pl-icon icon="info-round" class="subtle"></pl-icon>
                             <pl-popover trigger="hover" class="small double-padded regular" style="max-width: 20em">
                                 ${$l(
@@ -95,18 +101,19 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                                 )}
                             </pl-popover>
                         </h2>
-
-                        <div>
-                            <pl-toggle-button
-                                class="transparent"
-                                id="unmaskFieldsOnHoverButton"
-                                .active=${this.state.settings.unmaskFieldsOnHover}
-                                .label=${$l("Reveal On Hover")}
-                                reverse
-                            >
-                            </pl-toggle-button>
+                        <div class="box">
+                            <div>
+                                <pl-toggle-button
+                                    class="transparent"
+                                    id="unmaskFieldsOnHoverButton"
+                                    .active=${this.state.settings.unmaskFieldsOnHover}
+                                    .label=${$l("Reveal On Hover")}
+                                    reverse
+                                >
+                                </pl-toggle-button>
+                            </div>
                         </div>
-                    </div>
+                    </section>
                 </pl-scroller>
             </div>
         `;

@@ -4,7 +4,7 @@ import "./popover";
 import "./list";
 import "./button";
 import "./scroller";
-import { html, LitElement, TemplateResult } from "lit";
+import { css, html, LitElement, TemplateResult } from "lit";
 import { StateMixin } from "../mixins/state";
 import {
     authenticate,
@@ -68,6 +68,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
             !askForExisting ||
             (await prompt($l("Please enter your current password!"), {
                 title: $l("Change Master Password"),
+                headerIcon: "key",
                 label: $l("Enter Current Password"),
                 type: "password",
                 validate: async (pwd) => {
@@ -87,6 +88,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
 
         const newPassword = await prompt($l("Now choose a new master password!"), {
             title: $l("Change Master Password"),
+            headerIcon: "key",
             label: $l("Enter New Password"),
             type: "password",
             validate: async (val: string) => {
@@ -125,6 +127,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
 
         const confirmed = await prompt($l("Please confirm your new password!"), {
             title: $l("Change Master Password"),
+            headerIcon: "key",
             label: $l("Repeat New Password"),
             type: "password",
             validate: async (pwd) => {
@@ -232,6 +235,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
             choices.map((c) => c.label),
             {
                 title: "New MFA-Method",
+                cancelIndex: choices.length - 1,
                 icon: "key",
             }
         );
@@ -355,7 +359,14 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         await app.fetchAuthInfo();
     }
 
-    static styles = [shared];
+    static styles = [
+        shared,
+        css`
+            .wrapper > .box:not(:last-child) {
+                margin-bottom: calc(2 * var(--spacing));
+            }
+        `,
+    ];
 
     private _renderMFA() {
         if (app.getAccountFeatures().manageAuthenticators.hidden) {
@@ -364,8 +375,8 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
 
         const authenticators = this._getLoginAuthenticators();
         return html`
+            <h2 class="padded uppercase semibold section-title">${$l("Multi-Factor Authentication")}</h2>
             <div class="box">
-                <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Multi-Factor Authentication")}</h2>
                 <pl-list>
                     ${authenticators.map(
                         (a, i) => html`
@@ -405,14 +416,14 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                 <pl-popover hide-on-click>
                                     <pl-list>
                                         <div
-                                            class="small double-padded horizontal spacing center-aligning layout list-item hover click"
+                                            class="small popover-padded horizontal spacing center-aligning layout list-item hover click"
                                             @click=${() => this._testMFAuthenticator(a)}
                                         >
                                             <pl-icon icon="test"></pl-icon>
                                             <div class="ellipsis">${$l("Test")}</div>
                                         </div>
                                         <div
-                                            class="small double-padded horizontal spacing center-aligning layout list-item hover click"
+                                            class="small popover-padded horizontal spacing center-aligning layout list-item hover click"
                                             @click=${() => this._deleteAuthenticator(a)}
                                         >
                                             <pl-icon icon="delete"></pl-icon>
@@ -445,7 +456,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                         `
                     )}
                 </pl-list>
-                <div class="list-item">
+                <div class=${authenticators.length ? "list-item" : ""}>
                     <pl-button id="addMFAButton" class="transparent" @click=${this._addAuthenticator}>
                         <pl-icon icon="add" class="right-margined"></pl-icon>
                         <div>${$l("Add MFA Method")}</div>
@@ -462,19 +473,19 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         const { sessions } = app.authInfo;
         sessions.sort((a, b) => Number(b.lastUsed) - Number(a.lastUsed));
         return html`
+            <h2 class="padded center-aligning horizontal layout">
+                <div class="uppercase semibold section-title">${$l("Active Sessions")}</div>
+                <div class="stretch"></div>
+                <pl-button class="subtle skinny transparent">
+                    <pl-icon icon="info-round"></pl-icon>
+                </pl-button>
+                <pl-popover class="small double-padded max-width-20em">
+                    ${$l(
+                        "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it."
+                    )}
+                </pl-popover>
+            </h2>
             <div class="box">
-                <h2 class="padded bg-dark border-bottom center-aligning horizontal layout">
-                    <div class="uppercase semibold">${$l("Active Sessions")}</div>
-                    <div class="stretch"></div>
-                    <pl-button class="subtle skinny transparent">
-                        <pl-icon icon="info-round"></pl-icon>
-                    </pl-button>
-                    <pl-popover class="small double-padded max-width-20em">
-                        ${$l(
-                            "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it."
-                        )}
-                    </pl-popover>
-                </h2>
                 <pl-list>
                     ${sessions.map((session) => {
                         const lastKnownLocation = !session.lastLocation
@@ -530,19 +541,19 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         }
         const { trustedDevices, sessions } = app.authInfo;
         return html`
+            <h2 class="padded center-aligning horizontal layout">
+                <div class="uppercase semibold section-title">${$l("Trusted Devices")}</div>
+                <div class="stretch"></div>
+                <pl-button class="subtle skinny transparent">
+                    <pl-icon icon="info-round"></pl-icon>
+                </pl-button>
+                <pl-popover class="small double-padded max-width-20em">
+                    ${$l(
+                        "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them."
+                    )}
+                </pl-popover>
+            </h2>
             <div class="box">
-                <h2 class="padded bg-dark border-bottom center-aligning horizontal layout">
-                    <div class="uppercase semibold">${$l("Trusted Devices")}</div>
-                    <div class="stretch"></div>
-                    <pl-button class="subtle skinny transparent">
-                        <pl-icon icon="info-round"></pl-icon>
-                    </pl-button>
-                    <pl-popover class="small double-padded max-width-20em">
-                        ${$l(
-                            "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them."
-                        )}
-                    </pl-popover>
-                </h2>
                 ${trustedDevices.length
                     ? html`
                           <pl-list>
@@ -690,9 +701,8 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         const currentDevice = app.state.device;
         const currentAuthenticator = authenticators.find((a) => a.device?.id === currentDevice.id);
         return html`
+            <h2 class="padded uppercase semibold section-title">${$l("Biometric Unlock")}</h2>
             <div class="box">
-                <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Biometric Unlock")}</h2>
-
                 <pl-list>
                     ${until(this._renderBiometricUnlockCurrentDevice(currentDevice, currentAuthenticator), "")}
                     ${keyStoreEntries.map((entry) => {
@@ -745,9 +755,8 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
 
     private _renderSecurityReport() {
         return html`
+            <h2 class="padded uppercase semibold section-title">${$l("Security Report")}</h2>
             <div class="box">
-                <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Security Report")}</h2>
-
                 <div>
                     <pl-toggle-button
                         class="transparent"
@@ -809,9 +818,8 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
 
     private _renderEmailNotifications() {
         return html`
+            <h2 class="padded uppercase semibold section-title">${$l("Email Notifications")}</h2>
             <div class="box">
-                <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Email Notifications")}</h2>
-
                 <div>
                     <pl-toggle-button
                         class="transparent"
@@ -850,23 +858,25 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                     <pl-button class="transparent slim back-button" @click=${() => router.go("settings")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
-                    <pl-icon icon="lock" class="left-margined vertically-padded wide-only"></pl-icon>
-                    <div class="padded stretch ellipsis">${$l("Security")}</div>
+                    <div
+                        class="header-title settings-title half-margined stretch horizontal spacing center-aligning layout"
+                    >
+                        <pl-icon icon="lock" class="wide-only"></pl-icon>
+                        <div class="stretch ellipsis">${$l("Security")}</div>
+                    </div>
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="wrapper double-padded double-spacing vertical layout">
+                    <div class="wrapper double-padded vertical layout">
+                        <h2 class="padded uppercase semibold section-title">${$l("Master Password")}</h2>
                         <div class="box">
-                            <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Master Password")}</h2>
-
                             <pl-button class="transparent" @click=${() => this._changePassword()}>
                                 ${$l("Change Master Password")}
                             </pl-button>
                         </div>
 
+                        <h2 class="padded uppercase semibold section-title">${$l("Auto Lock")}</h2>
                         <div class="box">
-                            <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Auto Lock")}</h2>
-
                             <div>
                                 <pl-toggle-button
                                     class="transparent"

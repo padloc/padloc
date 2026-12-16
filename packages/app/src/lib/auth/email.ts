@@ -33,6 +33,7 @@ export class EmailAuthClient implements AuthClient {
 
         const code = await promptDialog.show({
             title: $l("Email Authentication"),
+            headerIcon: "mail",
             placeholder: $l("Enter Verification Code"),
             confirmLabel: $l("Submit"),
             type: "number",

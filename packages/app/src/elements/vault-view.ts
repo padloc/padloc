@@ -300,7 +300,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
 
                     <pl-popover hide-on-click hide-on-leave>
                         <div
-                            class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                            class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                             @click=${this._removeVault}
                         >
                             <pl-icon icon="delete"></pl-icon>
@@ -310,9 +310,9 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <section class="double-margined box" ?hidden=${!org.groups.length}>
-                        <h2 class="center-aligning horizontal layout bg-dark border-bottom">
-                            <div class="padded uppercase stretch semibold">${$l("Groups")}</div>
+                    <section class="double-margined" ?hidden=${!org.groups.length}>
+                        <h2 class="center-aligning horizontal layout">
+                            <div class="padded uppercase stretch semibold section-title">${$l("Groups")}</div>
 
                             <pl-button class="skinny half-margined transparent">
                                 <pl-icon icon="add"></pl-icon>
@@ -325,7 +325,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                                               ${this._availableGroups.map(
                                                   (group) => html`
                                                       <div
-                                                          class="padded center-aligning horizontal layout list-item hover click"
+                                                          class="popover-padded center-aligning horizontal layout list-item hover click"
                                                           @click=${() => this._addGroup(group)}
                                                       >
                                                           <pl-group-item
@@ -344,48 +344,49 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                                       `}
                             </pl-popover>
                         </h2>
-
-                        <pl-list>
-                            ${this._groups.length
-                                ? this._groups.map((g) => {
-                                      const group = org.groups.find((group) => group.name === g.name);
-                                      if (!group) {
-                                          return;
-                                      }
-                                      return html`
-                                          <div class="padded list-item horizontal center-aligning layout">
-                                              <pl-group-item .group=${group} class="stretch"></pl-group-item>
-                                              <pl-button
-                                                  class="small slim transparent reveal-on-parent-hover"
-                                                  @click=${() => this._removeGroup(g)}
-                                                  title=${$l("Remove Group")}
-                                              >
-                                                  <pl-icon icon="cancel"></pl-icon>
-                                              </pl-button>
-                                              <pl-button
-                                                  .toggled=${!g.readonly}
-                                                  @click=${() => {
-                                                      g.readonly = !g.readonly;
-                                                      this.requestUpdate();
-                                                  }}
-                                                  class="small slim transparent disable-toggle-styling"
-                                                  title=${$l("Allow Editing")}
-                                              >
-                                                  <pl-icon class="right-margined" icon="edit"></pl-icon>
-                                                  <pl-toggle class="small"></pl-toggle>
-                                              </pl-button>
-                                          </div>
-                                      `;
-                                  })
-                                : html`<div class="double-padded small subtle">
-                                      ${$l("No Groups have been given access to this vault yet.")}
-                                  </div>`}
-                        </pl-list>
+                        <div class="box">
+                            <pl-list>
+                                ${this._groups.length
+                                    ? this._groups.map((g) => {
+                                          const group = org.groups.find((group) => group.name === g.name);
+                                          if (!group) {
+                                              return;
+                                          }
+                                          return html`
+                                              <div class="padded list-item horizontal center-aligning layout">
+                                                  <pl-group-item .group=${group} class="stretch"></pl-group-item>
+                                                  <pl-button
+                                                      class="small slim transparent reveal-on-parent-hover"
+                                                      @click=${() => this._removeGroup(g)}
+                                                      title=${$l("Remove Group")}
+                                                  >
+                                                      <pl-icon icon="cancel"></pl-icon>
+                                                  </pl-button>
+                                                  <pl-button
+                                                      .toggled=${!g.readonly}
+                                                      @click=${() => {
+                                                          g.readonly = !g.readonly;
+                                                          this.requestUpdate();
+                                                      }}
+                                                      class="small slim transparent disable-toggle-styling"
+                                                      title=${$l("Allow Editing")}
+                                                  >
+                                                      <pl-icon class="right-margined" icon="edit"></pl-icon>
+                                                      <pl-toggle class="small"></pl-toggle>
+                                                  </pl-button>
+                                              </div>
+                                          `;
+                                      })
+                                    : html`<div class="double-padded small subtle">
+                                          ${$l("No Groups have been given access to this vault yet.")}
+                                      </div>`}
+                            </pl-list>
+                        </div>
                     </section>
 
-                    <section class="double-margined box">
-                        <h2 class="center-aligning horizontal layout bg-dark border-bottom">
-                            <div class="padded uppercase stretch semibold">${$l("Members")}</div>
+                    <section class="double-margined">
+                        <h2 class="center-aligning horizontal layout">
+                            <div class="padded uppercase stretch semibold section-title">${$l("Members")}</div>
                             <pl-button class="skinny half-margined transparent">
                                 <pl-icon icon="add"></pl-icon>
                             </pl-button>
@@ -397,7 +398,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                                               ${this._availableMembers.map(
                                                   (member) => html`
                                                       <div
-                                                          class="padded center-aligning horizontal layout list-item hover click"
+                                                          class="popover-padded center-aligning horizontal layout list-item hover click"
                                                           @click=${() => this._addMember(member)}
                                                       >
                                                           <pl-member-item
@@ -417,48 +418,49 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                                       `}
                             </pl-popover>
                         </h2>
+                        <div class="box">
+                            <pl-list>
+                                ${this._members.length
+                                    ? this._members.map((m) => {
+                                          const member = org.getMember(m);
+                                          if (!member) {
+                                              return;
+                                          }
+                                          return html`
+                                              <div class="padded center-aligning horizontal layout list-item">
+                                                  <pl-member-item
+                                                      .member=${member}
+                                                      class="stretch"
+                                                      hide-info
+                                                  ></pl-member-item>
 
-                        <pl-list>
-                            ${this._members.length
-                                ? this._members.map((m) => {
-                                      const member = org.getMember(m);
-                                      if (!member) {
-                                          return;
-                                      }
-                                      return html`
-                                          <div class="padded center-aligning horizontal layout list-item">
-                                              <pl-member-item
-                                                  .member=${member}
-                                                  class="stretch"
-                                                  hide-info
-                                              ></pl-member-item>
-
-                                              <pl-button
-                                                  class="small slim transparent reveal-on-parent-hover"
-                                                  @click=${() => this._removeMember(member)}
-                                                  title=${$l("Remove Member")}
-                                              >
-                                                  <pl-icon icon="cancel"></pl-icon>
-                                              </pl-button>
-                                              <pl-button
-                                                  .toggled=${!m.readonly}
-                                                  @click=${() => {
-                                                      m.readonly = !m.readonly;
-                                                      this.requestUpdate();
-                                                  }}
-                                                  class="small slim transparent disable-toggle-styling"
-                                                  title=${$l("Allow Editing")}
-                                              >
-                                                  <pl-icon class="right-margined" icon="edit"></pl-icon>
-                                                  <pl-toggle class="small"></pl-toggle>
-                                              </pl-button>
-                                          </div>
-                                      `;
-                                  })
-                                : html`<div class="double-padded small subtle">
-                                      ${$l("No Members have been given access to this vault yet.")}
-                                  </div>`}
-                        </pl-list>
+                                                  <pl-button
+                                                      class="small slim transparent reveal-on-parent-hover"
+                                                      @click=${() => this._removeMember(member)}
+                                                      title=${$l("Remove Member")}
+                                                  >
+                                                      <pl-icon icon="cancel"></pl-icon>
+                                                  </pl-button>
+                                                  <pl-button
+                                                      .toggled=${!m.readonly}
+                                                      @click=${() => {
+                                                          m.readonly = !m.readonly;
+                                                          this.requestUpdate();
+                                                      }}
+                                                      class="small slim transparent disable-toggle-styling"
+                                                      title=${$l("Allow Editing")}
+                                                  >
+                                                      <pl-icon class="right-margined" icon="edit"></pl-icon>
+                                                      <pl-toggle class="small"></pl-toggle>
+                                                  </pl-button>
+                                              </div>
+                                          `;
+                                      })
+                                    : html`<div class="double-padded small subtle">
+                                          ${$l("No Members have been given access to this vault yet.")}
+                                      </div>`}
+                            </pl-list>
+                        </div>
                     </section>
                 </pl-scroller>
 

@@ -92,7 +92,7 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
 
                 <div class="horizontal evenly stretching spacing layout top-margined">
                     <pl-button class="primary" @click=${() => this._restore()}> ${$l("Restore")} </pl-button>
-                    <pl-button @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+                    <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
                 </div>
             </div>
         `;

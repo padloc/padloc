@@ -143,7 +143,7 @@ export class Unlock extends StartForm {
                         <pl-popover hide-on-click slot="after">
                             <pl-list>
                                 <div
-                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${this._logout}
                                 >
                                     <pl-icon icon="logout"></pl-icon>
@@ -151,7 +151,7 @@ export class Unlock extends StartForm {
                                 </div>
 
                                 <div
-                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${() => router.go("recover", { email: app.account!.email })}
                                 >
                                     <pl-icon icon="question"></pl-icon>

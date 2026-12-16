@@ -25,10 +25,6 @@ export class AttachmentDialog extends Dialog<{ info?: AttachmentInfo; file?: Fil
                 max-width: none;
             }
 
-            :host([open]) .scrim {
-                opacity: 1;
-            }
-
             header {
                 background: var(--color-background);
                 padding-top: calc(var(--inset-top) + var(--spacing)) !important;

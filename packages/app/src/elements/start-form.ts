@@ -47,9 +47,13 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
             form {
                 width: 100%;
                 box-sizing: border-box;
-                max-width: 25em;
+                max-width: min(27em, calc(100% - 1.5em));
+                --button-padding: 0.85em;
+                --input-padding: 0.95em;
+                -webkit-backdrop-filter: blur(18px);
+                backdrop-filter: blur(18px);
                 box-shadow: var(--start-form-shadow);
-                border-radius: 1em;
+                border-radius: var(--border-radius);
                 background: var(--start-form-background, var(--color-background));
             }
 

@@ -1,16 +1,28 @@
 @import "./fonts/fonts.css";
 
 body {
+    --orange: url("./orange.webp");
+    --aqua: url("./aqua.webp");
+    --violet: url("./violet.webp");
+    --accent: #af431d;
+    --peach: #ffefe6;
+    --action: #126861;
+    --action-text: white;
+    --glass: rgba(255, 255, 255, 0.74);
+    --overlay-background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(223, 235, 239, 0.46));
+    --dialog-backdrop: rgba(240, 246, 249, 0.26);
+    --wash: linear-gradient(#ffffff99, #ffffff99);
+
     /* HELPER VARIABLES */
 
-    --color-black: #444;
+    --color-black: #292d34;
     --color-black-dark: #333;
     --color-black-darker: #222;
-    --color-black-light: #555;
+    --color-black-light: #60656d;
 
     --color-white: #ffffff;
-    --color-white-dark: #fafafa;
-    --color-white-darker: #f1f1f1;
+    --color-white-dark: #f7f9fa;
+    --color-white-darker: #eef2f5;
 
     /* FONTS */
 
@@ -37,10 +49,10 @@ body {
 
     /* BASIC COLORS */
 
-    --color-highlight: rgb(59, 183, 249);
-    --color-highlight-light: rgb(89, 198, 255);
-    --color-highlight-dark: rgb(7, 124, 185);
-    --color-highlight-bg: rgb(59, 183, 249, 0.1);
+    --color-highlight: #126861;
+    --color-highlight-light: #35928a;
+    --color-highlight-dark: #105851;
+    --color-highlight-bg: rgba(32, 153, 140, 0.1);
 
     --color-background: var(--color-white);
     --color-background-light: var(--color-white);
@@ -65,15 +77,17 @@ body {
     /* BORDERS */
 
     --border-width: 1px;
-    --border-color: var(--color-shade-1);
+    --border-color: #e1e6e9;
     --border-radius: 0.5em;
 
     /* INPUT ELEMENTS */
 
+    --input-border-radius: var(--border-radius);
+    --button-border-radius: var(--border-radius);
     --input-padding: 0.8em;
 
     --input-background: transparent;
-    --input-border-color: var(--border-color);
+    --input-border-color: var(--color-shade-3);
     --input-border-style: solid;
     --input-border-width: 1px;
     --input-color: var(--color-foreground);
@@ -99,20 +113,20 @@ body {
     --button-font-weight: 400;
     --button-focus-outline-color: var(--color-highlight);
 
-    --button-toggled-background: var(--color-highlight);
-    --button-toggled-color: var(--color-white);
+    --button-toggled-background: var(--action);
+    --button-toggled-color: var(--action-text);
     --button-toggled-border-color: transparent;
     --button-toggled-border-style: solid;
     --button-toggled-border-width: 1px;
     --button-toggled-weight: 400;
     --button-toggled-focus-outline-color: var(--color-white);
 
-    --button-primary-background: var(--color-highlight);
-    --button-primary-color: var(--color-white);
+    --button-primary-background: var(--action);
+    --button-primary-color: var(--action-text);
     --button-primary-border-color: transparent;
     --button-primary-border-style: solid;
     --button-primary-border-width: 1px;
-    --button-primary-font-weight: 400;
+    --button-primary-font-weight: 600;
     --button-primary-focus-outline-color: currentColor;
 
     --button-ghost-background: var(--color-background);
@@ -162,9 +176,9 @@ body {
     /* LIST ITEMS */
 
     --list-item-border-color: var(--border-color);
-    --list-item-selected-background: var(--color-highlight-bg);
-    --list-item-selected-color: var(--color-highlight-dark);
-    --list-item-selected-color-highlight: var(--color-highlight);
+    --list-item-selected-background: var(--peach);
+    --list-item-selected-color: var(--accent);
+    --list-item-selected-color-highlight: var(--accent);
 
     --list-item-focus-background: var(--color-shade-2);
     --list-item-focus-color: var(--color-foreground);
@@ -176,27 +190,29 @@ body {
     --box-border-width: 1px;
 
     /* START SCREEN */
-    --start-background: var(--color-background-dark);
+    --start-background: var(--wash), var(--orange) left calc(50% - 13em) top 18% / 24em auto no-repeat,
+        var(--aqua) left calc(50% + 13em) bottom 13% / 21em auto no-repeat,
+        var(--violet) left calc(50% + 11em) top 20% / 12em auto no-repeat, var(--color-background);
     --start-logo-height: 4.5em;
     --start-logo-width: auto;
     /* --start-form-shadow: rgb(0 0 0 / 10%) 0px 0px 2em -1em; */
     --start-form-shadow: var(--border-color) 0 0 0 1px;
     /* --start-form-shadow: #f2711c 0px 0px 0px 1px inset, #f2711c 1px 1px 0px 0px, #a333c8 2px 2px 0px 0px, */
     /* #2185d0 3px 3px 0px 0px, #21ba45 4px 4px 0px 0px; */
-    --start-form-background: var(--color-background);
+    --start-form-background: var(--glass);
 
     /* MENU */
 
     --menu-width: 250px;
-    --menu-logo-height: 2.5em;
+    --menu-logo-height: 3em;
     --menu-logo-width: auto;
-    --menu-background: var(--color-background-dark);
+    --menu-background: var(--glass);
     --menu-item-background: transparent;
     --menu-item-color: var(--color-foreground);
     --menu-item-weight: 400;
-    --menu-item-selected-background: var(--color-highlight-bg);
-    --menu-item-selected-color: var(--color-highlight-dark);
-    --menu-item-selected-weight: 600;
+    --menu-item-selected-background: var(--peach);
+    --menu-item-selected-color: var(--accent);
+    --menu-item-selected-weight: 700;
     --menu-footer-border: none;
     --menu-footer-button-padding: var(--button-padding-slim);
     --menu-footer-button-width: auto;
@@ -217,10 +233,15 @@ body {
     /* ITEM VIEW */
 
     --item-view-field-name-color: var(--color-highlight);
-    --item-view-field-name-weight: 400;
+    --item-view-field-name-weight: 600;
 
     /* APP */
-    --app-backdrop-background: var(--color-background-darker);
+    --frame-x: max(0px, (100vw - 1200px) / 2);
+    --frame-y: max(0px, (100vh - 900px) / 2);
+    --app-backdrop-background: var(--wash),
+        var(--orange) left calc(var(--frame-x) - 8em) top calc(var(--frame-y) - 9em) / 30em auto no-repeat,
+        var(--aqua) left calc(var(--frame-x) - 6em) bottom calc(var(--frame-y) - 12em) / 34em auto no-repeat,
+        var(--color-background-dark);
     --app-backdrop-color: var(--color-highlight);
     /* --app-wrapper-shadow: rgb(0 0 0 / 10%) 0px 0px 2em -0.5em; */
     --app-wrapper-shadow: var(--border-color) 0 0 0 1px;
@@ -231,21 +252,35 @@ body {
 
     /* HEADERS */
 
-    --header-title-size: initial;
+    --header-title-size: 1.1em;
     --header-title-weight: var(--font-weight-semibold);
 }
 
 body.theme-dark {
-    --color-white: #e1e1e1;
+    --accent: #ffa37a;
+    --peach: #462f27;
+    --action: #81dcd3;
+    --action-text: #112624;
+    --color-highlight: #81dcd3;
+    --color-highlight-dark: #98e7df;
+    --color-highlight-light: #60bdb4;
+    --color-highlight-bg: rgba(129, 220, 211, 0.13);
+    --border-color: #393f4a;
+    --glass: rgba(24, 27, 34, 0.67);
+    --overlay-background: linear-gradient(135deg, rgba(58, 66, 80, 0.64), rgba(28, 32, 41, 0.52));
+    --dialog-backdrop: rgba(50, 59, 74, 0.22);
+    --wash: linear-gradient(#181b22a8, #181b22a8);
 
-    --color-background: #252525;
-    --color-background-light: #333;
-    --color-background-dark: #212121;
-    --color-background-darker: #111;
+    --color-white: #f3f1ec;
+
+    --color-background: #181b22;
+    --color-background-light: #232730;
+    --color-background-dark: #151820;
+    --color-background-darker: #101218;
 
     --color-foreground: var(--color-white);
-    --color-foreground-light: var(--color-white-light);
-    --color-foreground-dark: var(--color-white-dark);
+    --color-foreground-light: #b7bdc8;
+    --color-foreground-dark: #fff;
 
     --color-shade-1: rgba(255, 255, 255, 0.05);
     --color-shade-2: rgba(255, 255, 255, 0.1);

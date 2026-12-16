@@ -182,7 +182,7 @@ export class ImportDialog extends Dialog<File, void> {
                     <pl-button @click=${() => this._import()} class="primary" ?disabled=${!this._items.length}>
                         ${$l("Import {0} Items", this._items.length.toString())}
                     </pl-button>
-                    <pl-button @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+                    <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
                 </div>
             </div>
         `;

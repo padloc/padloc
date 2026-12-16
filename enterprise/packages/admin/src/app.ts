@@ -155,7 +155,7 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
             .wrapper:not(.active),
             :host(.dialog-open) .wrapper {
                 transform: translate3d(0, 0, -150px) rotateX(5deg);
-                border-radius: 1em;
+                border-radius: var(--border-radius);
             }
 
             :host(.dialog-open.hide-app) {
@@ -195,7 +195,7 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
 
             @media (min-width: 1200px) {
                 .wrapper {
-                    border-radius: 1em;
+                    border-radius: var(--border-radius);
                     overflow: hidden;
                     box-shadow: var(--app-wrapper-shadow);
                     margin: auto;

@@ -12,19 +12,22 @@ export class Drawer extends LitElement {
     @query(".inner")
     private _inner: HTMLDivElement;
 
-    private _mutationObserver = new MutationObserver(() => this.updateInnerSize());
-    private _intersectionObserver = new IntersectionObserver(() => this.updateInnerSize());
+    // Font loading and narrower viewports can reflow slotted text without changing the DOM.
+    private _resizeObserver = new ResizeObserver(() => {
+        this._innerSize = this._inner.offsetHeight;
+    });
 
-    connectedCallback() {
+    async connectedCallback() {
         super.connectedCallback();
-        this._mutationObserver.observe(this, { childList: true, subtree: true });
-        this._intersectionObserver.observe(this);
+        await this.updateComplete;
+        if (this.isConnected) {
+            this._resizeObserver.observe(this._inner);
+        }
     }
 
     disconnectedCallback() {
         super.disconnectedCallback();
-        this._mutationObserver.disconnect();
-        this._intersectionObserver.disconnect();
+        this._resizeObserver.disconnect();
     }
 
     updated() {

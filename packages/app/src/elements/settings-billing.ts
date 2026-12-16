@@ -23,8 +23,12 @@ export class SettingsBilling extends StateMixin(LitElement) {
                     <pl-button class="transparent slim back-button" @click=${() => router.go("settings")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
-                    <pl-icon icon="billing" class="left-margined vertically-padded wide-only"></pl-icon>
-                    <div class="padded stretch ellipsis">${$l("Billing")}</div>
+                    <div
+                        class="header-title settings-title half-margined stretch horizontal spacing center-aligning layout"
+                    >
+                        <pl-icon icon="billing" class="wide-only"></pl-icon>
+                        <div class="stretch ellipsis">${$l("Billing")}</div>
+                    </div>
                     ${provisioning.statusLabel
                         ? html`<div
                               class="small tag ${provisioning.status === ProvisioningStatus.Active

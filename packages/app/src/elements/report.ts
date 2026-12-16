@@ -195,10 +195,10 @@ export class Audit extends StateMixin(Routing(View)) {
     private _renderSection(listItems: { item: VaultItem; vault: Vault }[], type: AuditType) {
         listItems = listItems.filter(({ item }) => item.auditResults.some((res) => res.type === type));
         return html`
-            <section class="box count">
-                <h2 class="bg-dark border-bottom center-aligning spacing horizontal layout">
-                    <pl-icon icon="${iconForAudit(type)}" class="left-margined"></pl-icon>
-                    <div class="uppercase semibold">${titleTextForAudit(type)}</div>
+            <section class="vertical layout count">
+                <h2 class="center-aligning spacing horizontal layout">
+                    <pl-icon icon="${iconForAudit(type)}" class="left-margined section-title"></pl-icon>
+                    <div class="uppercase semibold section-title">${titleTextForAudit(type)}</div>
                     <div class="small bold subtle">${listItems.length}</div>
                     <div class="stretch"></div>
                     <pl-button class="subtle skinny transparent half-margined">
@@ -206,38 +206,40 @@ export class Audit extends StateMixin(Routing(View)) {
                     </pl-button>
                     <pl-popover class="small double-padded max-width-20em"> ${descriptionForAudit(type)} </pl-popover>
                 </h2>
-                ${listItems.length
-                    ? html`
-                          <pl-list>
-                              ${listItems.slice(0, 5).map(
-                                  (listItem) => html`
-                                      <div
-                                          class="list-item hover click"
-                                          @click=${() => this.go(`items/${listItem.item.id}`)}
-                                      >
-                                          <pl-vault-item-list-item
-                                              .item=${listItem.item}
-                                              .vault=${listItem.vault}
-                                              class="none-interactive"
-                                          ></pl-vault-item-list-item>
-                                      </div>
-                                  `
-                              )}
-                          </pl-list>
-                      `
-                    : html`
-                          <div class="small double-padded subtle text-centering">
-                              <pl-icon icon="audit-pass" class="inline"></pl-icon> ${$l("Nothing Found")}
-                          </div>
-                      `}
-                <pl-button
-                    class="slim margined transparent"
-                    @click=${() => this.go("items", { report: type })}
-                    ?hidden=${listItems.length < 6}
-                >
-                    <div>${$l("Show All")}</div>
-                    <pl-icon icon="arrow-right" class="small left-margined"></pl-icon>
-                </pl-button>
+                <div class="box stretch">
+                    ${listItems.length
+                        ? html`
+                              <pl-list>
+                                  ${listItems.slice(0, 5).map(
+                                      (listItem) => html`
+                                          <div
+                                              class="list-item hover click"
+                                              @click=${() => this.go(`items/${listItem.item.id}`)}
+                                          >
+                                              <pl-vault-item-list-item
+                                                  .item=${listItem.item}
+                                                  .vault=${listItem.vault}
+                                                  class="none-interactive"
+                                              ></pl-vault-item-list-item>
+                                          </div>
+                                      `
+                                  )}
+                              </pl-list>
+                          `
+                        : html`
+                              <div class="small double-padded subtle text-centering">
+                                  <pl-icon icon="audit-pass" class="inline"></pl-icon> ${$l("Nothing Found")}
+                              </div>
+                          `}
+                    <pl-button
+                        class="slim margined transparent"
+                        @click=${() => this.go("items", { report: type })}
+                        ?hidden=${listItems.length < 6}
+                    >
+                        <div>${$l("Show All")}</div>
+                        <pl-icon icon="arrow-right" class="small left-margined"></pl-icon>
+                    </pl-button>
+                </div>
             </section>
         `;
     }

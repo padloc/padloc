@@ -57,7 +57,7 @@ export class ExportDialog extends Dialog<void, void> {
                     <pl-button class="primary" @click=${() => this._export()}>
                         ${$l("Export {0} Items", itemCount.toString())}
                     </pl-button>
-                    <pl-button @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+                    <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
                 </div>
             </div>
         `;

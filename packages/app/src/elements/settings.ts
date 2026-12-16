@@ -60,8 +60,12 @@ export class Settings extends StateMixin(Routing(View)) {
                 border-right: solid 1px var(--border-color);
             }
 
-            .selectable-list > :not(:last-child) {
-                border-bottom: solid 1px var(--border-color);
+            nav {
+                padding-inline: var(--spacing);
+            }
+
+            .menu-item {
+                --focus-outline-color: var(--accent, var(--color-highlight));
             }
 
             .pane {
@@ -91,7 +95,7 @@ export class Settings extends StateMixin(Routing(View)) {
                             <pl-list>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "account"}
                                     @click=${() => this.go("settings/account")}
                                 >
@@ -100,7 +104,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "security"}
                                     @click=${() => this.go("settings/security")}
                                 >
@@ -109,7 +113,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "display"}
                                     @click=${() => this.go("settings/display")}
                                 >
@@ -118,7 +122,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "tags"}
                                     @click=${() => this.go("settings/tags")}
                                 >
@@ -127,7 +131,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "tools"}
                                     @click=${() => this.go("settings/tools")}
                                 >
@@ -136,7 +140,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "billing"}
                                     @click=${() => this.go("settings/billing")}
                                     ?hidden=${!app.getAccountProvisioning().billingPage}
@@ -149,7 +153,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "extension"}
                                     @click=${() => this.go("settings/extension")}
                                     ?hidden=${!this._isWebExtension}

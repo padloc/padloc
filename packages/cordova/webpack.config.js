@@ -37,7 +37,7 @@ module.exports = {
                 use: ["style-loader", "css-loader"],
             },
             {
-                test: /\.(woff|woff2|eot|ttf|otf|svg)$/,
+                test: /\.(woff|woff2|eot|ttf|otf|webp|svg)$/,
                 use: ["file-loader"],
             },
             {

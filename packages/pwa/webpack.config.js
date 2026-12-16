@@ -76,7 +76,7 @@ module.exports = {
                 use: ["style-loader", "css-loader"],
             },
             {
-                test: /\.(woff|woff2|eot|ttf|otf|svg)$/,
+                test: /\.(woff|woff2|eot|ttf|otf|webp|svg)$/,
                 use: ["file-loader"],
             },
             {
@@ -204,6 +204,7 @@ module.exports = {
                         ["map", "script-src"],
                         ["woff2", "font-src"],
                         ["svg", "img-src"],
+                        ["webp", "img-src"],
                         ["png", "img-src"],
                         ["json", "manifest-src"],
                     ]);

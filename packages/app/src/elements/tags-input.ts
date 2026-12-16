@@ -2,6 +2,7 @@ import { Tag } from "@padloc/core/src/item";
 import { $l } from "@padloc/locale/src/translate";
 import { css, customElement, html, LitElement, property, query } from "lit-element";
 import { app, router } from "../globals";
+import { frostedOverlay } from "../styles/mixins";
 import { shared } from "../styles";
 
 @customElement("pl-tags-input")
@@ -105,13 +106,13 @@ export class TagsInput extends LitElement {
                 opacity: 0.5;
             }
 
+            ${frostedOverlay(".popover-menu")}
+
             .results {
                 position: absolute;
-                background: var(--color-background);
-                box-shadow: rgba(0, 0, 0, 0.1) 0 0.3em 1em -0.2em, var(--border-color) 0 0 0 1px;
                 width: 100%;
-                border-radius: 0.5em;
-                margin-top: 0.2em;
+                border-radius: var(--border-radius);
+                margin-top: var(--spacing);
                 box-sizing: border-box;
                 transition: pointer-events 0.5s;
                 max-width: 15em;
@@ -121,7 +122,6 @@ export class TagsInput extends LitElement {
             .add-tag {
                 overflow: visible;
                 position: relative;
-                font-size: 0.9em;
             }
 
             :host([readonly]) .remove-icon,
@@ -146,22 +146,21 @@ export class TagsInput extends LitElement {
         }
 
         return html`
-            ${this.tags.map(
-                (tag) => html`
-                    <div
-                        class="small tag click hover"
-                        @click=${() => this._tagClicked(tag)}
-                        style="color: ${app.getTagInfo(tag).color || "inherit"}"
-                    >
-                        <pl-icon icon="tag" class="inline"></pl-icon>
-                        ${tag}
-                        <pl-icon icon="cancel" class="inline small remove-icon"></pl-icon>
-                    </div>
-                `
-            )}
+            ${this.tags.map((tag) => {
+                const { color } = app.getTagInfo(tag);
+                return html`<div
+                    class="small tag click hover ${color ? "colored" : ""}"
+                    @click=${() => this._tagClicked(tag)}
+                    style="--tag-color: ${color || "initial"}"
+                >
+                    <pl-icon icon="tag" class="inline"></pl-icon>
+                    ${tag}
+                    <pl-icon icon="cancel" class="inline small remove-icon"></pl-icon>
+                </div>`;
+            })}
 
-            <div class="smaller add-tag">
-                <div class="center-aligning horizontal layout">
+            <div class="add-tag">
+                <div class="small center-aligning horizontal layout">
                     <pl-icon class="subtle" icon="add"></pl-icon>
 
                     <input
@@ -173,24 +172,24 @@ export class TagsInput extends LitElement {
                     />
                 </div>
 
-                <pl-list class="results" style="display: none">
+                <pl-list class="small results popover-menu" style="display: none">
                     ${results.length
                         ? results.map(
                               ({ name, count, color }) => html`
                                   <div
-                                      class="padded half-spacing center-aligning horizontal layout list-item click hover"
+                                      class="padded center-aligning horizontal layout list-item click hover"
                                       @click=${() => this._addTag(name)}
-                                      style="color: ${color || "inherit"}"
+                                      style="color: ${color || ""}"
                                   >
                                       <pl-icon icon="tag"></pl-icon>
                                       <div class="stretch">${name}</div>
-                                      <div class="small subtle right-margined">
+                                      <div class="small subtle">
                                           ${count || html`<pl-icon class="inline" icon="add"></pl-icon>`}
                                       </div>
                                   </div>
                               `
                           )
-                        : html` <div class="smaller padded subtle">${$l("Type tag name...")}</div> `}
+                        : html` <div class="padded subtle">${$l("Type tag name...")}</div> `}
                 </pl-list>
             </div>
         `;

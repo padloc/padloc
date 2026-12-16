@@ -19,7 +19,7 @@ export class ItemIcon extends LitElement {
         css`
             :host {
                 display: flex;
-                border-radius: 0.25em;
+                border-radius: var(--border-radius);
                 overflow: hidden;
             }
 

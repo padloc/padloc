@@ -49,7 +49,7 @@ export class MoveItemsDialog extends Dialog<{ vault: Vault; item: VaultItem }[],
                     <pl-button @click=${this._enter} class="primary" ?disabled=${!this.vaults.length} id="enterButton">
                         ${this.items.length === 1 ? $l("Move Item") : $l("Move Items")}
                     </pl-button>
-                    <pl-button @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+                    <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
                 </div>
             </div>
         `;

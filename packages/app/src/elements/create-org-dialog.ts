@@ -74,12 +74,7 @@ export class CreateOrgDialog extends Dialog<void, Org> {
 
     renderContent() {
         return html`
-            <header class="half-padded center-aligning horizontal layout">
-                <div class="large padded stretch">${$l("Create Organization")}</div>
-                <pl-button class="transparent slim" @click=${this.dismiss}>
-                    <pl-icon icon="cancel"></pl-icon>
-                </pl-button>
-            </header>
+            ${this.renderHeader($l("Create Organization"), "org", true)}
 
             <pl-scroller class="stretch">
                 <div class="padded spacing vertical layout">

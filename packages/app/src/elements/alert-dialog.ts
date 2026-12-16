@@ -13,6 +13,7 @@ export interface AlertOptions {
     message?: string | TemplateResult;
     title?: string;
     options?: (string | TemplateResult)[];
+    cancelIndex?: number;
     type?: AlertType;
     icon?: string | null;
     preventDismiss?: boolean;
@@ -39,6 +40,8 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
     icon: string | null = null;
     @property({ attribute: false })
     options: (string | TemplateResult)[] = [];
+    @property({ attribute: false })
+    cancelIndex?: number;
     @property({ type: Boolean, reflect: true })
     vertical: boolean = false;
     @property()
@@ -117,6 +120,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         message = "",
         title = "",
         options = ["OK"],
+        cancelIndex,
         type = "info",
         preventDismiss = false,
         vertical = false,
@@ -133,6 +137,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         this.type = type;
         this.preventDismiss = preventDismiss;
         this.options = options;
+        this.cancelIndex = cancelIndex;
         this.vertical = vertical;
         this.icon = icon;
         if (typeof preventAutoClose !== "undefined") {
@@ -175,6 +180,9 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
     }
 
     private _buttonClass(i: number) {
+        if (i === this.cancelIndex) {
+            return "transparent";
+        }
         if (i === 0) {
             return this.type === "destructive" ? "negative" : this.type !== "choice" ? "primary" : "";
         } else {

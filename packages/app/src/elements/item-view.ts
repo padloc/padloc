@@ -312,6 +312,16 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 transform: translate3d(0, 40px, 0);
             }
 
+            .content .fields pl-field.list-item {
+                box-shadow: none;
+            }
+
+            .fields pl-field.list-item:not(:first-child),
+            .attachments pl-attachment.list-item:not(:first-child) {
+                --inset: calc(var(--spacing) + 1.5em);
+                border-image: linear-gradient(to right, transparent var(--inset), var(--border-color) var(--inset)) 1;
+            }
+
             .fields,
             .attachments,
             .expiration,
@@ -339,10 +349,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 content: "";
                 display: block;
                 position: absolute;
-                width: 2px;
+                width: 1px;
                 height: 100%;
                 background: var(--border-color);
-                left: calc(1em - 1px);
+                left: calc(1em - 0.5px);
             }
 
             .history-line pl-icon {
@@ -491,7 +501,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                         ${[...Object.values(FIELD_DEFS)].map(
                                             (fieldDef) => html`
                                                 <div
-                                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                                     @click=${() => this._addField(fieldDef)}
                                                 >
                                                     <pl-icon icon="${fieldDef.icon}"></pl-icon>
@@ -500,7 +510,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                             `
                                         )}
                                         <div
-                                            class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                            class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                             @click=${() => this.addAttachment()}
                                         >
                                             <pl-icon icon="attachment"></pl-icon>
@@ -518,14 +528,14 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                         <pl-popover hide-on-click hide-on-leave alignment="bottom-left">
                             <pl-list>
                                 <div
-                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${this._move}
                                 >
                                     <pl-icon icon="share"></pl-icon>
                                     <div class="ellipsis">${$l("Move To Vault ...")}</div>
                                 </div>
                                 <div
-                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${this._deleteItem}
                                 >
                                     <pl-icon icon="delete"></pl-icon>
@@ -552,7 +562,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                 <pl-scroller class="stretch">
                     <div class="vertical layout fill-vertically content">
-                        <div class="vertically-margined border-bottom" ?hidden=${false}>
+                        <div class="vertically-margined">
                             <h2
                                 class="subtle horizontally-double-margined bottom-margined animated section-header"
                                 style="margin-left: 1.2em;"
@@ -565,13 +575,13 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                 <pl-tags-input
                                     ?readonly=${!this._editing}
                                     @move=${this._move}
-                                    style="margin: 0.2em 0.8em;"
+                                    style="margin: 0.6em 0.8em 0.2em;"
                                     @focus=${() => !this._editing && isEditable && this.edit("editTags")}
                                 ></pl-tags-input>
                             </div>
                         </div>
 
-                        <div class="fields border-bottom">
+                        <div class="fields">
                             <h2
                                 class="subtle horizontally-double-margined bottom-margined animated section-header"
                                 style="margin-left: 1.2em;"
@@ -690,7 +700,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                           </div>
 
                                           <div
-                                              class="double-padded text-centering border-bottom hover click"
+                                              class="double-padded text-centering hover click"
                                               @click=${() => (this._expiresAfter = undefined)}
                                               ?hidden=${!Boolean(this._expiresAfter)}
                                           >
@@ -702,7 +712,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                       `
                                     : html`
                                           <div
-                                              class="double-padded text-centering small border-top border-bottom ${isExpired
+                                              class="double-padded text-centering small border-top ${isExpired
                                                   ? "negative highlighted"
                                                   : ""}"
                                           >
@@ -719,7 +729,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </div>
 
                             <div
-                                class="double-padded text-centering border-top border-bottom hover click"
+                                class="double-padded text-centering border-top hover click"
                                 @click=${() => this._addExpiresAfter()}
                                 ?hidden=${Boolean(this._expiresAfter)}
                             >
@@ -739,7 +749,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </h2>
 
                             <pl-list class="border-top block">
-                                <div class="horizontal layout border-bottom">
+                                <div class="horizontal layout">
                                     <div class="history-line"><pl-icon icon="time"></pl-icon></div>
                                     <div class="stretch history-time">
                                         ${formatDateTime(this._item.updated)}
@@ -751,7 +761,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                 ${history.map((historyEntry, index) => {
                                     return html`
                                         <div
-                                            class="horizontal layout hover click border-bottom"
+                                            class="horizontal layout hover click"
                                             @click=${() => this._showHistoryEntry(index)}
                                         >
                                             <div class="history-line"><pl-icon icon="time"></pl-icon></div>
@@ -782,7 +792,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                         <div>${$l("Save")}</div>
                     </pl-button>
 
-                    <pl-button class="spacing horizontal layout" @click=${this.cancelEditing}>
+                    <pl-button class="transparent spacing horizontal layout" @click=${this.cancelEditing}>
                         <pl-icon icon="cancel"></pl-icon>
                         <div>${$l("Cancel")}</div>
                     </pl-button>

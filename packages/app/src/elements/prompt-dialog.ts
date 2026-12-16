@@ -13,6 +13,7 @@ const defaultPlaceholder = "";
 
 export interface PromptOptions {
     title?: string;
+    headerIcon?: string;
     message?: string | TemplateResult;
     placeholder?: string;
     label?: string;
@@ -36,6 +37,9 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
 
     @property()
     title: string = "";
+
+    @property()
+    headerIcon = "";
 
     @property()
     message: string | TemplateResult = "";
@@ -69,6 +73,10 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
     static styles = [
         ...Dialog.styles,
         css`
+            .dialog-header .title-icon[icon="mail"] {
+                transform: translateY(-0.05em);
+            }
+
             .validation-message {
                 position: relative;
                 margin-top: calc(2 * var(--spacing));
@@ -83,8 +91,9 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
 
     renderContent() {
         return html`
+            ${this.headerIcon ? this.renderHeader(this.title, this.headerIcon) : ""}
             <div class="padded content">
-                <h1 class="big text-centering margined" ?hidden=${!this.title}>${this.title}</h1>
+                <h1 class="big text-centering margined" ?hidden=${!this.title || !!this.headerIcon}>${this.title}</h1>
 
                 <div class="margined" ?hidden=${!this.message}>${this.message}</div>
 
@@ -109,7 +118,7 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
                         ${this.confirmLabel}
                     </pl-button>
 
-                    <pl-button @click=${() => this.done(null)} ?hidden=${!this.cancelLabel}>
+                    <pl-button class="transparent" @click=${() => this.done(null)} ?hidden=${!this.cancelLabel}>
                         ${this.cancelLabel}
                     </pl-button>
                 </div>
@@ -128,6 +137,7 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
 
     async show({
         title = "",
+        headerIcon = "",
         message = "",
         placeholder = defaultPlaceholder,
         label = "",
@@ -141,6 +151,7 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
         validate,
     }: PromptOptions = {}) {
         this.title = title;
+        this.headerIcon = headerIcon;
         this.message = message;
         this.type = type;
         this.pattern = pattern;

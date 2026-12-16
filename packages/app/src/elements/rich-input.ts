@@ -145,25 +145,25 @@ export class RichInput extends LitElement {
                         <pl-popover hide-on-click>
                             <pl-list>
                                 <div
-                                    class="small double-padded centering horizontal layout list-item hover click"
+                                    class="small popover-padded centering horizontal layout list-item hover click"
                                     @click=${() => this._editor.chain().focus().setHeading({ level: 1 }).run()}
                                 >
                                     <pl-icon icon="heading-1"></pl-icon>
                                 </div>
                                 <div
-                                    class="small double-padded centering horizontal layout list-item hover click"
+                                    class="small popover-padded centering horizontal layout list-item hover click"
                                     @click=${() => this._editor.chain().focus().setHeading({ level: 2 }).run()}
                                 >
                                     <pl-icon icon="heading-2"></pl-icon>
                                 </div>
                                 <div
-                                    class="small double-padded centering horizontal layout list-item hover click"
+                                    class="small popover-padded centering horizontal layout list-item hover click"
                                     @click=${() => this._editor.chain().focus().setHeading({ level: 3 }).run()}
                                 >
                                     <pl-icon icon="heading-3"></pl-icon>
                                 </div>
                                 <div
-                                    class="small double-padded centering horizontal layout list-item hover click"
+                                    class="small popover-padded centering horizontal layout list-item hover click"
                                     @click=${() => this._editor.chain().focus().setParagraph().run()}
                                 >
                                     <pl-icon icon="text"></pl-icon>

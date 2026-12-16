@@ -48,10 +48,10 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
     renderContent() {
         const templates = this._suggestedTemplate ? [this._suggestedTemplate, ...ITEM_TEMPLATES] : ITEM_TEMPLATES;
         return html`
-            <header class="huge double-padded text-centering">${$l("New Vault Item")}</header>
+            ${this.renderHeader($l("New Vault Item"), "add")}
 
             <pl-scroller class="stretch">
-                <div class="horizontally-double-padded">
+                <div class="horizontally-double-padded top-padded">
                     <pl-select
                         id="vaultSelect"
                         icon="vault"
@@ -90,7 +90,7 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
                     >${$l("Create")}</pl-button
                 >
 
-                <pl-button @click=${() => this.done()}>${$l("Cancel")}</pl-button>
+                <pl-button class="transparent" @click=${() => this.done()}>${$l("Cancel")}</pl-button>
             </footer>
         `;
     }

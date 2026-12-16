@@ -1,5 +1,5 @@
 import { css } from "lit";
-import { customScrollbar, fontWeightWithIcon } from "./mixins";
+import { customScrollbar, fontWeightWithIcon, glassLayer } from "./mixins";
 
 export const base = css`
     :host {
@@ -83,14 +83,21 @@ export const base = css`
     }
 
     .card {
-        border-radius: 0.5em;
-        background: var(--color-background);
-        border: solid 1px var(--color-shade-1);
-        border-bottom-width: 3px;
+        border-radius: var(--border-radius);
+        position: relative;
+        isolation: isolate;
+        border: solid 1px var(--border-color);
+    }
+    .card::before {
+        ${glassLayer()}
     }
 
     .card.negative {
         color: var(--color-negative);
+    }
+
+    .section-title {
+        color: var(--accent, var(--color-highlight));
     }
 
     .highlight,

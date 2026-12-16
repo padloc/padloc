@@ -166,17 +166,17 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             }
 
             .main {
+                perspective: 1000px;
                 flex: 1;
                 position: relative;
-                perspective: 1000px;
             }
 
             .wrapper {
                 display: flex;
+                isolation: isolate;
                 transform-origin: 0 center;
                 transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1), filter 0.4s;
                 ${mixins.fullbleed()};
-                background: var(--color-background);
             }
 
             pl-menu {
@@ -186,6 +186,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             }
 
             .views {
+                background: var(--color-background);
                 flex: 1;
                 position: relative;
                 overflow: hidden;
@@ -199,7 +200,8 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             .wrapper:not(.active),
             :host(.dialog-open) .wrapper {
                 transform: translate3d(0, 0, -150px) rotateX(5deg);
-                border-radius: 1em;
+                border-radius: var(--border-radius);
+                overflow: hidden;
             }
 
             :host(.dialog-open.hide-app) {
@@ -279,7 +281,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
             @media (min-width: 1200px) {
                 .wrapper {
-                    border-radius: 1em;
+                    border-radius: var(--border-radius);
                     overflow: hidden;
                     box-shadow: var(--app-wrapper-shadow);
                     margin: auto;
@@ -292,8 +294,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     max-height: 900px;
                 }
 
-                .wrapper:not(.active),
-                :host(.dialog-open) .wrapper {
+                .wrapper:not(.active) {
                     filter: blur(2px);
                 }
             }

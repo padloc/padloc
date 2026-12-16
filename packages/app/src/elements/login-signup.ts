@@ -204,13 +204,14 @@ export class LoginOrSignup extends StartForm {
             }
         } catch (e: any) {
             if (e.code === ErrorCode.NOT_FOUND) {
-                await alert(e.message, { title: $l("Authentication Failed"), options: [$l("Cancel")] });
+                await alert(e.message, { title: $l("Authentication Failed"), options: [$l("Cancel")], cancelIndex: 0 });
                 return null;
             }
 
             const choice = await alert(e.message, {
                 title: $l("Authentication Failed"),
                 options: [$l("Try Again"), $l("Try Another Method"), $l("Cancel")],
+                cancelIndex: 2,
             });
             switch (choice) {
                 case 0:
@@ -571,6 +572,7 @@ export class LoginOrSignup extends StartForm {
                 title: "Account Migration",
                 icon: "user",
                 options: [$l("Migrate"), $l("Learn More"), $l("Cancel")],
+                cancelIndex: 2,
             }
         );
 
@@ -646,7 +648,7 @@ export class LoginOrSignup extends StartForm {
         css`
             pl-input:not([focused]) + .hint,
             pl-password-input:not([focused]) + .hint {
-                opacity: 0.5;
+                opacity: 0.8;
                 text-shadow: none;
             }
 
@@ -773,6 +775,7 @@ export class LoginOrSignup extends StartForm {
                             <div class="horizontal spacing evenly stretching layout">
                                 <pl-button
                                     id="submitEmailButton"
+                                    class="primary"
                                     @click=${() => this._submitEmail()}
                                     ?disabled=${!this._emailInput?.value}
                                 >

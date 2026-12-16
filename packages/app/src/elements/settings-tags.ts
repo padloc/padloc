@@ -110,8 +110,12 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                     <pl-button class="transparent slim back-button" @click=${() => router.go("settings")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
-                    <pl-icon icon="tags" class="left-margined vertically-padded wide-only"></pl-icon>
-                    <div class="padded stretch ellipsis">${$l("Tags")}</div>
+                    <div
+                        class="header-title settings-title half-margined stretch horizontal spacing center-aligning layout"
+                    >
+                        <pl-icon icon="tags" class="wide-only"></pl-icon>
+                        <div class="stretch ellipsis">${$l("Tags")}</div>
+                    </div>
                     <pl-button class="slim transparent" @click=${this._createTag}
                         ><pl-icon icon="add"></pl-icon
                     ></pl-button>
@@ -155,7 +159,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                                     >
                                         <pl-list>
                                             <div
-                                                class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                                class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                                 @click=${() => this._renameTag(tag)}
                                                 ?disabled=${!!tag.readonly}
                                             >
@@ -163,7 +167,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                                                 <div class="ellipsis">${$l("Rename")}</div>
                                             </div>
                                             <div
-                                                class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                                class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                                 @click=${() => this._deleteTag(tag)}
                                                 ?disabled=${!!tag.readonly}
                                             >
@@ -171,7 +175,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                                                 <div class="ellipsis">${$l("Delete")}</div>
                                             </div>
                                             <div
-                                                class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                                class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                                 @click=${() => this._unlistTag(tag)}
                                             >
                                                 <pl-icon icon="hide"></pl-icon>
@@ -184,9 +188,9 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                         ></pl-sortable-list>
                     </div>
 
-                    <div class="double-margined box">
-                        <h2 class="padded bg-dark border-bottom semibold horizontal center-aligning layout">
-                            <div class="uppercase stretch">${$l("Unlisted")}</div>
+                    <section class="double-margined">
+                        <h2 class="padded semibold horizontal center-aligning layout">
+                            <div class="uppercase stretch section-title">${$l("Unlisted")}</div>
                             <pl-icon icon="info-round" class="subtle"></pl-icon>
                             <pl-popover trigger="hover" class="small double-padded regular" style="max-width: 20em">
                                 ${$l(
@@ -194,71 +198,72 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                                 )}
                             </pl-popover>
                         </h2>
+                        <div class="box">
+                            ${!this._unlistedTags.length
+                                ? html`
+                                      <div class="double-padded subtle small">
+                                          ${$l("You don't have any unlisted tags.")}
+                                      </div>
+                                  `
+                                : ""}
 
-                        ${!this._unlistedTags.length
-                            ? html`
-                                  <div class="double-padded subtle small">
-                                      ${$l("You don't have any unlisted tags.")}
-                                  </div>
-                              `
-                            : ""}
-
-                        <pl-sortable-list
-                            .items=${this._unlistedTags}
-                            @item-moved=${this._save}
-                            .renderItem=${(tag: TagInfo, i: number) => html`
-                                <div
-                                    class="center-aligning horizontal layout ${!!i ? "border-top" : ""}"
-                                    style="cursor: grab"
-                                >
-                                    <pl-icon icon="hide" style="margin: 0.7em"></pl-icon>
-
-                                    <div class="stretch collapse ellipsis">${tag.name}</div>
-
-                                    <div class="subtle tiny tag hide-on-parent-hover double-margined">
-                                        <pl-icon class="inline" icon="count"></pl-icon> ${tag.count || 0}
-                                    </div>
-
-                                    <pl-button class="slim transparent show-on-parent-hover horizontally-margined">
-                                        <pl-icon icon="more"></pl-icon>
-                                    </pl-button>
-
-                                    <pl-popover
-                                        hide-on-click
-                                        hide-on-leave
-                                        alignment="bottom-left"
-                                        style="min-width: 10em"
+                            <pl-sortable-list
+                                .items=${this._unlistedTags}
+                                @item-moved=${this._save}
+                                .renderItem=${(tag: TagInfo, i: number) => html`
+                                    <div
+                                        class="center-aligning horizontal layout ${!!i ? "border-top" : ""}"
+                                        style="cursor: grab"
                                     >
-                                        <pl-list>
-                                            <div
-                                                class="small double-padded list-item center-aligning spacing horizontal layout hover click"
-                                                @click=${() => this._renameTag(tag)}
-                                                ?disabled=${!!tag.readonly}
-                                            >
-                                                <pl-icon icon="edit"></pl-icon>
-                                                <div class="ellipsis">${$l("Rename")}</div>
-                                            </div>
-                                            <div
-                                                class="small double-padded list-item center-aligning spacing horizontal layout hover click"
-                                                @click=${() => this._deleteTag(tag)}
-                                                ?disabled=${!!tag.readonly}
-                                            >
-                                                <pl-icon icon="delete"></pl-icon>
-                                                <div class="ellipsis">${$l("Delete")}</div>
-                                            </div>
-                                            <div
-                                                class="small double-padded list-item center-aligning spacing horizontal layout hover click"
-                                                @click=${() => this._relistTag(tag)}
-                                            >
-                                                <pl-icon icon="show"></pl-icon>
-                                                <div class="ellipsis">${$l("Remove From Unlisted")}</div>
-                                            </div>
-                                        </pl-list>
-                                    </pl-popover>
-                                </div>
-                            `}
-                        ></pl-sortable-list>
-                    </div>
+                                        <pl-icon icon="hide" style="margin: 0.7em"></pl-icon>
+
+                                        <div class="stretch collapse ellipsis">${tag.name}</div>
+
+                                        <div class="subtle tiny tag hide-on-parent-hover double-margined">
+                                            <pl-icon class="inline" icon="count"></pl-icon> ${tag.count || 0}
+                                        </div>
+
+                                        <pl-button class="slim transparent show-on-parent-hover horizontally-margined">
+                                            <pl-icon icon="more"></pl-icon>
+                                        </pl-button>
+
+                                        <pl-popover
+                                            hide-on-click
+                                            hide-on-leave
+                                            alignment="bottom-left"
+                                            style="min-width: 10em"
+                                        >
+                                            <pl-list>
+                                                <div
+                                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                                    @click=${() => this._renameTag(tag)}
+                                                    ?disabled=${!!tag.readonly}
+                                                >
+                                                    <pl-icon icon="edit"></pl-icon>
+                                                    <div class="ellipsis">${$l("Rename")}</div>
+                                                </div>
+                                                <div
+                                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                                    @click=${() => this._deleteTag(tag)}
+                                                    ?disabled=${!!tag.readonly}
+                                                >
+                                                    <pl-icon icon="delete"></pl-icon>
+                                                    <div class="ellipsis">${$l("Delete")}</div>
+                                                </div>
+                                                <div
+                                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                                    @click=${() => this._relistTag(tag)}
+                                                >
+                                                    <pl-icon icon="show"></pl-icon>
+                                                    <div class="ellipsis">${$l("Remove From Unlisted")}</div>
+                                                </div>
+                                            </pl-list>
+                                        </pl-popover>
+                                    </div>
+                                `}
+                            ></pl-sortable-list>
+                        </div>
+                    </section>
                 </pl-scroller>
             </div>
         `;

@@ -194,50 +194,55 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                     <pl-button class="transparent slim back-button" @click=${() => router.go("settings")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
-                    <pl-icon icon="user" class="left-margined vertically-padded wide-only"></pl-icon>
-                    <div class="padded stretch ellipsis">${$l("Account")}</div>
+                    <div
+                        class="header-title settings-title half-margined stretch horizontal spacing center-aligning layout"
+                    >
+                        <pl-icon icon="user" class="wide-only"></pl-icon>
+                        <div class="stretch ellipsis">${$l("Account")}</div>
+                    </div>
                 </header>
 
                 <pl-scroller class="stretch">
                     <div class="padded">
-                        <div class="margined box">
-                            <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Profile")}</h2>
+                        <section class="margined">
+                            <h2 class="padded uppercase semibold section-title">${$l("Profile")}</h2>
+                            <div class="box">
+                                <div>
+                                    <div class="list-item">
+                                        <pl-input
+                                            id="emailInput"
+                                            .label=${$l("Email")}
+                                            .value=${app.account.email}
+                                            @input=${() => this.requestUpdate()}
+                                            type="email"
+                                            class="transparent"
+                                            ?disabled=${app.getAccountFeatures().changeEmail.disabled}
+                                            @enter=${this._updateNameAndEmail}
+                                        ></pl-input>
+                                    </div>
 
-                            <div>
-                                <div class="list-item">
-                                    <pl-input
-                                        id="emailInput"
-                                        .label=${$l("Email")}
-                                        .value=${app.account.email}
-                                        @input=${() => this.requestUpdate()}
-                                        type="email"
-                                        class="transparent"
-                                        ?disabled=${app.getAccountFeatures().changeEmail.disabled}
-                                        @enter=${this._updateNameAndEmail}
-                                    ></pl-input>
+                                    <div class="list-item">
+                                        <pl-input
+                                            id="nameInput"
+                                            .label=${$l("Display Name")}
+                                            .value=${app.account.name}
+                                            @input=${() => this.requestUpdate()}
+                                            class="transparent"
+                                            @enter=${this._updateNameAndEmail}
+                                        ></pl-input>
+                                    </div>
                                 </div>
 
-                                <div class="list-item">
-                                    <pl-input
-                                        id="nameInput"
-                                        .label=${$l("Display Name")}
-                                        .value=${app.account.name}
-                                        @input=${() => this.requestUpdate()}
-                                        class="transparent"
-                                        @enter=${this._updateNameAndEmail}
-                                    ></pl-input>
-                                </div>
+                                <pl-drawer .collapsed=${!this.hasChanges}>
+                                    <div class="horizontal padded spacing evenly stretching layout border-top">
+                                        <pl-button class="primary" @click=${this._updateNameAndEmail}
+                                            >${$l("Save")}</pl-button
+                                        >
+                                        <pl-button @click=${this._resetNameAndEmail}>${$l("Cancel")}</pl-button>
+                                    </div>
+                                </pl-drawer>
                             </div>
-
-                            <pl-drawer .collapsed=${!this.hasChanges}>
-                                <div class="horizontal padded spacing evenly stretching layout border-top">
-                                    <pl-button class="primary" @click=${this._updateNameAndEmail}
-                                        >${$l("Save")}</pl-button
-                                    >
-                                    <pl-button @click=${this._resetNameAndEmail}>${$l("Cancel")}</pl-button>
-                                </div>
-                            </pl-drawer>
-                        </div>
+                        </section>
 
                         <div class="horizontal padded spacing evenly stretching layout">
                             <pl-button @click=${() => this._logout()}>${$l("Log Out")}</pl-button>

@@ -165,7 +165,7 @@ export class Button extends LitElement {
             }
 
             :host(.rounded) button {
-                border-radius: 2em;
+                border-radius: var(--border-radius);
             }
 
             :host(.not-bold) {

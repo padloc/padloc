@@ -275,14 +275,14 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                     <pl-popover hide-on-click hide-on-leave>
                         <pl-list>
                             <div
-                                class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                 @click=${this._removeGroup}
                             >
                                 <pl-icon icon="delete"></pl-icon>
                                 <div class="ellipsis">${$l("Delete")}</div>
                             </div>
                             <div
-                                class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                 @click=${this._duplicateGroup}
                             >
                                 <pl-icon icon="copy"></pl-icon>
@@ -293,9 +293,9 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <section class="double-margined box">
-                        <h2 class="center-aligning horizontal layout bg-dark border-bottom">
-                            <div class="padded uppercase stretch semibold">${$l("Members")}</div>
+                    <section class="double-margined">
+                        <h2 class="center-aligning horizontal layout">
+                            <div class="padded uppercase stretch semibold section-title">${$l("Members")}</div>
 
                             <pl-button class="skinny half-margined transparent">
                                 <pl-icon icon="add"></pl-icon>
@@ -308,7 +308,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                                               ${this._availableMembers.map(
                                                   (member) => html`
                                                       <div
-                                                          class="small padded center-aligning horizontal layout list-item hover click"
+                                                          class="small popover-padded center-aligning horizontal layout list-item hover click"
                                                           @click=${() => this._addMember(member)}
                                                       >
                                                           <pl-member-item
@@ -328,43 +328,44 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                                       `}
                             </pl-popover>
                         </h2>
+                        <div class="box">
+                            <pl-list>
+                                ${this._members.length
+                                    ? this._members.map((m) => {
+                                          const member = org.getMember(m);
+                                          if (!member) {
+                                              return;
+                                          }
+                                          return html`
+                                              <div class="padded center-aligning horizontal layout list-item">
+                                                  <pl-member-item
+                                                      .member=${member}
+                                                      class="stretch"
+                                                      hide-info
+                                                  ></pl-member-item>
 
-                        <pl-list>
-                            ${this._members.length
-                                ? this._members.map((m) => {
-                                      const member = org.getMember(m);
-                                      if (!member) {
-                                          return;
-                                      }
-                                      return html`
-                                          <div class="padded center-aligning horizontal layout list-item">
-                                              <pl-member-item
-                                                  .member=${member}
-                                                  class="stretch"
-                                                  hide-info
-                                              ></pl-member-item>
-
-                                              <pl-button
-                                                  class="small slim transparent reveal-on-parent-hover"
-                                                  @click=${() => this._removeMember(member)}
-                                                  title=${$l("Remove Member")}
-                                              >
-                                                  <pl-icon icon="cancel"></pl-icon>
-                                              </pl-button>
+                                                  <pl-button
+                                                      class="small slim transparent reveal-on-parent-hover"
+                                                      @click=${() => this._removeMember(member)}
+                                                      title=${$l("Remove Member")}
+                                                  >
+                                                      <pl-icon icon="cancel"></pl-icon>
+                                                  </pl-button>
+                                              </div>
+                                          `;
+                                      })
+                                    : html`
+                                          <div class="double-padded small subtle">
+                                              ${$l("This group does not have any members yet.")}
                                           </div>
-                                      `;
-                                  })
-                                : html`
-                                      <div class="double-padded small subtle">
-                                          ${$l("This group does not have any members yet.")}
-                                      </div>
-                                  `}
-                        </pl-list>
+                                      `}
+                            </pl-list>
+                        </div>
                     </section>
 
-                    <section class="double-margined box">
-                        <h2 class="center-aligning horizontal layout bg-dark border-bottom">
-                            <div class="padded uppercase stretch semibold">${$l("Vaults")}</div>
+                    <section class="double-margined">
+                        <h2 class="center-aligning horizontal layout">
+                            <div class="padded uppercase stretch semibold section-title">${$l("Vaults")}</div>
 
                             <pl-button class="skinny half-margined transparent">
                                 <pl-icon icon="add"></pl-icon>
@@ -377,7 +378,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                                               ${this._availableVaults.map(
                                                   (vault) => html`
                                                       <div
-                                                          class="padded center-aligning horizontal layout list-item hover click"
+                                                          class="popover-padded center-aligning horizontal layout list-item hover click"
                                                           @click=${() => this._addVault(vault)}
                                                       >
                                                           <pl-vault-item
@@ -397,50 +398,51 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                                       `}
                             </pl-popover>
                         </h2>
-
-                        <pl-list>
-                            ${this._vaults.length
-                                ? this._vaults.map((v) => {
-                                      const vault = org.vaults.find((vault) => vault.id === v.id);
-                                      if (!vault) {
-                                          return;
-                                      }
-                                      return html`
-                                          <div class="padded list-item horizontal center-aligning layout">
-                                              <pl-vault-item
-                                                  .vault=${vault}
-                                                  .org=${this._org}
-                                                  class="stretch"
-                                              ></pl-vault-item>
-                                              <pl-button
-                                                  class="small slim transparent reveal-on-parent-hover"
-                                                  @click=${() => this._removeVault(v)}
-                                                  title=${$l("Remove Vault")}
-                                              >
-                                                  <pl-icon icon="cancel"></pl-icon>
-                                              </pl-button>
-                                              <pl-button
-                                                  .toggled=${!v.readonly}
-                                                  @click=${() => {
-                                                      v.readonly = !v.readonly;
-                                                      this.requestUpdate();
-                                                  }}
-                                                  .label=${$l("Write Permission")}
-                                                  class="small slim transparent disable-toggle-styling"
-                                                  title="${$l("Allow Editing")}"
-                                              >
-                                                  <pl-icon class="right-margined" icon="edit"></pl-icon>
-                                                  <pl-toggle class="small"></pl-toggle>
-                                              </pl-button>
+                        <div class="box">
+                            <pl-list>
+                                ${this._vaults.length
+                                    ? this._vaults.map((v) => {
+                                          const vault = org.vaults.find((vault) => vault.id === v.id);
+                                          if (!vault) {
+                                              return;
+                                          }
+                                          return html`
+                                              <div class="padded list-item horizontal center-aligning layout">
+                                                  <pl-vault-item
+                                                      .vault=${vault}
+                                                      .org=${this._org}
+                                                      class="stretch"
+                                                  ></pl-vault-item>
+                                                  <pl-button
+                                                      class="small slim transparent reveal-on-parent-hover"
+                                                      @click=${() => this._removeVault(v)}
+                                                      title=${$l("Remove Vault")}
+                                                  >
+                                                      <pl-icon icon="cancel"></pl-icon>
+                                                  </pl-button>
+                                                  <pl-button
+                                                      .toggled=${!v.readonly}
+                                                      @click=${() => {
+                                                          v.readonly = !v.readonly;
+                                                          this.requestUpdate();
+                                                      }}
+                                                      .label=${$l("Write Permission")}
+                                                      class="small slim transparent disable-toggle-styling"
+                                                      title="${$l("Allow Editing")}"
+                                                  >
+                                                      <pl-icon class="right-margined" icon="edit"></pl-icon>
+                                                      <pl-toggle class="small"></pl-toggle>
+                                                  </pl-button>
+                                              </div>
+                                          `;
+                                      })
+                                    : html`
+                                          <div class="double-padded small subtle">
+                                              ${$l("This group does not have access to any vaults yet.")}
                                           </div>
-                                      `;
-                                  })
-                                : html`
-                                      <div class="double-padded small subtle">
-                                          ${$l("This group does not have access to any vaults yet.")}
-                                      </div>
-                                  `}
-                        </pl-list>
+                                      `}
+                            </pl-list>
+                        </div>
                     </section>
                 </pl-scroller>
 

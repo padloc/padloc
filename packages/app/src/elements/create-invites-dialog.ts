@@ -181,7 +181,7 @@ export class CreateInvitesDialog extends Dialog<Org, Invite[]> {
 
             <div class="padded spacing horizontal evenly stretching layout">
                 <pl-button id="submitButton" @click=${this._submit} class="primary"> ${$l("Submit")} </pl-button>
-                <pl-button @click=${this.dismiss}>${$l("Cancel")}</pl-button>
+                <pl-button class="transparent" @click=${this.dismiss}>${$l("Cancel")}</pl-button>
             </div>
         `;
     }

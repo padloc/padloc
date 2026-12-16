@@ -1066,10 +1066,10 @@ export class StripeProvisioner extends BasicProvisioner {
         }
 
         const res = html`
-            <div class="box vertical layout">
-                <div class="padded bg-dark border-bottom">
+            <div class="vertical layout">
+                <div class="padded">
                     <div class="horizontal start-aligning layout uppercase semibold">
-                        <div class="stretch">${info.name}</div>
+                        <div class="stretch section-title">${info.name}</div>
                         ${isCurrent ? html`<div class="micro tag highlighted">Current Plan</div>` : ""}
                     </div>
                     <div class="small top-half-margined" style="line-height: 1.1em">
@@ -1093,66 +1093,80 @@ export class StripeProvisioner extends BasicProvisioner {
                     </div>
                     <div class="tiny subtle top-margined">${info.description}</div>
                 </div>
-                <div class="small stretch vertical layout">
-                    ${info.features
-                        .map(
-                            (feature) =>
-                                html`
-                                    <div
-                                        class="padded list-item horizontal spacing start-aligning layout ${hf &&
-                                        feature.toLowerCase().includes(hf)
-                                            ? "highlighted bold"
-                                            : ""}"
-                                    >
-                                        <pl-icon icon="check"></pl-icon>
-                                        <div class="stretch">${feature}</div>
-                                    </div>
-                                `
-                        )
-                        .join("")}
-                    ${info.disabledFeatures
-                        .map(
-                            (feature) =>
-                                html`
-                                    <div
-                                        class="padded list-item horizontal spacing start-aligning layout ${hf &&
-                                        feature.toLowerCase().includes(hf)
-                                            ? "highlighted bold"
-                                            : ""}"
-                                    >
-                                        <pl-icon icon="cancel"></pl-icon>
-                                        <div class="stretch"><s>${feature}</s></div>
-                                    </div>
-                                `
-                        )
-                        .join("")}
-                    <div class="list-item stretch"></div>
-                    ${(isCurrent && tier === Tier.Free) || !allowUpdate
-                        ? ""
-                        : isCurrent
-                        ? html`
-                              <div class="padded">
-                                  ${item?.quantity && item.quantity > 1
-                                      ? html`
-                                            <div class="text-centering padded bottom-margined">
-                                                <strong>Current seats:</strong> ${item.quantity}
-                                            </div>
-                                        `
-                                      : ""}
-                                  <a href="${await this._getPortalUrl(account, PortalAction.UpdateSubscription, tier)}">
-                                      <button class="text-centering fill-horizontally">Update</button>
-                                  </a>
-                              </div>
-                          `
-                        : html`
-                              <div class="padded">
-                                  <a href="${await this._getPortalUrl(account, PortalAction.UpdateSubscription, tier)}">
-                                      <button class="primary text-centering fill-horizontally">
-                                          ${subscription ? "Switch" : "Try Now"}
-                                      </button>
-                                  </a>
-                              </div>
-                          `}
+                <div class="box vertical layout stretch">
+                    <div class="small stretch vertical layout">
+                        ${info.features
+                            .map(
+                                (feature) =>
+                                    html`
+                                        <div
+                                            class="padded list-item horizontal spacing start-aligning layout ${hf &&
+                                            feature.toLowerCase().includes(hf)
+                                                ? "highlighted bold"
+                                                : ""}"
+                                        >
+                                            <pl-icon icon="check"></pl-icon>
+                                            <div class="stretch">${feature}</div>
+                                        </div>
+                                    `
+                            )
+                            .join("")}
+                        ${info.disabledFeatures
+                            .map(
+                                (feature) =>
+                                    html`
+                                        <div
+                                            class="padded list-item horizontal spacing start-aligning layout ${hf &&
+                                            feature.toLowerCase().includes(hf)
+                                                ? "highlighted bold"
+                                                : ""}"
+                                        >
+                                            <pl-icon icon="cancel"></pl-icon>
+                                            <div class="stretch"><s>${feature}</s></div>
+                                        </div>
+                                    `
+                            )
+                            .join("")}
+                        <div class="list-item stretch"></div>
+                        ${(isCurrent && tier === Tier.Free) || !allowUpdate
+                            ? ""
+                            : isCurrent
+                            ? html`
+                                  <div class="padded">
+                                      ${item?.quantity && item.quantity > 1
+                                          ? html`
+                                                <div class="text-centering padded bottom-margined">
+                                                    <strong>Current seats:</strong> ${item.quantity}
+                                                </div>
+                                            `
+                                          : ""}
+                                      <a
+                                          href="${await this._getPortalUrl(
+                                              account,
+                                              PortalAction.UpdateSubscription,
+                                              tier
+                                          )}"
+                                      >
+                                          <button class="text-centering fill-horizontally">Update</button>
+                                      </a>
+                                  </div>
+                              `
+                            : html`
+                                  <div class="padded">
+                                      <a
+                                          href="${await this._getPortalUrl(
+                                              account,
+                                              PortalAction.UpdateSubscription,
+                                              tier
+                                          )}"
+                                      >
+                                          <button class="primary text-centering fill-horizontally">
+                                              ${subscription ? "Switch" : "Try Now"}
+                                          </button>
+                                      </a>
+                                  </div>
+                              `}
+                    </div>
                 </div>
             </div>
         `;
@@ -1176,10 +1190,10 @@ export class StripeProvisioner extends BasicProvisioner {
         const paymentError = (latestInvoice?.payment_intent as Stripe.PaymentIntent)?.last_payment_error;
 
         return html`
-            <div class="box vertical layout">
-                <div class="padded bg-dark border-bottom">
+            <div class="vertical layout">
+                <div class="padded">
                     <div class="horizontal start-aligning layout uppercase semibold">
-                        <div class="stretch">${tierInfo.name}</div>
+                        <div class="stretch section-title">${tierInfo.name}</div>
                         <div class="tiny tag ${["active", "trialing"].includes(status) ? "highlighted" : "warning"}">
                             ${status}
                         </div>
@@ -1215,82 +1229,84 @@ export class StripeProvisioner extends BasicProvisioner {
                           `
                         : ""}
                 </div>
-                <div class="small">
-                    ${tierInfo.features
-                        .map(
-                            (feature) => html`
-                                <div class="padded list-item start-aligning spacing horizontal layout">
-                                    <pl-icon icon="check"></pl-icon>
-                                    <div class="stretch">${feature}</div>
-                                </div>
-                            `
-                        )
-                        .join("")}
-                    ${tierInfo.disabledFeatures
-                        .map(
-                            (feature) => html`
-                                <div class="padded list-item start-aligning spacing horizontal layout">
-                                    <pl-icon icon="cancel"></pl-icon>
-                                    <div class="stretch"><s>${feature}</s></div>
-                                </div>
-                            `
-                        )
-                        .join("")}
-                    <div class="padded list-item spacing vertical layout">
-                        ${subscription
-                            ? html`
-                                  ${item?.quantity && item.quantity > 1
-                                      ? html`
-                                            <div class="text-centering padded bottom-margined">
-                                                <strong>Current seats:</strong>
-                                                ${item.quantity}
-                                            </div>
-                                        `
-                                      : ""}
-                                  ${subscription.cancel_at_period_end
-                                      ? html`
-                                            <a
-                                                href="${await this._getPortalUrl(
-                                                    account,
-                                                    PortalAction.ReactivateSubscription
-                                                )}"
-                                            >
-                                                <button class="primary text-centering fill-horizontally">
-                                                    Reactive
-                                                </button>
-                                            </a>
-                                        `
-                                      : html`
-                                            <a
-                                                href="${await this._getPortalUrl(
-                                                    account,
-                                                    PortalAction.UpdateSubscription,
-                                                    tier
-                                                )}"
-                                            >
-                                                <button class="text-centering fill-horizontally">Update</button>
-                                            </a>
-                                            <a href="#billing-plans">
-                                                <button class="primary text-centering fill-horizontally">
-                                                    Switch Plan
-                                                </button>
-                                            </a>
-                                        `}
-                              `
-                            : html`
-                                  <a href="#billing-plans">
-                                      <button class="primary text-centering fill-horizontally">Upgrade</button>
-                                  </a>
-                              `}
+                <div class="box vertical layout stretch">
+                    <div class="small">
+                        ${tierInfo.features
+                            .map(
+                                (feature) => html`
+                                    <div class="padded list-item start-aligning spacing horizontal layout">
+                                        <pl-icon icon="check"></pl-icon>
+                                        <div class="stretch">${feature}</div>
+                                    </div>
+                                `
+                            )
+                            .join("")}
+                        ${tierInfo.disabledFeatures
+                            .map(
+                                (feature) => html`
+                                    <div class="padded list-item start-aligning spacing horizontal layout">
+                                        <pl-icon icon="cancel"></pl-icon>
+                                        <div class="stretch"><s>${feature}</s></div>
+                                    </div>
+                                `
+                            )
+                            .join("")}
+                        <div class="padded list-item spacing vertical layout">
+                            ${subscription
+                                ? html`
+                                      ${item?.quantity && item.quantity > 1
+                                          ? html`
+                                                <div class="text-centering padded bottom-margined">
+                                                    <strong>Current seats:</strong>
+                                                    ${item.quantity}
+                                                </div>
+                                            `
+                                          : ""}
+                                      ${subscription.cancel_at_period_end
+                                          ? html`
+                                                <a
+                                                    href="${await this._getPortalUrl(
+                                                        account,
+                                                        PortalAction.ReactivateSubscription
+                                                    )}"
+                                                >
+                                                    <button class="primary text-centering fill-horizontally">
+                                                        Reactive
+                                                    </button>
+                                                </a>
+                                            `
+                                          : html`
+                                                <a
+                                                    href="${await this._getPortalUrl(
+                                                        account,
+                                                        PortalAction.UpdateSubscription,
+                                                        tier
+                                                    )}"
+                                                >
+                                                    <button class="text-centering fill-horizontally">Update</button>
+                                                </a>
+                                                <a href="#billing-plans">
+                                                    <button class="primary text-centering fill-horizontally">
+                                                        Switch Plan
+                                                    </button>
+                                                </a>
+                                            `}
+                                  `
+                                : html`
+                                      <a href="#billing-plans">
+                                          <button class="primary text-centering fill-horizontally">Upgrade</button>
+                                      </a>
+                                  `}
+                        </div>
                     </div>
                 </div>
             </div>
             ${latestInvoice
                 ? html`
-                      <div class="box vertical layout">
-                          <div class="padded bg-dark border-bottom">
+                      <div class="vertical layout">
+                          <div class="padded">
                               <div class="horizontal start-aligning layout uppercase semibold">
-                                  <div class="stretch">Latest Invoice</div>
+                                  <div class="stretch section-title">Latest Invoice</div>
                                   <div class="tiny tag ${paymentError ? "negative" : ""} highlighted">
                                       ${paymentError ? "failed payment" : latestInvoice.status}
                                   </div>
@@ -1299,58 +1315,60 @@ export class StripeProvisioner extends BasicProvisioner {
                                   ${new Date(latestInvoice.created * 1000).toLocaleDateString(country)}
                               </div>
                           </div>
-                          <div>
-                              <a
-                                  href="${latestInvoice.hosted_invoice_url!}"
-                                  class="${paymentError ? "negative highlighted" : ""}"
-                              >
-                                  <div class="small double-padded list-item">
-                                      ${latestInvoice.lines.data
-                                          .map(
-                                              (line) => html`
-                                                  <div class="spacing horizontal layout">
-                                                      <div class="stretch">${line.description}</div>
-                                                      <div class="bold">
-                                                          ${new Intl.NumberFormat(country, {
-                                                              style: "currency",
-                                                              currency: line.currency,
-                                                          }).format(line.amount / 100)}
+                          <div class="box vertical layout stretch">
+                              <div>
+                                  <a
+                                      href="${latestInvoice.hosted_invoice_url!}"
+                                      class="${paymentError ? "negative highlighted" : ""}"
+                                  >
+                                      <div class="small double-padded list-item">
+                                          ${latestInvoice.lines.data
+                                              .map(
+                                                  (line) => html`
+                                                      <div class="spacing horizontal layout">
+                                                          <div class="stretch">${line.description}</div>
+                                                          <div class="bold">
+                                                              ${new Intl.NumberFormat(country, {
+                                                                  style: "currency",
+                                                                  currency: line.currency,
+                                                              }).format(line.amount / 100)}
+                                                          </div>
                                                       </div>
-                                                  </div>
-                                              `
-                                          )
-                                          .join("")}
-                                      ${latestInvoice.lines.data.length > 1
-                                          ? html`
-                                                <div class="horizontal top-margined layout">
-                                                    <div class="stretch"></div>
-                                                    <div
-                                                        class="bold padded"
-                                                        style="margin-right: -0.5em; border-top: solid 1px;"
-                                                    >
-                                                        ${new Intl.NumberFormat(country, {
-                                                            style: "currency",
-                                                            currency: latestInvoice.currency,
-                                                        }).format(latestInvoice.total / 100)}
+                                                  `
+                                              )
+                                              .join("")}
+                                          ${latestInvoice.lines.data.length > 1
+                                              ? html`
+                                                    <div class="horizontal top-margined layout">
+                                                        <div class="stretch"></div>
+                                                        <div
+                                                            class="bold padded"
+                                                            style="margin-right: -0.5em; border-top: solid 1px;"
+                                                        >
+                                                            ${new Intl.NumberFormat(country, {
+                                                                style: "currency",
+                                                                currency: latestInvoice.currency,
+                                                            }).format(latestInvoice.total / 100)}
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            `
-                                          : ""}
-                                      ${paymentError
-                                          ? html`
-                                                <div class="top-margined bold">
-                                                    <pl-icon icon="error" class="inline"></pl-icon>
-                                                    ${paymentError.message ||
-                                                    "There was a problem with your payment method."}
-                                                </div>
-                                            `
-                                          : ""}
-                                  </div>
-                              </a>
-                              <div class="small padded list-item spacing vertical layout">
-                                  <a href="${await this._getPortalUrl(account)}">
-                                      <button class="text-centering fill-horizontally">All Invoices</button>
+                                                `
+                                              : ""}
+                                          ${paymentError
+                                              ? html`
+                                                    <div class="top-margined bold">
+                                                        <pl-icon icon="error" class="inline"></pl-icon>
+                                                        ${paymentError.message ||
+                                                        "There was a problem with your payment method."}
+                                                    </div>
+                                                `
+                                              : ""}
+                                      </div>
                                   </a>
+                                  <div class="small padded list-item spacing vertical layout">
+                                      <a href="${await this._getPortalUrl(account)}">
+                                          <button class="text-centering fill-horizontally">All Invoices</button>
+                                      </a>
+                                  </div>
                               </div>
                           </div>
                       </div>
@@ -1368,77 +1386,83 @@ export class StripeProvisioner extends BasicProvisioner {
         const paymentIntent = latestInvoice?.payment_intent as Stripe.PaymentIntent;
         const paymentError = paymentIntent?.last_payment_error;
         return html`
-            <div class="box vertical layout">
-                <div class="padded bg-dark border-bottom uppercase semibold">Billing Address</div>
-                <div class="small vertical layout">
-                    <div class="list-item padded">
-                        <div class="small highlighted">Email</div>
-                        <div>${customer.email}</div>
-                    </div>
-                    <div class="list-item padded">
-                        <div class="small highlighted">Address</div>
-                        ${customer.name ? html`<div>${customer.name}</div>` : ""}
-                        ${customer.address?.line1 ? html`<div>${customer.address?.line1}</div>` : ""}
-                        ${customer.address?.line2 ? html`<div>${customer.address?.line2}</div>` : ""}
-                        ${customer.address?.city
-                            ? html`<div>${customer.address?.postal_code} ${customer.address?.city}</div>`
+            <div class="vertical layout">
+                <div class="padded uppercase semibold section-title">Billing Address</div>
+                <div class="box vertical layout stretch">
+                    <div class="small vertical layout">
+                        <div class="list-item padded">
+                            <div class="small highlighted">Email</div>
+                            <div>${customer.email}</div>
+                        </div>
+                        <div class="list-item padded">
+                            <div class="small highlighted">Address</div>
+                            ${customer.name ? html`<div>${customer.name}</div>` : ""}
+                            ${customer.address?.line1 ? html`<div>${customer.address?.line1}</div>` : ""}
+                            ${customer.address?.line2 ? html`<div>${customer.address?.line2}</div>` : ""}
+                            ${customer.address?.city
+                                ? html`<div>${customer.address?.postal_code} ${customer.address?.city}</div>`
+                                : ""}
+                        </div>
+                        ${customer.tax_ids?.data[0]
+                            ? html`
+                                  <div class="list-item padded">
+                                      <div class="small highlighted">Tax ID</div>
+                                      <div>${customer.tax_ids.data[0].value}</div>
+                                  </div>
+                              `
                             : ""}
-                    </div>
-                    ${customer.tax_ids?.data[0]
-                        ? html`
-                              <div class="list-item padded">
-                                  <div class="small highlighted">Tax ID</div>
-                                  <div>${customer.tax_ids.data[0].value}</div>
-                              </div>
-                          `
-                        : ""}
-                    <div class="padded list-item">
-                        <a href="${await this._getPortalUrl(account, PortalAction.UpdateBillingInfo)}">
-                            <button class="text-centering fill-horizontally">Update</button>
-                        </a>
+                        <div class="padded list-item">
+                            <a href="${await this._getPortalUrl(account, PortalAction.UpdateBillingInfo)}">
+                                <button class="text-centering fill-horizontally">Update</button>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="box vertical layout">
-                <div class="padded bg-dark border-bottom uppercase semibold">Payment Methods</div>
-                <div class="small vertical layout">
-                    ${paymentMethods
-                        .map(({ id, card }) => {
-                            return html`
-                                ${card
-                                    ? html`
-                                          <div class="double-padded list-item">
-                                              <div class="center-aligning spacing horizontal layout">
-                                                  <pl-icon icon="credit"></pl-icon>
-                                                  <div class="stretch">•••• ${card.last4}</div>
-                                                  <div class="subtle">Expires ${card.exp_month} / ${card.exp_year}</div>
+            <div class="vertical layout">
+                <div class="padded uppercase semibold section-title">Payment Methods</div>
+                <div class="box vertical layout stretch">
+                    <div class="small vertical layout">
+                        ${paymentMethods
+                            .map(({ id, card }) => {
+                                return html`
+                                    ${card
+                                        ? html`
+                                              <div class="double-padded list-item">
+                                                  <div class="center-aligning spacing horizontal layout">
+                                                      <pl-icon icon="credit"></pl-icon>
+                                                      <div class="stretch">•••• ${card.last4}</div>
+                                                      <div class="subtle">
+                                                          Expires ${card.exp_month} / ${card.exp_year}
+                                                      </div>
+                                                  </div>
+                                                  ${paymentError && paymentError.payment_method?.id === id
+                                                      ? html`<div class="negative highlighted top-margined">
+                                                            <pl-icon icon="error" class="inline"></pl-icon>
+                                                            ${paymentError.message ||
+                                                            "There was a problem with your payment method."}
+                                                        </div>`
+                                                      : ""}
                                               </div>
-                                              ${paymentError && paymentError.payment_method?.id === id
-                                                  ? html`<div class="negative highlighted top-margined">
-                                                        <pl-icon icon="error" class="inline"></pl-icon>
-                                                        ${paymentError.message ||
-                                                        "There was a problem with your payment method."}
-                                                    </div>`
-                                                  : ""}
-                                          </div>
-                                      `
-                                    : ""}
-                            `;
-                        })
-                        .join("")}
-                    <div class="padded list-item stretch">
-                        ${paymentMethods.length
-                            ? html`
-                                  <a href="${await this._getPortalUrl(account)}">
-                                      <button class="text-centering fill-horizontally">Update</button>
-                                  </a>
-                              `
-                            : html`
-                                  <a href="${await this._getPortalUrl(account, PortalAction.AddPaymentMethod)}">
-                                      <button class="text-centering fill-horizontally">Add Payment Method</button>
-                                  </a>
-                              `}
+                                          `
+                                        : ""}
+                                `;
+                            })
+                            .join("")}
+                        <div class="padded list-item stretch">
+                            ${paymentMethods.length
+                                ? html`
+                                      <a href="${await this._getPortalUrl(account)}">
+                                          <button class="text-centering fill-horizontally">Update</button>
+                                      </a>
+                                  `
+                                : html`
+                                      <a href="${await this._getPortalUrl(account, PortalAction.AddPaymentMethod)}">
+                                          <button class="text-centering fill-horizontally">Add Payment Method</button>
+                                      </a>
+                                  `}
+                        </div>
                     </div>
                 </div>
             </div>

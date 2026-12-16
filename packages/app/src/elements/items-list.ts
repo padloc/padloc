@@ -359,8 +359,8 @@ export class VaultItemListItem extends LitElement {
                 ${tags.map(
                     (tag) => html`
                         <div
-                            class="tiny tag ${tag.class} ellipsis"
-                            style="align-self: start; color: ${tag.color || "inherit"}"
+                            class="tiny tag ${tag.class} ${tag.color ? "colored" : ""} ellipsis"
+                            style="align-self: start; --tag-color: ${tag.color || "initial"}"
                         >
                             ${tag.icon ? html`<pl-icon icon="${tag.icon}" class="inline"></pl-icon>` : ""}
                             ${tag.name ? html`${tag.name}` : ""}
@@ -621,8 +621,15 @@ export class ItemsList extends StateMixin(LitElement) {
 
             .list-item {
                 --list-item-border-color: var(--items-list-item-border-color);
-                /* overflow: hidden; */
+                /* Row and header insets, large icon and spacing before the name. */
+                --name-start: calc(1em + 1.8 * var(--font-size-large) + 0.5 * var(--spacing));
                 border-bottom: solid 1px var(--list-item-border-color);
+                border-image: linear-gradient(
+                        to right,
+                        transparent var(--name-start),
+                        var(--list-item-border-color) var(--name-start)
+                    )
+                    1;
             }
 
             .list-item[aria-selected="true"] {

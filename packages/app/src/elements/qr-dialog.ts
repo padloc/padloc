@@ -25,7 +25,7 @@ export class QRDialog extends Dialog<void, string> {
             }
 
             .scrim {
-                background: transparent;
+                display: none;
             }
 
             header.padded {
@@ -39,7 +39,7 @@ export class QRDialog extends Dialog<void, string> {
                 width: 300px;
                 height: 300px;
                 border: solid 3px var(--color-negative);
-                border-radius: 1em;
+                border-radius: var(--border-radius);
                 margin: auto;
             }
         `,

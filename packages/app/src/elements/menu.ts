@@ -18,7 +18,7 @@ import { formatDateFromNow } from "../lib/util";
 import { until } from "lit/directives/until.js";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import "./icon";
-import { fontWeightWithIcon } from "../styles/mixins";
+import { fontWeightWithIcon, glassLayer } from "../styles/mixins";
 
 const orgPages = [
     { path: "dashboard", label: $l("Dashboard"), icon: "dashboard" },
@@ -168,9 +168,14 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 display: flex;
                 flex-direction: column;
                 position: relative;
-                background: var(--menu-background);
+                isolation: isolate;
                 color: var(--color-foreground);
                 border-right: solid 1px var(--border-color);
+            }
+
+            :host::before {
+                ${glassLayer()}
+                background: var(--menu-background);
             }
 
             .sub-list {
@@ -188,10 +193,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
             .menu-item {
                 margin: 0 var(--spacing);
-            }
-
-            .menu-item:not(:last-child) {
-                margin-bottom: calc(0.5 * var(--spacing));
             }
 
             .syncing {

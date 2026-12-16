@@ -71,6 +71,17 @@ export class Dialog<I, R> extends LitElement {
                 pointer-events: none;
             }
 
+            .dialog-header {
+                padding-block: calc(1.5 * var(--spacing));
+            }
+
+            .dialog-header .title-icon {
+                /* Account for the shared SVG scale. */
+                width: 1.12em;
+                height: 1.12em;
+                font-size: calc(0.9lh / 1.12);
+            }
+
             .outer {
                 padding: 0.5em;
                 box-sizing: border-box;
@@ -79,7 +90,9 @@ export class Dialog<I, R> extends LitElement {
             }
 
             .scrim {
-                background: #000000;
+                background: var(--dialog-backdrop, transparent);
+                -webkit-backdrop-filter: blur(3px);
+                backdrop-filter: blur(3px);
                 opacity: 0;
                 transition: opacity 400ms cubic-bezier(0.6, 0, 0.2, 1);
                 ${mixins.fullbleed()};
@@ -87,8 +100,10 @@ export class Dialog<I, R> extends LitElement {
             }
 
             :host([open]) .scrim {
-                opacity: 0.8;
+                opacity: 1;
             }
+
+            ${mixins.frostedOverlay(".inner")}
 
             .inner {
                 position: relative;
@@ -98,9 +113,7 @@ export class Dialog<I, R> extends LitElement {
                 box-sizing: border-box;
                 max-width: var(--pl-dialog-max-width, 400px);
                 z-index: 1;
-                border-radius: 1em;
-                box-shadow: rgba(0, 0, 0, 0.25) 0 0 5px;
-                background: var(--color-background);
+                border-radius: var(--border-radius);
                 display: flex;
                 flex-direction: column;
             }
@@ -138,6 +151,22 @@ export class Dialog<I, R> extends LitElement {
             <div class="fullbleed centering vertical layout loading-scrim" ?hidden=${!this.loading}>
                 <pl-spinner ?active=${this.loading}></pl-spinner>
             </div>
+        `;
+    }
+
+    protected renderHeader(title: string, icon: string, showClose = false) {
+        return html`
+            <header class="dialog-header horizontally-double-padded border-bottom horizontal layout center-aligning">
+                <div class="large semibold stretch horizontal layout center-aligning half-spacing">
+                    <pl-icon class="title-icon" .icon=${icon}></pl-icon>
+                    <span>${title}</span>
+                </div>
+                ${showClose
+                    ? html`<pl-button class="transparent slim" @click=${this.dismiss}>
+                          <pl-icon icon="cancel"></pl-icon>
+                      </pl-button>`
+                    : ""}
+            </header>
         `;
     }
 
