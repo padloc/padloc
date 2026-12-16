@@ -170,7 +170,7 @@ export class VaultItemListItem extends LitElement {
             }
 
             .item-header {
-                margin: 0.25em 0 0 0.5em;
+                margin: 0.25em var(--row-inset, 0em) 0 0.5em;
             }
 
             .item-fields {
@@ -178,12 +178,36 @@ export class VaultItemListItem extends LitElement {
                 display: flex;
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
-                /* scroll-snap-type: x proximity; */
-                /* scroll-padding: 1em; */
                 scroll-behavior: smooth;
                 pointer-events: auto;
-                padding: 0 0.5em 0 3em;
-                margin: 0.25em -0.5em 0 -0.5em;
+                /* Inset the viewport, keeping the first field aligned with the item name. */
+                --edge: calc(0.5em - var(--row-inset, 0em));
+                padding: 0 var(--edge) 0 calc(2.5em + var(--edge));
+                margin: 0.25em calc(-1 * var(--edge)) 0;
+            }
+
+            .item-fields:is([can-scroll-left], [can-scroll-right]) {
+                --field-mask: linear-gradient(
+                    to right,
+                    transparent,
+                    black var(--fade-left, 0em),
+                    black calc(100% - var(--fade-right, 0em)),
+                    transparent
+                );
+                -webkit-mask-image: var(--field-mask);
+                mask-image: var(--field-mask);
+            }
+
+            :host(:hover) .item-fields {
+                --fade-width: 2.5em;
+            }
+
+            .item-fields[can-scroll-left] {
+                --fade-left: var(--fade-width, 1.5em);
+            }
+
+            .item-fields[can-scroll-right] {
+                --fade-right: var(--fade-width, 1.5em);
             }
 
             .item-field {
@@ -386,7 +410,12 @@ export class VaultItemListItem extends LitElement {
                     <pl-icon icon="arrow-right"></pl-icon>
                 </pl-button>
 
-                <div class="item-fields hide-scrollbar" @scroll=${this._scroll}>
+                <div
+                    class="item-fields hide-scrollbar"
+                    ?can-scroll-left=${this._canScrollLeft}
+                    ?can-scroll-right=${this._canScrollRight}
+                    @scroll=${this._scroll}
+                >
                     ${item.fields.map((f: Field, i: number) => {
                         return html`
                             <div
@@ -620,6 +649,9 @@ export class ItemsList extends StateMixin(LitElement) {
             }
 
             .list-item {
+                position: relative;
+                isolation: isolate;
+                --row-inset: calc(var(--spacing) / 2);
                 --list-item-border-color: var(--items-list-item-border-color);
                 /* Row and header insets, large icon and spacing before the name. */
                 --name-start: calc(1em + 1.8 * var(--font-size-large) + 0.5 * var(--spacing));
@@ -633,7 +665,43 @@ export class ItemsList extends StateMixin(LitElement) {
             }
 
             .list-item[aria-selected="true"] {
-                overflow: hidden;
+                color: inherit;
+            }
+
+            .list-item[aria-selected="true"],
+            .list-item:focus:not([aria-selected="true"]) {
+                background: transparent;
+                box-shadow: none;
+            }
+
+            .list-item::before,
+            .list-item > .click::after {
+                inset: var(--row-inset);
+                width: auto;
+                height: auto;
+                border-radius: var(--border-radius);
+            }
+
+            .list-item::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                /* Fields and scroll arrows receive pointer events above the row's click target. */
+                .list-item[aria-selected="false"]:has(> .fullbleed:hover)::before {
+                    background: var(--color-shade-1);
+                }
+            }
+
+            .list-item:focus-visible::before {
+                outline: 1px solid var(--color-highlight);
+            }
+
+            .list-item[aria-selected="true"]::before {
+                background: var(--list-item-selected-background);
             }
 
             .item-check {
@@ -1051,7 +1119,7 @@ export class ItemsList extends StateMixin(LitElement) {
                 class="list-item center-aligning horizontal layout"
                 @click=${() => this.selectItem(li)}
             >
-                <div class="fullbleed click" style="border-radius: inherit"></div>
+                <div class="fullbleed click"></div>
                 <pl-vault-item-list-item
                     .item=${item}
                     .vault=${vault}
