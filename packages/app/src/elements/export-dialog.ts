@@ -1,3 +1,4 @@
+import { optionRow, vaultOption } from "./select-options";
 import { Vault } from "@padloc/core/src/vault";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { saveFile } from "@padloc/core/src/platform";
@@ -23,10 +24,8 @@ export class ExportDialog extends Dialog<void, void> {
 
     renderContent() {
         const vault = this._vaultSelect?.value;
-        const itemCount =
-            vault instanceof Vault
-                ? vault.items.size
-                : app.vaults.reduce((currentItemCount, appVault) => appVault.items.size + currentItemCount, 0);
+        const totalCount = app.vaults.reduce((count, vault) => count + vault.items.size, 0);
+        const itemCount = vault instanceof Vault ? vault.items.size : totalCount;
 
         return html`
             <div class="padded vertical spacing layout">
@@ -34,7 +33,14 @@ export class ExportDialog extends Dialog<void, void> {
 
                 <pl-select
                     id="vaultSelect"
-                    .options=${[ALL_VAULTS_OPTION, ...app.vaults].map((v) => ({ value: v }))}
+                    .options=${[
+                        {
+                            value: ALL_VAULTS_OPTION,
+                            label: `${ALL_VAULTS_OPTION} (${totalCount})`,
+                            content: optionRow("vaults", ALL_VAULTS_OPTION, undefined, totalCount),
+                        },
+                        ...app.vaults.map((vault) => vaultOption(vault, "export")),
+                    ]}
                     .label=${$l("Target Vault")}
                     @change=${() => this.requestUpdate()}
                 >
@@ -42,7 +48,15 @@ export class ExportDialog extends Dialog<void, void> {
 
                 <pl-select
                     id="formatSelect"
-                    .options=${supportedFormats}
+                    .options=${supportedFormats.map(({ value, label }) => {
+                        const encrypted = value === PBES2.value;
+                        const description = encrypted ? $l("Password-protected") : $l("Unencrypted");
+                        return {
+                            value,
+                            label: `${label} — ${description}`,
+                            content: optionRow(encrypted ? "lock" : "unlock", label, description),
+                        };
+                    })}
                     .label=${$l("Format")}
                     @change=${() => this.requestUpdate()}
                 ></pl-select>

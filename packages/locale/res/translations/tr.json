@@ -212,6 +212,10 @@
     "Kasa Seç"
   ],
   [
+    "Item Type",
+    "Öğe türü"
+  ],
+  [
     "What kind of item you would like to add?",
     "Ne tür bir kayıt eklemek istersiniz?"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "Hedef Kasa"
+  ],
+  [
+    "Password-protected",
+    "Parola korumalı"
+  ],
+  [
+    "Unencrypted",
+    "Şifrelenmemiş"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     ""
+  ],
+  [
+    "Generates rotating codes",
+    "Süreli kodlar üretir"
+  ],
+  [
+    "Ignore/skip this column",
+    "Bu sütunu atla"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     "Yatay Çizgi Yerleştir"
   ],
   [
+    "Read-only",
+    "Salt okunur"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     "Tema"
+  ],
+  [
+    "System",
+    "Sistem"
+  ],
+  [
+    "Light",
+    "Açık"
+  ],
+  [
+    "Dark",
+    "Koyu"
   ],
   [
     "Favicons",

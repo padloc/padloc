@@ -1,3 +1,4 @@
+import { vaultOption } from "./select-options";
 import { Vault } from "@padloc/core/src/vault";
 import { VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -30,16 +31,16 @@ export class MoveItemsDialog extends Dialog<{ vault: Vault; item: VaultItem }[],
             this.items.length === 1 ? `'${this.items[0].item.name}'` : $l("{0} Items", this.items.length.toString());
 
         return html`
-            <div class="padded spacing vertical layout">
-                <h1 class="large margined text-centering">${$l("Move {0} To", itemsDescription)}</h1>
+            ${this.renderHeader($l("Move {0} To", itemsDescription), "share")}
 
+            <div class="padded spacing vertical layout">
                 <div class="padded subtle text-centering" ?hidden=${!!this.vaults.length}>
                     ${$l("No target vaults available!")}
                 </div>
 
                 <pl-select
                     id="vaultSelect"
-                    .options=${this.vaults.map((v) => ({ value: v, disabled: !app.isEditable(v) }))}
+                    .options=${this.vaults.map((vault) => vaultOption(vault, "write"))}
                     .label=${$l("Vault")}
                     ?hidden=${!this.vaults.length}
                 >
@@ -77,9 +78,8 @@ export class MoveItemsDialog extends Dialog<{ vault: Vault; item: VaultItem }[],
         const sourceVaults = this.items.reduce((sv, i) => sv.add(i.vault), new Set<Vault>());
         this.vaults =
             sourceVaults.size === 1
-                ? app.vaults.filter((v) => app.hasWritePermissions(v) && v !== sourceVaults.values().next().value)
-                : app.vaults.filter((v) => app.hasWritePermissions(v));
-        // this._vaultSelect.options = vaults;
+                ? app.vaults.filter((v) => app.isEditable(v) && v !== sourceVaults.values().next().value)
+                : app.vaults.filter((v) => app.isEditable(v));
         await this.updateComplete;
         this._vaultSelect.value = this.vaults[0];
         return super.show();

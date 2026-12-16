@@ -212,6 +212,10 @@
     "Seleziona Archivio"
   ],
   [
+    "Item Type",
+    "Tipo di elemento"
+  ],
+  [
     "What kind of item you would like to add?",
     "Che tipo di elementi vuoi aggiungere"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "Archivio Selezionato"
+  ],
+  [
+    "Password-protected",
+    "Protetto da password"
+  ],
+  [
+    "Unencrypted",
+    "Non cifrato"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     ""
+  ],
+  [
+    "Generates rotating codes",
+    "Genera codici temporanei"
+  ],
+  [
+    "Ignore/skip this column",
+    "Ignora questa colonna"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     "Inserisci linea orizzontale"
   ],
   [
+    "Read-only",
+    "Sola lettura"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     "Tema"
+  ],
+  [
+    "System",
+    "Sistema"
+  ],
+  [
+    "Light",
+    "Chiaro"
+  ],
+  [
+    "Dark",
+    "Scuro"
   ],
   [
     "Favicons",

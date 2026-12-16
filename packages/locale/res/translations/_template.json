@@ -212,6 +212,10 @@
     ""
   ],
   [
+    "Item Type",
+    ""
+  ],
+  [
     "What kind of item you would like to add?",
     ""
   ],
@@ -261,6 +265,14 @@
   ],
   [
     "Target Vault",
+    ""
+  ],
+  [
+    "Password-protected",
+    ""
+  ],
+  [
+    "Unencrypted",
     ""
   ],
   [
@@ -501,6 +513,14 @@
   ],
   [
     "Restore Version",
+    ""
+  ],
+  [
+    "Generates rotating codes",
+    ""
+  ],
+  [
+    "Ignore/skip this column",
     ""
   ],
   [
@@ -1520,6 +1540,10 @@
     ""
   ],
   [
+    "Read-only",
+    ""
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1585,6 +1609,18 @@
   ],
   [
     "Theme",
+    ""
+  ],
+  [
+    "System",
+    ""
+  ],
+  [
+    "Light",
+    ""
+  ],
+  [
+    "Dark",
     ""
   ],
   [

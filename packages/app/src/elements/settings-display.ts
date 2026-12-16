@@ -1,3 +1,4 @@
+import { optionRow } from "./select-options";
 import "./button";
 import "./scroller";
 import { html, LitElement } from "lit";
@@ -59,7 +60,16 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                         <div class="box">
                             <pl-select
                                 class="transparent"
-                                .options=${[{ value: "auto" }, { value: "light" }, { value: "dark" }]}
+                                .accessibleLabel=${$l("Theme")}
+                                .options=${[
+                                    { value: "auto", label: $l("System") },
+                                    { value: "light", label: $l("Light") },
+                                    { value: "dark", label: $l("Dark") },
+                                ].map(({ value, label }) => ({
+                                    value,
+                                    label,
+                                    content: optionRow("theme-" + value, label),
+                                }))}
                                 id="themeSelect"
                                 .value=${this.state.settings.theme as any}
                             ></pl-select>

@@ -1,3 +1,4 @@
+import { optionRow } from "./select-options";
 import { css, customElement, html, LitElement, property, query } from "lit-element";
 import { Editor } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
@@ -251,17 +252,19 @@ export class RichInput extends LitElement {
                     <div class="half-spacing left-padded horizontal layout border-left">
                         <pl-select
                             class="slim"
-                            .value=${this.mode as any}
                             .options=${[
                                 {
                                     label: "WYSIWYG",
+                                    content: optionRow("edit", "WYSIWYG"),
                                     value: "wysiwyg",
                                 },
                                 {
                                     label: "Markdown",
+                                    content: optionRow("markdown", "Markdown"),
                                     value: "markdown",
                                 },
                             ]}
+                            .value=${this.mode}
                             hidden
                         ></pl-select>
 

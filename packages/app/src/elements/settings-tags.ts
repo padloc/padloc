@@ -28,6 +28,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
     private async _renameTag(tag: TagInfo) {
         const newName = await prompt($l("Please enter the new tag name."), {
             title: $l("Rename Tag"),
+            headerIcon: "edit",
             confirmLabel: $l("Save"),
         });
         if (newName) {

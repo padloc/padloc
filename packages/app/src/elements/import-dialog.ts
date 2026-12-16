@@ -1,3 +1,4 @@
+import { optionRow, vaultOption } from "./select-options";
 import { Vault } from "@padloc/core/src/vault";
 import { VaultItem, FIELD_DEFS, FieldType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -12,16 +13,6 @@ import { ToggleButton } from "./toggle-button";
 import { customElement, query, state, queryAll } from "lit/decorators.js";
 import { html, css } from "lit";
 import { selectFile } from "../lib/util";
-
-const fieldTypeOptions = Object.keys(FIELD_DEFS).map((fieldType) => ({
-    label: FIELD_DEFS[fieldType as FieldType].name as string,
-    value: fieldType,
-}));
-
-fieldTypeOptions.push({
-    label: "Ignore/skip this column",
-    value: "skip",
-});
 
 const csvSupportedFormatValues = imp.csvSupportedFormats.map((importFormat) => importFormat.value);
 
@@ -71,8 +62,19 @@ export class ImportDialog extends Dialog<File, void> {
         const hasChosenCsvSupportedFormat = Boolean(
             this._formatSelect?.value && csvSupportedFormatValues.includes(this._formatSelect?.value)
         );
+        const fieldTypeOptions = Object.values(FIELD_DEFS).map(({ type, name, icon }) => {
+            const description = type === FieldType.Totp ? $l("Generates rotating codes") : undefined;
+            return {
+                value: type as string,
+                label: description ? `${name} — ${description}` : name,
+                content: optionRow(icon, name, description),
+            };
+        });
+        const skipLabel = $l("Ignore/skip this column");
+        fieldTypeOptions.push({ value: "skip", label: skipLabel, content: optionRow("cancel", skipLabel) });
         const formatOptions = imp.supportedFormats.map((importFormat) => ({
             ...importFormat,
+            content: optionRow(importFormat.value === imp.PBES2.value ? "lock" : "file", importFormat.label),
             disabled: hasChosenCsvSupportedFormat && !csvSupportedFormatValues.includes(importFormat.value),
         }));
 
@@ -106,16 +108,17 @@ export class ImportDialog extends Dialog<File, void> {
                         <pl-select
                             id=${"nameColumnSelect"}
                             .label=${$l("Name Column")}
-                            .options=${this._nameColumnSelectOptions()}
-                            .selectedIndex=${this._nameColumnSelect?.selectedIndex}
+                            .options=${this._columnOptions()}
                             @change=${this._handleNameColumnChange}
                         ></pl-select>
 
                         <pl-select
                             id=${"tagsColumnSelect"}
                             .label=${$l("Tags Column")}
-                            .options=${this._tagsColumnSelectOptions()}
-                            .selectedIndex=${this._tagsColumnSelect?.selectedIndex}
+                            .options=${[
+                                { label: $l("None"), value: -1, content: optionRow("cancel", $l("None")) },
+                                ...this._columnOptions(),
+                            ]}
                             @change=${this._handleTagsColumnChange}
                         ></pl-select>
 
@@ -157,7 +160,6 @@ export class ImportDialog extends Dialog<File, void> {
                                     <pl-select
                                         id=${`itemColumnSelect-${itemColumnIndex}`}
                                         class="field-type-select"
-                                        icon=${FIELD_DEFS[itemColumn.type as FieldType]?.icon || "text"}
                                         .label=${$l("Field Type")}
                                         .options=${fieldTypeOptions}
                                         .value=${itemColumn.type}
@@ -171,10 +173,7 @@ export class ImportDialog extends Dialog<File, void> {
 
                 <pl-select
                     id="vaultSelect"
-                    .options=${app.vaults.map((vault) => ({
-                        disabled: !app.isEditable(vault),
-                        value: vault,
-                    }))}
+                    .options=${app.vaults.map((vault) => vaultOption(vault, "write"))}
                     .label=${$l("Target Vault")}
                 ></pl-select>
 
@@ -216,29 +215,16 @@ export class ImportDialog extends Dialog<File, void> {
         return result;
     }
 
-    private _nameColumnSelectOptions() {
-        const csvHasColumnsOnFirstRow = this._csvHasColumnsOnFirstRowButton?.active;
-
-        return this._itemColumns.map((itemColumn, itemColumnIndex) => ({
-            label: csvHasColumnsOnFirstRow
-                ? `${itemColumn.displayName} (${$l("Column {0}", (itemColumnIndex + 1).toString())})`
-                : $l("Column {0}", (itemColumnIndex + 1).toString()),
-            value: itemColumnIndex,
-        }));
-    }
-
-    private _tagsColumnSelectOptions() {
-        const csvHasColumnsOnFirstRow = this._csvHasColumnsOnFirstRowButton?.active;
-
-        return [
-            { label: $l("None"), value: -1 },
-            ...this._itemColumns.map((itemColumn, itemColumnIndex) => ({
-                label: csvHasColumnsOnFirstRow
-                    ? `${itemColumn.displayName} (${$l("Column {0}", (itemColumnIndex + 1).toString())})`
-                    : $l("Column {0}", (itemColumnIndex + 1).toString()),
-                value: itemColumnIndex,
-            })),
-        ];
+    private _columnOptions() {
+        return this._itemColumns.map(({ displayName }, value) => {
+            const column = $l("Column {0}", String(value + 1));
+            const name = this._csvHasColumnsOnFirstRowButton?.active && displayName;
+            return {
+                value,
+                label: name ? `${name} (${column})` : column,
+                content: optionRow("list", name || column, undefined, name ? column : undefined),
+            };
+        });
     }
 
     private _handleNameColumnChange() {
@@ -256,9 +242,11 @@ export class ImportDialog extends Dialog<File, void> {
 
     private _handleTagsColumnChange() {
         const currentTagsColumnIndex = this._itemColumns.findIndex((itemColumn) => itemColumn.type === "tags");
-        const tagsColumnIndex = this._tagsColumnSelect?.value || 0;
+        const tagsColumnIndex = this._tagsColumnSelect.value ?? -1;
 
-        this._itemColumns[tagsColumnIndex].type = "tags";
+        if (tagsColumnIndex !== -1) {
+            this._itemColumns[tagsColumnIndex].type = "tags";
+        }
 
         if (currentTagsColumnIndex !== -1) {
             this._itemColumns[currentTagsColumnIndex].type = FieldType.Text;

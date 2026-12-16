@@ -212,6 +212,10 @@
     "Выбрать хранилище"
   ],
   [
+    "Item Type",
+    "Тип элемента"
+  ],
+  [
     "What kind of item you would like to add?",
     "Какой тип записи вы хотите добавить?"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "Целевое хранилище"
+  ],
+  [
+    "Password-protected",
+    "Защищено паролем"
+  ],
+  [
+    "Unencrypted",
+    "Без шифрования"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     "Восстановить версию"
+  ],
+  [
+    "Generates rotating codes",
+    "Генерирует временные коды"
+  ],
+  [
+    "Ignore/skip this column",
+    "Пропустить этот столбец"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     "Вставить горизонтальную линию"
   ],
   [
+    "Read-only",
+    "Только чтение"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     "Вы уверены, что хотите сменить адрес вашей электронной почты на {0}? Введите ваш мастер-пароль, чтобы продолжить."
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     "Тема"
+  ],
+  [
+    "System",
+    "Системная"
+  ],
+  [
+    "Light",
+    "Светлая"
+  ],
+  [
+    "Dark",
+    "Тёмная"
   ],
   [
     "Favicons",

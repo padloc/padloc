@@ -212,6 +212,10 @@
     "Selectionner le coffre-fort"
   ],
   [
+    "Item Type",
+    "Type d’élément"
+  ],
+  [
     "What kind of item you would like to add?",
     "Quel type d'élément souhaitez-vous ajouter ?"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "Coffre-fort sélectionné"
+  ],
+  [
+    "Password-protected",
+    "Protégé par mot de passe"
+  ],
+  [
+    "Unencrypted",
+    "Non chiffré"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     ""
+  ],
+  [
+    "Generates rotating codes",
+    "Génère des codes temporaires"
+  ],
+  [
+    "Ignore/skip this column",
+    "Ignorer cette colonne"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     "Insérer une ligne horizontale"
   ],
   [
+    "Read-only",
+    "Lecture seule"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     "Thème"
+  ],
+  [
+    "System",
+    "Système"
+  ],
+  [
+    "Light",
+    "Clair"
+  ],
+  [
+    "Dark",
+    "Sombre"
   ],
   [
     "Favicons",

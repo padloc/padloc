@@ -212,6 +212,10 @@
     "Wybierz sejf"
   ],
   [
+    "Item Type",
+    "Typ elementu"
+  ],
+  [
     "What kind of item you would like to add?",
     "Jakiego typu element chcesz dodać?"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "Sejf docelowy"
+  ],
+  [
+    "Password-protected",
+    "Chronione hasłem"
+  ],
+  [
+    "Unencrypted",
+    "Bez szyfrowania"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     "Przywróć wersję"
+  ],
+  [
+    "Generates rotating codes",
+    "Generuje kody tymczasowe"
+  ],
+  [
+    "Ignore/skip this column",
+    "Pomiń tę kolumnę"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     "Wstaw poziomą linię"
   ],
   [
+    "Read-only",
+    "Tylko do odczytu"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     "Motyw"
+  ],
+  [
+    "System",
+    "Systemowy"
+  ],
+  [
+    "Light",
+    "Jasny"
+  ],
+  [
+    "Dark",
+    "Ciemny"
   ],
   [
     "Favicons",

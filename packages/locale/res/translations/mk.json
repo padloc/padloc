@@ -212,6 +212,10 @@
     "Избери Сеф"
   ],
   [
+    "Item Type",
+    "Тип на ставка"
+  ],
+  [
     "What kind of item you would like to add?",
     "Каков вид на ставка сакате да додадете?"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "Целен Сеф"
+  ],
+  [
+    "Password-protected",
+    "Заштитено со лозинка"
+  ],
+  [
+    "Unencrypted",
+    "Нешифрирано"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     "Врати Верзија"
+  ],
+  [
+    "Generates rotating codes",
+    "Генерира кодови што се менуваат"
+  ],
+  [
+    "Ignore/skip this column",
+    "Прескокни ја оваа колона"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     "Внеси Хоризонтална Линија"
   ],
   [
+    "Read-only",
+    "Само за читање"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     "Тема"
+  ],
+  [
+    "System",
+    "Системска"
+  ],
+  [
+    "Light",
+    "Светла"
+  ],
+  [
+    "Dark",
+    "Темна"
   ],
   [
     "Favicons",

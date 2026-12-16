@@ -1,3 +1,4 @@
+import { optionRow, vaultOption } from "./select-options";
 import { Vault } from "@padloc/core/src/vault";
 import { VaultItem, Field, ItemTemplate, ITEM_TEMPLATES, FieldType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -34,11 +35,11 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
     static styles = [
         ...Dialog.styles,
         css`
-            .inner {
-                max-width: 500px;
+            :host {
+                --pl-dialog-max-width: 26em;
             }
 
-            .template img {
+            .template-icon {
                 width: 1.2em;
                 height: 1.2em;
             }
@@ -51,41 +52,32 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
             ${this.renderHeader($l("New Vault Item"), "add")}
 
             <pl-scroller class="stretch">
-                <div class="horizontally-double-padded top-padded">
+                <div class="padded vertical double-spacing layout">
                     <pl-select
                         id="vaultSelect"
-                        icon="vault"
+                        class="top-half-margined"
                         .label=${$l("Select Vault")}
-                        .options=${app.vaults.map((v) => ({
-                            value: v,
-                            disabled: !app.isEditable(v),
-                        }))}
+                        .options=${app.vaults.map((vault) => vaultOption(vault, "write"))}
                         @change=${this._vaultSelected}
                     ></pl-select>
 
-                    <div class="double-margined text-centering">${$l("What kind of item you would like to add?")}</div>
-
-                    <div class="grid">
-                        ${templates.map(
-                            (template) => html`
-                                <pl-button
-                                    class="horizontal center-aligning text-left-aligning spacing layout template ghost"
-                                    @click=${() => this._selectTemplate(template)}
-                                    .toggled=${this._template === template}
-                                >
-                                    ${template.iconSrc
-                                        ? html`<img .src=${template.iconSrc} />`
-                                        : html` <pl-icon icon=${template.icon} class="icon"></pl-icon> `}
-                                    <div class="stretch ellipsis">${template.toString()}</div>
-                                </pl-button>
-                            `
-                        )}
-                    </div>
+                    <pl-select
+                        id="itemTypeSelect"
+                        .label=${$l("Item Type")}
+                        .options=${templates.map((template) => {
+                            const label = template.toString();
+                            const icon = template.iconSrc
+                                ? html`<img class="template-icon" src=${template.iconSrc} alt="" />`
+                                : template.icon;
+                            return { value: template, label, content: optionRow(icon, label) };
+                        })}
+                        .value=${this._template}
+                        @change=${this._selectTemplate}
+                    ></pl-select>
                 </div>
-                <div class="spacer"></div>
             </pl-scroller>
 
-            <footer class="double-padded evenly stretching spacing horizontal layout">
+            <footer class="padded evenly stretching spacing horizontal layout">
                 <pl-button @click=${() => this._enter()} class="primary" ?disabled=${!this._vault}
                     >${$l("Create")}</pl-button
                 >
@@ -118,14 +110,16 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
         this._template = this._suggestedTemplate || ITEM_TEMPLATES[0];
     }
 
-    private _selectTemplate(template: ItemTemplate) {
-        if (template.attachment && this._checkAttachmentsDisabled()) {
-            return;
-        }
-        if (template.fields.some((field) => field.type === FieldType.Note) && this._checkNotesDisabled()) {
-            return;
-        }
-        if (template.fields.some((field) => field.type === FieldType.Totp) && this._checkTotpDisabled()) {
+    private _selectTemplate(event: Event) {
+        const select = event.currentTarget as Select<ItemTemplate>;
+        const template = select.value;
+        if (
+            !template ||
+            (template.attachment && this._checkAttachmentsDisabled()) ||
+            (template.fields.some((field) => field.type === FieldType.Note) && this._checkNotesDisabled()) ||
+            (template.fields.some((field) => field.type === FieldType.Totp) && this._checkTotpDisabled())
+        ) {
+            select.value = this._template;
             return;
         }
 

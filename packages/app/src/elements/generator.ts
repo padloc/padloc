@@ -1,3 +1,4 @@
+import { optionRow } from "./select-options";
 import { randomString, chars } from "@padloc/core/src/util";
 import { generatePassphrase, AVAILABLE_LANGUAGES } from "@padloc/core/src/diceware";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -112,9 +113,28 @@ export class Generator extends LitElement {
 
             <div class="padded">
                 <div ?hidden=${this.mode !== "words"} class="spacing vertical layout">
-                    <pl-select id="separator" .options=${separators} .label=${$l("Word Separator")}></pl-select>
+                    <pl-select
+                        id="separator"
+                        .options=${separators.map(({ value, label }) => ({
+                            value,
+                            label,
+                            content: optionRow("text", label()),
+                        }))}
+                        .label=${$l("Word Separator")}
+                    ></pl-select>
 
-                    <pl-select id="language" .options=${AVAILABLE_LANGUAGES} .label=${$l("Language")}></pl-select>
+                    <pl-select
+                        id="language"
+                        .options=${AVAILABLE_LANGUAGES.map(({ value, label }) => ({
+                            value,
+                            label,
+                            content: optionRow("web", label, undefined, value.toUpperCase()),
+                        }))}
+                        .value=${AVAILABLE_LANGUAGES.find(
+                            ({ value }) => value === app.state.device.locale?.toLowerCase().split("-")[0]
+                        )?.value ?? "en"}
+                        .label=${$l("Language")}
+                    ></pl-select>
 
                     <pl-slider id="wordCount" unit=" ${$l("words")}" value="4" min="3" max="12"></pl-slider>
                 </div>

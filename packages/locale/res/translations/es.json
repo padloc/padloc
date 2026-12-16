@@ -212,6 +212,10 @@
     ""
   ],
   [
+    "Item Type",
+    "Tipo de elemento"
+  ],
+  [
     "What kind of item you would like to add?",
     "¿Qué tipo de elemento te gustaría añadir?"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "Almacén de Destino"
+  ],
+  [
+    "Password-protected",
+    "Protegido con contraseña"
+  ],
+  [
+    "Unencrypted",
+    "Sin cifrar"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     ""
+  ],
+  [
+    "Generates rotating codes",
+    "Genera códigos rotativos"
+  ],
+  [
+    "Ignore/skip this column",
+    "Omitir esta columna"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     ""
   ],
   [
+    "Read-only",
+    "Solo lectura"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     ""
+  ],
+  [
+    "System",
+    "Sistema"
+  ],
+  [
+    "Light",
+    "Claro"
+  ],
+  [
+    "Dark",
+    "Oscuro"
   ],
   [
     "Favicons",

@@ -1,3 +1,4 @@
+import { optionRow } from "./select-options";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { AuditType, VaultItem } from "@padloc/core/src/item";
 import { customElement, state } from "lit/decorators.js";
@@ -11,13 +12,26 @@ import { Vault } from "@padloc/core/src/vault";
 import "./popover";
 import { Org } from "@padloc/core/src/org";
 import "./rich-content";
+import { Select } from "./select";
+import "./select";
 
 @customElement("pl-report")
 export class Audit extends StateMixin(Routing(View)) {
     readonly routePattern = /^report/;
 
     @state()
-    private _selected: Vault | Org | null = null;
+    private _selectedId: string | null = null;
+
+    private get _selected() {
+        if (!this._selectedId) {
+            return null;
+        }
+        if (this._selectedId === app.mainVault?.id) {
+            return app.mainVault;
+        }
+        const org = app.getOrg(this._selectedId);
+        return org && !app.getOrgFeatures(org).securityReport.hidden ? org : null;
+    }
 
     private get _items() {
         const filterBy = this._selected;
@@ -38,6 +52,11 @@ export class Audit extends StateMixin(Routing(View)) {
     static styles = [
         ...View.styles,
         css`
+            pl-select {
+                width: 100%;
+                min-width: 0;
+            }
+
             .counts {
                 display: grid;
                 grid-gap: 1em;
@@ -55,6 +74,23 @@ export class Audit extends StateMixin(Routing(View)) {
 
     render() {
         const allItems = app.auditedItems;
+        const mainVault = app.mainVault;
+        const scopeOption = (value: string | null, name: string, icon: string, count: number) => ({
+            value,
+            label: `${name} (${count})`,
+            content: optionRow(icon, name, undefined, count),
+        });
+        const options = [scopeOption(null, $l("All Vaults"), "vaults", allItems.length)];
+        if (mainVault) {
+            const count = allItems.filter(({ vault }) => vault.id === mainVault.id).length;
+            options.push(scopeOption(mainVault.id, $l("My Vault"), "vault", count));
+        }
+        for (const org of app.orgs) {
+            if (!app.getOrgFeatures(org).securityReport.hidden) {
+                const count = allItems.filter(({ vault }) => vault.org?.id === org.id).length;
+                options.push(scopeOption(org.id, org.name, "org", count));
+            }
+        }
 
         return html`
             <div class="fullbleed vertical layout">
@@ -77,46 +113,15 @@ export class Audit extends StateMixin(Routing(View)) {
                             ><pl-icon icon="settings"></pl-icon
                         ></pl-button>
                     </div>
-                    <div
-                        class="small horizontally-half-padded horizontal spacing wrapping layout"
-                        ?hidden=${!app.orgs.length}
-                    >
-                        <div
-                            class="slim menu-item"
-                            aria-selected="${this._selected === null ? "true" : "false"}"
-                            @click=${() => (this._selected = null)}
-                        >
-                            <pl-icon icon="vaults" class="right-margined"></pl-icon>
-                            <div>${$l("All Vaults")}</div>
-                            <div class="small subtle">${allItems.length}</div>
-                        </div>
-                        <div
-                            class="slim menu-item"
-                            aria-selected="${this._selected === app.mainVault ? "true" : "false"}"
-                            @click=${() => (this._selected = app.mainVault)}
-                        >
-                            <pl-icon icon="vault" class="right-margined"></pl-icon>
-                            <div>${$l("My Vault")}</div>
-                            <div class="small subtle">
-                                ${allItems.filter((item) => item.vault.id === app.mainVault?.id).length}
-                            </div>
-                        </div>
-                        ${app.orgs.map(
-                            (org) => html`
-                                <div
-                                    class="slim menu-item"
-                                    aria-selected="${this._selected === org ? "true" : "false"}"
-                                    @click=${() => (this._selected = org)}
-                                    ?hidden=${app.getOrgFeatures(org).securityReport.hidden}
-                                >
-                                    <pl-icon icon="org" class="right-margined"></pl-icon>
-                                    <div>${org.name}</div>
-                                    <div class="small subtle">
-                                        ${allItems.filter((item) => item.vault.org?.id === org.id).length}
-                                    </div>
-                                </div>
-                            `
-                        )}
+                    <div class="small horizontally-half-padded horizontal layout" ?hidden=${!app.orgs.length}>
+                        <pl-select
+                            class="slim"
+                            .accessibleLabel=${$l("Vault")}
+                            .options=${options}
+                            .value=${this._selected?.id || null}
+                            @change=${(event: Event) =>
+                                (this._selectedId = (event.currentTarget as Select<string>).value)}
+                        ></pl-select>
                     </div>
                 </header>
                 <pl-scroller class="stretch vertically-padded"> ${this._renderResults()} </pl-scroller>

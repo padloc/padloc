@@ -212,6 +212,10 @@
     "選擇密碼庫"
   ],
   [
+    "Item Type",
+    "項目類型"
+  ],
+  [
     "What kind of item you would like to add?",
     "您要新增什麼類型的項目？"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "目標密碼庫"
+  ],
+  [
+    "Password-protected",
+    "受密碼保護"
+  ],
+  [
+    "Unencrypted",
+    "未加密"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     "還原版本"
+  ],
+  [
+    "Generates rotating codes",
+    "產生定時更新的驗證碼"
+  ],
+  [
+    "Ignore/skip this column",
+    "略過此欄"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     "插入垂直線"
   ],
   [
+    "Read-only",
+    "唯讀"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     "主題"
+  ],
+  [
+    "System",
+    "跟隨系統"
+  ],
+  [
+    "Light",
+    "淺色"
+  ],
+  [
+    "Dark",
+    "深色"
   ],
   [
     "Favicons",

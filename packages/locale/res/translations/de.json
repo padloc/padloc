@@ -212,6 +212,10 @@
     "Tresor Auswählen"
   ],
   [
+    "Item Type",
+    "Eintragstyp"
+  ],
+  [
     "What kind of item you would like to add?",
     "Welche Art von Eintrag möchtest du erstellen?"
   ],
@@ -262,6 +266,14 @@
   [
     "Target Vault",
     "Zieltresor"
+  ],
+  [
+    "Password-protected",
+    "Passwortgeschützt"
+  ],
+  [
+    "Unencrypted",
+    "Unverschlüsselt"
   ],
   [
     "Format",
@@ -502,6 +514,14 @@
   [
     "Restore Version",
     "Version wiederherstellen"
+  ],
+  [
+    "Generates rotating codes",
+    "Erzeugt wechselnde Codes"
+  ],
+  [
+    "Ignore/skip this column",
+    "Diese Spalte überspringen"
   ],
   [
     "Import Data",
@@ -1520,6 +1540,10 @@
     "Horizontale Linie Einfügen"
   ],
   [
+    "Read-only",
+    "Schreibgeschützt"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     "Bist du sicher, dass du die Emailadresse zu {0} ändern willst? Bitte gib zum Fortfahren dein Masterpassword ein."
   ],
@@ -1586,6 +1610,18 @@
   [
     "Theme",
     "Erscheinungsbild"
+  ],
+  [
+    "System",
+    "System"
+  ],
+  [
+    "Light",
+    "Hell"
+  ],
+  [
+    "Dark",
+    "Dunkel"
   ],
   [
     "Favicons",
