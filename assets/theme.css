@@ -241,7 +241,7 @@ body {
     --app-backdrop-background: var(--wash),
         var(--orange) left calc(var(--frame-x) - 8em) top calc(var(--frame-y) - 9em) / 30em auto no-repeat,
         var(--aqua) left calc(var(--frame-x) - 6em) bottom calc(var(--frame-y) - 12em) / 34em auto no-repeat,
-        var(--color-background-dark);
+        var(--panel-blooms, none), var(--color-background-dark);
     --app-backdrop-color: var(--color-highlight);
     /* --app-wrapper-shadow: rgb(0 0 0 / 10%) 0px 0px 2em -0.5em; */
     --app-wrapper-shadow: var(--border-color) 0 0 0 1px;
@@ -254,6 +254,21 @@ body {
 
     --header-title-size: 1.1em;
     --header-title-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 701px) {
+    body {
+        --gutter-x: min(50vw, var(--pane-left-width, 25em));
+        --panel-blooms: var(--violet) left calc(var(--frame-x) + var(--gutter-x) - 10em) top calc(var(--frame-y) - 6em) /
+                21em auto no-repeat,
+            var(--aqua) right calc(var(--frame-x) - 12em) bottom calc(var(--frame-y) - 7em) / 22em auto no-repeat;
+    }
+}
+
+@media (min-width: 1001px) {
+    body {
+        --gutter-x: calc(var(--menu-width) + var(--pane-left-width, 25em));
+    }
 }
 
 body.theme-dark {

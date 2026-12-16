@@ -4,7 +4,7 @@ import { Routing } from "../mixins/routing";
 import { ItemsList, ItemsFilter } from "./items-list";
 import "./item-view";
 import { customElement, property, query } from "lit/decorators.js";
-import { html } from "lit";
+import { css, html } from "lit";
 import { wait } from "@padloc/core/src/util";
 import { AuditType } from "@padloc/core/src/item";
 
@@ -20,6 +20,28 @@ export class ItemsView extends Routing(StateMixin(View)) {
 
     @query("pl-items-list")
     private _list: ItemsList;
+
+    static styles = [
+        ...View.styles,
+        css`
+            @media (min-width: 701px) {
+                .layout.pane {
+                    overflow: visible;
+                    gap: var(--spacing);
+                }
+
+                .layout.pane > :first-child {
+                    border-right: none;
+                }
+
+                .layout.pane > * {
+                    overflow: hidden;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--panel-shadow);
+                }
+            }
+        `,
+    ];
 
     async handleRoute(
         [id]: [string],

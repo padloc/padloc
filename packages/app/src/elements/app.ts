@@ -241,6 +241,35 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 display: none;
             }
 
+            @media (min-width: 701px) {
+                .wrapper::before {
+                    ${mixins.glassLayer()}
+                    background: var(--menu-background);
+                }
+
+                .views {
+                    background: transparent;
+                    overflow: visible;
+                }
+
+                .views > :not(.menu-scrim) {
+                    --panel-shadow: 0 0.125em 0.5em rgb(0 0 0 / 7%);
+                    inset: var(--spacing) var(--spacing) var(--spacing) var(--panel-left-inset, 0);
+                    top: calc(var(--inset-top) + var(--spacing));
+                }
+
+                .views > :not(.menu-scrim, pl-items) {
+                    background: var(--color-background);
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--panel-shadow);
+                }
+
+                .views > pl-items {
+                    background: transparent;
+                    overflow: visible;
+                }
+            }
+
             @media (max-width: 1000px) {
                 .views {
                     transition: transform 0.3s cubic-bezier(0.6, 0, 0.2, 1);
@@ -249,11 +278,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
                 .views {
                     margin: 0;
-                }
-
-                .views,
-                .views > * {
-                    border-radius: 0;
+                    --panel-left-inset: var(--spacing);
                 }
 
                 :host(.menu-open) .views {

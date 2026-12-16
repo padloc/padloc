@@ -170,12 +170,17 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 position: relative;
                 isolation: isolate;
                 color: var(--color-foreground);
-                border-right: solid 1px var(--border-color);
             }
 
-            :host::before {
-                ${glassLayer()}
-                background: var(--menu-background);
+            @media (max-width: 700px) {
+                :host {
+                    border-right: solid 1px var(--border-color);
+                }
+
+                :host::before {
+                    ${glassLayer()}
+                    background: var(--menu-background);
+                }
             }
 
             .sub-list {
