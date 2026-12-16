@@ -240,6 +240,7 @@ body {
     --frame-y: max(0px, (100vh - 900px) / 2);
     --app-backdrop-background: var(--wash),
         var(--orange) left calc(var(--frame-x) - 8em) top calc(var(--frame-y) - 9em) / 30em auto no-repeat,
+        var(--phone-bloom, none),
         var(--aqua) left calc(var(--frame-x) - 6em) bottom calc(var(--frame-y) - 12em) / 34em auto no-repeat,
         var(--panel-blooms, none), var(--color-background-dark);
     --app-backdrop-color: var(--color-highlight);
@@ -254,6 +255,12 @@ body {
 
     --header-title-size: 1.1em;
     --header-title-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 700px) {
+    body {
+        --phone-bloom: var(--violet) right -2em bottom -6em / 18em auto no-repeat;
+    }
 }
 
 @media (min-width: 701px) {

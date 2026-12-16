@@ -24,6 +24,7 @@ import "./invite-recipient";
 import "./report";
 import "./support";
 import "./menu";
+import "./popover";
 import { registerPlatformAuthenticator, supportsPlatformAuthenticator } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
@@ -242,12 +243,16 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 display: none;
             }
 
-            @media (min-width: 701px) {
-                .wrapper::before {
-                    ${mixins.glassLayer()}
-                    background: var(--menu-background);
-                }
+            .phone-nav {
+                display: none;
+            }
 
+            .wrapper::before {
+                ${mixins.glassLayer()}
+                background: var(--menu-background);
+            }
+
+            @media (min-width: 701px) {
                 .views {
                     background: transparent;
                     overflow: visible;
@@ -305,6 +310,84 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
+            @media (max-width: 700px) {
+                .wrapper {
+                    --nav-height: 3.5em;
+                    --phone-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+                    --phone-left: env(safe-area-inset-left, 0px);
+                    --phone-right: env(safe-area-inset-right, 0px);
+                }
+
+                .views {
+                    --inset-top: 0em;
+                    --inset-bottom: 0em;
+                    inset: calc(env(safe-area-inset-top, 0px) + var(--spacing))
+                        calc(var(--phone-right) + var(--spacing)) var(--phone-bottom)
+                        calc(var(--phone-left) + var(--spacing));
+                    border-radius: var(--border-radius);
+                    box-shadow: 0 0.125em 0.5em rgb(0 0 0 / 7%);
+                }
+
+                pl-menu {
+                    margin-left: var(--phone-left);
+                    padding-top: env(safe-area-inset-top, 0px);
+                    padding-bottom: env(safe-area-inset-bottom, 0px);
+                }
+
+                :host(.menu-open) .phone-nav {
+                    transform: translateX(var(--menu-width));
+                }
+
+                .phone-nav {
+                    transition: transform 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+                    position: absolute;
+                    inset: auto var(--phone-right) env(safe-area-inset-bottom, 0px) var(--phone-left);
+                    height: var(--nav-height);
+                    display: grid;
+                    grid-auto-flow: column;
+                    grid-auto-columns: minmax(0, 1fr);
+                    align-items: center;
+                    padding: 0 var(--spacing);
+                }
+
+                .phone-nav button {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 2.875em;
+                    border: none;
+                    border-radius: var(--border-radius);
+                    background: transparent;
+                    color: var(--color-foreground);
+                    font: inherit;
+                    padding: 0;
+                    cursor: pointer;
+                }
+
+                .phone-nav button > pl-icon {
+                    font-size: calc((1em + var(--font-size-large)) / 2);
+                }
+
+                .phone-nav button:disabled {
+                    opacity: 0.5;
+                    cursor: default;
+                }
+
+                .phone-nav button[aria-current="page"],
+                .phone-nav button[aria-expanded="true"],
+                .phone-nav button:active {
+                    color: var(--accent);
+                    background: var(--peach);
+                }
+
+                .org-options {
+                    display: block;
+                    max-height: 50vh;
+                    max-width: 60vw;
+                    overflow: auto;
+                }
+            }
+
             @media (min-width: 701px) and (max-width: 1000px) {
                 .views {
                     left: var(--rail-width);
@@ -344,6 +427,93 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             }
         `,
     ];
+
+    private _phoneNav() {
+        const account = app.account;
+        if (!account || app.state.locked) return html``;
+        const orgs = app.orgs.filter((org) => org.isAdmin(account));
+        const invites = app.authInfo?.invites || [];
+        const showCreate = !app.orgs.length && !app.getAccountFeatures().createOrg.hidden;
+        const showPicker = orgs.length !== 1 && (orgs.length > 1 || invites.length > 0 || showCreate);
+        const current = (...pages: string[]) => (!this._menuOpen && pages.includes(this._page) ? "page" : "false");
+        const navigate = (path: string) => {
+            this._menuOpen = false;
+            this.go(path, {});
+        };
+        return html`
+            <nav class="phone-nav">
+                <button aria-label=${$l("Menu")} aria-expanded=${this._menuOpen} @click=${this._toggleMenu}>
+                    <pl-icon icon="menu"></pl-icon>
+                </button>
+                <button
+                    aria-label=${$l("Vaults & Items")}
+                    aria-current=${current("items")}
+                    @click=${() => navigate("items")}
+                >
+                    <pl-icon icon="vaults"></pl-icon>
+                </button>
+                <button
+                    aria-label=${$l("Orgs")}
+                    ?disabled=${!orgs.length && !showPicker}
+                    aria-current=${current("orgs", "invite")}
+                    aria-haspopup=${showPicker ? "menu" : "false"}
+                    @click=${() => {
+                        this._menuOpen = false;
+                        if (orgs.length === 1) navigate(`orgs/${orgs[0].id}/dashboard`);
+                    }}
+                >
+                    <pl-icon icon="org"></pl-icon>
+                </button>
+                ${showPicker
+                    ? html`<pl-popover hide-on-click .preferAlignment=${["top", "top-left"]}>
+                          <pl-list class="small org-options">
+                              ${orgs.map(
+                                  (org) => html` <div
+                                      class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                      @click=${() => navigate(`orgs/${org.id}/dashboard`)}
+                                  >
+                                      <pl-icon icon="org"></pl-icon><span class="ellipsis">${org.name}</span>
+                                  </div>`
+                              )}
+                              ${invites.map(
+                                  (invite) => html` <div
+                                      class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                      @click=${() => navigate(`invite/${invite.orgId}/${invite.id}`)}
+                                  >
+                                      <pl-icon icon="mail"></pl-icon><span class="ellipsis">${invite.orgName}</span>
+                                  </div>`
+                              )}
+                              ${showCreate
+                                  ? html`
+                                        <div
+                                            class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                            @click=${this._createOrg}
+                                        >
+                                            <pl-icon icon="add"></pl-icon><span>${$l("New Organization")}</span>
+                                        </div>
+                                    `
+                                  : null}
+                          </pl-list>
+                      </pl-popover>`
+                    : null}
+                <button
+                    aria-label=${$l("Security Report")}
+                    aria-current=${current("report")}
+                    ?hidden=${app.getAccountFeatures().securityReport.hidden}
+                    @click=${() => navigate("report")}
+                >
+                    <pl-icon icon="audit-pass"></pl-icon>
+                </button>
+                <button
+                    aria-label=${$l("Settings")}
+                    aria-current=${current("settings")}
+                    @click=${() => navigate("settings")}
+                >
+                    <pl-icon icon="settings"></pl-icon>
+                </button>
+            </nav>
+        `;
+    }
 
     render() {
         const provisioning = app.getAccountProvisioning();
@@ -408,6 +578,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                             @click=${(e: MouseEvent) => this._closeMenu(e)}
                         ></div>
                     </div>
+                    ${this._phoneNav()}
                 </div>
 
                 <slot></slot>
