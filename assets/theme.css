@@ -10,7 +10,7 @@ body {
     --action-text: white;
     --glass: rgba(255, 255, 255, 0.74);
     --overlay-background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(223, 235, 239, 0.46));
-    --dialog-backdrop: rgba(240, 246, 249, 0.26);
+    --dialog-backdrop: rgba(240, 246, 249, 0.42);
     --wash: linear-gradient(#ffffff99, #ffffff99);
 
     /* HELPER VARIABLES */
@@ -283,7 +283,7 @@ body.theme-dark {
     --border-color: #393f4a;
     --glass: rgba(24, 27, 34, 0.67);
     --overlay-background: linear-gradient(135deg, rgba(58, 66, 80, 0.64), rgba(28, 32, 41, 0.52));
-    --dialog-backdrop: rgba(50, 59, 74, 0.22);
+    --dialog-backdrop: rgba(50, 59, 74, 0.38);
     --wash: linear-gradient(#181b22a8, #181b22a8);
 
     --color-white: #f3f1ec;

@@ -83,13 +83,13 @@ export class Menu extends Routing(StateMixin(LitElement)) {
     }
 
     private _goTo(path: string, params?: any, e?: Event) {
-        this.dispatchEvent(new CustomEvent("toggle-menu", { bubbles: true, composed: true }));
+        this.dispatchEvent(new CustomEvent("close-menu", { bubbles: true, composed: true }));
         this.go(path, params);
         e && e.stopPropagation();
     }
 
     private async _lock() {
-        this.dispatchEvent(new CustomEvent("toggle-menu", { bubbles: true, composed: true }));
+        this.dispatchEvent(new CustomEvent("close-menu", { bubbles: true, composed: true }));
         await app.lock();
         this.go("unlock");
     }
@@ -151,8 +151,20 @@ export class Menu extends Routing(StateMixin(LitElement)) {
         }
     }
 
+    private _openMenu() {
+        this.dispatchEvent(new CustomEvent("toggle-menu", { bubbles: true, composed: true }));
+    }
+
     private _toggleExpanded(val: string) {
-        this._expanded.has(val) ? this._expanded.delete(val) : this._expanded.add(val);
+        // A collapsed tablet rail hides drawers, so reveal the requested group with the menu.
+        if (this.renderRoot.querySelector(".rail-toggle")?.getClientRects().length) {
+            this._expanded.add(val);
+            this._openMenu();
+        } else if (this._expanded.has(val)) {
+            this._expanded.delete(val);
+        } else {
+            this._expanded.add(val);
+        }
         this.requestUpdate();
     }
 
@@ -180,6 +192,68 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 :host::before {
                     ${glassLayer()}
                     background: var(--menu-background);
+                }
+            }
+
+            .rail-toggle {
+                display: none;
+            }
+
+            @media (min-width: 701px) and (max-width: 1000px) {
+                :host(:not([expanded], .hovering)) .rail-toggle {
+                    display: flex;
+                    position: absolute;
+                    inset: var(--inset-top) auto auto 0;
+                    width: var(--rail-width);
+                    justify-content: center;
+                    align-items: flex-start;
+                    padding: 1.25em 0;
+                    background: transparent;
+                    color: inherit;
+                    border: none;
+                    font: inherit;
+                    z-index: 1;
+                }
+
+                .menu-item {
+                    clip-path: inset(0 round var(--border-radius));
+                    transition: clip-path 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+                }
+
+                .menu-item.create-org {
+                    transition: opacity 0.2s ease, visibility 0s;
+                }
+
+                :host(:not([expanded], .hovering)) .create-org {
+                    opacity: 0;
+                    visibility: hidden;
+                    pointer-events: none;
+                    transition-delay: 0s, 0.2s;
+                }
+
+                .brand,
+                .section-header,
+                .menu-item > .stretch {
+                    transition: opacity 0.2s ease;
+                }
+
+                :host(:not([expanded], .hovering)) :is(.brand, .section-header, .menu-item > .stretch) {
+                    opacity: 0;
+                    pointer-events: none;
+                }
+
+                :host(:not([expanded], .hovering)) .menu-footer > :not(.lock-button) {
+                    visibility: hidden;
+                }
+
+                :host(:not([expanded], .hovering)) .menu-item {
+                    clip-path: inset(
+                        0 calc(100% - var(--rail-width) + 2 * var(--spacing)) 0 0 round var(--border-radius)
+                    );
+                }
+
+                :host(:not([expanded], .hovering)) pl-drawer {
+                    max-height: 0;
                 }
             }
 
@@ -221,6 +295,11 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
             .menu-footer {
                 border-top: var(--menu-footer-border);
+                padding-left: var(--spacing);
+            }
+
+            .menu-footer .lock-button {
+                width: calc(var(--rail-width) - 2 * var(--spacing));
             }
 
             .menu-footer-button {
@@ -256,7 +335,10 @@ export class Menu extends Routing(StateMixin(LitElement)) {
             new URL(this.app.state.context.browser.url).hostname.replace(/^www\./, "");
 
         return html`
-            <div class="padded">
+            <button class="rail-toggle" aria-label="${$l("Menu")}" @click=${this._openMenu}>
+                <pl-icon icon="menu"></pl-icon>
+            </button>
+            <div class="padded brand">
                 <pl-logo reveal></pl-logo>
 
                 <div class="subtle tiny text-centering">v${process.env.PL_VENDOR_VERSION}</div>
@@ -529,7 +611,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                             )}
 
                         <div
-                            class="menu-item subtle"
+                            class="menu-item subtle create-org"
                             ?hidden=${app.getAccountFeatures().createOrg.hidden}
                             @click=${() =>
                                 this.dispatchEvent(new CustomEvent("create-org", { bubbles: true, composed: true }))}
@@ -615,7 +697,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
             </pl-scroller>
 
             <div class="half-padded center-aligning horizontal layout menu-footer">
-                <pl-button class="menu-footer-button" @click=${this._lock} title="${$l("Lock App")}">
+                <pl-button class="menu-footer-button lock-button" @click=${this._lock} title="${$l("Lock App")}">
                     <div class="vertical centering layout">
                         <pl-icon icon="lock" class="menu-footer-button-icon"></pl-icon>
                         <div class="menu-footer-button-label">Lock</div>

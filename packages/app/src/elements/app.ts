@@ -172,6 +172,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             }
 
             .wrapper {
+                --rail-width: 3.75em;
                 display: flex;
                 isolation: isolate;
                 transform-origin: 0 center;
@@ -304,6 +305,24 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
+            @media (min-width: 701px) and (max-width: 1000px) {
+                .views {
+                    left: var(--rail-width);
+                    overflow: visible;
+                    --panel-left-inset: 0;
+                }
+
+                :host(.menu-open) .views,
+                pl-menu.hovering + .views {
+                    transform: translateX(calc(var(--menu-width) - var(--rail-width)));
+                }
+
+                :host(:not(.menu-open)) pl-menu {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+
             @media (min-width: 1200px) {
                 .wrapper {
                     border-radius: var(--border-radius);
@@ -355,7 +374,18 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 <pl-start id="startView" active></pl-start>
 
                 <div class="wrapper">
-                    <pl-menu></pl-menu>
+                    <pl-menu
+                        ?expanded=${this._menuOpen}
+                        @pointerenter=${(e: PointerEvent) => {
+                            if (e.pointerType === "mouse") (e.currentTarget as HTMLElement).classList.add("hovering");
+                        }}
+                        @pointerleave=${(e: PointerEvent) =>
+                            (e.currentTarget as HTMLElement).classList.remove("hovering")}
+                        @close-menu=${(e: Event) => {
+                            this._menuOpen = false;
+                            (e.currentTarget as HTMLElement).classList.remove("hovering");
+                        }}
+                    ></pl-menu>
 
                     <div class="views">
                         <pl-settings ?hidden=${this._page !== "settings"}></pl-settings>

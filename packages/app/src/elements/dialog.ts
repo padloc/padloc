@@ -91,8 +91,8 @@ export class Dialog<I, R> extends LitElement {
 
             .scrim {
                 background: var(--dialog-backdrop, transparent);
-                -webkit-backdrop-filter: blur(3px);
-                backdrop-filter: blur(3px);
+                -webkit-backdrop-filter: blur(5px);
+                backdrop-filter: blur(5px);
                 opacity: 0;
                 transition: opacity 400ms cubic-bezier(0.6, 0, 0.2, 1);
                 ${mixins.fullbleed()};
