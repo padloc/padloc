@@ -40,7 +40,7 @@ export class MemberItem extends LitElement {
             <div class="spacing horizontal center-aligning horizontal layout">
                 <pl-fingerprint .key=${this.member.publicKey}></pl-fingerprint>
 
-                <div class="stretch">
+                <div class="stretch collapse">
                     <div class="semibold ellipsis">${this.member.email}</div>
 
                     <div class="small top-half-margined wrapping spacing horizontal layout">

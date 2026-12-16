@@ -4,6 +4,7 @@ import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
 import { dialog, alert } from "../lib/dialog";
 import { app } from "../globals";
+import { PaneSplit } from "./pane-split";
 import { shared } from "../styles";
 import { Input } from "./input";
 import { CreateInvitesDialog } from "./create-invites-dialog";
@@ -83,6 +84,8 @@ export class OrgInvitesView extends Routing(StateMixin(LitElement)) {
         this._filterInput.focus();
     }
 
+    private _split = new PaneSplit(this, "orgListWidthPercent");
+
     static styles = [shared];
 
     render() {
@@ -98,7 +101,10 @@ export class OrgInvitesView extends Routing(StateMixin(LitElement)) {
             : org.invites;
 
         return html`
-            <div class="fullbleed pane layout background ${this.inviteId ? "open" : ""}">
+            <div
+                style="--list-width: ${this._split.width}%"
+                class="fullbleed pane resizable layout ${this.inviteId ? "open" : ""}"
+            >
                 <div class="vertical layout">
                     <header class="padded center-aligning horizontal layout" ?hidden=${this._filterActive}>
                         <pl-org-nav></pl-org-nav>
@@ -165,6 +171,7 @@ export class OrgInvitesView extends Routing(StateMixin(LitElement)) {
                     </div>
                 </div>
 
+                ${this._split.gutter($l("Invites"))}
                 <pl-invite-view></pl-invite-view>
             </div>
         `;

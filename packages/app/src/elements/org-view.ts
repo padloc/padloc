@@ -8,7 +8,7 @@ import "./org-settings";
 import "./org-vaults";
 import "./org-dashboard";
 import { state, customElement } from "lit/decorators.js";
-import { html, LitElement } from "lit";
+import { css, html, LitElement } from "lit";
 
 @customElement("pl-org-view")
 export class OrgView extends Routing(StateMixin(LitElement)) {
@@ -33,7 +33,23 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
         this._page = page;
     }
 
-    static styles = [shared];
+    static styles = [
+        shared,
+        css`
+            @media (min-width: 701px) {
+                .fullbleed {
+                    overflow: visible;
+                }
+
+                pl-org-settings.fullbleed,
+                pl-org-dashboard.fullbleed {
+                    overflow: hidden;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--panel-shadow);
+                }
+            }
+        `,
+    ];
 
     render() {
         return html`

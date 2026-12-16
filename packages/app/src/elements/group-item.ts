@@ -16,7 +16,7 @@ export class GroupItem extends LitElement {
             <div class="horizontal center-aligning spacing horizontally-half-padded layout">
                 <pl-icon class="large" icon="group"></pl-icon>
 
-                <div class="stretch">
+                <div class="stretch collapse">
                     <div class="semibold ellipsis">${this.group.name}</div>
 
                     <div class="small top-half-margined">

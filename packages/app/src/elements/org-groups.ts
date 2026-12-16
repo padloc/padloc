@@ -2,6 +2,7 @@ import { Group } from "@padloc/core/src/org";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
+import { PaneSplit } from "./pane-split";
 import { shared } from "../styles";
 import { app } from "../globals";
 import "./group-item";
@@ -53,6 +54,8 @@ export class OrgGroupsView extends Routing(StateMixin(LitElement)) {
         }
     }
 
+    private _split = new PaneSplit(this, "orgListWidthPercent");
+
     static styles = [shared];
 
     render() {
@@ -65,7 +68,10 @@ export class OrgGroupsView extends Routing(StateMixin(LitElement)) {
         const groups = org.groups.sort((a, b) => (a.name < b.name ? -1 : 1));
 
         return html`
-            <div class="fullbleed pane layout background ${this.groupName ? "open" : ""}">
+            <div
+                style="--list-width: ${this._split.width}%"
+                class="fullbleed pane resizable layout ${this.groupName ? "open" : ""}"
+            >
                 <div class="vertical layout">
                     <header class="padded center-aligning horizontal layout">
                         <pl-org-nav></pl-org-nav>
@@ -109,6 +115,7 @@ export class OrgGroupsView extends Routing(StateMixin(LitElement)) {
                           `}
                 </div>
 
+                ${this._split.gutter($l("Groups"))}
                 <pl-group-view></pl-group-view>
             </div>
         `;

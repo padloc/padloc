@@ -3,6 +3,7 @@ import { translate as $l } from "@padloc/locale/src/translate";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
 import { app } from "../globals";
+import { PaneSplit } from "./pane-split";
 import { shared } from "../styles";
 import "./vault-item";
 import "./icon";
@@ -52,6 +53,8 @@ export class OrgVaultsView extends Routing(StateMixin(LitElement)) {
         this.go(`orgs/${this.orgId}/vaults/new`);
     }
 
+    private _split = new PaneSplit(this, "orgListWidthPercent");
+
     static styles = [shared];
 
     render() {
@@ -64,7 +67,10 @@ export class OrgVaultsView extends Routing(StateMixin(LitElement)) {
         const isAdmin = org.isAdmin(app.account!);
 
         return html`
-            <div class="fullbleed pane layout background ${this.vaultId ? "open" : ""}">
+            <div
+                style="--list-width: ${this._split.width}%"
+                class="fullbleed pane resizable layout ${this.vaultId ? "open" : ""}"
+            >
                 <div class="vertical layout">
                     <header class="padded center-aligning horizontal layout">
                         <pl-org-nav></pl-org-nav>
@@ -108,6 +114,7 @@ export class OrgVaultsView extends Routing(StateMixin(LitElement)) {
                           `}
                 </div>
 
+                ${this._split.gutter($l("Vaults"))}
                 <pl-vault-view></pl-vault-view>
             </div>
         `;

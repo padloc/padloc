@@ -300,12 +300,68 @@ export const layout = css`
     .layout.pane > :first-child {
         width: 100%;
         max-width: var(--pane-left-width, 25em);
-        border-right: solid 1px var(--border-color);
         flex: 1;
     }
 
     .layout.pane > :last-child {
         flex: 1;
+    }
+
+    .pane > .gutter {
+        display: none;
+    }
+
+    @media (min-width: 701px) {
+        .layout.pane {
+            overflow: visible;
+        }
+
+        .layout.pane > :not(.gutter) {
+            background: var(--color-background);
+            min-width: 0;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: var(--panel-shadow);
+        }
+
+        .layout.pane.resizable > :first-child {
+            max-width: none;
+            flex: 0 0 calc(var(--list-width) - var(--spacing) / 2);
+        }
+
+        .layout.pane:not(.resizable) {
+            gap: var(--spacing);
+        }
+
+        .pane > .gutter {
+            display: grid;
+            place-items: center;
+            position: relative;
+            width: var(--spacing);
+            cursor: col-resize;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .pane > .gutter::before {
+            content: "";
+            position: absolute;
+            inset: 0 -0.25em;
+            z-index: 1;
+        }
+
+        .pane > .gutter:is(:hover, :focus-visible, :active)::after {
+            content: "";
+            height: 3em;
+            width: 0.2em;
+            border-radius: var(--border-radius);
+            background: var(--color-highlight);
+            opacity: 0.45;
+        }
+
+        .pane > .gutter:focus-visible::after {
+            opacity: 0.8;
+        }
     }
 
     .min-width-10em {
@@ -364,6 +420,10 @@ export const layout = css`
         /* header {
             box-shadow: rgb(0 0 0 / 30%) 0px 1px 6px -3px !important;
         } */
+
+        .layout.pane {
+            background: var(--color-background);
+        }
 
         .layout.pane > :first-child {
             ${fullbleed()};

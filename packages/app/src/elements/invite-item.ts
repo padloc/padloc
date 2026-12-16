@@ -35,7 +35,7 @@ export class InviteItem extends LitElement {
             <div class="horizontal spacing center-aligning layout">
                 <pl-icon class="large" icon="mail"></pl-icon>
 
-                <div class="stretch">
+                <div class="stretch collapse">
                     <div class="ellipsis">${inv.email}</div>
 
                     <div class="small top-half-margined tags">

@@ -4,8 +4,10 @@ import { Routing } from "../mixins/routing";
 import { ItemsList, ItemsFilter } from "./items-list";
 import "./item-view";
 import { customElement, property, query } from "lit/decorators.js";
-import { css, html } from "lit";
+import { PaneSplit } from "./pane-split";
+import { html } from "lit";
 import { wait } from "@padloc/core/src/util";
+import { translate as $l } from "@padloc/locale/src/translate";
 import { AuditType } from "@padloc/core/src/item";
 
 @customElement("pl-items")
@@ -21,27 +23,7 @@ export class ItemsView extends Routing(StateMixin(View)) {
     @query("pl-items-list")
     private _list: ItemsList;
 
-    static styles = [
-        ...View.styles,
-        css`
-            @media (min-width: 701px) {
-                .layout.pane {
-                    overflow: visible;
-                    gap: var(--spacing);
-                }
-
-                .layout.pane > :first-child {
-                    border-right: none;
-                }
-
-                .layout.pane > * {
-                    overflow: hidden;
-                    border-radius: var(--border-radius);
-                    box-shadow: var(--panel-shadow);
-                }
-            }
-        `,
-    ];
+    private _split = new PaneSplit(this, "itemListWidthPercent");
 
     async handleRoute(
         [id]: [string],
@@ -104,9 +86,12 @@ export class ItemsView extends Routing(StateMixin(View)) {
 
     render() {
         return html`
-            <div class="fullbleed pane layout ${!!this.selected ? "open" : ""}">
+            <div style="--list-width: ${this._split.width}%" class="fullbleed pane resizable layout ${
+            !!this.selected ? "open" : ""
+        }">
                 <pl-items-list .selected=${this.selected || ""} .filter=${this.filter}></pl-items-list>
 
+                ${this._split.gutter($l("Vaults & Items"))}
                 <pl-item-view></pl-item-view>
             </div>
 

@@ -258,13 +258,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     top: calc(var(--inset-top) + var(--spacing));
                 }
 
-                .views > :not(.menu-scrim, pl-items) {
+                .views > :not(.menu-scrim, pl-items, pl-settings, pl-org-view) {
                     background: var(--color-background);
                     border-radius: var(--border-radius);
                     box-shadow: var(--panel-shadow);
                 }
 
-                .views > pl-items {
+                .views > :is(pl-items, pl-settings, pl-org-view) {
                     background: transparent;
                     overflow: visible;
                 }

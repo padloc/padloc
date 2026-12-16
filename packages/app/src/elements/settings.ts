@@ -57,7 +57,6 @@ export class Settings extends StateMixin(Routing(View)) {
 
             .menu {
                 width: 15em;
-                border-right: solid 1px var(--border-color);
             }
 
             nav {

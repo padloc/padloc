@@ -95,6 +95,18 @@ export class VaultItemListItem extends LitElement {
     @singleton("pl-note-dialog")
     private _noteDialog: NoteDialog;
 
+    private _fieldResize = new ResizeObserver(() => this._scroll());
+
+    connectedCallback() {
+        super.connectedCallback();
+        this._fieldResize.observe(this);
+    }
+
+    disconnectedCallback() {
+        this._fieldResize.disconnect();
+        super.disconnectedCallback();
+    }
+
     updated() {
         this._scroll();
     }

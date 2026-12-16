@@ -64,6 +64,10 @@ export class Settings extends Serializable {
     recentLimit: number = 7;
     /** Color theme **/
     theme: "dark" | "light" | "auto" = "auto";
+    /** Item list share of the two-pane view, in percent. Zero uses the responsive default. */
+    itemListWidthPercent = 0;
+    /** Shared across organization lists, independently of the item list. */
+    orgListWidthPercent = 0;
     /** Toggle favicons */
     favicons = true;
     /** Enable badge on web extension icon */
