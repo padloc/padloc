@@ -1,3 +1,4 @@
+import "./watercolor";
 import { css, html, LitElement } from "lit";
 import { customElement, property, state, query } from "lit/decorators.js";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -160,7 +161,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 animation: fadeIn 0.5s;
                 display: flex;
                 flex-direction: column;
-                background: var(--app-backdrop-background);
+                isolation: isolate;
                 letter-spacing: var(--letter-spacing);
                 --inset-top: max(calc(env(safe-area-inset-top, 0) - 0.5em), 0em);
                 --inset-bottom: max(calc(env(safe-area-inset-bottom, 0) - 1em), 0em);
@@ -188,6 +189,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             }
 
             .views {
+                --scroller-bottom-shadow-opacity: 0;
                 background: var(--color-background);
                 flex: 1;
                 position: relative;
@@ -311,9 +313,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             }
 
             @media (max-width: 700px) {
-                .wrapper {
+                :host {
                     --nav-height: 3.5em;
-                    --phone-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+                    --nav-inset: max(0px, calc(env(safe-area-inset-bottom, 0px) - 0.75em));
+                    --phone-bottom: calc(var(--nav-height) + var(--nav-inset));
                     --phone-left: env(safe-area-inset-left, 0px);
                     --phone-right: env(safe-area-inset-right, 0px);
                 }
@@ -321,9 +324,8 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 .views {
                     --inset-top: 0em;
                     --inset-bottom: 0em;
-                    inset: calc(env(safe-area-inset-top, 0px) + var(--spacing))
-                        calc(var(--phone-right) + var(--spacing)) var(--phone-bottom)
-                        calc(var(--phone-left) + var(--spacing));
+                    inset: max(env(safe-area-inset-top, 0px), var(--spacing)) calc(var(--phone-right) + var(--spacing))
+                        var(--phone-bottom) calc(var(--phone-left) + var(--spacing));
                     border-radius: var(--border-radius);
                     box-shadow: 0 0.125em 0.5em rgb(0 0 0 / 7%);
                 }
@@ -331,7 +333,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 pl-menu {
                     margin-left: var(--phone-left);
                     padding-top: env(safe-area-inset-top, 0px);
-                    padding-bottom: env(safe-area-inset-bottom, 0px);
+                    padding-bottom: var(--nav-inset);
                 }
 
                 :host(.menu-open) .phone-nav {
@@ -341,7 +343,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 .phone-nav {
                     transition: transform 0.3s cubic-bezier(0.6, 0, 0.2, 1);
                     position: absolute;
-                    inset: auto var(--phone-right) env(safe-area-inset-bottom, 0px) var(--phone-left);
+                    inset: auto var(--phone-right) var(--nav-inset) var(--phone-left);
                     height: var(--nav-height);
                     display: grid;
                     grid-auto-flow: column;
@@ -354,7 +356,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    height: 2.875em;
+                    height: 2.75em;
                     border: none;
                     border-radius: var(--border-radius);
                     background: transparent;
@@ -374,7 +376,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
 
                 .phone-nav button[aria-current="page"],
-                .phone-nav button[aria-expanded="true"],
                 .phone-nav button:active {
                     color: var(--accent);
                     background: var(--peach);
@@ -435,7 +436,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         const invites = app.authInfo?.invites || [];
         const showCreate = !app.orgs.length && !app.getAccountFeatures().createOrg.hidden;
         const showPicker = orgs.length !== 1 && (orgs.length > 1 || invites.length > 0 || showCreate);
-        const current = (...pages: string[]) => (!this._menuOpen && pages.includes(this._page) ? "page" : "false");
+        const current = (...pages: string[]) => (pages.includes(this._page) ? "page" : "false");
         const navigate = (path: string) => {
             this._menuOpen = false;
             this.go(path, {});
@@ -540,6 +541,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                   `
                 : ""}
 
+            <pl-watercolor aria-hidden="true"></pl-watercolor>
             <div class="main">
                 <pl-start id="startView" active></pl-start>
 

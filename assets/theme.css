@@ -1,6 +1,7 @@
 @import "./fonts/fonts.css";
 
 body {
+    --ribbon: url("./ribbon.webp");
     --orange: url("./orange.webp");
     --aqua: url("./aqua.webp");
     --violet: url("./violet.webp");
@@ -190,9 +191,9 @@ body {
     --box-border-width: 1px;
 
     /* START SCREEN */
+    --start-violet: var(--violet) left calc(50% + 11em) top 20% / 12em auto no-repeat;
     --start-background: var(--wash), var(--orange) left calc(50% - 13em) top 18% / 24em auto no-repeat,
-        var(--aqua) left calc(50% + 13em) bottom 13% / 21em auto no-repeat,
-        var(--violet) left calc(50% + 11em) top 20% / 12em auto no-repeat, var(--color-background);
+        var(--aqua) left calc(50% + 13em) bottom 13% / 21em auto no-repeat, var(--start-violet), var(--color-background);
     --start-logo-height: 4.5em;
     --start-logo-width: auto;
     /* --start-form-shadow: rgb(0 0 0 / 10%) 0px 0px 2em -1em; */
@@ -259,6 +260,7 @@ body {
 
 @media (max-width: 700px) {
     body {
+        --start-violet: var(--violet) left calc(50% + 4em) top 15% / 9em auto no-repeat;
         --phone-bloom: var(--violet) right -2em bottom -6em / 18em auto no-repeat;
     }
 }
@@ -266,8 +268,9 @@ body {
 @media (min-width: 701px) {
     body {
         --gutter-x: min(50vw, var(--pane-left-width, 25em));
-        --panel-blooms: var(--violet) left calc(var(--frame-x) + var(--gutter-x) - 10em) top calc(var(--frame-y) - 6em) /
-                21em auto no-repeat,
+        --panel-violet: var(--violet) left calc(var(--frame-x) + var(--gutter-x) - 10em) top calc(var(--frame-y) - 6em) /
+            21em auto no-repeat;
+        --panel-blooms: var(--panel-violet),
             var(--aqua) right calc(var(--frame-x) - 12em) bottom calc(var(--frame-y) - 7em) / 22em auto no-repeat;
     }
 }
@@ -279,6 +282,9 @@ body {
 }
 
 body.theme-dark {
+    --ribbon-blend: screen;
+    --ribbon-filter: invert(1) hue-rotate(180deg);
+    --violet-boost: 0.48;
     --accent: #ffa37a;
     --peach: #462f27;
     --action: #81dcd3;

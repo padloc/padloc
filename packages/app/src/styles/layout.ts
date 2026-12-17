@@ -2,6 +2,11 @@ import { css } from "lit";
 import { fullbleed } from "./mixins";
 
 export const layout = css`
+    /* Keep the scroll cue above visible action bars inside a panel. */
+    pl-scroller:has(+ .layout:not([hidden])) {
+        --scroller-bottom-shadow-opacity: 1;
+    }
+
     .fullbleed {
         ${fullbleed()};
     }

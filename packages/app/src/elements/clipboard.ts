@@ -1,6 +1,6 @@
 import { styleMap } from "lit/directives/style-map.js";
 import { setClipboard } from "@padloc/core/src/platform";
-import { shared } from "../styles";
+import { mixins, shared } from "../styles";
 import "./icon";
 import "./button";
 import { css, html, LitElement } from "lit";
@@ -32,21 +32,22 @@ export class Clipboard extends LitElement {
                 position: fixed;
                 left: calc(2 * var(--spacing));
                 right: calc(2 * var(--spacing));
-                bottom: calc(2 * var(--spacing));
+                --clipboard-offset: calc(2 * var(--spacing) + var(--phone-bottom, var(--inset-bottom, 0px)));
+                bottom: var(--clipboard-offset);
                 z-index: 100;
                 pointer-events: none;
             }
 
             :host(:not(.showing)) {
-                transform: translateY(150%);
+                transform: translateY(calc(100% + var(--clipboard-offset) + 1em));
             }
 
+            ${mixins.frostedOverlay(".inner")}
+
             .inner {
-                background: var(--color-background-dark);
-                border-radius: 0.5em;
+                border-radius: var(--border-radius);
                 pointer-events: auto;
                 max-width: 100%;
-                box-shadow: rgba(0, 0, 0, 0.1) 0 0.3em 1em -0.2em, var(--border-color) 0 0 0 1px;
             }
 
             .countdown-wheel {
@@ -71,12 +72,6 @@ export class Clipboard extends LitElement {
             .countdown {
                 width: 2.5em;
                 height: 2.5em;
-            }
-
-            @supports (-webkit-overflow-scrolling: touch) {
-                :host {
-                    bottom: calc(2 * var(--spacing) + var(--inset-bottom));
-                }
             }
         `,
     ];
