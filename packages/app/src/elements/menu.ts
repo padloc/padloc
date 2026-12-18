@@ -188,7 +188,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 display: none;
             }
 
-            @media (min-width: 701px) and (max-width: 1000px) {
+            @media (min-width: 801px) and (max-width: 1100px) {
                 :host(:not([expanded], .hovering)) .rail-toggle {
                     display: flex;
                     position: absolute;

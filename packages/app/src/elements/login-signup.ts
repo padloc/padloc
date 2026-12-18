@@ -881,9 +881,13 @@ export class LoginOrSignup extends StartForm {
 
                             <div class="text-centering section-header">
                                 <div>
-                                    <div class="small subtle">
-                                        ${this._nameInput?.value ? `${this._nameInput.value}, ` : ""}
-                                        ${$l("Say hello to your")}
+                                    <div class="small">
+                                        ${this._nameInput?.value
+                                            ? html`<span class="bold" style="color: var(--accent)"
+                                                      >${this._nameInput.value}</span
+                                                  ><span class="subtle">,</span>`
+                                            : ""}
+                                        <span class="subtle">${$l("Say hello to your")}</span>
                                     </div>
                                     <div class="large bold">${$l("Master Password")}</div>
                                     <pl-icon class="tiny subtle" icon="arrow-down"></pl-icon>

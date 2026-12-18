@@ -60,7 +60,7 @@ export class OrgDashboard extends Routing(StateMixin(LitElement)) {
                 grid-template-columns: repeat(auto-fit, minmax(20em, 1fr));
             }
 
-            @media (max-width: 700px) {
+            @media (max-width: 800px) {
                 .sections {
                     grid-template-columns: repeat(auto-fit, minmax(15em, 1fr));
                 }

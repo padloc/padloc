@@ -259,7 +259,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 background: var(--menu-background);
             }
 
-            @media (min-width: 701px) {
+            @media (min-width: 801px) {
                 .views {
                     background: transparent;
                     overflow: visible;
@@ -283,7 +283,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
-            @media (max-width: 1000px) {
+            @media (max-width: 1100px) {
                 .views {
                     transition: transform 0.3s cubic-bezier(0.6, 0, 0.2, 1);
                     ${mixins.fullbleed()};
@@ -317,7 +317,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
-            @media (max-width: 700px) {
+            @media (max-width: 800px) {
                 :host {
                     --nav-height: 3.5em;
                     --nav-inset: max(0px, calc(env(safe-area-inset-bottom, 0px) - 0.75em));
@@ -398,7 +398,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
-            @media (min-width: 701px) and (max-width: 1000px) {
+            @media (min-width: 801px) and (max-width: 1100px) {
                 .views {
                     left: var(--rail-width);
                     overflow: visible;
@@ -416,7 +416,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
-            @media (min-width: 1200px) {
+            @media (min-width: 1441px) {
                 .wrapper {
                     border-radius: var(--border-radius-large);
                     overflow: hidden;
@@ -427,7 +427,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     left: 2em;
                     right: 2em;
                     bottom: 2em;
-                    max-width: 1200px;
+                    max-width: 1440px;
                     max-height: 900px;
                 }
 

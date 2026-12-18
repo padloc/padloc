@@ -386,7 +386,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 padding: 1.1em 0;
             }
 
-            @media (max-width: 700px) {
+            @media (max-width: 800px) {
                 .save-cancel {
                     padding-bottom: calc(var(--inset-bottom) + 0.5em);
                 }

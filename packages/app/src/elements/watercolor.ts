@@ -59,7 +59,7 @@ export class Watercolor extends LitElement {
             --delay: 1.75s;
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 800px) {
             .violet {
                 width: 9em;
                 left: calc(50% + 4em);

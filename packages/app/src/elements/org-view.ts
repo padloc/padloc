@@ -36,7 +36,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
     static styles = [
         shared,
         css`
-            @media (min-width: 701px) {
+            @media (min-width: 801px) {
                 .fullbleed {
                     overflow: visible;
                 }

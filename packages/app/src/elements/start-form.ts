@@ -47,7 +47,7 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
             form {
                 width: 100%;
                 box-sizing: border-box;
-                max-width: min(27em, calc(100% - 1.5em));
+                max-width: 27em;
                 --button-padding: 0.85em;
                 --input-padding: 0.95em;
                 -webkit-backdrop-filter: blur(16px) saturate(105%);
@@ -74,7 +74,7 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
             }
 
             pl-logo {
-                margin: 1.5em auto;
+                margin: 1.5em 1em;
                 color: var(--color-foreground);
                 height: var(--start-logo-height, 5em);
                 width: var(--start-logo-width, auto);

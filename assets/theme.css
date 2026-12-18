@@ -234,7 +234,7 @@ body {
     --item-view-field-name-weight: 600;
 
     /* APP */
-    --frame-x: max(0px, (100vw - 1200px) / 2);
+    --frame-x: 0px;
     --frame-y: max(0px, (100vh - 900px) / 2);
     --app-backdrop-background: var(--color-background);
     --watercolor-background: var(--wash),
@@ -256,13 +256,13 @@ body {
     --header-title-weight: var(--font-weight-semibold);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 800px) {
     body {
         --phone-bloom: var(--violet) right -2em bottom -6em / 18em auto no-repeat;
     }
 }
 
-@media (min-width: 701px) {
+@media (min-width: 801px) {
     body {
         --gutter-x: min(50vw, var(--pane-left-width, 25em));
         --panel-violet: var(--violet) left calc(var(--frame-x) + var(--gutter-x) - 10em) top calc(var(--frame-y) - 6em) /
@@ -272,9 +272,15 @@ body {
     }
 }
 
-@media (min-width: 1001px) {
+@media (min-width: 1101px) {
     body {
         --gutter-x: calc(var(--menu-width) + var(--pane-left-width, 25em));
+    }
+}
+
+@media (min-width: 1441px) {
+    body {
+        --frame-x: calc((100vw - 1440px) / 2);
     }
 }
 

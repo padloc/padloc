@@ -1,6 +1,7 @@
 import { translate as $l } from "@padloc/locale/src/translate";
 import { app } from "../globals";
 import { StateMixin } from "../mixins/state";
+import { narrowWidth } from "../styles/config";
 import { View } from "./view";
 import "./icon";
 import "./randomart";
@@ -40,6 +41,11 @@ export class Settings extends StateMixin(Routing(View)) {
             return;
         }
 
+        if (!page && window.matchMedia(`(min-width: ${narrowWidth + 1}px)`).matches) {
+            this.redirect("settings/security");
+            return;
+        }
+
         this._page = page;
     }
 
@@ -55,10 +61,6 @@ export class Settings extends StateMixin(Routing(View)) {
                 margin: 0 auto;
             }
 
-            .menu {
-                width: 15em;
-            }
-
             nav {
                 padding-inline: var(--spacing);
             }
@@ -68,7 +70,7 @@ export class Settings extends StateMixin(Routing(View)) {
             }
 
             .pane {
-                --pane-left-width: var(--menu-width);
+                --pane-left-width: 20em;
             }
         `,
     ];
@@ -92,15 +94,6 @@ export class Settings extends StateMixin(Routing(View)) {
                     <pl-scroller class="stretch">
                         <nav>
                             <pl-list>
-                                <div
-                                    role="link"
-                                    class="menu-item horizontal layout"
-                                    aria-selected=${this._page === "account"}
-                                    @click=${() => this.go("settings/account")}
-                                >
-                                    <pl-icon icon="user"></pl-icon>
-                                    <div class="stretch ellipsis">${$l("Account")}</div>
-                                </div>
                                 <div
                                     role="link"
                                     class="menu-item horizontal layout"
@@ -159,6 +152,15 @@ export class Settings extends StateMixin(Routing(View)) {
                                 >
                                     <pl-icon icon="extension"></pl-icon>
                                     <div class="stretch ellipsis">${$l("Extension")}</div>
+                                </div>
+                                <div
+                                    role="link"
+                                    class="menu-item horizontal layout"
+                                    aria-selected=${this._page === "account"}
+                                    @click=${() => this.go("settings/account")}
+                                >
+                                    <pl-icon icon="user"></pl-icon>
+                                    <div class="stretch ellipsis">${$l("Account")}</div>
                                 </div>
                             </pl-list>
                         </nav>

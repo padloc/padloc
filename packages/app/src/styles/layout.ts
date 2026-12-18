@@ -316,7 +316,7 @@ export const layout = css`
         display: none;
     }
 
-    @media (min-width: 701px) {
+    @media (min-width: 801px) {
         .layout.pane {
             overflow: visible;
         }
@@ -408,20 +408,20 @@ export const layout = css`
         z-index: 1;
     }
 
-    @media (min-width: 701px) {
+    @media (min-width: 801px) {
         .back-button,
         .narrow-only {
             display: none;
         }
     }
 
-    @media (min-width: 1001px) {
+    @media (min-width: 1101px) {
         .menu-button {
             pointer-events: none !important;
         }
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 800px) {
         /* header {
             box-shadow: rgb(0 0 0 / 30%) 0px 1px 6px -3px !important;
         } */
