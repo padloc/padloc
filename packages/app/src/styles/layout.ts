@@ -312,7 +312,7 @@ export const layout = css`
         flex: 1;
     }
 
-    .pane > .gutter {
+    :is(.pane, .wrapper) > .gutter {
         display: none;
     }
 
@@ -340,6 +340,9 @@ export const layout = css`
 
         .pane > .gutter {
             display: grid;
+        }
+
+        :is(.pane, .wrapper) > .gutter {
             place-items: center;
             position: relative;
             width: var(--spacing);
@@ -348,14 +351,14 @@ export const layout = css`
             user-select: none;
         }
 
-        .pane > .gutter::before {
+        :is(.pane, .wrapper) > .gutter::before {
             content: "";
             position: absolute;
             inset: 0 -0.25em;
             z-index: 1;
         }
 
-        .pane > .gutter:is(:hover, :focus-visible, :active)::after {
+        :is(.pane, .wrapper) > .gutter:is(:hover, :focus-visible, :active)::after {
             content: "";
             height: 3em;
             width: 0.2em;
@@ -364,7 +367,7 @@ export const layout = css`
             opacity: 0.45;
         }
 
-        .pane > .gutter:focus-visible::after {
+        :is(.pane, .wrapper) > .gutter:focus-visible::after {
             opacity: 0.8;
         }
     }
