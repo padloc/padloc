@@ -1,4 +1,3 @@
-import { optionRow } from "./select-options";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { AuditType, VaultItem } from "@padloc/core/src/item";
 import { customElement, state } from "lit/decorators.js";
@@ -12,8 +11,6 @@ import { Vault } from "@padloc/core/src/vault";
 import "./popover";
 import { Org } from "@padloc/core/src/org";
 import "./rich-content";
-import { Select } from "./select";
-import "./select";
 
 @customElement("pl-report")
 export class Audit extends StateMixin(Routing(View)) {
@@ -52,9 +49,22 @@ export class Audit extends StateMixin(Routing(View)) {
     static styles = [
         ...View.styles,
         css`
-            pl-select {
-                width: 100%;
-                min-width: 0;
+            [role="tablist"] {
+                overflow-x: auto;
+                gap: calc(0.5 * var(--spacing));
+            }
+
+            .menu-item[role="tab"] {
+                flex: none;
+                white-space: nowrap;
+                max-width: 100%;
+                margin: 0;
+                padding: var(--spacing);
+            }
+
+            .menu-item:focus-visible {
+                outline: 1px solid var(--color-highlight);
+                outline-offset: -1px;
             }
 
             .counts {
@@ -72,23 +82,37 @@ export class Audit extends StateMixin(Routing(View)) {
         `,
     ];
 
+    private _onTabKeydown(event: KeyboardEvent) {
+        const tabs = Array.from((event.currentTarget as HTMLElement).querySelectorAll("button"));
+        const index = tabs.indexOf(event.target as HTMLButtonElement);
+        const next = new Map([
+            ["ArrowLeft", (index + tabs.length - 1) % tabs.length],
+            ["ArrowRight", (index + 1) % tabs.length],
+            ["Home", 0],
+            ["End", tabs.length - 1],
+        ]).get(event.key);
+        if (next !== undefined) {
+            event.preventDefault();
+            tabs[next].focus();
+            tabs[next].click();
+        }
+    }
+
     render() {
         const allItems = app.auditedItems;
         const mainVault = app.mainVault;
-        const scopeOption = (value: string | null, name: string, icon: string, count: number) => ({
-            value,
-            label: `${name} (${count})`,
-            content: optionRow(icon, name, undefined, count),
-        });
-        const options = [scopeOption(null, $l("All Vaults"), "vaults", allItems.length)];
+        const selectedId = this._selected?.id ?? null;
+        const tabs: { id: string | null; name: string; icon: string; count: number }[] = [
+            { id: null, name: $l("All Vaults"), icon: "vaults", count: allItems.length },
+        ];
         if (mainVault) {
             const count = allItems.filter(({ vault }) => vault.id === mainVault.id).length;
-            options.push(scopeOption(mainVault.id, $l("My Vault"), "vault", count));
+            tabs.push({ id: mainVault.id, name: $l("My Vault"), icon: "vault", count });
         }
         for (const org of app.orgs) {
             if (!app.getOrgFeatures(org).securityReport.hidden) {
                 const count = allItems.filter(({ vault }) => vault.org?.id === org.id).length;
-                options.push(scopeOption(org.id, org.name, "org", count));
+                tabs.push({ id: org.id, name: org.name, icon: "org", count });
             }
         }
 
@@ -109,22 +133,49 @@ export class Audit extends StateMixin(Routing(View)) {
 
                         <div class="stretch"></div>
 
-                        <pl-button class="transparent slim" @click=${() => this.router.go("settings/security")}
+                        <pl-button class="transparent" @click=${() => this.router.go("settings/security")}
                             ><pl-icon icon="settings"></pl-icon
                         ></pl-button>
                     </div>
-                    <div class="small horizontally-half-padded horizontal layout" ?hidden=${!app.orgs.length}>
-                        <pl-select
-                            class="slim"
-                            .accessibleLabel=${$l("Vault")}
-                            .options=${options}
-                            .value=${this._selected?.id || null}
-                            @change=${(event: Event) =>
-                                (this._selectedId = (event.currentTarget as Select<string>).value)}
-                        ></pl-select>
+                    <div
+                        class="top-margined horizontal layout hide-scrollbar"
+                        role="tablist"
+                        aria-label=${$l("Vault")}
+                        ?hidden=${!app.orgs.length}
+                        @keydown=${this._onTabKeydown}
+                    >
+                        ${tabs.map(
+                            ({ id, name, icon, count }) => html`
+                                <button
+                                    class="menu-item"
+                                    role="tab"
+                                    aria-selected=${selectedId === id}
+                                    aria-controls="results"
+                                    tabindex=${selectedId === id ? 0 : -1}
+                                    @click=${(event: MouseEvent) => {
+                                        this._selectedId = id;
+                                        (event.currentTarget as HTMLElement).scrollIntoView({
+                                            block: "nearest",
+                                            inline: "nearest",
+                                        });
+                                    }}
+                                >
+                                    <pl-icon icon=${icon}></pl-icon>
+                                    <span class="ellipsis">${name}</span>
+                                    <span class="small subtle">${count}</span>
+                                </button>
+                            `
+                        )}
                     </div>
                 </header>
-                <pl-scroller class="stretch vertically-padded"> ${this._renderResults()} </pl-scroller>
+                <pl-scroller
+                    id="results"
+                    role=${app.orgs.length ? "tabpanel" : "region"}
+                    aria-label=${$l("Security Report")}
+                    class="stretch vertically-padded"
+                >
+                    ${this._renderResults()}
+                </pl-scroller>
             </div>
         `;
     }

@@ -108,7 +108,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
         return html`
             <div class="fullbleed vertical layout stretch background">
                 <header class="padded center-aligning horizontal layout">
-                    <pl-button class="transparent slim back-button" @click=${() => router.go("settings")}>
+                    <pl-button class="transparent back-button" @click=${() => router.go("settings")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
                     <div
@@ -117,9 +117,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                         <pl-icon icon="tags" class="wide-only"></pl-icon>
                         <div class="stretch ellipsis">${$l("Tags")}</div>
                     </div>
-                    <pl-button class="slim transparent" @click=${this._createTag}
-                        ><pl-icon icon="add"></pl-icon
-                    ></pl-button>
+                    <pl-button class="transparent" @click=${this._createTag}><pl-icon icon="add"></pl-icon></pl-button>
                 </header>
 
                 <pl-scroller class="stretch">

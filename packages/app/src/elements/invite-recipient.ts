@@ -110,7 +110,7 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
         if (!this._invite) {
             return html` <div class="fullbleed vertical layout">
                 <header class="padded horizontal center-aligning layout">
-                    <pl-button class="transparent slim back-button" @click=${() => this.go("")}>
+                    <pl-button class="transparent back-button" @click=${() => this.go("")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 
@@ -145,7 +145,7 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
         return html`
             <div class="fullbleed vertical layout">
                 <header class="padded horizontal center-aligning layout">
-                    <pl-button class="transparent slim back-button" @click=${() => this.go("")}>
+                    <pl-button class="transparent back-button" @click=${() => this.go("")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 

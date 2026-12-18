@@ -162,7 +162,7 @@ export class Dialog<I, R> extends LitElement {
                     <span>${title}</span>
                 </div>
                 ${showClose
-                    ? html`<pl-button class="transparent slim" @click=${this.dismiss}>
+                    ? html`<pl-button class="transparent" @click=${this.dismiss}>
                           <pl-icon icon="cancel"></pl-icon>
                       </pl-button>`
                     : ""}

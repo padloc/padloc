@@ -130,6 +130,7 @@ export class Select<T = any> extends LitElement {
             }
 
             option:checked {
+                box-shadow: var(--menu-item-selected-shadow);
                 background: var(--menu-item-selected-background);
                 color: var(--menu-item-selected-color);
                 font-weight: 600;

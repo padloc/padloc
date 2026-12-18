@@ -122,9 +122,9 @@ body {
     --button-toggled-weight: 400;
     --button-toggled-focus-outline-color: var(--color-white);
 
-    --button-primary-background: var(--action);
-    --button-primary-color: var(--action-text);
-    --button-primary-border-color: transparent;
+    --button-primary-background: rgba(32, 153, 140, 0.16);
+    --button-primary-color: var(--color-highlight);
+    --button-primary-border-color: rgba(32, 153, 140, 0.28);
     --button-primary-border-style: solid;
     --button-primary-border-width: 1px;
     --button-primary-font-weight: 600;
@@ -209,6 +209,7 @@ body {
     --menu-item-weight: 400;
     --menu-item-selected-background: var(--peach);
     --menu-item-selected-color: var(--accent);
+    --menu-item-selected-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent);
     --menu-item-selected-weight: 700;
     --menu-footer-border: none;
     --menu-footer-button-padding: var(--button-padding-slim);
@@ -287,6 +288,8 @@ body.theme-dark {
     --color-highlight-dark: #98e7df;
     --color-highlight-light: #60bdb4;
     --color-highlight-bg: rgba(129, 220, 211, 0.13);
+    --button-primary-background: rgba(129, 220, 211, 0.19);
+    --button-primary-border-color: rgba(129, 220, 211, 0.28);
     --border-color: #393f4a;
     --glass: rgba(24, 27, 34, 0.67);
     --start-form-background: linear-gradient(135deg, #24293333, transparent) rgba(30, 34, 44, 0.65);

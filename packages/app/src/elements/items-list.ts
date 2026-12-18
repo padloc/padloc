@@ -714,6 +714,8 @@ export class ItemsList extends StateMixin(LitElement) {
             }
 
             .list-item[aria-selected="true"]::before {
+                color: var(--list-item-selected-color);
+                box-shadow: var(--menu-item-selected-shadow);
                 background: var(--list-item-selected-background);
             }
 
@@ -845,12 +847,12 @@ export class ItemsList extends StateMixin(LitElement) {
                 </pl-button>
 
                 <div class="horizontal layout">
-                    <pl-button class="slim transparent" @click=${() => (this.multiSelect = true)}>
+                    <pl-button class="transparent" @click=${() => (this.multiSelect = true)}>
                         <pl-icon icon="list-check"></pl-icon>
                     </pl-button>
 
                     <pl-button
-                        class="slim transparent"
+                        class="transparent"
                         @click=${() =>
                             this.dispatchEvent(new CustomEvent("create-item", { composed: true, bubbles: true }))}
                         ?disabled=${!this._canCreateItems}
@@ -858,7 +860,7 @@ export class ItemsList extends StateMixin(LitElement) {
                         <pl-icon icon="add"></pl-icon>
                     </pl-button>
 
-                    <pl-button class="slim transparent" @click=${() => this.search()} ?hidden=${this._filterShowing}>
+                    <pl-button class="transparent" @click=${() => this.search()} ?hidden=${this._filterShowing}>
                         <pl-icon icon="search"></pl-icon>
                     </pl-button>
                 </div>
@@ -879,19 +881,19 @@ export class ItemsList extends StateMixin(LitElement) {
                 >
                     <pl-icon slot="before" class="left-margined left-padded subtle small" icon="search"></pl-icon>
 
-                    <pl-button slot="after" class="slim transparent" @mousedown=${() => this.cancelSearch()}>
+                    <pl-button slot="after" class="transparent" @mousedown=${() => this.cancelSearch()}>
                         <pl-icon icon="cancel"></pl-icon>
                     </pl-button>
                 </pl-input>
             </header>
 
             <header class="horizontal padded center-aligning layout" ?hidden=${!this.multiSelect}>
-                <pl-button class="slim transparent" @click=${() => this.cancelMultiSelect()}>
+                <pl-button class="transparent" @click=${() => this.cancelMultiSelect()}>
                     <pl-icon icon="cancel"></pl-icon>
                 </pl-button>
 
                 <pl-button
-                    class="slim transparent"
+                    class="transparent"
                     @click=${() => (this._multiSelect.size ? this.clearSelection() : this.selectAll())}
                 >
                     <pl-icon icon="checkall"> </pl-icon>
@@ -901,19 +903,11 @@ export class ItemsList extends StateMixin(LitElement) {
                     ${$l("{0} items selected", this._multiSelect.size.toString())}
                 </div>
 
-                <pl-button
-                    class="slim transparent"
-                    @click=${() => this._moveItems()}
-                    ?disabled=${!this._multiSelect.size}
-                >
+                <pl-button class="transparent" @click=${() => this._moveItems()} ?disabled=${!this._multiSelect.size}>
                     <pl-icon icon="share"></pl-icon>
                 </pl-button>
 
-                <pl-button
-                    class="slim transparent"
-                    @click=${() => this._deleteItems()}
-                    ?disabled=${!this._multiSelect.size}
-                >
+                <pl-button class="transparent" @click=${() => this._deleteItems()} ?disabled=${!this._multiSelect.size}>
                     <pl-icon icon="delete"></pl-icon>
                 </pl-button>
             </header>

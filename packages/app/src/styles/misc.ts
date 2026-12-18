@@ -251,6 +251,11 @@ export const misc = css`
     ${mixins.click(".menu-item")}
     ${mixins.hover(".menu-item")}
 
+    .menu-item[aria-selected="true"],
+    :is(pl-popover, .popover-menu) .list-item[aria-selected="true"] {
+        box-shadow: var(--menu-item-selected-shadow);
+    }
+
     .menu-item[aria-selected="true"] {
         background: var(--menu-item-selected-background);
         color: var(--menu-item-selected-color);

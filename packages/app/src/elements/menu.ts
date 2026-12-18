@@ -205,8 +205,21 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 }
 
                 .menu-item {
-                    clip-path: inset(0 round var(--border-radius));
-                    transition: clip-path 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+                    --row-end: 0%;
+                    --rail-transition: 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+                    clip-path: inset(0 var(--row-end) 0 0 round var(--border-radius));
+                    transition: clip-path var(--rail-transition);
+                }
+
+                .menu-item[aria-selected="true"] {
+                    box-shadow: none;
+                }
+
+                .menu-item[aria-selected="true"]::before {
+                    width: auto;
+                    right: var(--row-end);
+                    box-shadow: var(--menu-item-selected-shadow);
+                    transition: right var(--rail-transition);
                 }
 
                 .menu-item.create-org {
@@ -236,9 +249,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 }
 
                 :host(:not([expanded], .hovering)) .menu-item {
-                    clip-path: inset(
-                        0 calc(100% - var(--rail-width) + 2 * var(--spacing)) 0 0 round var(--border-radius)
-                    );
+                    --row-end: calc(100% - var(--rail-width) + 2 * var(--spacing));
                 }
 
                 :host(:not([expanded], .hovering)) pl-drawer {

@@ -21,7 +21,7 @@ export class FieldTypeDialog extends Dialog<void, FieldDef> {
         return html`
             <header class="spacing padded center-aligning horizontal layout">
                 <div class="large horizontally-padded stretch">${$l("Choose A Field Type")}</div>
-                <pl-button class="transparent slim round" @click=${this.dismiss}>
+                <pl-button class="transparent round" @click=${this.dismiss}>
                     <pl-icon icon="cancel"></pl-icon>
                 </pl-button>
             </header>

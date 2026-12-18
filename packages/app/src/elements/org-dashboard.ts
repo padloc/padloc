@@ -56,7 +56,7 @@ export class OrgDashboard extends Routing(StateMixin(LitElement)) {
             .sections {
                 display: grid;
                 grid-gap: 1em;
-                margin: 1em;
+                margin: 1em var(--spacing);
                 grid-template-columns: repeat(auto-fit, minmax(20em, 1fr));
             }
 
@@ -162,7 +162,7 @@ export class OrgDashboard extends Routing(StateMixin(LitElement)) {
                             ?hidden=${!org.invites.length || !org.isOwner(this.app.account!)}
                         >
                             <h2 class="uppercase semibold center-aligning spacing horizontal layout">
-                                <pl-icon icon="mail" class="left-margined"></pl-icon>
+                                <pl-icon icon="mail" class="left-margined section-title"></pl-icon>
                                 <div class="section-title">${$l("Invites")}</div>
                                 <div class="subtle bold">${org.invites.length}</div>
                                 <div class="stretch"></div>
@@ -200,7 +200,7 @@ export class OrgDashboard extends Routing(StateMixin(LitElement)) {
 
                         <section class="vertical layout">
                             <h2 class="uppercase semibold center-aligning spacing horizontal layout">
-                                <pl-icon icon="members" class="left-margined"></pl-icon>
+                                <pl-icon icon="members" class="left-margined section-title"></pl-icon>
                                 <div class="section-title">${$l("Members")}</div>
                                 <div
                                     class="${quota.members !== -1 && org.members.length > quota.members
@@ -249,7 +249,7 @@ export class OrgDashboard extends Routing(StateMixin(LitElement)) {
 
                         <section class="vertical layout" ?hidden=${quota?.groups === 0 && !org.groups.length}>
                             <h2 class="uppercase semibold center-aligning spacing horizontal layout">
-                                <pl-icon icon="group" class="left-margined"></pl-icon>
+                                <pl-icon icon="group" class="left-margined section-title"></pl-icon>
                                 <div class="section-title">${$l("Groups")}</div>
                                 <div
                                     class="${quota.groups !== -1 && org.groups.length > quota.groups
@@ -314,7 +314,7 @@ export class OrgDashboard extends Routing(StateMixin(LitElement)) {
 
                         <section class="vertical layout">
                             <h2 class="uppercase semibold center-aligning spacing horizontal layout">
-                                <pl-icon icon="vaults" class="left-margined"></pl-icon>
+                                <pl-icon icon="vaults" class="left-margined section-title"></pl-icon>
                                 <div class="section-title">${$l("Vaults")}</div>
                                 <div
                                     class="${quota.vaults !== -1 && org.vaults.length > quota.vaults

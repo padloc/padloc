@@ -453,7 +453,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 <header class="padded animated">
                     <div class="start-aligning horizontal layout">
                         <pl-button
-                            class="transparent slim back-button"
+                            class="transparent back-button"
                             @click=${() => router.go("items")}
                             ?hidden=${this._editing}
                         >
@@ -485,7 +485,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                         <div class="horizontal layout" ?hidden=${this._editing}>
                             <pl-button
                                 @click=${() => this._setFavorite(!isFavorite)}
-                                class="slim transparent favorite-button"
+                                class="transparent favorite-button"
                                 .label=${$l("Favorite")}
                                 .toggled=${isFavorite}
                             >
@@ -493,7 +493,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </pl-button>
 
                             <pl-button
-                                class="slim transparent"
+                                class="transparent"
                                 @click=${() => this.edit()}
                                 ?disabled=${!isEditable}
                                 .label=${$l("Edit")}
@@ -503,7 +503,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                         </div>
 
                         <div class="horizontal layout left-margined" ?hidden=${!this._editing}>
-                            <pl-button .label=${$l("Field")} class="slim transparent">
+                            <pl-button .label=${$l("Field")} class="transparent">
                                 <pl-icon icon="add"></pl-icon>
                             </pl-button>
 
@@ -533,7 +533,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </pl-popover>
                         </div>
 
-                        <pl-button .label=${$l("More Options")} class="slim transparent" ?hidden=${this.isNew}>
+                        <pl-button .label=${$l("More Options")} class="transparent" ?hidden=${this.isNew}>
                             <pl-icon icon="more"></pl-icon>
                         </pl-button>
 

@@ -386,6 +386,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     background: var(--peach);
                 }
 
+                .phone-nav button[aria-current="page"] {
+                    box-shadow: var(--menu-item-selected-shadow);
+                }
+
                 .org-options {
                     display: block;
                     max-height: 50vh;

@@ -130,7 +130,7 @@ export class OrgMembersView extends Routing(StateMixin(LitElement)) {
                             @input=${this._updateFilter}
                         >
                             <pl-icon icon="search" slot="before" class="left-margined"></pl-icon>
-                            <pl-button class="slim transparent" slot="after" @click=${this._clearFilter}>
+                            <pl-button class="transparent" slot="after" @click=${this._clearFilter}>
                                 <pl-icon icon="cancel"></pl-icon>
                             </pl-button>
                         </pl-input>
