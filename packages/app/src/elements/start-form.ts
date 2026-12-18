@@ -50,12 +50,23 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
                 max-width: 27em;
                 --button-padding: 0.85em;
                 --input-padding: 0.95em;
+                position: relative;
+                isolation: isolate;
+                border: 1px solid transparent;
+                border-radius: var(--border-radius-large);
+            }
+
+            /* Keep the blur off the form so fixed popovers stay viewport-relative. */
+            form::after {
+                content: "";
+                position: absolute;
+                inset: -1px;
+                z-index: -1;
+                pointer-events: none;
+                border-radius: inherit;
                 -webkit-backdrop-filter: blur(16px) saturate(105%);
                 backdrop-filter: blur(16px) saturate(105%);
-                position: relative;
-                border: 1px solid transparent;
                 box-shadow: var(--start-form-shadow);
-                border-radius: var(--border-radius-large);
                 background: var(--start-form-background, var(--color-background));
             }
 

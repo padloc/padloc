@@ -247,7 +247,7 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                         <div class="horizontal padded spacing evenly stretching layout">
                             <pl-button @click=${() => this._logout()}>${$l("Log Out")}</pl-button>
 
-                            <pl-button @click=${() => this._deleteAccount()} class="ghost">
+                            <pl-button @click=${() => this._deleteAccount()} class="negative">
                                 ${$l("Delete Account")}
                             </pl-button>
                         </div>

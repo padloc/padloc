@@ -139,11 +139,11 @@ export class OrgInvitesView extends Routing(StateMixin(LitElement)) {
                             ${invites.map(
                                 (invite) => html`
                                     <div
-                                        class="double-padded list-item hover click"
+                                        class="menu-item horizontally-margined"
                                         aria-selected=${invite.id === this.inviteId}
                                         @click=${() => this._toggleInvite(invite)}
                                     >
-                                        <pl-invite-item .invite=${invite}></pl-invite-item>
+                                        <pl-invite-item class="stretch" .invite=${invite}></pl-invite-item>
                                     </div>
                                 `
                             )}

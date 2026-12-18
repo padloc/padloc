@@ -28,16 +28,6 @@ export class ToggleButton extends LitElement {
 
             :host {
                 display: block;
-                --button-border-radius: 2em;
-                --button-ghost-background: var(--tab-list-background);
-                --button-ghost-color: var(--tab-color);
-                --button-padding: 0.7em 1.1em;
-            }
-
-            @media (hover: hover) {
-                :host(:hover) {
-                    --button-ghost-color: var(--accent);
-                }
             }
         `,
     ];

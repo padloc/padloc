@@ -377,7 +377,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 grid-column: 2;
             }
 
-            .wrapper > .box:not(:last-child) {
+            .wrapper > :is(.box, .device-list):not(:last-child) {
                 margin-bottom: calc(2 * var(--spacing));
             }
         `,
@@ -391,7 +391,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         const authenticators = this._getLoginAuthenticators();
         return html`
             <h2 class="padded uppercase semibold section-title">${$l("Multi-Factor Authentication")}</h2>
-            <div class="box">
+            <div class="box bottom-margined" ?hidden=${!authenticators.length}>
                 <pl-list>
                     ${authenticators.map(
                         (a, i) => html`
@@ -470,13 +470,11 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                         `
                     )}
                 </pl-list>
-                <div class=${authenticators.length ? "list-item" : ""}>
-                    <pl-button id="addMFAButton" class="transparent" @click=${this._addAuthenticator}>
-                        <pl-icon icon="add" class="right-margined"></pl-icon>
-                        <div>${$l("Add MFA Method")}</div>
-                    </pl-button>
-                </div>
             </div>
+            <pl-button id="addMFAButton" @click=${this._addAuthenticator}>
+                <pl-icon icon="add" class="right-margined"></pl-icon>
+                <div>${$l("Add MFA Method")}</div>
+            </pl-button>
         `;
     }
 
@@ -506,7 +504,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                     )}
                 </pl-popover>
             </h2>
-            <div class="box">
+            <div class="device-list">
                 <pl-list>
                     ${sessions.map((session) => {
                         const lastKnownLocation = !session.lastLocation
@@ -580,7 +578,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                     )}
                 </pl-popover>
             </h2>
-            <div class="box">
+            <div class="device-list">
                 ${trustedDevices.length
                     ? html`
                           <pl-list>
@@ -654,15 +652,10 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
             </div>`;
         }
         return html`
-            <div class="box">
-                <pl-button
-                    class="transparent"
-                    @click=${enabled ? this._disableBiometricUnlock : this._enableBiometricUnlock}
-                >
-                    <pl-icon icon="fingerprint" class="right-margined"></pl-icon>
-                    ${enabled ? $l("Disable Biometric Unlock") : $l("Enable Biometric Unlock")}
-                </pl-button>
-            </div>
+            <pl-button @click=${enabled ? this._disableBiometricUnlock : this._enableBiometricUnlock}>
+                <pl-icon icon="fingerprint" class="right-margined"></pl-icon>
+                ${enabled ? $l("Disable Biometric Unlock") : $l("Enable Biometric Unlock")}
+            </pl-button>
         `;
     }
 
@@ -823,11 +816,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 <pl-scroller class="stretch">
                     <div class="wrapper padded vertical layout">
                         <h2 class="padded uppercase semibold section-title">${$l("Master Password")}</h2>
-                        <div class="box">
-                            <pl-button class="transparent" @click=${() => this._changePassword()}>
-                                ${$l("Change Master Password")}
-                            </pl-button>
-                        </div>
+                        <pl-button @click=${() => this._changePassword()}> ${$l("Change Master Password")} </pl-button>
 
                         <h2 class="padded uppercase semibold section-title">${$l("Auto Lock")}</h2>
                         <div class="vertical spacing layout">
@@ -840,7 +829,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                             </pl-toggle-button>
 
                             <pl-drawer .collapsed=${!app.settings.autoLock}>
-                                <div class="half-padded">
+                                <div class="vertically-padded">
                                     <pl-slider
                                         id="autoLockDelaySlider"
                                         min="${["ios", "android"].includes(

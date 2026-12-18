@@ -89,11 +89,15 @@ export class OrgVaultsView extends Routing(StateMixin(LitElement)) {
                                       ${vaults.map(
                                           (vault) => html`
                                               <div
-                                                  class="double-padded list-item hover click"
+                                                  class="menu-item horizontally-margined"
                                                   aria-selected=${vault.id === this.vaultId}
                                                   @click=${() => this._toggleVault(vault)}
                                               >
-                                                  <pl-vault-item .vault=${vault} .org=${org}></pl-vault-item>
+                                                  <pl-vault-item
+                                                      class="stretch"
+                                                      .vault=${vault}
+                                                      .org=${org}
+                                                  ></pl-vault-item>
                                               </div>
                                           `
                                       )}

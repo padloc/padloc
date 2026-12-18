@@ -55,20 +55,16 @@ export class SettingsTools extends StateMixin(LitElement) {
                 <pl-scroller class="stretch">
                     <section class="margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Import / Export")}</h2>
-                        <div class="box">
-                            <div class="list-item">
-                                <pl-button class="transparent" @click=${() => this._import()}>
-                                    <pl-icon icon="import" class="right-margined"></pl-icon>
-                                    <div>${$l("Import...")}</div>
-                                </pl-button>
-                            </div>
+                        <div class="vertical spacing layout">
+                            <pl-button @click=${() => this._import()}>
+                                <pl-icon icon="import" class="right-margined"></pl-icon>
+                                <div>${$l("Import...")}</div>
+                            </pl-button>
 
-                            <div class="list-item">
-                                <pl-button class="transparent" @click=${() => this._export()}>
-                                    <pl-icon icon="export" class="right-margined"></pl-icon>
-                                    <div>${$l("Export...")}</div>
-                                </pl-button>
-                            </div>
+                            <pl-button @click=${() => this._export()}>
+                                <pl-icon icon="export" class="right-margined"></pl-icon>
+                                <div>${$l("Export...")}</div>
+                            </pl-button>
                         </div>
                     </section>
                 </pl-scroller>

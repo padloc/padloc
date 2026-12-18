@@ -283,6 +283,10 @@ export const misc = css`
         border: var(--button-border-width, 1px) solid transparent;
     }
 
+    pl-button.menu-button {
+        --button-border-radius: var(--border-radius);
+    }
+
     .header-title {
         font-size: var(--header-title-size);
         ${mixins.fontWeightWithIcon(css`var(--header-title-weight)`)}

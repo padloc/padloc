@@ -48,7 +48,8 @@ export class Select<T = any> extends LitElement {
                 flex-direction: column;
                 min-width: 0;
                 padding: 0;
-                --padding: var(--input-padding, 0.8em);
+                --padding: 1.1em;
+                --vertical-padding: var(--button-padding, 0.7em);
             }
 
             select,
@@ -57,19 +58,26 @@ export class Select<T = any> extends LitElement {
                 width: 100%;
                 box-sizing: border-box;
                 cursor: pointer;
-                padding: var(--padding);
+                padding: var(--vertical-padding) var(--padding);
                 padding-right: calc(var(--padding) + 1.5em);
-                background: var(--input-background);
-                color: var(--input-color);
-                border-width: var(--input-border-width, var(--border-width));
-                border-style: var(--input-border-style, var(--border-style));
-                border-color: var(--input-border-color, var(--border-color));
-                border-radius: var(--input-border-radius, 0.5em);
+                background: var(--button-background);
+                color: var(--button-color);
+                border-width: var(--button-border-width, var(--border-width));
+                border-style: var(--button-border-style, var(--border-style));
+                border-color: var(--button-border-color, var(--border-color));
+                border-radius: var(--button-border-radius, 2em);
                 text-shadow: inherit;
                 text-align: inherit;
                 appearance: none;
                 -webkit-appearance: none;
                 ${fontWeightWithIcon(600)}
+            }
+
+            @media (hover: hover) {
+                select:enabled:hover,
+                select:enabled:hover + .fallback {
+                    color: var(--accent);
+                }
             }
 
             select:focus-visible,
@@ -160,6 +168,7 @@ export class Select<T = any> extends LitElement {
 
             :host(.slim) {
                 --padding: 0.5em;
+                --vertical-padding: var(--padding);
             }
 
             label {

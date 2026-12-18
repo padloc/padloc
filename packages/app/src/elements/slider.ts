@@ -20,26 +20,37 @@ export class Slider extends LitElement {
             :host {
                 display: flex;
                 align-items: center;
-                padding: 0.5em;
+                box-sizing: border-box;
+                padding: var(--button-padding, 0.7em) 1.1em;
+                background: var(--button-background);
+                color: var(--button-color);
+                border: var(--button-border-width) var(--button-border-style) var(--button-border-color);
+                border-radius: var(--button-border-radius, 2em);
                 font-size: inherit;
-                --track-color: var(--slider-track-color, --border-color);
-                --knob-color: var(--slider-knob-color, var(--color-highlight));
+                --track-color: var(--slider-track-color, var(--border-color));
+                --knob-color: var(--slider-knob-color, var(--button-primary-background));
                 --track-size: var(--slider-track-size, 0.2em);
-                --knob-size: var(--slider-knob-size, 1.3em);
+                --knob-size: var(--slider-knob-size, 1.5em);
             }
 
             input[type="range"] {
                 -webkit-appearance: none;
-                width: 100%;
+                appearance: none;
+                background: transparent;
+                min-width: 0;
                 margin: 0;
                 padding: 0;
                 flex: 1;
                 height: auto;
-                min-height: var(--knob-size);
+                height: 1.3em;
             }
 
             input[type="range"]:focus {
                 outline: none;
+            }
+
+            :host(:focus-within) {
+                border-color: var(--button-focus-outline-color);
             }
 
             label {
@@ -52,6 +63,8 @@ export class Slider extends LitElement {
 
             .value-display {
                 margin-left: 0.5em;
+                font-weight: var(--font-weight-semibold);
+                font-variant-numeric: tabular-nums;
             }
 
             input[type="range"]::-webkit-slider-runnable-track {
@@ -71,11 +84,10 @@ export class Slider extends LitElement {
                 margin-top: calc(0.5 * var(--track-size) - 0.5 * var(--knob-size));
                 position: relative;
                 border-radius: 100%;
-                background: var(--knob-color);
+                background: linear-gradient(var(--knob-color), var(--knob-color)) var(--color-background);
                 cursor: pointer;
-                border: none;
+                border: var(--button-primary-border-width) solid var(--button-primary-border-color);
                 box-sizing: border-box;
-                background-clip: content-box;
             }
 
             input[type="range"]:active::-webkit-slider-thumb {
@@ -87,7 +99,7 @@ export class Slider extends LitElement {
                 height: var(--track-size);
                 cursor: pointer;
                 background: var(--track-color);
-                border-radius: 100%;
+                border-radius: var(--track-size);
             }
 
             input[type="range"]::-moz-range-thumb {
@@ -99,11 +111,10 @@ export class Slider extends LitElement {
                 margin-top: calc(0.5 * var(--track-size) - 0.5 * var(--knob-size));
                 position: relative;
                 border-radius: 100%;
-                background: var(--knob-color);
+                background: linear-gradient(var(--knob-color), var(--knob-color)) var(--color-background);
                 cursor: pointer;
-                border: none;
+                border: var(--button-primary-border-width) solid var(--button-primary-border-color);
                 box-sizing: border-box;
-                background-clip: content-box;
             }
 
             input[type="range"]:active::-moz-range-thumb {

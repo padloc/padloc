@@ -121,7 +121,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="margined box">
+                    <div class="margined">
                         ${!this._tags.length
                             ? html`<div class="double-padded subtle">${$l("You don't have any tags yet.")}</div>`
                             : ""}
@@ -197,7 +197,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                                 )}
                             </pl-popover>
                         </h2>
-                        <div class="box">
+                        <div>
                             ${!this._unlistedTags.length
                                 ? html`
                                       <div class="double-padded subtle small">

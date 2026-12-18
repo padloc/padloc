@@ -81,6 +81,7 @@ export class Button extends LitElement {
             }
 
             :host(.round) button {
+                height: var(--button-height, auto);
                 border-radius: 100%;
             }
 
@@ -164,8 +165,14 @@ export class Button extends LitElement {
                 padding: var(--button-padding-skinny, 0.3em);
             }
 
-            :host(.rounded) button {
-                border-radius: var(--border-radius);
+            :host(:not(.transparent, .slim, .skinny, .round)) button {
+                padding-inline: 1.1em;
+            }
+
+            @media (hover: hover) {
+                :host(:hover:not(.transparent, .primary, .negative, [toggled], [disabled])) button {
+                    color: var(--accent);
+                }
             }
 
             :host(.not-bold) {

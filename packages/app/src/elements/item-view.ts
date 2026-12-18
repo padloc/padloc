@@ -576,7 +576,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                     <div class="vertical layout fill-vertically content">
                         <div class="vertically-margined">
                             <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
+                                class="section-title horizontally-double-margined bottom-margined animated section-header"
                                 style="margin-left: 1.2em;"
                             >
                                 <pl-icon icon="tags" class="inline small light"></pl-icon>
@@ -595,7 +595,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                         <div class="fields">
                             <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
+                                class="section-title horizontally-double-margined bottom-margined animated section-header"
                                 style="margin-left: 1.2em;"
                             >
                                 <pl-icon icon="field" class="inline small light"></pl-icon>
@@ -642,7 +642,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                         <div class="attachments">
                             <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
+                                class="section-title horizontally-double-margined bottom-margined animated section-header"
                                 style="margin-left: 1.2em;"
                             >
                                 <pl-icon icon="attachment" class="inline small light"></pl-icon>
@@ -678,7 +678,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                         <div class="expiration">
                             <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
+                                class="section-title horizontally-double-margined bottom-margined animated section-header"
                                 style="margin-left: 1.2em;"
                             >
                                 <pl-icon icon="expired" class="inline small light"></pl-icon>
@@ -753,7 +753,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                         <div class="history">
                             <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
+                                class="section-title horizontally-double-margined bottom-margined animated section-header"
                                 style="margin-left: 1.2em;"
                             >
                                 <pl-icon icon="history" class="inline small light"></pl-icon>

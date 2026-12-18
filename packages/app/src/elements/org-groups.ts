@@ -90,11 +90,11 @@ export class OrgGroupsView extends Routing(StateMixin(LitElement)) {
                                       ${groups.map(
                                           (group) => html`
                                               <div
-                                                  class="double-padded list-item hover click"
+                                                  class="menu-item horizontally-margined"
                                                   aria-selected=${group.name === this.groupName}
                                                   @click=${() => this._toggleGroup(group)}
                                               >
-                                                  <pl-group-item .group=${group}></pl-group-item>
+                                                  <pl-group-item class="stretch" .group=${group}></pl-group-item>
                                               </div>
                                           `
                                       )}

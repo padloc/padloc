@@ -141,11 +141,15 @@ export class OrgMembersView extends Routing(StateMixin(LitElement)) {
                             ${members.map(
                                 (member) => html`
                                     <div
-                                        class="double-padded list-item hover click"
+                                        class="menu-item horizontally-margined"
                                         aria-selected=${member.id === this.selectedEmail}
                                         @click=${() => this._toggleMember(member)}
                                     >
-                                        <pl-member-item .member=${member} .org=${this._org}></pl-member-item>
+                                        <pl-member-item
+                                            class="stretch"
+                                            .member=${member}
+                                            .org=${this._org}
+                                        ></pl-member-item>
                                     </div>
                                 `
                             )}

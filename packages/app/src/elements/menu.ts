@@ -310,16 +310,13 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 padding-left: var(--spacing);
             }
 
-            .menu-footer .lock-button {
-                width: calc(var(--rail-width) - 2 * var(--spacing));
-            }
-
             .menu-footer-button {
                 --button-background: transparent;
                 --button-color: var(--menu-footer-button-color, var(--button-color));
                 --button-padding: var(--menu-footer-button-padding, 0.5em);
                 --button-border-color: transparent;
-                width: var(--menu-footer-button-width);
+                --button-height: calc(var(--rail-width) - 2 * var(--spacing));
+                width: var(--button-height);
             }
 
             .menu-footer-button-icon {
@@ -709,13 +706,17 @@ export class Menu extends Routing(StateMixin(LitElement)) {
             </pl-scroller>
 
             <div class="half-padded center-aligning horizontal layout menu-footer">
-                <pl-button class="menu-footer-button lock-button" @click=${this._lock} title="${$l("Lock App")}">
+                <pl-button class="menu-footer-button round lock-button" @click=${this._lock} title="${$l("Lock App")}">
                     <div class="vertical centering layout">
                         <pl-icon icon="lock" class="menu-footer-button-icon"></pl-icon>
                         <div class="menu-footer-button-label">Lock</div>
                     </div>
                 </pl-button>
-                <pl-button class="menu-footer-button" @click=${this._nextTheme} title="Theme: ${app.settings.theme}">
+                <pl-button
+                    class="menu-footer-button round"
+                    @click=${this._nextTheme}
+                    title="Theme: ${app.settings.theme}"
+                >
                     <div class="vertical centering layout">
                         <pl-icon icon="theme-${app.settings.theme}" class="menu-footer-button-icon"></pl-icon>
                         <div class="menu-footer-button-label">Theme</div>
@@ -729,7 +730,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     <strong>${$l("Theme:")}</strong> ${app.settings.theme}
                 </pl-popover>
                 <pl-button
-                    class="menu-footer-button"
+                    class="menu-footer-button round"
                     @click=${() => app.synchronize()}
                     .state=${app.state.syncing ? "loading" : "idle"}
                 >

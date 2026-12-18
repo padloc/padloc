@@ -13,8 +13,9 @@ export class Drawer extends LitElement {
     private _inner: HTMLDivElement;
 
     // Font loading and narrower viewports can reflow slotted text without changing the DOM.
-    private _resizeObserver = new ResizeObserver(() => {
-        this._innerSize = this._inner.offsetHeight;
+    private _resizeObserver = new ResizeObserver(([entry]) => {
+        // Keep fractional pixels so overflow clipping does not cut into the last control.
+        this._innerSize = entry.contentRect.height;
     });
 
     async connectedCallback() {
@@ -35,7 +36,7 @@ export class Drawer extends LitElement {
     }
 
     updateInnerSize() {
-        setTimeout(() => (this._innerSize = (this._inner && this._inner.offsetHeight) || 0), 100);
+        setTimeout(() => (this._innerSize = parseFloat(getComputedStyle(this._inner).height) || 0), 100);
     }
 
     static styles = [

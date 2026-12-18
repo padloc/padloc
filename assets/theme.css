@@ -89,7 +89,7 @@ body {
     /* INPUT ELEMENTS */
 
     --input-border-radius: var(--border-radius);
-    --button-border-radius: var(--border-radius);
+    --button-border-radius: 2em;
     --input-padding: 0.8em;
 
     --input-background: transparent;
@@ -111,9 +111,9 @@ body {
 
     --button-shadow: none;
 
-    --button-background: var(--color-shade-1);
-    --button-color: var(--color-foreground);
-    --button-border-color: transparent;
+    --button-background: var(--tab-list-background);
+    --button-color: var(--tab-color);
+    --button-border-color: var(--border-color);
     --button-border-style: solid;
     --button-border-width: 1px;
     --button-font-weight: 400;
@@ -135,8 +135,8 @@ body {
     --button-primary-font-weight: 600;
     --button-primary-focus-outline-color: currentColor;
 
-    --button-ghost-background: var(--color-background);
-    --button-ghost-color: var(--color-foreground);
+    --button-ghost-background: var(--tab-list-background);
+    --button-ghost-color: var(--tab-color);
     --button-ghost-border-color: var(--border-color);
     --button-ghost-border-style: solid;
     --button-ghost-border-width: 1px;
@@ -151,13 +151,13 @@ body {
     --button-ghost-toggled-font-weight: 600;
     --button-ghost-toggled-focus-outline-color: var(--color-highlight);
 
-    --button-negative-background: var(--color-negative);
-    --button-negative-color: var(--color-white);
-    --button-negative-border-color: transparent;
+    --button-negative-background: rgba(215, 54, 54, 0.16);
+    --button-negative-color: #a32121;
+    --button-negative-border-color: rgba(215, 54, 54, 0.28);
     --button-negative-border-style: solid;
     --button-negative-border-width: 1px;
-    --button-negative-font-weight: 400;
-    --button-negative-focus-outline-color: var(--color-white);
+    --button-negative-font-weight: var(--font-weight-semibold);
+    --button-negative-focus-outline-color: currentColor;
 
     --button-transparent-color: var(--color-foreground);
 
@@ -169,9 +169,9 @@ body {
     /* SLIDER */
 
     --slider-track-color: var(--border-color);
-    --slider-knob-color: var(--color-highlight);
+    --slider-knob-color: var(--button-primary-background);
     --slider-track-size: 0.2em;
-    --slider-knob-size: 1.3em;
+    --slider-knob-size: 1.5em;
 
     /* TAGS */
 
@@ -218,7 +218,6 @@ body {
     --menu-item-selected-weight: 700;
     --menu-footer-border: none;
     --menu-footer-button-padding: var(--button-padding-slim);
-    --menu-footer-button-width: auto;
     --menu-footer-button-color: var(--button-color);
     --menu-footer-button-icon-size: initial;
     --menu-footer-button-label-size: 0;
@@ -306,6 +305,9 @@ body.theme-dark {
     --color-highlight-bg: rgba(129, 220, 211, 0.13);
     --button-primary-background: rgba(129, 220, 211, 0.19);
     --button-primary-border-color: rgba(129, 220, 211, 0.28);
+    --button-negative-background: rgba(255, 143, 143, 0.19);
+    --button-negative-color: #ff9f9f;
+    --button-negative-border-color: rgba(255, 143, 143, 0.28);
     --border-color: #393f4a;
     --glass: rgba(24, 27, 34, 0.67);
     --start-form-background: linear-gradient(135deg, #24293333, transparent) rgba(30, 34, 44, 0.65);
