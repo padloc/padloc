@@ -1,7 +1,6 @@
 @import "./fonts/fonts.css";
 
 body {
-    --ribbon: url("./ribbon.webp");
     --orange: url("./orange.webp");
     --aqua: url("./aqua.webp");
     --violet: url("./violet.webp");
@@ -80,6 +79,7 @@ body {
     --border-width: 1px;
     --border-color: #e1e6e9;
     --border-radius: 0.5em;
+    --border-radius-large: calc(2 * var(--border-radius));
 
     /* INPUT ELEMENTS */
 
@@ -191,16 +191,12 @@ body {
     --box-border-width: 1px;
 
     /* START SCREEN */
-    --start-violet: var(--violet) left calc(50% + 11em) top 20% / 12em auto no-repeat;
-    --start-background: var(--wash), var(--orange) left calc(50% - 13em) top 18% / 24em auto no-repeat,
-        var(--aqua) left calc(50% + 13em) bottom 13% / 21em auto no-repeat, var(--start-violet), var(--color-background);
+    --start-background: var(--color-background);
     --start-logo-height: 4.5em;
     --start-logo-width: auto;
-    /* --start-form-shadow: rgb(0 0 0 / 10%) 0px 0px 2em -1em; */
-    --start-form-shadow: var(--border-color) 0 0 0 1px;
-    /* --start-form-shadow: #f2711c 0px 0px 0px 1px inset, #f2711c 1px 1px 0px 0px, #a333c8 2px 2px 0px 0px, */
-    /* #2185d0 3px 3px 0px 0px, #21ba45 4px 4px 0px 0px; */
-    --start-form-background: var(--glass);
+    --start-form-background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), transparent) rgba(255, 255, 255, 0.55);
+    --start-form-border: conic-gradient(from 300deg, #ed925e99, #ae8acb88 27%, #48b5b399 56%, #a8b8c155 78%, #ed925e99);
+    --start-form-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 
     /* MENU */
 
@@ -239,7 +235,8 @@ body {
     /* APP */
     --frame-x: max(0px, (100vw - 1200px) / 2);
     --frame-y: max(0px, (100vh - 900px) / 2);
-    --app-backdrop-background: var(--wash),
+    --app-backdrop-background: var(--color-background);
+    --watercolor-background: var(--wash),
         var(--orange) left calc(var(--frame-x) - 8em) top calc(var(--frame-y) - 9em) / 30em auto no-repeat,
         var(--phone-bloom, none),
         var(--aqua) left calc(var(--frame-x) - 6em) bottom calc(var(--frame-y) - 12em) / 34em auto no-repeat,
@@ -260,7 +257,6 @@ body {
 
 @media (max-width: 700px) {
     body {
-        --start-violet: var(--violet) left calc(50% + 4em) top 15% / 9em auto no-repeat;
         --phone-bloom: var(--violet) right -2em bottom -6em / 18em auto no-repeat;
     }
 }
@@ -282,8 +278,6 @@ body {
 }
 
 body.theme-dark {
-    --ribbon-blend: screen;
-    --ribbon-filter: invert(1) hue-rotate(180deg);
     --violet-boost: 0.48;
     --accent: #ffa37a;
     --peach: #462f27;
@@ -295,6 +289,9 @@ body.theme-dark {
     --color-highlight-bg: rgba(129, 220, 211, 0.13);
     --border-color: #393f4a;
     --glass: rgba(24, 27, 34, 0.67);
+    --start-form-background: linear-gradient(135deg, #24293333, transparent) rgba(30, 34, 44, 0.65);
+    --start-form-border: conic-gradient(from 300deg, #ffa37ab3, #d9b3f6a6 27%, #81dcd3b3 56%, #bac4d359 78%, #ffa37ab3);
+    --start-form-shadow: inset 0 0 0 1px #ffffff0f;
     --overlay-background: linear-gradient(135deg, rgba(58, 66, 80, 0.64), rgba(28, 32, 41, 0.52));
     --dialog-backdrop: rgba(50, 59, 74, 0.38);
     --wash: linear-gradient(#181b22a8, #181b22a8);

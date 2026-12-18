@@ -55,7 +55,7 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <section class="double-margined">
+                    <section class="margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Theme")}</h2>
                         <div class="box">
                             <pl-select
@@ -76,7 +76,7 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                         </div>
                     </section>
 
-                    <section class="double-margined">
+                    <section class="margined">
                         <h2 class="padded semibold horizontal center-aligning layout">
                             <div class="uppercase stretch section-title">${$l("Favicons")}</div>
                             <pl-icon icon="info-round" class="subtle"></pl-icon>
@@ -101,7 +101,7 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                         </div>
                     </section>
 
-                    <section class="double-margined">
+                    <section class="margined">
                         <h2 class="padded semibold horizontal center-aligning layout">
                             <div class="uppercase stretch section-title">${$l("Masked Fields")}</div>
                             <pl-icon icon="info-round" class="subtle"></pl-icon>

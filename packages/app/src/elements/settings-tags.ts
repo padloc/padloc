@@ -123,7 +123,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="double-margined box">
+                    <div class="margined box">
                         ${!this._tags.length
                             ? html`<div class="double-padded subtle">${$l("You don't have any tags yet.")}</div>`
                             : ""}
@@ -189,7 +189,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                         ></pl-sortable-list>
                     </div>
 
-                    <section class="double-margined">
+                    <section class="margined">
                         <h2 class="padded semibold horizontal center-aligning layout">
                             <div class="uppercase stretch section-title">${$l("Unlisted")}</div>
                             <pl-icon icon="info-round" class="subtle"></pl-icon>

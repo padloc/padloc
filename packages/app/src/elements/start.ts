@@ -44,7 +44,7 @@ export class Start extends Routing(StateMixin(LitElement)) {
 
     render() {
         return html`
-            <pl-watercolor start aria-hidden="true"></pl-watercolor>
+            <pl-watercolor start ?animate=${this.active} aria-hidden="true"></pl-watercolor>
             <pl-login-signup
                 class="fullbleed"
                 ?invisible=${!["start", "login", "signup"].includes(this._page)}

@@ -2,10 +2,10 @@ import { mixins, shared } from "../styles";
 import { Routing } from "../mixins/routing";
 import { StateMixin } from "../mixins/state";
 import { animateElement, animateCascade } from "../lib/animation";
-import { Logo } from "./logo";
+import "./logo";
 import "./icon";
 import { css, LitElement } from "lit";
-import { query, state } from "lit/decorators.js";
+import { state } from "lit/decorators.js";
 import { base64ToString } from "@padloc/core/src/encoding";
 
 export abstract class StartForm extends Routing(StateMixin(LitElement)) {
@@ -50,18 +50,38 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
                 max-width: min(27em, calc(100% - 1.5em));
                 --button-padding: 0.85em;
                 --input-padding: 0.95em;
-                -webkit-backdrop-filter: blur(18px);
-                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(16px) saturate(105%);
+                backdrop-filter: blur(16px) saturate(105%);
+                position: relative;
+                border: 1px solid transparent;
                 box-shadow: var(--start-form-shadow);
-                border-radius: var(--border-radius);
+                border-radius: var(--border-radius-large);
                 background: var(--start-form-background, var(--color-background));
+            }
+
+            form::before {
+                content: "";
+                position: absolute;
+                inset: -1px;
+                border-radius: inherit;
+                border: 1px solid transparent;
+                background: var(--start-form-border) border-box;
+                -webkit-mask: linear-gradient(white 0 0) padding-box, linear-gradient(white 0 0);
+                -webkit-mask-composite: xor;
+                mask: linear-gradient(white 0 0) padding-box, linear-gradient(white 0 0);
+                mask-composite: exclude;
+                pointer-events: none;
             }
 
             pl-logo {
                 margin: 1.5em auto;
-                color: var(--color-background);
+                color: var(--color-foreground);
                 height: var(--start-logo-height, 5em);
                 width: var(--start-logo-width, auto);
+            }
+
+            :host(:not([active])) pl-logo {
+                display: none;
             }
 
             .hint {
@@ -104,9 +124,6 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
         }
     }
 
-    @query("pl-logo")
-    protected _logo: Logo;
-
     protected _animateIn(nodes: Iterable<Node | Element>) {
         return animateCascade(nodes, {
             animation: "reveal",
@@ -139,7 +156,6 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
     reset() {
         this._animateIn(this.renderRoot.querySelectorAll(".animated:not([collapsed])"));
         this.requestUpdate();
-        this._logo && setTimeout(() => (this._logo.reveal = true), 500);
     }
 
     done() {

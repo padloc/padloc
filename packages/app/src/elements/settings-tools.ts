@@ -53,7 +53,7 @@ export class SettingsTools extends StateMixin(LitElement) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <section class="double-margined">
+                    <section class="margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Import / Export")}</h2>
                         <div class="box">
                             <div class="list-item">

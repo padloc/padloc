@@ -48,7 +48,7 @@ const htmlMetaTags = disableCsp
           },
       };
 
-module.exports = {
+const config = {
     entry: resolve(__dirname, "src/index.ts"),
     output: {
         path: out,
@@ -99,7 +99,6 @@ module.exports = {
             PL_SUPPORT_EMAIL: "support@padloc.app",
             PL_VERSION: version,
             PL_VENDOR_VERSION: version,
-            PL_DISABLE_SW: false,
             PL_CLIENT_SUPPORTED_AUTH_TYPES: "email",
             PL_TERMS_OF_SERVICE: terms_of_service,
         }),
@@ -162,11 +161,6 @@ module.exports = {
                     sizes: [96, 128, 192, 256, 384, 512],
                 },
             ],
-        }),
-        new InjectManifest({
-            swSrc: resolve(__dirname, "../app/src/sw.ts"),
-            swDest: "sw.js",
-            exclude: [/favicon\.png$/, /\.map$/],
         }),
         {
             apply(compiler) {
@@ -271,8 +265,35 @@ module.exports = {
         historyApiFallback: true,
         host: "0.0.0.0",
         port: process.env.PL_PWA_PORT || 8080,
-        // hot: false,
-        // liveReload: false,
+        // Retire old preview workers so cached bundles cannot trigger a hot-reload loop.
+        setupMiddlewares(middlewares, server) {
+            server.app.get("/sw.js", (_request, response) => {
+                response.type("js").set("Cache-Control", "no-store").send(`
+                    self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
+                    self.addEventListener("activate", event => event.waitUntil(
+                        self.clients.claim().then(() => self.registration.unregister())
+                    ));
+                `);
+            });
+            return middlewares;
+        },
         client: { overlay: false },
     },
 };
+
+module.exports = ({ WEBPACK_SERVE = false } = {}) => ({
+    ...config,
+    plugins: [
+        ...config.plugins,
+        new EnvironmentPlugin({ PL_DISABLE_SW: WEBPACK_SERVE }),
+        ...(WEBPACK_SERVE
+            ? []
+            : [
+                  new InjectManifest({
+                      swSrc: resolve(__dirname, "../app/src/sw.ts"),
+                      swDest: "sw.js",
+                      exclude: [/favicon\.png$/, /\.map$/],
+                  }),
+              ]),
+    ],
+});

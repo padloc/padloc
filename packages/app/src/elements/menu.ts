@@ -263,6 +263,18 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 margin: 0 var(--spacing);
             }
 
+            .menu-item[aria-expanded] {
+                touch-action: manipulation;
+            }
+
+            /* Revealing controls on simulated hover can consume the first tap on iOS. */
+            @media (hover: hover) and (pointer: fine) {
+                .menu-item:not(:hover) > .menu-shortcut:not(:focus-within) {
+                    opacity: 0;
+                    pointer-events: none;
+                }
+            }
+
             .syncing {
                 width: 20px;
                 height: 20px;
@@ -328,7 +340,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 <pl-icon icon="menu"></pl-icon>
             </button>
             <div class="padded brand">
-                <pl-logo reveal></pl-logo>
+                <pl-logo></pl-logo>
 
                 <div class="subtle tiny text-centering">v${process.env.PL_VENDOR_VERSION}</div>
 
@@ -443,7 +455,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                                     <pl-icon icon="vaults"></pl-icon>
                                     <div class="stretch ellipsis">${org.name}</div>
                                     <pl-button
-                                        class="small transparent round slim negatively-margined reveal-on-parent-hover"
+                                        class="small transparent round slim negatively-margined menu-shortcut"
                                         @click=${(e: Event) => this._goTo(`orgs/${org.id}`, undefined, e)}
                                         ?hidden=${!isAdmin}
                                     >
@@ -503,7 +515,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                             <pl-icon icon="tags"></pl-icon>
                             <div class="stretch ellipsis">${$l("Tags")}</div>
                             <pl-button
-                                class="small transparent round slim negatively-margined reveal-on-parent-hover"
+                                class="small transparent round slim negatively-margined menu-shortcut"
                                 @click=${(e: Event) => this._goTo(`settings/tags`, undefined, e)}
                             >
                                 <pl-icon icon="settings"></pl-icon>

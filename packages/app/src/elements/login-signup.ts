@@ -696,7 +696,7 @@ export class LoginOrSignup extends StartForm {
         return html`
             <div class="fullbleed scrolling">
                 <div class="fill centering double-padded vertical layout">
-                    <pl-logo class="animated"></pl-logo>
+                    <pl-logo draw></pl-logo>
 
                     ${this.asAdmin
                         ? html`

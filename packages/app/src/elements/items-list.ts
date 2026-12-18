@@ -671,7 +671,8 @@ export class ItemsList extends StateMixin(LitElement) {
                 border-image: linear-gradient(
                         to right,
                         transparent var(--name-start),
-                        var(--list-item-border-color) var(--name-start)
+                        var(--list-item-border-color) var(--name-start) calc(100% - 0.5em),
+                        transparent calc(100% - 0.5em)
                     )
                     1;
             }

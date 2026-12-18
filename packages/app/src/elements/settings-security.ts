@@ -32,6 +32,10 @@ import { alertDisabledFeature } from "../lib/provisioning";
 import { auditVaults } from "../lib/audit";
 import "./icon";
 
+function byLastUse(a: { lastUsed?: Date }, b: { lastUsed?: Date }) {
+    return Number(b.lastUsed ?? 0) - Number(a.lastUsed ?? 0);
+}
+
 @customElement("pl-settings-security")
 export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
     readonly routePattern = /^settings\/security/;
@@ -362,6 +366,17 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
     static styles = [
         shared,
         css`
+            .security-entry {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr);
+                column-gap: calc(0.5 * var(--spacing));
+                align-items: center;
+            }
+
+            .security-entry > .tags {
+                grid-column: 2;
+            }
+
             .wrapper > .box:not(:last-child) {
                 margin-bottom: calc(2 * var(--spacing));
             }
@@ -381,15 +396,14 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                     ${authenticators.map(
                         (a, i) => html`
                             <div class="padded list-item center-aligning horizontal layout">
-                                <pl-icon
-                                    icon="${a.type === AuthType.Email
-                                        ? "mail"
-                                        : a.type === AuthType.Totp
-                                        ? "time"
-                                        : "usb"}"
-                                    class="large"
-                                ></pl-icon>
-                                <div class="stretch collapse horizontally-padded left-margined">
+                                <div class="stretch collapse security-entry">
+                                    <pl-icon
+                                        icon="${a.type === AuthType.Email
+                                            ? "mail"
+                                            : a.type === AuthType.Totp
+                                            ? "time"
+                                            : "usb"}"
+                                    ></pl-icon>
                                     <div class="ellipsis">${a.description}</div>
                                     <div class="tiny wrapping tags top-margined">
                                         ${a.status === AuthenticatorStatus.Registering
@@ -466,12 +480,19 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         `;
     }
 
+    private _renderDeviceName(device?: DeviceInfo) {
+        const mobile = ["ios", "android"].includes(device?.platform.toLowerCase() || "");
+        return html`
+            <pl-icon icon=${mobile ? "mobile" : "desktop"}></pl-icon>
+            <div class="ellipsis">${device?.description || $l("Unknown Device")}</div>
+        `;
+    }
+
     private _renderSessions() {
         if (!app.authInfo || !app.session || app.getAccountFeatures().manageSessions.hidden) {
             return;
         }
-        const { sessions } = app.authInfo;
-        sessions.sort((a, b) => Number(b.lastUsed) - Number(a.lastUsed));
+        const sessions = [...app.authInfo.sessions].sort(byLastUse);
         return html`
             <h2 class="padded center-aligning horizontal layout">
                 <div class="uppercase semibold section-title">${$l("Active Sessions")}</div>
@@ -495,15 +516,9 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                               }`;
                         return html`
                             <div class="padded list-item center-aligning horizontal layout">
-                                <pl-icon
-                                    icon="${["ios", "android"].includes(session.device?.platform.toLowerCase() || "")
-                                        ? "mobile"
-                                        : "desktop"}"
-                                    class="large"
-                                ></pl-icon>
-                                <div class="stretch collapse horizontally-padded left-margined">
-                                    <div class="ellipsis">${session.device?.description || $l("Unknown Device")}</div>
-                                    <div class="tiny tags top-margined">
+                                <div class="stretch collapse security-entry">
+                                    ${this._renderDeviceName(session.device)}
+                                    <div class="tiny wrapping tags top-margined">
                                         ${session.id === app.session!.id
                                             ? html` <div class="tag highlight">
                                                   <strong>${$l("Current Session")}</strong>
@@ -539,7 +554,19 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         if (!app.authInfo || app.getAccountFeatures().manageDevices.hidden) {
             return;
         }
-        const { trustedDevices, sessions } = app.authInfo;
+        const latestByDevice = new Map<string, SessionInfo>();
+        for (const session of app.authInfo.sessions) {
+            const id = session.device?.id;
+            if (!id) continue;
+            const latest = latestByDevice.get(id);
+            if (!latest || byLastUse(session, latest) < 0) latestByDevice.set(id, session);
+        }
+        const trustedDevices = app.authInfo.trustedDevices
+            .map((device) => {
+                const latestSession = latestByDevice.get(device.id);
+                return { device, latestSession, lastUsed: latestSession?.lastUsed };
+            })
+            .sort(byLastUse);
         return html`
             <h2 class="padded center-aligning horizontal layout">
                 <div class="uppercase semibold section-title">${$l("Trusted Devices")}</div>
@@ -557,10 +584,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 ${trustedDevices.length
                     ? html`
                           <pl-list>
-                              ${trustedDevices.map((device) => {
-                                  const latestSession = sessions
-                                      .filter((s) => s.device?.id === device.id)
-                                      .sort((a, b) => Number(b.lastUsed) - Number(a.lastUsed))[0];
+                              ${trustedDevices.map(({ device, latestSession }) => {
                                   const lastKnownLocation = !latestSession?.lastLocation
                                       ? $l("Unknown")
                                       : `${latestSession.lastLocation.city || $l("Unknown City")}, ${
@@ -568,14 +592,8 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                         }`;
                                   return html`
                                       <div class="padded list-item center-aligning horizontal layout">
-                                          <pl-icon
-                                              icon="${["ios", "android"].includes(device.platform.toLowerCase() || "")
-                                                  ? "mobile"
-                                                  : "desktop"}"
-                                              class="large"
-                                          ></pl-icon>
-                                          <div class="stretch collapse horizontally-padded left-margined">
-                                              <div class="ellipsis">${device.description || $l("Unknown Device")}</div>
+                                          <div class="stretch collapse security-entry">
+                                              ${this._renderDeviceName(device)}
                                               <div class="tiny wrapping tags top-margined">
                                                   ${device.id === app.state.device.id
                                                       ? html` <div class="tag highlight">
@@ -586,12 +604,14 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                                       ? html`
                                                             <div
                                                                 class="tag"
-                                                                title="Last Login: ${formatDate(latestSession.created)}"
+                                                                title="Last Active: ${formatDate(
+                                                                    latestSession.lastUsed
+                                                                )}"
                                                             >
                                                                 <pl-icon icon="time" class="inline"></pl-icon>
-                                                                ${latestSession.created
+                                                                ${latestSession.lastUsed
                                                                     ? until(
-                                                                          formatDateFromNow(latestSession.created),
+                                                                          formatDateFromNow(latestSession.lastUsed),
                                                                           ""
                                                                       )
                                                                     : $l("never")}
@@ -626,69 +646,22 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         `;
     }
 
-    private async _renderBiometricUnlockCurrentDevice(
-        currentDevice: DeviceInfo,
-        currentAuthenticator?: AuthenticatorInfo
-    ) {
-        const supportsPlatformAuth = await supportsPlatformAuthenticator();
-        const isBioMetricUnlockSupported = Boolean(currentAuthenticator || supportsPlatformAuth);
-
+    private async _renderBiometricUnlockButton() {
+        const enabled = app.remembersMasterKey;
+        if (!enabled && !(await supportsPlatformAuthenticator())) {
+            return html`<div class="small negative inverted padded text-centering bottom-margined card">
+                ${$l("Biometric unlock not supported on this device.")}
+            </div>`;
+        }
         return html`
-            <div class="padded list-item center-aligning horizontal layout" ?disabled=${!isBioMetricUnlockSupported}>
-                <pl-icon
-                    icon="${["ios", "android"].includes(currentDevice.platform.toLowerCase() || "")
-                        ? "mobile"
-                        : "desktop"}"
-                    class="large"
-                ></pl-icon>
-                <div class="stretch collapse horizontally-padded left-margined">
-                    <div class="ellipsis">${currentDevice.description || $l("Unknown Device")}</div>
-                    <div class="tiny wrapping tags top-margined">
-                        <div class="tag highlight">
-                            <strong>${$l("Current Device")}</strong>
-                        </div>
-                        ${currentAuthenticator
-                            ? html`
-                                  <div
-                                      class="tag"
-                                      title="Last Used: ${currentAuthenticator.lastUsed
-                                          ? formatDate(currentAuthenticator.lastUsed)
-                                          : $l("never")}"
-                                  >
-                                      <pl-icon icon="time" class="inline"></pl-icon> ${currentAuthenticator.lastUsed
-                                          ? until(formatDateFromNow(currentAuthenticator.lastUsed), "")
-                                          : $l("never")}
-                                  </div>
-                              `
-                            : supportsPlatformAuth
-                            ? html`
-                                  <div class="tag" title="Supported on this device.">
-                                      <pl-icon icon="check" class="inline"></pl-icon> ${$l("Supported")}
-                                  </div>
-                              `
-                            : html`
-                                  <div class="tag" title="Not supported on this device.">
-                                      <pl-icon icon="forbidden" class="inline"></pl-icon> ${$l("Not Supported")}
-                                  </div>
-                              `}
-                    </div>
-                </div>
-                ${!isBioMetricUnlockSupported
-                    ? html``
-                    : !app.remembersMasterKey
-                    ? html`
-                          <pl-button class="small slim ghost" @click=${() => this._enableBiometricUnlock()}>
-                              Enable
-                          </pl-button>
-                      `
-                    : html`
-                          <pl-button class="primary small slim" @click=${() => this._disableBiometricUnlock()}>
-                              <div class="horizontal spacing layout">
-                                  <pl-icon icon="check"></pl-icon>
-                                  <div>Enabled</div>
-                              </div>
-                          </pl-button>
-                      `}
+            <div class="box">
+                <pl-button
+                    class="transparent"
+                    @click=${enabled ? this._disableBiometricUnlock : this._enableBiometricUnlock}
+                >
+                    <pl-icon icon="fingerprint" class="right-margined"></pl-icon>
+                    ${enabled ? $l("Disable Biometric Unlock") : $l("Enable Biometric Unlock")}
+                </pl-button>
             </div>
         `;
     }
@@ -699,57 +672,56 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         }
         const { keyStoreEntries, authenticators } = app.authInfo;
         const currentDevice = app.state.device;
-        const currentAuthenticator = authenticators.find((a) => a.device?.id === currentDevice.id);
+        const devices = keyStoreEntries
+            .map((entry) => ({ entry, authenticator: authenticators.find((a) => a.id === entry.authenticatorId) }))
+            .filter(({ authenticator }) => authenticator?.device?.id !== currentDevice.id)
+            .sort((a, b) => byLastUse(a.authenticator ?? {}, b.authenticator ?? {}));
         return html`
             <h2 class="padded uppercase semibold section-title">${$l("Biometric Unlock")}</h2>
-            <div class="box">
-                <pl-list>
-                    ${until(this._renderBiometricUnlockCurrentDevice(currentDevice, currentAuthenticator), "")}
-                    ${keyStoreEntries.map((entry) => {
-                        const authenticator = authenticators.find((a) => a.id === entry.authenticatorId);
-                        const device = authenticator?.device;
-                        if (device?.id === app.state.device.id) {
-                            return;
-                        }
-                        return html`
-                            <div class="padded list-item center-aligning horizontal layout">
-                                <pl-icon
-                                    icon="${["ios", "android"].includes(device?.platform.toLowerCase() || "")
-                                        ? "mobile"
-                                        : "desktop"}"
-                                    class="large"
-                                ></pl-icon>
-                                <div class="stretch collapse horizontally-padded left-margined">
-                                    <div class="ellipsis">${device?.description || $l("Unknown Device")}</div>
-                                    <div class="tiny wrapping tags top-margined">
-                                        ${authenticator
-                                            ? html`
-                                                  <div
-                                                      class="tag"
-                                                      title="Last Used: ${authenticator.lastUsed
-                                                          ? formatDate(authenticator.lastUsed)
-                                                          : $l("never")}"
-                                                  >
-                                                      <pl-icon icon="time" class="inline"></pl-icon>
-                                                      ${authenticator.lastUsed
-                                                          ? until(formatDateFromNow(authenticator.lastUsed), "")
-                                                          : $l("never")}
-                                                  </div>
-                                              `
-                                            : ""}
-                                    </div>
-                                </div>
-                                <pl-button
-                                    class="slim transparent reveal-on-parent-hover"
-                                    @click=${() => this._revokeBiometricUnlock(entry, device)}
-                                >
-                                    <pl-icon icon="delete"></pl-icon>
-                                </pl-button>
-                            </div>
-                        `;
-                    })}
-                </pl-list>
-            </div>
+            ${until(this._renderBiometricUnlockButton(), "")}
+            ${devices.length
+                ? html`<h3 class="small subtle padded">${$l("Manage other devices")}</h3>
+                      <div class="box">
+                          <pl-list>
+                              ${devices.map(({ entry, authenticator }) => {
+                                  const device = authenticator?.device;
+                                  return html`
+                                      <div class="padded list-item center-aligning horizontal layout">
+                                          <div class="stretch collapse security-entry">
+                                              ${this._renderDeviceName(device)}
+                                              <div class="tiny wrapping tags top-margined">
+                                                  ${authenticator
+                                                      ? html`
+                                                            <div
+                                                                class="tag"
+                                                                title="Last Used: ${authenticator.lastUsed
+                                                                    ? formatDate(authenticator.lastUsed)
+                                                                    : $l("never")}"
+                                                            >
+                                                                <pl-icon icon="time" class="inline"></pl-icon>
+                                                                ${authenticator.lastUsed
+                                                                    ? until(
+                                                                          formatDateFromNow(authenticator.lastUsed),
+                                                                          ""
+                                                                      )
+                                                                    : $l("never")}
+                                                            </div>
+                                                        `
+                                                      : ""}
+                                              </div>
+                                          </div>
+                                          <pl-button
+                                              class="slim transparent reveal-on-parent-hover"
+                                              @click=${() => this._revokeBiometricUnlock(entry, device)}
+                                          >
+                                              <pl-icon icon="delete"></pl-icon>
+                                          </pl-button>
+                                      </div>
+                                  `;
+                              })}
+                          </pl-list>
+                      </div>`
+                : ""}
         `;
     }
 
@@ -867,7 +839,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="wrapper double-padded vertical layout">
+                    <div class="wrapper padded vertical layout">
                         <h2 class="padded uppercase semibold section-title">${$l("Master Password")}</h2>
                         <div class="box">
                             <pl-button class="transparent" @click=${() => this._changePassword()}>

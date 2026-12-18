@@ -92,6 +92,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         // this.routeChanged();
         const spinner = document.querySelector(".spinner") as HTMLElement;
         spinner.style.display = "none";
+        this.classList.add("loaded");
     }
 
     async handleRoute(
@@ -149,6 +150,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
+            :host(:not(.loaded)) {
+                display: none;
+            }
+
             :host {
                 font-family: var(--font-family), var(--font-family-fallback) !important;
                 font-size: var(--font-size-base);
@@ -204,7 +209,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             .wrapper:not(.active),
             :host(.dialog-open) .wrapper {
                 transform: translate3d(0, 0, -150px) rotateX(5deg);
-                border-radius: var(--border-radius);
+                border-radius: var(--border-radius-large);
                 overflow: hidden;
             }
 
@@ -268,7 +273,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
                 .views > :not(.menu-scrim, pl-items, pl-settings, pl-org-view) {
                     background: var(--color-background);
-                    border-radius: var(--border-radius);
+                    border-radius: var(--border-radius-large);
                     box-shadow: var(--panel-shadow);
                 }
 
@@ -326,7 +331,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     --inset-bottom: 0em;
                     inset: max(env(safe-area-inset-top, 0px), var(--spacing)) calc(var(--phone-right) + var(--spacing))
                         var(--phone-bottom) calc(var(--phone-left) + var(--spacing));
-                    border-radius: var(--border-radius);
+                    border-radius: var(--border-radius-large);
                     box-shadow: 0 0.125em 0.5em rgb(0 0 0 / 7%);
                 }
 
@@ -409,7 +414,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
             @media (min-width: 1200px) {
                 .wrapper {
-                    border-radius: var(--border-radius);
+                    border-radius: var(--border-radius-large);
                     overflow: hidden;
                     box-shadow: var(--app-wrapper-shadow);
                     margin: auto;

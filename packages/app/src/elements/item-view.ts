@@ -318,8 +318,20 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
             .fields pl-field.list-item:not(:first-child),
             .attachments pl-attachment.list-item:not(:first-child) {
-                --inset: calc(var(--spacing) + 1.5em);
-                border-image: linear-gradient(to right, transparent var(--inset), var(--border-color) var(--inset)) 1;
+                --divider-start: calc(var(--spacing) + 1.5em);
+            }
+
+            .content .border-top,
+            .content .border-bottom,
+            .fields pl-field.list-item:not(:first-child),
+            .attachments pl-attachment.list-item:not(:first-child) {
+                border-image: linear-gradient(
+                        to right,
+                        transparent var(--divider-start, var(--spacing)),
+                        var(--border-color) var(--divider-start, var(--spacing)) calc(100% - var(--spacing)),
+                        transparent calc(100% - var(--spacing))
+                    )
+                    1;
             }
 
             .fields,

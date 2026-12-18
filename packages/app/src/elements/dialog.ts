@@ -113,7 +113,7 @@ export class Dialog<I, R> extends LitElement {
                 box-sizing: border-box;
                 max-width: var(--pl-dialog-max-width, 400px);
                 z-index: 1;
-                border-radius: var(--border-radius);
+                border-radius: var(--border-radius-large);
                 display: flex;
                 flex-direction: column;
             }

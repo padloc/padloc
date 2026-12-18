@@ -203,7 +203,7 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="padded">
+                    <div>
                         <section class="margined">
                             <h2 class="padded uppercase semibold section-title">${$l("Profile")}</h2>
                             <div class="box">

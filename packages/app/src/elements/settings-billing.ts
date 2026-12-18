@@ -41,7 +41,7 @@ export class SettingsBilling extends StateMixin(LitElement) {
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="padded">
+                    <div>
                         <div class="spacing vertical layout">
                             <pl-rich-content
                                 .content=${provisioning.billingPage?.content || provisioning.statusMessage}

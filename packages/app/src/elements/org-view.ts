@@ -44,7 +44,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                 pl-org-settings.fullbleed,
                 pl-org-dashboard.fullbleed {
                     overflow: hidden;
-                    border-radius: var(--border-radius);
+                    border-radius: var(--border-radius-large);
                     box-shadow: var(--panel-shadow);
                 }
             }

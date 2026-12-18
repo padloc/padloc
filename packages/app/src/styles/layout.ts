@@ -325,7 +325,7 @@ export const layout = css`
             background: var(--color-background);
             min-width: 0;
             overflow: hidden;
-            border-radius: var(--border-radius);
+            border-radius: var(--border-radius-large);
             box-shadow: var(--panel-shadow);
         }
 

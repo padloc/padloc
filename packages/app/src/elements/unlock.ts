@@ -97,7 +97,7 @@ export class Unlock extends StartForm {
             <div class="fullbleed double-padded center-aligning vertical layout">
                 <div class="stretch"></div>
 
-                <pl-logo class="animated"></pl-logo>
+                <pl-logo draw></pl-logo>
 
                 ${this.app.session?.asAdmin
                     ? html`
