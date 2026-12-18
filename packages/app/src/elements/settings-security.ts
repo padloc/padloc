@@ -728,62 +728,50 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
     private _renderSecurityReport() {
         return html`
             <h2 class="padded uppercase semibold section-title">${$l("Security Report")}</h2>
-            <div class="box">
-                <div>
-                    <pl-toggle-button
-                        class="transparent"
-                        id="securityReportWeakToggle"
-                        .active=${app.account?.settings.securityReport.weakPasswords || false}
-                        .label=${html`<div class="horizontal center-aligning spacing layout">
-                            <pl-icon icon="weak"></pl-icon>
-                            <div>${$l("Weak Passwords")}</div>
-                        </div>`}
-                        reverse
-                    >
-                    </pl-toggle-button>
-                </div>
+            <div class="vertical spacing layout">
+                <pl-toggle-button
+                    id="securityReportWeakToggle"
+                    .active=${app.account?.settings.securityReport.weakPasswords || false}
+                    .label=${html`<div class="horizontal center-aligning spacing layout">
+                        <pl-icon icon="weak"></pl-icon>
+                        <div>${$l("Weak Passwords")}</div>
+                    </div>`}
+                    reverse
+                >
+                </pl-toggle-button>
 
-                <div class="border-top">
-                    <pl-toggle-button
-                        class="transparent"
-                        id="securityReportReusedToggle"
-                        .active=${app.account?.settings.securityReport.reusedPasswords || false}
-                        .label=${html`<div class="horizontal center-aligning spacing layout">
-                            <pl-icon icon="reused"></pl-icon>
-                            <div>${$l("Reused Passwords")}</div>
-                        </div>`}
-                        reverse
-                    >
-                    </pl-toggle-button>
-                </div>
+                <pl-toggle-button
+                    id="securityReportReusedToggle"
+                    .active=${app.account?.settings.securityReport.reusedPasswords || false}
+                    .label=${html`<div class="horizontal center-aligning spacing layout">
+                        <pl-icon icon="reused"></pl-icon>
+                        <div>${$l("Reused Passwords")}</div>
+                    </div>`}
+                    reverse
+                >
+                </pl-toggle-button>
 
-                <div class="border-top">
-                    <pl-toggle-button
-                        class="transparent"
-                        id="securityReportCompromisedToggle"
-                        .active=${app.account?.settings.securityReport.compromisedPaswords || false}
-                        .label=${html`<div class="horizontal center-aligning spacing layout">
-                            <pl-icon icon="compromised"></pl-icon>
-                            <div>${$l("Compromised Passwords")}</div>
-                        </div>`}
-                        reverse
-                    >
-                    </pl-toggle-button>
-                </div>
+                <pl-toggle-button
+                    id="securityReportCompromisedToggle"
+                    .active=${app.account?.settings.securityReport.compromisedPaswords || false}
+                    .label=${html`<div class="horizontal center-aligning spacing layout">
+                        <pl-icon icon="compromised"></pl-icon>
+                        <div>${$l("Compromised Passwords")}</div>
+                    </div>`}
+                    reverse
+                >
+                </pl-toggle-button>
 
-                <div class="border-top">
-                    <pl-toggle-button
-                        class="transparent"
-                        id="securityReportExpiredToggle"
-                        .active=${app.account?.settings.securityReport.expiredItems || false}
-                        .label=${html`<div class="horizontal center-aligning spacing layout">
-                            <pl-icon icon="expired"></pl-icon>
-                            <div>${$l("Expiring or Expired Items")}</div>
-                        </div>`}
-                        reverse
-                    >
-                    </pl-toggle-button>
-                </div>
+                <pl-toggle-button
+                    id="securityReportExpiredToggle"
+                    .active=${app.account?.settings.securityReport.expiredItems || false}
+                    .label=${html`<div class="horizontal center-aligning spacing layout">
+                        <pl-icon icon="expired"></pl-icon>
+                        <div>${$l("Expiring or Expired Items")}</div>
+                    </div>`}
+                    reverse
+                >
+                </pl-toggle-button>
             </div>
         `;
     }
@@ -791,34 +779,28 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
     private _renderEmailNotifications() {
         return html`
             <h2 class="padded uppercase semibold section-title">${$l("Email Notifications")}</h2>
-            <div class="box">
-                <div>
-                    <pl-toggle-button
-                        class="transparent"
-                        id="notificationsFailedLoginsToggle"
-                        .active=${app.account?.settings.notifications.failedLoginAttempts || false}
-                        .label=${html`<div class="horizontal center-aligning spacing layout">
-                            <pl-icon icon="forbidden"></pl-icon>
-                            <div>${$l("Failed Login Attempts")}</div>
-                        </div>`}
-                        reverse
-                    >
-                    </pl-toggle-button>
-                </div>
+            <div class="vertical spacing layout">
+                <pl-toggle-button
+                    id="notificationsFailedLoginsToggle"
+                    .active=${app.account?.settings.notifications.failedLoginAttempts || false}
+                    .label=${html`<div class="horizontal center-aligning spacing layout">
+                        <pl-icon icon="forbidden"></pl-icon>
+                        <div>${$l("Failed Login Attempts")}</div>
+                    </div>`}
+                    reverse
+                >
+                </pl-toggle-button>
 
-                <div class="border-top">
-                    <pl-toggle-button
-                        class="transparent"
-                        id="notificationsNewLoginsToggle"
-                        .active=${app.account?.settings.notifications.newLogins || false}
-                        .label=${html`<div class="horizontal center-aligning spacing layout">
-                            <pl-icon icon="unlock"></pl-icon>
-                            <div>${$l("New Logins (on new or untrusted devices)")}</div>
-                        </div>`}
-                        reverse
-                    >
-                    </pl-toggle-button>
-                </div>
+                <pl-toggle-button
+                    id="notificationsNewLoginsToggle"
+                    .active=${app.account?.settings.notifications.newLogins || false}
+                    .label=${html`<div class="horizontal center-aligning spacing layout">
+                        <pl-icon icon="unlock"></pl-icon>
+                        <div>${$l("New Logins (on new or untrusted devices)")}</div>
+                    </div>`}
+                    reverse
+                >
+                </pl-toggle-button>
             </div>
         `;
     }
@@ -848,20 +830,17 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                         </div>
 
                         <h2 class="padded uppercase semibold section-title">${$l("Auto Lock")}</h2>
-                        <div class="box">
-                            <div>
-                                <pl-toggle-button
-                                    class="transparent"
-                                    id="autoLockButton"
-                                    .active=${app.settings.autoLock}
-                                    .label=${$l("Lock Automatically")}
-                                    reverse
-                                >
-                                </pl-toggle-button>
-                            </div>
+                        <div class="vertical spacing layout">
+                            <pl-toggle-button
+                                id="autoLockButton"
+                                .active=${app.settings.autoLock}
+                                .label=${$l("Lock Automatically")}
+                                reverse
+                            >
+                            </pl-toggle-button>
 
                             <pl-drawer .collapsed=${!app.settings.autoLock}>
-                                <div class="half-padded border-top">
+                                <div class="half-padded">
                                     <pl-slider
                                         id="autoLockDelaySlider"
                                         min="${["ios", "android"].includes(

@@ -6,6 +6,11 @@ body {
     --violet: url("./violet.webp");
     --accent: #af431d;
     --peach: #ffefe6;
+    --tab-list-background: #f6f6f5;
+    --tab-color: #535862;
+    --tab-selected-background: #fff;
+    --tab-selected-color: #a33f16;
+    --tab-selected-border: #e7e4df;
     --action: #126861;
     --action-text: white;
     --glass: rgba(255, 255, 255, 0.74);
@@ -288,6 +293,11 @@ body.theme-dark {
     --violet-boost: 0.48;
     --accent: #ffa37a;
     --peach: #462f27;
+    --tab-list-background: #262c36;
+    --tab-color: #cbd2de;
+    --tab-selected-background: #473227;
+    --tab-selected-color: #ffc39f;
+    --tab-selected-border: #745140;
     --action: #81dcd3;
     --action-text: #112624;
     --color-highlight: #81dcd3;

@@ -244,39 +244,38 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             <div class="vertical spacing layout fill-horizontally">
                 <section class="margined">
                     <h2 class="padded uppercase semibold section-title">${$l("Directory Sync")}</h2>
-                    <div class="box">
-                        <div>
-                            <pl-toggle-button
-                                class="transparent"
-                                .active=${live(syncEnabled)}
-                                .label=${$l("Enable Directory Sync")}
-                                reverse
-                                @change=${this._toggleDirectorySync}
-                            >
-                            </pl-toggle-button>
-                        </div>
+                    <div class="vertical spacing layout">
+                        <pl-toggle-button
+                            .active=${live(syncEnabled)}
+                            .label=${$l("Enable Directory Sync")}
+                            reverse
+                            @change=${this._toggleDirectorySync}
+                        >
+                        </pl-toggle-button>
 
                         <pl-drawer .collapsed=${!syncEnabled}>
-                            <div
-                                class="padded border-top click hover"
-                                @click=${() => setClipboard(scimUrl, $l("SCIM Tenant Url"))}
-                            >
-                                <div class="half-padded">
-                                    <div class="tiny blue highlighted">${$l("Tenant URL")}</div>
-                                    <div class="small">
-                                        <code>${scimUrl}</code>
+                            <div class="box">
+                                <div
+                                    class="padded click hover"
+                                    @click=${() => setClipboard(scimUrl, $l("SCIM Tenant Url"))}
+                                >
+                                    <div class="half-padded">
+                                        <div class="tiny blue highlighted">${$l("Tenant URL")}</div>
+                                        <div class="small">
+                                            <code>${scimUrl}</code>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div
-                                class="padded border-top click hover"
-                                @click=${() => setClipboard(scimSecretToken, $l("SCIM Secret Token"))}
-                            >
-                                <div class="half-padded">
-                                    <div class="tiny blue highlighted">${$l("Secret Token")}</div>
-                                    <div class="small">
-                                        <code>${scimSecretToken}</code>
+                                <div
+                                    class="padded border-top click hover"
+                                    @click=${() => setClipboard(scimSecretToken, $l("SCIM Secret Token"))}
+                                >
+                                    <div class="half-padded">
+                                        <div class="tiny blue highlighted">${$l("Secret Token")}</div>
+                                        <div class="small">
+                                            <code>${scimSecretToken}</code>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

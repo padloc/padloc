@@ -1,4 +1,4 @@
-import { optionRow } from "./select-options";
+import { pillGroup, pillStyles } from "./pill-group";
 import "./button";
 import "./scroller";
 import { html, LitElement } from "lit";
@@ -7,7 +7,6 @@ import { router } from "../globals";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { customElement, query } from "lit/decorators.js";
 import { shared } from "../styles";
-import { Select } from "./select";
 import { Settings } from "@padloc/core/src/app";
 import { ToggleButton } from "./toggle-button";
 import "./popover";
@@ -15,10 +14,7 @@ import "./icon";
 
 @customElement("pl-settings-display")
 export class SettingsDisplay extends StateMixin(LitElement) {
-    static styles = [shared];
-
-    @query("#themeSelect")
-    private _themeSelect: Select<Settings["theme"]>;
+    static styles = [shared, pillStyles];
 
     @query("#faviconsButton")
     private _faviconsButton: ToggleButton;
@@ -33,7 +29,6 @@ export class SettingsDisplay extends StateMixin(LitElement) {
 
     private _updateSettings() {
         this.app.setSettings({
-            theme: this._themeSelect.value || undefined,
             favicons: this._faviconsButton.active,
             unmaskFieldsOnHover: this._unmaskFieldsOnHoverButton.active,
         });
@@ -57,23 +52,16 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                 <pl-scroller class="stretch">
                     <section class="margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Theme")}</h2>
-                        <div class="box">
-                            <pl-select
-                                class="transparent"
-                                .accessibleLabel=${$l("Theme")}
-                                .options=${[
-                                    { value: "auto", label: $l("System") },
-                                    { value: "light", label: $l("Light") },
-                                    { value: "dark", label: $l("Dark") },
-                                ].map(({ value, label }) => ({
-                                    value,
-                                    label,
-                                    content: optionRow("theme-" + value, label),
-                                }))}
-                                id="themeSelect"
-                                .value=${this.state.settings.theme as any}
-                            ></pl-select>
-                        </div>
+                        ${pillGroup<Settings["theme"]>({
+                            label: $l("Theme"),
+                            options: [
+                                { id: "auto", name: $l("System"), icon: "theme-auto" },
+                                { id: "light", name: $l("Light"), icon: "theme-light" },
+                                { id: "dark", name: $l("Dark"), icon: "theme-dark" },
+                            ],
+                            selected: this.state.settings.theme,
+                            onSelect: (theme) => this.app.setSettings({ theme }),
+                        })}
                     </section>
 
                     <section class="margined">
@@ -87,18 +75,12 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                                 )}
                             </pl-popover>
                         </h2>
-                        <div class="box">
-                            <div>
-                                <pl-toggle-button
-                                    class="transparent"
-                                    id="faviconsButton"
-                                    .active=${this.state.settings.favicons}
-                                    .label=${$l("Enable Favicons")}
-                                    reverse
-                                >
-                                </pl-toggle-button>
-                            </div>
-                        </div>
+                        <pl-toggle-button
+                            id="faviconsButton"
+                            .active=${this.state.settings.favicons}
+                            .label=${$l("Enable Favicons")}
+                            reverse
+                        ></pl-toggle-button>
                     </section>
 
                     <section class="margined">
@@ -111,18 +93,12 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                                 )}
                             </pl-popover>
                         </h2>
-                        <div class="box">
-                            <div>
-                                <pl-toggle-button
-                                    class="transparent"
-                                    id="unmaskFieldsOnHoverButton"
-                                    .active=${this.state.settings.unmaskFieldsOnHover}
-                                    .label=${$l("Reveal On Hover")}
-                                    reverse
-                                >
-                                </pl-toggle-button>
-                            </div>
-                        </div>
+                        <pl-toggle-button
+                            id="unmaskFieldsOnHoverButton"
+                            .active=${this.state.settings.unmaskFieldsOnHover}
+                            .label=${$l("Reveal On Hover")}
+                            reverse
+                        ></pl-toggle-button>
                     </section>
                 </pl-scroller>
             </div>

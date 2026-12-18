@@ -1,5 +1,4 @@
 import "./watercolor";
-import { PaneSplit } from "./pane-split";
 import { css, html, LitElement } from "lit";
 import { customElement, property, state, query } from "lit/decorators.js";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -71,8 +70,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
     @state()
     private _menuOpen: boolean = false;
-
-    private _menuSplit = new PaneSplit(this, "menuWidth", () => this._wrapper);
 
     @query(".wrapper")
     protected _wrapper: HTMLDivElement;
@@ -283,19 +280,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 .views > :is(pl-items, pl-settings, pl-org-view) {
                     background: transparent;
                     overflow: visible;
-                }
-            }
-
-            @media (min-width: 1101px) {
-                .wrapper {
-                    --menu-width: var(--desktop-menu-width);
-                }
-
-                .wrapper > .gutter {
-                    display: grid;
-                    position: absolute;
-                    inset: var(--spacing) auto var(--spacing) calc(var(--menu-width) - var(--spacing) / 2);
-                    z-index: 1;
                 }
             }
 
@@ -570,7 +554,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             <div class="main">
                 <pl-start id="startView" active></pl-start>
 
-                <div class="wrapper" style="--desktop-menu-width: ${this._menuSplit.width}px">
+                <div class="wrapper">
                     <pl-menu
                         ?expanded=${this._menuOpen}
                         @pointerenter=${(e: PointerEvent) => {
@@ -605,7 +589,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                             @click=${(e: MouseEvent) => this._closeMenu(e)}
                         ></div>
                     </div>
-                    ${this._menuSplit.gutter($l("Menu"))} ${this._phoneNav()}
+                    ${this._phoneNav()}
                 </div>
 
                 <slot></slot>

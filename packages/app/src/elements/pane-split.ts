@@ -2,71 +2,56 @@ import { html, LitElement, ReactiveController } from "lit";
 import { app } from "../globals";
 
 export class PaneSplit implements ReactiveController {
-    private _width = 0;
     private _widthEm = 0;
 
-    private _dragValue?: number;
+    private _dragPercent?: number;
 
     private _resizeObserver = new ResizeObserver(([entry]) => {
         if (entry.contentRect.width) {
-            this._width = entry.contentRect.width;
-            this._widthEm = this._width / parseFloat(getComputedStyle(this.host).fontSize);
+            this._widthEm = entry.contentRect.width / parseFloat(getComputedStyle(this.host).fontSize);
             this.host.requestUpdate();
         }
     });
 
-    constructor(
-        private host: LitElement,
-        private setting: "itemListWidthPercent" | "orgListWidthPercent" | "menuWidth",
-        private container: () => HTMLElement = () => host
-    ) {
+    constructor(private host: LitElement, private setting: "itemListWidthPercent" | "orgListWidthPercent") {
         host.addController(this);
     }
 
     hostConnected() {
-        this.host.updateComplete.then(() => {
-            if (this.host.isConnected) this._resizeObserver.observe(this.container());
-        });
+        this._resizeObserver.observe(this.host);
     }
 
     hostDisconnected() {
         this._resizeObserver.disconnect();
-        this._dragValue = undefined;
+        this._dragPercent = undefined;
     }
 
     private get _split() {
         // Keep both panels usable without overwriting the preferred split on smaller screens.
-        const preferred = this._dragValue ?? app.settings[this.setting];
-        if (this.setting === "menuWidth") {
-            const min = 250;
-            const max = Math.max(min, Math.floor(this._width * 0.35));
-            return { min, max, value: Math.max(min, Math.min(max, preferred || min)) };
-        }
-
         const width = this._widthEm || 50;
         const min = Math.min(45, (20 / width) * 100);
         const max = Math.max(55, 100 - (22 / width) * 100);
-
-        const value = preferred || Math.min(50, (25 / width) * 100);
-        return { min, max, value: Math.max(min, Math.min(max, value)) };
+        const preferred = this._dragPercent ?? app.settings[this.setting];
+        const percent = preferred || Math.min(50, (25 / width) * 100);
+        return { min, max, percent: Math.max(min, Math.min(max, percent)) };
     }
 
     private _startResize = (event: PointerEvent) => {
-        if (!event.isPrimary || event.button !== 0 || this._dragValue !== undefined) {
+        if (!event.isPrimary || event.button !== 0 || this._dragPercent !== undefined) {
             return;
         }
         event.preventDefault();
         const gutter = event.currentTarget as HTMLElement;
         gutter.focus({ preventScroll: true });
         const start = event.clientX;
-        const unitsPerPixel = this.setting === "menuWidth" ? 1 : 100 / this.container().clientWidth;
-        const { min, max, value } = this._split;
+        const width = this.host.clientWidth;
+        const { min, max, percent } = this._split;
         gutter.setPointerCapture(event.pointerId);
-        this._dragValue = value;
+        this._dragPercent = percent;
 
         gutter.onpointermove = (move) => {
             if (move.pointerId === event.pointerId) {
-                this._dragValue = Math.max(min, Math.min(max, value + (move.clientX - start) * unitsPerPixel));
+                this._dragPercent = Math.max(min, Math.min(max, percent + ((move.clientX - start) / width) * 100));
                 this.host.requestUpdate();
             }
         };
@@ -74,28 +59,27 @@ export class PaneSplit implements ReactiveController {
             gutter.onpointermove = null;
             gutter.onpointerup = null;
             gutter.onlostpointercapture = null;
-            this._dragValue = undefined;
+            this._dragPercent = undefined;
             this.host.requestUpdate();
         };
         gutter.onpointerup = (up) => {
-            if (up.pointerId === event.pointerId && this._dragValue !== undefined && this._dragValue !== value) {
-                this._saveSplit(this._dragValue);
+            if (up.pointerId === event.pointerId && this._dragPercent !== undefined && this._dragPercent !== percent) {
+                this._saveSplit(this._dragPercent);
             }
         };
     };
 
-    private _saveSplit(value: number) {
-        app.setSettings({ [this.setting]: value });
+    private _saveSplit(percent: number) {
+        app.setSettings({ [this.setting]: percent });
         // Reflect keyboard changes immediately while the settings write completes.
         this.host.requestUpdate();
     }
 
     private _resizeWithKeys = (event: KeyboardEvent) => {
-        const { min, max, value } = this._split;
-        const step = this.setting === "menuWidth" ? 10 : 2;
+        const { min, max, percent } = this._split;
         const widths: Record<string, number> = {
-            ArrowLeft: Math.max(min, value - step),
-            ArrowRight: Math.min(max, value + step),
+            ArrowLeft: Math.max(min, percent - 2),
+            ArrowRight: Math.min(max, percent + 2),
             Home: min,
             End: max,
         };
@@ -106,11 +90,11 @@ export class PaneSplit implements ReactiveController {
     };
 
     get width() {
-        return this._split.value;
+        return this._split.percent;
     }
 
     gutter(label: string) {
-        const { min, max, value } = this._split;
+        const { min, max, percent } = this._split;
         return html`
             <div
                 class="gutter"
@@ -119,11 +103,11 @@ export class PaneSplit implements ReactiveController {
                 aria-label=${label}
                 aria-valuemin=${Math.round(min)}
                 aria-valuemax=${Math.round(max)}
-                aria-valuenow=${Math.round(value)}
+                aria-valuenow=${Math.round(percent)}
                 tabindex="0"
                 @pointerdown=${this._startResize}
                 @keydown=${this._resizeWithKeys}
-                @dblclick=${() => this._saveSplit(this.setting === "menuWidth" ? min : 0)}
+                @dblclick=${() => this._saveSplit(0)}
             ></div>
         `;
     }

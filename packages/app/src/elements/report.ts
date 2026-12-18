@@ -1,3 +1,4 @@
+import { pillGroup, pillStyles } from "./pill-group";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { AuditType, VaultItem } from "@padloc/core/src/item";
 import { customElement, state } from "lit/decorators.js";
@@ -48,25 +49,8 @@ export class Audit extends StateMixin(Routing(View)) {
 
     static styles = [
         ...View.styles,
+        pillStyles,
         css`
-            [role="tablist"] {
-                overflow-x: auto;
-                gap: calc(0.5 * var(--spacing));
-            }
-
-            .menu-item[role="tab"] {
-                flex: none;
-                white-space: nowrap;
-                max-width: 100%;
-                margin: 0;
-                padding: var(--spacing);
-            }
-
-            .menu-item:focus-visible {
-                outline: 1px solid var(--color-highlight);
-                outline-offset: -1px;
-            }
-
             .counts {
                 display: grid;
                 grid-gap: 1em;
@@ -81,22 +65,6 @@ export class Audit extends StateMixin(Routing(View)) {
             }
         `,
     ];
-
-    private _onTabKeydown(event: KeyboardEvent) {
-        const tabs = Array.from((event.currentTarget as HTMLElement).querySelectorAll("button"));
-        const index = tabs.indexOf(event.target as HTMLButtonElement);
-        const next = new Map([
-            ["ArrowLeft", (index + tabs.length - 1) % tabs.length],
-            ["ArrowRight", (index + 1) % tabs.length],
-            ["Home", 0],
-            ["End", tabs.length - 1],
-        ]).get(event.key);
-        if (next !== undefined) {
-            event.preventDefault();
-            tabs[next].focus();
-            tabs[next].click();
-        }
-    }
 
     render() {
         const allItems = app.auditedItems;
@@ -137,36 +105,16 @@ export class Audit extends StateMixin(Routing(View)) {
                             ><pl-icon icon="settings"></pl-icon
                         ></pl-button>
                     </div>
-                    <div
-                        class="top-margined horizontal layout hide-scrollbar"
-                        role="tablist"
-                        aria-label=${$l("Vault")}
-                        ?hidden=${!app.orgs.length}
-                        @keydown=${this._onTabKeydown}
-                    >
-                        ${tabs.map(
-                            ({ id, name, icon, count }) => html`
-                                <button
-                                    class="menu-item"
-                                    role="tab"
-                                    aria-selected=${selectedId === id}
-                                    aria-controls="results"
-                                    tabindex=${selectedId === id ? 0 : -1}
-                                    @click=${(event: MouseEvent) => {
-                                        this._selectedId = id;
-                                        (event.currentTarget as HTMLElement).scrollIntoView({
-                                            block: "nearest",
-                                            inline: "nearest",
-                                        });
-                                    }}
-                                >
-                                    <pl-icon icon=${icon}></pl-icon>
-                                    <span class="ellipsis">${name}</span>
-                                    <span class="small subtle">${count}</span>
-                                </button>
-                            `
-                        )}
-                    </div>
+                    ${app.orgs.length
+                        ? pillGroup({
+                              label: $l("Vault"),
+                              options: tabs,
+                              selected: selectedId,
+                              onSelect: (id) => (this._selectedId = id),
+                              panel: "results",
+                              className: "top-margined",
+                          })
+                        : ""}
                 </header>
                 <pl-scroller
                     id="results"

@@ -97,7 +97,6 @@ export class ImportDialog extends Dialog<File, void> {
                 <pl-scroller class="stretch" ?hidden=${this._formatSelect?.value !== imp.CSV.value}>
                     <ul class="vertical spacing layout">
                         <pl-toggle-button
-                            class="transparent"
                             id="csvHasColumnsOnFirstRowButton"
                             .label=${$l("First row contains field names")}
                             reverse

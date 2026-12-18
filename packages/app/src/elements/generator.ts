@@ -1,3 +1,4 @@
+import { pillGroup, pillStyles } from "./pill-group";
 import { optionRow } from "./select-options";
 import { randomString, chars } from "@padloc/core/src/util";
 import { generatePassphrase, AVAILABLE_LANGUAGES } from "@padloc/core/src/diceware";
@@ -74,6 +75,7 @@ export class Generator extends LitElement {
 
     static styles = [
         shared,
+        pillStyles,
         css`
             :host {
                 display: block;
@@ -92,23 +94,16 @@ export class Generator extends LitElement {
     render() {
         const { value } = this;
         return html`
-            <div class="padded header">
-                <div class="horizontal evenly spacing stretching layout">
-                    <pl-button
-                        class="slim ghost"
-                        .toggled=${this.mode === "words"}
-                        @click=${() => this._selectMode("words")}
-                    >
-                        ${$l("passphrase")}
-                    </pl-button>
-                    <pl-button
-                        class="slim ghost"
-                        .toggled=${this.mode === "chars"}
-                        @click=${() => this._selectMode("chars")}
-                    >
-                        ${$l("random string")}
-                    </pl-button>
-                </div>
+            <div class="padded header centering horizontal layout">
+                ${pillGroup<GeneratorMode>({
+                    label: $l("Password Generator"),
+                    options: [
+                        { id: "words", name: $l("passphrase") },
+                        { id: "chars", name: $l("random string") },
+                    ],
+                    selected: this.mode,
+                    onSelect: (mode) => this._selectMode(mode),
+                })}
             </div>
 
             <div class="padded">

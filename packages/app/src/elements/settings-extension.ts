@@ -54,17 +54,14 @@ export class SettingsExtension extends StateMixin(LitElement) {
                                 )}
                             </pl-popover>
                         </h2>
-                        <div class="box">
-                            <div>
-                                <pl-toggle-button
-                                    class="transparent"
-                                    id="badgeButton"
-                                    .active=${this.state.settings.extensionBadge}
-                                    .label=${$l("Enable Badge")}
-                                    reverse
-                                >
-                                </pl-toggle-button>
-                            </div>
+                        <div class="vertical spacing layout">
+                            <pl-toggle-button
+                                id="badgeButton"
+                                .active=${this.state.settings.extensionBadge}
+                                .label=${$l("Enable Badge")}
+                                reverse
+                            >
+                            </pl-toggle-button>
                         </div>
                     </section>
                 </pl-scroller>
