@@ -1,0 +1,2494 @@
+[
+  [
+    "OK",
+    "OK"
+  ],
+  [
+    "o f f l i n e",
+    "o f f l i n e"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "Det verkar som att appen inte kan ansluta till servrarna för {0} just nu, troligen på grund av att du saknar internetanslutning. Du kan fortfarande komma åt dina valv och även skapa eller redigera valvobjekt, men dina ändringar synkroniseras inte förrän du är online igen."
+  ],
+  [
+    "You're Offline",
+    "Du är offline"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Biometrisk upplåsning stöds inte på den här enheten."
+  ],
+  [
+    "Device Not Supported",
+    "Enheten stöds inte"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Vill du aktivera biometrisk upplåsning för den här enheten?"
+  ],
+  [
+    "Setup",
+    "Konfigurera"
+  ],
+  [
+    "Cancel",
+    "Avbryt"
+  ],
+  [
+    "Biometric Unlock",
+    "Biometrisk upplåsning"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "Biometrisk autentisering misslyckades! Konfigurationen avbryts. (Orsak: {0})"
+  ],
+  [
+    "Setup Failed",
+    "Konfigurationen misslyckades"
+  ],
+  [
+    "Please enter your master password!",
+    "Ange ditt huvudlösenord!"
+  ],
+  [
+    "Enter Master Password",
+    "Ange huvudlösenord"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Fel lösenord! Försök igen."
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "Biometrisk upplåsning har aktiverats!"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Vill du ta bort den här bilagan?"
+  ],
+  [
+    "Delete",
+    "Ta bort"
+  ],
+  [
+    "Delete Attachment",
+    "Ta bort bilaga"
+  ],
+  [
+    "Download failed!",
+    "Nedladdningen misslyckades!"
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Vill du spara den här filen på disk? VARNING: Om du gör det blir filen exponerad och oskyddad på din hårddisk!"
+  ],
+  [
+    "Save",
+    "Spara"
+  ],
+  [
+    "Save To Disk",
+    "Spara till disk"
+  ],
+  [
+    "Edit Name",
+    "Redigera namn"
+  ],
+  [
+    "Attachment Name",
+    "Bilagans namn"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Ange ett namn på bilagan!"
+  ],
+  [
+    "Unknown File Type",
+    "Okänd filtyp"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "laddar ner... {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Ingen förhandsgranskning tillgänglig."
+  ],
+  [
+    "Enter Attachment Name",
+    "Ange namn på bilagan"
+  ],
+  [
+    "Unnamed",
+    "Namnlös"
+  ],
+  [
+    "View",
+    "Visa"
+  ],
+  [
+    "Download",
+    "Ladda ner"
+  ],
+  [
+    "Email Address",
+    "E-postadress"
+  ],
+  [
+    "Continue",
+    "Fortsätt"
+  ],
+  [
+    "Authentication Failed",
+    "Autentiseringen misslyckades"
+  ],
+  [
+    "Try Again",
+    "Försök igen"
+  ],
+  [
+    "Try Another Method",
+    "Prova en annan metod"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Ange en giltig e-postadress!"
+  ],
+  [
+    "Copied To Clipboard",
+    "Kopierat till urklipp"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Det gick inte att kopiera till urklipp. Försök igen."
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Det gick inte att rensa urklipp. Försök igen."
+  ],
+  [
+    "More",
+    "Mer"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Ange minst en e-postadress!"
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Du har angett för många e-postadresser! Ta bort några innan du skickar."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Några av e-postadresserna du angav verkar vara ogiltiga!"
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Något gick fel! Försök igen senare."
+  ],
+  [
+    "Invite New Members",
+    "Bjud in nya medlemmar"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Ange upp till {0} e-postadresser till personerna du vill bjuda in, åtskilda med mellanslag eller kommatecken."
+  ],
+  [
+    "Enter Email Address",
+    "Ange e-postadress"
+  ],
+  [
+    "Submit",
+    "Skicka"
+  ],
+  [
+    "New Vault Item",
+    "Nytt valvobjekt"
+  ],
+  [
+    "Select Vault",
+    "Välj valv"
+  ],
+  [
+    "What kind of item you would like to add?",
+    "Vilken typ av objekt vill du lägga till?"
+  ],
+  [
+    "Create",
+    "Skapa"
+  ],
+  [
+    "Current Tab",
+    "Aktuell flik"
+  ],
+  [
+    "Username",
+    "Användarnamn"
+  ],
+  [
+    "Password",
+    "Lösenord"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter an organization name!",
+    "Ange ett organisationsnamn!"
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Något gick fel. Försök igen senare."
+  ],
+  [
+    "Create Organization",
+    "Skapa organisation"
+  ],
+  [
+    "Organization Name",
+    "Organisationsnamn"
+  ],
+  [
+    "All Vaults",
+    "Alla valv"
+  ],
+  [
+    "Export Data",
+    "Exportera data"
+  ],
+  [
+    "Target Vault",
+    "Målvalv"
+  ],
+  [
+    "Format",
+    "Format"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "VARNING: Om du exporterar i CSV-format sparas dina data utan någon som helst kryptering, vilket innebär att vem som helst kan läsa dem. Vi rekommenderar starkt att du i stället exporterar dina data som en säker, krypterad fil!"
+  ],
+  [
+    "Export {0} Items",
+    "Exportera {0} objekt"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Välj ett lösenord för att skydda den här säkerhetskopian!"
+  ],
+  [
+    "Choose Password",
+    "Välj lösenord"
+  ],
+  [
+    "Please choose a password!",
+    "Välj ett lösenord!"
+  ],
+  [
+    "Please repeat the password!",
+    "Upprepa lösenordet!"
+  ],
+  [
+    "Password not repeated correctly!",
+    "Lösenorden stämmer inte överens!"
+  ],
+  [
+    "Choose A Field Type",
+    "Välj fälttyp"
+  ],
+  [
+    "What kind of field you would like to add?",
+    "Vilken typ av fält vill du lägga till?"
+  ],
+  [
+    "Expand",
+    "Expandera"
+  ],
+  [
+    "Copy",
+    "Kopiera"
+  ],
+  [
+    "Edit",
+    "Redigera"
+  ],
+  [
+    "empty",
+    "tomt"
+  ],
+  [
+    "Enter Secret",
+    "Ange hemlig nyckel"
+  ],
+  [
+    "Scan QR Code",
+    "Skanna QR-kod"
+  ],
+  [
+    "Enter Password",
+    "Ange lösenord"
+  ],
+  [
+    "Enter Value Here",
+    "Ange värde här"
+  ],
+  [
+    "Enter Field Name",
+    "Ange fältnamn"
+  ],
+  [
+    "Generate Password",
+    "Generera lösenord"
+  ],
+  [
+    "Use",
+    "Använd"
+  ],
+  [
+    "Discard",
+    "Förkasta"
+  ],
+  [
+    "Password Generator",
+    "Lösenordsgenerator"
+  ],
+  [
+    "Dash",
+    "Bindestreck"
+  ],
+  [
+    "Underscore",
+    "Understreck"
+  ],
+  [
+    "Slash",
+    "Snedstreck"
+  ],
+  [
+    "Space",
+    "Mellanslag"
+  ],
+  [
+    "passphrase",
+    "lösenfras"
+  ],
+  [
+    "random string",
+    "slumpmässig sträng"
+  ],
+  [
+    "Word Separator",
+    "Ordavgränsare"
+  ],
+  [
+    "Language",
+    "Språk"
+  ],
+  [
+    "words",
+    "ord"
+  ],
+  [
+    "length",
+    "längd"
+  ],
+  [
+    "Please enter a Group name!",
+    "Ange ett gruppnamn!"
+  ],
+  [
+    "Group name required!",
+    "Gruppnamn krävs!"
+  ],
+  [
+    "Are you sure you want to remove this group from this organization?",
+    "Vill du ta bort den här gruppen från organisationen?"
+  ],
+  [
+    "Remove",
+    "Ta bort"
+  ],
+  [
+    "Remove Group",
+    "Ta bort grupp"
+  ],
+  [
+    "No group selected.",
+    "Ingen grupp vald."
+  ],
+  [
+    "Duplicate",
+    "Duplicera"
+  ],
+  [
+    "Members",
+    "Medlemmar"
+  ],
+  [
+    "No more Members available",
+    "Inga fler medlemmar tillgängliga"
+  ],
+  [
+    "Remove Member",
+    "Ta bort medlem"
+  ],
+  [
+    "This group does not have any members yet.",
+    "Den här gruppen har inga medlemmar ännu."
+  ],
+  [
+    "Vaults",
+    "Valv"
+  ],
+  [
+    "No more Vaults available",
+    "Inga fler valv tillgängliga"
+  ],
+  [
+    "Remove Vault",
+    "Ta bort valv"
+  ],
+  [
+    "Write Permission",
+    "Skrivbehörighet"
+  ],
+  [
+    "Allow Editing",
+    "Tillåt redigering"
+  ],
+  [
+    "This group does not have access to any vaults yet.",
+    "Den här gruppen har inte åtkomst till några valv ännu."
+  ],
+  [
+    "by {0}",
+    "av {0}"
+  ],
+  [
+    "Name",
+    "Namn"
+  ],
+  [
+    "<Unnamed>",
+    "<Namnlöst>"
+  ],
+  [
+    "Restore",
+    "Återställ"
+  ],
+  [
+    "Tags",
+    "Taggar"
+  ],
+  [
+    "None",
+    "Ingen"
+  ],
+  [
+    "Fields",
+    "Fält"
+  ],
+  [
+    "restore",
+    "återställ"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Vill du återställa objektet till den här versionen?"
+  ],
+  [
+    "Restore Version",
+    "Återställ version"
+  ],
+  [
+    "Import Data",
+    "Importera data"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Välj rätt kolumnnamn och typ för varje kolumn nedan."
+  ],
+  [
+    "First row contains field names",
+    "Första raden innehåller fältnamn"
+  ],
+  [
+    "Name Column",
+    "Namnkolumn"
+  ],
+  [
+    "Tags Column",
+    "Taggkolumn"
+  ],
+  [
+    "Column {0}",
+    "Kolumn {0}"
+  ],
+  [
+    "Field Name",
+    "Fältnamn"
+  ],
+  [
+    "Field Type",
+    "Fälttyp"
+  ],
+  [
+    "Import {0} Items",
+    "Importera {0} objekt"
+  ],
+  [
+    "This file is protected by a password.",
+    "Den här filen är lösenordsskyddad."
+  ],
+  [
+    "Wrong Password",
+    "Fel lösenord"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "{0} objekt importerades."
+  ],
+  [
+    "expired",
+    "utgången"
+  ],
+  [
+    "accepted",
+    "accepterad"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Ange en bekräftelsekod!"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Du har accepterat inbjudan. Du får en avisering så snart du har fått åtkomst."
+  ],
+  [
+    "Invite Accepted",
+    "Inbjudan accepterad"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Fel bekräftelsekod. Försök igen."
+  ],
+  [
+    "Are you sure you want to dismiss this invite?",
+    "Vill du avvisa den här inbjudan?"
+  ],
+  [
+    "Dismiss",
+    "Avvisa"
+  ],
+  [
+    "Dismiss Invite",
+    "Avvisa inbjudan"
+  ],
+  [
+    "Invite",
+    "Inbjudan"
+  ],
+  [
+    "Invite not found.",
+    "Inbjudan hittades inte."
+  ],
+  [
+    "This invite has expired",
+    "Den här inbjudan har löpt ut"
+  ],
+  [
+    "Accepted",
+    "Accepterad"
+  ],
+  [
+    "expires {0}",
+    "löper ut {0}"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} har begärt att få bekräfta ditt medlemskap i"
+  ],
+  [
+    "{0} invited to join",
+    "{0} har bjudit in dig till"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Du har redan accepterat den här inbjudan!"
+  ],
+  [
+    "This invite has expired!",
+    "Den här inbjudan har löpt ut!"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the organization owner!",
+    "Ange bekräftelsekoden du fått från organisationens ägare!"
+  ],
+  [
+    "Confirmation Code",
+    "Bekräftelsekod"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Vill du ta bort den här inbjudan?"
+  ],
+  [
+    "Delete Invite",
+    "Ta bort inbjudan"
+  ],
+  [
+    "{0} was successfully added to your organization!",
+    "{0} har lagts till i din organisation!"
+  ],
+  [
+    "No invite selected.",
+    "Ingen inbjudan vald."
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "De behöver också följande bekräftelsekod, som du bör meddela dem separat:"
+  ],
+  [
+    "Resend",
+    "Skicka igen"
+  ],
+  [
+    "No item selected.",
+    "Inget objekt valt."
+  ],
+  [
+    "Enter Item Name",
+    "Ange objektnamn"
+  ],
+  [
+    "Favorite",
+    "Favorit"
+  ],
+  [
+    "Field",
+    "Fält"
+  ],
+  [
+    "More Options",
+    "Fler alternativ"
+  ],
+  [
+    "Move To Vault ...",
+    "Flytta till valv ..."
+  ],
+  [
+    "Delete Item",
+    "Ta bort objekt"
+  ],
+  [
+    "tags",
+    "taggar"
+  ],
+  [
+    "Add Field",
+    "Lägg till fält"
+  ],
+  [
+    "Attachments",
+    "Bilagor"
+  ],
+  [
+    "Click or drag files here to add an attachment!",
+    "Klicka eller dra filer hit för att lägga till en bilaga!"
+  ],
+  [
+    "Expiration",
+    "Utgångsdatum"
+  ],
+  [
+    "Expire",
+    "Löper ut"
+  ],
+  [
+    "days after being updated.",
+    "dagar efter uppdatering."
+  ],
+  [
+    "Remove Expiration",
+    "Ta bort utgångsdatum"
+  ],
+  [
+    "Expires",
+    "Löper ut"
+  ],
+  [
+    "Expired",
+    "Löpte ut"
+  ],
+  [
+    "Add Expiration",
+    "Lägg till utgångsdatum"
+  ],
+  [
+    "History",
+    "Historik"
+  ],
+  [
+    "Current Version",
+    "Aktuell version"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Vill du ta bort det här fältet?"
+  ],
+  [
+    "Remove Field",
+    "Ta bort fält"
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Vill du ta bort det här objektet?"
+  ],
+  [
+    "Delete Vault Item",
+    "Ta bort valvobjekt"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Objekt med bilagor kan inte flyttas!"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "Den valda filen är för stor! Endast filer upp till 5 MB stöds."
+  ],
+  [
+    "File uploaded successfully!",
+    "Filen har laddats upp!"
+  ],
+  [
+    "New Item",
+    "Nytt objekt"
+  ],
+  [
+    "copied",
+    "kopierat"
+  ],
+  [
+    "No Fields",
+    "Inga fält"
+  ],
+  [
+    "This item has no fields.",
+    "Det här objektet har inga fält."
+  ],
+  [
+    "Your search did not match any items.",
+    "Din sökning matchade inga objekt."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "Det här valvet har inga objekt ännu."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "Du har inga bilagor ännu."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "Du har inga favoriter ännu."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Du har inga nyligen använda objekt!"
+  ],
+  [
+    "You don't have any items yet.",
+    "Du har inga objekt ännu."
+  ],
+  [
+    "Favorites",
+    "Favoriter"
+  ],
+  [
+    "Recently Used",
+    "Senast använda"
+  ],
+  [
+    "Type To Search",
+    "Skriv för att söka"
+  ],
+  [
+    "{0} items selected",
+    "Markerade objekt: {0}"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Några objekt i ditt urval tillhör valv som du inte har skrivbehörighet till och kan därför inte tas bort. Vill du fortsätta och ta bort de övriga objekten?"
+  ],
+  [
+    "Yes",
+    "Ja"
+  ],
+  [
+    "No",
+    "Nej"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Vill du verkligen ta bort de här objekten? Den här åtgärden kan inte ångras!"
+  ],
+  [
+    "Delete {0} Items",
+    "Ta bort {0} objekt"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Några objekt i ditt urval har bilagor och kan därför inte flyttas. Vill du fortsätta och flytta de övriga objekten?"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Några objekt i ditt urval tillhör valv som du inte har skrivbehörighet till och kan därför inte flyttas. Vill du fortsätta och flytta de övriga objekten?"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Det finns inget konto med den här e-postadressen!"
+  ],
+  [
+    "Sign Up",
+    "Skapa konto"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Vill du lägga till den här enheten som en betrodd enhet?"
+  ],
+  [
+    "Add Trusted Device",
+    "Lägg till betrodd enhet"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "Det gick inte att verifiera din e-postadress. Börja om från början!"
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Fel huvudlösenord. Försök igen."
+  ],
+  [
+    "Can't remember your master password?",
+    "Kommer du inte ihåg ditt huvudlösenord?"
+  ],
+  [
+    "Recover Account",
+    "Återställ konto"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "Det gick inte att verifiera din session. Börja om från början!"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "Vi rekommenderar att du använder ett slumpmässigt genererat lösenord som både är starkt och lätt att komma ihåg."
+  ],
+  [
+    "Keep This One",
+    "Behåll detta"
+  ],
+  [
+    "Generate Another",
+    "Generera ett nytt"
+  ],
+  [
+    "Choose My Own",
+    "Välj ett eget"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Vill du ha ett annat huvudlösenord?"
+  ],
+  [
+    "Choose Own Master Password",
+    "Välj eget huvudlösenord"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "Lösenordet du angav är svagt, vilket gör det lättare för angripare att knäcka krypteringen som skyddar dina data. Försök att använda ett längre lösenord eller blanda stora och små bokstäver, siffror och specialtecken!"
+  ],
+  [
+    "Choose Different Password",
+    "Välj ett annat lösenord"
+  ],
+  [
+    "Use Anyway",
+    "Använd ändå"
+  ],
+  [
+    "WARNING: Weak Password",
+    "VARNING: Svagt lösenord"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "Du upprepade inte ditt huvudlösenord korrekt. Försök igen."
+  ],
+  [
+    "Server error.",
+    "Serverfel."
+  ],
+  [
+    "An account with this email address already exists!",
+    "Det finns redan ett konto med den här e-postadressen!"
+  ],
+  [
+    "Login",
+    "Logga in"
+  ],
+  [
+    "Change Email",
+    "Byt e-postadress"
+  ],
+  [
+    "Account Exists",
+    "Kontot finns redan"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Du har inget konto för Padloc 4 ännu, men vi hittade ett konto från en äldre version. Vill du migrera ditt konto till Padloc 4 nu?"
+  ],
+  [
+    "Migrate",
+    "Migrera"
+  ],
+  [
+    "Learn More",
+    "Läs mer"
+  ],
+  [
+    "Migrating Account",
+    "Migrerar konto"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "Ditt konto och alla tillhörande data har migrerats! Vill du ta bort ditt gamla konto nu?"
+  ],
+  [
+    "Delete Legacy Account",
+    "Ta bort gammalt konto"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Allt klart! Observera att du inte kan komma åt ditt konto för Padloc 4 med äldre versioner av appen, så se till att du har den senaste versionen installerad på alla dina enheter! (Du hittar nedladdningslänkar för alla plattformar på https://padloc.app/downloads/). Mycket nöje med Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "Migreringen är klar"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Tyvärr kunde vi inte slutföra migreringen av dina data."
+  ],
+  [
+    "Admin Portal",
+    "Adminportal"
+  ],
+  [
+    "has invited you to join their organization",
+    "har bjudit in dig att gå med i organisationen"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Välkommen! Ange din e-postadress för att fortsätta."
+  ],
+  [
+    "Your Name (Optional)",
+    "Ditt namn (valfritt)"
+  ],
+  [
+    "Create Account",
+    "Skapa konto"
+  ],
+  [
+    "Master Password",
+    "Huvudlösenord"
+  ],
+  [
+    "Say hello to your",
+    "Säg hej till ditt"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Tryck för att visa]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Hovra för att visa]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Den här slumpmässiga lösenfrasen har genererats just för dig och är utformad för att vara både säker och lätt att komma ihåg."
+  ],
+  [
+    "Don't like it?",
+    "Gillar du den inte?"
+  ],
+  [
+    "Try Another One",
+    "Prova en annan"
+  ],
+  [
+    "Choose Your Own",
+    "Välj en egen"
+  ],
+  [
+    "Change Name",
+    "Ändra namn"
+  ],
+  [
+    "Repeat Master Password",
+    "Upprepa huvudlösenord"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "Ditt huvudlösenord är det sista lösenordet du någonsin behöver komma ihåg! Memorera det och avslöja det aldrig för någon – inte ens för oss! Vi rekommenderar att du skriver ner det på ett papper och förvarar det på en säker plats, åtminstone tills du har memorerat det ordentligt."
+  ],
+  [
+    "Change Password",
+    "Byt lösenord"
+  ],
+  [
+    "All set!",
+    "Allt är klart!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "Ditt konto har skapats. Mycket nöje med {0}!"
+  ],
+  [
+    "Get Started",
+    "Kom igång"
+  ],
+  [
+    "Owner",
+    "Ägare"
+  ],
+  [
+    "Admin",
+    "Administratör"
+  ],
+  [
+    "Provisioned",
+    "Provisionerad"
+  ],
+  [
+    "Suspended",
+    "Spärrad"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Något gick fel när din begäran behandlades. Försök igen senare."
+  ],
+  [
+    "Are you sure you want to remove this member from this organization?",
+    "Vill du ta bort den här medlemmen från organisationen?"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Vill du göra den här medlemmen till administratör? Administratörer kan hantera valv, grupper och behörigheter."
+  ],
+  [
+    "Make Admin",
+    "Gör till administratör"
+  ],
+  [
+    "Are you sure you want to transfer this organization's ownership to {0}?",
+    "Vill du överföra ägarskapet för den här organisationen till {0}?"
+  ],
+  [
+    "Make Owner",
+    "Gör till ägare"
+  ],
+  [
+    "The organization ownership was transferred successfully!",
+    "Ägarskapet för organisationen har överförts!"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Vill du ta bort den här medlemmen som administratör?"
+  ],
+  [
+    "Remove Admin",
+    "Ta bort som administratör"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Vill du spärra den här medlemmen?"
+  ],
+  [
+    "Suspend Member",
+    "Spärra medlem"
+  ],
+  [
+    "No member selected.",
+    "Ingen medlem vald."
+  ],
+  [
+    "Suspend",
+    "Spärra"
+  ],
+  [
+    "Unsuspend",
+    "Häv spärr"
+  ],
+  [
+    "Groups",
+    "Grupper"
+  ],
+  [
+    "No more Groups available",
+    "Inga fler grupper tillgängliga"
+  ],
+  [
+    "Remove From Group",
+    "Ta bort från grupp"
+  ],
+  [
+    "This member is not part of any groups yet.",
+    "Den här medlemmen ingår inte i några grupper ännu."
+  ],
+  [
+    "Via Groups",
+    "Via grupper"
+  ],
+  [
+    "This member does not have access to any vaults yet.",
+    "Den här medlemmen har inte åtkomst till några valv ännu."
+  ],
+  [
+    "Close",
+    "Stäng"
+  ],
+  [
+    "Dashboard",
+    "Översikt"
+  ],
+  [
+    "Settings",
+    "Inställningar"
+  ],
+  [
+    "Invites",
+    "Inbjudningar"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "En nyare version av {0} krävs för att synkronisera det här valvet. Uppdatera till den senaste versionen nu!"
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Det här valvet kunde inte synkroniseras eftersom du inte längre har åtkomst till det."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Det här valvet kunde inte synkroniseras eftersom du för närvarande inte har åtkomst till dess data."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Ett okänt fel uppstod vid synkronisering av det här valvet. Om problemet kvarstår, kontakta kundsupporten."
+  ],
+  [
+    "Vaults & Items",
+    "Valv & objekt"
+  ],
+  [
+    "My Vault",
+    "Mitt valv"
+  ],
+  [
+    "New Vault",
+    "Nytt valv"
+  ],
+  [
+    "Manage Tags",
+    "Hantera taggar"
+  ],
+  [
+    "Orgs & Teams",
+    "Organisationer & team"
+  ],
+  [
+    "New Organization",
+    "Ny organisation"
+  ],
+  [
+    "Security Report",
+    "Säkerhetsrapport"
+  ],
+  [
+    "Support",
+    "Support"
+  ],
+  [
+    "Lock App",
+    "Lås appen"
+  ],
+  [
+    "Theme:",
+    "Tema:"
+  ],
+  [
+    "Last Sync:",
+    "Senaste synkronisering:"
+  ],
+  [
+    "Never",
+    "Aldrig"
+  ],
+  [
+    "{0} Items",
+    "{0} objekt"
+  ],
+  [
+    "Move {0} To",
+    "Flytta {0} till"
+  ],
+  [
+    "No target vaults available!",
+    "Inga målvalv tillgängliga!"
+  ],
+  [
+    "Vault",
+    "Valv"
+  ],
+  [
+    "Move Item",
+    "Flytta objekt"
+  ],
+  [
+    "Move Items",
+    "Flytta objekt"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "{0} inbjudningar skapades!"
+  ],
+  [
+    "This org is frozen",
+    "Den här organisationen är fryst"
+  ],
+  [
+    "Show All",
+    "Visa alla"
+  ],
+  [
+    "This organization does not have any groups yet.",
+    "Den här organisationen har inga grupper än."
+  ],
+  [
+    "Create Group",
+    "Skapa grupp"
+  ],
+  [
+    "This organization does not have any vaults yet.",
+    "Den här organisationen har inga valv än."
+  ],
+  [
+    "Create Vault",
+    "Skapa valv"
+  ],
+  [
+    "Search...",
+    "Sök..."
+  ],
+  [
+    "No matching invites.",
+    "Inga matchande inbjudningar."
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "Den här organisationen har inga inbjudningar än."
+  ],
+  [
+    "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Vill du verkligen ta bort den här organisationen? Alla tillhörande valv och all data i dem går förlorad! Den här åtgärden kan inte ångras."
+  ],
+  [
+    "Delete Organization",
+    "Ta bort organisation"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Skriv 'DELETE' för att bekräfta"
+  ],
+  [
+    "Organization deleted successfully.",
+    "Organisationen har tagits bort."
+  ],
+  [
+    "Rename Organization",
+    "Byt namn på organisation"
+  ],
+  [
+    "Company Name",
+    "Organisationsnamn"
+  ],
+  [
+    "Please enter a name!",
+    "Ange ett namn!"
+  ],
+  [
+    "Do you want to rotate this organization's cryptographic keys? All organization memberships will have to be reconfirmed but no data will be lost.",
+    "Vill du rotera den här organisationens kryptografiska nycklar? Alla organisationsmedlemskap måste bekräftas på nytt, men ingen data går förlorad."
+  ],
+  [
+    "Confirm",
+    "Bekräfta"
+  ],
+  [
+    "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Organisationens kryptografiska nycklar har roterats och förfrågningar om att bekräfta medlemskap har skickats ut till alla medlemmar."
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Vill du aktivera katalogsynkronisering via SCIM för den här organisationen? Du får en unik URL som du kan ange i din Active Directory- eller LDAP-server för att synkronisera och etablera medlemmar."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vill du inaktivera katalogsynkronisering? Dina medlemmar kommer inte längre att synkroniseras och etableras automatiskt."
+  ],
+  [
+    "Security",
+    "Säkerhet"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Rotera kryptografiska nycklar"
+  ],
+  [
+    "Change Organization Name",
+    "Ändra organisationsnamn"
+  ],
+  [
+    "Directory Sync",
+    "Katalogsynkronisering"
+  ],
+  [
+    "Enable Directory Sync",
+    "Aktivera katalogsynkronisering"
+  ],
+  [
+    "SCIM Tenant Url",
+    "SCIM-tenant-URL"
+  ],
+  [
+    "Tenant URL",
+    "Tenant-URL"
+  ],
+  [
+    "SCIM Secret Token",
+    "Hemlig SCIM-token"
+  ],
+  [
+    "Secret Token",
+    "Hemlig token"
+  ],
+  [
+    "Organizations allow you to securely share passwords, documents and other data within your family, team or any other kind of group!",
+    "Med organisationer kan du säkert dela lösenord, dokument och annan data inom familjen, teamet eller någon annan typ av grupp!"
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "Det gick inte att skanna QR-koden. Fel: "
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "Det gick inte att stoppa QR-skannern. Stäng och öppna appen igen."
+  ],
+  [
+    "Public Key Fingerprint",
+    "Fingeravtryck för publik nyckel"
+  ],
+  [
+    "Back To Login",
+    "Tillbaka till inloggning"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Ange din e-postadress och ett nytt huvudlösenord."
+  ],
+  [
+    "New Master Password",
+    "Nytt huvudlösenord"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "VARNING: Svagt lösenord!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "VIKTIGT, LÄS NOGA: {0} är utformat på ett sätt som gör det omöjligt för oss att komma åt den krypterade datan i något av dina valv, även om vi ville. Även om detta är avgörande för att garantera säkerheten för din data får det också följande konsekvenser:"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "All data som lagras i ditt privata valv kan inte återställas utan går förlorad permanent."
+  ],
+  [
+    "All your organization memberships will be suspended temporarily until confirmed by the organization owner.",
+    "Alla dina organisationsmedlemskap kommer att stängas av tillfälligt tills de bekräftas av organisationsägaren."
+  ],
+  [
+    "All members of organizations you own will be suspended temporarily until confirmed by you.",
+    "Alla medlemmar i organisationer som du äger kommer att stängas av tillfälligt tills de bekräftas av dig."
+  ],
+  [
+    "Please enter a master password!",
+    "Ange ett huvudlösenord!"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "All data i ditt personliga valv **KOMMER ATT RADERAS** och kan inte återställas!"
+  ],
+  [
+    "Delete data and recover account",
+    "Radera data och återställ konto"
+  ],
+  [
+    "Account recovery successful!",
+    "Kontot har återställts!"
+  ],
+  [
+    "Account Recovery",
+    "Kontoåterställning"
+  ],
+  [
+    "Report Errors",
+    "Rapportera fel"
+  ],
+  [
+    "{0} Errors Detected",
+    "Upptäckta fel: {0}"
+  ],
+  [
+    "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
+    "Padloc har registrerat {0} fel medan du har använt appen. Felen har kanske ingen påverkan på funktionaliteten och kan ofta ignoreras, men om du rapporterar dem hjälper du oss att felsöka problem, identifiera möjliga felorsaker och förbättra appens stabilitet."
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Alla säkerhetsrapporter har inaktiverats."
+  ],
+  [
+    "Enable In Settings",
+    "Aktivera i inställningarna"
+  ],
+  [
+    "Nothing Found",
+    "Inget hittades"
+  ],
+  [
+    "Text Mode",
+    "Textläge"
+  ],
+  [
+    "Bold",
+    "Fet"
+  ],
+  [
+    "Italic",
+    "Kursiv"
+  ],
+  [
+    "Strikethrough",
+    "Genomstruken"
+  ],
+  [
+    "Unordered List",
+    "Punktlista"
+  ],
+  [
+    "Ordered List",
+    "Numrerad lista"
+  ],
+  [
+    "Blockquote",
+    "Citat"
+  ],
+  [
+    "Code Block",
+    "Kodblock"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Infoga horisontell linje"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Vill du verkligen ändra din e-postadress till {0}? Ange ditt huvudlösenord för att fortsätta."
+  ],
+  [
+    "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
+    "VARNING: Du kommer att stängas av från alla organisationer som du inte äger och förlorar åtkomsten till organisationens delade valv tills organisationsägaren häver din avstängning."
+  ],
+  [
+    "Change Email Address",
+    "Ändra e-postadress"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "Din e-postadress har ändrats!"
+  ],
+  [
+    "Do you really want to log out?",
+    "Vill du verkligen logga ut?"
+  ],
+  [
+    "Log Out",
+    "Logga ut"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Ange ditt huvudlösenord för att fortsätta."
+  ],
+  [
+    "Delete Account",
+    "Ta bort konto"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Vill du verkligen ta bort det här kontot? Alla tillhörande valv och all data i dem går förlorad och eventuella aktiva prenumerationer avslutas omedelbart. Den här åtgärden kan inte ångras!"
+  ],
+  [
+    "The following organizations are owned by you and will be deleted along with your account:",
+    "Följande organisationer ägs av dig och kommer att tas bort tillsammans med ditt konto:"
+  ],
+  [
+    "Account",
+    "Konto"
+  ],
+  [
+    "Profile",
+    "Profil"
+  ],
+  [
+    "Email",
+    "E-post"
+  ],
+  [
+    "Display Name",
+    "Visningsnamn"
+  ],
+  [
+    "Billing",
+    "Fakturering"
+  ],
+  [
+    "Display",
+    "Visning"
+  ],
+  [
+    "Theme",
+    "Tema"
+  ],
+  [
+    "Favicons",
+    "Webbplatsikoner"
+  ],
+  [
+    "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
+    "Om det här alternativet är aktiverat hämtar och visar {0} automatiskt webbplatsikoner för valvobjekt som har minst ett URL-fält."
+  ],
+  [
+    "Enable Favicons",
+    "Aktivera webbplatsikoner"
+  ],
+  [
+    "Masked Fields",
+    "Dolda fält"
+  ],
+  [
+    "If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.",
+    "Om det här alternativet är aktiverat visas dolda fält, till exempel lösenord och kreditkortsnummer, när du för muspekaren över dem. Inaktivera alternativet om du föredrar att använda en knapp i stället."
+  ],
+  [
+    "Reveal On Hover",
+    "Visa vid hovring"
+  ],
+  [
+    "Extension",
+    "Tillägg"
+  ],
+  [
+    "Badge",
+    "Ikonmärke"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Om det här alternativet är aktiverat visar tilläggsikonen ett märke med antalet matchande objekt (om det finns några) för den aktiva fliken. OBS: Det kan ta upp till en minut innan ändringen av den här inställningen träder i kraft."
+  ],
+  [
+    "Enable Badge",
+    "Aktivera ikonmärke"
+  ],
+  [
+    "Please enter your current password!",
+    "Ange ditt nuvarande lösenord!"
+  ],
+  [
+    "Change Master Password",
+    "Byt huvudlösenord"
+  ],
+  [
+    "Enter Current Password",
+    "Ange nuvarande lösenord"
+  ],
+  [
+    "Now choose a new master password!",
+    "Välj nu ett nytt huvudlösenord!"
+  ],
+  [
+    "Enter New Password",
+    "Ange nytt lösenord"
+  ],
+  [
+    "Please enter a password!",
+    "Ange ett lösenord!"
+  ],
+  [
+    "Please confirm your new password!",
+    "Bekräfta ditt nya lösenord!"
+  ],
+  [
+    "Repeat New Password",
+    "Upprepa nytt lösenord"
+  ],
+  [
+    "Master password changed successfully.",
+    "Huvudlösenordet har ändrats."
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Vill du verkligen inaktivera biometrisk upplåsning för den här enheten?"
+  ],
+  [
+    "Disable",
+    "Inaktivera"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Inaktivera biometrisk upplåsning"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Vilken typ av multifaktorautentiserare vill du lägga till?"
+  ],
+  [
+    "Failed to add authenticator",
+    "Det gick inte att lägga till autentiserare"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Vill du verkligen ta bort den här autentiseraren?"
+  ],
+  [
+    "Delete Authenticator",
+    "Ta bort autentiserare"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Vill du verkligen återkalla den här sessionen?"
+  ],
+  [
+    "Revoke",
+    "Återkalla"
+  ],
+  [
+    "Revoke Session",
+    "Återkalla session"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Vill du verkligen ta bort den här enheten från dina betrodda enheter?"
+  ],
+  [
+    "Remove Trusted Device",
+    "Ta bort betrodd enhet"
+  ],
+  [
+    "The test was successfull!",
+    "Testet lyckades!"
+  ],
+  [
+    "Test Authenticator",
+    "Testa autentiserare"
+  ],
+  [
+    "Test failed!",
+    "Testet misslyckades!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "Testet misslyckades! Fel: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Vill du verkligen återkalla biometrisk upplåsning för enheten \"{0}\"?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Återkalla biometrisk upplåsning"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Multifaktorautentisering"
+  ],
+  [
+    "not activated",
+    "ej aktiverad"
+  ],
+  [
+    "revoked",
+    "återkallad"
+  ],
+  [
+    "never",
+    "aldrig"
+  ],
+  [
+    "Test",
+    "Testa"
+  ],
+  [
+    "Add MFA Method",
+    "Lägg till MFA-metod"
+  ],
+  [
+    "Active Sessions",
+    "Aktiva sessioner"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "Aktiva sessioner visar vilka enheter eller webbläsare som för närvarande är inloggade på ditt konto. Observera att sessioner inte återkallas automatiskt om du stänger eller avinstallerar appen Padloc (eller stänger webbläsarfliken om du använder webbappen). Det är därför möjligt att vissa enheter som du inte har använt Padloc på under en tid fortfarande visas som aktiva sessioner. Om du är osäker på vilken enhet en session tillhör kan du helt enkelt återkalla den."
+  ],
+  [
+    "Unknown",
+    "Okänd"
+  ],
+  [
+    "Unknown City",
+    "Okänd stad"
+  ],
+  [
+    "Unknown Country",
+    "Okänt land"
+  ],
+  [
+    "Unknown Device",
+    "Okänd enhet"
+  ],
+  [
+    "Current Session",
+    "Aktuell session"
+  ],
+  [
+    "Trusted Devices",
+    "Betrodda enheter"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "Betrodda enheter är enheter som undantas från multifaktorautentisering, vilket innebär att inloggning från dessa enheter bara kräver din e-postadress och ditt huvudlösenord. Om du har tappat bort någon av dessa enheter eller inte känner igen den bör du ta bort den."
+  ],
+  [
+    "Current Device",
+    "Aktuell enhet"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "Du har inga betrodda enheter än."
+  ],
+  [
+    "Supported",
+    "Stöds"
+  ],
+  [
+    "Not Supported",
+    "Stöds inte"
+  ],
+  [
+    "Weak Passwords",
+    "Svaga lösenord"
+  ],
+  [
+    "Reused Passwords",
+    "Återanvända lösenord"
+  ],
+  [
+    "Compromised Passwords",
+    "Komprometterade lösenord"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Objekt som snart går ut eller har gått ut"
+  ],
+  [
+    "Email Notifications",
+    "E-postaviseringar"
+  ],
+  [
+    "Failed Login Attempts",
+    "Misslyckade inloggningsförsök"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Nya inloggningar (på nya eller ej betrodda enheter)"
+  ],
+  [
+    "Auto Lock",
+    "Automatisk låsning"
+  ],
+  [
+    "Lock Automatically",
+    "Lås automatiskt"
+  ],
+  [
+    " min",
+    " min"
+  ],
+  [
+    "After",
+    "Efter"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Ange det nya taggnamnet."
+  ],
+  [
+    "Rename Tag",
+    "Byt namn på tagg"
+  ],
+  [
+    "Create Tag",
+    "Skapa tagg"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Vill du verkligen ta bort den här taggen? Den kommer då att tas bort från alla valvobjekt."
+  ],
+  [
+    "Delete Tag",
+    "Ta bort tagg"
+  ],
+  [
+    "You don't have any tags yet.",
+    "Du har inga taggar än."
+  ],
+  [
+    "Rename",
+    "Byt namn"
+  ],
+  [
+    "Unlist",
+    "Dölj från listan"
+  ],
+  [
+    "Unlisted",
+    "Dolda"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "Dolda taggar visas fortfarande på valvobjekt men döljs i huvudmenyn och bland förslag."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "Du har inga dolda taggar."
+  ],
+  [
+    "Remove From Unlisted",
+    "Ta bort från dolda"
+  ],
+  [
+    "Tools",
+    "Verktyg"
+  ],
+  [
+    "Import / Export",
+    "Import / export"
+  ],
+  [
+    "Import...",
+    "Importera..."
+  ],
+  [
+    "Export...",
+    "Exportera..."
+  ],
+  [
+    "Type tag name...",
+    "Ange taggnamn..."
+  ],
+  [
+    "Choose A Template",
+    "Välj en mall"
+  ],
+  [
+    "Invalid Code",
+    "Ogiltig kod"
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "Välkommen tillbaka! Ange ditt huvudlösenord för att låsa upp appen."
+  ],
+  [
+    "Logged In As",
+    "Inloggad som"
+  ],
+  [
+    "Unlock",
+    "Lås upp"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "Upplåsningen misslyckades för många gånger. Du måste logga in igen."
+  ],
+  [
+    "Failed To Unlock",
+    "Kunde inte låsa upp"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Fel lösenord! Försök igen."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Vill du verkligen logga ut från det här kontot?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "Biometrisk upplåsning har gått ut. Slutför konfigurationen för att aktivera den igen."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Biometrisk upplåsning misslyckades"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "Biometrisk upplåsning misslyckades! Orsak: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Lagringsgränsen har överskridits!"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "Uppladdningen misslyckades! Försök igen!"
+  ],
+  [
+    "Upload Attachment",
+    "Ladda upp bilaga"
+  ],
+  [
+    "uploading... {0}/{1}",
+    "laddar upp... {0}/{1}"
+  ],
+  [
+    "Unkown File Type",
+    "Okänd filtyp"
+  ],
+  [
+    "Retry Upload",
+    "Försök ladda upp igen"
+  ],
+  [
+    "Upload",
+    "Ladda upp"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Ange ett namn för valvet!"
+  ],
+  [
+    "Vault name required!",
+    "Valvnamn krävs!"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Ange ett annat namn för valvet!"
+  ],
+  [
+    "Reserved Name!",
+    "Reserverat namn!"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Tilldela minst en medlem eller grupp till det här valvet!"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Vill du verkligen ta bort det här valvet? All data som lagras i det går förlorad! Den här åtgärden kan inte ångras."
+  ],
+  [
+    "Delete Vault",
+    "Ta bort valv"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Valvet har tagits bort!"
+  ],
+  [
+    "No vault selected.",
+    "Inget valv valt."
+  ],
+  [
+    "No Groups have been given access to this vault yet.",
+    "Inga grupper har fått åtkomst till det här valvet än."
+  ],
+  [
+    "No Members have been given access to this vault yet.",
+    "Inga medlemmar har fått åtkomst till det här valvet än."
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "Appen kunde inte upprätta en anslutning till våra servrar. Kontrollera din internetanslutning eller försök igen senare!"
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "Du har inga objekt med svaga lösenord!"
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "Du har inga objekt med återanvända lösenord!"
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "Du har inga objekt med komprometterade lösenord!"
+  ],
+  [
+    "You don't have any expired items!",
+    "Du har inga utgångna objekt!"
+  ],
+  [
+    "You don't have any insecure items!",
+    "Du har inga osäkra objekt!"
+  ],
+  [
+    "Expired Items",
+    "Utgångna objekt"
+  ],
+  [
+    "Insecure",
+    "Osäkra"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "Lösenord betraktas som svaga om de är för korta, saknar tillräcklig variation eller innehåller vanliga ord eller fraser. Sådana lösenord ger i regel inte tillräckligt skydd mot automatiserade gissningsförsök och bör bytas ut mot starka, slumpmässigt genererade lösenord."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Vi avråder starkt från att använda samma lösenord på flera ställen, eftersom en dataläcka på ett av dem automatiskt äventyrar alla andra konton och inloggningar som använder samma lösenord. Vi rekommenderar att du genererar starka, slumpmässiga och unika lösenord för varje enskilt valvobjekt."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "Komprometterade lösenord är lösenord som har identifierats som tidigare läckta genom jämförelse mot en databas över kända dataintrång. Dessa lösenord kan inte längre betraktas som säkra och bör bytas ut omedelbart."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Utgångna objekt är objekt som har passerat sitt inställda utgångsdatum och inte har uppdaterats på ett visst antal dagar. Dessa objekt bör förnyas så snart som möjligt."
+  ],
+  [
+    "One-Time Password",
+    "Engångslösenord"
+  ],
+  [
+    "Card Number",
+    "Kortnummer"
+  ],
+  [
+    "Card Owner",
+    "Kortinnehavare"
+  ],
+  [
+    "Valid Until",
+    "Giltigt till"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Anteckningar"
+  ],
+  [
+    "Other Username",
+    "Annat användarnamn"
+  ],
+  [
+    "Cardholder Name",
+    "Kortinnehavarens namn"
+  ],
+  [
+    "Expiry Date",
+    "Utgångsdatum"
+  ],
+  [
+    "Zip Code",
+    "Postnummer"
+  ],
+  [
+    "Full Name",
+    "Fullständigt namn"
+  ],
+  [
+    "Phone Number",
+    "Telefonnummer"
+  ],
+  [
+    "Address 1",
+    "Adress 1"
+  ],
+  [
+    "Address 2",
+    "Adress 2"
+  ],
+  [
+    "City",
+    "Ort"
+  ],
+  [
+    "Country",
+    "Land"
+  ],
+  [
+    "State",
+    "Delstat / region"
+  ],
+  [
+    "{0} on {1}",
+    "{0} på {1}"
+  ],
+  [
+    "{0} Device",
+    "{0}-enhet"
+  ],
+  [
+    "Authentication type not supported!",
+    "Autentiseringstypen stöds inte!"
+  ],
+  [
+    "Setup Canceled",
+    "Konfigurationen avbröts"
+  ],
+  [
+    "The request was canceled.",
+    "Begäran avbröts."
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "Ditt konto har frysts. Det innebär att du fortfarande kommer åt din befintliga data, men du kan inte skapa nya valvobjekt eller redigera befintliga."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "Ditt konto har stängts av, vilket innebär att du inte längre kan använda tjänsten. Om du tror att ditt konto har stängts av felaktigt kontaktar du din tjänstadministratör eller kundsupporten."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "Du har för närvarande inte behörighet att använda den här tjänsten. Kontakta tjänstadministratören för att begära åtkomst."
+  ],
+  [
+    "Active",
+    "Aktiv"
+  ],
+  [
+    "Account Deleted",
+    "Konto borttaget"
+  ],
+  [
+    "Account Frozen",
+    "Konto fryst"
+  ],
+  [
+    "Account Suspended",
+    "Konto avstängt"
+  ],
+  [
+    "Access Denied",
+    "Åtkomst nekad"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "Din session har gått ut. Logga in igen!"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Viss data kopplad till ditt konto har sparats med en nyare version av appen och kan inte avkodas. Installera den senaste versionen!"
+  ],
+  [
+    "Update Required",
+    "Uppdatering krävs"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Vill du verkligen lämna den här sidan? Eventuella ändringar går förlorade."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "En ny uppdatering är redo att installeras! Vill du installera den nu?"
+  ],
+  [
+    "Install & Reload",
+    "Installera och ladda om"
+  ],
+  [
+    "Later",
+    "Senare"
+  ],
+  [
+    "Update Available",
+    "Uppdatering tillgänglig"
+  ],
+  [
+    "Created",
+    "Skapad"
+  ],
+  [
+    "Orgs",
+    "Organisationer"
+  ],
+  [
+    "owner",
+    "ägare"
+  ],
+  [
+    "Raw Data",
+    "Rådata"
+  ],
+  [
+    "Done",
+    "Klar"
+  ],
+  [
+    "Accounts",
+    "Konton"
+  ],
+  [
+    "Logs",
+    "Loggar"
+  ],
+  [
+    "lines",
+    "rader"
+  ],
+  [
+    "Time",
+    "Tid"
+  ],
+  [
+    "Class",
+    "Klass"
+  ],
+  [
+    "User",
+    "Användare"
+  ],
+  [
+    "Device",
+    "Enhet"
+  ],
+  [
+    "App Version",
+    "Appversion"
+  ],
+  [
+    "Location",
+    "Plats"
+  ],
+  [
+    "Unknown Location",
+    "Okänd plats"
+  ],
+  [
+    "Changes",
+    "Ändringar"
+  ],
+  [
+    "Object",
+    "Objekt"
+  ],
+  [
+    "Audit Logs",
+    "Granskningsloggar"
+  ],
+  [
+    "API Requests",
+    "API-förfrågningar"
+  ],
+  [
+    "Display events between",
+    "Visa händelser mellan"
+  ],
+  [
+    "and",
+    "och"
+  ],
+  [
+    "Apply",
+    "Verkställ"
+  ],
+  [
+    "Filter By Email Address...",
+    "Filtrera efter e-postadress..."
+  ],
+  [
+    "Action",
+    "Åtgärd"
+  ],
+  [
+    "Endpoint",
+    "Slutpunkt"
+  ],
+  [
+    "Response Time",
+    "Svarstid"
+  ],
+  [
+    "Delete Org",
+    "Ta bort organisation"
+  ],
+  [
+    "Org",
+    "Organisation"
+  ],
+  [
+    "admin",
+    "administratör"
+  ],
+  [
+    "Request",
+    "Förfrågan"
+  ],
+  [
+    "Method",
+    "Metod"
+  ],
+  [
+    "Params",
+    "Parametrar"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Du har fått åtkomst till det här valvet, men innan du kan se dess innehåll måste någon annan som har åtkomst till det först logga in på sitt konto. När du har fått full åtkomst försvinner den här varningen automatiskt."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!",
+    "Lokala ändringar i det här valvet kunde inte synkroniseras eftersom ett problem uppstod när information om valvets organisation skulle hämtas. Kontakta kundsupporten om problemet kvarstår!"
+  ],
+  [
+    "Syncing local changes failed because the organization this vault belongs to is frozen.",
+    "Det gick inte att synkronisera lokala ändringar eftersom organisationen som det här valvet tillhör är fryst."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "Det gick inte att synkronisera lokala ändringar eftersom du saknar skrivbehörighet för det här valvet."
+  ],
+  [
+    "This group name is not available!",
+    "Det här gruppnamnet är inte tillgängligt!"
+  ],
+  [
+    "Open",
+    "Öppna"
+  ],
+  [
+    "Date",
+    "Datum"
+  ],
+  [
+    "Month",
+    "Månad"
+  ],
+  [
+    "Credit Card Number",
+    "Kreditkortsnummer"
+  ],
+  [
+    "PIN",
+    "PIN-kod"
+  ],
+  [
+    "Plain Text",
+    "Oformaterad text"
+  ],
+  [
+    "Richtext / Markdown",
+    "Formaterad text / Markdown"
+  ],
+  [
+    "Website / App",
+    "Webbplats / app"
+  ],
+  [
+    "Computer",
+    "Dator"
+  ],
+  [
+    "Credit Card",
+    "Kreditkort"
+  ],
+  [
+    "Bank Account",
+    "Bankkonto"
+  ],
+  [
+    "Account Owner",
+    "Kontoinnehavare"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "Kortets PIN-kod"
+  ],
+  [
+    "WIFI Password",
+    "Wi-Fi-lösenord"
+  ],
+  [
+    "Passport",
+    "Pass"
+  ],
+  [
+    "Passport Number",
+    "Passnummer"
+  ],
+  [
+    "Birthdate",
+    "Födelsedatum"
+  ],
+  [
+    "Birthplace",
+    "Födelseort"
+  ],
+  [
+    "Issued On",
+    "Utfärdandedatum"
+  ],
+  [
+    "Note",
+    "Anteckning"
+  ],
+  [
+    "Authenticator",
+    "Autentiserare"
+  ],
+  [
+    "Document",
+    "Dokument"
+  ],
+  [
+    "Custom",
+    "Anpassat"
+  ]
+]
