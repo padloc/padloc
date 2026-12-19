@@ -155,9 +155,11 @@ export function membershipList<T>(
     return html`<div class="padded">
         ${repeat(joined, key, renderRow)}
         ${available.length
-            ? html`<h2 class="padded uppercase semibold section-title">
-                  <pl-icon icon="add" class="inline" aria-hidden="true"></pl-icon> ${heading}
-              </h2>`
+            ? html`<div class="member-row">
+                  <h2 class="padded uppercase semibold section-title">
+                      <pl-icon icon="add" class="inline" aria-hidden="true"></pl-icon> ${heading}
+                  </h2>
+              </div>`
             : nothing}
         <div>${repeat(available, key, renderRow)}</div>
     </div>`;
