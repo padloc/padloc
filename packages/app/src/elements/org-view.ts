@@ -133,16 +133,6 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
         orgTabStyles,
         accessStyles,
         css`
-            .member-row {
-                padding-bottom: calc(0.5 * var(--spacing));
-            }
-            .cell:not([data-index="0"]) > .member-row::before {
-                content: "";
-                position: absolute;
-                inset: calc(-0.25 * var(--spacing)) var(--spacing) auto;
-                border-top: var(--border-width) solid var(--border-color);
-            }
-            pl-virtual-list,
             pl-org-settings {
                 position: relative;
             }
@@ -334,8 +324,8 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                                       class="stretch collapse"
                                       itemSelector=".menu-item"
                                       .data=${members}
-                                      .renderItem=${(m: (typeof members)[number]) =>
-                                          html`<div class="member-row">
+                                      .renderItem=${(m: (typeof members)[number], index: number) =>
+                                          html`<div class="member-row ${index ? "divided" : ""}">
                                               ${this._row(
                                                   stringToBase64(m.email),
                                                   html`<pl-member-item

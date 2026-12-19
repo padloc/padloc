@@ -198,7 +198,7 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                         <div class="vertical spacing layout fill-horizontally max-width-30em">
                             ${this._renderDirectorySettings()}
 
-                            <section class="margined">
+                            <section class="vertically-margined">
                                 <h2 class="padded uppercase semibold section-title">${$l("Security")}</h2>
 
                                 <pl-button id="rotateKeysButton" @click=${this._rotateKeys}>
@@ -206,7 +206,7 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                                 </pl-button>
                             </section>
 
-                            <section class="margined">
+                            <section class="vertically-margined">
                                 <h2 class="padded uppercase semibold section-title">${$l("More")}</h2>
 
                                 <div class="vertical spacing layout">
@@ -240,7 +240,7 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
         return html`
             <div class="vertical spacing layout fill-horizontally">
-                <section class="margined">
+                <section class="vertically-margined">
                     <h2 class="padded uppercase semibold section-title">${$l("Directory Sync")}</h2>
                     <div class="vertical spacing layout">
                         <pl-toggle-button

@@ -97,7 +97,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
             (g) => g.name,
             new Set(this._groups),
             $l("Add to group"),
-            (g) => $l("Remove from {0}", g.name),
+            (g, active) => (active ? $l("Remove from {0}", g.name) : $l("Add to {0}", g.name)),
             (g) => groupDetails(g, names),
             (g, add) => {
                 this._groups = add ? [...this._groups, g.name] : this._groups.filter((name) => name !== g.name);
@@ -267,6 +267,14 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                 align-self: flex-start;
                 margin-top: -0.15em;
             }
+            @media (max-width: 800px) {
+                .member-info {
+                    margin-top: 0.18em;
+                }
+                .member-actions {
+                    margin-top: 0;
+                }
+            }
             .member-email {
                 overflow-wrap: anywhere;
             }
@@ -304,7 +312,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 
-                    <div class="padded stretch collapse horizontal layout spacing">
+                    <div class="member-info padded stretch collapse horizontal layout spacing">
                         <pl-icon
                             icon=${isOwner ? "owner" : isAdmin ? "admin" : "user"}
                             class="header-title ${isOwner ? "org-owner" : isAdmin ? "highlight" : ""}"

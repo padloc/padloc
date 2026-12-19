@@ -298,6 +298,10 @@ export const layout = css`
         grid-gap: var(--spacing);
     }
 
+    :host(:is(pl-member-view, pl-group-view, pl-vault-view, pl-invite-view, pl-org-settings)) header > .back-button {
+        align-self: flex-start;
+    }
+
     .layout.pane {
         flex-direction: row;
     }

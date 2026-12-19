@@ -14,8 +14,8 @@ export class MemberItem extends LitElement {
     @property({ attribute: false })
     org: Org;
 
-    @property({ type: Boolean, attribute: "hide-info" })
-    hideInfo: boolean = false;
+    @property({ attribute: false })
+    groupAccess?: ReadonlyMap<string, { readonly: boolean }>;
 
     static styles = [
         shared,
@@ -39,33 +39,41 @@ export class MemberItem extends LitElement {
         const groups = this.org?.getGroupsForMember(this.member) || [];
 
         return html`
-            <div class="spacing horizontal center-aligning horizontal layout">
+            <div class="spacing horizontal layout">
                 <pl-icon
-                    class="large ${isOwner ? "org-owner" : isAdmin ? "highlight" : ""}"
+                    class="header-title row-icon ${isOwner ? "org-owner" : isAdmin ? "highlight" : ""}"
                     icon=${isOwner ? "owner" : isAdmin ? "admin" : "user"}
                     role="img"
                     aria-label=${isOwner ? $l("Owner") : isAdmin ? $l("Admin") : $l("Member")}
                 ></pl-icon>
 
                 <div class="stretch collapse">
-                    <div class="semibold ellipsis">
-                        ${this.hideInfo ? this.member.email : this.member.name.trim() || this.member.email}
+                    <div class="semibold ellipsis">${this.member.name.trim() || this.member.email}</div>
+                    <div class="small row-details" title=${groups.map((g) => g.name).join(", ")}>
+                        ${isProvisioned
+                            ? html`<span class="subtle">${$l("Provisioned")}</span>`
+                            : isSuspended
+                            ? html`<span class="warning">${$l("Suspended")}</span>`
+                            : ""}
+                        ${groups.map(({ name }) => {
+                            const grant = this.groupAccess?.get(name);
+                            const color = !grant
+                                ? "var(--button-color)"
+                                : grant.readonly
+                                ? "var(--access-read-color)"
+                                : "var(--access-write-color)";
+                            const label = !grant ? $l("Group") : grant.readonly ? $l("Read") : $l("Write");
+                            return html`<span style="color: ${color}">
+                                <pl-icon
+                                    class="inline"
+                                    role="img"
+                                    aria-label=${label}
+                                    icon=${!grant ? "group" : grant.readonly ? "show" : "edit"}
+                                ></pl-icon>
+                                ${name}
+                            </span>`;
+                        })}
                     </div>
-                    ${this.hideInfo
-                        ? html`<div class="small top-half-margined ellipsis">${this.member.name}</div>`
-                        : html` <div class="small row-details" title=${groups.map((g) => g.name).join(", ")}>
-                              ${isProvisioned
-                                  ? html`<span class="subtle">${$l("Provisioned")}</span>`
-                                  : isSuspended
-                                  ? html`<span class="warning">${$l("Suspended")}</span>`
-                                  : ""}
-                              ${groups.map(
-                                  (group) =>
-                                      html`<span style="color: var(--button-color)"
-                                          ><pl-icon icon="group" class="inline"></pl-icon> ${group.name}</span
-                                      >`
-                              )}
-                          </div>`}
                 </div>
             </div>
         `;

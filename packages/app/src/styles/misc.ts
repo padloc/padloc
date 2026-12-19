@@ -52,6 +52,11 @@ export const misc = css`
         font-family: var(--tag-font-family, var(--font-family));
     }
 
+    .tag.item-tag {
+        border-radius: 999px;
+        padding-inline: 0.6em;
+    }
+
     .tag.colored {
         color: var(--tag-color);
         color: color-mix(in srgb, var(--tag-color) 64%, var(--color-foreground));

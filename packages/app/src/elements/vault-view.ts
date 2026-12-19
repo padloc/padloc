@@ -11,11 +11,21 @@ import "./icon";
 import "./member-item";
 import "./group-item";
 import "./scroller";
+import { VirtualList } from "./virtual-list";
+import { repeat } from "lit/directives/repeat.js";
 import "./popover";
 import "./list";
 import { Input } from "./input";
 import { orgTabStyles } from "./pill-group";
-import { accessStyles, accessTabs, accessList, memberToolbar, AccessRow } from "./org-access";
+import {
+    accessStyles,
+    accessTabs,
+    accessList,
+    sortedAccessRows,
+    renderAccessRow,
+    memberToolbar,
+    AccessRow,
+} from "./org-access";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { css, html, LitElement } from "lit";
 
@@ -168,7 +178,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
             org.groups.map(({ name }) => ({
                 key: name,
                 label: $l("Access for {0}", name),
-                details: html`<pl-icon class="large" icon="group"></pl-icon>
+                details: html`<pl-icon class="header-title" icon="group"></pl-icon>
                     <div class="stretch collapse semibold ellipsis">${name}</div>`,
                 direct: this._groups.find((g) => g.name === name),
                 change: (grant) => {
@@ -181,13 +191,14 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
 
     private _renderMembers() {
         const org = this._org!;
+        const members = new Map(this._members.map((m) => [m.email, m]));
         const grants = new Map(this._groups.map((g) => [g.name, g]));
         const query = this._search.trim().toLowerCase();
         const assigned: AccessRow[] = [];
         const available: AccessRow[] = [];
         let count = 0;
         for (const member of org.members) {
-            const direct = this._members.find((m) => m.email === member.email);
+            const direct = members.get(member.email);
             const groups = org.getGroupsForMember(member).flatMap((g) => grants.get(g.name) ?? []);
             const hasAccess = !!direct || groups.length > 0;
             if (hasAccess) count++;
@@ -199,7 +210,8 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                 label: $l("Access for {0}", email),
                 details: html`<pl-member-item
                     class="stretch collapse"
-                    hide-info
+                    compact
+                    .groupAccess=${grants}
                     .member=${member}
                     .org=${org}
                 ></pl-member-item>`,
@@ -211,33 +223,45 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                 },
             });
         }
-        return html` ${memberToolbar(
+        const rows = sortedAccessRows(assigned);
+        const data = available.length ? [...rows, "heading" as const, ...sortedAccessRows(available)] : rows;
+        type Row = (typeof data)[number];
+        const renderRow = (row: Row, index: number) => html` <div
+            class="member-row horizontally-padded ${row !== "heading" && index && data[index - 1] !== "heading"
+                ? "divided"
+                : ""}"
+        >
+            ${row === "heading"
+                ? html`<h2 class="padded uppercase semibold section-title">
+                      <pl-icon icon="add" class="inline" aria-hidden="true"></pl-icon> ${$l("Add members")}
+                  </h2>`
+                : renderAccessRow(row, { showInherited: false })}
+        </div>`;
+        return html`
+            ${memberToolbar(
                 count,
                 this._searching,
                 this._search,
                 this._toggleSearch,
-                (value) => {
-                    this._search = value;
-                    this.shadowRoot!.querySelector("pl-scroller")!.scrollTop = 0;
-                },
+                (value) => (this._search = value),
                 !!available.length,
-                () =>
-                    this.shadowRoot
-                        ?.getElementById("addMembers")
-                        ?.scrollIntoView({ block: "start", behavior: "smooth" })
+                () => this.shadowRoot?.querySelector<VirtualList<Row>>("pl-virtual-list")?.scrollToIndex(rows.length)
             )}
-            <pl-scroller class="stretch">
-                ${accessList(assigned)}
-                ${available.length
-                    ? html`<h2 id="addMembers" class="horizontally-margined padded uppercase semibold section-title">
-                              <pl-icon icon="add" class="inline" aria-hidden="true"></pl-icon> ${$l("Add members")}
-                          </h2>
-                          ${accessList(available)}`
-                    : assigned.length
-                    ? ""
-                    : html`<div class="double-padded subtle text-centering">${$l("Nothing Found")}</div>`}
-            </pl-scroller>`;
+            ${data.length
+                ? repeat(
+                      [JSON.stringify([this.vaultId, query])],
+                      (key) => key,
+                      () => html` <pl-virtual-list
+                          class="stretch collapse"
+                          itemSelector="pl-select"
+                          .data=${data}
+                          .renderItem=${renderRow}
+                      ></pl-virtual-list>`
+                  )
+                : html`<div class="double-padded subtle text-centering">${$l("Nothing Found")}</div>`}
+        `;
     }
+
     private async _save() {
         if (this._saveButton.state === "loading") {
             return;

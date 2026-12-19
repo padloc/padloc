@@ -157,10 +157,10 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
         const status = expired
             ? { icon: "time", class: "warning", text: $l("This invite has expired") }
             : accepted
-            ? { icon: "check", class: "", text: $l("Accepted") }
+            ? { icon: "check", class: "highlight", text: $l("Accepted") }
             : {
                   icon: "time",
-                  class: "",
+                  class: "highlight",
                   text: until(
                       (async () => {
                           return $l("expires {0}", await formatDateFromNow(expires));
@@ -175,16 +175,14 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 
-                    <div class="stretch large padded">${$l("Invite")}</div>
-
-                    <div class="small tag ${status.class}">
-                        <pl-icon icon="${status.icon}" class="inline"></pl-icon>
-                        ${status.text}
+                    <div class="padded stretch collapse horizontal layout spacing">
+                        <pl-icon class="header-title" icon="mail"></pl-icon>
+                        <div class="header-title ellipsis">${$l("Invite")}</div>
                     </div>
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="double-margined padded box">
+                    <div class="double-margined padded">
                         <div class="margined text-centering">
                             ${$l(
                                 purpose === "confirm_membership"
@@ -233,6 +231,11 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
 
                                 <div>${$l("Delete")}</div>
                             </pl-button>
+                        </div>
+
+                        <div class="small bold top-margined text-centering ${status.class}">
+                            <pl-icon icon=${status.icon} class="inline"></pl-icon>
+                            ${status.text}
                         </div>
                     </div>
                 </pl-scroller>

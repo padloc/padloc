@@ -14,6 +14,28 @@ import "./select";
 import "./vault-item";
 
 export const accessStyles = css`
+    pl-virtual-list {
+        position: relative;
+    }
+    .member-row {
+        height: 4.125rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .member-row > .section-title {
+        margin-top: auto;
+    }
+    .member-row > div {
+        padding-block: var(--spacing) calc(var(--spacing) / 2);
+    }
+    .member-row.divided::before {
+        content: "";
+        position: absolute;
+        inset: 0 var(--spacing) auto;
+        border-top: var(--border-width) solid var(--border-color);
+    }
+
     .group-details {
         overflow-wrap: anywhere;
     }
@@ -37,7 +59,7 @@ export const accessStyles = css`
     }
 
     @media (min-width: 801px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
-        .joined-group:not(:hover) .remove-group:not(:focus-within) {
+        .membership-row:not(:hover) .membership-action:not(:focus-within) {
             opacity: 0;
         }
     }
@@ -51,6 +73,13 @@ export const accessStyles = css`
     pl-select[data-access][disabled] {
         opacity: 1;
         --select-disabled-opacity: 1;
+    }
+
+    .access-controls {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        max-width: 50%;
     }
 
     .inherited {
@@ -99,12 +128,21 @@ export function accessTabs<T extends "members" | "groups" | "vaults">(
               </div>`}`;
 }
 
+export function membershipRow(details: TemplateResult, active: boolean, label: string, toggle: () => void) {
+    return html`<div class="membership-row padded list-item horizontal layout center-aligning spacing">
+        ${details}
+        <pl-button class="membership-action round slim" .label=${label} @click=${toggle}>
+            <pl-icon icon=${active ? "close" : "add"}></pl-icon>
+        </pl-button>
+    </div>`;
+}
+
 export function membershipList<T>(
     items: T[],
     key: (item: T) => string,
     selected: Set<string>,
     heading: string,
-    removeLabel: (item: T) => string,
+    actionLabel: (item: T, active: boolean) => string,
     render: (item: T) => TemplateResult,
     change: (item: T, add: boolean) => void
 ) {
@@ -112,19 +150,7 @@ export function membershipList<T>(
     const available = items.filter((item) => !selected.has(key(item)));
     const renderRow = (item: T) => {
         const active = selected.has(key(item));
-        const details = render(item);
-        return active
-            ? html`<div class="joined-group padded list-item horizontal layout center-aligning spacing">
-                  ${details}
-                  <pl-button
-                      class="remove-group round slim"
-                      .label=${removeLabel(item)}
-                      @click=${() => change(item, false)}
-                  >
-                      <pl-icon icon="close"></pl-icon>
-                  </pl-button>
-              </div>`
-            : html`<div class="menu-item" role="button" @click=${() => change(item, true)}>${details}</div>`;
+        return membershipRow(render(item), active, actionLabel(item, active), () => change(item, !active));
     };
     return html`<div class="padded">
         ${repeat(joined, key, renderRow)}
@@ -133,13 +159,13 @@ export function membershipList<T>(
                   <pl-icon icon="add" class="inline" aria-hidden="true"></pl-icon> ${heading}
               </h2>`
             : nothing}
-        <pl-list class="divided-list">${repeat(available, key, renderRow)}</pl-list>
+        <div>${repeat(available, key, renderRow)}</div>
     </div>`;
 }
 
 export function groupDetails(group: Group, vaultNames: Map<string, string>, { showMemberCount = false } = {}) {
     const vaults = group.vaults.filter(({ id }) => vaultNames.has(id));
-    return html` <pl-icon class="large" icon="group"></pl-icon>
+    return html` <pl-icon class="header-title row-icon" icon="group"></pl-icon>
         <span class="stretch collapse group-details">
             <span class="semibold">${group.name}</span>
             <span class="small row-details">
@@ -178,9 +204,9 @@ export interface AccessRow {
     groups?: (Grant & { name: string })[];
     change: (grant: Grant | null) => void;
 }
-export function accessList(items: AccessRow[]) {
+export function sortedAccessRows(items: AccessRow[]) {
     const rank: Record<Access, number> = { write: 0, read: 1, none: 2 };
-    const rows = items
+    return items
         .map((item) => {
             const { direct, groups = [] } = item;
             const inherited: Record<"read" | "write", string[]> = { read: [], write: [] };
@@ -191,55 +217,65 @@ export function accessList(items: AccessRow[]) {
             return { ...item, inherited, minimum, access };
         })
         .sort((a, b) => rank[a.access] - rank[b.access]);
+}
+
+export function accessList(items: AccessRow[]) {
     return html`<div class="horizontally-padded">
         ${repeat(
-            rows,
+            sortedAccessRows(items),
             (row) => row.key,
-            ({ details, label, change, inherited, minimum, access }) => {
-                const options = [
-                    { value: "write", color: "var(--access-write-color)", label: $l("Write") },
-                    {
-                        value: "read",
-                        color: "var(--access-read-color)",
-                        label: $l("Read"),
-                        disabled: minimum === "write",
-                    },
-                    {
-                        value: "none",
-                        color: "var(--tab-color)",
-                        label: $l("No access"),
-                        disabled: minimum !== "none",
-                    },
-                ];
-                return html`<div class="padded list-item">
-                    <div class="horizontal layout spacing center-aligning">
-                        ${details}
-                        <pl-select
-                            class="small slim"
-                            data-access=${access}
-                            .accessibleLabel=${label}
-                            ?disabled=${minimum === "write"}
-                            .options=${options}
-                            .value=${access}
-                            @change=${(event: Event) => {
-                                const value = (event.currentTarget as Select<Access>).value;
-                                if (!value || minimum === "write" || (minimum === "read" && value === "none")) return;
-                                change(value === minimum ? null : { readonly: value === "read" });
-                            }}
-                        ></pl-select>
-                    </div>
-                    ${(["write", "read"] as const).map((level) =>
-                        inherited[level].length
-                            ? html` <div class="inherited tiny top-half-margined">
-                                  <strong data-access=${level}>${level === "write" ? $l("Write") : $l("Read")}</strong>
-                                  ${$l("via")}
-                                  <strong>${inherited[level].join(", ")}</strong>
-                              </div>`
-                            : nothing
-                    )}
-                </div>`;
-            }
+            (row) => renderAccessRow(row)
         )}
+    </div>`;
+}
+
+export function renderAccessRow(row: ReturnType<typeof sortedAccessRows>[number], { showInherited = true } = {}) {
+    const { details, label, change, inherited, minimum, access } = row;
+    const options = [
+        { value: "write", color: "var(--access-write-color)", label: $l("Write") },
+        {
+            value: "read",
+            color: "var(--access-read-color)",
+            label: $l("Read"),
+            disabled: minimum === "write",
+        },
+        {
+            value: "none",
+            color: "var(--tab-color)",
+            label: $l("No access"),
+            disabled: minimum !== "none",
+        },
+    ];
+    return html`<div class="padded list-item">
+        <div class="horizontal layout spacing center-aligning">
+            ${details}
+            <div class="access-controls">
+                <pl-select
+                    class="small slim"
+                    data-access=${access}
+                    .accessibleLabel=${label}
+                    ?disabled=${minimum === "write"}
+                    .options=${options}
+                    .value=${access}
+                    @change=${(event: Event) => {
+                        const value = (event.currentTarget as Select<Access>).value;
+                        if (!value || minimum === "write" || (minimum === "read" && value === "none")) return;
+                        change(value === minimum ? null : { readonly: value === "read" });
+                    }}
+                ></pl-select>
+            </div>
+        </div>
+        ${!showInherited
+            ? nothing
+            : (["write", "read"] as const).map((level) =>
+                  inherited[level].length
+                      ? html` <div class="inherited tiny top-half-margined">
+                            <strong data-access=${level}>${level === "write" ? $l("Write") : $l("Read")}</strong>
+                            ${$l("via")}
+                            <strong>${inherited[level].join(", ")}</strong>
+                        </div>`
+                      : nothing
+              )}
     </div>`;
 }
 

@@ -43,8 +43,8 @@ export class VaultItem extends LitElement {
 
     render() {
         return html`
-            <div class="horizontal spacing center-aligning ${this.hideCounts ? "horizontally-half-padded" : ""} layout">
-                <pl-icon class="large" icon="vault"></pl-icon>
+            <div class="horizontal spacing center-aligning layout">
+                <pl-icon class="header-title row-icon" icon="vault"></pl-icon>
 
                 <div class="stretch collapse">
                     <div class="semibold ellipsis">${this.vault.name}</div>

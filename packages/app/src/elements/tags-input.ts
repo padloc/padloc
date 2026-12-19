@@ -149,7 +149,7 @@ export class TagsInput extends LitElement {
             ${this.tags.map((tag) => {
                 const { color } = app.getTagInfo(tag);
                 return html`<div
-                    class="small tag click hover ${color ? "colored" : ""}"
+                    class="small tag item-tag click hover ${color ? "colored" : ""}"
                     @click=${() => this._tagClicked(tag)}
                     style="--tag-color: ${color || "initial"}"
                 >

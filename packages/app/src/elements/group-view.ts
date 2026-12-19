@@ -17,7 +17,7 @@ import "./popover";
 import "./list";
 import { Input } from "./input";
 import { orgTabStyles } from "./pill-group";
-import { accessStyles, accessTabs, memberToolbar, vaultAccess } from "./org-access";
+import { accessStyles, accessTabs, memberToolbar, membershipRow, vaultAccess } from "./org-access";
 import { css, html, LitElement } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { AccountID } from "@padloc/core/src/account";
@@ -145,33 +145,26 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                     </h2>
                 </div>`;
             const { email, accountId } = member;
+            const active = selected.has(email);
             const details = html`<pl-member-item
                 compact
                 class="stretch collapse"
-                hide-info
                 .member=${member}
                 .org=${org}
             ></pl-member-item>`;
             return html`<div
                 class="member-row horizontally-padded ${index && rows[index - 1] !== "heading" ? "divided" : ""}"
             >
-                ${selected.has(email)
-                    ? html`<div class="joined-group padded horizontal layout center-aligning spacing">
-                          ${details}
-                          <pl-button
-                              class="remove-group round slim"
-                              .label=${$l("Remove {0} from group", email)}
-                              @click=${() => (this._members = this._members.filter((m) => m.email !== email))}
-                              ><pl-icon icon="close"></pl-icon
-                          ></pl-button>
-                      </div>`
-                    : html`<div
-                          class="menu-item"
-                          role="button"
-                          @click=${() => (this._members = [...this._members, { email, accountId }])}
-                      >
-                          ${details}
-                      </div>`}
+                ${membershipRow(
+                    details,
+                    active,
+                    active ? $l("Remove {0} from group", email) : $l("Add {0} to group", email),
+                    () => {
+                        this._members = active
+                            ? this._members.filter((m) => m.email !== email)
+                            : [...this._members, { email, accountId }];
+                    }
+                )}
             </div>`;
         };
         return html`
@@ -194,7 +187,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                       () =>
                           html`<pl-virtual-list
                               class="stretch collapse"
-                              itemSelector=".menu-item, .remove-group"
+                              itemSelector=".membership-action"
                               .data=${rows}
                               .renderItem=${renderRow}
                           ></pl-virtual-list>`
@@ -299,21 +292,6 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         orgTabStyles,
         accessStyles,
         css`
-            pl-virtual-list {
-                position: relative;
-            }
-            .member-row {
-                height: 4.5rem;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-            }
-            .member-row.divided::before {
-                content: "";
-                position: absolute;
-                inset: 0 var(--spacing) auto;
-                border-top: var(--border-width) solid var(--border-color);
-            }
             :host {
                 position: relative;
                 background: var(--color-background);

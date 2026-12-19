@@ -348,7 +348,7 @@ export class VaultItemListItem extends LitElement {
         if (item.tags.length) {
             tags.push({
                 icon: "tag",
-                class: "",
+                class: "item-tag",
                 ...app.getTagInfo(item.tags[0]),
             });
 
@@ -356,7 +356,7 @@ export class VaultItemListItem extends LitElement {
                 tags.push({
                     icon: "tags",
                     name: `+${item.tags.length - 1}`,
-                    class: "",
+                    class: "item-tag",
                 });
             }
         }

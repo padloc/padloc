@@ -123,7 +123,9 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
                         : html`
                               ${unchanged.map(
                                   (tag) =>
-                                      html` <div class="tag"><pl-icon icon="tag" class="inline"></pl-icon> ${tag}</div>`
+                                      html` <div class="tag item-tag">
+                                          <pl-icon icon="tag" class="inline"></pl-icon> ${tag}
+                                      </div>`
                               )}
                               ${added.map(
                                   (tag) =>
