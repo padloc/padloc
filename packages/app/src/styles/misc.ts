@@ -68,6 +68,10 @@ export const misc = css`
         background: transparent;
     }
 
+    .company-name {
+        color: var(--access-write-color);
+    }
+
     .org-owner {
         color: var(--org-owner-color);
     }

@@ -1,3 +1,4 @@
+import { vaultLabel } from "./vault-label";
 import "./item-icon";
 import "./popover";
 import { until } from "lit/directives/until.js";
@@ -463,17 +464,22 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                         <pl-input
                             id="nameInput"
-                            class="large name-input ${!this._editing ? "transparent" : ""} stretch"
+                            class="large name-input collapse ${!this._editing ? "transparent" : ""} stretch"
                             .placeholder=${$l("Enter Item Name")}
                             ?readonly=${!this._editing}
                             select-on-focus
                             required
                             style="--input-padding: 0.3em 0.5em 0 0.5em;"
                         >
-                            <div class="tiny regular subtle" style="margin: 0 0 -1em" slot="above">
+                            <div
+                                class="tiny regular ellipsis"
+                                style="margin: 0 0 -1em"
+                                slot="above"
+                                title=${vault.label}
+                            >
                                 <div style="display: inline-block; width: 3.3em;" class="wide-only"></div>
                                 <div style="display: inline-block; width: 0.5em;" class="narrow-only"></div>
-                                ${vault.label}
+                                ${vaultLabel(vault)}
                             </div>
                             <pl-item-icon
                                 .item=${this._item}

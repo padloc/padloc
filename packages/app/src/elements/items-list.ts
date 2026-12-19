@@ -1,9 +1,10 @@
+import { vaultLabel } from "./vault-label";
 import "./drawer";
 import "./search-input";
 import { VaultItem, Field, Tag, TagInfo, AuditType, FieldType } from "@padloc/core/src/item";
 import { Vault, VaultID } from "@padloc/core/src/vault";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { debounce, wait, truncate } from "@padloc/core/src/util";
+import { debounce, wait } from "@padloc/core/src/util";
 import { AttachmentInfo } from "@padloc/core/src/attachment";
 import { StateMixin } from "../mixins/state";
 import { setClipboard } from "../lib/clipboard";
@@ -390,7 +391,7 @@ export class VaultItemListItem extends LitElement {
                 </div>
 
                 <div class="stretch collapse left-half-margined">
-                    <div class="tiny subtle">${vault.label}</div>
+                    <div class="tiny">${vaultLabel(vault)}</div>
                     <div class="ellipsis semibold" ?disabled=${!item.name}>${item.name || $l("New Item")}</div>
                 </div>
 
@@ -491,6 +492,98 @@ export class VaultItemListItem extends LitElement {
             </div>
         `;
     }
+}
+
+export const vaultItemRowStyles = css`
+    .list-item {
+        position: relative;
+        isolation: isolate;
+        --row-inset: calc(var(--spacing) / 2);
+        --list-item-border-color: var(--items-list-item-border-color);
+        /* Row and header insets, large icon and spacing before the name. */
+        --name-start: calc(1em + 1.8 * var(--font-size-large) + 0.5 * var(--spacing));
+        border-bottom: solid 1px var(--list-item-border-color);
+        border-image: linear-gradient(
+                to right,
+                transparent var(--name-start),
+                var(--list-item-border-color) var(--name-start) calc(100% - 0.5em),
+                transparent calc(100% - 0.5em)
+            )
+            1;
+    }
+
+    .list-item[aria-selected="true"] {
+        color: inherit;
+    }
+
+    .list-item[aria-selected="true"],
+    .list-item:focus:not([aria-selected="true"]) {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .list-item::before,
+    .list-item > .click::after {
+        inset: var(--row-inset);
+        width: auto;
+        height: auto;
+        border-radius: var(--border-radius);
+    }
+
+    .list-item::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        /* Fields and scroll arrows receive pointer events above the row's click target. */
+        .list-item[aria-selected="false"]:has(> .fullbleed:hover)::before {
+            background: var(--color-shade-1);
+        }
+    }
+
+    .list-item:focus-visible::before {
+        outline: 1px solid var(--color-highlight);
+    }
+
+    .list-item[aria-selected="true"]::before {
+        color: var(--list-item-selected-color);
+        box-shadow: var(--menu-item-selected-shadow);
+        background: var(--list-item-selected-background);
+    }
+`;
+
+export function vaultItemRow(
+    { item, vault, warning }: ListItem,
+    onSelect: () => void,
+    {
+        selected = false,
+        multiSelected,
+        disableFieldActions = false,
+    }: { selected?: boolean; multiSelected?: boolean; disableFieldActions?: boolean } = {}
+) {
+    return html`
+        <div
+            role="option"
+            aria-selected="${selected}"
+            aria-label="${item.name}"
+            class="list-item center-aligning horizontal layout"
+            @click=${onSelect}
+        >
+            <div class="fullbleed click"></div>
+            <pl-vault-item-list-item
+                .item=${item}
+                .vault=${vault}
+                .warning=${warning}
+                ?inert=${disableFieldActions}
+                .selected=${multiSelected}
+                class="stretch collapse"
+            >
+            </pl-vault-item-list-item>
+        </div>
+    `;
 }
 
 @customElement("pl-items-list")
@@ -640,6 +733,7 @@ export class ItemsList extends StateMixin(LitElement) {
 
     static styles = [
         shared,
+        vaultItemRowStyles,
         css`
             :host {
                 display: flex;
@@ -661,65 +755,6 @@ export class ItemsList extends StateMixin(LitElement) {
             main {
                 position: relative;
                 flex: 1;
-            }
-
-            .list-item {
-                position: relative;
-                isolation: isolate;
-                --row-inset: calc(var(--spacing) / 2);
-                --list-item-border-color: var(--items-list-item-border-color);
-                /* Row and header insets, large icon and spacing before the name. */
-                --name-start: calc(1em + 1.8 * var(--font-size-large) + 0.5 * var(--spacing));
-                border-bottom: solid 1px var(--list-item-border-color);
-                border-image: linear-gradient(
-                        to right,
-                        transparent var(--name-start),
-                        var(--list-item-border-color) var(--name-start) calc(100% - 0.5em),
-                        transparent calc(100% - 0.5em)
-                    )
-                    1;
-            }
-
-            .list-item[aria-selected="true"] {
-                color: inherit;
-            }
-
-            .list-item[aria-selected="true"],
-            .list-item:focus:not([aria-selected="true"]) {
-                background: transparent;
-                box-shadow: none;
-            }
-
-            .list-item::before,
-            .list-item > .click::after {
-                inset: var(--row-inset);
-                width: auto;
-                height: auto;
-                border-radius: var(--border-radius);
-            }
-
-            .list-item::before {
-                content: "";
-                position: absolute;
-                z-index: -1;
-                pointer-events: none;
-            }
-
-            @media (hover: hover) and (pointer: fine) {
-                /* Fields and scroll arrows receive pointer events above the row's click target. */
-                .list-item[aria-selected="false"]:has(> .fullbleed:hover)::before {
-                    background: var(--color-shade-1);
-                }
-            }
-
-            .list-item:focus-visible::before {
-                outline: 1px solid var(--color-highlight);
-            }
-
-            .list-item[aria-selected="true"]::before {
-                color: var(--list-item-selected-color);
-                box-shadow: var(--menu-item-selected-shadow);
-                background: var(--list-item-selected-background);
             }
 
             .item-check {
@@ -826,22 +861,23 @@ export class ItemsList extends StateMixin(LitElement) {
             : { title: $l("All Vaults"), superTitle: "", icon: "vaults" };
 
         return html`
-            <header class="padded spacing horizontal center-aligning layout" ?hidden=${this.multiSelect}>
+            <header class="padded spacing horizontal start-aligning layout" ?hidden=${this.multiSelect}>
                 <pl-button
                     class="transparent skinny stretch menu-button header-title"
                     @click=${() =>
                         this.dispatchEvent(new CustomEvent("toggle-menu", { composed: true, bubbles: true }))}
                 >
                     <div
-                        class="half-margined fill-horizontally horizontal spacing center-aligning layout text-left-aligning"
+                        class="half-margined fill-horizontally horizontal spacing start-aligning layout text-left-aligning"
                     >
                         ${heading.iconUrl
                             ? html` <img .src=${heading.iconUrl} class="header-icon" /> `
                             : html` <pl-icon icon="${heading.icon}"></pl-icon> `}
-                        <div class="stretch collapse ellipsis">
+                        <div class="stretch collapse">
                             ${heading.superTitle
-                                ? html`<span class="highlighted">${truncate(heading.superTitle, 10)} / </span>`
-                                : ""}${heading.title}
+                                ? html`<div class="tiny regular company-name ellipsis">${heading.superTitle}</div>`
+                                : ""}
+                            <div class="ellipsis">${heading.title}</div>
                         </div>
                     </div>
                 </pl-button>
@@ -1111,28 +1147,10 @@ export class ItemsList extends StateMixin(LitElement) {
     }
 
     private _renderItem(li: ListItem, _index: number) {
-        const { item, vault, warning } = li;
+        const { item } = li;
         const multiSelected = this.multiSelect ? this._multiSelect.has(item.id) : undefined;
         const selected = this.multiSelect ? !!multiSelected : item.id === this.selected;
 
-        return html`
-            <div
-                role="option"
-                aria-selected="${selected}"
-                aria-label="${item.name}"
-                class="list-item center-aligning horizontal layout"
-                @click=${() => this.selectItem(li)}
-            >
-                <div class="fullbleed click"></div>
-                <pl-vault-item-list-item
-                    .item=${item}
-                    .vault=${vault}
-                    .warning=${warning}
-                    .selected=${multiSelected}
-                    class="stretch collapse"
-                >
-                </pl-vault-item-list-item>
-            </div>
-        `;
+        return vaultItemRow(li, () => this.selectItem(li), { selected, multiSelected });
     }
 }

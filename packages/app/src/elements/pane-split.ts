@@ -13,7 +13,10 @@ export class PaneSplit implements ReactiveController {
         }
     });
 
-    constructor(private host: LitElement, private setting: "itemListWidthPercent" | "orgListWidthPercent") {
+    constructor(
+        private host: LitElement,
+        private setting: "itemListWidthPercent" | "orgListWidthPercent" | "reportListWidthPercent"
+    ) {
         host.addController(this);
     }
 

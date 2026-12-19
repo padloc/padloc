@@ -6,7 +6,7 @@ import { MemoryAttachmentStorage } from "@padloc/core/src/attachment";
 import { EmailAuthServer } from "@padloc/core/src/auth/email";
 import { Client } from "@padloc/core/src/client";
 import { RSAKeyParams } from "@padloc/core/src/crypto";
-import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
+import { AuditType, Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { StubMessenger } from "@padloc/core/src/messenger";
 import { Group, OrgRole, OrgMemberStatus } from "@padloc/core/src/org";
 import { getCryptoProvider, setPlatform } from "@padloc/core/src/platform";
@@ -187,6 +187,45 @@ async function preview() {
         await app.syncVault({ id });
     }
     await app.synchronize();
+
+    // Seed a completed audit so the demo works offline without querying a breach service.
+    const reused = crypto.randomUUID();
+    const examples: [string, string, AuditType, string][] = [
+        ["My Vault", "Home Router", AuditType.WeakPassword, "1234"],
+        ["Company Shared", "Guest Wi-Fi", AuditType.WeakPassword, "guest"],
+        ["Office & Travel", "Meeting Room", AuditType.WeakPassword, "room"],
+        ["My Vault", "Book Club", AuditType.ReusedPassword, reused],
+        ["Brand & Social", "Newsletter", AuditType.ReusedPassword, reused],
+        ["Sales CRM", "Sales Training", AuditType.ReusedPassword, reused],
+        ["My Vault", "Photo Library", AuditType.CompromisedPassword, crypto.randomUUID()],
+        ["Developer Tools", "Package Registry", AuditType.CompromisedPassword, crypto.randomUUID()],
+        ["Help Desk", "Support Portal", AuditType.CompromisedPassword, crypto.randomUUID()],
+        ["My Vault", "Gym Membership", AuditType.ExpiredItem, crypto.randomUUID()],
+        ["Accounting", "Payroll Portal", AuditType.ExpiredItem, crypto.randomUUID()],
+        ["IT Administration", "VPN Gateway", AuditType.ExpiredItem, crypto.randomUUID()],
+    ];
+    for (const vault of [...app.vaults]) {
+        for (const item of vault.items) vault.items.setAuditResults(item, []);
+        for (const [label, name, type, password] of examples) {
+            if (vault.id !== (label === "My Vault" ? app.mainVault!.id : vaults.get(label))) continue;
+            const expired = type === AuditType.ExpiredItem;
+            const item = new VaultItem({
+                id: crypto.randomUUID(),
+                name,
+                updatedBy: owner.id,
+                expiresAfter: expired ? 30 : undefined,
+                fields: [
+                    new Field({ name: "Username", type: FieldType.Username, value: owner.email }),
+                    new Field({ name: "Password", type: FieldType.Password, value: password }),
+                ],
+            });
+            vault.items.update(item);
+            if (expired) item.updated.setDate(item.updated.getDate() - 45);
+            vault.items.setAuditResults(item, [{ type, fieldIndex: expired ? -1 : 1 }]);
+        }
+        await app.saveVault(vault);
+    }
+    app.publish();
     router.go(`orgs/${org.id}/members`, {}, true);
     progress.replaceWith(view);
 }
