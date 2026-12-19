@@ -11,7 +11,8 @@ import { setClipboard } from "../lib/clipboard";
 import { app, router } from "../globals";
 import { dialog, confirm } from "../lib/dialog";
 import { mixins, shared } from "../styles";
-import { fileIcon, fileSize } from "../lib/util";
+import { until } from "lit/directives/until.js";
+import { fileIcon, fileSize, formatDateFromNow } from "../lib/util";
 import { Input } from "./input";
 import { MoveItemsDialog } from "./move-items-dialog";
 import { AttachmentDialog } from "./attachment-dialog";
@@ -20,7 +21,7 @@ import "./virtual-list";
 import "./totp";
 import "./button";
 import { customElement, property, query, queryAll, state } from "lit/decorators.js";
-import { css, html, LitElement } from "lit";
+import { css, html, LitElement, nothing } from "lit";
 import { cache } from "lit/directives/cache.js";
 import { Button } from "./button";
 import "./item-icon";
@@ -73,6 +74,9 @@ export class VaultItemListItem extends LitElement {
 
     @property({ attribute: false })
     selected?: boolean;
+
+    @property({ attribute: false })
+    auditType?: AuditType;
 
     @state()
     private _canScrollRight = false;
@@ -290,6 +294,11 @@ export class VaultItemListItem extends LitElement {
                 ${mixins.ellipsis()};
             }
 
+            .item-field[data-flagged] {
+                color: var(--color-negative);
+                --color-highlight: var(--color-negative);
+            }
+
             .item-field-value > * {
                 vertical-align: middle;
             }
@@ -339,13 +348,13 @@ export class VaultItemListItem extends LitElement {
         const { item, vault, warning } = this;
         const tags: Array<TagInfo & { icon: string; class: string }> = [];
 
-        // const name = vault.getLabel();
+        const expiredAt = this.auditType === AuditType.ExpiredItem ? item.expiresAt : undefined;
 
         if (warning) {
             tags.push({ icon: "error", class: "warning", name: "" });
         }
 
-        if (item.tags.length) {
+        if (!expiredAt && item.tags.length) {
             tags.push({
                 icon: "tag",
                 class: "item-tag",
@@ -395,6 +404,12 @@ export class VaultItemListItem extends LitElement {
                     <div class="ellipsis semibold" ?disabled=${!item.name}>${item.name || $l("New Item")}</div>
                 </div>
 
+                ${expiredAt
+                    ? html`<div class="tiny tag item-tag warning ellipsis" style="align-self: start">
+                          <pl-icon icon="expired" class="inline"></pl-icon>
+                          <strong>${until(formatDateFromNow(expiredAt))}.</strong>
+                      </div>`
+                    : nothing}
                 ${tags.map(
                     (tag) => html`
                         <div
@@ -435,6 +450,10 @@ export class VaultItemListItem extends LitElement {
                         return html`
                             <div
                                 class="item-field hover click"
+                                ?data-flagged=${this.auditType &&
+                                item.auditResults.some(
+                                    (result) => result.type === this.auditType && result.fieldIndex === i
+                                )}
                                 @click=${(e: MouseEvent) => this._copyField({ vault, item }, i, e)}
                                 draggable="true"
                                 @dragstart=${(e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
@@ -561,8 +580,8 @@ export function vaultItemRow(
     {
         selected = false,
         multiSelected,
-        disableFieldActions = false,
-    }: { selected?: boolean; multiSelected?: boolean; disableFieldActions?: boolean } = {}
+        auditType,
+    }: { selected?: boolean; multiSelected?: boolean; auditType?: AuditType } = {}
 ) {
     return html`
         <div
@@ -577,7 +596,8 @@ export function vaultItemRow(
                 .item=${item}
                 .vault=${vault}
                 .warning=${warning}
-                ?inert=${disableFieldActions}
+                .auditType=${auditType}
+                ?inert=${!!auditType}
                 .selected=${multiSelected}
                 class="stretch collapse"
             >

@@ -22,6 +22,20 @@ export class Audit extends StateMixin(Routing(View)) {
     private _split = new PaneSplit(this, "reportListWidthPercent");
     @state() private _category?: string;
 
+    private _defaultCategory?: AuditType;
+
+    updated(changes: Map<string, any>) {
+        super.updated(changes);
+        if (
+            this.active &&
+            this.router.path === "report" &&
+            this._defaultCategory &&
+            window.matchMedia("(min-width: 801px)").matches
+        ) {
+            this.redirect("report/" + this._defaultCategory);
+        }
+    }
+
     handleRoute([category]: string[]) {
         this._category = category;
     }
@@ -86,7 +100,9 @@ export class Audit extends StateMixin(Routing(View)) {
                       matches: items.filter(({ item }) => item.auditResults.some((result) => result.type === type)),
                   }));
         const chosen = categories.find(({ type }) => type === this._category);
-        const current = chosen ?? categories.find(({ matches }) => matches.length) ?? categories[0];
+        // Weak passwords comes first unless the user disabled that check.
+        this._defaultCategory = categories[0]?.type;
+        const current = chosen ?? categories[0];
         const tabs: { id: string | null; name: string; icon: string }[] = [
             { id: null, name: $l("All"), icon: "vaults" },
         ];
@@ -145,7 +161,7 @@ export class Audit extends StateMixin(Routing(View)) {
                         ${categories.map(
                             ({ type, matches }) => html` <div
                                 class="menu-item horizontally-margined"
-                                aria-selected=${type === current.type}
+                                aria-selected=${type === chosen?.type}
                                 @click=${() => this.go("report/" + type)}
                             >
                                 <pl-icon icon=${iconForAudit(type)}></pl-icon>
@@ -190,7 +206,7 @@ export class Audit extends StateMixin(Routing(View)) {
                                                         () =>
                                                             this.go("items/" + entry.item.id, { report: current.type }),
                                                         {
-                                                            disableFieldActions: true,
+                                                            auditType: current.type,
                                                         }
                                                     )
                                                 )}
