@@ -1,3 +1,5 @@
+import "./drawer";
+import "./search-input";
 import { VaultItem, Field, Tag, TagInfo, AuditType, FieldType } from "@padloc/core/src/item";
 import { Vault, VaultID } from "@padloc/core/src/vault";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -575,6 +577,7 @@ export class ItemsList extends StateMixin(LitElement) {
         this._filterShowing = true;
         await this.updateComplete;
         setTimeout(() => {
+            if (!this._filterShowing) return;
             if (val && val !== this._filterInput.value) {
                 this._filterInput.value = val;
                 this._updateItems();
@@ -817,16 +820,13 @@ export class ItemsList extends StateMixin(LitElement) {
             : vault
             ? { title: vault.name, superTitle: org ? org.name : "", icon: "vaults" }
             : tag
-            ? { title: tag, superTitle: "", icon: "tags" }
+            ? { title: tag, superTitle: "", icon: "tag" }
             : audit
             ? { title: titleTextForAudit(audit), superTitle: "", icon: iconForAudit(audit) }
             : { title: $l("All Vaults"), superTitle: "", icon: "vaults" };
 
         return html`
-            <header
-                class="padded spacing horizontal center-aligning layout"
-                ?hidden=${this.multiSelect || this._filterShowing}
-            >
+            <header class="padded spacing horizontal center-aligning layout" ?hidden=${this.multiSelect}>
                 <pl-button
                     class="transparent skinny stretch menu-button header-title"
                     @click=${() =>
@@ -860,31 +860,15 @@ export class ItemsList extends StateMixin(LitElement) {
                         <pl-icon icon="add"></pl-icon>
                     </pl-button>
 
-                    <pl-button class="transparent" @click=${() => this.search()} ?hidden=${this._filterShowing}>
+                    <pl-button
+                        class="transparent"
+                        .label=${$l("Search...")}
+                        ?toggled=${this._filterShowing}
+                        @click=${() => (this._filterShowing ? this.cancelSearch() : this.search())}
+                    >
                         <pl-icon icon="search"></pl-icon>
                     </pl-button>
                 </div>
-            </header>
-
-            <header
-                class="padded horizontal center-aligning layout"
-                ?hidden=${this.multiSelect || !this._filterShowing}
-            >
-                <pl-input
-                    class="slim stretch transparent"
-                    .placeholder=${$l("Type To Search")}
-                    id="filterInput"
-                    select-on-focus
-                    @input=${this._updateItems}
-                    @escape=${this.cancelSearch}
-                    @change=${this._updateFilterParam}
-                >
-                    <pl-icon slot="before" class="left-margined left-padded subtle small" icon="search"></pl-icon>
-
-                    <pl-button slot="after" class="transparent" @mousedown=${() => this.cancelSearch()}>
-                        <pl-icon icon="cancel"></pl-icon>
-                    </pl-button>
-                </pl-input>
             </header>
 
             <header class="horizontal padded center-aligning layout" ?hidden=${!this.multiSelect}>
@@ -911,6 +895,19 @@ export class ItemsList extends StateMixin(LitElement) {
                     <pl-icon icon="delete"></pl-icon>
                 </pl-button>
             </header>
+            <pl-drawer ?collapsed=${!this._filterShowing} ?inert=${!this._filterShowing}>
+                <div class="horizontally-padded bottom-padded">
+                    <pl-search-input
+                        id="filterInput"
+                        cancellable
+                        select-on-focus
+                        .placeholder=${$l("Type To Search")}
+                        @input=${this._updateItems}
+                        @cancel=${this.cancelSearch}
+                        @change=${this._updateFilterParam}
+                    ></pl-search-input>
+                </div>
+            </pl-drawer>
 
             <main>
                 <pl-virtual-list

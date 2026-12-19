@@ -4,7 +4,7 @@ import { getCryptoProvider as getProvider } from "./platform";
 import { SharedContainer } from "./container";
 import { Err, ErrorCode } from "./error";
 import { Storable } from "./storage";
-import { Vault, VaultID } from "./vault";
+import { VaultID } from "./vault";
 import { Account, AccountID, UnlockedAccount } from "./account";
 import { Invite, InviteID } from "./invite";
 
@@ -391,7 +391,7 @@ export class Org extends SharedContainer implements Storable {
     }
 
     /** Get all membes that have acess to a given `vault`, either directly or through a [[Group]] */
-    getAccessors(vault: Vault): ActiveOrgMember[] {
+    getAccessors(vault: { id: VaultID }): ActiveOrgMember[] {
         const results = new Set<ActiveOrgMember>(this.getMembersForVault(vault));
 
         for (const group of this.getGroupsForVault(vault)) {

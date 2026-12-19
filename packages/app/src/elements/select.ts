@@ -1,4 +1,5 @@
 import "./icon";
+import { styleMap } from "lit/directives/style-map.js";
 import { css, html, LitElement, nothing, TemplateResult } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { shared } from "../styles";
@@ -12,6 +13,7 @@ export class Select<T = any> extends LitElement {
         label?: string | TemplateResult | (() => string | TemplateResult);
         content?: TemplateResult;
         disabled?: boolean;
+        color?: string;
     }[] = [];
 
     @state()
@@ -59,6 +61,7 @@ export class Select<T = any> extends LitElement {
                 box-sizing: border-box;
                 cursor: pointer;
                 padding: var(--vertical-padding) var(--padding);
+                padding-left: var(--select-padding-left, var(--padding));
                 padding-right: calc(var(--padding) + 1.5em);
                 background: var(--button-background);
                 color: var(--button-color);
@@ -76,7 +79,7 @@ export class Select<T = any> extends LitElement {
             @media (hover: hover) {
                 select:enabled:hover,
                 select:enabled:hover + .fallback {
-                    color: var(--accent);
+                    color: var(--select-hover-color, var(--accent));
                 }
             }
 
@@ -84,6 +87,10 @@ export class Select<T = any> extends LitElement {
             select:focus-visible + .fallback {
                 outline: var(--border-width) solid var(--input-focused-border-color);
                 outline-offset: 0.1em;
+            }
+
+            select:disabled:not(.overlay) {
+                opacity: var(--select-disabled-opacity, 0.5);
             }
 
             select:disabled {
@@ -130,11 +137,12 @@ export class Select<T = any> extends LitElement {
             option {
                 border-radius: var(--border-radius);
                 font-weight: 400;
+                color: var(--option-color, inherit);
             }
 
             option:enabled:is(:hover, :focus-visible) {
-                background: color-mix(in srgb, var(--accent) 9%, transparent);
-                color: var(--accent);
+                background: color-mix(in srgb, var(--option-color, var(--accent)) 9%, transparent);
+                color: var(--option-color, var(--accent));
             }
 
             option:checked {
@@ -142,6 +150,12 @@ export class Select<T = any> extends LitElement {
                 background: var(--menu-item-selected-background);
                 color: var(--menu-item-selected-color);
                 font-weight: 600;
+            }
+
+            option.colored:checked {
+                color: var(--option-color);
+                background: color-mix(in srgb, currentColor 12%, transparent);
+                box-shadow: inset 0 0 0 var(--border-width) color-mix(in srgb, currentColor 30%, transparent);
             }
 
             option:disabled {
@@ -219,9 +233,13 @@ export class Select<T = any> extends LitElement {
                 >
                     ${rich ? html`<button type="button"><selectedcontent></selectedcontent></button>` : nothing}
                     ${options.map(
-                        ({ label, content, disabled, value }) =>
+                        ({ label, content, disabled, value, color }) =>
                             html`
-                                <option class="popover-padded" ?disabled=${disabled}>
+                                <option
+                                    class="popover-padded ${color ? "colored" : ""}"
+                                    style=${styleMap({ "--option-color": color })}
+                                    ?disabled=${disabled}
+                                >
                                     ${rich && content
                                         ? content
                                         : typeof label === "function"

@@ -1,3 +1,4 @@
+import { stringToBase64 } from "@padloc/core/src/encoding";
 import { until } from "lit/directives/until.js";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { formatDateFromNow } from "../lib/util";
@@ -132,7 +133,7 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
                 title: "Member Added",
                 type: "success",
             });
-            this.go(`orgs/${this.orgId}/members/${member.id}`);
+            this.go(`orgs/${this.orgId}/members/${stringToBase64(member.email)}`);
         } catch (e) {
             this._confirmButton && this._confirmButton.fail();
             alert(e.message, { type: "warning" });

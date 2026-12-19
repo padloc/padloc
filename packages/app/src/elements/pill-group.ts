@@ -48,6 +48,20 @@ export const pillStyles = css`
     }
 `;
 
+export const orgTabStyles = [
+    pillStyles,
+    css`
+        .pill-group {
+            width: 100%;
+        }
+        .pill-group.horizontal.layout > button {
+            flex: 1 0 auto;
+            justify-content: center;
+            padding-inline: 0.65em;
+        }
+    `,
+];
+
 function onKeydown(event: KeyboardEvent) {
     const tabs = Array.from((event.currentTarget as HTMLElement).querySelectorAll("button"));
     const index = tabs.indexOf(event.target as HTMLButtonElement);

@@ -8,7 +8,7 @@ import { shared } from "../styles";
 import { Button } from "./button";
 import "./list";
 import "./icon";
-import "./org-nav";
+
 import { customElement, property, query } from "lit/decorators.js";
 import { html, LitElement } from "lit";
 import "./drawer";
@@ -23,6 +23,8 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
     @property()
     orgId: string = "";
+
+    @property() backPath: string;
 
     @query("#rotateKeysButton")
     private _rotateKeysButton: Button;
@@ -182,9 +184,13 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
         return html`
             <div class="fullbleed vertical layout background">
                 <header class="padded center-aligning horizontal layout">
-                    <pl-org-nav></pl-org-nav>
-
-                    <div class="stretch"></div>
+                    <pl-button class="transparent back-button" @click=${() => this.go(this.backPath)}>
+                        <pl-icon icon="backward"></pl-icon>
+                    </pl-button>
+                    <div class="header-title half-margined stretch horizontal spacing center-aligning layout">
+                        <pl-icon icon="settings"></pl-icon>
+                        <div class="ellipsis">${$l("Settings")}</div>
+                    </div>
                 </header>
 
                 <pl-scroller class="stretch">
@@ -195,29 +201,21 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                             <section class="margined">
                                 <h2 class="padded uppercase semibold section-title">${$l("Security")}</h2>
 
-                                <div class="box">
-                                    <div class="half-padded list-item">
-                                        <pl-button id="rotateKeysButton" @click=${this._rotateKeys}>
-                                            ${$l("Rotate Cryptographic Keys")}
-                                        </pl-button>
-                                    </div>
-                                </div>
+                                <pl-button id="rotateKeysButton" @click=${this._rotateKeys}>
+                                    ${$l("Rotate Cryptographic Keys")}
+                                </pl-button>
                             </section>
 
                             <section class="margined">
                                 <h2 class="padded uppercase semibold section-title">${$l("More")}</h2>
 
-                                <div class="box">
-                                    <div class="half-padded list-item">
-                                        <pl-button @click=${this._changeName}>
-                                            ${$l("Change Organization Name")}
-                                        </pl-button>
-                                    </div>
-                                    <div class="half-padded list-item">
-                                        <pl-button class="negative" @click=${this._deleteOrg}>
-                                            ${$l("Delete Organization")}
-                                        </pl-button>
-                                    </div>
+                                <div class="vertical spacing layout">
+                                    <pl-button @click=${this._changeName}>
+                                        ${$l("Change Organization Name")}
+                                    </pl-button>
+                                    <pl-button class="negative" @click=${this._deleteOrg}>
+                                        ${$l("Delete Organization")}
+                                    </pl-button>
                                 </div>
                             </section>
                         </div>

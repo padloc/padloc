@@ -469,7 +469,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     aria-haspopup=${showPicker ? "menu" : "false"}
                     @click=${() => {
                         this._menuOpen = false;
-                        if (orgs.length === 1) navigate(`orgs/${orgs[0].id}/dashboard`);
+                        if (orgs.length === 1) navigate(`orgs/${orgs[0].id}/members`);
                     }}
                 >
                     <pl-icon icon="org"></pl-icon>
@@ -480,7 +480,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                               ${orgs.map(
                                   (org) => html` <div
                                       class="popover-padded list-item center-aligning spacing horizontal layout hover click"
-                                      @click=${() => navigate(`orgs/${org.id}/dashboard`)}
+                                      @click=${() => navigate(`orgs/${org.id}/members`)}
                                   >
                                       <pl-icon icon="org"></pl-icon><span class="ellipsis">${org.name}</span>
                                   </div>`

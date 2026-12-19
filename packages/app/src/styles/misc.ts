@@ -68,6 +68,10 @@ export const misc = css`
         background: transparent;
     }
 
+    .org-owner {
+        color: var(--org-owner-color);
+    }
+
     .tag.warning {
         color: var(--color-negative);
     }

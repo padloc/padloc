@@ -5,6 +5,9 @@ body {
     --aqua: url("./aqua.webp");
     --violet: url("./violet.webp");
     --accent: #af431d;
+    --access-read-color: #227342;
+    --org-owner-color: var(--access-write-color);
+    --access-write-color: #7041ac;
     --peach: #ffefe6;
     --tab-list-background: #f6f6f5;
     --tab-color: #535862;
@@ -119,13 +122,13 @@ body {
     --button-font-weight: 400;
     --button-focus-outline-color: var(--color-highlight);
 
-    --button-toggled-background: var(--action);
-    --button-toggled-color: var(--action-text);
-    --button-toggled-border-color: transparent;
+    --button-toggled-background: var(--button-primary-background);
+    --button-toggled-color: var(--button-primary-color);
+    --button-toggled-border-color: var(--button-primary-border-color);
     --button-toggled-border-style: solid;
     --button-toggled-border-width: 1px;
     --button-toggled-weight: 400;
-    --button-toggled-focus-outline-color: var(--color-white);
+    --button-toggled-focus-outline-color: currentColor;
 
     --button-primary-background: rgba(32, 153, 140, 0.16);
     --button-primary-color: var(--color-highlight);
@@ -143,9 +146,6 @@ body {
     --button-ghost-font-weight: 400;
     --button-ghost-focus-outline-color: var(--color-highlight);
 
-    --button-ghost-toggled-background: var(--button-ghost-background);
-    --button-ghost-toggled-color: var(--color-highlight);
-    --button-ghost-toggled-border-color: var(--color-highlight-light);
     --button-ghost-toggled-border-style: solid;
     --button-ghost-toggled-border-width: 1px;
     --button-ghost-toggled-font-weight: 600;
@@ -291,6 +291,9 @@ body {
 body.theme-dark {
     --violet-boost: 0.48;
     --accent: #ffa37a;
+    --access-read-color: #87dda2;
+    --org-owner-color: var(--access-write-color);
+    --access-write-color: #c5a1ff;
     --peach: #462f27;
     --tab-list-background: #262c36;
     --tab-color: #cbd2de;

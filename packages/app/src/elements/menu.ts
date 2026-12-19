@@ -20,15 +20,6 @@ import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import "./icon";
 import { fontWeightWithIcon } from "../styles/mixins";
 
-const orgPages = [
-    { path: "dashboard", label: $l("Dashboard"), icon: "dashboard" },
-    { path: "members", label: $l("Members"), icon: "members" },
-    { path: "groups", label: $l("Groups"), icon: "group" },
-    { path: "vaults", label: $l("Vaults"), icon: "vaults" },
-    { path: "settings", label: $l("Settings"), icon: "settings" },
-    { path: "invites", label: $l("Invites"), icon: "mail" },
-];
-
 @customElement("pl-menu")
 export class Menu extends Routing(StateMixin(LitElement)) {
     readonly routePattern = /^([^\/]+)(?:\/([^\/]+)\/([^\/]+))?/;
@@ -68,9 +59,8 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 }
                 break;
             case "orgs":
-                this._expanded.clear();
-                this._expanded.add(`org_${id}_manage`);
-                this.selected = `orgs/${id}/${subPage}`;
+                this._expanded.add(`org_${id}_vaults`);
+                this.selected = `orgs/${id}`;
                 break;
             case "invite":
                 this.selected = `invite/${id}/${subPage}`;
@@ -234,12 +224,11 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 }
 
                 .brand,
-                .section-header,
                 .menu-item > .stretch {
                     transition: opacity 0.2s ease;
                 }
 
-                :host(:not([expanded], .hovering)) :is(.brand, .section-header, .menu-item > .stretch) {
+                :host(:not([expanded], .hovering)) :is(.brand, .menu-item > .stretch) {
                     opacity: 0;
                     pointer-events: none;
                 }
@@ -290,10 +279,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 width: 20px;
                 height: 20px;
                 margin: 5px;
-            }
-
-            .section-header {
-                margin: 0.5em 1.5em;
             }
 
             .errors-button {
@@ -357,8 +342,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
             <pl-scroller class="stretch">
                 <pl-list itemSelector=".menu-item">
-                    <div class="small subtle section-header">${$l("Vaults & Items")}</div>
-
                     ${currentHost
                         ? html`
                               <div
@@ -451,7 +434,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                         : ""}
                     ${app.orgs.map((org) => {
                         const vaults = app.vaults.filter((v) => v.org && v.org.id === org.id);
-                        const isAdmin = org.isAdmin(app.account!);
+                        const isAdmin = org.isAdmin(account!);
 
                         return html`
                             <div>
@@ -460,11 +443,11 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                                     @click=${() => this._toggleExpanded(`org_${org.id}_vaults`)}
                                     aria-expanded=${this._expanded.has(`org_${org.id}_vaults`)}
                                 >
-                                    <pl-icon icon="vaults"></pl-icon>
+                                    <pl-icon icon="org"></pl-icon>
                                     <div class="stretch ellipsis">${org.name}</div>
                                     <pl-button
                                         class="small transparent round slim negatively-margined menu-shortcut"
-                                        @click=${(e: Event) => this._goTo(`orgs/${org.id}`, undefined, e)}
+                                        @click=${(e: Event) => this._goTo(`orgs/${org.id}/members`, undefined, e)}
                                         ?hidden=${!isAdmin}
                                     >
                                         <pl-icon icon="settings"></pl-icon>
@@ -500,19 +483,35 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                                         })}
 
                                         <div
-                                            class="menu-item subtle"
-                                            @click=${() => this._goTo(`orgs/${org.id}/vaults/new`)}
+                                            class="menu-item"
+                                            aria-selected=${this.selected === `orgs/${org.id}`}
+                                            @click=${() => this._goTo(`orgs/${org.id}/members`)}
                                             ?hidden=${!isAdmin}
                                         >
-                                            <pl-icon icon="add"></pl-icon>
-
-                                            <div class="stretch">${$l("New Vault")}</div>
+                                            <pl-icon icon="settings"></pl-icon>
+                                            <div class="stretch">${$l("Manage")}</div>
+                                            ${app.getOrgProvisioning(org).status !== ProvisioningStatus.Active
+                                                ? html`<pl-icon
+                                                      icon="warning"
+                                                      class="small negative highlighted"
+                                                  ></pl-icon>`
+                                                : ""}
                                         </div>
                                     </pl-list>
                                 </pl-drawer>
                             </div>
                         `;
                     })}
+                    <div
+                        class="menu-item subtle create-org"
+                        ?hidden=${app.getAccountFeatures().createOrg.hidden}
+                        @click=${() =>
+                            this.dispatchEvent(new CustomEvent("create-org", { bubbles: true, composed: true }))}
+                    >
+                        <pl-icon icon="add"></pl-icon>
+
+                        <div class="stretch">${$l("New Organization")}</div>
+                    </div>
 
                     <div>
                         <div
@@ -559,81 +558,8 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                         </pl-drawer>
                     </div>
 
-                    <div class="small subtle section-header">${$l("Orgs & Teams")}</div>
-
-                    <pl-list>
-                        ${app.orgs
-                            .filter((org) => org.isAdmin(account!))
-                            .map(
-                                (org) => html`
-                                    <div>
-                                        <div
-                                            class="menu-item"
-                                            @click=${() => this._toggleExpanded(`org_${org.id}_manage`)}
-                                            aria-expanded=${this._expanded.has(`org_${org.id}_manage`)}
-                                        >
-                                            <pl-icon icon="org"></pl-icon>
-                                            <div class="stretch ellipsis">${org.name}</div>
-                                            ${app.getOrgProvisioning(org).status !== ProvisioningStatus.Active
-                                                ? html`
-                                                      <pl-icon
-                                                          icon="warning"
-                                                          class="small negative highlighted"
-                                                      ></pl-icon>
-                                                  `
-                                                : ""}
-                                            <pl-icon icon="chevron-down" class="small subtle dropdown-icon"></pl-icon>
-                                        </div>
-
-                                        <pl-drawer .collapsed=${!this._expanded.has(`org_${org.id}_manage`)}>
-                                            <pl-list class="sub-list">
-                                                ${orgPages.map(
-                                                    ({ label, icon, path }) => html` <div
-                                                        class="menu-item"
-                                                        aria-selected=${this.selected === `orgs/${org.id}/${path}`}
-                                                        @click=${() => this._goTo(`orgs/${org.id}/${path}`)}
-                                                        ?hidden=${(["settings", "invites"].includes(path) &&
-                                                            !org.isOwner(account!)) ||
-                                                        (path === "groups" &&
-                                                            !org.groups.length &&
-                                                            app.getOrgFeatures(org).addGroup.hidden)}
-                                                    >
-                                                        <pl-icon icon="${icon}"></pl-icon>
-
-                                                        <div class="stretch ellipsis">${label}</div>
-
-                                                        ${app.getOrgProvisioning(org).status !==
-                                                            ProvisioningStatus.Active && path === "dashboard"
-                                                            ? html`
-                                                                  <pl-icon
-                                                                      icon="warning"
-                                                                      class="small negative highlighted"
-                                                                  ></pl-icon>
-                                                              `
-                                                            : ""}
-                                                    </div>`
-                                                )}
-                                            </pl-list>
-                                        </pl-drawer>
-                                    </div>
-                                `
-                            )}
-
-                        <div
-                            class="menu-item subtle create-org"
-                            ?hidden=${app.getAccountFeatures().createOrg.hidden}
-                            @click=${() =>
-                                this.dispatchEvent(new CustomEvent("create-org", { bubbles: true, composed: true }))}
-                        >
-                            <pl-icon icon="add"></pl-icon>
-
-                            <div class="stretch">${$l("New Organization")}</div>
-                        </div>
-                    </pl-list>
-
                     ${app.authInfo?.invites.length
                         ? html`
-                              <div class="small subtle section-header">${$l("Invites")}</div>
                               ${app.authInfo.invites.map(
                                   (invite) => html`
                                       <div
@@ -651,8 +577,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                               )}
                           `
                         : ""}
-
-                    <div class="small subtle section-header">${$l("More")}</div>
 
                     <div
                         class="menu-item"

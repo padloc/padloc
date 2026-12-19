@@ -287,6 +287,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             .favorite-button {
                 --button-color: var(--color-shade-5);
                 --button-toggled-background: transparent;
+                --button-toggled-border-color: transparent;
                 --button-toggled-color: var(--color-favorite);
                 --button-toggled-weight: var(--font-weight-bold);
             }
