@@ -318,7 +318,7 @@ export class Popover extends LitElement {
                 border-radius: var(--border-radius);
             }
 
-            ${mixins.frostedOverlay(":host")}
+            ${mixins.overlay(":host")}
 
             :host(:not(.showing)) {
                 pointer-events: none;

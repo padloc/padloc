@@ -85,14 +85,13 @@ export class Dialog<I, R> extends LitElement {
             .outer {
                 padding: 0.5em;
                 box-sizing: border-box;
-                transition: transform 400ms cubic-bezier(0.08, 0.85, 0.3, 1.15) 0s,
-                    opacity 200ms cubic-bezier(0.6, 0, 0.2, 1) 0s;
+                transition: transform 400ms cubic-bezier(0.6, 0, 0.2, 1), opacity 400ms cubic-bezier(0.6, 0, 0.2, 1);
             }
 
             .scrim {
                 background: var(--dialog-backdrop, transparent);
-                -webkit-backdrop-filter: blur(5px);
-                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
                 opacity: 0;
                 transition: opacity 400ms cubic-bezier(0.6, 0, 0.2, 1);
                 ${mixins.fullbleed()};
@@ -103,7 +102,7 @@ export class Dialog<I, R> extends LitElement {
                 opacity: 1;
             }
 
-            ${mixins.frostedOverlay(".inner")}
+            ${mixins.overlay(".inner")}
 
             .inner {
                 position: relative;
@@ -113,7 +112,6 @@ export class Dialog<I, R> extends LitElement {
                 box-sizing: border-box;
                 max-width: var(--pl-dialog-max-width, 400px);
                 z-index: 1;
-                border-color: var(--button-primary-border-color, var(--border-color));
                 border-radius: var(--border-radius-large);
                 display: flex;
                 flex-direction: column;
@@ -121,8 +119,8 @@ export class Dialog<I, R> extends LitElement {
 
             :host(:not([open])) .outer {
                 opacity: 0;
-                transform: scale(0.8);
-                transition: transform 200ms cubic-bezier(0.6, 0, 0.2, 1), opacity 200ms cubic-bezier(0.6, 0, 0.2, 1);
+                /* Mirror the app frame's retreat as the dialog settles into its place. */
+                transform: perspective(1000px) translateZ(150px) rotateX(-5deg);
             }
 
             .loading-scrim {

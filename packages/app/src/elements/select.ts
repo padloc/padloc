@@ -3,7 +3,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { css, html, LitElement, nothing, TemplateResult } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { shared } from "../styles";
-import { fontWeightWithIcon, frostedOverlay } from "../styles/mixins";
+import { fontWeightWithIcon, overlay } from "../styles/mixins";
 
 @customElement("pl-select")
 export class Select<T = any> extends LitElement {
@@ -113,7 +113,7 @@ export class Select<T = any> extends LitElement {
                 appearance: base-select;
             }
 
-            ${frostedOverlay("select::picker(select)")}
+            ${overlay("select::picker(select)")}
 
             select::picker(select) {
                 padding: var(--spacing);

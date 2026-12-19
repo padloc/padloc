@@ -2,7 +2,7 @@ import { Tag } from "@padloc/core/src/item";
 import { $l } from "@padloc/locale/src/translate";
 import { css, customElement, html, LitElement, property, query } from "lit-element";
 import { app, router } from "../globals";
-import { frostedOverlay } from "../styles/mixins";
+import { overlay } from "../styles/mixins";
 import { shared } from "../styles";
 
 @customElement("pl-tags-input")
@@ -106,7 +106,7 @@ export class TagsInput extends LitElement {
                 opacity: 0.5;
             }
 
-            ${frostedOverlay(".popover-menu")}
+            ${overlay(".popover-menu")}
 
             .results {
                 position: absolute;

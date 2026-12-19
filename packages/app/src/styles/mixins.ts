@@ -13,11 +13,15 @@ export const glassLayer = () => css`
     backdrop-filter: blur(18px);
 `;
 
-export const frostedOverlay = (selector: ":host" | ".inner" | ".popover-menu" | "select::picker(select)") => css`
+export const overlay = (selector: ":host" | ".inner" | ".popover-menu" | "select::picker(select)") => css`
     ${unsafeCSS(selector)} {
         background: var(--color-background);
         border: 1px solid var(--border-color);
     }
+`;
+
+export const frostedOverlay = (selector: ".inner") => css`
+    ${overlay(selector)}
 
     @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
         ${unsafeCSS(selector)} {
