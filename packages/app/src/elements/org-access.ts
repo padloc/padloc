@@ -6,6 +6,7 @@ import type { Input } from "./input";
 import { Org, Group } from "@padloc/core/src/org";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { css, html, nothing, TemplateResult } from "lit";
+import { ref } from "lit/directives/ref.js";
 import { repeat } from "lit/directives/repeat.js";
 import { pillGroup } from "./pill-group";
 import { Select } from "./select";
@@ -185,21 +186,19 @@ export function groupDetails(group: Group, vaultNames: Map<string, string>, { sh
                               .members.length}</span
                       >`
                     : nothing}
-                ${vaults.length
-                    ? vaults.map(
-                          ({ id, readonly }) => html`
-                              <span data-access=${readonly ? "read" : "write"}>
-                                  <pl-icon
-                                      class="inline"
-                                      role="img"
-                                      aria-label=${readonly ? $l("Read") : $l("Write")}
-                                      icon=${readonly ? "show" : "edit"}
-                                  ></pl-icon>
-                                  ${vaultNames.get(id)}
-                              </span>
-                          `
-                      )
-                    : $l("No vaults")}
+                ${vaults.map(
+                    ({ id, readonly }) => html`
+                        <span data-access=${readonly ? "read" : "write"}>
+                            <pl-icon
+                                class="inline"
+                                role="img"
+                                aria-label=${readonly ? $l("Read") : $l("Write")}
+                                icon=${readonly ? "show" : "edit"}
+                            ></pl-icon>
+                            ${vaultNames.get(id)}
+                        </span>
+                    `
+                )}
             </span>
         </span>`;
 }
@@ -214,8 +213,9 @@ export interface AccessRow {
     groups?: (Grant & { name: string })[];
     change: (grant: Grant | null) => void;
 }
+const rank: Record<Access, number> = { write: 0, read: 1, none: 2 };
+
 export function sortedAccessRows(items: AccessRow[]) {
-    const rank: Record<Access, number> = { write: 0, read: 1, none: 2 };
     return items
         .map((item) => {
             const { direct, groups = [] } = item;
@@ -248,16 +248,17 @@ export function renderAccessRow(row: ReturnType<typeof sortedAccessRows>[number]
             color: "var(--access-read-color)",
             label: $l("Read"),
             icon: "show",
-            disabled: minimum === "write",
         },
         {
             value: "none",
             color: "var(--tab-color)",
             label: $l("No access"),
             icon: "hide",
-            disabled: minimum !== "none",
         },
-    ].map(({ icon, ...option }) => ({ ...option, content: optionRow(icon, option.label) }));
+    ] as const;
+    const allowedOptions = options
+        .filter(({ value }) => rank[value] <= rank[minimum])
+        .map(({ icon, ...option }) => ({ ...option, content: optionRow(icon, option.label) }));
     return html`<div class="padded list-item">
         <div class="horizontal layout spacing center-aligning">
             ${details}
@@ -267,7 +268,7 @@ export function renderAccessRow(row: ReturnType<typeof sortedAccessRows>[number]
                     data-access=${access}
                     .accessibleLabel=${label}
                     ?disabled=${minimum === "write"}
-                    .options=${options}
+                    .options=${allowedOptions}
                     .value=${access}
                     @change=${(event: Event) => {
                         const value = (event.currentTarget as Select<Access>).value;
@@ -323,6 +324,27 @@ export function vaultAccess(
     );
 }
 
+export function memberHeading(onVisibilityChange: (visible: boolean) => void) {
+    const observer = new IntersectionObserver(([entry]) => onVisibilityChange(entry.isIntersecting));
+    let current: Element | undefined;
+    const observe = (heading?: Element) => {
+        // The virtual list also renders a temporary measurement row outside its cells.
+        queueMicrotask(() => {
+            if (heading?.isConnected && heading.closest(".cell")) {
+                current = heading;
+                observer.observe(heading);
+            } else if (current && !current.isConnected) {
+                observer.disconnect();
+                current = undefined;
+                onVisibilityChange(false);
+            }
+        });
+    };
+    return () => html`<h2 ${ref(observe)} class="padded uppercase semibold section-title">
+        <pl-icon icon="add" class="inline" aria-hidden="true"></pl-icon> ${$l("Add members")}
+    </h2>`;
+}
+
 export function memberToolbar(
     count: number,
     searching: boolean,
@@ -330,6 +352,7 @@ export function memberToolbar(
     toggle: () => void,
     filter: (value: string) => void,
     canAdd: boolean,
+    headingVisible: boolean,
     jump: () => void
 ) {
     return html`
@@ -346,7 +369,13 @@ export function memberToolbar(
             >
                 <pl-icon icon="search"></pl-icon>
             </pl-button>
-            <pl-button class="transparent" .label=${$l("Add members")} ?disabled=${!canAdd} @click=${jump}>
+            <pl-button
+                class="transparent"
+                .label=${$l("Add members")}
+                ?hidden=${headingVisible}
+                ?disabled=${!canAdd}
+                @click=${jump}
+            >
                 <pl-icon icon="add"></pl-icon>
             </pl-button>
         </div>

@@ -17,7 +17,7 @@ import "./popover";
 import "./list";
 import { Input } from "./input";
 import { orgTabStyles } from "./pill-group";
-import { accessStyles, accessTabs, memberToolbar, membershipRow, vaultAccess } from "./org-access";
+import { accessStyles, accessTabs, memberHeading, memberToolbar, membershipRow, vaultAccess } from "./org-access";
 import { css, html, LitElement } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { AccountID } from "@padloc/core/src/account";
@@ -126,6 +126,11 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         }
     }
 
+    @state()
+    private _headingVisible = false;
+
+    private _memberHeading = memberHeading((visible) => (this._headingVisible = visible));
+
     private _renderMembers() {
         const org = this._org!;
         const query = this._search.trim().toLowerCase();
@@ -139,11 +144,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         const rows = available.length ? [...joined, "heading" as const, ...available] : joined;
         const renderRow = (member: OrgMember | "heading", index: number) => {
             if (member === "heading")
-                return html`<div class="member-row horizontally-padded">
-                    <h2 class="padded uppercase semibold section-title">
-                        <pl-icon icon="add" class="inline" aria-hidden="true"></pl-icon> ${$l("Add members")}
-                    </h2>
-                </div>`;
+                return html`<div class="member-row horizontally-padded">${this._memberHeading()}</div>`;
             const { email, accountId } = member;
             const active = selected.has(email);
             const details = html`<pl-member-item
@@ -175,6 +176,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                 this._toggleSearch,
                 (value) => (this._search = value),
                 !!available.length,
+                this._headingVisible,
                 () =>
                     this.shadowRoot
                         ?.querySelector<VirtualList<OrgMember | "heading">>("pl-virtual-list")

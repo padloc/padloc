@@ -372,6 +372,10 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
     static styles = [
         shared,
         css`
+            .location {
+                color: var(--access-write-color);
+            }
+
             .security-entry {
                 display: grid;
                 grid-template-columns: auto minmax(0, 1fr);
@@ -379,8 +383,17 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 align-items: center;
             }
 
-            .security-entry > .tags {
+            .security-entry > .metadata {
                 grid-column: 2;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5em 1em;
+            }
+
+            @media (max-width: 800px), (hover: none) {
+                .list-item > pl-button.reveal-on-parent-hover:not(:focus-within) {
+                    opacity: 1;
+                }
             }
 
             .wrapper > :is(.box, .device-list):not(:last-child) {
@@ -411,14 +424,13 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                             : "usb"}"
                                     ></pl-icon>
                                     <div class="ellipsis">${a.description}</div>
-                                    <div class="tiny wrapping tags top-margined">
+                                    <div class="tiny semibold metadata top-margined">
                                         ${a.status === AuthenticatorStatus.Registering
-                                            ? html`<div class="tag warning">${$l("not activated")}</div>`
+                                            ? html`<div class="warning">${$l("not activated")}</div>`
                                             : a.status === AuthenticatorStatus.Revoked
-                                            ? html`<div class="tag warning">${$l("revoked")}</div>`
+                                            ? html`<div class="warning">${$l("revoked")}</div>`
                                             : html`
                                                   <div
-                                                      class="tag"
                                                       title="Last Used: ${a.lastUsed
                                                           ? formatDate(a.lastUsed)
                                                           : $l("never")}"
@@ -522,19 +534,21 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                             <div class="padded list-item center-aligning horizontal layout">
                                 <div class="stretch collapse security-entry">
                                     ${this._renderDeviceName(session.device)}
-                                    <div class="tiny wrapping tags top-margined">
+                                    <div class="tiny semibold metadata top-margined">
                                         ${session.id === app.session!.id
-                                            ? html` <div class="tag highlight">
-                                                  <strong>${$l("Current Session")}</strong>
+                                            ? html` <div class="highlight">
+                                                  <pl-icon class="inline" icon="check"></pl-icon> ${$l(
+                                                      "Current Session"
+                                                  )}
                                               </div>`
                                             : ""}
-                                        <div class="tag" title="Last Active: ${formatDate(session.lastUsed)}">
+                                        <div title="Last Active: ${formatDate(session.lastUsed)}">
                                             <pl-icon icon="time" class="inline"></pl-icon> ${session.lastUsed
                                                 ? until(formatDateFromNow(session.lastUsed), "")
                                                 : $l("never")}
                                         </div>
 
-                                        <div class="tag" title="Last Known Location: ${lastKnownLocation}">
+                                        <div class="location" title="Last Known Location: ${lastKnownLocation}">
                                             <pl-icon icon="location" class="inline"></pl-icon> ${lastKnownLocation}
                                         </div>
                                     </div>
@@ -598,16 +612,17 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                       <div class="padded list-item center-aligning horizontal layout">
                                           <div class="stretch collapse security-entry">
                                               ${this._renderDeviceName(device)}
-                                              <div class="tiny wrapping tags top-margined">
+                                              <div class="tiny semibold metadata top-margined">
                                                   ${device.id === app.state.device.id
-                                                      ? html` <div class="tag highlight">
-                                                            <strong>${$l("Current Device")}</strong>
+                                                      ? html` <div class="highlight">
+                                                            <pl-icon class="inline" icon="check"></pl-icon> ${$l(
+                                                                "Current Device"
+                                                            )}
                                                         </div>`
                                                       : ""}
                                                   ${latestSession
                                                       ? html`
                                                             <div
-                                                                class="tag"
                                                                 title="Last Active: ${formatDate(
                                                                     latestSession.lastUsed
                                                                 )}"
@@ -622,7 +637,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                                             </div>
 
                                                             <div
-                                                                class="tag"
+                                                                class="location"
                                                                 title="Last Known Location: ${lastKnownLocation}"
                                                             >
                                                                 <pl-icon icon="location" class="inline"></pl-icon>
@@ -653,7 +668,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
     private async _renderBiometricUnlockButton() {
         const enabled = app.remembersMasterKey;
         if (!enabled && !(await supportsPlatformAuthenticator())) {
-            return html`<div class="small negative inverted padded text-centering bottom-margined card">
+            return html`<div class="small subtle padded text-left-aligning bottom-margined">
                 ${$l("Biometric unlock not supported on this device.")}
             </div>`;
         }
@@ -687,11 +702,10 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                   <div class="padded list-item center-aligning horizontal layout">
                                       <div class="stretch collapse security-entry">
                                           ${this._renderDeviceName(device)}
-                                          <div class="tiny wrapping tags top-margined">
+                                          <div class="tiny semibold metadata top-margined">
                                               ${authenticator
                                                   ? html`
                                                         <div
-                                                            class="tag"
                                                             title="Last Used: ${authenticator.lastUsed
                                                                 ? formatDate(authenticator.lastUsed)
                                                                 : $l("never")}"

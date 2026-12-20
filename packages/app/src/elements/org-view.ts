@@ -137,6 +137,12 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
         orgTabStyles,
         accessStyles,
         css`
+            .empty-state {
+                box-sizing: border-box;
+                min-height: 100%;
+                padding: calc(3 * var(--spacing));
+            }
+
             pl-org-settings {
                 position: relative;
             }
@@ -346,7 +352,9 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                               ${rows.length
                                   ? html`<pl-list class="divided-list">${rows}</pl-list>`
                                   : html`<div
-                                        class="vertical layout center-aligning double-padded text-centering spacing"
+                                        class="vertical layout center-aligning text-centering ${filter
+                                            ? "double-padded"
+                                            : "empty-state center-justifying double-spacing"}"
                                     >
                                         <div class="subtle">
                                             ${filter
@@ -358,7 +366,17 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                                                 : $l("This organization does not have any vaults yet.")}
                                         </div>
                                         ${canAdd && !filter
-                                            ? html`<pl-button @click=${this._add}>${addLabel}</pl-button>`
+                                            ? html`<pl-button @click=${this._add}>
+                                                  <pl-icon
+                                                      class="right-margined"
+                                                      icon=${invites
+                                                          ? "invite"
+                                                          : section === "groups"
+                                                          ? "group"
+                                                          : "vault"}
+                                                  ></pl-icon>
+                                                  ${addLabel}
+                                              </pl-button>`
                                             : nothing}
                                     </div>`}
                           </pl-scroller>`}

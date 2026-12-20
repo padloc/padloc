@@ -32,8 +32,8 @@ export class VaultItem extends LitElement {
                 "—"}</span
             >
             <span style="color: var(--access-read-color)"
-                ><pl-icon class="inline" icon="show" role="img" aria-label=${$l("Read")}></pl-icon> ${people.length -
-                writers}</span
+                ><pl-icon class="inline" icon="show" role="img" aria-label=${$l("Read")}></pl-icon>
+                ${people.length}</span
             >
             <span style="color: var(--access-write-color)"
                 ><pl-icon class="inline" icon="edit" role="img" aria-label=${$l("Write")}></pl-icon> ${writers}</span

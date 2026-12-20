@@ -17,16 +17,23 @@ export class MemberItem extends LitElement {
     @property({ attribute: false })
     groupAccess?: ReadonlyMap<string, { readonly: boolean }>;
 
+    @property({ attribute: false })
+    editedVault?: { id: string; name: string; direct?: { readonly: boolean } };
+
     static styles = [
         shared,
         orgRowStyles,
         css`
             :host([compact]) .row-details {
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                scrollbar-width: none;
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
                 min-height: 1.4em;
                 white-space: nowrap;
+            }
+
+            :host([compact]) .row-details > span + span {
+                margin-inline-start: 0.6em;
             }
         `,
     ];
@@ -37,6 +44,19 @@ export class MemberItem extends LitElement {
         const isProvisioned = this.member.status === OrgMemberStatus.Provisioned;
         const isSuspended = this.org?.isSuspended(this.member);
         const groups = this.org?.getGroupsForMember(this.member) || [];
+
+        const vaults = this.member.vaults.flatMap(({ id, readonly }) => {
+            if (id === this.editedVault?.id) return [];
+            const vault = this.org.vaults.find((v) => v.id === id);
+            return vault ? [{ name: vault.name, readonly }] : [];
+        });
+        if (this.editedVault?.direct) {
+            vaults.unshift({ name: this.editedVault.name, readonly: this.editedVault.direct.readonly });
+        }
+        const assignments = [
+            ...groups.map(({ name }) => ({ name, grant: this.groupAccess?.get(name) })),
+            ...vaults.map((vault) => ({ name: vault.name, grant: vault })),
+        ];
 
         return html`
             <div class="spacing horizontal layout">
@@ -49,14 +69,18 @@ export class MemberItem extends LitElement {
 
                 <div class="stretch collapse">
                     <div class="semibold ellipsis">${this.member.name.trim() || this.member.email}</div>
-                    <div class="small row-details" title=${groups.map((g) => g.name).join(", ")}>
+                    <div class="small row-details" title=${assignments.map((g) => g.name).join(", ")}>
                         ${isProvisioned
                             ? html`<span class="subtle">${$l("Provisioned")}</span>`
                             : isSuspended
                             ? html`<span class="warning">${$l("Suspended")}</span>`
                             : ""}
-                        ${groups.map(({ name }) => {
-                            const grant = this.groupAccess?.get(name);
+                        ${!assignments.length
+                            ? html`<span class="subtle"
+                                  ><pl-icon class="inline" icon="hide"></pl-icon> ${$l("No access")}</span
+                              >`
+                            : ""}
+                        ${assignments.map(({ name, grant }) => {
                             const color = !grant
                                 ? "var(--button-color)"
                                 : grant.readonly

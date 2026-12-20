@@ -363,7 +363,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     justify-content: center;
                     height: 2.75em;
                     border: none;
-                    border-radius: var(--border-radius);
+                    border-radius: var(--button-border-radius);
                     background: transparent;
                     color: var(--color-foreground);
                     font: inherit;

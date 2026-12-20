@@ -146,7 +146,7 @@ export class Audit extends StateMixin(Routing(View)) {
                               selected: selectedId,
                               onSelect: (id) => (this._selectedId = id),
                               panel: "categories",
-                              className: "top-margined",
+                              className: "top-margined small",
                           })
                         : ""}
                 </header>

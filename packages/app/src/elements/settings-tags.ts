@@ -144,11 +144,11 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
 
                                     <div class="stretch collapse ellipsis">${tag.name}</div>
 
-                                    <div class="subtle tiny tag hide-on-parent-hover double-margined">
+                                    <div class="subtle small semibold left-margined">
                                         <pl-icon class="inline" icon="count"></pl-icon> ${tag.count || 0}
                                     </div>
 
-                                    <pl-button class="slim transparent show-on-parent-hover horizontally-margined">
+                                    <pl-button class="slim transparent horizontally-margined">
                                         <pl-icon icon="more"></pl-icon>
                                     </pl-button>
 
@@ -220,11 +220,11 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
 
                                         <div class="stretch collapse ellipsis">${tag.name}</div>
 
-                                        <div class="subtle tiny tag hide-on-parent-hover double-margined">
+                                        <div class="subtle small semibold left-margined">
                                             <pl-icon class="inline" icon="count"></pl-icon> ${tag.count || 0}
                                         </div>
 
-                                        <pl-button class="slim transparent show-on-parent-hover horizontally-margined">
+                                        <pl-button class="slim transparent horizontally-margined">
                                             <pl-icon icon="more"></pl-icon>
                                         </pl-button>
 

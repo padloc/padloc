@@ -23,6 +23,7 @@ import {
     accessList,
     sortedAccessRows,
     renderAccessRow,
+    memberHeading,
     memberToolbar,
     AccessRow,
 } from "./org-access";
@@ -189,8 +190,14 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
         );
     }
 
+    @state()
+    private _headingVisible = false;
+
+    private _memberHeading = memberHeading((visible) => (this._headingVisible = visible));
+
     private _renderMembers() {
         const org = this._org!;
+        const vaultName = this._nameInput?.value || this._vault?.name || $l("New Vault");
         const members = new Map(this._members.map((m) => [m.email, m]));
         const grants = new Map(this._groups.map((g) => [g.name, g]));
         const query = this._search.trim().toLowerCase();
@@ -212,6 +219,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                     class="stretch collapse"
                     compact
                     .groupAccess=${grants}
+                    .editedVault=${{ id: this.vaultId, name: vaultName, direct }}
                     .member=${member}
                     .org=${org}
                 ></pl-member-item>`,
@@ -231,11 +239,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                 ? "divided"
                 : ""}"
         >
-            ${row === "heading"
-                ? html`<h2 class="padded uppercase semibold section-title">
-                      <pl-icon icon="add" class="inline" aria-hidden="true"></pl-icon> ${$l("Add members")}
-                  </h2>`
-                : renderAccessRow(row, { showInherited: false })}
+            ${row === "heading" ? this._memberHeading() : renderAccessRow(row, { showInherited: false })}
         </div>`;
         return html`
             ${memberToolbar(
@@ -245,6 +249,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                 this._toggleSearch,
                 (value) => (this._search = value),
                 !!available.length,
+                this._headingVisible,
                 () => this.shadowRoot?.querySelector<VirtualList<Row>>("pl-virtual-list")?.scrollToIndex(rows.length)
             )}
             ${data.length
