@@ -398,18 +398,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                         <div class="small subtle">${count.favorites}</div>
                     </div>
 
-                    <div
-                        class="menu-item"
-                        @click=${() => this._goTo("items", { attachments: true })}
-                        aria-selected=${this.selected === "attachments"}
-                    >
-                        <pl-icon icon="attachment"></pl-icon>
-
-                        <div class="stretch">${$l("Attachments")}</div>
-
-                        <div class="small subtle">${count.attachments}</div>
-                    </div>
-
                     ${mainVault
                         ? html`
                               <div
@@ -556,6 +544,18 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                                 </div>
                             </pl-list>
                         </pl-drawer>
+                    </div>
+
+                    <div
+                        class="menu-item"
+                        @click=${() => this._goTo("items", { attachments: true })}
+                        aria-selected=${this.selected === "attachments"}
+                    >
+                        <pl-icon icon="attachment"></pl-icon>
+
+                        <div class="stretch">${$l("Attachments")}</div>
+
+                        <div class="small subtle">${count.attachments}</div>
                     </div>
 
                     ${app.authInfo?.invites.length

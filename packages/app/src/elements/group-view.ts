@@ -322,8 +322,8 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 
-                    <div class="header-title stretch collapse horizontal center-aligning layout">
-                        <pl-icon class="left-margined right-half-margined" icon="group"></pl-icon>
+                    <div class="header-title stretch collapse horizontal spacing center-aligning layout">
+                        <pl-icon class="left-margined" icon="group"></pl-icon>
                         <pl-input
                             class="transparent skinny stretch collapse"
                             placeholder="Enter Group Name"
@@ -339,6 +339,16 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
 
                     <pl-popover hide-on-click hide-on-leave>
                         <pl-list>
+                            <div
+                                class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                @click=${() => {
+                                    this._nameInput.focus();
+                                    this._nameInput.selectAll();
+                                }}
+                            >
+                                <pl-icon icon="edit"></pl-icon>
+                                <div class="ellipsis">${$l("Rename")}</div>
+                            </div>
                             <div
                                 class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                 @click=${this._removeGroup}

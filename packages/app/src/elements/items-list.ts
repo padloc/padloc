@@ -402,7 +402,7 @@ export class VaultItemListItem extends LitElement {
             tags.push({
                 name: "",
                 icon: "favorite",
-                class: "warning",
+                class: "item-tag warning",
             });
         }
 

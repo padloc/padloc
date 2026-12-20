@@ -340,10 +340,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                           )
                         : html`<pl-scroller class="stretch">
                               ${rows.length
-                                  ? html`<pl-list
-                                        class=${section === "groups" || section === "vaults" ? "divided-list" : ""}
-                                        >${rows}</pl-list
-                                    >`
+                                  ? html`<pl-list class="divided-list">${rows}</pl-list>`
                                   : html`<div
                                         class="vertical layout center-aligning double-padded text-centering spacing"
                                     >

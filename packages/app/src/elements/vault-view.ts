@@ -399,6 +399,16 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                     <pl-popover hide-on-click hide-on-leave>
                         <div
                             class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
+                            @click=${() => {
+                                this._nameInput.focus();
+                                this._nameInput.selectAll();
+                            }}
+                        >
+                            <pl-icon icon="edit"></pl-icon>
+                            <div class="ellipsis">${$l("Rename")}</div>
+                        </div>
+                        <div
+                            class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                             @click=${this._removeVault}
                         >
                             <pl-icon icon="delete"></pl-icon>

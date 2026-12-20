@@ -30,7 +30,7 @@ import "./button";
 import "./list";
 import "./attachment";
 import { customElement, property, query, queryAll, state } from "lit/decorators.js";
-import { css, html, LitElement } from "lit";
+import { nothing, css, html, LitElement } from "lit";
 import { checkFeatureDisabled } from "../lib/provisioning";
 import { auditVaults } from "../lib/audit";
 import { Popover } from "./popover";
@@ -281,7 +281,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             }
 
             .back-button {
-                margin-right: -0.1em;
+                margin-right: -0.4em;
                 z-index: 1;
             }
 
@@ -386,6 +386,18 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             .history-time {
                 font-size: var(--font-size-small);
                 padding: 1.1em 0;
+            }
+
+            @media (width < 450px) {
+                .edit-button {
+                    display: none;
+                }
+            }
+
+            @media (width >= 450px) {
+                .list-item.edit-option {
+                    display: none;
+                }
             }
 
             @media (max-width: 800px) {
@@ -500,7 +512,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </pl-button>
 
                             <pl-button
-                                class="transparent"
+                                class="transparent edit-button"
                                 @click=${() => this.edit()}
                                 ?disabled=${!isEditable}
                                 .label=${$l("Edit")}
@@ -546,6 +558,17 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                         <pl-popover hide-on-click hide-on-leave alignment="bottom-left">
                             <pl-list>
+                                ${this._editing
+                                    ? nothing
+                                    : html`<div
+                                          class="edit-option small popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                          ?disabled=${!isEditable}
+                                          aria-disabled=${!isEditable}
+                                          @click=${() => isEditable && this.edit()}
+                                      >
+                                          <pl-icon icon="edit"></pl-icon>
+                                          <div class="ellipsis">${$l("Edit")}</div>
+                                      </div>`}
                                 <div
                                     class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${this._move}
