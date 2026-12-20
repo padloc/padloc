@@ -148,18 +148,25 @@ export class Recover extends StartForm {
 
         if (this._emailInput.invalid) {
             await alert(this._emailInput.validationMessage || $l("Please enter a valid email address!"), {
+                title: $l("Invalid Email Address"),
                 type: "warning",
             });
             return;
         }
 
         if (!this._passwordInput.value) {
-            await alert($l("Please enter a master password!"), { type: "warning" });
+            await alert($l("Please enter a master password!"), {
+                title: $l("Master Password Required"),
+                type: "warning",
+            });
             return;
         }
 
         if (this._passwordInput.value !== this._repeatPasswordInput.value) {
-            await alert($l("You didn't repeat your master password correctly. Try again!"), { type: "warning" });
+            await alert($l("You didn't repeat your master password correctly. Try again!"), {
+                title: $l("Passwords Don’t Match"),
+                type: "warning",
+            });
             return;
         }
 
@@ -192,10 +199,7 @@ export class Recover extends StartForm {
             $l("All data in your personal vault **WILL BE DELETED** and cannot be recovered!"),
             $l("Delete data and recover account"),
             $l("Cancel"),
-            {
-                icon: "warning",
-                type: "destructive",
-            }
+            { title: $l("Recover Account"), icon: "warning", type: "destructive" }
         );
 
         if (doRecover) {

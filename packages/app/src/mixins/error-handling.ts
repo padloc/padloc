@@ -41,7 +41,12 @@ export function ErrorHandling<B extends Constructor<Object>>(baseClass: B) {
                 case ErrorCode.INVALID_SESSION:
                 case ErrorCode.SESSION_EXPIRED:
                     if (!!app.session) {
-                        await alert($l("Your session has expired. Please log in again!"), { preventAutoClose: true });
+                        await alert($l("Your session has expired. Please log in again!"), {
+                            type: "warning",
+                            title: $l("Session Expired"),
+
+                            preventAutoClose: true,
+                        });
                         await app.logout();
                         router.go("login");
                         return true;

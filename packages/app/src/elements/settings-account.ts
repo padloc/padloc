@@ -79,14 +79,14 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                     title: "Change Email Address",
                 });
             } catch (e) {
-                await alert(e.message, { type: "warning" });
+                await alert(e.message, { title: $l("Couldn’t Change Email"), type: "warning" });
             }
         }
         if (this._nameInput.value !== app.account!.name) {
             try {
                 await app.updateAccount(async (account) => (account.name = this._nameInput.value));
             } catch (e) {
-                alert(e.message, { type: "warning" });
+                alert(e.message, { title: $l("Couldn’t Save Display Name"), type: "warning" });
             }
         }
     }
@@ -110,7 +110,10 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
     ];
 
     private async _logout() {
-        const confirmed = await confirm($l("Do you really want to log out?"), $l("Log Out"));
+        const confirmed = await confirm($l("Do you really want to log out?"), $l("Log Out"), $l("Cancel"), {
+            title: $l("Log Out"),
+            icon: "logout",
+        });
         if (confirmed) {
             await app.logout();
             router.go("login");

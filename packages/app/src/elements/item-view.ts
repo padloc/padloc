@@ -944,7 +944,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             return;
         }
         if (this._item!.attachments.length) {
-            await alert($l("Items with attachments cannot be moved!"), { type: "warning" });
+            await alert($l("Items with attachments cannot be moved!"), {
+                title: $l("Can’t Move Item"),
+                type: "warning",
+            });
         } else {
             const movedItems = await this._moveItemsDialog.show([{ item: this._item!, vault: this._vault! }]);
             if (movedItems && movedItems.length) {
@@ -972,6 +975,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
         if (file.size > 5e6) {
             alert($l("The selected file is too large! Only files of up to 5 MB are supported."), {
+                title: $l("File Too Large"),
                 type: "warning",
             });
             return;
@@ -1005,7 +1009,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 this._fields[index] = new Field({ ...this._fields[index], value: secret });
                 this.requestUpdate();
             } catch (e) {
-                await alert("Invalid Code! Please try again!", { type: "warning" });
+                await alert("Invalid Code! Please try again!", {
+                    title: $l("Invalid QR Code"),
+                    type: "warning",
+                });
                 return this._getTotpQR(index);
             }
         }

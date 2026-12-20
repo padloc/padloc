@@ -59,7 +59,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                 $l("Are you sure you want to delete this tag? This will remove it from all vault items."),
                 $l("Delete Tag"),
                 $l("Cancel"),
-                { type: "destructive" }
+                { title: $l("Delete Tag"), icon: "tag", type: "destructive" }
             ))
         ) {
             return;

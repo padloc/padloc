@@ -1096,7 +1096,8 @@ export class ItemsList extends StateMixin(LitElement) {
                         "to and cannot be deleted. Do you want to proceed deleting the other items?"
                 ),
                 $l("Yes"),
-                $l("No")
+                $l("No"),
+                { title: $l("Some Items Can’t Be Deleted"), icon: "warning" }
             );
             if (!proceed) {
                 return;
@@ -1108,7 +1109,7 @@ export class ItemsList extends StateMixin(LitElement) {
             $l("Are you sure you want to delete these items? This action can not be undone!"),
             $l("Delete {0} Items", selected.length.toString()),
             $l("Cancel"),
-            { type: "destructive" }
+            { title: $l("Delete Items"), icon: "delete", type: "destructive" }
         );
         if (confirmed) {
             await app.deleteItems(selected.map((i) => i.item));
@@ -1125,7 +1126,8 @@ export class ItemsList extends StateMixin(LitElement) {
                         "Do you want to proceed moving the other items?"
                 ),
                 $l("Yes"),
-                $l("No")
+                $l("No"),
+                { title: $l("Items with Attachments"), icon: "attachment" }
             );
             if (!proceed) {
                 return;
@@ -1140,7 +1142,8 @@ export class ItemsList extends StateMixin(LitElement) {
                         "access to and cannot be moved. Do you want to proceed moving the other items?"
                 ),
                 $l("Yes"),
-                $l("No")
+                $l("No"),
+                { title: $l("Read-Only Items"), icon: "lock" }
             );
             if (!proceed) {
                 return;

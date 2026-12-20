@@ -154,7 +154,7 @@ export class Clipboard extends LitElement {
         // Dialogs also import the generator, which imports this component.
         // Load them only on failure to avoid a startup dependency cycle.
         const { alert } = await import("../lib/dialog");
-        await alert(message, { type: "warning" });
+        await alert(message, { title: $l("Clipboard Error"), type: "warning" });
     }
 
     private _startCountdown(operation: number) {

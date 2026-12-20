@@ -69,6 +69,7 @@ export class QRDialog extends Dialog<void, string> {
                 if (generation !== this._scanGeneration) return;
                 this.done();
                 alert($l("Failed to scan QR code. Error: " + err.toString()), {
+                    title: $l("QR Scan Failed"),
                     type: "warning",
                 });
             }
@@ -79,7 +80,10 @@ export class QRDialog extends Dialog<void, string> {
     done(data?: string) {
         ++this._scanGeneration;
         void stopScanQR().catch(() => {
-            void alert($l("Unable to stop the QR scanner. Please close and reopen the app."), { type: "warning" });
+            void alert($l("Unable to stop the QR scanner. Please close and reopen the app."), {
+                title: $l("Couldn’t Stop Scanner"),
+                type: "warning",
+            });
         });
         super.done(data);
     }

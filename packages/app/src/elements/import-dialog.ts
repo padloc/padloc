@@ -367,6 +367,9 @@ export class ImportDialog extends Dialog<File, void> {
         const vault = this._vaultSelect.value!;
         app.addItems(this._items, vault);
         this.done();
-        alert($l("Successfully imported {0} items.", this._items.length.toString()), { type: "success" });
+        alert($l("Successfully imported {0} items.", this._items.length.toString()), {
+            title: $l("Import Complete"),
+            type: "success",
+        });
     }
 }

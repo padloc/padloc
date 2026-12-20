@@ -97,7 +97,7 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
             this.go(`orgs/${this.orgId}/invites`);
         } catch (e) {
             this._deleteButton && this._deleteButton.fail();
-            alert(e.message, { type: "warning" });
+            alert(e.message, { title: $l("Couldn’t Delete Invite"), type: "warning" });
         }
     }
 
@@ -113,7 +113,7 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
             this.go(`orgs/${this.orgId}/invites/${newInvite.id}`, undefined, true);
         } catch (e) {
             this._resendButton?.fail();
-            alert(e.message, { type: "warning" });
+            alert(e.message, { title: $l("Couldn’t Resend Invite"), type: "warning" });
         }
     }
 
@@ -136,7 +136,7 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
             this.go(`orgs/${this.orgId}/members/${stringToBase64(member.email)}`);
         } catch (e) {
             this._confirmButton && this._confirmButton.fail();
-            alert(e.message, { type: "warning" });
+            alert(e.message, { title: $l("Couldn’t Confirm Invite"), type: "warning" });
             throw e;
         }
     }

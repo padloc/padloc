@@ -68,7 +68,7 @@ export class MoveItemsDialog extends Dialog<{ vault: Vault; item: VaultItem }[],
             this._enterButton.success();
             this.done(moved);
         } catch (e) {
-            alert(e.message, { type: "warning" });
+            alert(e.message, { title: $l("Couldn’t Move Items"), type: "warning" });
             this._enterButton.fail();
         }
     }

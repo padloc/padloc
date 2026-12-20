@@ -202,7 +202,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         }
 
         if (!this._nameInput.value) {
-            await alert($l("Please enter a Group name!"), { title: $l("Group name required!") });
+            await alert($l("Please enter a Group name!"), { type: "warning", title: $l("Group name required!") });
             this._nameInput.focus();
             return;
         }
@@ -238,6 +238,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         } catch (e) {
             this._saveButton.fail();
             alert(typeof e === "string" ? e : e.message || $l("Something went wrong. Please try again later!"), {
+                title: $l("Couldn’t Save Group"),
                 type: "warning",
             });
             throw e;

@@ -72,11 +72,17 @@ export class Auth extends StartForm {
             return res;
         } catch (e: any) {
             if (e.code === ErrorCode.NOT_FOUND) {
-                await alert(e.message, { title: $l("Authentication Failed"), options: [$l("Cancel")], cancelIndex: 0 });
+                await alert(e.message, {
+                    type: "warning",
+                    title: $l("Authentication Failed"),
+                    options: [$l("Cancel")],
+                    cancelIndex: 0,
+                });
                 return null;
             }
 
             const choice = await alert(e.message, {
+                type: "warning",
                 title: $l("Authentication Failed"),
                 options: [$l("Try Again"), $l("Try Another Method"), $l("Cancel")],
                 cancelIndex: 2,
@@ -106,7 +112,7 @@ export class Auth extends StartForm {
         this._emailInput.blur();
 
         if (this._emailInput.invalid) {
-            alert($l("Please enter a valid email address!"));
+            alert($l("Please enter a valid email address!"), { type: "warning", title: $l("Invalid Email Address") });
             this.rumble();
             this._emailInput.focus();
             return;

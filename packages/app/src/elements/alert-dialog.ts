@@ -166,7 +166,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
             case "warning":
                 return "error";
             case "success":
-                return "success";
+                return "check";
             case "question":
             case "choice":
             case "destructive":

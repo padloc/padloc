@@ -245,7 +245,8 @@ export class Unlock extends StartForm {
                 const recover = await confirm(
                     $l("Can't remember your master password?"),
                     $l("Recover Account"),
-                    $l("Try Again")
+                    $l("Try Again"),
+                    { title: $l("Recover Account"), icon: "key" }
                 );
                 if (recover) {
                     router.go("recover", { email: app.account!.email });

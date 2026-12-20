@@ -122,6 +122,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
         } catch (e) {
             this._saveButton?.fail();
             alert(e.message || $l("Something went wrong while processing your request. Please try again later!"), {
+                title: $l("Couldn’t Save Member"),
                 type: "warning",
             });
         }
@@ -149,6 +150,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
             } catch (e) {
                 this._saveButton.fail();
                 alert(e.message || $l("Something went wrong while processing your request. Please try again later!"), {
+                    title: $l("Couldn’t Remove Member"),
                     type: "warning",
                 });
             }
@@ -162,7 +164,8 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                     "Admins can manage vaults, groups and permissions."
             ),
             $l("Make Admin"),
-            $l("Cancel")
+            $l("Cancel"),
+            { title: $l("Make Admin"), icon: "admin" }
         );
 
         if (confirmed) {
@@ -175,6 +178,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
             } catch (e) {
                 this._saveButton.fail();
                 alert(e.message || $l("Something went wrong while processing your request. Please try again later!"), {
+                    title: $l("Couldn’t Make Admin"),
                     type: "warning",
                 });
             }
@@ -186,7 +190,8 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
         const confirmed = await confirm(
             $l("Are you sure you want to transfer this organization's ownership to {0}?", member.name || member.email),
             $l("Make Owner"),
-            $l("Cancel")
+            $l("Cancel"),
+            { title: $l("Transfer Ownership"), icon: "owner" }
         );
         if (confirmed) {
             this._saveButton.start();
@@ -195,10 +200,14 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                 await app.transferOwnership(this._org!, member);
                 this._saveButton.success();
                 this.requestUpdate();
-                alert($l("The organization ownership was transferred successfully!"), { type: "success" });
+                alert($l("The organization ownership was transferred successfully!"), {
+                    title: $l("Ownership Transferred"),
+                    type: "success",
+                });
             } catch (e) {
                 this._saveButton.fail();
                 alert(e.message || $l("Something went wrong while processing your request. Please try again later!"), {
+                    title: $l("Ownership Transfer Failed"),
                     type: "warning",
                 });
             }
@@ -210,7 +219,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
             $l("Are you sure you want to remove this member as admin?"),
             $l("Remove Admin"),
             $l("Cancel"),
-            { type: "destructive" }
+            { title: $l("Remove Admin Role"), icon: "admin", type: "destructive" }
         );
 
         if (confirmed) {
@@ -223,6 +232,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
             } catch (e) {
                 this._saveButton.fail();
                 alert(e.message || $l("Something went wrong while processing your request. Please try again later!"), {
+                    title: $l("Couldn’t Remove Admin Role"),
                     type: "warning",
                 });
             }
@@ -234,7 +244,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
             $l("Are you sure you want to suspend this member?"),
             $l("Suspend Member"),
             $l("Cancel"),
-            { type: "destructive" }
+            { title: $l("Suspend Member"), icon: "user-times", type: "destructive" }
         );
 
         if (confirmed) {
@@ -247,6 +257,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
             } catch (e) {
                 this._saveButton.fail();
                 alert(e.message || $l("Something went wrong while processing your request. Please try again later!"), {
+                    title: $l("Couldn’t Suspend Member"),
                     type: "warning",
                 });
             }

@@ -268,19 +268,22 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
         }
 
         if (!this._nameInput.value) {
-            await alert($l("Please enter a Vault name!"), { title: $l("Vault name required!") });
+            await alert($l("Please enter a Vault name!"), { type: "warning", title: $l("Vault name required!") });
             this._nameInput.focus();
             return;
         }
 
         if (this._nameInput.value.toLowerCase() === "new") {
-            await alert($l("Please enter a different Vault name!"), { title: $l("Reserved Name!") });
+            await alert($l("Please enter a different Vault name!"), { type: "warning", title: $l("Reserved Name!") });
             this._nameInput.focus();
             return;
         }
 
         if (!this._groups.length && !this._members.length) {
-            await alert($l("Please assign at least one member or group to this vault!"));
+            await alert($l("Please assign at least one member or group to this vault!"), {
+                type: "warning",
+                title: $l("Vault Access Required"),
+            });
             return;
         }
 
@@ -310,6 +313,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
         } catch (e) {
             this._saveButton.fail();
             alert(typeof e === "string" ? e : e.message || $l("Something went wrong. Please try again later!"), {
+                title: $l("Couldn’t Save Vault"),
                 type: "warning",
             });
             throw e;

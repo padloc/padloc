@@ -118,7 +118,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 {
                     type: "warning",
                     title: $l("WARNING: Weak Password"),
-                    icon: null,
+                    icon: "warning",
                     preventDismiss: true,
                 }
             );
@@ -151,7 +151,10 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
         }
 
         await app.changePassword(oldPassword, newPassword);
-        alert($l("Master password changed successfully."), { type: "success" });
+        alert($l("Master password changed successfully."), {
+            title: $l("Master Password Changed"),
+            type: "success",
+        });
     }
 
     private async _enableBiometricUnlock() {
@@ -337,12 +340,12 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 purpose: AuthPurpose.TestAuthenticator,
             });
             if (token) {
-                alert($l("The test was successfull!"), { title: $l("Test Authenticator"), icon: "test" });
+                alert($l("The test was successfull!"), { type: "success", title: $l("Test Authenticator") });
             } else {
-                alert($l("Test failed!"), { title: $l("Test Authenticator") });
+                alert($l("Test failed!"), { type: "warning", title: $l("Test Authenticator") });
             }
         } catch (e) {
-            alert($l("Test failed! Error: {0}", e.message), { title: $l("Test Authenticator") });
+            alert($l("Test failed! Error: {0}", e.message), { type: "warning", title: $l("Test Authenticator") });
         }
     }
 

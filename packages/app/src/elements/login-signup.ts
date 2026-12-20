@@ -204,11 +204,17 @@ export class LoginOrSignup extends StartForm {
             }
         } catch (e: any) {
             if (e.code === ErrorCode.NOT_FOUND) {
-                await alert(e.message, { title: $l("Authentication Failed"), options: [$l("Cancel")], cancelIndex: 0 });
+                await alert(e.message, {
+                    type: "warning",
+                    title: $l("Authentication Failed"),
+                    options: [$l("Cancel")],
+                    cancelIndex: 0,
+                });
                 return null;
             }
 
             const choice = await alert(e.message, {
+                type: "warning",
                 title: $l("Authentication Failed"),
                 options: [$l("Try Again"), $l("Try Another Method"), $l("Cancel")],
                 cancelIndex: 2,
@@ -238,7 +244,7 @@ export class LoginOrSignup extends StartForm {
         this._emailInput.blur();
 
         if (this._emailInput.invalid) {
-            alert($l("Please enter a valid email address!"));
+            alert($l("Please enter a valid email address!"), { type: "warning", title: $l("Invalid Email Address") });
             this.rumble();
             this._emailInput.focus();
             return;
@@ -286,9 +292,7 @@ export class LoginOrSignup extends StartForm {
             $l("An account with this email address does not exist!"),
             $l("Sign Up"),
             $l("Cancel"),
-            {
-                icon: "info",
-            }
+            { title: $l("Account Not Found"), icon: "info" }
         );
         if (signup) {
             router.go("start", { email });
@@ -311,7 +315,10 @@ export class LoginOrSignup extends StartForm {
         let password = this._loginPasswordInput.value;
 
         if (this._emailInput.invalid) {
-            await alert($l("Please enter a valid email address!"));
+            await alert($l("Please enter a valid email address!"), {
+                type: "warning",
+                title: $l("Invalid Email Address"),
+            });
             this.go("start");
             return;
         }
@@ -369,7 +376,8 @@ export class LoginOrSignup extends StartForm {
                         const recover = await confirm(
                             $l("Can't remember your master password?"),
                             $l("Recover Account"),
-                            $l("Try Again")
+                            $l("Try Again"),
+                            { title: $l("Recover Account"), icon: "key" }
                         );
                         if (recover) {
                             router.go("recover", { email });
@@ -415,7 +423,7 @@ export class LoginOrSignup extends StartForm {
                     await this.app.logout();
 
                     router.go("start", { email });
-                    alert(e.message, { type: "warning" });
+                    alert(e.message, { title: $l("Login Failed"), type: "warning" });
                     throw e;
             }
         }
@@ -479,7 +487,7 @@ export class LoginOrSignup extends StartForm {
                     {
                         type: "warning",
                         title: $l("WARNING: Weak Password"),
-                        icon: null,
+                        icon: "warning",
                         preventDismiss: true,
                     }
                 );
@@ -529,7 +537,10 @@ export class LoginOrSignup extends StartForm {
                     this._accountExists();
                     return;
                 default:
-                    alert(e.message || $l("Server error."), { type: "warning" });
+                    alert(e.message || $l("Server error."), {
+                        title: $l("Sign-Up Failed"),
+                        type: "warning",
+                    });
                     throw e;
             }
         }
@@ -641,6 +652,7 @@ export class LoginOrSignup extends StartForm {
             return true;
         } else {
             alert($l("Unfortunately we could not complete migration of your data."), {
+                title: $l("Migration Failed"),
                 type: "warning",
             });
             this._submitEmailButton.stop();

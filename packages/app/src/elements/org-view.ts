@@ -92,7 +92,11 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
         }
         const invites = await this._createInvitesDialog.show(this.app.getOrg(this._orgId)!);
         if (invites?.length === 1) this.go(`${this._base}/invites/${invites[0].id}`);
-        else if (invites?.length) alert($l("Successfully created {0} invites!", invites.length.toString()));
+        else if (invites?.length)
+            alert($l("Successfully created {0} invites!", invites.length.toString()), {
+                type: "success",
+                title: $l("Invites Created"),
+            });
     }
 
     private async _toggleSearch() {

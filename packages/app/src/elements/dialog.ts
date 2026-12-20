@@ -182,7 +182,7 @@ export class Dialog<I, R> extends LitElement {
         return html`
             <header class="dialog-header">
                 <div
-                    class="large regular horizontal layout center-aligning half-spacing ${centered
+                    class="large semibold horizontal layout center-aligning half-spacing ${centered
                         ? "center-justifying text-centering"
                         : ""}"
                 >

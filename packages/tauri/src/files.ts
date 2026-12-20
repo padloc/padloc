@@ -21,6 +21,7 @@ export async function shareFile(name: string, contents: Uint8Array): Promise<voi
         const { alert } = await import("@padloc/app/src/lib/dialog");
         const { translate } = await import("@padloc/locale/src/translate");
         await alert(translate("Unable to share this file. Please try again. Files must be no larger than 64 MB."), {
+            title: translate("Couldn’t Share File"),
             type: "warning",
         });
     }

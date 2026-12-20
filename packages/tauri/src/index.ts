@@ -66,23 +66,37 @@ function createApp() {
 
 async function checkForUpdates() {
     const { check } = await import("@tauri-apps/plugin-updater");
+    const { translate } = await import("@padloc/locale/src/translate");
     const { confirm, alert } = await import("@padloc/app/src/lib/dialog");
     const update = await check();
     if (!update) {
         return;
     }
     try {
-        if (!(await confirm(`Padloc ${update.version} is available. Download and install it?`, "Update", "Later"))) {
+        if (
+            !(await confirm(`Padloc ${update.version} is available. Download and install it?`, "Update", "Later", {
+                title: translate("Update Available"),
+                icon: "download",
+            }))
+        ) {
             return;
         }
         await update.downloadAndInstall();
-        if (await confirm("The update is installed. Restart Padloc to use it?", "Restart", "Later")) {
+        if (
+            await confirm("The update is installed. Restart Padloc to use it?", "Restart", "Later", {
+                title: translate("Restart Padloc"),
+                icon: "refresh",
+            })
+        ) {
             const { relaunch } = await import("@tauri-apps/plugin-process");
             await relaunch();
         }
     } catch (error) {
         console.warn("Unable to install update", error);
-        await alert("The update could not be installed. Please try again later.", { type: "warning" });
+        await alert("The update could not be installed. Please try again later.", {
+            title: translate("Update Failed"),
+            type: "warning",
+        });
     } finally {
         await update.close();
     }

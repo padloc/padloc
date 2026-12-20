@@ -99,7 +99,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                 "Do you want to rotate this organization's cryptographic keys? All organization " +
                     "memberships will have to be reconfirmed but no data will be lost."
             ),
-            $l("Confirm")
+            $l("Confirm"),
+            $l("Cancel"),
+            { title: $l("Rotate Organization Keys"), icon: "key" }
         );
 
         if (!confirmed) {
@@ -116,11 +118,14 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                     "The organization's cryptographic keys have been rotated successfully and " +
                         "membership confirmation requests for all members have been sent out."
                 ),
-                { type: "success" }
+                { title: $l("Organization Keys Rotated"), type: "success" }
             );
         } catch (e) {
             this._rotateKeysButton.fail();
-            alert(e.message || $l("Something went wrong. Please try again later!"), { type: "warning" });
+            alert(e.message || $l("Something went wrong. Please try again later!"), {
+                title: $l("Key Rotation Failed"),
+                type: "warning",
+            });
         }
     }
 
@@ -134,7 +139,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             $l(
                 "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members."
             ),
-            $l("Confirm")
+            $l("Confirm"),
+            $l("Cancel"),
+            { title: $l("Enable Directory Sync"), icon: "refresh" }
         );
 
         if (!confirmed) {
@@ -156,7 +163,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             $l(
                 "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned."
             ),
-            $l("Confirm")
+            $l("Confirm"),
+            $l("Cancel"),
+            { title: $l("Disable Directory Sync"), icon: "refresh" }
         );
 
         if (!confirmed) {

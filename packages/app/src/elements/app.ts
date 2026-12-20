@@ -105,7 +105,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             const params = url.searchParams;
             const error = params.get("error");
             if (error) {
-                alert(error, { type: "warning" });
+                alert(error, { title: $l("Something Went Wrong"), type: "warning" });
                 this.go("", { error: undefined, code: undefined, state: undefined }, true);
                 return;
             }
@@ -715,13 +715,16 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     "or edit Vault Items but your changes won't be synchronized until you're back online.",
                 process.env.PL_APP_NAME!
             ),
-            { title: $l("You're Offline") }
+            { type: "warning", title: $l("You're Offline") }
         );
     }
 
     async _enableBiometricAuth(e: CustomEvent) {
         if (!(await supportsPlatformAuthenticator())) {
-            await alert($l("Biometric unlock is not supported on this device."), { title: $l("Device Not Supported") });
+            await alert($l("Biometric unlock is not supported on this device."), {
+                type: "warning",
+                title: $l("Device Not Supported"),
+            });
             return;
         }
 
