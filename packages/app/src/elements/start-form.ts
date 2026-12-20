@@ -49,7 +49,7 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
                 box-sizing: border-box;
                 max-width: 27em;
                 --button-padding: 0.85em;
-                --input-padding: 0.95em;
+                --input-padding: 0.7125em;
                 position: relative;
                 isolation: isolate;
                 border: 1px solid transparent;

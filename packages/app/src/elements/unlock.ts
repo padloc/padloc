@@ -91,7 +91,8 @@ export class Unlock extends StartForm {
     ];
 
     render() {
-        const email = app.account && app.account.email;
+        const email = app.account?.email;
+        const name = app.account?.name?.trim();
         const invite = this._invite;
         return html`
             <div class="fullbleed double-padded center-aligning vertical layout">
@@ -132,7 +133,10 @@ export class Unlock extends StartForm {
 
                 <form class="double-spacing double-padded vertical layout animated">
                     <div class="subtle small horizontally-padded">
-                        ${$l("Welcome back! Please enter your master password to unlock the app.")}
+                        ${name
+                            ? html`${$l("Welcome back,")} <strong class="break-words">${name}</strong>!
+                                  ${$l("Please enter your master password to unlock the app.")}`
+                            : $l("Welcome back! Please enter your master password to unlock the app.")}
                     </div>
 
                     <pl-input .label=${$l("Logged In As")} .value="${email || ""}" readonly>
@@ -164,7 +168,8 @@ export class Unlock extends StartForm {
                     <pl-password-input
                         id="passwordInput"
                         required
-                        .label=${$l("Enter Master Password")}
+                        .label=${$l("Master Password")}
+                        .placeholder=${$l("Enter master password.")}
                         select-on-focus
                         @enter=${() => this._submit()}
                         @input=${() => this.requestUpdate()}

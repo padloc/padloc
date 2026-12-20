@@ -93,14 +93,14 @@ body {
 
     --input-border-radius: var(--border-radius);
     --button-border-radius: 2em;
-    --input-padding: 0.8em;
+    --input-padding: 0.6em;
 
     --input-background: transparent;
     --input-border-color: var(--color-shade-3);
     --input-border-style: solid;
     --input-border-width: 1px;
     --input-color: var(--color-foreground);
-    --input-label-color: var(--color-highlight);
+    --input-label-color: #007970;
 
     --input-focused-border-color: var(--color-highlight);
     --input-focused-border-style: solid;
@@ -289,6 +289,7 @@ body {
 }
 
 body.theme-dark {
+    --input-label-color: var(--color-highlight);
     --violet-boost: 0.48;
     --accent: #ffa37a;
     --access-read-color: #87dda2;

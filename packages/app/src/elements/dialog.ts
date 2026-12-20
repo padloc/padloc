@@ -72,7 +72,9 @@ export class Dialog<I, R> extends LitElement {
             }
 
             .dialog-header {
-                padding-block: calc(1.5 * var(--spacing));
+                padding: calc(2 * var(--spacing)) calc(2 * var(--spacing)) var(--spacing);
+                flex-shrink: 0;
+                text-align: start;
             }
 
             .dialog-header .title-icon {
@@ -117,6 +119,29 @@ export class Dialog<I, R> extends LitElement {
                 flex-direction: column;
             }
 
+            .dialog-body {
+                padding-top: calc(0.75 * var(--spacing));
+                display: flex;
+                flex-direction: column;
+                min-height: 0;
+                overflow: auto;
+            }
+
+            .dialog-fields {
+                gap: var(--spacing);
+            }
+
+            .dialog-actions {
+                flex-shrink: 0;
+                padding: var(--spacing);
+                max-height: 50vh;
+                overflow-y: auto;
+            }
+
+            .dialog-header + .dialog-body {
+                padding-top: 0;
+            }
+
             :host(:not([open])) .outer {
                 opacity: 0;
                 /* Mirror the app frame's retreat as the dialog settles into its place. */
@@ -153,18 +178,17 @@ export class Dialog<I, R> extends LitElement {
         `;
     }
 
-    protected renderHeader(title: string, icon: string, showClose = false) {
+    protected renderHeader(title: string, icon: string, centered = false) {
         return html`
-            <header class="dialog-header horizontally-double-padded border-bottom horizontal layout center-aligning">
-                <div class="large semibold stretch horizontal layout center-aligning half-spacing">
+            <header class="dialog-header">
+                <div
+                    class="large regular horizontal layout center-aligning half-spacing ${centered
+                        ? "center-justifying text-centering"
+                        : ""}"
+                >
                     <pl-icon class="title-icon" .icon=${icon}></pl-icon>
                     <span>${title}</span>
                 </div>
-                ${showClose
-                    ? html`<pl-button class="transparent" @click=${this.dismiss}>
-                          <pl-icon icon="cancel"></pl-icon>
-                      </pl-button>`
-                    : ""}
             </header>
         `;
     }

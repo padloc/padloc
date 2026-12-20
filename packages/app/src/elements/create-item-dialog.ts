@@ -50,34 +50,34 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
         const templates = this._suggestedTemplate ? [this._suggestedTemplate, ...ITEM_TEMPLATES] : ITEM_TEMPLATES;
         return html`
             ${this.renderHeader($l("New Vault Item"), "add")}
+            <div class="dialog-body">
+                <pl-scroller class="stretch">
+                    <div class="padded vertical double-spacing layout">
+                        <pl-select
+                            id="vaultSelect"
+                            class="top-half-margined"
+                            .label=${$l("Select Vault")}
+                            .options=${app.vaults.map((vault) => vaultOption(vault, "write"))}
+                            @change=${this._vaultSelected}
+                        ></pl-select>
 
-            <pl-scroller class="stretch">
-                <div class="padded vertical double-spacing layout">
-                    <pl-select
-                        id="vaultSelect"
-                        class="top-half-margined"
-                        .label=${$l("Select Vault")}
-                        .options=${app.vaults.map((vault) => vaultOption(vault, "write"))}
-                        @change=${this._vaultSelected}
-                    ></pl-select>
-
-                    <pl-select
-                        id="itemTypeSelect"
-                        .label=${$l("Item Type")}
-                        .options=${templates.map((template) => {
-                            const label = template.toString();
-                            const icon = template.iconSrc
-                                ? html`<img class="template-icon" src=${template.iconSrc} alt="" />`
-                                : template.icon;
-                            return { value: template, label, content: optionRow(icon, label) };
-                        })}
-                        .value=${this._template}
-                        @change=${this._selectTemplate}
-                    ></pl-select>
-                </div>
-            </pl-scroller>
-
-            <footer class="padded evenly stretching spacing horizontal layout">
+                        <pl-select
+                            id="itemTypeSelect"
+                            .label=${$l("Item Type")}
+                            .options=${templates.map((template) => {
+                                const label = template.toString();
+                                const icon = template.iconSrc
+                                    ? html`<img class="template-icon" src=${template.iconSrc} alt="" />`
+                                    : template.icon;
+                                return { value: template, label, content: optionRow(icon, label) };
+                            })}
+                            .value=${this._template}
+                            @change=${this._selectTemplate}
+                        ></pl-select>
+                    </div>
+                </pl-scroller>
+            </div>
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
                 <pl-button @click=${() => this._enter()} class="primary" ?disabled=${!this._vault}
                     >${$l("Create")}</pl-button
                 >

@@ -40,7 +40,7 @@ export class Recover extends StartForm {
 
     render() {
         return html`
-            <div class="fullbleed center-justifying vertical layout">
+            <div class="fullbleed double-padded center-justifying vertical layout">
                 <div class="fit scrolling center-aligning vertical layout">
                     <form class="padded spacing vertical layout">
                         <pl-button
@@ -63,6 +63,7 @@ export class Recover extends StartForm {
                             type="email"
                             required
                             .label=${$l("Email Address")}
+                            .placeholder=${$l("Enter email address")}
                             .value=${this._email}
                             class="animated"
                             @enter=${() => this._submit()}
@@ -74,6 +75,7 @@ export class Recover extends StartForm {
                             type="password"
                             required
                             .label=${$l("New Master Password")}
+                            .placeholder=${$l("Enter new master password")}
                             class="animated"
                             @change=${() => this._updatePwdStrength()}
                             @enter=${() => this._submit()}
@@ -89,6 +91,7 @@ export class Recover extends StartForm {
                             type="password"
                             required
                             .label=${$l("Repeat Master Password")}
+                            .placeholder=${$l("Repeat Master Password")}
                             class="animated"
                             @enter=${() => this._submit()}
                         >

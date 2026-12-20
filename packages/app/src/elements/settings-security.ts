@@ -74,6 +74,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 title: $l("Change Master Password"),
                 headerIcon: "key",
                 label: $l("Enter Current Password"),
+                placeholder: $l("Enter current password"),
                 type: "password",
                 validate: async (pwd) => {
                     try {
@@ -94,6 +95,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
             title: $l("Change Master Password"),
             headerIcon: "key",
             label: $l("Enter New Password"),
+            placeholder: $l("Enter new password"),
             type: "password",
             validate: async (val: string) => {
                 if (val === "") {
@@ -133,6 +135,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
             title: $l("Change Master Password"),
             headerIcon: "key",
             label: $l("Repeat New Password"),
+            placeholder: $l("Repeat new password"),
             type: "password",
             validate: async (pwd) => {
                 if (pwd !== newPassword) {

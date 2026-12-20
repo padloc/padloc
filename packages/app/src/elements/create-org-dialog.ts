@@ -74,25 +74,27 @@ export class CreateOrgDialog extends Dialog<void, Org> {
 
     renderContent() {
         return html`
-            ${this.renderHeader($l("Create Organization"), "org", true)}
+            ${this.renderHeader($l("Create Organization"), "org")}
+            <div class="dialog-body">
+                <pl-scroller class="stretch">
+                    <div class="padded dialog-fields vertical layout">
+                        <pl-input
+                            id="nameInput"
+                            class="item"
+                            maxlength=${ORG_NAME_MAX_LENGTH}
+                            .label=${$l("Organization Name")}
+                            .placeholder=${$l("Enter organization name")}
+                            .value=${(this._org && this._org.name) || ""}
+                        ></pl-input>
 
-            <pl-scroller class="stretch">
-                <div class="padded spacing vertical layout">
-                    <pl-input
-                        id="nameInput"
-                        class="item"
-                        maxlength=${ORG_NAME_MAX_LENGTH}
-                        .label=${$l("Organization Name")}
-                        .value=${(this._org && this._org.name) || ""}
-                    ></pl-input>
-
-                    <div class="padded text-centering red card" ?hidden="${!this._error}">${this._error}</div>
-
-                    <pl-button id="submitButton" class="tap primary" @click=${this._submit}>
-                        ${$l("Create")}
-                    </pl-button>
-                </div>
-            </pl-scroller>
+                        <div class="padded text-centering red card" ?hidden="${!this._error}">${this._error}</div>
+                    </div>
+                </pl-scroller>
+            </div>
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
+                <pl-button id="submitButton" class="tap primary" @click=${this._submit}>${$l("Create")}</pl-button>
+                <pl-button @click=${this.dismiss}>${$l("Cancel")}</pl-button>
+            </footer>
         `;
     }
 }

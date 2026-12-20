@@ -75,6 +75,7 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             title: $l("Rename Organization"),
             confirmLabel: $l("Save"),
             label: $l("Company Name"),
+            placeholder: $l("Enter company name"),
             value: this._org!.name,
             validate: async (name) => {
                 if (!name) {

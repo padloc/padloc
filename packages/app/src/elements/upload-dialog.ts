@@ -99,21 +99,32 @@ export class UploadDialog extends Dialog<{ file: File; item: VaultItemID }, Atta
 
         return html`
             ${this.renderHeader($l("Upload Attachment"), fileIcon(this.file.type))}
-            <div class="double-padded spacing vertical layout">
-                <pl-input id="nameInput" .label=${$l("Attachment Name")} .value=${this.file.name}></pl-input>
+            <div class="dialog-body">
+                <div class="padded dialog-fields vertical layout">
+                    <pl-input
+                        id="nameInput"
+                        .label=${$l("Attachment Name")}
+                        .placeholder=${$l("Enter attachment name")}
+                        .value=${this.file.name}
+                    ></pl-input>
 
-                <div>
-                    ${this._progress
-                        ? $l("uploading... {0}/{1}", fileSize(this._progress.loaded), fileSize(this._progress.total))
-                        : (this.file.type || $l("Unkown File Type")) + " - " + fileSize(this.file.size)}
+                    <div class="small subtle horizontally-half-padded horizontal center-aligning half-spacing layout">
+                        <pl-icon .icon=${fileIcon(this.file.type)}></pl-icon>
+                        <span
+                            >${this._progress
+                                ? $l(
+                                      "uploading... {0}/{1}",
+                                      fileSize(this._progress.loaded),
+                                      fileSize(this._progress.total)
+                                  )
+                                : (this.file.type || $l("Unknown File Type")) + " · " + fileSize(this.file.size)}</span
+                        >
+                    </div>
+
+                    <div class="negative" ?hidden=${!this._error}>${this._error}</div>
                 </div>
-
-                <div class="negative" ?hidden=${!this._error}>${this._error}</div>
             </div>
-
-            <div
-                class="horizontally-double-padded bottom-padded horizontal spacing evenly stretching center-aligning layout"
-            >
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
                 <pl-button id="uploadButton" class="primary" @click=${this.upload}>
                     ${this._error ? $l("Retry Upload") : $l("Upload")}
                 </pl-button>
@@ -121,7 +132,7 @@ export class UploadDialog extends Dialog<{ file: File; item: VaultItemID }, Atta
                 <pl-button class="transparent" @click=${() => this.done()} ?disabled=${!!this._progress}>
                     ${$l("Cancel")}
                 </pl-button>
-            </div>
+            </footer>
         `;
     }
 }

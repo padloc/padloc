@@ -113,6 +113,14 @@ export class RichInput extends LitElement {
                 overflow-y: auto;
             }
 
+            .container::before {
+                content: attr(data-placeholder);
+                float: left;
+                height: 0;
+                pointer-events: none;
+                opacity: 0.5;
+            }
+
             ${customScrollbar(".container")}
 
             pl-textarea {
@@ -288,11 +296,17 @@ export class RichInput extends LitElement {
                 </div>
                 <div
                     class="double-padded container scroller stretch"
+                    data-placeholder=${this._editor.isEmpty ? $l("Enter note") : ""}
                     @click=${(e: Event) => e.stopPropagation()}
                     ?hidden=${this.mode !== "wysiwyg"}
                 ></div>
                 <div class="scrolling stretch">
-                    <pl-textarea autosize ?hidden=${this.mode !== "markdown"} class="fill-vertically"></pl-textarea>
+                    <pl-textarea
+                        .placeholder=${$l("Enter note")}
+                        autosize
+                        ?hidden=${this.mode !== "markdown"}
+                        class="fill-vertically"
+                    ></pl-textarea>
                 </div>
             </div>
         `;

@@ -56,7 +56,7 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
                     <div class="stretch left-margined">
                         <div class="small highlighted">${this._vault.label} / ${this._item.name}</div>
 
-                        <div class="large">${formatDateTime(updated)}</div>
+                        <div class="large regular">${formatDateTime(updated)}</div>
 
                         <div class="small subtle">
                             <span class="semibold"> ${until(formatDateFromNow(updated))} </span>

@@ -196,6 +196,7 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
                                           id="codeInput"
                                           class="large double-margined mono"
                                           .label=${$l("Confirmation Code")}
+                                          .placeholder=${$l("Enter confirmation code")}
                                       >
                                       </pl-input>
 

@@ -28,52 +28,52 @@ export class ExportDialog extends Dialog<void, void> {
         const itemCount = vault instanceof Vault ? vault.items.size : totalCount;
 
         return html`
-            <div class="padded vertical spacing layout">
-                <h1 class="big margined text-centering">${$l("Export Data")}</h1>
+            ${this.renderHeader($l("Export Data"), "export")}
+            <div class="dialog-body">
+                <div class="padded dialog-fields vertical layout">
+                    <pl-select
+                        id="vaultSelect"
+                        .options=${[
+                            {
+                                value: ALL_VAULTS_OPTION,
+                                label: `${ALL_VAULTS_OPTION} (${totalCount})`,
+                                content: optionRow("vaults", ALL_VAULTS_OPTION, undefined, totalCount),
+                            },
+                            ...app.vaults.map((vault) => vaultOption(vault, "export")),
+                        ]}
+                        .label=${$l("Target Vault")}
+                        @change=${() => this.requestUpdate()}
+                    >
+                    </pl-select>
 
-                <pl-select
-                    id="vaultSelect"
-                    .options=${[
-                        {
-                            value: ALL_VAULTS_OPTION,
-                            label: `${ALL_VAULTS_OPTION} (${totalCount})`,
-                            content: optionRow("vaults", ALL_VAULTS_OPTION, undefined, totalCount),
-                        },
-                        ...app.vaults.map((vault) => vaultOption(vault, "export")),
-                    ]}
-                    .label=${$l("Target Vault")}
-                    @change=${() => this.requestUpdate()}
-                >
-                </pl-select>
+                    <pl-select
+                        id="formatSelect"
+                        .options=${supportedFormats.map(({ value, label }) => {
+                            const encrypted = value === PBES2.value;
+                            const description = encrypted ? $l("Password-protected") : $l("Unencrypted");
+                            return {
+                                value,
+                                label: `${label} — ${description}`,
+                                content: optionRow(encrypted ? "lock" : "unlock", label, description),
+                            };
+                        })}
+                        .label=${$l("Format")}
+                        @change=${() => this.requestUpdate()}
+                    ></pl-select>
 
-                <pl-select
-                    id="formatSelect"
-                    .options=${supportedFormats.map(({ value, label }) => {
-                        const encrypted = value === PBES2.value;
-                        const description = encrypted ? $l("Password-protected") : $l("Unencrypted");
-                        return {
-                            value,
-                            label: `${label} — ${description}`,
-                            content: optionRow(encrypted ? "lock" : "unlock", label, description),
-                        };
-                    })}
-                    .label=${$l("Format")}
-                    @change=${() => this.requestUpdate()}
-                ></pl-select>
-
-                <div class="small padded" ?hidden=${this._formatSelect && this._formatSelect.value !== CSV.value}>
-                    ${$l(
-                        `WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!`
-                    )}
-                </div>
-
-                <div class="horizontal evenly stretching spacing layout">
-                    <pl-button class="primary" @click=${() => this._export()}>
-                        ${$l("Export {0} Items", itemCount.toString())}
-                    </pl-button>
-                    <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+                    <div class="small padded" ?hidden=${this._formatSelect && this._formatSelect.value !== CSV.value}>
+                        ${$l(
+                            `WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!`
+                        )}
+                    </div>
                 </div>
             </div>
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
+                <pl-button class="primary" @click=${() => this._export()}>
+                    ${$l("Export {0} Items", itemCount.toString())}
+                </pl-button>
+                <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+            </footer>
         `;
     }
 

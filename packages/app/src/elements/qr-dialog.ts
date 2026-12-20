@@ -28,10 +28,10 @@ export class QRDialog extends Dialog<void, string> {
                 display: none;
             }
 
-            header.padded {
-                padding-top: max(var(--spacing), env(safe-area-inset-top, 0px));
-                padding-left: max(var(--spacing), env(safe-area-inset-left, 0px));
-                padding-right: max(var(--spacing), env(safe-area-inset-right, 0px));
+            header.dialog-header {
+                padding-top: max(calc(2 * var(--spacing)), env(safe-area-inset-top, 0px));
+                padding-left: max(calc(2 * var(--spacing)), env(safe-area-inset-left, 0px));
+                padding-right: max(calc(2 * var(--spacing)), env(safe-area-inset-right, 0px));
             }
 
             .seeker {
@@ -47,8 +47,8 @@ export class QRDialog extends Dialog<void, string> {
 
     renderContent() {
         return html`
-            <header class="background center-aligning padded horizontal layout">
-                <div class="padded large stretch">${$l("Scan QR Code")}</div>
+            <header class="background center-aligning dialog-header horizontal layout">
+                <div class="large regular stretch">${$l("Scan QR Code")}</div>
                 <pl-button class="round transparent" @click=${() => this.done()}>
                     <pl-icon icon="close"></pl-icon>
                 </pl-button>

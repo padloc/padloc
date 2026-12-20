@@ -763,6 +763,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             const password = await prompt($l("Please enter your master password!"), {
                 title: $l("Biometric Unlock"),
                 label: $l("Enter Master Password"),
+                placeholder: $l("Enter master password"),
                 type: "password",
                 validate: async (pwd) => {
                     try {

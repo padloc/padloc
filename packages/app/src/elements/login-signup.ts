@@ -455,7 +455,12 @@ export class LoginOrSignup extends StartForm {
             case 2:
                 newPwd = await prompt(
                     $l("We recommend using a randomly generated password that is both strong and easy to remember."),
-                    { title: $l("Choose Own Master Password"), label: $l("Enter Master Password"), type: "password" }
+                    {
+                        title: $l("Choose Own Master Password"),
+                        label: $l("Master password"),
+                        placeholder: $l("Enter master password"),
+                        type: "password",
+                    }
                 );
                 break;
         }
@@ -754,6 +759,7 @@ export class LoginOrSignup extends StartForm {
                             <div class="vertical layout" style="flex-direction: column-reverse">
                                 <pl-input
                                     id="emailInput"
+                                    .placeholder=${$l("Enter email address")}
                                     type="email"
                                     required
                                     select-on-focus
@@ -801,7 +807,8 @@ export class LoginOrSignup extends StartForm {
                             <pl-input
                                 id="nameInput"
                                 maxlength=${ACCOUNT_NAME_MAX_LENGTH}
-                                .label=${$l("Your Name (Optional)")}
+                                .label=${$l("Display name")}
+                                .placeholder=${$l("Enter display name")}
                                 @enter=${() => this._tosCheckbox?.focus()}
                                 ?disabled=${this._page !== "signup" || this._step !== "consent"}
                                 @input=${() => {
@@ -844,6 +851,7 @@ export class LoginOrSignup extends StartForm {
                                 required
                                 select-on-focus
                                 .label=${$l("Master Password")}
+                                .placeholder=${$l("Enter master password")}
                                 class="bottom-margined"
                                 @enter=${() => this._login()}
                                 @input=${() => this.requestUpdate()}
@@ -956,6 +964,7 @@ export class LoginOrSignup extends StartForm {
                                 id="repeatPasswordInput"
                                 required
                                 .label=${$l("Repeat Master Password")}
+                                .placeholder=${$l("Repeat Master Password")}
                                 class="repeat-master-password"
                                 @enter=${() => this._confirmPassword()}
                                 @focus=${() => this._revealPassphrase()}

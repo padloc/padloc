@@ -30,6 +30,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
             title: $l("Rename Tag"),
             headerIcon: "edit",
             confirmLabel: $l("Save"),
+            placeholder: $l("Enter tag name"),
         });
         if (newName) {
             await this.app.renameTag(tag.name, newName);
@@ -42,6 +43,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
         const name = await prompt($l("Please enter the new tag name."), {
             title: $l("Create Tag"),
             confirmLabel: $l("Save"),
+            placeholder: $l("Enter tag name"),
         });
         if (name) {
             this._tags.push({

@@ -77,37 +77,34 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         const { message, dialogTitle, options, icon, vertical } = this;
 
         return html`
-            <div class="scrolling-vertically fit">
+            ${dialogTitle ? this.renderHeader(dialogTitle, icon || "info-round") : ""}
+            <div class="dialog-body" ?hidden=${!message}>
                 <div class="padded">
-                    ${dialogTitle || message
+                    ${message
                         ? html`
-                              <div class="margined horizontal layout">
-                                  ${icon ? html` <pl-icon class="big" icon="${icon}"></pl-icon> ` : ""}
+                              <div class="horizontally-margined horizontal layout">
+                                  ${!dialogTitle && icon ? html` <pl-icon class="big" icon="${icon}"></pl-icon> ` : ""}
 
-                                  <div class="stretch fit-horizontally ${icon ? "left-margined" : ""}">
-                                      <div class="bold large bottom-half-margined">${dialogTitle}</div>
+                                  <div class="stretch fit-horizontally ${!dialogTitle && icon ? "left-margined" : ""}">
                                       <div style="word-break: break-word;">${message}</div>
                                   </div>
                               </div>
-
-                              <div class="spacer"></div>
                           `
                         : ""}
-
-                    <div
-                        class="${vertical || options.length > 2 ? "vertical" : "horizontal stretching"} spacing layout"
-                    >
-                        ${options.map(
-                            (o: any, i: number) =>
-                                html`
-                                    <pl-button class="${this._buttonClass(i)}" @click=${() => this.done(i)}>
-                                        ${o}
-                                    </pl-button>
-                                `
-                        )}
-                    </div>
                 </div>
             </div>
+            <footer
+                class="dialog-actions ${vertical || options.length > 2
+                    ? "vertical"
+                    : "horizontal stretching"} spacing layout"
+            >
+                ${options.map(
+                    (o: any, i: number) =>
+                        html`
+                            <pl-button class="${this._buttonClass(i)}" @click=${() => this.done(i)}> ${o} </pl-button>
+                        `
+                )}
+            </footer>
         `;
     }
 

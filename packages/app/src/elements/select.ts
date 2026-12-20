@@ -3,7 +3,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import { css, html, LitElement, nothing, TemplateResult } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { shared } from "../styles";
-import { fontWeightWithIcon, overlay } from "../styles/mixins";
+import { fontWeightWithIcon, inputLabel, overlay } from "../styles/mixins";
 
 @customElement("pl-select")
 export class Select<T = any> extends LitElement {
@@ -190,11 +190,7 @@ export class Select<T = any> extends LitElement {
             }
 
             label {
-                align-self: flex-start;
-                padding-inline: calc(var(--padding) / 2);
-                margin-bottom: 0.45em;
-                color: var(--input-label-color, var(--color-highlight));
-                text-transform: uppercase;
+                ${inputLabel}
             }
 
             .control {

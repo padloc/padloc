@@ -25,9 +25,9 @@ export class AttachmentDialog extends Dialog<{ info?: AttachmentInfo; file?: Fil
                 max-width: none;
             }
 
-            header {
+            header.dialog-header {
                 background: var(--color-background);
-                padding-top: calc(var(--inset-top) + var(--spacing)) !important;
+                padding-top: calc(var(--inset-top) + 2 * var(--spacing));
             }
 
             .preview.image img {
@@ -239,6 +239,7 @@ export class AttachmentDialog extends Dialog<{ info?: AttachmentInfo; file?: Fil
             confirmLabel: $l("Save"),
             value: this.info.name,
             label: $l("Attachment Name"),
+            placeholder: $l("Enter attachment name"),
             validate: async (name: string) => {
                 if (!name) {
                     throw $l("Please enter an attachment name!");
@@ -260,8 +261,8 @@ export class AttachmentDialog extends Dialog<{ info?: AttachmentInfo; file?: Fil
 
         return html`
             <div class="fullbleed vertical layout background">
-                <header class="padded center-aligning horizontal layout">
-                    <div class="stretch bold margined ellipsis">${this.info.name}</div>
+                <header class="dialog-header center-aligning horizontal layout">
+                    <div class="stretch large regular ellipsis">${this.info.name}</div>
 
                     <pl-button class="transparent round" @click=${this._edit}>
                         <pl-icon icon="edit"></pl-icon>

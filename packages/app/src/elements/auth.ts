@@ -42,6 +42,7 @@ export class Auth extends StartForm {
                         required
                         select-on-focus
                         .label=${$l("Email Address")}
+                        .placeholder=${$l("Enter email address")}
                         class="animated"
                         @enter=${() => this._submit()}
                     >

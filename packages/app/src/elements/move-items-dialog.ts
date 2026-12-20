@@ -32,27 +32,27 @@ export class MoveItemsDialog extends Dialog<{ vault: Vault; item: VaultItem }[],
 
         return html`
             ${this.renderHeader($l("Move {0} To", itemsDescription), "share")}
+            <div class="dialog-body">
+                <div class="padded spacing vertical layout">
+                    <div class="padded subtle text-centering" ?hidden=${!!this.vaults.length}>
+                        ${$l("No target vaults available!")}
+                    </div>
 
-            <div class="padded spacing vertical layout">
-                <div class="padded subtle text-centering" ?hidden=${!!this.vaults.length}>
-                    ${$l("No target vaults available!")}
-                </div>
-
-                <pl-select
-                    id="vaultSelect"
-                    .options=${this.vaults.map((vault) => vaultOption(vault, "write"))}
-                    .label=${$l("Vault")}
-                    ?hidden=${!this.vaults.length}
-                >
-                </pl-select>
-
-                <div class="horizontal evenly stretching spacing layout">
-                    <pl-button @click=${this._enter} class="primary" ?disabled=${!this.vaults.length} id="enterButton">
-                        ${this.items.length === 1 ? $l("Move Item") : $l("Move Items")}
-                    </pl-button>
-                    <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+                    <pl-select
+                        id="vaultSelect"
+                        .options=${this.vaults.map((vault) => vaultOption(vault, "write"))}
+                        .label=${$l("Vault")}
+                        ?hidden=${!this.vaults.length}
+                    >
+                    </pl-select>
                 </div>
             </div>
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
+                <pl-button @click=${this._enter} class="primary" ?disabled=${!this.vaults.length} id="enterButton">
+                    ${this.items.length === 1 ? $l("Move Item") : $l("Move Items")}
+                </pl-button>
+                <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+            </footer>
         `;
     }
 

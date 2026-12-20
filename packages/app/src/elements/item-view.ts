@@ -119,9 +119,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     @dialog("pl-history-entry-dialog")
     private _historyEntryDialog: HistoryEntryDialog;
 
-    // @dialog("pl-field-type-dialog")
-    // private _fieldTypeDialog: FieldTypeDialog;
-
     // private _draggingIndex = -1;
     //
     // private _dragOverIndex = -1;
@@ -724,6 +721,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                               ${$l("Expire")}
                                               <pl-input
                                                   id="expiresAfter"
+                                                  .placeholder=${$l("Days")}
                                                   class="slim margined text-right-aligning"
                                                   type="number"
                                                   pattern="[0-9]*"
