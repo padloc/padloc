@@ -674,46 +674,41 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
             ${until(this._renderBiometricUnlockButton(), "")}
             ${devices.length
                 ? html`<h3 class="small subtle padded">${$l("Manage other devices")}</h3>
-                      <div class="box">
-                          <pl-list>
-                              ${devices.map(({ entry, authenticator }) => {
-                                  const device = authenticator?.device;
-                                  return html`
-                                      <div class="padded list-item center-aligning horizontal layout">
-                                          <div class="stretch collapse security-entry">
-                                              ${this._renderDeviceName(device)}
-                                              <div class="tiny wrapping tags top-margined">
-                                                  ${authenticator
-                                                      ? html`
-                                                            <div
-                                                                class="tag"
-                                                                title="Last Used: ${authenticator.lastUsed
-                                                                    ? formatDate(authenticator.lastUsed)
-                                                                    : $l("never")}"
-                                                            >
-                                                                <pl-icon icon="time" class="inline"></pl-icon>
-                                                                ${authenticator.lastUsed
-                                                                    ? until(
-                                                                          formatDateFromNow(authenticator.lastUsed),
-                                                                          ""
-                                                                      )
-                                                                    : $l("never")}
-                                                            </div>
-                                                        `
-                                                      : ""}
-                                              </div>
+                      <pl-list>
+                          ${devices.map(({ entry, authenticator }) => {
+                              const device = authenticator?.device;
+                              return html`
+                                  <div class="padded list-item center-aligning horizontal layout">
+                                      <div class="stretch collapse security-entry">
+                                          ${this._renderDeviceName(device)}
+                                          <div class="tiny wrapping tags top-margined">
+                                              ${authenticator
+                                                  ? html`
+                                                        <div
+                                                            class="tag"
+                                                            title="Last Used: ${authenticator.lastUsed
+                                                                ? formatDate(authenticator.lastUsed)
+                                                                : $l("never")}"
+                                                        >
+                                                            <pl-icon icon="time" class="inline"></pl-icon>
+                                                            ${authenticator.lastUsed
+                                                                ? until(formatDateFromNow(authenticator.lastUsed), "")
+                                                                : $l("never")}
+                                                        </div>
+                                                    `
+                                                  : ""}
                                           </div>
-                                          <pl-button
-                                              class="slim transparent reveal-on-parent-hover"
-                                              @click=${() => this._revokeBiometricUnlock(entry, device)}
-                                          >
-                                              <pl-icon icon="delete"></pl-icon>
-                                          </pl-button>
                                       </div>
-                                  `;
-                              })}
-                          </pl-list>
-                      </div>`
+                                      <pl-button
+                                          class="slim transparent reveal-on-parent-hover"
+                                          @click=${() => this._revokeBiometricUnlock(entry, device)}
+                                      >
+                                          <pl-icon icon="delete"></pl-icon>
+                                      </pl-button>
+                                  </div>
+                              `;
+                          })}
+                      </pl-list>`
                 : ""}
         `;
     }

@@ -69,6 +69,8 @@ export class Settings extends Serializable {
     /** Shared across organization lists, independently of the item list. */
     orgListWidthPercent = 0;
     reportListWidthPercent = 0;
+    showItemListFields = true;
+    unmaskListFieldsOnHover = false;
     /** Toggle favicons */
     favicons = true;
     /** Enable badge on web extension icon */

@@ -9,12 +9,17 @@ import { customElement, query } from "lit/decorators.js";
 import { shared } from "../styles";
 import { Settings } from "@padloc/core/src/app";
 import { ToggleButton } from "./toggle-button";
-import "./popover";
 import "./icon";
 
 @customElement("pl-settings-display")
 export class SettingsDisplay extends StateMixin(LitElement) {
     static styles = [shared, pillStyles];
+
+    @query("#showItemListFieldsButton")
+    private _showItemListFieldsButton: ToggleButton;
+
+    @query("#unmaskListFieldsOnHoverButton")
+    private _unmaskListFieldsOnHoverButton: ToggleButton;
 
     @query("#faviconsButton")
     private _faviconsButton: ToggleButton;
@@ -29,6 +34,8 @@ export class SettingsDisplay extends StateMixin(LitElement) {
 
     private _updateSettings() {
         this.app.setSettings({
+            showItemListFields: this._showItemListFieldsButton.active,
+            unmaskListFieldsOnHover: this._unmaskListFieldsOnHoverButton.active,
             favicons: this._faviconsButton.active,
             unmaskFieldsOnHover: this._unmaskFieldsOnHoverButton.active,
         });
@@ -65,16 +72,28 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                     </section>
 
                     <section class="margined">
-                        <h2 class="padded semibold horizontal center-aligning layout">
-                            <div class="uppercase stretch section-title">${$l("Favicons")}</div>
-                            <pl-icon icon="info-round" class="subtle"></pl-icon>
-                            <pl-popover trigger="hover" class="small double-padded regular" style="max-width: 20em">
-                                ${$l(
-                                    "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
-                                    process.env.PL_APP_NAME!
-                                )}
-                            </pl-popover>
-                        </h2>
+                        <h2 class="padded uppercase semibold section-title">${$l("List View")}</h2>
+                        <div class="small subtle padded">
+                            ${$l("Show fields below each item name. Turn this off for a more compact list.")}
+                        </div>
+                        <pl-toggle-button
+                            id="showItemListFieldsButton"
+                            .active=${this.state.settings.showItemListFields}
+                            .label=${$l("Show Fields")}
+                            reverse
+                        ></pl-toggle-button>
+                        <div class="small subtle padded top-margined">
+                            ${$l("Reveal a masked field when you hover over it in the vault item list.")}
+                        </div>
+                        <pl-toggle-button
+                            id="unmaskListFieldsOnHoverButton"
+                            .active=${this.state.settings.unmaskListFieldsOnHover}
+                            .label=${$l("Reveal Masked Fields on Hover")}
+                            reverse
+                        ></pl-toggle-button>
+                        <div class="small subtle padded top-margined">
+                            ${$l("Automatically load website icons for items with a URL.")}
+                        </div>
                         <pl-toggle-button
                             id="faviconsButton"
                             .active=${this.state.settings.favicons}
@@ -84,19 +103,16 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                     </section>
 
                     <section class="margined">
-                        <h2 class="padded semibold horizontal center-aligning layout">
-                            <div class="uppercase stretch section-title">${$l("Masked Fields")}</div>
-                            <pl-icon icon="info-round" class="subtle"></pl-icon>
-                            <pl-popover trigger="hover" class="small double-padded regular" style="max-width: 20em">
-                                ${$l(
-                                    `If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.`
-                                )}
-                            </pl-popover>
-                        </h2>
+                        <h2 class="padded uppercase semibold section-title">${$l("Detail View")}</h2>
+                        <div class="small subtle padded">
+                            ${$l(
+                                "Reveal masked values such as passwords and credit card numbers when you hover over them."
+                            )}
+                        </div>
                         <pl-toggle-button
                             id="unmaskFieldsOnHoverButton"
                             .active=${this.state.settings.unmaskFieldsOnHover}
-                            .label=${$l("Reveal On Hover")}
+                            .label=${$l("Reveal Masked Fields on Hover")}
                             reverse
                         ></pl-toggle-button>
                     </section>

@@ -1,3 +1,4 @@
+import { optionRow } from "./select-options";
 import { orgRowStyles } from "./org-row-styles";
 import "./search-input";
 import "./drawer";
@@ -102,6 +103,13 @@ export const accessStyles = css`
     pl-select:is([data-access="read"], [data-access="write"]) {
         --button-background: color-mix(in srgb, var(--button-color) 12%, transparent);
         --button-border-color: color-mix(in srgb, var(--button-color) 30%, transparent);
+    }
+
+    @media (hover: hover) {
+        pl-select[data-access]:not([disabled]):hover {
+            --button-background: color-mix(in srgb, var(--button-color) 20%, transparent);
+            --button-border-color: color-mix(in srgb, var(--button-color) 55%, transparent);
+        }
     }
 `;
 
@@ -234,20 +242,22 @@ export function accessList(items: AccessRow[]) {
 export function renderAccessRow(row: ReturnType<typeof sortedAccessRows>[number], { showInherited = true } = {}) {
     const { details, label, change, inherited, minimum, access } = row;
     const options = [
-        { value: "write", color: "var(--access-write-color)", label: $l("Write") },
+        { value: "write", color: "var(--access-write-color)", label: $l("Write"), icon: "edit" },
         {
             value: "read",
             color: "var(--access-read-color)",
             label: $l("Read"),
+            icon: "show",
             disabled: minimum === "write",
         },
         {
             value: "none",
             color: "var(--tab-color)",
             label: $l("No access"),
+            icon: "hide",
             disabled: minimum !== "none",
         },
-    ];
+    ].map(({ icon, ...option }) => ({ ...option, content: optionRow(icon, option.label) }));
     return html`<div class="padded list-item">
         <div class="horizontal layout spacing center-aligning">
             ${details}

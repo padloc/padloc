@@ -140,6 +140,10 @@ export class Select<T = any> extends LitElement {
                 color: var(--option-color, inherit);
             }
 
+            :host([data-access]) option.popover-padded {
+                padding-block: 0.55em;
+            }
+
             option:enabled:is(:hover, :focus-visible) {
                 background: color-mix(in srgb, var(--option-color, var(--accent)) 9%, transparent);
                 color: var(--option-color, var(--accent));

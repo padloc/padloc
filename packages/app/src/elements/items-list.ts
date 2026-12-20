@@ -78,6 +78,23 @@ export class VaultItemListItem extends LitElement {
     @property({ attribute: false })
     auditType?: AuditType;
 
+    @property({ attribute: false })
+    showFields = true;
+
+    @property({ attribute: false })
+    revealOnHover = false;
+
+    @state()
+    private _revealedField?: Field;
+
+    private _maskField() {
+        this._revealedField = undefined;
+    }
+
+    willUpdate(changes: Map<string, unknown>) {
+        if (changes.has("item") || changes.has("showFields") || changes.has("revealOnHover")) this._maskField();
+    }
+
     @state()
     private _canScrollRight = false;
 
@@ -110,6 +127,7 @@ export class VaultItemListItem extends LitElement {
     }
 
     disconnectedCallback() {
+        this._maskField();
         this._fieldResize.disconnect();
         super.disconnectedCallback();
     }
@@ -119,6 +137,7 @@ export class VaultItemListItem extends LitElement {
     }
 
     private _scroll() {
+        if (!this.showFields) return;
         const { scrollLeft, scrollWidth, offsetWidth } = this._scroller;
         this._canScrollLeft = scrollLeft > 8;
         this._canScrollRight = scrollLeft < scrollWidth - offsetWidth - 8;
@@ -423,6 +442,13 @@ export class VaultItemListItem extends LitElement {
                 )}
             </div>
 
+            ${this.showFields ? this._renderFields() : nothing}
+        `;
+    }
+
+    private _renderFields() {
+        const { item, vault } = this;
+        return html`
             <div class="relative">
                 <pl-button
                     class="small round skinny move-left-button"
@@ -454,6 +480,12 @@ export class VaultItemListItem extends LitElement {
                                 item.auditResults.some(
                                     (result) => result.type === this.auditType && result.fieldIndex === i
                                 )}
+                                @pointerenter=${(e: PointerEvent) => {
+                                    if (this.revealOnHover && f.def.mask && e.pointerType === "mouse")
+                                        this._revealedField = f;
+                                }}
+                                @pointerleave=${this._maskField}
+                                @pointercancel=${this._maskField}
                                 @click=${(e: MouseEvent) => this._copyField({ vault, item }, i, e)}
                                 draggable="true"
                                 @dragstart=${(e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
@@ -466,7 +498,9 @@ export class VaultItemListItem extends LitElement {
                                     ${f.type === "totp"
                                         ? html`<pl-totp class="item-field-value" .secret=${f.value}></pl-totp>`
                                         : f.value
-                                        ? html` <div class="item-field-value">${f.format(true)}</div>`
+                                        ? html` <div class="item-field-value">
+                                              ${f.format(this._revealedField !== f)}
+                                          </div>`
                                         : html`<div class="item-field-value faded">[${$l("empty")}]</div>`}
                                 </div>
 
@@ -597,6 +631,8 @@ export function vaultItemRow(
                 .vault=${vault}
                 .warning=${warning}
                 .auditType=${auditType}
+                .revealOnHover=${!auditType && app.settings.unmaskListFieldsOnHover}
+                .showFields=${!!auditType || app.settings.showItemListFields}
                 ?inert=${!!auditType}
                 .selected=${multiSelected}
                 class="stretch collapse"
@@ -975,6 +1011,8 @@ export class ItemsList extends StateMixin(LitElement) {
                     .guard=${(({ item, vault }: ListItem) => [
                         item.name,
                         item.tags,
+                        app.settings.showItemListFields,
+                        app.settings.unmaskListFieldsOnHover,
                         item.fields,
                         vault,
                         item.id === this.selected,
