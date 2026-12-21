@@ -13,21 +13,21 @@ export class TagsInput extends LitElement {
     @property({ type: Boolean, reflect: true })
     readonly = false;
 
+    @property({ type: Boolean })
+    disabled = false;
+
     focus() {
+        if (this.disabled) return;
+        if (this.readonly) {
+            this.dispatchEvent(new CustomEvent("edit-tags"));
+            return;
+        }
+        this.classList.add("focused");
         this._input.focus();
     }
 
     @query("input")
     private _input: HTMLInputElement;
-
-    @query(".results")
-    private _results: HTMLDivElement;
-
-    connectedCallback(): void {
-        super.connectedCallback();
-        this.addEventListener("focus", () => this._focus());
-        this.addEventListener("blur", () => this._blur());
-    }
 
     private _keydown(e: KeyboardEvent) {
         if (e.key === "Enter") {
@@ -54,20 +54,10 @@ export class TagsInput extends LitElement {
         }
     }
 
-    private _hideResultsTimeout: number;
-
-    private _focus() {
-        if (this.readonly) {
-            return;
-        }
-        window.clearTimeout(this._hideResultsTimeout);
-        this._results.style.display = "";
-        this.classList.add("focused");
-    }
-
     private _blur() {
         this.classList.remove("focused");
-        this._hideResultsTimeout = window.setTimeout(() => (this._results.style.display = "none"), 150);
+        this._input.value = "";
+        this.requestUpdate();
     }
 
     static styles = [
@@ -79,7 +69,7 @@ export class TagsInput extends LitElement {
                 align-items: center;
                 gap: 0.3em;
                 flex-wrap: wrap;
-                border: solid 1px var(--input-border-color);
+                border: solid 1px transparent;
                 border-radius: 0.5em;
                 position: relative;
                 z-index: 1;
@@ -94,16 +84,13 @@ export class TagsInput extends LitElement {
                 width: 100%;
             }
 
-            :host([readonly]) {
-                border-color: transparent;
-            }
-
             :host(.focused) {
                 border-color: var(--input-focused-border-color);
             }
 
-            :host(:not(.focused)) i.plus {
-                opacity: 0.5;
+            :host(:not(.focused)) .add-tag,
+            :host(.focused) button {
+                display: none;
             }
 
             ${overlay(".popover-menu")}
@@ -149,7 +136,7 @@ export class TagsInput extends LitElement {
             ${this.tags.map((tag) => {
                 const { color } = app.getTagInfo(tag);
                 return html`<div
-                    class="small tag item-tag click hover ${color ? "colored" : ""}"
+                    class="small tag click hover ${color ? "colored" : ""}"
                     @click=${() => this._tagClicked(tag)}
                     style="--tag-color: ${color || "initial"}"
                 >
@@ -159,20 +146,31 @@ export class TagsInput extends LitElement {
                 </div>`;
             })}
 
+            <button
+                type="button"
+                class="small tag click hover"
+                aria-label=${$l("Add Tag")}
+                ?hidden=${this.disabled}
+                @click=${() => this.focus()}
+            >
+                <pl-icon class="inline" icon="add"></pl-icon>
+                ${this.tags.length ? "" : $l("Add Tag")}
+            </button>
             <div class="add-tag">
                 <div class="small center-aligning horizontal layout">
                     <pl-icon class="subtle" icon="add"></pl-icon>
 
                     <input
                         class="stretch"
-                        placeholder="Add Tag..."
+                        placeholder=${$l("Add Tag...")}
+                        @blur=${this._blur}
                         @keydown=${this._keydown}
                         @input=${() => this.requestUpdate()}
                         ?readonly=${this.readonly}
                     />
                 </div>
 
-                <pl-list class="small results popover-menu" style="display: none">
+                <pl-list class="small results popover-menu" @mousedown=${(event: MouseEvent) => event.preventDefault()}>
                     ${results.length
                         ? results.map(
                               ({ name, count, color }) => html`

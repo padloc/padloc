@@ -376,7 +376,7 @@ export class VaultItemListItem extends LitElement {
         if (!expiredAt && item.tags.length) {
             tags.push({
                 icon: "tag",
-                class: "item-tag",
+                class: "",
                 ...app.getTagInfo(item.tags[0]),
             });
 
@@ -384,7 +384,7 @@ export class VaultItemListItem extends LitElement {
                 tags.push({
                     icon: "tags",
                     name: `+${item.tags.length - 1}`,
-                    class: "item-tag",
+                    class: "",
                 });
             }
         }
@@ -402,7 +402,7 @@ export class VaultItemListItem extends LitElement {
             tags.push({
                 name: "",
                 icon: "favorite",
-                class: "item-tag warning",
+                class: "warning",
             });
         }
 
@@ -424,7 +424,7 @@ export class VaultItemListItem extends LitElement {
                 </div>
 
                 ${expiredAt
-                    ? html`<div class="tiny tag item-tag warning ellipsis" style="align-self: start">
+                    ? html`<div class="tiny tag warning ellipsis" style="align-self: start">
                           <pl-icon icon="expired" class="inline"></pl-icon>
                           <strong>${until(formatDateFromNow(expiredAt))}.</strong>
                       </div>`

@@ -43,18 +43,14 @@ export const misc = css`
     }
 
     .tag {
-        border-radius: var(--border-radius);
+        border-radius: 999px;
         padding: var(--tag-padding, 0.5em);
+        padding-inline: 0.6em;
         text-align: center;
         line-height: 1em;
         border: solid 1px var(--color-shade-3);
         background: color-mix(in srgb, var(--color-foreground) 1.5%, transparent);
         font-family: var(--tag-font-family, var(--font-family));
-    }
-
-    .tag.item-tag {
-        border-radius: 999px;
-        padding-inline: 0.6em;
     }
 
     .tag.colored {

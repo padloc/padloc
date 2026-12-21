@@ -146,9 +146,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                     case "addAttachment":
                         this.addAttachment();
                         break;
-                    case "addField":
-                        this._addFieldPopover.show();
-                        break;
                     case "editField":
                         this._fieldInputs[Number(actionIndex || 0)]?.focus();
                         break;
@@ -238,11 +235,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
     private _addFieldClicked(e: MouseEvent) {
         e.stopPropagation();
-        if (this._editing) {
-            this._addFieldPopover.show();
-        } else {
-            this.edit("addField");
-        }
+        this._addFieldPopover.show();
     }
 
     private async _addExpiresAfter() {
@@ -615,7 +608,8 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                     ?readonly=${!this._editing}
                                     @move=${this._move}
                                     style="margin: 0.6em 0.8em 0.2em;"
-                                    @focus=${() => !this._editing && isEditable && this.edit("editTags")}
+                                    ?disabled=${!isEditable}
+                                    @edit-tags=${() => this.edit("editTags")}
                                 ></pl-tags-input>
                             </div>
                         </div>
@@ -657,13 +651,11 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                 )}
                             </pl-list>
 
-                            <div
-                                class="double-padded text-centering border-top hover click"
-                                @click=${this._addFieldClicked}
-                            >
-                                <span class="small subtle">
-                                    <pl-icon class="inline" icon="add"></pl-icon> ${$l("Add Field")}
-                                </span>
+                            <div class="padded centering horizontal layout" ?hidden=${!this._editing}>
+                                <pl-button class="small" @click=${this._addFieldClicked}>
+                                    <pl-icon icon="add"></pl-icon>
+                                    <div>${$l("Add Field")}</div>
+                                </pl-button>
                             </div>
                         </div>
 
@@ -692,14 +684,17 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </pl-list>
 
                             <div
-                                class="double-padded text-centering border-top border-bottom hover click"
-                                @click=${() => this.addAttachment()}
+                                class="double-padded centering vertical spacing layout"
+                                ?hidden=${attachments.length > 0 && !this._editing}
                             >
-                                <span class="small ${this._isDraggingFileToAttach ? "highlighted bold" : "subtle"}">
-                                    <pl-icon class="inline" icon="add"></pl-icon> ${$l(
-                                        "Click or drag files here to add an attachment!"
-                                    )}
-                                </span>
+                                <pl-button
+                                    class="small ${this._isDraggingFileToAttach ? "primary" : ""}"
+                                    @click=${() => this.addAttachment()}
+                                >
+                                    <pl-icon icon="add"></pl-icon>
+                                    <div>${$l("Upload Attachment")}</div>
+                                </pl-button>
+                                <div class="small subtle">${$l("Drag files here to upload")}</div>
                             </div>
                         </div>
 
@@ -769,13 +764,13 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </div>
 
                             <div
-                                class="double-padded text-centering border-top hover click"
-                                @click=${() => this._addExpiresAfter()}
+                                class="double-padded centering horizontal layout border-top"
                                 ?hidden=${Boolean(this._expiresAfter)}
                             >
-                                <span class="small subtle">
-                                    <pl-icon class="inline" icon="add"></pl-icon> ${$l("Add Expiration")}
-                                </span>
+                                <pl-button class="small" @click=${() => this._addExpiresAfter()}>
+                                    <pl-icon icon="add"></pl-icon>
+                                    <div>${$l("Add Expiration")}</div>
+                                </pl-button>
                             </div>
                         </div>
 
