@@ -1,5 +1,6 @@
 import { translate as $l } from "@padloc/locale/src/translate";
 import { Input } from "./input";
+import "./password-input";
 import { Button } from "./button";
 import { Dialog } from "./dialog";
 import { customElement, property, query } from "lit/decorators.js";
@@ -63,7 +64,7 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
 
     @query("#confirmButton")
     private _confirmButton: Button;
-    @query("pl-input")
+    @query("#promptInput")
     private _input: Input;
 
     static styles = [
@@ -88,15 +89,30 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
 
                 <div class="margined" ?hidden=${!this.message}>${this.message}</div>
 
-                <pl-input
-                    class="tap"
-                    .type=${this.type}
-                    .placeholder=${this.placeholder}
-                    .label=${this.label}
-                    .pattern=${this.pattern}
-                    @enter=${() => this._confirmButton.click()}
-                >
-                </pl-input>
+                ${this.type === "password"
+                    ? html`
+                          <pl-password-input
+                              id="promptInput"
+                              class="tap"
+                              .placeholder=${this.placeholder}
+                              .label=${this.label}
+                              .pattern=${this.pattern}
+                              @enter=${() => this._confirmButton.click()}
+                          >
+                          </pl-password-input>
+                      `
+                    : html`
+                          <pl-input
+                              id="promptInput"
+                              class="tap"
+                              .type=${this.type}
+                              .placeholder=${this.placeholder}
+                              .label=${this.label}
+                              .pattern=${this.pattern}
+                              @enter=${() => this._confirmButton.click()}
+                          >
+                          </pl-input>
+                      `}
 
                 <div class="spacer"></div>
 
