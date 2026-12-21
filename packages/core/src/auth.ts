@@ -30,6 +30,18 @@ export enum AuthType {
     Oauth = "oauth",
 }
 
+/** Prefer a platform authenticator, falling back to a portable one when none is available. */
+export function selectPlatformAuthType(preferred: AuthType | null, supportedTypes: AuthType[]): AuthType | null {
+    if (
+        preferred === AuthType.WebAuthnPlatform &&
+        !supportedTypes.includes(AuthType.WebAuthnPlatform) &&
+        supportedTypes.includes(AuthType.WebAuthnPortable)
+    ) {
+        return AuthType.WebAuthnPortable;
+    }
+    return preferred;
+}
+
 export enum AuthenticatorStatus {
     Registering = "registering",
     Active = "active",
