@@ -9,7 +9,7 @@ import { alert, confirm } from "../lib/dialog";
 import "./logo";
 import { customElement, query, state } from "lit/decorators.js";
 import { css, html } from "lit";
-import { authenticate, getPlatformAuthType, supportsPlatformAuthenticator } from "@padloc/core/src/platform";
+import { authenticate, supportsPlatformAuthenticator } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import "./popover";
 
@@ -292,7 +292,6 @@ export class Unlock extends StartForm {
                 try {
                     const { token } = await authenticate({
                         purpose: AuthPurpose.AccessKeyStore,
-                        type: getPlatformAuthType()!,
                         authenticatorId: rememberedMasterKey.authenticatorId,
                     });
                     await app.unlockWithRememberedMasterKey(token);

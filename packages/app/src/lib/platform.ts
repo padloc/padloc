@@ -2,7 +2,7 @@ import { Platform, StubPlatform, DeviceInfo } from "@padloc/core/src/platform";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { WebCryptoProvider } from "./crypto";
 import { LocalStorage } from "./storage";
-import { AuthPurpose, AuthRequestStatus, AuthType } from "@padloc/core/src/auth";
+import { AuthPurpose, AuthRequestStatus, AuthType, selectPlatformAuthType } from "@padloc/core/src/auth";
 import { webAuthnClient } from "./auth/webauthn";
 import {
     StartRegisterAuthenticatorResponse,
@@ -316,16 +316,20 @@ export class WebPlatform extends StubPlatform implements Platform {
     readonly platformAuthType: AuthType | null = AuthType.WebAuthnPlatform;
 
     async supportsPlatformAuthenticator() {
-        return this.supportedAuthTypes.includes(AuthType.WebAuthnPlatform);
+        return (
+            this.supportedAuthTypes.includes(AuthType.WebAuthnPlatform) ||
+            this.supportedAuthTypes.includes(AuthType.WebAuthnPortable)
+        );
     }
 
     async registerPlatformAuthenticator(purposes: AuthPurpose[]) {
-        if (!this.platformAuthType) {
+        const type = selectPlatformAuthType(this.platformAuthType, this.supportedAuthTypes);
+        if (!type) {
             throw new Err(ErrorCode.NOT_SUPPORTED);
         }
         return this.registerAuthenticator({
             purposes,
-            type: this.platformAuthType,
+            type,
             device: app.state.device,
         });
     }

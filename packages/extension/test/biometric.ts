@@ -1,5 +1,6 @@
 import { strict as assert } from "assert";
 import { supportsExtensionBiometrics } from "../src/biometric";
+import { AuthType, selectPlatformAuthType } from "@padloc/core/src/auth";
 
 describe("extension biometric controls", () => {
     it("enables Chromium controls independently of Firefox metadata", () => {
@@ -16,5 +17,20 @@ describe("extension biometric controls", () => {
     it("does not enable unvalidated browser targets", () => {
         assert.equal(supportsExtensionBiometrics("safari", "150.0", "test@example.com"), false);
         assert.equal(supportsExtensionBiometrics(undefined, "", ""), false);
+    });
+});
+
+describe("platform authenticator fallback", () => {
+    it("prefers platform authenticators and falls back to portable ones", () => {
+        assert.equal(
+            selectPlatformAuthType(AuthType.WebAuthnPlatform, [AuthType.WebAuthnPlatform, AuthType.WebAuthnPortable]),
+            AuthType.WebAuthnPlatform
+        );
+        assert.equal(
+            selectPlatformAuthType(AuthType.WebAuthnPlatform, [AuthType.WebAuthnPortable]),
+            AuthType.WebAuthnPortable
+        );
+        assert.equal(selectPlatformAuthType(AuthType.PublicKey, [AuthType.WebAuthnPortable]), AuthType.PublicKey);
+        assert.equal(selectPlatformAuthType(null, [AuthType.WebAuthnPortable]), null);
     });
 });

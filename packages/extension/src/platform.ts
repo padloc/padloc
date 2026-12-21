@@ -47,15 +47,19 @@ export class ExtensionPlatform extends WebPlatform {
 
     get supportedAuthTypes() {
         if (process.env.PL_EXTENSION_BROWSER === "safari") return [AuthType.Email, AuthType.Totp, AuthType.PublicKey];
+        const biometricsSupported = supportsExtensionBiometrics(
+            process.env.PL_EXTENSION_BROWSER,
+            this._firefoxVersion,
+            process.env.PL_WEB_EXTENSION_FIREFOX_ID
+        );
         return [
             AuthType.Email,
             AuthType.Totp,
-            ...(supportsExtensionBiometrics(
-                process.env.PL_EXTENSION_BROWSER,
-                this._firefoxVersion,
-                process.env.PL_WEB_EXTENSION_FIREFOX_ID
-            ) && webAuthnClient.supportsType(AuthType.WebAuthnPlatform)
+            ...(biometricsSupported && webAuthnClient.supportsType(AuthType.WebAuthnPlatform)
                 ? [AuthType.WebAuthnPlatform]
+                : []),
+            ...(biometricsSupported && webAuthnClient.supportsType(AuthType.WebAuthnPortable)
+                ? [AuthType.WebAuthnPortable]
                 : []),
         ];
     }
@@ -63,7 +67,10 @@ export class ExtensionPlatform extends WebPlatform {
     async supportsPlatformAuthenticator() {
         if (process.env.PL_EXTENSION_BROWSER === "safari") return this.biometricKeyStore.isSupported();
         await Promise.all([webAuthnClient.ready, this._browserReady]);
-        return this.supportedAuthTypes.includes(AuthType.WebAuthnPlatform);
+        return (
+            this.supportedAuthTypes.includes(AuthType.WebAuthnPlatform) ||
+            this.supportedAuthTypes.includes(AuthType.WebAuthnPortable)
+        );
     }
 
     async getDeviceInfo() {
