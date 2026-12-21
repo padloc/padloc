@@ -365,18 +365,17 @@ export class VaultItemListItem extends LitElement {
 
     render() {
         const { item, vault, warning } = this;
-        const tags: Array<TagInfo & { icon: string; class: string }> = [];
+        const tags: Array<TagInfo & { icon: string; warning?: boolean }> = [];
 
         const expiredAt = this.auditType === AuditType.ExpiredItem ? item.expiresAt : undefined;
 
         if (warning) {
-            tags.push({ icon: "error", class: "warning", name: "" });
+            tags.push({ icon: "error", warning: true, name: "" });
         }
 
         if (!expiredAt && item.tags.length) {
             tags.push({
                 icon: "tag",
-                class: "",
                 ...app.getTagInfo(item.tags[0]),
             });
 
@@ -384,7 +383,6 @@ export class VaultItemListItem extends LitElement {
                 tags.push({
                     icon: "tags",
                     name: `+${item.tags.length - 1}`,
-                    class: "",
                 });
             }
         }
@@ -394,7 +392,6 @@ export class VaultItemListItem extends LitElement {
             tags.push({
                 name: attCount.toString(),
                 icon: "attachment",
-                class: "",
             });
         }
 
@@ -402,11 +399,9 @@ export class VaultItemListItem extends LitElement {
             tags.push({
                 name: "",
                 icon: "favorite",
-                class: "warning",
+                warning: true,
             });
         }
-
-        // tags.push({ name, icon: "vault", class: "highlight" });
 
         return html`
             <div class="item-header spacing center-aligning horizontal layout">
@@ -432,7 +427,7 @@ export class VaultItemListItem extends LitElement {
                 ${tags.map(
                     (tag) => html`
                         <div
-                            class="tiny tag ${tag.class} ${tag.color ? "colored" : ""} ellipsis"
+                            class="tiny tag ${tag.warning ? "warning" : ""} ${tag.color ? "colored" : ""} ellipsis"
                             style="align-self: start; --tag-color: ${tag.color || "initial"}"
                         >
                             ${tag.icon ? html`<pl-icon icon="${tag.icon}" class="inline"></pl-icon>` : ""}

@@ -88,7 +88,7 @@
     "mail": "packages/app/src/elements/menu.ts",
     "markdown": "packages/app/src/elements/rich-input.ts",
     "members": "packages/app/src/elements/invite-recipient.ts",
-    "menu": "packages/app/src/elements/orgs-list.ts",
+    "menu": "packages/app/src/elements/app.ts",
     "mobile": "packages/app/src/elements/settings-security.ts",
     "month": "packages/core/src/item.ts",
     "more": "packages/app/src/elements/item-view.ts",

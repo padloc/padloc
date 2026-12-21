@@ -9,7 +9,6 @@ import { StateMixin } from "../mixins/state";
 import { Button } from "./button";
 import "./icon";
 import "./member-item";
-import "./group-item";
 import "./scroller";
 import { VirtualList } from "./virtual-list";
 import { repeat } from "lit/directives/repeat.js";

@@ -22,26 +22,6 @@ export const misc = css`
         transform-origin: center 49%;
     }
 
-    .tags {
-        display: flex;
-        overflow-x: auto;
-        align-items: center;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .tags.wrapping {
-        flex-wrap: wrap;
-        overflow: visible;
-        gap: 0.5em 0;
-    }
-
-    .tags::after {
-        content: "";
-        display: block;
-        width: 1px;
-        flex: none;
-    }
-
     .tag {
         border-radius: 999px;
         padding: var(--tag-padding, 0.5em);
@@ -58,15 +38,6 @@ export const misc = css`
         color: color-mix(in srgb, var(--tag-color) 64%, var(--color-foreground));
         background: color-mix(in srgb, var(--tag-color) 7%, var(--color-background));
         border-color: color-mix(in srgb, var(--tag-color) 32%, transparent);
-    }
-
-    .tags .tag:not(:last-child) {
-        margin-right: 0.5em;
-    }
-
-    .tag.ghost {
-        border: dashed 1px;
-        background: transparent;
     }
 
     .company-name {
@@ -136,7 +107,6 @@ export const misc = css`
         background: var(--color-background);
     }
 
-    .background-dark,
     .bg-dark {
         background: var(--color-background-dark);
     }
@@ -144,10 +114,6 @@ export const misc = css`
     .uppercase {
         font-variant: all-small-caps;
         letter-spacing: 0.1em;
-    }
-
-    .font-mono {
-        font-family: var(--font-family-mono);
     }
 
     .border-bottom {
@@ -168,11 +134,6 @@ export const misc = css`
 
     :not(:hover) > .reveal-on-parent-hover:not(:focus-within) {
         opacity: 0;
-    }
-
-    :not(:hover) > .show-on-parent-hover,
-    :hover > .hide-on-parent-hover {
-        display: none;
     }
 
     .list-item {

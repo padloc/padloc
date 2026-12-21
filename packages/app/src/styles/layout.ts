@@ -147,11 +147,6 @@ export const layout = css`
         padding-bottom: var(--spacing);
     }
 
-    .horizontally-double-padded {
-        padding-left: calc(2 * var(--spacing));
-        padding-right: calc(2 * var(--spacing));
-    }
-
     .horizontally-half-padded {
         padding-left: calc(0.5 * var(--spacing));
         padding-right: calc(0.5 * var(--spacing));
@@ -189,22 +184,8 @@ export const layout = css`
         margin-right: calc(2 * var(--spacing));
     }
 
-    .vertically-half-margined {
-        margin-top: calc(0.5 * var(--spacing));
-        margin-bottom: calc(0.5 * var(--spacing));
-    }
-
-    .vertically-double-margined {
-        margin-top: calc(2 * var(--spacing));
-        margin-bottom: calc(2 * var(--spacing));
-    }
-
     .bottom-margined {
         margin-bottom: var(--spacing);
-    }
-
-    .bottom-half-margined {
-        margin-bottom: calc(0.5 * var(--spacing));
     }
 
     .top-margined {
@@ -282,14 +263,6 @@ export const layout = css`
 
     .scrolling {
         overflow: auto;
-    }
-
-    .scrolling-vertically {
-        overflow: hidden auto;
-    }
-
-    .scrolling-horizontally {
-        overflow: auto hidden;
     }
 
     .grid {
@@ -373,43 +346,12 @@ export const layout = css`
         }
     }
 
-    .min-width-10em {
-        min-width: 10em;
-    }
-
-    .min-width-20em {
-        min-width: 20em;
-    }
-
-    .min-width-30em {
-        min-width: 30em;
-    }
-
-    .min-width-40em {
-        min-width: 40em;
-    }
-
-    .max-width-10em {
-        max-width: 10em;
-    }
-
     .max-width-20em {
         max-width: 20em;
     }
 
     .max-width-30em {
         max-width: 30em;
-    }
-
-    .max-width-40em {
-        max-width: 40em;
-    }
-
-    .top-right-corner {
-        position: absolute;
-        top: var(--spacing);
-        right: var(--spacing);
-        z-index: 1;
     }
 
     @media (min-width: 801px) {
