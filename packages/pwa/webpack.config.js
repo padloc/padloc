@@ -1,5 +1,5 @@
 const { resolve, join } = require("path");
-const { readFileSync, writeFileSync } = require("fs");
+const { existsSync, readFileSync, writeFileSync } = require("fs");
 const { EnvironmentPlugin } = require("webpack");
 const { InjectManifest } = require("workbox-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
@@ -172,10 +172,14 @@ const config = {
                         })
                         .toBuffer();
 
-                    compilation.assets["favicon.png"] = {
-                        source: () => icon,
-                        size: () => Buffer.byteLength(icon),
-                    };
+                    const darkPath = join(assetsDir, "favicon-dark.png");
+                    const darkIcon = existsSync(darkPath) ? readFileSync(darkPath) : icon;
+                    for (const [file, image] of Object.entries({ "favicon.png": icon, "favicon-dark.png": darkIcon })) {
+                        compilation.assets[file] = {
+                            source: () => image,
+                            size: () => image.length,
+                        };
+                    }
 
                     return true;
                 });
@@ -292,7 +296,7 @@ module.exports = ({ WEBPACK_SERVE = false } = {}) => ({
                   new InjectManifest({
                       swSrc: resolve(__dirname, "../app/src/sw.ts"),
                       swDest: "sw.js",
-                      exclude: [/favicon\.png$/, /\.map$/],
+                      exclude: [/favicon(-dark)?\.png$/, /\.map$/],
                   }),
               ]),
     ],
