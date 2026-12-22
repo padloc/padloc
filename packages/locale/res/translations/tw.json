@@ -1396,6 +1396,10 @@
     "必須要使用新版本的 {0} 才能同步此密碼庫。請立即更新至最新版本！"
   ],
   [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    ""
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "因您不再有存取權限，此密碼庫無法同步"
   ],

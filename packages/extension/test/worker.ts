@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from "fs";
 import { resolve } from "path";
 import { runInNewContext } from "vm";
 import { Account, UnlockedAccount } from "@padloc/core/src/account";
+import { ceremonyPort } from "../src/passkeys/protocol";
+import { AuthInfo } from "@padloc/core/src/api";
 import { AppState } from "@padloc/core/src/app";
 import { Vault } from "@padloc/core/src/vault";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
@@ -31,6 +33,10 @@ function event() {
     return {
         listeners,
         addListener: (listener: (...args: any[]) => any) => listeners.push(listener),
+        removeListener: (listener: (...args: any[]) => any) => {
+            const index = listeners.indexOf(listener);
+            if (index >= 0) listeners.splice(index, 1);
+        },
         emit: (...args: any[]) => listeners.map((listener) => listener(...args)),
     };
 }
@@ -64,6 +70,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
     const browser = {
         runtime: {
             id: "padloc-test",
+            getBrowserInfo: async () => ({ version: "150" }),
             getURL: (path: string) => `${extensionScheme}://padloc-test/${path}`,
             onMessage: event(),
             onConnect: event(),
@@ -126,6 +133,8 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         browser,
         chrome: browser,
         crypto: webcrypto,
+        atob,
+        btoa,
         TextEncoder,
         TextDecoder,
         URL,
@@ -209,6 +218,57 @@ describe("built MV3 worker lifecycle", function () {
         worker = startWorker(local, session, clock);
     });
     after(() => worker?.stop());
+
+    it("only requires server support for registration, before prompting for unlock", async () => {
+        for (const supported of [false, true]) {
+            const authInfo = supported ? new AuthInfo({ serverCapabilities: ["passkeys"] }).toRaw() : null;
+            const instance = startWorker({ [stateKey]: { ...local[stateKey], authInfo } }, {}, clock);
+            let tabChecks = 0;
+            // Stop at the active tab check, just before opening the approval window.
+            Object.assign(instance.browser.tabs, {
+                get: async () => {
+                    tabChecks++;
+                    return { active: false };
+                },
+            });
+            try {
+                for (const request of [
+                    {
+                        operation: "create",
+                        userHandle: "AQ",
+                        userName: "user",
+                        excludeCredentials: [],
+                        credProps: false,
+                    },
+                    { operation: "get", allowCredentials: [] },
+                ]) {
+                    const onMessage = event();
+                    const reply = new Promise<any>((postMessage) => {
+                        instance.browser.runtime.onConnect.emit({
+                            name: ceremonyPort,
+                            sender: {
+                                id: "padloc-test",
+                                frameId: 0,
+                                tab: { id: 1 },
+                                origin: "https://example.com",
+                                url: "https://example.com/login",
+                                documentLifecycle: "active",
+                            },
+                            onMessage,
+                            onDisconnect: event(),
+                            postMessage,
+                            disconnect: () => {},
+                        });
+                    });
+                    onMessage.emit({ ...request, rpId: "example.com", challenge: "AQID" });
+                    assert.equal((await reply).status, "native");
+                    assert.equal(tabChecks, Number(supported) + Number(request.operation === "get"));
+                }
+            } finally {
+                instance.stop();
+            }
+        }
+    });
 
     it("starts locked, then stores a genuine unlock only in session memory", async () => {
         const originalSnapshot = JSON.stringify(local);

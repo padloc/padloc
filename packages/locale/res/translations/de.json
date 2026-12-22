@@ -1396,6 +1396,10 @@
     "Eine neuere Version von {0} wird benötigt, um diesen Tresor zu synchronisieren. Bitte aktualisieren sie jetzt auf die neueste Version!"
   ],
   [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    ""
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Dieser Tresor konnte nicht synchronisiert werden, weil du keinen Zugriff mehr hast."
   ],

@@ -109,8 +109,9 @@ export class PasskeyProvider {
         }
         const available = await this._run(async () => {
             if (!this._pending.has(ceremony.token)) return false;
-            const unlockId = await this._getUnlockId();
             if (!this._app.state.loggedIn || !this._app.account) return false;
+            if (ceremony.request.operation === "create" && !this._app.authInfo?.supportsPasskeys) return false;
+            const unlockId = await this._getUnlockId();
             ceremony.accountId = this._app.account.id;
             // Offer to look up passkeys after unlock. The site receives no
             // indication that a specific credential exists in a locked vault.

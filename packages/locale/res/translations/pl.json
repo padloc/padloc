@@ -1396,6 +1396,10 @@
     "Do synchronizacji tego sejfu wymagana jest nowsza wersja {0}. Proszę zaktualizować do najnowszej wersji teraz!"
   ],
   [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    ""
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Ten sejf nie mógł zostać zsynchronizowany, ponieważ nie masz już do niego dostępu."
   ],

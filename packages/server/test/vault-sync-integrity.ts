@@ -1,6 +1,7 @@
 import { strict as assert } from "assert";
 import { suite, test, afterEach } from "mocha";
 import { Account, UnlockedAccount } from "@padloc/core/src/account";
+import { AuthInfo } from "@padloc/core/src/api";
 import { App, AppState } from "@padloc/core/src/app";
 import { MemoryAttachmentStorage } from "@padloc/core/src/attachment";
 import { Auth } from "@padloc/core/src/auth";
@@ -73,6 +74,7 @@ async function fixture() {
         return new Vault().fromRaw(await (await controller()).process(request));
     };
     const api = {
+        getAuthInfo: async () => (await controller()).getAuthInfo(),
         getOrg: async (id: string) => (await controller()).getOrg(id),
         getVault: async (id: string) => (await controller()).getVault(id),
         updateVault: (vault: Vault) => updateVault(vault.toRaw()),
@@ -103,7 +105,7 @@ async function fixture() {
         await remote.save(vault);
         vaults.push(vault);
     }
-    app.setState({ account, orgs: [org], vaults });
+    app.setState({ account, orgs: [org], vaults, authInfo: await api.getAuthInfo() });
     await app.save();
 
     const secondClient = async () => {
@@ -117,7 +119,7 @@ async function fixture() {
         await second.load(false);
         // Start from the same encrypted state without sharing live vault objects.
         const state = new AppState().fromJSON(app.state.toJSON());
-        second.setState({ account: state.account, orgs: state.orgs, vaults: state.vaults });
+        second.setState({ authInfo: state.authInfo, account: state.account, orgs: state.orgs, vaults: state.vaults });
         await second.unlockWithMasterKey(masterKey, false);
         await second.save();
         return second;
@@ -145,16 +147,50 @@ async function fixture() {
         await vault.unlock(reader as UnlockedAccount);
         return vault.items.get(`item-${id}`)!;
     };
-    return { app, local, remote, platform, api, edit, restart, remoteItem, secondClient, updateVault, controller };
+    return { app, local, remote, platform, api, edit, restart, remoteItem, secondClient, updateVault };
 }
 
 suite("Vault sync integrity", () => {
     const previousPlatform = getPlatform();
     afterEach(() => setPlatform(previousPlatform));
 
-    test("syncs passkeys across clients and rejects writes from clients on the old protocol", async () => {
-        const { app, api, secondClient, updateVault, controller } = await fixture();
+    test("syncs ordinary vaults with servers that omit capabilities", async () => {
+        const { app, api, secondClient } = await fixture();
+        api.getAuthInfo = async () => new AuthInfo().fromRaw({ version: "4.0.0" });
+        await app.fetchAuthInfo();
+        assert.equal(app.authInfo?.supportsPasskeys, false);
+        const vault = app.mainVault!;
+        vault.items.update(new VaultItem({ id: "ordinary", name: "Ordinary" }));
+        await app.saveVault(vault);
+        await app.syncVault({ id: vault.id });
+        const other = await secondClient();
+        await other.syncVault({ id: vault.id });
+        assert.equal(other.mainVault!.items.get("ordinary")?.name, "Ordinary");
+    });
+
+    test("blocks protected uploads after cached capabilities lose passkey support", async () => {
+        const { app, api } = await fixture();
+        assert.equal(app.authInfo?.supportsPasskeys, true);
+        api.getAuthInfo = async () => new AuthInfo().fromRaw({ version: "4.0.0" });
+        await app.fetchAuthInfo();
+        const vault = app.mainVault!;
+        vault.items.update(new VaultItem({ id: "login", passkeys: [new Passkey({ credentialId: "new" })] }));
+        await app.saveVault(vault);
+        await app.syncVault({ id: vault.id });
+        assert.equal(app.mainVault!.error?.code, ErrorCode.UNSUPPORTED_VERSION);
+        assert.ok(app.mainVault!.items.hasChanges);
+        assert.equal((await api.getVault(vault.id)).requiresPasskeySupport, false);
+    });
+
+    test("syncs passkeys across clients and rejects writes from clients without passkey support", async () => {
+        const { app, api, secondClient, updateVault } = await fixture();
         const second = await secondClient();
+        let authRequests = 0;
+        const getAuthInfo = api.getAuthInfo;
+        api.getAuthInfo = async () => {
+            authRequests++;
+            return getAuthInfo();
+        };
         const vault = app.mainVault!;
         assert.equal(vault.toRaw().version, "4.0.0");
         assert.equal(new VaultItem().toRaw().version, "4.0.0");
@@ -162,24 +198,13 @@ suite("Vault sync integrity", () => {
         const item = new VaultItem({ id: "passkey", passkeys: [passkey] });
         vault.items.update(item);
         await app.saveVault(vault);
-        assert.equal(vault.toRaw().version, "4.4.0");
+        assert.equal(vault.toRaw().version, "4.0.0");
         await app.syncVault({ id: vault.id });
+        assert.equal(authRequests, 0, "protected uploads should use cached capabilities");
         const encrypted = await api.getVault(vault.id);
         assert.equal(encrypted.requiresPasskeySupport, true);
         assert.equal(encrypted.toJSON().includes(passkey.privateKey), false);
-        const request = new Request();
-        request.method = "getVault";
-        request.params = [vault.id];
-        request.device = Object.assign(new DeviceInfo(), { appVersion: "4.4.0" });
-        const download = await (await controller()).process(request);
-        assert.equal(download.version, "4.0.0");
-        assert.equal(download.requiresPasskeySupport, true);
-        const reader = new Vault().fromRaw({ ...download });
-        await reader.unlock(app.account as UnlockedAccount);
-        const contents = JSON.parse(new TextDecoder().decode(await reader.getData()));
-        assert.ok(contents.items.every((entry: { version: string }) => entry.version === "4.0.0"));
-        assert.equal(reader.items.get("item-private")?.name, vault.items.get("item-private")!.name);
-        const { requiresPasskeySupport: _requiresPasskeySupport, ...legacyUpdate } = download;
+        const { requiresPasskeySupport: _requiresPasskeySupport, ...legacyUpdate } = encrypted.toRaw("4.3.1");
         assert.equal(legacyUpdate.version, "4.0.0");
         await assert.rejects(updateVault(legacyUpdate), {
             code: ErrorCode.UNSUPPORTED_VERSION,

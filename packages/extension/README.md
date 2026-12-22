@@ -48,10 +48,13 @@ request. Credential details stay encrypted until the vault is unlocked.
 An item can hold multiple passkeys. Each keeps its own site, username and usage
 timestamp. Edit the item to remove a single passkey, then save. Removing a
 passkey from Padloc does not revoke it on the website. Use an encrypted Padloc
-export to back it up. Once a vault stores a passkey, it uses an updated write
-protocol, and older clients need to be upgraded to edit that vault. Use another
-provider for conditional autofill, cross-origin frames, parent domain RP IDs, or
-unsupported WebAuthn options.
+export to back it up. Use another provider for conditional autofill,
+cross-origin frames, parent domain RP IDs, or unsupported WebAuthn options.
+
+Padloc offers registration when the server advertises `passkeys` in
+`AuthInfo.serverCapabilities`. Otherwise the browser handles registration. Once
+a vault stores a passkey, the server rejects writes from older clients and
+Padloc checks cached server capabilities before uploading changes to that vault.
 
 ### Firefox
 

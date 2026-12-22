@@ -1396,6 +1396,10 @@
     "Une version plus récente de {0} est nécessaire pour synchroniser ce coffre-fort. Veuillez effectuer la mise à jour vers la dernière version maintenant !"
   ],
   [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    ""
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Ce coffre-fort n'a pas pu être synchronisé car vous n'y avez plus accès."
   ],

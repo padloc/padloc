@@ -1592,6 +1592,12 @@ export class App {
 
         // Push updated vault object to [[Server]]
         try {
+            if (vault.requiresPasskeySupport && !this.authInfo?.supportsPasskeys) {
+                throw new Err(
+                    ErrorCode.UNSUPPORTED_VERSION,
+                    $l("Update your Padloc server to sync vaults containing passkeys.")
+                );
+            }
             vault = await this.api.updateVault(vault);
             await vault.unlock(account as UnlockedAccount);
 

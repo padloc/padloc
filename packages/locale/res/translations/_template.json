@@ -1396,6 +1396,10 @@
     ""
   ],
   [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    ""
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     ""
   ],

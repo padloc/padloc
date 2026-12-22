@@ -1396,6 +1396,10 @@
     "Bu kasayı senkronize etmek için daha yeni bir {0} versiyonu gerekli. Lütfen şimdi en son versiyona güncelleyin!"
   ],
   [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    ""
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Bu kasa senkronize edilemedi çünkü artık ona erişiminiz yok."
   ],

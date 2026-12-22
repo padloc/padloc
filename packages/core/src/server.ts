@@ -254,17 +254,6 @@ export class Controller extends API {
 
         const result = await (this[def.method as keyof this] as (input: any) => Promise<any>)(input);
 
-        // Released 4.4.0 clients only understand data through 4.0.0. Keep the
-        // upload guard off downloads, retaining requiresPasskeySupport for newer readers.
-        if (
-            req.method === "getVault" &&
-            result instanceof Vault &&
-            result.requiresPasskeySupport &&
-            clientVersion === "4.4.0"
-        ) {
-            return result.toRaw("4.0.0");
-        }
-
         const toRaw = (obj: any) => (obj instanceof Serializable ? obj.toRaw(clientVersion) : obj);
 
         return Array.isArray(result) ? result.map(toRaw) : toRaw(result);
@@ -849,6 +838,7 @@ export class Controller extends API {
         }
 
         return new AuthInfo({
+            serverCapabilities: ["passkeys"],
             trustedDevices: auth.trustedDevices,
             authenticators: auth.authenticators,
             mfaOrder: auth.mfaOrder,

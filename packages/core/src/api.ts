@@ -348,6 +348,13 @@ export class GetKeyStoreEntryParams extends Serializable {
 }
 
 export class AuthInfo extends Serializable {
+    /** Older servers omit this list. */
+    serverCapabilities: string[] = [];
+
+    get supportsPasskeys() {
+        return this.serverCapabilities.includes("passkeys");
+    }
+
     constructor(vals: Partial<AuthInfo> = {}) {
         super();
         Object.assign(this, vals);
