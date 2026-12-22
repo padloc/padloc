@@ -166,7 +166,7 @@ export class Audit extends StateMixin(Routing(View)) {
                             >
                                 <pl-icon icon=${iconForAudit(type)}></pl-icon>
                                 <div class="stretch">${titleTextForAudit(type)}</div>
-                                <span class="small bold ${matches.length ? "negative" : "highlight"}"
+                                <span class="small bold ${matches.length ? "negative highlight" : "highlight"}"
                                     >${matches.length}</span
                                 >
                             </div>`

@@ -445,6 +445,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         const invites = app.authInfo?.invites || [];
         const showCreate = !app.orgs.length && !app.getAccountFeatures().createOrg.hidden;
         const showPicker = orgs.length !== 1 && (orgs.length > 1 || invites.length > 0 || showCreate);
+        const reportCount = app.count.report;
         const current = (...pages: string[]) => (pages.includes(this._page) ? "page" : "false");
         const navigate = (path: string) => {
             this._menuOpen = false;
@@ -507,12 +508,15 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                       </pl-popover>`
                     : null}
                 <button
-                    aria-label=${$l("Security Report")}
+                    aria-label=${reportCount ? `${$l("Security Report")} (${reportCount})` : $l("Security Report")}
                     aria-current=${current("report")}
                     ?hidden=${app.getAccountFeatures().securityReport.hidden}
                     @click=${() => navigate("report")}
                 >
                     <pl-icon icon="audit-pass"></pl-icon>
+                    ${reportCount
+                        ? html`<span class="small bold negative highlight left-half-margined">${reportCount}</span>`
+                        : null}
                 </button>
                 <button
                     aria-label=${$l("Settings")}
