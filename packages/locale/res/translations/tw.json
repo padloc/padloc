@@ -4,6 +4,34 @@
     "確定"
   ],
   [
+    "Something Went Wrong",
+    ""
+  ],
+  [
+    "Menu",
+    ""
+  ],
+  [
+    "Vaults & Items",
+    "密碼庫與項目"
+  ],
+  [
+    "Orgs",
+    "組織"
+  ],
+  [
+    "New Organization",
+    "新團隊"
+  ],
+  [
+    "Security Report",
+    "安全性報告"
+  ],
+  [
+    "Settings",
+    "設定"
+  ],
+  [
     "o f f l i n e",
     "離 線"
   ],
@@ -56,6 +84,10 @@
     "輸入主密碼"
   ],
   [
+    "Enter master password",
+    ""
+  ],
+  [
     "Wrong password! Please try again!",
     "密碼錯誤！請重試！"
   ],
@@ -100,6 +132,10 @@
     "附件名稱"
   ],
   [
+    "Enter attachment name",
+    ""
+  ],
+  [
     "Please enter an attachment name!",
     "請輸入附件名稱！"
   ],
@@ -132,35 +168,15 @@
     "下載"
   ],
   [
-    "Email Address",
-    "Email地址"
-  ],
-  [
-    "Continue",
-    "繼續"
-  ],
-  [
-    "Authentication Failed",
-    "驗證失敗"
-  ],
-  [
-    "Try Again",
-    "重試"
-  ],
-  [
-    "Try Another Method",
-    "嘗試其他方法"
-  ],
-  [
-    "Please enter a valid email address!",
-    "請輸入有效的Email地址！"
-  ],
-  [
     "Copied To Clipboard",
     "已複製到剪貼簿"
   ],
   [
     "Unable to copy to clipboard. Please try again.",
+    ""
+  ],
+  [
+    "Clipboard Error",
     ""
   ],
   [
@@ -216,10 +232,6 @@
     "項目類型"
   ],
   [
-    "What kind of item you would like to add?",
-    "您要新增什麼類型的項目？"
-  ],
-  [
     "Create",
     "創建"
   ],
@@ -254,6 +266,10 @@
   [
     "Organization Name",
     "組織名稱"
+  ],
+  [
+    "Enter organization name",
+    ""
   ],
   [
     "All Vaults",
@@ -308,14 +324,6 @@
     "密碼不相符！"
   ],
   [
-    "Choose A Field Type",
-    "選擇表格類型"
-  ],
-  [
-    "What kind of field you would like to add?",
-    "您要新增什麼類型的表格？"
-  ],
-  [
     "Expand",
     "延伸"
   ],
@@ -330,6 +338,10 @@
   [
     "empty",
     "空"
+  ],
+  [
+    "Enter text",
+    ""
   ],
   [
     "Enter Secret",
@@ -408,12 +420,28 @@
     "長度"
   ],
   [
+    "Remove {0} from group",
+    ""
+  ],
+  [
+    "Add {0} to group",
+    ""
+  ],
+  [
+    "Nothing Found",
+    "沒有找到任何東西"
+  ],
+  [
     "Please enter a Group name!",
     "請輸入一個團隊名稱！"
   ],
   [
     "Group name required!",
     "必須要有團隊名稱！"
+  ],
+  [
+    "Couldn’t Save Group",
+    ""
   ],
   [
     "Are you sure you want to remove this group from this organization?",
@@ -432,48 +460,16 @@
     "沒有已選擇的團隊。"
   ],
   [
+    "Rename",
+    ""
+  ],
+  [
     "Duplicate",
     "重複"
   ],
   [
-    "Members",
-    "成員"
-  ],
-  [
-    "No more Members available",
-    "沒有更多成員"
-  ],
-  [
-    "Remove Member",
-    "移除成員"
-  ],
-  [
-    "This group does not have any members yet.",
-    "此團隊目前沒有任何成員。"
-  ],
-  [
-    "Vaults",
-    "密碼庫"
-  ],
-  [
-    "No more Vaults available",
-    "沒有更多密碼庫"
-  ],
-  [
-    "Remove Vault",
-    "移除密碼庫"
-  ],
-  [
-    "Write Permission",
-    "寫入權限"
-  ],
-  [
-    "Allow Editing",
-    "允許編輯"
-  ],
-  [
-    "This group does not have access to any vaults yet.",
-    "此團隊目前沒有權限存取任何密碼庫"
+    "Group access",
+    ""
   ],
   [
     "by {0}",
@@ -552,6 +548,10 @@
     "表格名稱"
   ],
   [
+    "Enter field name",
+    ""
+  ],
+  [
     "Field Type",
     "表格類型"
   ],
@@ -572,6 +572,10 @@
     "成功匯入 {0} 個項目"
   ],
   [
+    "Import Complete",
+    ""
+  ],
+  [
     "expired",
     "已逾期"
   ],
@@ -588,6 +592,10 @@
     "請輸入驗證碼！"
   ],
   [
+    "Confirmation Code Required",
+    ""
+  ],
+  [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
     "您已成功接受邀請。您將在在獲得權限時收到通知。"
   ],
@@ -598,6 +606,14 @@
   [
     "Wrong confirmation code. Please try again!",
     "驗證碼錯誤，請重試！"
+  ],
+  [
+    "Invalid Confirmation Code",
+    ""
+  ],
+  [
+    "Couldn’t Accept Invite",
+    ""
   ],
   [
     "Are you sure you want to dismiss this invite?",
@@ -656,6 +672,10 @@
     "驗證碼"
   ],
   [
+    "Enter confirmation code",
+    ""
+  ],
+  [
     "Are you sure you want to delete this invite?",
     "您確定要刪除此邀請嗎？"
   ],
@@ -664,8 +684,20 @@
     "刪除邀請"
   ],
   [
+    "Couldn’t Delete Invite",
+    ""
+  ],
+  [
+    "Couldn’t Resend Invite",
+    ""
+  ],
+  [
     "{0} was successfully added to your organization!",
     "{0} 已成功加入到您的組織！"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    ""
   ],
   [
     "No invite selected.",
@@ -720,8 +752,12 @@
     "附件"
   ],
   [
-    "Click or drag files here to add an attachment!",
-    "點擊這裡或是將檔案拖移到這裡來增新附件！"
+    "Upload Attachment",
+    "上傳附件"
+  ],
+  [
+    "Drag files here to upload",
+    ""
   ],
   [
     "Expiration",
@@ -730,6 +766,10 @@
   [
     "Expire",
     "到期"
+  ],
+  [
+    "Days",
+    ""
   ],
   [
     "days after being updated.",
@@ -780,12 +820,24 @@
     "無法移動帶有附件的項目！"
   ],
   [
+    "Can’t Move Item",
+    ""
+  ],
+  [
     "The selected file is too large! Only files of up to 5 MB are supported.",
     "選取的檔案過大！僅支援至多 5MB 的檔案。"
   ],
   [
+    "File Too Large",
+    ""
+  ],
+  [
     "File uploaded successfully!",
     "檔案上傳成功"
+  ],
+  [
+    "Invalid QR Code",
+    ""
   ],
   [
     "New Item",
@@ -836,12 +888,16 @@
     "近期使用"
   ],
   [
-    "Type To Search",
-    "輸入以搜尋"
+    "Search...",
+    "搜尋..."
   ],
   [
     "{0} items selected",
     "已選擇 {0} 個項目"
+  ],
+  [
+    "Type To Search",
+    "輸入以搜尋"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
@@ -856,6 +912,10 @@
     "否"
   ],
   [
+    "Some Items Can’t Be Deleted",
+    ""
+  ],
+  [
     "Are you sure you want to delete these items? This action can not be undone!",
     "您是否確定要刪除這些項目？此動作無法被還原！"
   ],
@@ -864,12 +924,44 @@
     "已刪除 {0} 個項目"
   ],
   [
+    "Delete Items",
+    ""
+  ],
+  [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
     "部分您選擇的項目帶有附件，因此無法移動。是否繼續移動其他項目？"
   ],
   [
+    "Items with Attachments",
+    ""
+  ],
+  [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
     "您沒有部分選擇項目的密碼庫寫入權限，因此無法移動。是否繼續移動其他項目？"
+  ],
+  [
+    "Read-Only Items",
+    ""
+  ],
+  [
+    "Authentication Failed",
+    "驗證失敗"
+  ],
+  [
+    "Try Again",
+    "重試"
+  ],
+  [
+    "Try Another Method",
+    "嘗試其他方法"
+  ],
+  [
+    "Please enter a valid email address!",
+    "請輸入有效的Email地址！"
+  ],
+  [
+    "Invalid Email Address",
+    ""
   ],
   [
     "An account with this email address does not exist!",
@@ -878,6 +970,10 @@
   [
     "Sign Up",
     "註冊"
+  ],
+  [
+    "Account Not Found",
+    ""
   ],
   [
     "Do you want to add this device as a trusted device?",
@@ -908,6 +1004,10 @@
     "我們無法驗證您的連線階段。請重新開始！"
   ],
   [
+    "Login Failed",
+    ""
+  ],
+  [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
     "我們建議使用隨機產生的密碼，強度高又好記。"
   ],
@@ -932,6 +1032,10 @@
     "選擇自己的主密碼"
   ],
   [
+    "Master password",
+    ""
+  ],
+  [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
     "您輸入的密碼強度不足，容易使您的加密資料遭到竊取。請試著使用長一點或帶有大小寫、特殊符號與數字的密碼！"
   ],
@@ -954,6 +1058,10 @@
   [
     "Server error.",
     "伺服器錯誤。"
+  ],
+  [
+    "Sign-Up Failed",
+    ""
   ],
   [
     "An account with this email address already exists!",
@@ -1008,6 +1116,10 @@
     "很不幸地，我們無法完全轉移您的資料。"
   ],
   [
+    "Migration Failed",
+    ""
+  ],
+  [
     "Admin Portal",
     "管理員入口"
   ],
@@ -1016,12 +1128,28 @@
     "已邀請您加入他們的組織"
   ],
   [
+    "Enter email address",
+    ""
+  ],
+  [
+    "Email Address",
+    "Email地址"
+  ],
+  [
     "Welcome! Please enter your email address to continue.",
     "歡迎！請輸入您的Email地址以繼續。"
   ],
   [
-    "Your Name (Optional)",
-    "你的名稱 (非必要)"
+    "Continue",
+    "繼續"
+  ],
+  [
+    "Display name",
+    ""
+  ],
+  [
+    "Enter display name",
+    ""
   ],
   [
     "Create Account",
@@ -1096,6 +1224,10 @@
     "管理員"
   ],
   [
+    "Member",
+    ""
+  ],
+  [
     "Provisioned",
     "已開通"
   ],
@@ -1104,12 +1236,56 @@
     "已暫停"
   ],
   [
+    "No access",
+    ""
+  ],
+  [
+    "Group",
+    ""
+  ],
+  [
+    "Read",
+    ""
+  ],
+  [
+    "Write",
+    ""
+  ],
+  [
+    "This organization does not have any groups yet.",
+    "此組織目前沒有任何團隊。"
+  ],
+  [
+    "Add to group",
+    ""
+  ],
+  [
+    "Remove from {0}",
+    ""
+  ],
+  [
+    "Add to {0}",
+    ""
+  ],
+  [
     "Something went wrong while processing your request. Please try again later!",
     "在處理您的要求時發生錯誤。請稍後再試！"
   ],
   [
+    "Couldn’t Save Member",
+    ""
+  ],
+  [
     "Are you sure you want to remove this member from this organization?",
     "您確定要將此成員從此組織移除嗎？"
+  ],
+  [
+    "Remove Member",
+    "移除成員"
+  ],
+  [
+    "Couldn’t Remove Member",
+    ""
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
@@ -1120,6 +1296,10 @@
     "給予管理員權限"
   ],
   [
+    "Couldn’t Make Admin",
+    ""
+  ],
+  [
     "Are you sure you want to transfer this organization's ownership to {0}?",
     "您確定要將此組織的所有權轉移給 {0} 嗎？"
   ],
@@ -1128,8 +1308,20 @@
     "轉移所有權"
   ],
   [
+    "Transfer Ownership",
+    ""
+  ],
+  [
     "The organization ownership was transferred successfully!",
     "所有權已成功轉移！"
+  ],
+  [
+    "Ownership Transferred",
+    ""
+  ],
+  [
+    "Ownership Transfer Failed",
+    ""
   ],
   [
     "Are you sure you want to remove this member as admin?",
@@ -1140,12 +1332,24 @@
     "移除管理員權限"
   ],
   [
+    "Remove Admin Role",
+    ""
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    ""
+  ],
+  [
     "Are you sure you want to suspend this member?",
     "您確定要暫停這位成員嗎？"
   ],
   [
     "Suspend Member",
     "暫停成員"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    ""
   ],
   [
     "No member selected.",
@@ -1160,44 +1364,12 @@
     "解除暫停"
   ],
   [
-    "Groups",
-    "團隊"
-  ],
-  [
-    "No more Groups available",
-    "沒有更多團隊"
-  ],
-  [
-    "Remove From Group",
-    "從團隊移除"
-  ],
-  [
-    "This member is not part of any groups yet.",
-    "此成員目前不屬於任何團隊"
-  ],
-  [
-    "Via Groups",
-    "透過團隊"
-  ],
-  [
-    "This member does not have access to any vaults yet.",
-    "此成員目前沒有存取任何密碼庫的權限。"
+    "Member access",
+    ""
   ],
   [
     "Close",
     "關閉"
-  ],
-  [
-    "Dashboard",
-    "主控臺"
-  ],
-  [
-    "Settings",
-    "設定"
-  ],
-  [
-    "Invites",
-    "邀請"
   ],
   [
     "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
@@ -1216,32 +1388,16 @@
     "在同步密碼庫時發生了未知錯誤。如果持續發生此狀況，請聯絡客戶支援。"
   ],
   [
-    "Vaults & Items",
-    "密碼庫與項目"
-  ],
-  [
     "My Vault",
     "我的密碼庫"
   ],
   [
-    "New Vault",
-    "新密碼庫"
+    "Manage",
+    ""
   ],
   [
     "Manage Tags",
     ""
-  ],
-  [
-    "Orgs & Teams",
-    "團隊與小組"
-  ],
-  [
-    "New Organization",
-    "新團隊"
-  ],
-  [
-    "Security Report",
-    "安全性報告"
   ],
   [
     "Support",
@@ -1288,44 +1444,40 @@
     "移動項目"
   ],
   [
-    "Successfully created {0} invites!",
-    "成功創建 {0} 個邀請！"
+    "Couldn’t Move Items",
+    ""
   ],
   [
-    "This org is frozen",
-    "此組織已凍結"
+    "Members",
+    "成員"
   ],
   [
-    "Show All",
-    "顯示全部"
+    "Groups",
+    "團隊"
   ],
   [
-    "This organization does not have any groups yet.",
-    "此組織目前沒有任何團隊。"
+    "Vaults",
+    "密碼庫"
   ],
   [
-    "Create Group",
-    "創建團隊"
+    "via",
+    ""
   ],
   [
     "This organization does not have any vaults yet.",
     "此組織目前沒有任何密碼庫。"
   ],
   [
-    "Create Vault",
-    "創建密碼庫"
+    "Access to {0}",
+    ""
   ],
   [
-    "Search...",
-    "搜尋..."
+    "Add members",
+    ""
   ],
   [
-    "No matching invites.",
-    "找不到符合條件的邀請。"
-  ],
-  [
-    "This organization does not have any invites yet.",
-    "此組織目前沒有任何邀請。"
+    "Search members",
+    ""
   ],
   [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
@@ -1352,6 +1504,10 @@
     "企業名稱"
   ],
   [
+    "Enter company name",
+    ""
+  ],
+  [
     "Please enter a name!",
     "請輸入名稱！"
   ],
@@ -1364,16 +1520,36 @@
     "確認"
   ],
   [
+    "Rotate Organization Keys",
+    ""
+  ],
+  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
     "組織的密鑰已倒換成功，且所有成員的確認請求也已經送出。"
+  ],
+  [
+    "Organization Keys Rotated",
+    ""
+  ],
+  [
+    "Key Rotation Failed",
+    ""
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
     "您是否要在此組織啟用透過 SCIM 同步字典？您將會得到一個用以啟用字典或 LDAP 伺服器的唯一網址，得以同步或啟用成員。"
   ],
   [
+    "Enable Directory Sync",
+    "啟用字典"
+  ],
+  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "您是否要停用字典同步？您的成員將不再會自動同步及啟用。"
+  ],
+  [
+    "Disable Directory Sync",
+    ""
   ],
   [
     "Security",
@@ -1392,10 +1568,6 @@
     "字典同步"
   ],
   [
-    "Enable Directory Sync",
-    "啟用字典"
-  ],
-  [
     "SCIM Tenant Url",
     "SCIM 用戶網址"
   ],
@@ -1412,15 +1584,55 @@
     "安全性權杖"
   ],
   [
-    "Organizations allow you to securely share passwords, documents and other data within your family, team or any other kind of group!",
-    "您可以透過組織在家庭、團隊或任何團隊中安全地分享密碼、文件與其他資料！"
+    "Successfully created {0} invites!",
+    "成功創建 {0} 個邀請！"
+  ],
+  [
+    "Invites Created",
+    ""
+  ],
+  [
+    "Invites",
+    "邀請"
+  ],
+  [
+    "Create Group",
+    "創建團隊"
+  ],
+  [
+    "Create Vault",
+    "創建密碼庫"
+  ],
+  [
+    "Organization",
+    ""
+  ],
+  [
+    "This org is frozen",
+    "此組織已凍結"
+  ],
+  [
+    "Review Billing",
+    ""
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "此組織目前沒有任何邀請。"
   ],
   [
     "Failed to scan QR code. Error: ",
     "QR碼掃描失敗。錯誤："
   ],
   [
+    "QR Scan Failed",
+    ""
+  ],
+  [
     "Unable to stop the QR scanner. Please close and reopen the app.",
+    ""
+  ],
+  [
+    "Couldn’t Stop Scanner",
     ""
   ],
   [
@@ -1438,6 +1650,10 @@
   [
     "New Master Password",
     "新主密碼"
+  ],
+  [
+    "Enter new master password",
+    ""
   ],
   [
     "WARNING: Weak Password!",
@@ -1464,6 +1680,14 @@
     "請輸入一個主密碼！"
   ],
   [
+    "Master Password Required",
+    ""
+  ],
+  [
+    "Passwords Don’t Match",
+    ""
+  ],
+  [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
     ""
   ],
@@ -1480,16 +1704,12 @@
     "復原帳戶"
   ],
   [
-    "Report Errors",
-    "錯誤回報"
+    "All",
+    ""
   ],
   [
-    "{0} Errors Detected",
-    "偵測到 {0} 個錯誤"
-  ],
-  [
-    "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
-    "Padloc 在您使用的過程中記錄下了 {0} 錯誤。這些錯誤或許不會有任何影響且可以被忽略，但將回報它們可以幫助我們找出問題，並以此改進應用程式的穩定性。"
+    "Info",
+    ""
   ],
   [
     "All Security Reports have been disabled.",
@@ -1498,10 +1718,6 @@
   [
     "Enable In Settings",
     "在設定中開啟"
-  ],
-  [
-    "Nothing Found",
-    "沒有找到任何東西"
   ],
   [
     "Text Mode",
@@ -1540,6 +1756,14 @@
     "插入垂直線"
   ],
   [
+    "Enter note",
+    ""
+  ],
+  [
+    "Clear search",
+    ""
+  ],
+  [
     "Read-only",
     "唯讀"
   ],
@@ -1557,6 +1781,14 @@
   ],
   [
     "Your email address has been changed successfully!",
+    ""
+  ],
+  [
+    "Couldn’t Change Email",
+    ""
+  ],
+  [
+    "Couldn’t Save Display Name",
     ""
   ],
   [
@@ -1600,6 +1832,10 @@
     "顯示名稱"
   ],
   [
+    "Account Actions",
+    ""
+  ],
+  [
     "Billing",
     "帳單"
   ],
@@ -1624,28 +1860,40 @@
     "深色"
   ],
   [
-    "Favicons",
-    "網頁圖示"
+    "List View",
+    ""
   ],
   [
-    "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
-    "如果啟用此選項，{0} 將會對所有至少有一個網址的項目自動載入並顯示網頁圖示。"
+    "Show fields below each item name. Turn this off for a more compact list.",
+    ""
+  ],
+  [
+    "Show Fields",
+    ""
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    ""
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    ""
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    ""
   ],
   [
     "Enable Favicons",
     "啟用網頁圖示"
   ],
   [
-    "Masked Fields",
-    "欄位遮罩"
+    "Detail View",
+    ""
   ],
   [
-    "If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.",
-    "如果啟用此選項，所有欄位遮罩如密碼及信用卡等將在游標懸浮在上方的時候揭示。如果您想要一個明確、獨立的按鈕，請停用此選項。"
-  ],
-  [
-    "Reveal On Hover",
-    "懸浮時揭示"
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    ""
   ],
   [
     "Extension",
@@ -1676,12 +1924,20 @@
     "輸入目前的密碼"
   ],
   [
+    "Enter current password",
+    ""
+  ],
+  [
     "Now choose a new master password!",
     "現在請選擇一個新的主密碼！"
   ],
   [
     "Enter New Password",
     "輸入新的主密碼"
+  ],
+  [
+    "Enter new password",
+    ""
   ],
   [
     "Please enter a password!",
@@ -1696,8 +1952,16 @@
     "重複新的密碼"
   ],
   [
+    "Repeat new password",
+    ""
+  ],
+  [
     "Master password changed successfully.",
     "已成功更改主密碼。"
+  ],
+  [
+    "Master Password Changed",
+    ""
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
@@ -1796,6 +2060,10 @@
     "新增多重要素驗證方式"
   ],
   [
+    "Unknown Device",
+    "未知裝置"
+  ],
+  [
     "Active Sessions",
     "已啟用的連線階段"
   ],
@@ -1814,10 +2082,6 @@
   [
     "Unknown Country",
     "未知國家"
-  ],
-  [
-    "Unknown Device",
-    "未知裝置"
   ],
   [
     "Current Session",
@@ -1840,12 +2104,16 @@
     "您目前沒有任何信任的裝置。"
   ],
   [
-    "Supported",
-    "支援"
+    "Biometric unlock not supported on this device.",
+    ""
   ],
   [
-    "Not Supported",
-    "不支援"
+    "Enable Biometric Unlock",
+    ""
+  ],
+  [
+    "Manage other devices",
+    ""
   ],
   [
     "Weak Passwords",
@@ -1900,6 +2168,10 @@
     ""
   ],
   [
+    "Enter tag name",
+    ""
+  ],
+  [
     "Create Tag",
     ""
   ],
@@ -1914,10 +2186,6 @@
   [
     "You don't have any tags yet.",
     "您目前沒有任何標籤。"
-  ],
-  [
-    "Rename",
-    ""
   ],
   [
     "Unlist",
@@ -1956,16 +2224,28 @@
     "匯出..."
   ],
   [
+    "Add Tag",
+    ""
+  ],
+  [
+    "Add Tag...",
+    ""
+  ],
+  [
     "Type tag name...",
     "輸入標籤名稱..."
   ],
   [
-    "Choose A Template",
-    "選擇一個模板"
-  ],
-  [
     "Invalid Code",
     "無效的代碼"
+  ],
+  [
+    "Welcome back,",
+    ""
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    ""
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
@@ -1974,6 +2254,10 @@
   [
     "Logged In As",
     "登入為"
+  ],
+  [
+    "Enter master password.",
+    ""
   ],
   [
     "Unlock",
@@ -2016,16 +2300,8 @@
     "上傳失敗！請重試！"
   ],
   [
-    "Upload Attachment",
-    "上傳附件"
-  ],
-  [
     "uploading... {0}/{1}",
     "上傳中... {0}/{1}"
-  ],
-  [
-    "Unkown File Type",
-    "未知的檔案類型"
   ],
   [
     "Retry Upload",
@@ -2034,6 +2310,18 @@
   [
     "Upload",
     "上傳"
+  ],
+  [
+    "Items",
+    ""
+  ],
+  [
+    "Access for {0}",
+    ""
+  ],
+  [
+    "New Vault",
+    "新密碼庫"
   ],
   [
     "Please enter a Vault name!",
@@ -2056,6 +2344,14 @@
     "請指派至少一個成員或團隊至此密碼庫！"
   ],
   [
+    "Vault Access Required",
+    ""
+  ],
+  [
+    "Couldn’t Save Vault",
+    ""
+  ],
+  [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
     "您確定要刪除此密碼庫嗎？其中的所有資料將會消失！此動作無法被還原。"
   ],
@@ -2072,12 +2368,8 @@
     "沒有已選擇的密碼庫。"
   ],
   [
-    "No Groups have been given access to this vault yet.",
-    "尚未授予任何團隊此密碼庫的存取權。"
-  ],
-  [
-    "No Members have been given access to this vault yet.",
-    "尚未授予任何成員此密碼庫的存取權。"
+    "Vault access",
+    ""
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
@@ -2216,6 +2508,10 @@
     "請求已取消。"
   ],
   [
+    "Feature Unavailable",
+    ""
+  ],
+  [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
     "您的帳戶已被凍結，您依然可以存取已有密碼庫，但您無法創建新的或編輯現存的密碼庫。"
   ],
@@ -2252,6 +2548,10 @@
     "您的連線階段已逾期。請重新登入！"
   ],
   [
+    "Session Expired",
+    ""
+  ],
+  [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     ""
   ],
@@ -2282,10 +2582,6 @@
   [
     "Created",
     "已創建"
-  ],
-  [
-    "Orgs",
-    "組織"
   ],
   [
     "owner",

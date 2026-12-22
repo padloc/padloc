@@ -4,6 +4,34 @@
     ""
   ],
   [
+    "Something Went Wrong",
+    ""
+  ],
+  [
+    "Menu",
+    ""
+  ],
+  [
+    "Vaults & Items",
+    ""
+  ],
+  [
+    "Orgs",
+    ""
+  ],
+  [
+    "New Organization",
+    ""
+  ],
+  [
+    "Security Report",
+    ""
+  ],
+  [
+    "Settings",
+    ""
+  ],
+  [
     "o f f l i n e",
     ""
   ],
@@ -56,6 +84,10 @@
     ""
   ],
   [
+    "Enter master password",
+    ""
+  ],
+  [
     "Wrong password! Please try again!",
     ""
   ],
@@ -100,6 +132,10 @@
     ""
   ],
   [
+    "Enter attachment name",
+    ""
+  ],
+  [
     "Please enter an attachment name!",
     ""
   ],
@@ -132,35 +168,15 @@
     ""
   ],
   [
-    "Email Address",
-    ""
-  ],
-  [
-    "Continue",
-    ""
-  ],
-  [
-    "Authentication Failed",
-    ""
-  ],
-  [
-    "Try Again",
-    ""
-  ],
-  [
-    "Try Another Method",
-    ""
-  ],
-  [
-    "Please enter a valid email address!",
-    ""
-  ],
-  [
     "Copied To Clipboard",
     ""
   ],
   [
     "Unable to copy to clipboard. Please try again.",
+    ""
+  ],
+  [
+    "Clipboard Error",
     ""
   ],
   [
@@ -216,10 +232,6 @@
     ""
   ],
   [
-    "What kind of item you would like to add?",
-    ""
-  ],
-  [
     "Create",
     ""
   ],
@@ -253,6 +265,10 @@
   ],
   [
     "Organization Name",
+    ""
+  ],
+  [
+    "Enter organization name",
     ""
   ],
   [
@@ -308,14 +324,6 @@
     ""
   ],
   [
-    "Choose A Field Type",
-    ""
-  ],
-  [
-    "What kind of field you would like to add?",
-    ""
-  ],
-  [
     "Expand",
     ""
   ],
@@ -329,6 +337,10 @@
   ],
   [
     "empty",
+    ""
+  ],
+  [
+    "Enter text",
     ""
   ],
   [
@@ -408,11 +420,27 @@
     ""
   ],
   [
+    "Remove {0} from group",
+    ""
+  ],
+  [
+    "Add {0} to group",
+    ""
+  ],
+  [
+    "Nothing Found",
+    ""
+  ],
+  [
     "Please enter a Group name!",
     ""
   ],
   [
     "Group name required!",
+    ""
+  ],
+  [
+    "Couldn’t Save Group",
     ""
   ],
   [
@@ -432,47 +460,15 @@
     ""
   ],
   [
+    "Rename",
+    ""
+  ],
+  [
     "Duplicate",
     ""
   ],
   [
-    "Members",
-    ""
-  ],
-  [
-    "No more Members available",
-    ""
-  ],
-  [
-    "Remove Member",
-    ""
-  ],
-  [
-    "This group does not have any members yet.",
-    ""
-  ],
-  [
-    "Vaults",
-    ""
-  ],
-  [
-    "No more Vaults available",
-    ""
-  ],
-  [
-    "Remove Vault",
-    ""
-  ],
-  [
-    "Write Permission",
-    ""
-  ],
-  [
-    "Allow Editing",
-    ""
-  ],
-  [
-    "This group does not have access to any vaults yet.",
+    "Group access",
     ""
   ],
   [
@@ -552,6 +548,10 @@
     ""
   ],
   [
+    "Enter field name",
+    ""
+  ],
+  [
     "Field Type",
     ""
   ],
@@ -572,6 +572,10 @@
     ""
   ],
   [
+    "Import Complete",
+    ""
+  ],
+  [
     "expired",
     ""
   ],
@@ -588,6 +592,10 @@
     ""
   ],
   [
+    "Confirmation Code Required",
+    ""
+  ],
+  [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
     ""
   ],
@@ -597,6 +605,14 @@
   ],
   [
     "Wrong confirmation code. Please try again!",
+    ""
+  ],
+  [
+    "Invalid Confirmation Code",
+    ""
+  ],
+  [
+    "Couldn’t Accept Invite",
     ""
   ],
   [
@@ -656,6 +672,10 @@
     ""
   ],
   [
+    "Enter confirmation code",
+    ""
+  ],
+  [
     "Are you sure you want to delete this invite?",
     ""
   ],
@@ -664,7 +684,19 @@
     ""
   ],
   [
+    "Couldn’t Delete Invite",
+    ""
+  ],
+  [
+    "Couldn’t Resend Invite",
+    ""
+  ],
+  [
     "{0} was successfully added to your organization!",
+    ""
+  ],
+  [
+    "Couldn’t Confirm Invite",
     ""
   ],
   [
@@ -720,7 +752,11 @@
     ""
   ],
   [
-    "Click or drag files here to add an attachment!",
+    "Upload Attachment",
+    ""
+  ],
+  [
+    "Drag files here to upload",
     ""
   ],
   [
@@ -729,6 +765,10 @@
   ],
   [
     "Expire",
+    ""
+  ],
+  [
+    "Days",
     ""
   ],
   [
@@ -780,11 +820,23 @@
     ""
   ],
   [
+    "Can’t Move Item",
+    ""
+  ],
+  [
     "The selected file is too large! Only files of up to 5 MB are supported.",
     ""
   ],
   [
+    "File Too Large",
+    ""
+  ],
+  [
     "File uploaded successfully!",
+    ""
+  ],
+  [
+    "Invalid QR Code",
     ""
   ],
   [
@@ -836,11 +888,15 @@
     ""
   ],
   [
-    "Type To Search",
+    "Search...",
     ""
   ],
   [
     "{0} items selected",
+    ""
+  ],
+  [
+    "Type To Search",
     ""
   ],
   [
@@ -856,6 +912,10 @@
     ""
   ],
   [
+    "Some Items Can’t Be Deleted",
+    ""
+  ],
+  [
     "Are you sure you want to delete these items? This action can not be undone!",
     ""
   ],
@@ -864,11 +924,43 @@
     ""
   ],
   [
+    "Delete Items",
+    ""
+  ],
+  [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
     ""
   ],
   [
+    "Items with Attachments",
+    ""
+  ],
+  [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    ""
+  ],
+  [
+    "Read-Only Items",
+    ""
+  ],
+  [
+    "Authentication Failed",
+    ""
+  ],
+  [
+    "Try Again",
+    ""
+  ],
+  [
+    "Try Another Method",
+    ""
+  ],
+  [
+    "Please enter a valid email address!",
+    ""
+  ],
+  [
+    "Invalid Email Address",
     ""
   ],
   [
@@ -877,6 +969,10 @@
   ],
   [
     "Sign Up",
+    ""
+  ],
+  [
+    "Account Not Found",
     ""
   ],
   [
@@ -908,6 +1004,10 @@
     ""
   ],
   [
+    "Login Failed",
+    ""
+  ],
+  [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
     ""
   ],
@@ -932,6 +1032,10 @@
     ""
   ],
   [
+    "Master password",
+    ""
+  ],
+  [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
     ""
   ],
@@ -953,6 +1057,10 @@
   ],
   [
     "Server error.",
+    ""
+  ],
+  [
+    "Sign-Up Failed",
     ""
   ],
   [
@@ -1008,6 +1116,10 @@
     ""
   ],
   [
+    "Migration Failed",
+    ""
+  ],
+  [
     "Admin Portal",
     ""
   ],
@@ -1016,11 +1128,27 @@
     ""
   ],
   [
+    "Enter email address",
+    ""
+  ],
+  [
+    "Email Address",
+    ""
+  ],
+  [
     "Welcome! Please enter your email address to continue.",
     ""
   ],
   [
-    "Your Name (Optional)",
+    "Continue",
+    ""
+  ],
+  [
+    "Display name",
+    ""
+  ],
+  [
+    "Enter display name",
     ""
   ],
   [
@@ -1096,6 +1224,10 @@
     ""
   ],
   [
+    "Member",
+    ""
+  ],
+  [
     "Provisioned",
     ""
   ],
@@ -1104,11 +1236,55 @@
     ""
   ],
   [
+    "No access",
+    ""
+  ],
+  [
+    "Group",
+    ""
+  ],
+  [
+    "Read",
+    ""
+  ],
+  [
+    "Write",
+    ""
+  ],
+  [
+    "This organization does not have any groups yet.",
+    ""
+  ],
+  [
+    "Add to group",
+    ""
+  ],
+  [
+    "Remove from {0}",
+    ""
+  ],
+  [
+    "Add to {0}",
+    ""
+  ],
+  [
     "Something went wrong while processing your request. Please try again later!",
     ""
   ],
   [
+    "Couldn’t Save Member",
+    ""
+  ],
+  [
     "Are you sure you want to remove this member from this organization?",
+    ""
+  ],
+  [
+    "Remove Member",
+    ""
+  ],
+  [
+    "Couldn’t Remove Member",
     ""
   ],
   [
@@ -1120,6 +1296,10 @@
     ""
   ],
   [
+    "Couldn’t Make Admin",
+    ""
+  ],
+  [
     "Are you sure you want to transfer this organization's ownership to {0}?",
     ""
   ],
@@ -1128,7 +1308,19 @@
     ""
   ],
   [
+    "Transfer Ownership",
+    ""
+  ],
+  [
     "The organization ownership was transferred successfully!",
+    ""
+  ],
+  [
+    "Ownership Transferred",
+    ""
+  ],
+  [
+    "Ownership Transfer Failed",
     ""
   ],
   [
@@ -1140,11 +1332,23 @@
     ""
   ],
   [
+    "Remove Admin Role",
+    ""
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    ""
+  ],
+  [
     "Are you sure you want to suspend this member?",
     ""
   ],
   [
     "Suspend Member",
+    ""
+  ],
+  [
+    "Couldn’t Suspend Member",
     ""
   ],
   [
@@ -1160,43 +1364,11 @@
     ""
   ],
   [
-    "Groups",
-    ""
-  ],
-  [
-    "No more Groups available",
-    ""
-  ],
-  [
-    "Remove From Group",
-    ""
-  ],
-  [
-    "This member is not part of any groups yet.",
-    ""
-  ],
-  [
-    "Via Groups",
-    ""
-  ],
-  [
-    "This member does not have access to any vaults yet.",
+    "Member access",
     ""
   ],
   [
     "Close",
-    ""
-  ],
-  [
-    "Dashboard",
-    ""
-  ],
-  [
-    "Settings",
-    ""
-  ],
-  [
-    "Invites",
     ""
   ],
   [
@@ -1216,31 +1388,15 @@
     ""
   ],
   [
-    "Vaults & Items",
-    ""
-  ],
-  [
     "My Vault",
     ""
   ],
   [
-    "New Vault",
+    "Manage",
     ""
   ],
   [
     "Manage Tags",
-    ""
-  ],
-  [
-    "Orgs & Teams",
-    ""
-  ],
-  [
-    "New Organization",
-    ""
-  ],
-  [
-    "Security Report",
     ""
   ],
   [
@@ -1288,23 +1444,23 @@
     ""
   ],
   [
-    "Successfully created {0} invites!",
+    "Couldn’t Move Items",
     ""
   ],
   [
-    "This org is frozen",
+    "Members",
     ""
   ],
   [
-    "Show All",
+    "Groups",
     ""
   ],
   [
-    "This organization does not have any groups yet.",
+    "Vaults",
     ""
   ],
   [
-    "Create Group",
+    "via",
     ""
   ],
   [
@@ -1312,19 +1468,15 @@
     ""
   ],
   [
-    "Create Vault",
+    "Access to {0}",
     ""
   ],
   [
-    "Search...",
+    "Add members",
     ""
   ],
   [
-    "No matching invites.",
-    ""
-  ],
-  [
-    "This organization does not have any invites yet.",
+    "Search members",
     ""
   ],
   [
@@ -1352,6 +1504,10 @@
     ""
   ],
   [
+    "Enter company name",
+    ""
+  ],
+  [
     "Please enter a name!",
     ""
   ],
@@ -1364,7 +1520,19 @@
     ""
   ],
   [
+    "Rotate Organization Keys",
+    ""
+  ],
+  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    ""
+  ],
+  [
+    "Organization Keys Rotated",
+    ""
+  ],
+  [
+    "Key Rotation Failed",
     ""
   ],
   [
@@ -1372,7 +1540,15 @@
     ""
   ],
   [
+    "Enable Directory Sync",
+    ""
+  ],
+  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    ""
+  ],
+  [
+    "Disable Directory Sync",
     ""
   ],
   [
@@ -1392,10 +1568,6 @@
     ""
   ],
   [
-    "Enable Directory Sync",
-    ""
-  ],
-  [
     "SCIM Tenant Url",
     ""
   ],
@@ -1412,7 +1584,39 @@
     ""
   ],
   [
-    "Organizations allow you to securely share passwords, documents and other data within your family, team or any other kind of group!",
+    "Successfully created {0} invites!",
+    ""
+  ],
+  [
+    "Invites Created",
+    ""
+  ],
+  [
+    "Invites",
+    ""
+  ],
+  [
+    "Create Group",
+    ""
+  ],
+  [
+    "Create Vault",
+    ""
+  ],
+  [
+    "Organization",
+    ""
+  ],
+  [
+    "This org is frozen",
+    ""
+  ],
+  [
+    "Review Billing",
+    ""
+  ],
+  [
+    "This organization does not have any invites yet.",
     ""
   ],
   [
@@ -1420,7 +1624,15 @@
     ""
   ],
   [
+    "QR Scan Failed",
+    ""
+  ],
+  [
     "Unable to stop the QR scanner. Please close and reopen the app.",
+    ""
+  ],
+  [
+    "Couldn’t Stop Scanner",
     ""
   ],
   [
@@ -1437,6 +1649,10 @@
   ],
   [
     "New Master Password",
+    ""
+  ],
+  [
+    "Enter new master password",
     ""
   ],
   [
@@ -1464,6 +1680,14 @@
     ""
   ],
   [
+    "Master Password Required",
+    ""
+  ],
+  [
+    "Passwords Don’t Match",
+    ""
+  ],
+  [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
     ""
   ],
@@ -1480,15 +1704,11 @@
     ""
   ],
   [
-    "Report Errors",
+    "All",
     ""
   ],
   [
-    "{0} Errors Detected",
-    ""
-  ],
-  [
-    "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
+    "Info",
     ""
   ],
   [
@@ -1497,10 +1717,6 @@
   ],
   [
     "Enable In Settings",
-    ""
-  ],
-  [
-    "Nothing Found",
     ""
   ],
   [
@@ -1540,6 +1756,14 @@
     ""
   ],
   [
+    "Enter note",
+    ""
+  ],
+  [
+    "Clear search",
+    ""
+  ],
+  [
     "Read-only",
     ""
   ],
@@ -1557,6 +1781,14 @@
   ],
   [
     "Your email address has been changed successfully!",
+    ""
+  ],
+  [
+    "Couldn’t Change Email",
+    ""
+  ],
+  [
+    "Couldn’t Save Display Name",
     ""
   ],
   [
@@ -1600,6 +1832,10 @@
     ""
   ],
   [
+    "Account Actions",
+    ""
+  ],
+  [
     "Billing",
     ""
   ],
@@ -1624,11 +1860,27 @@
     ""
   ],
   [
-    "Favicons",
+    "List View",
     ""
   ],
   [
-    "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
+    "Show fields below each item name. Turn this off for a more compact list.",
+    ""
+  ],
+  [
+    "Show Fields",
+    ""
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    ""
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    ""
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
     ""
   ],
   [
@@ -1636,15 +1888,11 @@
     ""
   ],
   [
-    "Masked Fields",
+    "Detail View",
     ""
   ],
   [
-    "If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.",
-    ""
-  ],
-  [
-    "Reveal On Hover",
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
     ""
   ],
   [
@@ -1676,11 +1924,19 @@
     ""
   ],
   [
+    "Enter current password",
+    ""
+  ],
+  [
     "Now choose a new master password!",
     ""
   ],
   [
     "Enter New Password",
+    ""
+  ],
+  [
+    "Enter new password",
     ""
   ],
   [
@@ -1696,7 +1952,15 @@
     ""
   ],
   [
+    "Repeat new password",
+    ""
+  ],
+  [
     "Master password changed successfully.",
+    ""
+  ],
+  [
+    "Master Password Changed",
     ""
   ],
   [
@@ -1796,6 +2060,10 @@
     ""
   ],
   [
+    "Unknown Device",
+    ""
+  ],
+  [
     "Active Sessions",
     ""
   ],
@@ -1813,10 +2081,6 @@
   ],
   [
     "Unknown Country",
-    ""
-  ],
-  [
-    "Unknown Device",
     ""
   ],
   [
@@ -1840,11 +2104,15 @@
     ""
   ],
   [
-    "Supported",
+    "Biometric unlock not supported on this device.",
     ""
   ],
   [
-    "Not Supported",
+    "Enable Biometric Unlock",
+    ""
+  ],
+  [
+    "Manage other devices",
     ""
   ],
   [
@@ -1900,6 +2168,10 @@
     ""
   ],
   [
+    "Enter tag name",
+    ""
+  ],
+  [
     "Create Tag",
     ""
   ],
@@ -1913,10 +2185,6 @@
   ],
   [
     "You don't have any tags yet.",
-    ""
-  ],
-  [
-    "Rename",
     ""
   ],
   [
@@ -1956,15 +2224,27 @@
     ""
   ],
   [
+    "Add Tag",
+    ""
+  ],
+  [
+    "Add Tag...",
+    ""
+  ],
+  [
     "Type tag name...",
     ""
   ],
   [
-    "Choose A Template",
+    "Invalid Code",
     ""
   ],
   [
-    "Invalid Code",
+    "Welcome back,",
+    ""
+  ],
+  [
+    "Please enter your master password to unlock the app.",
     ""
   ],
   [
@@ -1973,6 +2253,10 @@
   ],
   [
     "Logged In As",
+    ""
+  ],
+  [
+    "Enter master password.",
     ""
   ],
   [
@@ -2016,15 +2300,7 @@
     ""
   ],
   [
-    "Upload Attachment",
-    ""
-  ],
-  [
     "uploading... {0}/{1}",
-    ""
-  ],
-  [
-    "Unkown File Type",
     ""
   ],
   [
@@ -2033,6 +2309,18 @@
   ],
   [
     "Upload",
+    ""
+  ],
+  [
+    "Items",
+    ""
+  ],
+  [
+    "Access for {0}",
+    ""
+  ],
+  [
+    "New Vault",
     ""
   ],
   [
@@ -2056,6 +2344,14 @@
     ""
   ],
   [
+    "Vault Access Required",
+    ""
+  ],
+  [
+    "Couldn’t Save Vault",
+    ""
+  ],
+  [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
     ""
   ],
@@ -2072,11 +2368,7 @@
     ""
   ],
   [
-    "No Groups have been given access to this vault yet.",
-    ""
-  ],
-  [
-    "No Members have been given access to this vault yet.",
+    "Vault access",
     ""
   ],
   [
@@ -2216,6 +2508,10 @@
     ""
   ],
   [
+    "Feature Unavailable",
+    ""
+  ],
+  [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
     ""
   ],
@@ -2252,6 +2548,10 @@
     ""
   ],
   [
+    "Session Expired",
+    ""
+  ],
+  [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     ""
   ],
@@ -2281,10 +2581,6 @@
   ],
   [
     "Created",
-    ""
-  ],
-  [
-    "Orgs",
     ""
   ],
   [

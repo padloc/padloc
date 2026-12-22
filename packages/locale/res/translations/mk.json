@@ -4,6 +4,34 @@
     "Во Ред"
   ],
   [
+    "Something Went Wrong",
+    ""
+  ],
+  [
+    "Menu",
+    ""
+  ],
+  [
+    "Vaults & Items",
+    "Сефови и Ставки"
+  ],
+  [
+    "Orgs",
+    ""
+  ],
+  [
+    "New Organization",
+    "Нова Организација"
+  ],
+  [
+    "Security Report",
+    "Безбедносен Извештај"
+  ],
+  [
+    "Settings",
+    "Поставувања"
+  ],
+  [
     "o f f l i n e",
     "о ф л а ј н"
   ],
@@ -56,6 +84,10 @@
     "Внеси главна лозинка"
   ],
   [
+    "Enter master password",
+    ""
+  ],
+  [
     "Wrong password! Please try again!",
     "Погрешна лозинка! Обидете се повторно!"
   ],
@@ -100,6 +132,10 @@
     "Име на Прилог"
   ],
   [
+    "Enter attachment name",
+    ""
+  ],
+  [
     "Please enter an attachment name!",
     "Ве молиме внесете име на прилог!"
   ],
@@ -132,35 +168,15 @@
     "Преземи"
   ],
   [
-    "Email Address",
-    "Еmail Адреса"
-  ],
-  [
-    "Continue",
-    "Продолжи"
-  ],
-  [
-    "Authentication Failed",
-    "Автентикација беше Неуспешна"
-  ],
-  [
-    "Try Again",
-    "Обидете се Повторно"
-  ],
-  [
-    "Try Another Method",
-    "Обидете се со Друг Метод"
-  ],
-  [
-    "Please enter a valid email address!",
-    "Ве молиме внесете валидна email адреса!"
-  ],
-  [
     "Copied To Clipboard",
     "Копирано на посредна меморија"
   ],
   [
     "Unable to copy to clipboard. Please try again.",
+    ""
+  ],
+  [
+    "Clipboard Error",
     ""
   ],
   [
@@ -216,10 +232,6 @@
     "Тип на ставка"
   ],
   [
-    "What kind of item you would like to add?",
-    "Каков вид на ставка сакате да додадете?"
-  ],
-  [
     "Create",
     "Создади"
   ],
@@ -254,6 +266,10 @@
   [
     "Organization Name",
     "Име на Организација"
+  ],
+  [
+    "Enter organization name",
+    ""
   ],
   [
     "All Vaults",
@@ -308,14 +324,6 @@
     "Лозинката беше неточно повторена!"
   ],
   [
-    "Choose A Field Type",
-    "Избери Тип на Поле"
-  ],
-  [
-    "What kind of field you would like to add?",
-    "Каков вид на поле би сакале да додадете?"
-  ],
-  [
     "Expand",
     "Прошири"
   ],
@@ -330,6 +338,10 @@
   [
     "empty",
     "празно"
+  ],
+  [
+    "Enter text",
+    ""
   ],
   [
     "Enter Secret",
@@ -408,12 +420,28 @@
     "должина"
   ],
   [
+    "Remove {0} from group",
+    ""
+  ],
+  [
+    "Add {0} to group",
+    ""
+  ],
+  [
+    "Nothing Found",
+    "Нижшто Не е Пронајдено"
+  ],
+  [
     "Please enter a Group name!",
     "Ве молиме внесете име на Група!"
   ],
   [
     "Group name required!",
     "Името на групата е задолжително!"
+  ],
+  [
+    "Couldn’t Save Group",
+    ""
   ],
   [
     "Are you sure you want to remove this group from this organization?",
@@ -432,48 +460,16 @@
     "Нема избрана група."
   ],
   [
+    "Rename",
+    ""
+  ],
+  [
     "Duplicate",
     "Дуплирај"
   ],
   [
-    "Members",
-    "Членови"
-  ],
-  [
-    "No more Members available",
-    "Нема повеќе Членови достапни"
-  ],
-  [
-    "Remove Member",
-    "Отстрани Член"
-  ],
-  [
-    "This group does not have any members yet.",
-    "Оваа група сеуште нема членови."
-  ],
-  [
-    "Vaults",
-    "Сефови"
-  ],
-  [
-    "No more Vaults available",
-    "Нема повеќе Сефови достапни"
-  ],
-  [
-    "Remove Vault",
-    "Отстрани Сеф"
-  ],
-  [
-    "Write Permission",
-    "Досвола за Пишување"
-  ],
-  [
-    "Allow Editing",
-    "Дозволи Измени"
-  ],
-  [
-    "This group does not have access to any vaults yet.",
-    "Оваа група нема пристап до ниеден сеф сеуште."
+    "Group access",
+    ""
   ],
   [
     "by {0}",
@@ -552,6 +548,10 @@
     "Име на Поле"
   ],
   [
+    "Enter field name",
+    ""
+  ],
+  [
     "Field Type",
     "Тип на Поле"
   ],
@@ -572,6 +572,10 @@
     "Успешно увезени {0} ставки."
   ],
   [
+    "Import Complete",
+    ""
+  ],
+  [
     "expired",
     "истечено"
   ],
@@ -588,6 +592,10 @@
     "Ве молиме внесете код за потврда!"
   ],
   [
+    "Confirmation Code Required",
+    ""
+  ],
+  [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
     "Успешно ја прифативте поканата. Ќе бидете известени откако ви е даден пристап."
   ],
@@ -598,6 +606,14 @@
   [
     "Wrong confirmation code. Please try again!",
     "Погрешен код за потврда. Обидете се повторно!"
+  ],
+  [
+    "Invalid Confirmation Code",
+    ""
+  ],
+  [
+    "Couldn’t Accept Invite",
+    ""
   ],
   [
     "Are you sure you want to dismiss this invite?",
@@ -656,6 +672,10 @@
     "Код за Потврда"
   ],
   [
+    "Enter confirmation code",
+    ""
+  ],
+  [
     "Are you sure you want to delete this invite?",
     "Дали сте сигурни дека сакате да ја избришите поканата?"
   ],
@@ -664,8 +684,20 @@
     "Избриши Покана"
   ],
   [
+    "Couldn’t Delete Invite",
+    ""
+  ],
+  [
+    "Couldn’t Resend Invite",
+    ""
+  ],
+  [
     "{0} was successfully added to your organization!",
     "{0} беше успешно додаден во вашата организација!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    ""
   ],
   [
     "No invite selected.",
@@ -720,8 +752,12 @@
     "Прилози"
   ],
   [
-    "Click or drag files here to add an attachment!",
-    "Кликни или влечи датотеки овде за да додадеш прилог!"
+    "Upload Attachment",
+    "Прикачи Прилог"
+  ],
+  [
+    "Drag files here to upload",
+    ""
   ],
   [
     "Expiration",
@@ -730,6 +766,10 @@
   [
     "Expire",
     "Истечи"
+  ],
+  [
+    "Days",
+    ""
   ],
   [
     "days after being updated.",
@@ -780,12 +820,24 @@
     "Ставки со прилози не може да се преместуваат!"
   ],
   [
+    "Can’t Move Item",
+    ""
+  ],
+  [
     "The selected file is too large! Only files of up to 5 MB are supported.",
     "Избраната датотека е премногу голема! Само датотеки до 5 MB се поддржани."
   ],
   [
+    "File Too Large",
+    ""
+  ],
+  [
     "File uploaded successfully!",
     "Датотеката беше успешно прикачена!"
+  ],
+  [
+    "Invalid QR Code",
+    ""
   ],
   [
     "New Item",
@@ -836,12 +888,16 @@
     "Скоро Користени"
   ],
   [
-    "Type To Search",
-    "Пишувај за Пребарување"
+    "Search...",
+    "Пребарувај..."
   ],
   [
     "{0} items selected",
     "{0} избрани ставки"
+  ],
+  [
+    "Type To Search",
+    "Пишувај за Пребарување"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
@@ -856,6 +912,10 @@
     "Не"
   ],
   [
+    "Some Items Can’t Be Deleted",
+    ""
+  ],
+  [
     "Are you sure you want to delete these items? This action can not be undone!",
     "Дали сте сигурни дека сакате да ги избришете ставките? Оваа постапка не може да се врати!"
   ],
@@ -864,12 +924,44 @@
     "Избриши {0} Ставки"
   ],
   [
+    "Delete Items",
+    ""
+  ],
+  [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
     "Некои ставки од избраните имаат прилози и не можат да бидат преместени. Дали сакате да продожите со преместување на останатите ставки?"
   ],
   [
+    "Items with Attachments",
+    ""
+  ],
+  [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
     "Некои ставки од избраните се од Сефови на кои немате пристап за пишување и не можат да бидат преместени. Дали сакате да продолжите со преместување на останатите ставки?"
+  ],
+  [
+    "Read-Only Items",
+    ""
+  ],
+  [
+    "Authentication Failed",
+    "Автентикација беше Неуспешна"
+  ],
+  [
+    "Try Again",
+    "Обидете се Повторно"
+  ],
+  [
+    "Try Another Method",
+    "Обидете се со Друг Метод"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Ве молиме внесете валидна email адреса!"
+  ],
+  [
+    "Invalid Email Address",
+    ""
   ],
   [
     "An account with this email address does not exist!",
@@ -878,6 +970,10 @@
   [
     "Sign Up",
     "Пријавете Се"
+  ],
+  [
+    "Account Not Found",
+    ""
   ],
   [
     "Do you want to add this device as a trusted device?",
@@ -908,6 +1004,10 @@
     "Не успеавме да ја верифицираме сесијата. Ве молиме започнете одново!"
   ],
   [
+    "Login Failed",
+    ""
+  ],
+  [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
     "Препорачуваме користење на случајно генерирана лозинка што е во исто време силна и лесна за паметење."
   ],
@@ -932,6 +1032,10 @@
     "Избери Своја Главна Лозинка"
   ],
   [
+    "Master password",
+    ""
+  ],
+  [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
     "Лозинката која ја внесовте е слаба и го прави многу лесно за напаѓали да ја скршат енкрипцијата што ви ги штити податоците. Обидете се да користете подолга лозинка или вклучете варијација од големи, мали букви и специјални знаци, како и броеви!"
   ],
@@ -954,6 +1058,10 @@
   [
     "Server error.",
     "Серверска грешка."
+  ],
+  [
+    "Sign-Up Failed",
+    ""
   ],
   [
     "An account with this email address already exists!",
@@ -1008,6 +1116,10 @@
     "За жал не можевме да ја извржиме миграцијата на важите податоци."
   ],
   [
+    "Migration Failed",
+    ""
+  ],
+  [
     "Admin Portal",
     ""
   ],
@@ -1016,12 +1128,28 @@
     "ве покани да се придружите на нивната организација"
   ],
   [
+    "Enter email address",
+    ""
+  ],
+  [
+    "Email Address",
+    "Еmail Адреса"
+  ],
+  [
     "Welcome! Please enter your email address to continue.",
     "Добредојдовте! Внесета ја вашата емаил адреса да продолжите."
   ],
   [
-    "Your Name (Optional)",
-    "Вашето Име (Опционално)"
+    "Continue",
+    "Продолжи"
+  ],
+  [
+    "Display name",
+    ""
+  ],
+  [
+    "Enter display name",
+    ""
   ],
   [
     "Create Account",
@@ -1096,6 +1224,10 @@
     "Администратор"
   ],
   [
+    "Member",
+    ""
+  ],
+  [
     "Provisioned",
     "Обезбедено"
   ],
@@ -1104,12 +1236,56 @@
     "Суспендирано"
   ],
   [
+    "No access",
+    ""
+  ],
+  [
+    "Group",
+    ""
+  ],
+  [
+    "Read",
+    ""
+  ],
+  [
+    "Write",
+    ""
+  ],
+  [
+    "This organization does not have any groups yet.",
+    "Оваа организација сеуште нема групи."
+  ],
+  [
+    "Add to group",
+    ""
+  ],
+  [
+    "Remove from {0}",
+    ""
+  ],
+  [
+    "Add to {0}",
+    ""
+  ],
+  [
     "Something went wrong while processing your request. Please try again later!",
     "Нешто се случи додека се процесираше вашето барање. Обидете се повторно подоцна!"
   ],
   [
+    "Couldn’t Save Member",
+    ""
+  ],
+  [
     "Are you sure you want to remove this member from this organization?",
     "Дали сте сигурни дека сакате да го отстраните овој член од организацијата?"
+  ],
+  [
+    "Remove Member",
+    "Отстрани Член"
+  ],
+  [
+    "Couldn’t Remove Member",
+    ""
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
@@ -1120,6 +1296,10 @@
     "Направи Администратор"
   ],
   [
+    "Couldn’t Make Admin",
+    ""
+  ],
+  [
     "Are you sure you want to transfer this organization's ownership to {0}?",
     "Дали сте сигурни дека сакате да префрлите сопствеништвото на организацијата на {0}?"
   ],
@@ -1128,8 +1308,20 @@
     "Направи Сопственик"
   ],
   [
+    "Transfer Ownership",
+    ""
+  ],
+  [
     "The organization ownership was transferred successfully!",
     "Сопствеништвото на организацијата беше успешно префрлено!"
+  ],
+  [
+    "Ownership Transferred",
+    ""
+  ],
+  [
+    "Ownership Transfer Failed",
+    ""
   ],
   [
     "Are you sure you want to remove this member as admin?",
@@ -1140,12 +1332,24 @@
     "Отстрани Администатор"
   ],
   [
+    "Remove Admin Role",
+    ""
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    ""
+  ],
+  [
     "Are you sure you want to suspend this member?",
     "Дали сте сигурни дека сакате да го суспендирате овој член?"
   ],
   [
     "Suspend Member",
     "Суспендирај Член"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    ""
   ],
   [
     "No member selected.",
@@ -1160,44 +1364,12 @@
     "Одсуспендирај"
   ],
   [
-    "Groups",
-    "Групи"
-  ],
-  [
-    "No more Groups available",
-    "Нема веќе достапни групи"
-  ],
-  [
-    "Remove From Group",
-    "Отстрани Од Група"
-  ],
-  [
-    "This member is not part of any groups yet.",
-    "Овој член сеуште не е член од ниедна група."
-  ],
-  [
-    "Via Groups",
-    "Преку Групи"
-  ],
-  [
-    "This member does not have access to any vaults yet.",
-    "Овој член сеуште нема пристап до ниеден сеф."
+    "Member access",
+    ""
   ],
   [
     "Close",
     "Затвори"
-  ],
-  [
-    "Dashboard",
-    "Контролна табла"
-  ],
-  [
-    "Settings",
-    "Поставувања"
-  ],
-  [
-    "Invites",
-    "Покани"
   ],
   [
     "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
@@ -1216,32 +1388,16 @@
     "Непозната грешка се случи додека се сингронизираше сефот. Ако проблемот продолжи ве молиме контактирајте ја корисничка поддршка."
   ],
   [
-    "Vaults & Items",
-    "Сефови и Ставки"
-  ],
-  [
     "My Vault",
     "Мој Сеф"
   ],
   [
-    "New Vault",
-    "Нов Сеф"
+    "Manage",
+    ""
   ],
   [
     "Manage Tags",
     ""
-  ],
-  [
-    "Orgs & Teams",
-    "Организации и Тимови"
-  ],
-  [
-    "New Organization",
-    "Нова Организација"
-  ],
-  [
-    "Security Report",
-    "Безбедносен Извештај"
   ],
   [
     "Support",
@@ -1288,44 +1444,40 @@
     "Премести Ставки"
   ],
   [
-    "Successfully created {0} invites!",
-    "Успешно направени {0} покани!"
+    "Couldn’t Move Items",
+    ""
   ],
   [
-    "This org is frozen",
-    "Оваа организација е замрзната!"
+    "Members",
+    "Членови"
   ],
   [
-    "Show All",
-    "Покажи Ги Сите"
+    "Groups",
+    "Групи"
   ],
   [
-    "This organization does not have any groups yet.",
-    "Оваа организација сеуште нема групи."
+    "Vaults",
+    "Сефови"
   ],
   [
-    "Create Group",
-    "Направи Група"
+    "via",
+    ""
   ],
   [
     "This organization does not have any vaults yet.",
     "Оваа организација сеуште нема сефови."
   ],
   [
-    "Create Vault",
-    "Креирај Сеф"
+    "Access to {0}",
+    ""
   ],
   [
-    "Search...",
-    "Пребарувај..."
+    "Add members",
+    ""
   ],
   [
-    "No matching invites.",
-    "Нема покани што одговараат на пребарувањето."
-  ],
-  [
-    "This organization does not have any invites yet.",
-    "Оваа организација сè уште нема покани."
+    "Search members",
+    ""
   ],
   [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
@@ -1352,6 +1504,10 @@
     "Име на Компанија"
   ],
   [
+    "Enter company name",
+    ""
+  ],
+  [
     "Please enter a name!",
     "Ве молиме внесете име!"
   ],
@@ -1364,16 +1520,36 @@
     "Потврди"
   ],
   [
+    "Rotate Organization Keys",
+    ""
+  ],
+  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
     "Органициските криптографски клучеви беа успешно ротирани и барања за потврда на членство се испратени на сите членови."
+  ],
+  [
+    "Organization Keys Rotated",
+    ""
+  ],
+  [
+    "Key Rotation Failed",
+    ""
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
     "Дали сакате да вклучите Синхронизација на Директориум преку SCIM за оваа организација? Ќе ви биде дадено уникатно URL за да го дадете на вашиот Active Directory или LDAP сервер за синхронизација и профилирање на членови."
   ],
   [
+    "Enable Directory Sync",
+    "Вклучи Синхронизација на Директориум"
+  ],
+  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Да ли сакате да исклучите Синхронизација на Директориум? Вашите членови нема повеќе да бидат автоматски синхронизирани и профилирани."
+  ],
+  [
+    "Disable Directory Sync",
+    ""
   ],
   [
     "Security",
@@ -1392,10 +1568,6 @@
     "Синхронизација на Директориум"
   ],
   [
-    "Enable Directory Sync",
-    "Вклучи Синхронизација на Директориум"
-  ],
-  [
     "SCIM Tenant Url",
     "URL на SCIM корисник"
   ],
@@ -1412,15 +1584,55 @@
     "Таен Токен"
   ],
   [
-    "Organizations allow you to securely share passwords, documents and other data within your family, team or any other kind of group!",
-    "Организации ви дозволуваат безбедно да споделувате лозинки, документи и други податоци во вашата фамилија, екипа или било кој друг вид на група!"
+    "Successfully created {0} invites!",
+    "Успешно направени {0} покани!"
+  ],
+  [
+    "Invites Created",
+    ""
+  ],
+  [
+    "Invites",
+    "Покани"
+  ],
+  [
+    "Create Group",
+    "Направи Група"
+  ],
+  [
+    "Create Vault",
+    "Креирај Сеф"
+  ],
+  [
+    "Organization",
+    ""
+  ],
+  [
+    "This org is frozen",
+    "Оваа организација е замрзната!"
+  ],
+  [
+    "Review Billing",
+    ""
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "Оваа организација сè уште нема покани."
   ],
   [
     "Failed to scan QR code. Error: ",
     "Неуспешно скенирање на QR код. Грешка: "
   ],
   [
+    "QR Scan Failed",
+    ""
+  ],
+  [
     "Unable to stop the QR scanner. Please close and reopen the app.",
+    ""
+  ],
+  [
+    "Couldn’t Stop Scanner",
     ""
   ],
   [
@@ -1438,6 +1650,10 @@
   [
     "New Master Password",
     "Нова Главна Лозинка"
+  ],
+  [
+    "Enter new master password",
+    ""
   ],
   [
     "WARNING: Weak Password!",
@@ -1464,6 +1680,14 @@
     "Ве молиме внесете главна лозинка!"
   ],
   [
+    "Master Password Required",
+    ""
+  ],
+  [
+    "Passwords Don’t Match",
+    ""
+  ],
+  [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
     ""
   ],
@@ -1480,16 +1704,12 @@
     "Врати Сметка"
   ],
   [
-    "Report Errors",
-    "Пријави Грешки"
+    "All",
+    ""
   ],
   [
-    "{0} Errors Detected",
-    "{0} Грешки Детектирани"
-  ],
-  [
-    "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
-    "Padloc регистрираше {0} грешки додека ја користевте апликацијата. Овие грешки може да немаат влијание на функционалноста и често може да се игнорираат, но нивнитот пријавување може да ни помогне да ги дијагнозираме, да идентификуваме потенцијални неуспешни режими и генерално да ја подобриме стабилноста на апликацијата."
+    "Info",
+    ""
   ],
   [
     "All Security Reports have been disabled.",
@@ -1498,10 +1718,6 @@
   [
     "Enable In Settings",
     "Вклучи Во Опции"
-  ],
-  [
-    "Nothing Found",
-    "Нижшто Не е Пронајдено"
   ],
   [
     "Text Mode",
@@ -1540,6 +1756,14 @@
     "Внеси Хоризонтална Линија"
   ],
   [
+    "Enter note",
+    ""
+  ],
+  [
+    "Clear search",
+    ""
+  ],
+  [
     "Read-only",
     "Само за читање"
   ],
@@ -1557,6 +1781,14 @@
   ],
   [
     "Your email address has been changed successfully!",
+    ""
+  ],
+  [
+    "Couldn’t Change Email",
+    ""
+  ],
+  [
+    "Couldn’t Save Display Name",
     ""
   ],
   [
@@ -1600,6 +1832,10 @@
     "Име за Прикажување"
   ],
   [
+    "Account Actions",
+    ""
+  ],
+  [
     "Billing",
     "Плаќање"
   ],
@@ -1624,28 +1860,40 @@
     "Темна"
   ],
   [
-    "Favicons",
-    "Икони"
+    "List View",
+    ""
   ],
   [
-    "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
-    "Ако е вклучена оваа опција, {0} автоматски ќе ги вчита и прикаже веб иконите за ставки во сеф кои имаат барем едно URL поле."
+    "Show fields below each item name. Turn this off for a more compact list.",
+    ""
+  ],
+  [
+    "Show Fields",
+    ""
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    ""
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    ""
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    ""
   ],
   [
     "Enable Favicons",
     "Вклучи Икони"
   ],
   [
-    "Masked Fields",
-    "Маскирани Полиња"
+    "Detail View",
+    ""
   ],
   [
-    "If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.",
-    "Ако оваа опција е вклучена, маскирани полиња како лозинки или броеви на кредитни картички ќе бидат одмаскирани кога ќе го позиционирате глувчето над нив. Исклучете го ова ако повеќе би сакале експлицитно копче за ова."
-  ],
-  [
-    "Reveal On Hover",
-    "Откриј на Глувче"
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    ""
   ],
   [
     "Extension",
@@ -1676,12 +1924,20 @@
     "Внеси Тековна Лозинка"
   ],
   [
+    "Enter current password",
+    ""
+  ],
+  [
     "Now choose a new master password!",
     "Сега изберете нова главна лозинка!"
   ],
   [
     "Enter New Password",
     "Внеси Нова Лозинка"
+  ],
+  [
+    "Enter new password",
+    ""
   ],
   [
     "Please enter a password!",
@@ -1696,8 +1952,16 @@
     "Повтори Нова Лозинка"
   ],
   [
+    "Repeat new password",
+    ""
+  ],
+  [
     "Master password changed successfully.",
     "Главна лозинка успешно променета."
+  ],
+  [
+    "Master Password Changed",
+    ""
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
@@ -1796,6 +2060,10 @@
     "Додади МФА Метода"
   ],
   [
+    "Unknown Device",
+    "Непознат Уред"
+  ],
+  [
     "Active Sessions",
     "Активни Сесии"
   ],
@@ -1814,10 +2082,6 @@
   [
     "Unknown Country",
     "Непозната Држава"
-  ],
-  [
-    "Unknown Device",
-    "Непознат Уред"
   ],
   [
     "Current Session",
@@ -1840,12 +2104,16 @@
     "Сеуште немате доверливи уреди."
   ],
   [
-    "Supported",
-    "Поддржано"
+    "Biometric unlock not supported on this device.",
+    ""
   ],
   [
-    "Not Supported",
-    "Не е Поддржано"
+    "Enable Biometric Unlock",
+    ""
+  ],
+  [
+    "Manage other devices",
+    ""
   ],
   [
     "Weak Passwords",
@@ -1900,6 +2168,10 @@
     ""
   ],
   [
+    "Enter tag name",
+    ""
+  ],
+  [
     "Create Tag",
     ""
   ],
@@ -1914,10 +2186,6 @@
   [
     "You don't have any tags yet.",
     "Сеуште немате ознаки."
-  ],
-  [
-    "Rename",
-    ""
   ],
   [
     "Unlist",
@@ -1956,16 +2224,28 @@
     "Извези..."
   ],
   [
+    "Add Tag",
+    ""
+  ],
+  [
+    "Add Tag...",
+    ""
+  ],
+  [
     "Type tag name...",
     "Напиши име на ознака..."
   ],
   [
-    "Choose A Template",
-    "Избери Шаблон"
-  ],
-  [
     "Invalid Code",
     "Невалиден Код"
+  ],
+  [
+    "Welcome back,",
+    ""
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    ""
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
@@ -1974,6 +2254,10 @@
   [
     "Logged In As",
     "Најавени Како"
+  ],
+  [
+    "Enter master password.",
+    ""
   ],
   [
     "Unlock",
@@ -2016,16 +2300,8 @@
     "Прикачувањето не успеа! Обидете се повторно!"
   ],
   [
-    "Upload Attachment",
-    "Прикачи Прилог"
-  ],
-  [
     "uploading... {0}/{1}",
     "прикачување...{0}/{1}"
-  ],
-  [
-    "Unkown File Type",
-    "Непознат Тип на Датотека"
   ],
   [
     "Retry Upload",
@@ -2034,6 +2310,18 @@
   [
     "Upload",
     "Прикачи"
+  ],
+  [
+    "Items",
+    ""
+  ],
+  [
+    "Access for {0}",
+    ""
+  ],
+  [
+    "New Vault",
+    "Нов Сеф"
   ],
   [
     "Please enter a Vault name!",
@@ -2056,6 +2344,14 @@
     "Ве молиме додадете барем еден член или група на овој Сеф!"
   ],
   [
+    "Vault Access Required",
+    ""
+  ],
+  [
+    "Couldn’t Save Vault",
+    ""
+  ],
+  [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
     "Дали сте сигурни дека сакате да го избришите Сефот? Сите податоци сместени во него ќе бидат изгубени! Акцијата не може да се врати!"
   ],
@@ -2072,12 +2368,8 @@
     "Нема избран сеф."
   ],
   [
-    "No Groups have been given access to this vault yet.",
-    "Ниедна група не и е дадено пристап до овој сеф."
-  ],
-  [
-    "No Members have been given access to this vault yet.",
-    "Ниеден член не му е дадено пристап до овој сеф."
+    "Vault access",
+    ""
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
@@ -2216,6 +2508,10 @@
     "Барањето беше откажано."
   ],
   [
+    "Feature Unavailable",
+    ""
+  ],
+  [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
     "СМетката ви е замрзната, што значи дека сеуште може да ги гледате постоечките податоци, но не може да креирате нови Сефови или да изменувате постоечки."
   ],
@@ -2252,6 +2548,10 @@
     "Сесијата ви истече. Ве молиме најавете се одново!"
   ],
   [
+    "Session Expired",
+    ""
+  ],
+  [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     ""
   ],
@@ -2281,10 +2581,6 @@
   ],
   [
     "Created",
-    ""
-  ],
-  [
-    "Orgs",
     ""
   ],
   [

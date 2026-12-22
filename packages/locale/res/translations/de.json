@@ -4,6 +4,34 @@
     "OK"
   ],
   [
+    "Something Went Wrong",
+    ""
+  ],
+  [
+    "Menu",
+    ""
+  ],
+  [
+    "Vaults & Items",
+    "Tresore & Objekte"
+  ],
+  [
+    "Orgs",
+    "Organisationen"
+  ],
+  [
+    "New Organization",
+    "Neue Organisation"
+  ],
+  [
+    "Security Report",
+    "Sicherheitsbericht"
+  ],
+  [
+    "Settings",
+    "Einstellungen"
+  ],
+  [
     "o f f l i n e",
     "o f f l i n e"
   ],
@@ -56,6 +84,10 @@
     "Master-Passwort Eingeben"
   ],
   [
+    "Enter master password",
+    ""
+  ],
+  [
     "Wrong password! Please try again!",
     "Falsches Passwort! Bitte versuchen Sie es erneut!"
   ],
@@ -100,6 +132,10 @@
     "Name Des Anhangs"
   ],
   [
+    "Enter attachment name",
+    ""
+  ],
+  [
     "Please enter an attachment name!",
     "Bitten gib einen Name für diesen Anhang ein!"
   ],
@@ -132,35 +168,15 @@
     "Herunterladen"
   ],
   [
-    "Email Address",
-    "Emailadresse"
-  ],
-  [
-    "Continue",
-    "Weiter"
-  ],
-  [
-    "Authentication Failed",
-    "Authentifizierung Fehlgeschlagen"
-  ],
-  [
-    "Try Again",
-    "Erneut Versuchen"
-  ],
-  [
-    "Try Another Method",
-    "Probiere Eine Andere Methode Aus"
-  ],
-  [
-    "Please enter a valid email address!",
-    "Bitte gib eine gültige Emailadresse ein!"
-  ],
-  [
     "Copied To Clipboard",
     "In Die Zwischenablage Kopiert"
   ],
   [
     "Unable to copy to clipboard. Please try again.",
+    ""
+  ],
+  [
+    "Clipboard Error",
     ""
   ],
   [
@@ -216,10 +232,6 @@
     "Eintragstyp"
   ],
   [
-    "What kind of item you would like to add?",
-    "Welche Art von Eintrag möchtest du erstellen?"
-  ],
-  [
     "Create",
     "Erstellen"
   ],
@@ -254,6 +266,10 @@
   [
     "Organization Name",
     "Organisationsname"
+  ],
+  [
+    "Enter organization name",
+    ""
   ],
   [
     "All Vaults",
@@ -308,14 +324,6 @@
     "Passwort nicht richtig wiederholt!"
   ],
   [
-    "Choose A Field Type",
-    "Wählen Sie einen Feldart"
-  ],
-  [
-    "What kind of field you would like to add?",
-    "Welche Art von Feld möchten Sie hinzufügen?"
-  ],
-  [
     "Expand",
     "Erweitern"
   ],
@@ -330,6 +338,10 @@
   [
     "empty",
     "leer"
+  ],
+  [
+    "Enter text",
+    ""
   ],
   [
     "Enter Secret",
@@ -408,12 +420,28 @@
     "Länge"
   ],
   [
+    "Remove {0} from group",
+    ""
+  ],
+  [
+    "Add {0} to group",
+    ""
+  ],
+  [
+    "Nothing Found",
+    "Nicht Gefunden"
+  ],
+  [
     "Please enter a Group name!",
     "Bitte gib einen Gruppennamen ein!"
   ],
   [
     "Group name required!",
     "Gruppenname erforderlich!"
+  ],
+  [
+    "Couldn’t Save Group",
+    ""
   ],
   [
     "Are you sure you want to remove this group from this organization?",
@@ -432,48 +460,16 @@
     "Keine Gruppe ausgewählt"
   ],
   [
+    "Rename",
+    "Umbenennen"
+  ],
+  [
     "Duplicate",
     "Duplizieren"
   ],
   [
-    "Members",
-    "Mitglieder"
-  ],
-  [
-    "No more Members available",
-    "Keine weiteren Mitglieder verfügbar"
-  ],
-  [
-    "Remove Member",
-    "Nutzer Entfernen"
-  ],
-  [
-    "This group does not have any members yet.",
-    "Diese Gruppen hat bis jetzt keine Mitglieder."
-  ],
-  [
-    "Vaults",
-    "Tresore"
-  ],
-  [
-    "No more Vaults available",
-    "Keine Tresore mehr verfügbar"
-  ],
-  [
-    "Remove Vault",
-    "Tresor entfernen"
-  ],
-  [
-    "Write Permission",
-    "Schreibberechtigung"
-  ],
-  [
-    "Allow Editing",
-    "Bearbeiten Erlauben"
-  ],
-  [
-    "This group does not have access to any vaults yet.",
-    "Diese Gruppe hat bis jetzt keine Zugriff auf Tresore"
+    "Group access",
+    ""
   ],
   [
     "by {0}",
@@ -552,6 +548,10 @@
     "Feldname"
   ],
   [
+    "Enter field name",
+    ""
+  ],
+  [
     "Field Type",
     "Feldtyp"
   ],
@@ -572,6 +572,10 @@
     "{0} Einträge wurden erfolgreich importiert."
   ],
   [
+    "Import Complete",
+    ""
+  ],
+  [
     "expired",
     "abgelaufen"
   ],
@@ -588,6 +592,10 @@
     "Bitten gib den Bestätigungscode ein!"
   ],
   [
+    "Confirmation Code Required",
+    ""
+  ],
+  [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
     "Du hast die Einladung erfolgreich angenommen und wirst benachrichtigt, sobald deine Mitgliedschaft bestätigt ist."
   ],
@@ -598,6 +606,14 @@
   [
     "Wrong confirmation code. Please try again!",
     "Falscher Bestätigungscode. Bitte versuche es noch einmal!"
+  ],
+  [
+    "Invalid Confirmation Code",
+    ""
+  ],
+  [
+    "Couldn’t Accept Invite",
+    ""
   ],
   [
     "Are you sure you want to dismiss this invite?",
@@ -656,6 +672,10 @@
     "Bestätigungscode"
   ],
   [
+    "Enter confirmation code",
+    ""
+  ],
+  [
     "Are you sure you want to delete this invite?",
     "Bist du sicher, dass du diese Einladung löschen willst?"
   ],
@@ -664,8 +684,20 @@
     "Einladung Löschen"
   ],
   [
+    "Couldn’t Delete Invite",
+    ""
+  ],
+  [
+    "Couldn’t Resend Invite",
+    ""
+  ],
+  [
     "{0} was successfully added to your organization!",
     "{0} wurde erfolgreich zur Organisation hinzugefügt!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    ""
   ],
   [
     "No invite selected.",
@@ -720,8 +752,12 @@
     "Anhänge"
   ],
   [
-    "Click or drag files here to add an attachment!",
-    "Klicke oder ziehe Datein hier, um einen Anhang hinzuzufügen!"
+    "Upload Attachment",
+    "Anhang Hochladen"
+  ],
+  [
+    "Drag files here to upload",
+    ""
   ],
   [
     "Expiration",
@@ -730,6 +766,10 @@
   [
     "Expire",
     "Ablaufen"
+  ],
+  [
+    "Days",
+    ""
   ],
   [
     "days after being updated.",
@@ -780,12 +820,24 @@
     "Einträge mit Anhängen können nicht verschoben werden!"
   ],
   [
+    "Can’t Move Item",
+    ""
+  ],
+  [
     "The selected file is too large! Only files of up to 5 MB are supported.",
     "Diese Datei ist zu groß! Das Maximum ist 5 MB."
   ],
   [
+    "File Too Large",
+    ""
+  ],
+  [
     "File uploaded successfully!",
     "Datei erfolgreich hochgeladen!"
+  ],
+  [
+    "Invalid QR Code",
+    ""
   ],
   [
     "New Item",
@@ -836,12 +888,16 @@
     "Kürzlich Benutzt"
   ],
   [
-    "Type To Search",
-    "Suchen..."
+    "Search...",
+    "Suche..."
   ],
   [
     "{0} items selected",
     "{0} Einträge selektiert"
+  ],
+  [
+    "Type To Search",
+    "Suchen..."
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
@@ -856,6 +912,10 @@
     "Nein"
   ],
   [
+    "Some Items Can’t Be Deleted",
+    ""
+  ],
+  [
     "Are you sure you want to delete these items? This action can not be undone!",
     "Bist du sicher, dass du die Einträge löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden!"
   ],
@@ -864,12 +924,44 @@
     "{0} Einträge Löschen"
   ],
   [
+    "Delete Items",
+    ""
+  ],
+  [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
     "Einige der selektierten Einträge haben Anhänge und können nicht verschoben werden. Möchtest du die restlichen Einträge trotzdem verschieben? "
   ],
   [
+    "Items with Attachments",
+    ""
+  ],
+  [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
     "Einige der selektierten Einträge sind aus Tresoren, auf die du keinen Schreibzugriff hast und können nicht verschoben werden. Möchtest du die restlichen Einträge trotzdem verschieben?"
+  ],
+  [
+    "Read-Only Items",
+    ""
+  ],
+  [
+    "Authentication Failed",
+    "Authentifizierung Fehlgeschlagen"
+  ],
+  [
+    "Try Again",
+    "Erneut Versuchen"
+  ],
+  [
+    "Try Another Method",
+    "Probiere Eine Andere Methode Aus"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Bitte gib eine gültige Emailadresse ein!"
+  ],
+  [
+    "Invalid Email Address",
+    ""
   ],
   [
     "An account with this email address does not exist!",
@@ -878,6 +970,10 @@
   [
     "Sign Up",
     "Anmelden"
+  ],
+  [
+    "Account Not Found",
+    ""
   ],
   [
     "Do you want to add this device as a trusted device?",
@@ -908,6 +1004,10 @@
     "Diese Sitzung konnte nicht verifiziert werden. Bitte beginne noch einmal von vorne!"
   ],
   [
+    "Login Failed",
+    ""
+  ],
+  [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
     "Wir empfehlen ein zufällig generiertes Passwort zu wählen, das sowohl sicher als auch leicht zu merken ist."
   ],
@@ -932,6 +1032,10 @@
     "Eigenes Masterpasswort Wählen"
   ],
   [
+    "Master password",
+    ""
+  ],
+  [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
     "Das Passwort, das du gewählt, hast ist schwach und stellt womöglich einen unzureichenden Schutz für deine Daten dar. Versuche es mit einem längeren Passwort und verwende eine Mischung aus Groß- und Kleinbuchstaben, Sonderzeichen und Zahlen!"
   ],
@@ -954,6 +1058,10 @@
   [
     "Server error.",
     "Serverfehler."
+  ],
+  [
+    "Sign-Up Failed",
+    ""
   ],
   [
     "An account with this email address already exists!",
@@ -1008,6 +1116,10 @@
     "Die Migration deiner Daten konnte leider nicht fertiggestellt werden."
   ],
   [
+    "Migration Failed",
+    ""
+  ],
+  [
     "Admin Portal",
     "Administratorportal"
   ],
@@ -1016,12 +1128,28 @@
     "hat dich eingeladen, der Organisation beizutreten."
   ],
   [
+    "Enter email address",
+    ""
+  ],
+  [
+    "Email Address",
+    "Emailadresse"
+  ],
+  [
     "Welcome! Please enter your email address to continue.",
     "Willkommen! Bitte gib deine Emailadresse ein um fortzufahren."
   ],
   [
-    "Your Name (Optional)",
-    "Dein Name (Optional)"
+    "Continue",
+    "Weiter"
+  ],
+  [
+    "Display name",
+    ""
+  ],
+  [
+    "Enter display name",
+    ""
   ],
   [
     "Create Account",
@@ -1096,6 +1224,10 @@
     "Admin"
   ],
   [
+    "Member",
+    ""
+  ],
+  [
     "Provisioned",
     "Bereitgestellt"
   ],
@@ -1104,12 +1236,56 @@
     "Gesperrt"
   ],
   [
+    "No access",
+    ""
+  ],
+  [
+    "Group",
+    ""
+  ],
+  [
+    "Read",
+    ""
+  ],
+  [
+    "Write",
+    ""
+  ],
+  [
+    "This organization does not have any groups yet.",
+    "Diese Organisation hat noch keine Gruppen."
+  ],
+  [
+    "Add to group",
+    ""
+  ],
+  [
+    "Remove from {0}",
+    ""
+  ],
+  [
+    "Add to {0}",
+    ""
+  ],
+  [
     "Something went wrong while processing your request. Please try again later!",
     "Beim Bearbeiten deiner Anfrage ist ein Fehler aufgetreten. Bitte versuche es später erneut!"
   ],
   [
+    "Couldn’t Save Member",
+    ""
+  ],
+  [
     "Are you sure you want to remove this member from this organization?",
     "Bist du sicher, dass du diesen Nutzer aus der Organisation entfernen möchtest?"
+  ],
+  [
+    "Remove Member",
+    "Nutzer Entfernen"
+  ],
+  [
+    "Couldn’t Remove Member",
+    ""
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
@@ -1120,6 +1296,10 @@
     "Zum Administrator Machen"
   ],
   [
+    "Couldn’t Make Admin",
+    ""
+  ],
+  [
     "Are you sure you want to transfer this organization's ownership to {0}?",
     "Bist du sicher, dass du den Besitz dieser Organisation auf {0} übertragen willst?"
   ],
@@ -1128,8 +1308,20 @@
     "Zum Besitzer Machen"
   ],
   [
+    "Transfer Ownership",
+    ""
+  ],
+  [
     "The organization ownership was transferred successfully!",
     "Der Besitz der Organisation wurde erfolgreich übertragen!"
+  ],
+  [
+    "Ownership Transferred",
+    ""
+  ],
+  [
+    "Ownership Transfer Failed",
+    ""
   ],
   [
     "Are you sure you want to remove this member as admin?",
@@ -1140,12 +1332,24 @@
     "Als Administrator Entfernen"
   ],
   [
+    "Remove Admin Role",
+    ""
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    ""
+  ],
+  [
     "Are you sure you want to suspend this member?",
     "Bist du sicher, dass du diesen Nutzer vorübergehend sperren möchtest?"
   ],
   [
     "Suspend Member",
     "Nutzer Vorübergehend Sperren"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    ""
   ],
   [
     "No member selected.",
@@ -1160,44 +1364,12 @@
     "Entsperren"
   ],
   [
-    "Groups",
-    "Gruppen"
-  ],
-  [
-    "No more Groups available",
-    "Keine weiteren Gruppen verfügbar"
-  ],
-  [
-    "Remove From Group",
-    "Aus Der Gruppe Entfernen"
-  ],
-  [
-    "This member is not part of any groups yet.",
-    "Dieser Nutzer ist in noch keiner Gruppe."
-  ],
-  [
-    "Via Groups",
-    "Über Die Gruppen"
-  ],
-  [
-    "This member does not have access to any vaults yet.",
-    "Dieser Nutzer hat noch auf keinen Tresor Zugriff."
+    "Member access",
+    ""
   ],
   [
     "Close",
     "Schließen"
-  ],
-  [
-    "Dashboard",
-    "Schnellzugriff"
-  ],
-  [
-    "Settings",
-    "Einstellungen"
-  ],
-  [
-    "Invites",
-    "Einladungen"
   ],
   [
     "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
@@ -1216,32 +1388,16 @@
     "Ein unbekannter Fehler ist während des Synchronisierens aufgetreten. Falls dieses Problem weiterhin auftritt kontaktieren bitte den Kundendienst."
   ],
   [
-    "Vaults & Items",
-    "Tresore & Objekte"
-  ],
-  [
     "My Vault",
     "Mein Tresor"
   ],
   [
-    "New Vault",
-    "Neuer Tresor"
+    "Manage",
+    ""
   ],
   [
     "Manage Tags",
     "Markierungen Verwalten"
-  ],
-  [
-    "Orgs & Teams",
-    "Organisationen & Teams"
-  ],
-  [
-    "New Organization",
-    "Neue Organisation"
-  ],
-  [
-    "Security Report",
-    "Sicherheitsbericht"
   ],
   [
     "Support",
@@ -1288,44 +1444,40 @@
     "Einträge Verschieben"
   ],
   [
-    "Successfully created {0} invites!",
-    "{0} Einladungen wurden erfolgreich versendet!"
+    "Couldn’t Move Items",
+    ""
   ],
   [
-    "This org is frozen",
-    "Diese Organisation ist eingefroren"
+    "Members",
+    "Mitglieder"
   ],
   [
-    "Show All",
-    "Alles Anzeigen"
+    "Groups",
+    "Gruppen"
   ],
   [
-    "This organization does not have any groups yet.",
-    "Diese Organisation hat noch keine Gruppen."
+    "Vaults",
+    "Tresore"
   ],
   [
-    "Create Group",
-    "Gruppe Erstellen"
+    "via",
+    ""
   ],
   [
     "This organization does not have any vaults yet.",
     "Diese Organisation hat noch keine Tresore."
   ],
   [
-    "Create Vault",
-    "Tresor Erstellen"
+    "Access to {0}",
+    ""
   ],
   [
-    "Search...",
-    "Suche..."
+    "Add members",
+    ""
   ],
   [
-    "No matching invites.",
-    "Keine passenden Einladungen gefunden."
-  ],
-  [
-    "This organization does not have any invites yet.",
-    "Diese Organisation hat noch keine Einladungen."
+    "Search members",
+    ""
   ],
   [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
@@ -1352,6 +1504,10 @@
     "Organisationsname"
   ],
   [
+    "Enter company name",
+    ""
+  ],
+  [
     "Please enter a name!",
     "Bitte gib einen Namen ein!"
   ],
@@ -1364,16 +1520,36 @@
     "Bestätigen"
   ],
   [
+    "Rotate Organization Keys",
+    ""
+  ],
+  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
     "Die kryptographischen Schlüssel der Organisation wurden erfolgreich durchgewechselt und Anfragen zur Bestätigung der Mitgliedschaft wurden an alle Mitglieder versandt."
+  ],
+  [
+    "Organization Keys Rotated",
+    ""
+  ],
+  [
+    "Key Rotation Failed",
+    ""
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
     "Willst du die Verzeichnissynchronisation mit SCIM für diese Organisation aktivieren? Dir bekommst eine einzigartige URL für deinen Active Directory oder LDAP Server zum Synchronisieren und Bereitstellung von Mitgliedern."
   ],
   [
+    "Enable Directory Sync",
+    "Verzeichnissynchronisation Aktivieren"
+  ],
+  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Willst du die Verzeichnissynchronisation deaktivieren? Deine Mitglieder werden dann nicht mehr automatisch synchronisiert und bereitgestellt."
+  ],
+  [
+    "Disable Directory Sync",
+    ""
   ],
   [
     "Security",
@@ -1392,10 +1568,6 @@
     "Verzeichnissynchronisation"
   ],
   [
-    "Enable Directory Sync",
-    "Verzeichnissynchronisation Aktivieren"
-  ],
-  [
     "SCIM Tenant Url",
     "SCIM-Mieter-URL"
   ],
@@ -1412,15 +1584,55 @@
     "Geheimes Toke"
   ],
   [
-    "Organizations allow you to securely share passwords, documents and other data within your family, team or any other kind of group!",
-    "Organisationen ermöglichen das sichere Teilen von Passwörtern, Dokumenten und anderen Daten mit deiner Familie, Team oder anderen Gruppen!"
+    "Successfully created {0} invites!",
+    "{0} Einladungen wurden erfolgreich versendet!"
+  ],
+  [
+    "Invites Created",
+    ""
+  ],
+  [
+    "Invites",
+    "Einladungen"
+  ],
+  [
+    "Create Group",
+    "Gruppe Erstellen"
+  ],
+  [
+    "Create Vault",
+    "Tresor Erstellen"
+  ],
+  [
+    "Organization",
+    ""
+  ],
+  [
+    "This org is frozen",
+    "Diese Organisation ist eingefroren"
+  ],
+  [
+    "Review Billing",
+    ""
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "Diese Organisation hat noch keine Einladungen."
   ],
   [
     "Failed to scan QR code. Error: ",
     "QR-Code wurde nicht erkannt. Fehler: "
   ],
   [
+    "QR Scan Failed",
+    ""
+  ],
+  [
     "Unable to stop the QR scanner. Please close and reopen the app.",
+    ""
+  ],
+  [
+    "Couldn’t Stop Scanner",
     ""
   ],
   [
@@ -1438,6 +1650,10 @@
   [
     "New Master Password",
     "Neues Masterpasswort"
+  ],
+  [
+    "Enter new master password",
+    ""
   ],
   [
     "WARNING: Weak Password!",
@@ -1464,6 +1680,14 @@
     "Bitte gib ein Masterpasswort ein!"
   ],
   [
+    "Master Password Required",
+    ""
+  ],
+  [
+    "Passwords Don’t Match",
+    ""
+  ],
+  [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
     "Alle Daten in deinem persönlichen Treosr **WERDEN GELÖSCHT** und können nicht wiederhergestellt werden!"
   ],
@@ -1480,16 +1704,12 @@
     "Benutzerkontowiederherstellung"
   ],
   [
-    "Report Errors",
-    "Fehler Melden"
+    "All",
+    ""
   ],
   [
-    "{0} Errors Detected",
-    "{0} Fehler Erkannt"
-  ],
-  [
-    "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
-    "Padloc hat {0} Fehler beim Ausführen der Anwendung erkannt. Diese Fehler haben vermutlich keinen Einfluss auf die Funktionalität der Anwendung und können meistens ignoriert werden. Das Melden der Fehler kann uns jedoch dabei helfen, mögliche Probleme zu identifizieren und die Stabilität der Anwendung zu verbessern."
+    "Info",
+    ""
   ],
   [
     "All Security Reports have been disabled.",
@@ -1498,10 +1718,6 @@
   [
     "Enable In Settings",
     "In Den Einstellungen Aktivieren"
-  ],
-  [
-    "Nothing Found",
-    "Nicht Gefunden"
   ],
   [
     "Text Mode",
@@ -1540,6 +1756,14 @@
     "Horizontale Linie Einfügen"
   ],
   [
+    "Enter note",
+    ""
+  ],
+  [
+    "Clear search",
+    ""
+  ],
+  [
     "Read-only",
     "Schreibgeschützt"
   ],
@@ -1558,6 +1782,14 @@
   [
     "Your email address has been changed successfully!",
     "Deine Emailadresse wurde erfolgreich geändert!"
+  ],
+  [
+    "Couldn’t Change Email",
+    ""
+  ],
+  [
+    "Couldn’t Save Display Name",
+    ""
   ],
   [
     "Do you really want to log out?",
@@ -1600,6 +1832,10 @@
     "Anzeigename"
   ],
   [
+    "Account Actions",
+    ""
+  ],
+  [
     "Billing",
     "Bezahlung"
   ],
@@ -1624,28 +1860,40 @@
     "Dunkel"
   ],
   [
-    "Favicons",
-    "Favicons"
+    "List View",
+    ""
   ],
   [
-    "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
-    "Falls diese Optione aktiviert ist wird {0} automatisch laden und die Website-Icons von Websiten, die mindestens ein URL-Feld haben, anzeigen."
+    "Show fields below each item name. Turn this off for a more compact list.",
+    ""
+  ],
+  [
+    "Show Fields",
+    ""
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    ""
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    ""
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    ""
   ],
   [
     "Enable Favicons",
     "Favicons aktivieren"
   ],
   [
-    "Masked Fields",
-    "Verdeckte Felder"
+    "Detail View",
+    ""
   ],
   [
-    "If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.",
-    "Falls diese Option aktiviert ist werden verdeckte Felder wie Passwörter oder Kreditkartennummern aufgedeckt, wenn du die Maus drüberbewegst. Deaktiviere diese Option, falls du lieber eine Schaltfläche dafür nutzen möchtest."
-  ],
-  [
-    "Reveal On Hover",
-    "Zum Anzeigen Maus Hier Bewegen"
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    ""
   ],
   [
     "Extension",
@@ -1676,12 +1924,20 @@
     "Aktuelles Passwort Eingeben"
   ],
   [
+    "Enter current password",
+    ""
+  ],
+  [
     "Now choose a new master password!",
     "Wähle nun ein neues Masterpasswort!"
   ],
   [
     "Enter New Password",
     "Neues Passwort Eingeben"
+  ],
+  [
+    "Enter new password",
+    ""
   ],
   [
     "Please enter a password!",
@@ -1696,8 +1952,16 @@
     "Neues Passwort Wiederholen"
   ],
   [
+    "Repeat new password",
+    ""
+  ],
+  [
     "Master password changed successfully.",
     "Masterpasswort erfolgreich geändert."
+  ],
+  [
+    "Master Password Changed",
+    ""
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
@@ -1796,6 +2060,10 @@
     "MFA-Methode hinzufügen"
   ],
   [
+    "Unknown Device",
+    "Unbekanntes Gerät"
+  ],
+  [
     "Active Sessions",
     "Aktive Sitzungen"
   ],
@@ -1814,10 +2082,6 @@
   [
     "Unknown Country",
     "Unbekanntes Land"
-  ],
-  [
-    "Unknown Device",
-    "Unbekanntes Gerät"
   ],
   [
     "Current Session",
@@ -1840,12 +2104,16 @@
     "Du hast noch keine vertrauenswürdigen Geräte."
   ],
   [
-    "Supported",
-    "Unterstützt"
+    "Biometric unlock not supported on this device.",
+    ""
   ],
   [
-    "Not Supported",
-    "Nicht unterstützt"
+    "Enable Biometric Unlock",
+    ""
+  ],
+  [
+    "Manage other devices",
+    ""
   ],
   [
     "Weak Passwords",
@@ -1900,6 +2168,10 @@
     "Markierung Umbenennen"
   ],
   [
+    "Enter tag name",
+    ""
+  ],
+  [
     "Create Tag",
     "Markierung erstellen"
   ],
@@ -1914,10 +2186,6 @@
   [
     "You don't have any tags yet.",
     "Du hast noch keine Tags."
-  ],
-  [
-    "Rename",
-    "Umbenennen"
   ],
   [
     "Unlist",
@@ -1956,16 +2224,28 @@
     "Exportieren..."
   ],
   [
+    "Add Tag",
+    ""
+  ],
+  [
+    "Add Tag...",
+    ""
+  ],
+  [
     "Type tag name...",
     "Markierungsnamen eingeben..."
   ],
   [
-    "Choose A Template",
-    "Wähle Eine Vorlage"
-  ],
-  [
     "Invalid Code",
     "Ungültiger Code"
+  ],
+  [
+    "Welcome back,",
+    ""
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    ""
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
@@ -1974,6 +2254,10 @@
   [
     "Logged In As",
     "Eingeloggt Als"
+  ],
+  [
+    "Enter master password.",
+    ""
   ],
   [
     "Unlock",
@@ -2016,16 +2300,8 @@
     "Upload fehlgeschlagen! Bitte versuche es erneut!"
   ],
   [
-    "Upload Attachment",
-    "Anhang Hochladen"
-  ],
-  [
     "uploading... {0}/{1}",
     "wird hochgeladen {0}/{1}"
-  ],
-  [
-    "Unkown File Type",
-    "Unbekannter Dateityp"
   ],
   [
     "Retry Upload",
@@ -2034,6 +2310,18 @@
   [
     "Upload",
     "Upload"
+  ],
+  [
+    "Items",
+    ""
+  ],
+  [
+    "Access for {0}",
+    ""
+  ],
+  [
+    "New Vault",
+    "Neuer Tresor"
   ],
   [
     "Please enter a Vault name!",
@@ -2056,6 +2344,14 @@
     "Bitte füge mindestens ein Mitglied oder eine Gruppe zu diesem Tresor hinzu!"
   ],
   [
+    "Vault Access Required",
+    ""
+  ],
+  [
+    "Couldn’t Save Vault",
+    ""
+  ],
+  [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
     "Bist du sicher, dass du diesen Tresor löschen möchtest? Alle darin gespeicherten Daten gehen dabei verloren! Diese Aktion kann nicht rückgängig gemacht werden!"
   ],
@@ -2072,12 +2368,8 @@
     "Kein Tresor ausgewählt."
   ],
   [
-    "No Groups have been given access to this vault yet.",
-    "Keine Gruppe hat Zugriff auf diesen Tresor."
-  ],
-  [
-    "No Members have been given access to this vault yet.",
-    "Kein Mitglied hat Zugriff auf diesen Tresor."
+    "Vault access",
+    ""
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
@@ -2216,6 +2508,10 @@
     "Die Anfrage wurde abgebrochen."
   ],
   [
+    "Feature Unavailable",
+    ""
+  ],
+  [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
     "Dein Benutzerkonto wurde eingefroren. Das bedeutet, dass du weiterhin auf deine existierenden Daten zugreifen kannst, aber keine neuen Tresorobjekte erstellen oder bestehende verändern kannst."
   ],
@@ -2252,6 +2548,10 @@
     "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an!"
   ],
   [
+    "Session Expired",
+    ""
+  ],
+  [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Einige Benutzerdaten wurden mit einer neueren Version dieser Anwendung gespeichert und können nicht dekodiert werden. Bitte installiere die neueste Version!"
   ],
@@ -2282,10 +2582,6 @@
   [
     "Created",
     "Erstellt"
-  ],
-  [
-    "Orgs",
-    "Organisationen"
   ],
   [
     "owner",
