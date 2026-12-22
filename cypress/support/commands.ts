@@ -108,7 +108,7 @@ Cypress.Commands.add("signup", (email: string) => {
         cy.doWithin(
             ["pl-app", "pl-prompt-dialog"],
             () => {
-                cy.typeWithin("pl-input[label='Enter Master Password']", password, { force: true });
+                cy.typeWithin("pl-input", password, { force: true });
                 cy.get("pl-button#confirmButton").click({ force: true });
             },
             200
