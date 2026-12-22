@@ -607,7 +607,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                           <pl-icon icon="lock" class="inline small light"></pl-icon>
                                           ${$l("Passkey")}
                                       </h2>
-                                      <div class="border-top double-padded vertical half-spacing layout" style="overflow-wrap: anywhere">
+                                      <div
+                                          class="border-top double-padded vertical half-spacing layout"
+                                          style="overflow-wrap: anywhere"
+                                      >
                                           <bdi class="bold">${passkey.userName}</bdi>
                                           <bdi dir="ltr">${passkey.rpId}</bdi>
                                           <div class="small subtle">${formatDateTime(passkey.created)}</div>

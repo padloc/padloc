@@ -116,37 +116,46 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
         if (this._createdItemId) {
             return html`
                 <div role="status">${this.renderHeader($l("Passkey saved"), "check", true)}</div>
-                    <footer class="dialog-actions horizontal evenly stretching spacing layout">
-                        <pl-button id="openItem" class="primary stretch" @click=${this._showCreatedItem}>
-                            ${$l("Open item")}
-                        </pl-button>
-                        <pl-button id="dismiss" class="transparent" @click=${() => this.done()}>${$l("Dismiss")}</pl-button>
-                    </footer>
+                <footer class="dialog-actions horizontal evenly stretching spacing layout">
+                    <pl-button id="openItem" class="primary stretch" @click=${this._showCreatedItem}>
+                        ${$l("Open item")}
+                    </pl-button>
+                    <pl-button id="dismiss" class="transparent" @click=${() => this.done()}>${$l("Dismiss")}</pl-button>
+                </footer>
             `;
         }
         const details = this._details;
         if (!details || details.locked) return html``;
         const create = details.operation === "create";
         return html`
-            ${this.renderHeader(create ? $l("Save a passkey in Padloc") : $l("Sign in with a Padloc passkey"), "lock", true)}
+            ${this.renderHeader(
+                create ? $l("Save a passkey in Padloc") : $l("Sign in with a Padloc passkey"),
+                "lock",
+                true
+            )}
             <div class="dialog-body">
-            <div class="padded vertical double-spacing layout">
-                <div class="site bold text-centering" dir="ltr">${details.origin}</div>
-                ${!details.accounts.length
-                    ? html`<div class="text-centering">${$l("No matching passkeys in Padloc.")}</div>`
-                    : details.accounts.length > 1
-                    ? html`
-                          <pl-select
-                              id="account"
-                              .label=${$l("Passkey")}
-                              .options=${details.accounts.map(({ id, name }) => ({ value: id, label: name, content: optionRow("lock", name) }))}
-                              .selectedIndex=${0}
-                          ></pl-select>
-                      `
-                    : html`<div class="account text-centering" dir="auto">${details.accounts[0]?.name}</div>`}
-                <div class="small error" role="alert" ?hidden=${!this._error}>${this._error}</div>
-</div></div>
-                <footer class="dialog-actions vertical spacing layout">
+                <div class="padded vertical double-spacing layout">
+                    <div class="site bold text-centering" dir="ltr">${details.origin}</div>
+                    ${!details.accounts.length
+                        ? html`<div class="text-centering">${$l("No matching passkeys in Padloc.")}</div>`
+                        : details.accounts.length > 1
+                        ? html`
+                              <pl-select
+                                  id="account"
+                                  .label=${$l("Passkey")}
+                                  .options=${details.accounts.map(({ id, name }) => ({
+                                      value: id,
+                                      label: name,
+                                      content: optionRow("lock", name),
+                                  }))}
+                                  .selectedIndex=${0}
+                              ></pl-select>
+                          `
+                        : html`<div class="account text-centering" dir="auto">${details.accounts[0]?.name}</div>`}
+                    <div class="small error" role="alert" ?hidden=${!this._error}>${this._error}</div>
+                </div>
+            </div>
+            <footer class="dialog-actions vertical spacing layout">
                 <pl-button
                     id="approve"
                     class="primary"
