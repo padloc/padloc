@@ -1188,7 +1188,7 @@ export class App {
     /** Locally update the given `vault` object */
     putVault(vault: Vault) {
         // Include synced passkey use in Recent without replacing newer local field usage.
-        if (vault.passkeyFormat) {
+        if (vault.requiresPasskeySupport) {
             for (const item of vault.items) {
                 for (const { lastUsed } of item.passkeys) {
                     const previous = this.state.lastUsed.get(item.id);

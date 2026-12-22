@@ -254,6 +254,17 @@ export class Controller extends API {
 
         const result = await (this[def.method as keyof this] as (input: any) => Promise<any>)(input);
 
+        // Released 4.4.0 clients only understand data through 4.0.0. Keep the
+        // upload guard off downloads, retaining requiresPasskeySupport for newer readers.
+        if (
+            req.method === "getVault" &&
+            result instanceof Vault &&
+            result.requiresPasskeySupport &&
+            clientVersion === "4.4.0"
+        ) {
+            return result.toRaw("4.0.0");
+        }
+
         const toRaw = (obj: any) => (obj instanceof Serializable ? obj.toRaw(clientVersion) : obj);
 
         return Array.isArray(result) ? result.map(toRaw) : toRaw(result);
@@ -1471,9 +1482,17 @@ export class Controller extends API {
         return vault;
     }
 
-    async updateVault({ id, keyParams, encryptionParams, accessors, encryptedData, revision, passkeyFormat }: Vault) {
+    async updateVault({
+        id,
+        keyParams,
+        encryptionParams,
+        accessors,
+        encryptedData,
+        revision,
+        requiresPasskeySupport,
+    }: Vault) {
         const { account, provisioning } = this._requireAuth();
-        const supportsPasskeys = passkeyFormat === true;
+        const supportsPasskeys = requiresPasskeySupport === true;
 
         const vault = await this.storage.get(Vault, id);
         const org = vault.org && (await this.storage.get(Org, vault.org.id));
@@ -1506,8 +1525,11 @@ export class Controller extends API {
         if (supportsPasskeys && (vault.org || id !== account.mainVault.id)) {
             throw new Err(ErrorCode.BAD_REQUEST, "Passkeys require a personal vault.");
         }
-        if (vault.passkeyFormat && !supportsPasskeys) {
-            throw new Err(ErrorCode.BAD_REQUEST, "Update Padloc on this device to edit this vault.");
+        if (vault.requiresPasskeySupport && !supportsPasskeys) {
+            throw new Err(
+                ErrorCode.UNSUPPORTED_VERSION,
+                "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes."
+            );
         }
 
         if (prov.status === ProvisioningStatus.Frozen) {
@@ -1533,7 +1555,7 @@ export class Controller extends API {
             encryptionParams,
             accessors,
             encryptedData,
-            passkeyFormat: supportsPasskeys,
+            requiresPasskeySupport: supportsPasskeys,
         });
 
         // update revision
@@ -1569,7 +1591,7 @@ export class Controller extends API {
         if (!vault.org) {
             throw new Err(ErrorCode.BAD_REQUEST, "Shared vaults have to be attached to an organization.");
         }
-        if (vault.passkeyFormat) {
+        if (vault.requiresPasskeySupport) {
             throw new Err(ErrorCode.BAD_REQUEST, "Passkeys require a personal vault.");
         }
 

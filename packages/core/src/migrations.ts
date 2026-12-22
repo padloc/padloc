@@ -92,14 +92,7 @@ export const MIGRATIONS: Migration[] = [
         from: "4.0.0",
         to: "4.4.0",
         // Older servers must reject encrypted passkey vault uploads before updating the vault.
-        appliesTo: (kind, raw) => kind === "vault" && raw.passkeyFormat === true,
-        transforms: {},
-    },
-    {
-        from: "4.4.0",
-        to: "4.4.1",
-        // Prevent single-passkey clients from silently dropping the array on write.
-        appliesTo: (kind, raw) => kind === "vaultitem" && !!raw.passkeys?.length,
+        appliesTo: (kind, raw) => kind === "vault" && raw.requiresPasskeySupport === true,
         transforms: {},
     },
 ];

@@ -335,7 +335,7 @@ export class PasskeyProvider {
     private async _savePasskey(destination: string, passkey: Passkey, origin: string, name: string) {
         const vault = this._app.mainVault;
         if (!vault || vault.org || !this._app.isEditable(vault)) throw new Error();
-        const { passkeyFormat } = vault;
+        const { requiresPasskeySupport } = vault;
         const id = destination || crypto.randomUUID();
         if (destination) {
             const item = vault.items.get(id);
@@ -383,7 +383,7 @@ export class PasskeyProvider {
                 } else {
                     current.items.remove(item);
                 }
-                current.passkeyFormat = passkeyFormat;
+                current.requiresPasskeySupport = requiresPasskeySupport;
                 await this._app.saveVault(current);
             }
             throw error;

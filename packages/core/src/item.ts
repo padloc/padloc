@@ -338,11 +338,6 @@ export class VaultItem extends Serializable {
     @AsSerializable(Passkey)
     passkeys: Passkey[] = [];
 
-    protected _fromRaw(raw: any) {
-        // Read items written by the original single-passkey prototype.
-        super._fromRaw(raw.passkey && !raw.passkeys ? { ...raw, passkeys: [raw.passkey] } : raw);
-    }
-
     /** array of tags assigned with this item */
     tags: Tag[] = [];
 

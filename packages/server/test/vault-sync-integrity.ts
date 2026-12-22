@@ -145,7 +145,7 @@ async function fixture() {
         await vault.unlock(reader as UnlockedAccount);
         return vault.items.get(`item-${id}`)!;
     };
-    return { app, local, remote, platform, api, edit, restart, remoteItem, secondClient, updateVault };
+    return { app, local, remote, platform, api, edit, restart, remoteItem, secondClient, updateVault, controller };
 }
 
 suite("Vault sync integrity", () => {
@@ -153,10 +153,11 @@ suite("Vault sync integrity", () => {
     afterEach(() => setPlatform(previousPlatform));
 
     test("syncs passkeys across clients and rejects writes from clients on the old protocol", async () => {
-        const { app, api, secondClient, updateVault } = await fixture();
+        const { app, api, secondClient, updateVault, controller } = await fixture();
         const second = await secondClient();
         const vault = app.mainVault!;
         assert.equal(vault.toRaw().version, "4.0.0");
+        assert.equal(new VaultItem().toRaw().version, "4.0.0");
         const passkey = new Passkey({ credentialId: "test-credential", rpId: "example.test", privateKey: "test-key" });
         const item = new VaultItem({ id: "passkey", passkeys: [passkey] });
         vault.items.update(item);
@@ -164,11 +165,27 @@ suite("Vault sync integrity", () => {
         assert.equal(vault.toRaw().version, "4.4.0");
         await app.syncVault({ id: vault.id });
         const encrypted = await api.getVault(vault.id);
-        assert.equal(encrypted.passkeyFormat, true);
+        assert.equal(encrypted.requiresPasskeySupport, true);
         assert.equal(encrypted.toJSON().includes(passkey.privateKey), false);
-        const { passkeyFormat: _passkeyFormat, ...legacyUpdate } = encrypted.toRaw("4.3.1");
+        const request = new Request();
+        request.method = "getVault";
+        request.params = [vault.id];
+        request.device = Object.assign(new DeviceInfo(), { appVersion: "4.4.0" });
+        const download = await (await controller()).process(request);
+        assert.equal(download.version, "4.0.0");
+        assert.equal(download.requiresPasskeySupport, true);
+        const reader = new Vault().fromRaw({ ...download });
+        await reader.unlock(app.account as UnlockedAccount);
+        const contents = JSON.parse(new TextDecoder().decode(await reader.getData()));
+        assert.ok(contents.items.every((entry: { version: string }) => entry.version === "4.0.0"));
+        assert.equal(reader.items.get("item-private")?.name, vault.items.get("item-private")!.name);
+        const { requiresPasskeySupport: _requiresPasskeySupport, ...legacyUpdate } = download;
         assert.equal(legacyUpdate.version, "4.0.0");
-        await assert.rejects(updateVault(legacyUpdate), (error: Err) => error.code === ErrorCode.BAD_REQUEST);
+        await assert.rejects(updateVault(legacyUpdate), {
+            code: ErrorCode.UNSUPPORTED_VERSION,
+            message:
+                "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+        });
         await second.syncVault({ id: vault.id });
         assert.deepEqual(second.mainVault!.items.get(item.id)?.passkeys, [passkey]);
         await second.updateItem(second.mainVault!.items.get(item.id)!, { name: "Renamed" });
@@ -177,7 +194,7 @@ suite("Vault sync integrity", () => {
         assert.deepEqual(app.mainVault!.items.get(item.id)?.passkeys, [passkey]);
     });
 
-    test("reads legacy single passkeys and preserves both credentials through encrypted sync", async () => {
+    test("preserves multiple passkeys and their order through encrypted sync", async () => {
         const { app, secondClient } = await fixture();
         const first = new Passkey({
             credentialId: "first",
@@ -186,47 +203,40 @@ suite("Vault sync integrity", () => {
             privateKey: "key1",
         });
         const next = new Passkey({ credentialId: "second", userName: "Jo", rpId: "example.test", privateKey: "key2" });
-        const legacy = new VaultItem().fromRaw({
-            version: "4.0.0",
-            id: "legacy",
-            name: "Login",
-            passkey: first.toRaw(),
-        });
-        assert.deepEqual(legacy.passkeys, [first]);
-        assert.equal(legacy.toRaw().version, "4.4.1");
-        assert.equal(legacy.toRaw().passkey, undefined);
+        const login = new VaultItem({ id: "login", name: "Login", passkeys: [first] });
+        assert.equal(login.toRaw().version, "4.0.0");
         const vault = app.mainVault!;
-        vault.items.update(legacy);
+        vault.items.update(login);
         await app.saveVault(vault);
         await app.syncVault({ id: vault.id });
         const other = await secondClient();
-        const existing = app.getItem(legacy.id)!.item;
+        const existing = app.getItem(login.id)!.item;
         const updated = existing.updated;
-        assert.ok(vault.items.addPasskey(legacy.id, next));
-        assert.equal(vault.items.addPasskey(legacy.id, next), false);
+        assert.ok(vault.items.addPasskey(login.id, next));
+        assert.equal(vault.items.addPasskey(login.id, next), false);
         await app.saveVault(vault);
         await app.syncVault({ id: vault.id });
         await other.syncVault({ id: vault.id });
-        const synced = other.getItem(legacy.id)!.item;
+        const synced = other.getItem(login.id)!.item;
         assert.deepEqual(synced.passkeys, [next, first]);
         assert.deepEqual(synced.updated, updated);
         assert.equal(synced.history.length, 0);
         const used = new Date();
-        assert.ok(other.mainVault!.items.recordPasskeyUse(legacy.id, next.credentialId, used));
+        assert.ok(other.mainVault!.items.recordPasskeyUse(login.id, next.credentialId, used));
         await other.saveVault(other.mainVault!);
         await other.syncVault({ id: vault.id });
         await app.syncVault({ id: vault.id });
-        const item = app.getItem(legacy.id)!.item;
+        const item = app.getItem(login.id)!.item;
         assert.equal(item.passkeys[1].lastUsed, undefined);
         assert.deepEqual(item.passkeys[0].lastUsed, used);
         await app.updateItem(item, { passkeyOrder: [first.credentialId, next.credentialId] });
         await other.syncVault({ id: vault.id });
-        const reordered = other.getItem(legacy.id)!.item;
+        const reordered = other.getItem(login.id)!.item;
         assert.deepEqual(reordered.passkeys, [item.passkeys[1], item.passkeys[0]]);
         assert.equal(reordered.history.length, 0);
-        await app.updateItem(app.getItem(legacy.id)!.item, { removePasskeys: new Set([first.credentialId]) });
+        await app.updateItem(app.getItem(login.id)!.item, { removePasskeys: new Set([first.credentialId]) });
         await other.syncVault({ id: vault.id });
-        assert.deepEqual(other.getItem(legacy.id)!.item.passkeys, [item.passkeys[0]]);
+        assert.deepEqual(other.getItem(login.id)!.item.passkeys, [item.passkeys[0]]);
     });
 
     test("counts items with passkeys once until the last passkey is removed", async () => {
