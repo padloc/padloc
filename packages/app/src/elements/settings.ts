@@ -1,6 +1,7 @@
 import { translate as $l } from "@padloc/locale/src/translate";
 import { app } from "../globals";
 import { StateMixin } from "../mixins/state";
+import { narrowWidth } from "../styles/config";
 import { View } from "./view";
 import "./icon";
 import "./randomart";
@@ -40,6 +41,11 @@ export class Settings extends StateMixin(Routing(View)) {
             return;
         }
 
+        if (!page && window.matchMedia(`(min-width: ${narrowWidth + 1}px)`).matches) {
+            this.redirect("settings/security");
+            return;
+        }
+
         this._page = page;
     }
 
@@ -55,17 +61,16 @@ export class Settings extends StateMixin(Routing(View)) {
                 margin: 0 auto;
             }
 
-            .menu {
-                width: 15em;
-                border-right: solid 1px var(--border-color);
+            nav {
+                padding-inline: var(--spacing);
             }
 
-            .selectable-list > :not(:last-child) {
-                border-bottom: solid 1px var(--border-color);
+            .menu-item {
+                --focus-outline-color: var(--accent, var(--color-highlight));
             }
 
             .pane {
-                --pane-left-width: var(--menu-width);
+                --pane-left-width: 20em;
             }
         `,
     ];
@@ -91,16 +96,7 @@ export class Settings extends StateMixin(Routing(View)) {
                             <pl-list>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
-                                    aria-selected=${this._page === "account"}
-                                    @click=${() => this.go("settings/account")}
-                                >
-                                    <pl-icon icon="user"></pl-icon>
-                                    <div class="stretch ellipsis">${$l("Account")}</div>
-                                </div>
-                                <div
-                                    role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "security"}
                                     @click=${() => this.go("settings/security")}
                                 >
@@ -109,7 +105,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "display"}
                                     @click=${() => this.go("settings/display")}
                                 >
@@ -118,7 +114,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "tags"}
                                     @click=${() => this.go("settings/tags")}
                                 >
@@ -127,7 +123,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "tools"}
                                     @click=${() => this.go("settings/tools")}
                                 >
@@ -136,7 +132,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "billing"}
                                     @click=${() => this.go("settings/billing")}
                                     ?hidden=${!app.getAccountProvisioning().billingPage}
@@ -149,13 +145,22 @@ export class Settings extends StateMixin(Routing(View)) {
                                 </div>
                                 <div
                                     role="link"
-                                    class="double-padded center-aligning spacing horizontal layout list-item click hover"
+                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "extension"}
                                     @click=${() => this.go("settings/extension")}
                                     ?hidden=${!this._isWebExtension}
                                 >
                                     <pl-icon icon="extension"></pl-icon>
                                     <div class="stretch ellipsis">${$l("Extension")}</div>
+                                </div>
+                                <div
+                                    role="link"
+                                    class="menu-item horizontal layout"
+                                    aria-selected=${this._page === "account"}
+                                    @click=${() => this.go("settings/account")}
+                                >
+                                    <pl-icon icon="user"></pl-icon>
+                                    <div class="stretch ellipsis">${$l("Account")}</div>
                                 </div>
                             </pl-list>
                         </nav>

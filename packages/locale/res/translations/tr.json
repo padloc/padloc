@@ -4,6 +4,34 @@
     "Tamam"
   ],
   [
+    "Something Went Wrong",
+    ""
+  ],
+  [
+    "Menu",
+    ""
+  ],
+  [
+    "Vaults & Items",
+    "Kasalar & Kayıtlar"
+  ],
+  [
+    "Orgs",
+    ""
+  ],
+  [
+    "New Organization",
+    "Yeni Organizasyon"
+  ],
+  [
+    "Security Report",
+    "Güvenlik Raporları"
+  ],
+  [
+    "Settings",
+    "Ayarlar"
+  ],
+  [
     "o f f l i n e",
     "ç e v r i m d ı ş ı"
   ],
@@ -56,6 +84,10 @@
     "Ana Parola Gir"
   ],
   [
+    "Enter master password",
+    ""
+  ],
+  [
     "Wrong password! Please try again!",
     "Yanlış parola! Lütfen tekrar deneyin!"
   ],
@@ -100,6 +132,10 @@
     "Eklenti Adı"
   ],
   [
+    "Enter attachment name",
+    ""
+  ],
+  [
     "Please enter an attachment name!",
     "Lütfen bir eklenti adı girin!"
   ],
@@ -132,35 +168,15 @@
     "İndir"
   ],
   [
-    "Email Address",
-    "Eposta Adresi"
-  ],
-  [
-    "Continue",
-    "Devam"
-  ],
-  [
-    "Authentication Failed",
-    "Doğrulama Başarısız"
-  ],
-  [
-    "Try Again",
-    "Tekrar Dene"
-  ],
-  [
-    "Try Another Method",
-    "Başka Bir Yöntem Dene"
-  ],
-  [
-    "Please enter a valid email address!",
-    "Lütfen geçerli bir eposta adresi girin!"
-  ],
-  [
     "Copied To Clipboard",
     "Panoya Kopyalandı"
   ],
   [
     "Unable to copy to clipboard. Please try again.",
+    ""
+  ],
+  [
+    "Clipboard Error",
     ""
   ],
   [
@@ -212,8 +228,8 @@
     "Kasa Seç"
   ],
   [
-    "What kind of item you would like to add?",
-    "Ne tür bir kayıt eklemek istersiniz?"
+    "Item Type",
+    "Öğe türü"
   ],
   [
     "Create",
@@ -252,6 +268,10 @@
     "Organizasyon Adı"
   ],
   [
+    "Enter organization name",
+    ""
+  ],
+  [
     "All Vaults",
     "Tüm Kasalar"
   ],
@@ -262,6 +282,14 @@
   [
     "Target Vault",
     "Hedef Kasa"
+  ],
+  [
+    "Password-protected",
+    "Parola korumalı"
+  ],
+  [
+    "Unencrypted",
+    "Şifrelenmemiş"
   ],
   [
     "Format",
@@ -296,14 +324,6 @@
     "Parola doğru olarak tekrarlanmadı!"
   ],
   [
-    "Choose A Field Type",
-    "Bir Alan Türü Seç"
-  ],
-  [
-    "What kind of field you would like to add?",
-    "Ne tür bir alan eklemek istersiniz?"
-  ],
-  [
     "Expand",
     "Genişlet"
   ],
@@ -318,6 +338,10 @@
   [
     "empty",
     "boş"
+  ],
+  [
+    "Enter text",
+    ""
   ],
   [
     "Enter Secret",
@@ -396,12 +420,28 @@
     "uzunluk"
   ],
   [
+    "Remove {0} from group",
+    ""
+  ],
+  [
+    "Add {0} to group",
+    ""
+  ],
+  [
+    "Nothing Found",
+    "Hiçbir Şey Bulunmadı"
+  ],
+  [
     "Please enter a Group name!",
     "Lütfen bir Grup adı girin!"
   ],
   [
     "Group name required!",
     "Grup adı gerekli!"
+  ],
+  [
+    "Couldn’t Save Group",
+    ""
   ],
   [
     "Are you sure you want to remove this group from this organization?",
@@ -420,48 +460,16 @@
     "Grup seçilmedi."
   ],
   [
+    "Rename",
+    ""
+  ],
+  [
     "Duplicate",
     "Kopyala"
   ],
   [
-    "Members",
-    "Üyeler"
-  ],
-  [
-    "No more Members available",
-    "Başka Üye yok"
-  ],
-  [
-    "Remove Member",
-    "Üyeyi Sil"
-  ],
-  [
-    "This group does not have any members yet.",
-    "Bu grubun henüz üyesi yok."
-  ],
-  [
-    "Vaults",
-    "Kasalar"
-  ],
-  [
-    "No more Vaults available",
-    "Başka Kasa kalmadı"
-  ],
-  [
-    "Remove Vault",
-    "Kasayı Sil"
-  ],
-  [
-    "Write Permission",
-    "Yazma İzni"
-  ],
-  [
-    "Allow Editing",
-    "Düzenlemeye İzin Ver"
-  ],
-  [
-    "This group does not have access to any vaults yet.",
-    "Bu grubun henüz bir kasaya erişimi yok."
+    "Group access",
+    ""
   ],
   [
     "by {0}",
@@ -504,6 +512,14 @@
     ""
   ],
   [
+    "Generates rotating codes",
+    "Süreli kodlar üretir"
+  ],
+  [
+    "Ignore/skip this column",
+    "Bu sütunu atla"
+  ],
+  [
     "Import Data",
     "Verileri İçe Aktar"
   ],
@@ -532,6 +548,10 @@
     "Alan Adı"
   ],
   [
+    "Enter field name",
+    ""
+  ],
+  [
     "Field Type",
     "Alan Türü"
   ],
@@ -552,6 +572,10 @@
     "{0} kayıt başarıyla içe aktarıldı."
   ],
   [
+    "Import Complete",
+    ""
+  ],
+  [
     "expired",
     "süresi doldu"
   ],
@@ -568,6 +592,10 @@
     "Lütfen bir onay kodu girin!"
   ],
   [
+    "Confirmation Code Required",
+    ""
+  ],
+  [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
     "Daveti başarıyla kabul ettiniz. Erişim izni aldığınızda haberdar olacaksınız."
   ],
@@ -578,6 +606,14 @@
   [
     "Wrong confirmation code. Please try again!",
     "Yanlış onay kodu. Lütfen tekrar deneyin!"
+  ],
+  [
+    "Invalid Confirmation Code",
+    ""
+  ],
+  [
+    "Couldn’t Accept Invite",
+    ""
   ],
   [
     "Are you sure you want to dismiss this invite?",
@@ -636,6 +672,10 @@
     "Onay Kodu"
   ],
   [
+    "Enter confirmation code",
+    ""
+  ],
+  [
     "Are you sure you want to delete this invite?",
     "Bu daveti silmek istediğinize emin misiniz?"
   ],
@@ -644,8 +684,20 @@
     "Daveti Sil"
   ],
   [
+    "Couldn’t Delete Invite",
+    ""
+  ],
+  [
+    "Couldn’t Resend Invite",
+    ""
+  ],
+  [
     "{0} was successfully added to your organization!",
     "{0} başarıyla organizasyonuna eklendi!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    ""
   ],
   [
     "No invite selected.",
@@ -700,8 +752,12 @@
     "Eklentiler"
   ],
   [
-    "Click or drag files here to add an attachment!",
-    "Eklenti eklemek için buraya tıklayın veya dosyaları sürükleyin!"
+    "Upload Attachment",
+    "Eklenti Yükle"
+  ],
+  [
+    "Drag files here to upload",
+    ""
   ],
   [
     "Expiration",
@@ -709,6 +765,10 @@
   ],
   [
     "Expire",
+    ""
+  ],
+  [
+    "Days",
     ""
   ],
   [
@@ -760,12 +820,24 @@
     "Eklenti içeren kayıtlar taşınamaz!"
   ],
   [
+    "Can’t Move Item",
+    ""
+  ],
+  [
     "The selected file is too large! Only files of up to 5 MB are supported.",
     "Seçilen dosya çok büyük! Desteklenen dosya boyutu maksimum 5 MB."
   ],
   [
+    "File Too Large",
+    ""
+  ],
+  [
     "File uploaded successfully!",
     "Dosya başarıyla yüklendi!"
+  ],
+  [
+    "Invalid QR Code",
+    ""
   ],
   [
     "New Item",
@@ -816,12 +888,16 @@
     "Son Kullanılanlar"
   ],
   [
-    "Type To Search",
-    "Aramak İçin Yazın"
+    "Search...",
+    "Ara..."
   ],
   [
     "{0} items selected",
     "{0} kayıt seçildi"
+  ],
+  [
+    "Type To Search",
+    "Aramak İçin Yazın"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
@@ -836,6 +912,10 @@
     "Hayır"
   ],
   [
+    "Some Items Can’t Be Deleted",
+    ""
+  ],
+  [
     "Are you sure you want to delete these items? This action can not be undone!",
     "Bu kayıtları silmek istediğinize emin misiniz? Bu işlem geri alınamaz!"
   ],
@@ -844,12 +924,44 @@
     "{0} Kaydı Sil"
   ],
   [
+    "Delete Items",
+    ""
+  ],
+  [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
     "Seçtiğiniz kayıtlardan bazıları eklenti içeriyor ve taşınamıyor. Diğer kayıtları taşımaya devam etmek ister misiniz?"
   ],
   [
+    "Items with Attachments",
+    ""
+  ],
+  [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
     "Seçtiğiniz kayıtlardan bazıları yazma erişiminiz olmayan Kasalardan ve taşınamıyor. Diğer kayıtları taşımaya devam etmek ister misiniz?"
+  ],
+  [
+    "Read-Only Items",
+    ""
+  ],
+  [
+    "Authentication Failed",
+    "Doğrulama Başarısız"
+  ],
+  [
+    "Try Again",
+    "Tekrar Dene"
+  ],
+  [
+    "Try Another Method",
+    "Başka Bir Yöntem Dene"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Lütfen geçerli bir eposta adresi girin!"
+  ],
+  [
+    "Invalid Email Address",
+    ""
   ],
   [
     "An account with this email address does not exist!",
@@ -858,6 +970,10 @@
   [
     "Sign Up",
     "Kaydol"
+  ],
+  [
+    "Account Not Found",
+    ""
   ],
   [
     "Do you want to add this device as a trusted device?",
@@ -888,6 +1004,10 @@
     ""
   ],
   [
+    "Login Failed",
+    ""
+  ],
+  [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
     "Hem güçlü hem de hatırlaması kolay rastgele oluşturulmuş bir parola kullanmanızı öneririz."
   ],
@@ -912,6 +1032,10 @@
     "Kendi Ana Parolanızı Seçin"
   ],
   [
+    "Master password",
+    ""
+  ],
+  [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
     "Girdiğiniz parola zayıf, saldırganlar bu durumda verilerinizi korumak için kullanılan şifrelemeyi daha kolay aşabilir. Daha uzun bir parola deneyin veya büyük harf, küçük harf, özel karakter ve rakam içeren bir parola kullanın!"
   ],
@@ -934,6 +1058,10 @@
   [
     "Server error.",
     "Sunucu hatası."
+  ],
+  [
+    "Sign-Up Failed",
+    ""
   ],
   [
     "An account with this email address already exists!",
@@ -988,6 +1116,10 @@
     "Maalesef verilerinizin aktarımını tamamlayamadık."
   ],
   [
+    "Migration Failed",
+    ""
+  ],
+  [
     "Admin Portal",
     ""
   ],
@@ -996,12 +1128,28 @@
     "sizi organizasyonuna katılmaya davet etti"
   ],
   [
+    "Enter email address",
+    ""
+  ],
+  [
+    "Email Address",
+    "Eposta Adresi"
+  ],
+  [
     "Welcome! Please enter your email address to continue.",
     "Hoşgeldiniz! Lütfen devam etmek için eposta adresinizi girin."
   ],
   [
-    "Your Name (Optional)",
-    "Adınız (İsteğe Bağlı)"
+    "Continue",
+    "Devam"
+  ],
+  [
+    "Display name",
+    ""
+  ],
+  [
+    "Enter display name",
+    ""
   ],
   [
     "Create Account",
@@ -1076,6 +1224,10 @@
     "Yönetici"
   ],
   [
+    "Member",
+    ""
+  ],
+  [
     "Provisioned",
     "Sağlanmış"
   ],
@@ -1084,12 +1236,56 @@
     "Askıda"
   ],
   [
+    "No access",
+    ""
+  ],
+  [
+    "Group",
+    ""
+  ],
+  [
+    "Read",
+    ""
+  ],
+  [
+    "Write",
+    ""
+  ],
+  [
+    "This organization does not have any groups yet.",
+    "Bu organizasyon henüz bir gruba sahip değil."
+  ],
+  [
+    "Add to group",
+    ""
+  ],
+  [
+    "Remove from {0}",
+    ""
+  ],
+  [
+    "Add to {0}",
+    ""
+  ],
+  [
     "Something went wrong while processing your request. Please try again later!",
     "Talebiniz işlenirken bir şeyler ters gitti. Lütfen sonra tekrar deneyin!"
   ],
   [
+    "Couldn’t Save Member",
+    ""
+  ],
+  [
     "Are you sure you want to remove this member from this organization?",
     "Bu üyeyi bu organizasyondan silmek istediğinize emin misiniz?"
+  ],
+  [
+    "Remove Member",
+    "Üyeyi Sil"
+  ],
+  [
+    "Couldn’t Remove Member",
+    ""
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
@@ -1100,6 +1296,10 @@
     "Yönetici Yap"
   ],
   [
+    "Couldn’t Make Admin",
+    ""
+  ],
+  [
     "Are you sure you want to transfer this organization's ownership to {0}?",
     "Bu organizasyonun sahibi {0} olacak, emin misiniz?"
   ],
@@ -1108,8 +1308,20 @@
     "Sahip Yap"
   ],
   [
+    "Transfer Ownership",
+    ""
+  ],
+  [
     "The organization ownership was transferred successfully!",
     "Organizasyonun sahibi başarıyla değiştirildi!"
+  ],
+  [
+    "Ownership Transferred",
+    ""
+  ],
+  [
+    "Ownership Transfer Failed",
+    ""
   ],
   [
     "Are you sure you want to remove this member as admin?",
@@ -1120,12 +1332,24 @@
     "Yöneticiyi Sil"
   ],
   [
+    "Remove Admin Role",
+    ""
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    ""
+  ],
+  [
     "Are you sure you want to suspend this member?",
     "Bu üyeyi askıya almak istediğinize emin misiniz?"
   ],
   [
     "Suspend Member",
     "Üyeyi Askıya Al"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    ""
   ],
   [
     "No member selected.",
@@ -1140,44 +1364,12 @@
     "Geri Al"
   ],
   [
-    "Groups",
-    "Gruplar"
-  ],
-  [
-    "No more Groups available",
-    "Başka Grup yok"
-  ],
-  [
-    "Remove From Group",
-    "Gruptan Sil"
-  ],
-  [
-    "This member is not part of any groups yet.",
-    "Bu üye henüz bir grubun parçası değil."
-  ],
-  [
-    "Via Groups",
-    "Gruplarla"
-  ],
-  [
-    "This member does not have access to any vaults yet.",
-    "Bu üyenin henüz bir kasaya erişimi yok."
+    "Member access",
+    ""
   ],
   [
     "Close",
     "Kapat"
-  ],
-  [
-    "Dashboard",
-    "Panel"
-  ],
-  [
-    "Settings",
-    "Ayarlar"
-  ],
-  [
-    "Invites",
-    "Davetler"
   ],
   [
     "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
@@ -1196,32 +1388,16 @@
     "Bu kasayı senkronize ederken bilinmeyen bir hata oluştu. Eğer bu sorun devam ederse lütfen müşteri desteğine başvurun."
   ],
   [
-    "Vaults & Items",
-    "Kasalar & Kayıtlar"
-  ],
-  [
     "My Vault",
     "Kasam"
   ],
   [
-    "New Vault",
-    "Yeni Kasa"
+    "Manage",
+    ""
   ],
   [
     "Manage Tags",
     ""
-  ],
-  [
-    "Orgs & Teams",
-    "Org.lar & Takımlar"
-  ],
-  [
-    "New Organization",
-    "Yeni Organizasyon"
-  ],
-  [
-    "Security Report",
-    "Güvenlik Raporları"
   ],
   [
     "Support",
@@ -1268,44 +1444,40 @@
     "Kayıtları Taşı"
   ],
   [
-    "Successfully created {0} invites!",
-    "{0} davet başarıyla oluşturuldu!"
+    "Couldn’t Move Items",
+    ""
   ],
   [
-    "This org is frozen",
-    "Bu organizasyonun dondurulmuş"
+    "Members",
+    "Üyeler"
   ],
   [
-    "Show All",
-    "Hepsini Göster"
+    "Groups",
+    "Gruplar"
   ],
   [
-    "This organization does not have any groups yet.",
-    "Bu organizasyon henüz bir gruba sahip değil."
+    "Vaults",
+    "Kasalar"
   ],
   [
-    "Create Group",
-    "Grup Oluştur"
+    "via",
+    ""
   ],
   [
     "This organization does not have any vaults yet.",
     "Bu organizasyonda henüz kasa yok."
   ],
   [
-    "Create Vault",
-    "Kasa Oluştur"
+    "Access to {0}",
+    ""
   ],
   [
-    "Search...",
-    "Ara..."
+    "Add members",
+    ""
   ],
   [
-    "No matching invites.",
-    "Eşleşen davet bulunamadı."
-  ],
-  [
-    "This organization does not have any invites yet.",
-    "Bu organizasyonda henüz davet yok."
+    "Search members",
+    ""
   ],
   [
     "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
@@ -1332,6 +1504,10 @@
     "Şirket Adı"
   ],
   [
+    "Enter company name",
+    ""
+  ],
+  [
     "Please enter a name!",
     "Lütfen bir ad girin!"
   ],
@@ -1344,16 +1520,36 @@
     "Onayla"
   ],
   [
+    "Rotate Organization Keys",
+    ""
+  ],
+  [
     "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
     "Organizasyonun kriptografik anahtarları başarıyla döndürüldü ve tüm üyeler için onay istekleri gönderildi."
+  ],
+  [
+    "Organization Keys Rotated",
+    ""
+  ],
+  [
+    "Key Rotation Failed",
+    ""
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
     "Bu organizasyon için SCIM ile Dizin Senkronizasyonu etkinleştirmek ister misiniz? Üyeleri senkronize etmek ve sağlamak amacıyla Aktif Dizin veya LDAP sunucunuz için size eşsiz bir URL verilecek."
   ],
   [
+    "Enable Directory Sync",
+    "Dizin Senk Etkinleştir"
+  ],
+  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Dizin Senkronizasyonunu devre dışı bırakmak istiyor musunuz? Üyeleriniz artık otomatik olarak senkronize edilmeyecek ve sağlanmayacak."
+  ],
+  [
+    "Disable Directory Sync",
+    ""
   ],
   [
     "Security",
@@ -1372,10 +1568,6 @@
     "Dizin Senkronizasyonu"
   ],
   [
-    "Enable Directory Sync",
-    "Dizin Senk Etkinleştir"
-  ],
-  [
     "SCIM Tenant Url",
     "SCIM Tenant URL"
   ],
@@ -1392,15 +1584,55 @@
     "Gizli Simge"
   ],
   [
-    "Organizations allow you to securely share passwords, documents and other data within your family, team or any other kind of group!",
-    "Organizasyonlar aileniz, takımınız veya herhangi bir grup içinde şifrelerinizi, belgelerinizi veya diğer verileri güvenli bir şekilde paylaşmanızı sağlar!"
+    "Successfully created {0} invites!",
+    "{0} davet başarıyla oluşturuldu!"
+  ],
+  [
+    "Invites Created",
+    ""
+  ],
+  [
+    "Invites",
+    "Davetler"
+  ],
+  [
+    "Create Group",
+    "Grup Oluştur"
+  ],
+  [
+    "Create Vault",
+    "Kasa Oluştur"
+  ],
+  [
+    "Organization",
+    ""
+  ],
+  [
+    "This org is frozen",
+    "Bu organizasyonun dondurulmuş"
+  ],
+  [
+    "Review Billing",
+    ""
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "Bu organizasyonda henüz davet yok."
   ],
   [
     "Failed to scan QR code. Error: ",
     "QR kod tarama başarısız. Hata: "
   ],
   [
+    "QR Scan Failed",
+    ""
+  ],
+  [
     "Unable to stop the QR scanner. Please close and reopen the app.",
+    ""
+  ],
+  [
+    "Couldn’t Stop Scanner",
     ""
   ],
   [
@@ -1418,6 +1650,10 @@
   [
     "New Master Password",
     "Yeni Ana Parola"
+  ],
+  [
+    "Enter new master password",
+    ""
   ],
   [
     "WARNING: Weak Password!",
@@ -1444,6 +1680,14 @@
     "Lütfen bir ana parola girin!"
   ],
   [
+    "Master Password Required",
+    ""
+  ],
+  [
+    "Passwords Don’t Match",
+    ""
+  ],
+  [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
     ""
   ],
@@ -1460,16 +1704,12 @@
     "Hesap Kurtarma"
   ],
   [
-    "Report Errors",
-    "Hataları Raporla"
+    "All",
+    ""
   ],
   [
-    "{0} Errors Detected",
-    "{0} Hata Tespit Edildi"
-  ],
-  [
-    "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
-    "Padloc uygulamayı kullandığınız süreçte {0} hata kaydetti. Bu hatalar kullanıma etki etmeyebilir ve genellikle göz ardı edilebilir. Ancak bunları raporlamanız bizim sorunları teşhis etmemize, olası başarısız modları bulmamıza ve genellikle uygulamanın kararlılığını geliştirmemize yardım eder."
+    "Info",
+    ""
   ],
   [
     "All Security Reports have been disabled.",
@@ -1478,10 +1718,6 @@
   [
     "Enable In Settings",
     "Ayarlarda Etkinleştir"
-  ],
-  [
-    "Nothing Found",
-    "Hiçbir Şey Bulunmadı"
   ],
   [
     "Text Mode",
@@ -1520,6 +1756,18 @@
     "Yatay Çizgi Yerleştir"
   ],
   [
+    "Enter note",
+    ""
+  ],
+  [
+    "Clear search",
+    ""
+  ],
+  [
+    "Read-only",
+    "Salt okunur"
+  ],
+  [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
     ""
   ],
@@ -1533,6 +1781,14 @@
   ],
   [
     "Your email address has been changed successfully!",
+    ""
+  ],
+  [
+    "Couldn’t Change Email",
+    ""
+  ],
+  [
+    "Couldn’t Save Display Name",
     ""
   ],
   [
@@ -1576,6 +1832,10 @@
     "Görünen Ad"
   ],
   [
+    "Account Actions",
+    ""
+  ],
+  [
     "Billing",
     "Faturalandırma"
   ],
@@ -1588,28 +1848,52 @@
     "Tema"
   ],
   [
-    "Favicons",
-    "Faviconlar"
+    "System",
+    "Sistem"
   ],
   [
-    "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
-    "Bu seçenek etkinleştirildiğinde {0} en az bir URL alanı dolu olan kayıtlar için otomatik olarak websitesi simgelerini yükler ve görüntüler."
+    "Light",
+    "Açık"
+  ],
+  [
+    "Dark",
+    "Koyu"
+  ],
+  [
+    "List View",
+    ""
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    ""
+  ],
+  [
+    "Show Fields",
+    ""
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    ""
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    ""
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    ""
   ],
   [
     "Enable Favicons",
     "Faviconları Etkinleştir"
   ],
   [
-    "Masked Fields",
-    "Maskeli Alanlar"
+    "Detail View",
+    ""
   ],
   [
-    "If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.",
-    "Bu seçenek etkinleştirildiğinde, parola ve kredi kartı numarası gibi maskeli alanlar fareyi üzerine götürünce gösterilir. Maskeli kalmasını istiyorsanız bu seçeneği devre dışı bırakın."
-  ],
-  [
-    "Reveal On Hover",
-    "Fareyi Götürünce Göster"
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    ""
   ],
   [
     "Extension",
@@ -1640,12 +1924,20 @@
     "Mevcut Parolayı Girin"
   ],
   [
+    "Enter current password",
+    ""
+  ],
+  [
     "Now choose a new master password!",
     "Şimdi yeni bir ana parola seçin!"
   ],
   [
     "Enter New Password",
     "Yeni Parolayı Girin"
+  ],
+  [
+    "Enter new password",
+    ""
   ],
   [
     "Please enter a password!",
@@ -1660,8 +1952,16 @@
     "Yeni Parolayı Tekrarlayın"
   ],
   [
+    "Repeat new password",
+    ""
+  ],
+  [
     "Master password changed successfully.",
     "Ana parola başarıyla değiştirildi."
+  ],
+  [
+    "Master Password Changed",
+    ""
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
@@ -1760,6 +2060,10 @@
     "ÇFD Metodu Ekle"
   ],
   [
+    "Unknown Device",
+    "Bilinmeyen Cihaz"
+  ],
+  [
     "Active Sessions",
     "Aktif Oturumlar"
   ],
@@ -1778,10 +2082,6 @@
   [
     "Unknown Country",
     "Bilinmeyen Ülke"
-  ],
-  [
-    "Unknown Device",
-    "Bilinmeyen Cihaz"
   ],
   [
     "Current Session",
@@ -1804,11 +2104,15 @@
     ""
   ],
   [
-    "Supported",
+    "Biometric unlock not supported on this device.",
     ""
   ],
   [
-    "Not Supported",
+    "Enable Biometric Unlock",
+    ""
+  ],
+  [
+    "Manage other devices",
     ""
   ],
   [
@@ -1864,6 +2168,10 @@
     ""
   ],
   [
+    "Enter tag name",
+    ""
+  ],
+  [
     "Create Tag",
     ""
   ],
@@ -1878,10 +2186,6 @@
   [
     "You don't have any tags yet.",
     "Henüz etiketiniz yok."
-  ],
-  [
-    "Rename",
-    ""
   ],
   [
     "Unlist",
@@ -1920,16 +2224,28 @@
     "Dışa Aktar..."
   ],
   [
+    "Add Tag",
+    ""
+  ],
+  [
+    "Add Tag...",
+    ""
+  ],
+  [
     "Type tag name...",
     "Etiket adı yazın..."
   ],
   [
-    "Choose A Template",
-    "Şablon Seçin"
-  ],
-  [
     "Invalid Code",
     "Geçersiz Kod"
+  ],
+  [
+    "Welcome back,",
+    ""
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    ""
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
@@ -1938,6 +2254,10 @@
   [
     "Logged In As",
     "Oturum Açılan Hesap"
+  ],
+  [
+    "Enter master password.",
+    ""
   ],
   [
     "Unlock",
@@ -1980,16 +2300,8 @@
     "Yükleme başarısız! Lütfen tekrar deneyin!"
   ],
   [
-    "Upload Attachment",
-    "Eklenti Yükle"
-  ],
-  [
     "uploading... {0}/{1}",
     "yükleniyor... {0}/{1}"
-  ],
-  [
-    "Unkown File Type",
-    "Bilinmeyen Dosya Türü"
   ],
   [
     "Retry Upload",
@@ -1998,6 +2310,18 @@
   [
     "Upload",
     "Yükle"
+  ],
+  [
+    "Items",
+    ""
+  ],
+  [
+    "Access for {0}",
+    ""
+  ],
+  [
+    "New Vault",
+    "Yeni Kasa"
   ],
   [
     "Please enter a Vault name!",
@@ -2020,6 +2344,14 @@
     "Lütfen bu kasaya en az bir üye veya grup atayın!"
   ],
   [
+    "Vault Access Required",
+    ""
+  ],
+  [
+    "Couldn’t Save Vault",
+    ""
+  ],
+  [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
     "Bu kasayı silmek istediğinize emin misiniz? Sakladığı tüm veriler kaybolacak! Bu işlem geri alınamaz."
   ],
@@ -2036,12 +2368,8 @@
     "Kasa seçilmedi."
   ],
   [
-    "No Groups have been given access to this vault yet.",
-    "Henüz bir gruba bu kasanın erişimi verilmedi."
-  ],
-  [
-    "No Members have been given access to this vault yet.",
-    "Henüz hiçbir Üyeye bu kasanın erişimi verilmedi."
+    "Vault access",
+    ""
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
@@ -2180,6 +2508,10 @@
     "İstek iptal edildi."
   ],
   [
+    "Feature Unavailable",
+    ""
+  ],
+  [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
     "Hesabınız donduruldu, yani mevcut verilerinize hala erişebilirsiniz ancak yeni kayıtlar oluşturamazsınız veya var olanları düzenleyemezsiniz."
   ],
@@ -2216,6 +2548,10 @@
     "Oturumunuz sona erdi. Lütfen tekrar oturum açın!"
   ],
   [
+    "Session Expired",
+    ""
+  ],
+  [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     ""
   ],
@@ -2245,10 +2581,6 @@
   ],
   [
     "Created",
-    ""
-  ],
-  [
-    "Orgs",
     ""
   ],
   [

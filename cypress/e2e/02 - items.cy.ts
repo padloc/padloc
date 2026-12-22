@@ -62,7 +62,7 @@ describe("Items", () => {
             cy.get("pl-button:eq(3)").click();
 
             // Find Item
-            cy.typeWithin("pl-input#filterInput", itemSearch.existing, { force: true });
+            cy.typeWithin("#filterInput", itemSearch.existing, { force: true });
 
             // Confirm we only find one
             cy.get("main pl-virtual-list pl-scroller div.content").children("div").should("have.length", 1);
@@ -75,26 +75,26 @@ describe("Items", () => {
 
             // Search punctuation literally in names, usernames and subdomain URLs.
             for (const query of ["Google.com", "example.user", "accounts.google.com", ".", "GOOGLE.COM example.user"]) {
-                cy.doWithin(["pl-input#filterInput"], () => {
+                cy.doWithin(["#filterInput"], () => {
                     cy.get("input").clear({ force: true }).type(query, { force: true });
                 });
                 cy.get("main pl-virtual-list pl-scroller div.content").children("div").should("have.length", 1);
             }
 
             // A dot must not act as a wildcard.
-            cy.doWithin(["pl-input#filterInput"], () => {
+            cy.doWithin(["#filterInput"], () => {
                 cy.get("input").clear({ force: true }).type("GoogleXcom", { force: true });
             });
             cy.get("main > div.centering").should("contain.text", "did not match any items");
 
             // Click clear search sign
-            cy.get("pl-input#filterInput pl-button.slim").click();
+            cy.get("#filterInput").shadow().find("pl-button").click();
 
             // Click search sign
             cy.get("pl-button:eq(3)").click();
 
             // Find non-existent Item
-            cy.typeWithin("pl-input#filterInput", itemSearch.nonexistent, { force: true });
+            cy.typeWithin("#filterInput", itemSearch.nonexistent, { force: true });
 
             // Confirm we find none
             // cy.get("main pl-virtual-list pl-scroller div.content").children("div").should("have.length", 0);

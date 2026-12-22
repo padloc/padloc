@@ -1,3 +1,4 @@
+import { orgRowStyles } from "./org-row-styles";
 import { until } from "lit/directives/until.js";
 import { Invite } from "@padloc/core/src/invite";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -16,7 +17,7 @@ export class InviteItem extends LitElement {
         return !!this.invite;
     }
 
-    static styles = [shared];
+    static styles = [shared, orgRowStyles];
 
     render() {
         const inv = this.invite!;
@@ -27,19 +28,19 @@ export class InviteItem extends LitElement {
             ? { icon: "check", class: "highlight", text: $l("accepted") }
             : {
                   icon: "time",
-                  class: "",
+                  class: "highlight",
                   text: (async () => $l("{0}", await formatDateFromNow(inv.expires, false)))(),
               };
 
         return html`
             <div class="horizontal spacing center-aligning layout">
-                <pl-icon class="large" icon="mail"></pl-icon>
+                <pl-icon class="header-title row-icon" icon="mail"></pl-icon>
 
-                <div class="stretch">
-                    <div class="ellipsis">${inv.email}</div>
+                <div class="stretch collapse">
+                    <div class="semibold ellipsis">${inv.email}</div>
 
-                    <div class="small top-half-margined tags">
-                        <div class="tiny tag ${status.class}">
+                    <div class="small row-details">
+                        <div class="${status.class}">
                             <pl-icon icon="${status.icon}" class="inline"></pl-icon>
                             ${until(status.text)}
                         </div>

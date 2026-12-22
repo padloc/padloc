@@ -32,7 +32,7 @@ async function alertMessage(message: string | RichContent, action?: { label: str
     const choice = await alert(
         html`<pl-rich-content .content=${message.content} .type=${message.type}></pl-rich-content>`,
         {
-            icon: null,
+            icon: "info-round",
             width: "auto",
             maxWidth: message?.type === "html" ? "100%" : "",
             options: action ? [action.label!, $l("Dismiss")] : [$l("Dismiss")],
@@ -54,7 +54,8 @@ export async function alertDisabledFeature(feature: Feature | OrgFeature, isOwne
         feature instanceof OrgFeature && isOwner ? feature.messageOwner || feature.message : feature.message;
     alertMessage(
         message || "",
-        feature.actionLabel && feature.actionUrl ? { label: feature.actionLabel, url: feature.actionUrl } : undefined
+        feature.actionLabel && feature.actionUrl ? { label: feature.actionLabel, url: feature.actionUrl } : undefined,
+        $l("Feature Unavailable")
     );
 }
 

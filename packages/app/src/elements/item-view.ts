@@ -1,3 +1,4 @@
+import { vaultLabel } from "./vault-label";
 import "./item-icon";
 import "./popover";
 import { until } from "lit/directives/until.js";
@@ -8,7 +9,6 @@ import { AttachmentInfo } from "@padloc/core/src/attachment";
 import { parseURL } from "@padloc/core/src/otp";
 import { formatDateFromNow, formatDateTime } from "../lib/util";
 import { alert, confirm, dialog } from "../lib/dialog";
-// import { animateCascade } from "../lib/animation";
 import { app, router } from "../globals";
 import { shared } from "../styles";
 import { setClipboard } from "../lib/clipboard";
@@ -29,7 +29,7 @@ import "./button";
 import "./list";
 import "./attachment";
 import { customElement, property, query, queryAll, state } from "lit/decorators.js";
-import { css, html, LitElement } from "lit";
+import { nothing, css, html, LitElement } from "lit";
 import { checkFeatureDisabled } from "../lib/provisioning";
 import { auditVaults } from "../lib/audit";
 import { Popover } from "./popover";
@@ -118,13 +118,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     @dialog("pl-history-entry-dialog")
     private _historyEntryDialog: HistoryEntryDialog;
 
-    // @dialog("pl-field-type-dialog")
-    // private _fieldTypeDialog: FieldTypeDialog;
-
-    // private _draggingIndex = -1;
-    //
-    // private _dragOverIndex = -1;
-
     async handleRoute(
         [id, mode]: [string, string],
         { action, actionIndex, ...routerParams }: { [prop: string]: string }
@@ -147,9 +140,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 switch (action) {
                     case "addAttachment":
                         this.addAttachment();
-                        break;
-                    case "addField":
-                        this._addFieldPopover.show();
                         break;
                     case "editField":
                         this._fieldInputs[Number(actionIndex || 0)]?.focus();
@@ -176,8 +166,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         this._itemChanged();
 
         await this.updateComplete;
-
-        this._animateIn();
 
         const item = this._item;
         if (item) {
@@ -225,26 +213,13 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         this.requestUpdate();
     }
 
-    private _animateIn() {
-        // return animateCascade(this.renderRoot.querySelectorAll(".animated"), {
-        //     animation: "slideIn",
-        //     fill: "both",
-        //     fullDuration: 800,
-        //     duration: 500,
-        // });
-    }
-
     private async _copyToClipboard(item: VaultItem, field: Field) {
         setClipboard(await field.transform(), `${item.name} / ${field.name}`);
     }
 
     private _addFieldClicked(e: MouseEvent) {
         e.stopPropagation();
-        if (this._editing) {
-            this._addFieldPopover.show();
-        } else {
-            this.edit("addField");
-        }
+        this._addFieldPopover.show();
     }
 
     private async _addExpiresAfter() {
@@ -280,36 +255,38 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             }
 
             .back-button {
-                margin-right: -0.1em;
+                margin-right: -0.4em;
                 z-index: 1;
             }
 
             .favorite-button {
                 --button-color: var(--color-shade-5);
                 --button-toggled-background: transparent;
+                --button-toggled-border-color: transparent;
                 --button-toggled-color: var(--color-favorite);
                 --button-toggled-weight: var(--font-weight-bold);
             }
 
-            :host(.dragging) .content > * {
-                will-change: transform;
-                transition: transform 0.2s;
+            .content .fields pl-field.list-item {
+                box-shadow: none;
             }
 
-            pl-field.dragover::after {
-                content: "";
-                display: block;
-                height: 1em;
-                border: dashed 2px var(--color-highlight);
-                width: 100%;
-                box-sizing: border-box;
-                position: absolute;
-                bottom: -1em;
-                border-radius: 0.5em;
+            .fields pl-field.list-item:not(:first-child),
+            .attachments pl-attachment.list-item:not(:first-child) {
+                --divider-start: calc(var(--spacing) + 1.5em);
             }
 
-            pl-field.dragover ~ * {
-                transform: translate3d(0, 40px, 0);
+            .content .border-top,
+            .content .border-bottom,
+            .fields pl-field.list-item:not(:first-child),
+            .attachments pl-attachment.list-item:not(:first-child) {
+                border-image: linear-gradient(
+                        to right,
+                        transparent var(--divider-start, var(--spacing)),
+                        var(--border-color) var(--divider-start, var(--spacing)) calc(100% - var(--spacing)),
+                        transparent calc(100% - var(--spacing))
+                    )
+                    1;
             }
 
             .fields,
@@ -319,14 +296,13 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 margin: 1em 0;
             }
 
+            .section-header {
+                margin: 0 calc(2 * var(--spacing)) var(--spacing) 1.2em;
+            }
+
             .field-selector {
                 max-height: calc(100vh - 5em);
                 overflow: auto;
-            }
-
-            .tags-label {
-                text-transform: uppercase;
-                padding: 0.6em 0.6em 0.6em 1.2em;
             }
 
             .history-line {
@@ -339,10 +315,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 content: "";
                 display: block;
                 position: absolute;
-                width: 2px;
+                width: 1px;
                 height: 100%;
                 background: var(--border-color);
-                left: calc(1em - 1px);
+                left: calc(1em - 0.5px);
             }
 
             .history-line pl-icon {
@@ -364,7 +340,19 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 padding: 1.1em 0;
             }
 
-            @media (max-width: 700px) {
+            @media (width < 450px) {
+                .edit-button {
+                    display: none;
+                }
+            }
+
+            @media (width >= 450px) {
+                .list-item.edit-option {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 800px) {
                 .save-cancel {
                     padding-bottom: calc(var(--inset-bottom) + 0.5em);
                 }
@@ -410,8 +398,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
 
         const vault = this._vault!;
-        // const org = vault.org && app.getOrg(vault.org.id);
-        // const updatedByMember = org && org.getMember({ accountId: updatedBy });
+
         const attachments = this._item!.attachments || [];
         const history = this._item!.history || [];
         const isFavorite = app.account!.favorites.has(this.itemId);
@@ -428,10 +415,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 @dragover=${this._handleDragOver}
                 @dragleave=${this._handleDragLeave}
             >
-                <header class="padded animated">
+                <header class="padded">
                     <div class="start-aligning horizontal layout">
                         <pl-button
-                            class="transparent slim back-button"
+                            class="transparent back-button"
                             @click=${() => router.go("items")}
                             ?hidden=${this._editing}
                         >
@@ -440,17 +427,22 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                         <pl-input
                             id="nameInput"
-                            class="large name-input ${!this._editing ? "transparent" : ""} stretch"
+                            class="large name-input collapse ${!this._editing ? "transparent" : ""} stretch"
                             .placeholder=${$l("Enter Item Name")}
                             ?readonly=${!this._editing}
                             select-on-focus
                             required
                             style="--input-padding: 0.3em 0.5em 0 0.5em;"
                         >
-                            <div class="tiny regular subtle" style="margin: 0 0 -1em" slot="above">
+                            <div
+                                class="tiny regular ellipsis"
+                                style="margin: 0 0 -1em"
+                                slot="above"
+                                title=${vault.label}
+                            >
                                 <div style="display: inline-block; width: 3.3em;" class="wide-only"></div>
                                 <div style="display: inline-block; width: 0.5em;" class="narrow-only"></div>
-                                ${vault.label}
+                                ${vaultLabel(vault)}
                             </div>
                             <pl-item-icon
                                 .item=${this._item}
@@ -463,7 +455,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                         <div class="horizontal layout" ?hidden=${this._editing}>
                             <pl-button
                                 @click=${() => this._setFavorite(!isFavorite)}
-                                class="slim transparent favorite-button"
+                                class="transparent favorite-button"
                                 .label=${$l("Favorite")}
                                 .toggled=${isFavorite}
                             >
@@ -471,7 +463,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </pl-button>
 
                             <pl-button
-                                class="slim transparent"
+                                class="transparent edit-button"
                                 @click=${() => this.edit()}
                                 ?disabled=${!isEditable}
                                 .label=${$l("Edit")}
@@ -481,7 +473,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                         </div>
 
                         <div class="horizontal layout left-margined" ?hidden=${!this._editing}>
-                            <pl-button .label=${$l("Field")} class="slim transparent">
+                            <pl-button .label=${$l("Field")} class="transparent">
                                 <pl-icon icon="add"></pl-icon>
                             </pl-button>
 
@@ -491,7 +483,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                         ${[...Object.values(FIELD_DEFS)].map(
                                             (fieldDef) => html`
                                                 <div
-                                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                                     @click=${() => this._addField(fieldDef)}
                                                 >
                                                     <pl-icon icon="${fieldDef.icon}"></pl-icon>
@@ -500,7 +492,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                             `
                                         )}
                                         <div
-                                            class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                            class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                             @click=${() => this.addAttachment()}
                                         >
                                             <pl-icon icon="attachment"></pl-icon>
@@ -511,21 +503,32 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </pl-popover>
                         </div>
 
-                        <pl-button .label=${$l("More Options")} class="slim transparent" ?hidden=${this.isNew}>
+                        <pl-button .label=${$l("More Options")} class="transparent" ?hidden=${this.isNew}>
                             <pl-icon icon="more"></pl-icon>
                         </pl-button>
 
                         <pl-popover hide-on-click hide-on-leave alignment="bottom-left">
                             <pl-list>
+                                ${this._editing
+                                    ? nothing
+                                    : html`<div
+                                          class="edit-option small popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                          ?disabled=${!isEditable}
+                                          aria-disabled=${!isEditable}
+                                          @click=${() => isEditable && this.edit()}
+                                      >
+                                          <pl-icon icon="edit"></pl-icon>
+                                          <div class="ellipsis">${$l("Edit")}</div>
+                                      </div>`}
                                 <div
-                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${this._move}
                                 >
                                     <pl-icon icon="share"></pl-icon>
                                     <div class="ellipsis">${$l("Move To Vault ...")}</div>
                                 </div>
                                 <div
-                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${this._deleteItem}
                                 >
                                     <pl-icon icon="delete"></pl-icon>
@@ -534,29 +537,12 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </pl-list>
                         </pl-popover>
                     </div>
-                    ${false
-                        ? html`
-                              <div class="tiny wrapping spacing horizontal layout" style="padding-left: 4.3em">
-                                  ${this._item!.tags.map(
-                                      (tag) =>
-                                          html`
-                                              <div class="tag hover click" @click=${() => this.go("items", { tag })}>
-                                                  <pl-icon class="inline" icon="tag"></pl-icon>${tag}
-                                              </div>
-                                          `
-                                  )}
-                              </div>
-                          `
-                        : ""}
                 </header>
 
                 <pl-scroller class="stretch">
                     <div class="vertical layout fill-vertically content">
-                        <div class="vertically-margined border-bottom" ?hidden=${false}>
-                            <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
-                                style="margin-left: 1.2em;"
-                            >
+                        <div class="vertically-margined">
+                            <h2 class="section-title section-header">
                                 <pl-icon icon="tags" class="inline small light"></pl-icon>
                                 ${$l("tags")}
                             </h2>
@@ -564,18 +550,15 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             <div class="border-top">
                                 <pl-tags-input
                                     ?readonly=${!this._editing}
-                                    @move=${this._move}
-                                    style="margin: 0.2em 0.8em;"
-                                    @focus=${() => !this._editing && isEditable && this.edit("editTags")}
+                                    style="margin: 0.6em 0.8em 0.2em;"
+                                    ?disabled=${!isEditable}
+                                    @edit-tags=${() => this.edit("editTags")}
                                 ></pl-tags-input>
                             </div>
                         </div>
 
-                        <div class="fields border-bottom">
-                            <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
-                                style="margin-left: 1.2em;"
-                            >
+                        <div class="fields">
+                            <h2 class="section-title section-header">
                                 <pl-icon icon="field" class="inline small light"></pl-icon>
                                 ${$l("Fields")}
                             </h2>
@@ -608,21 +591,16 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                 )}
                             </pl-list>
 
-                            <div
-                                class="double-padded text-centering border-top hover click"
-                                @click=${this._addFieldClicked}
-                            >
-                                <span class="small subtle">
-                                    <pl-icon class="inline" icon="add"></pl-icon> ${$l("Add Field")}
-                                </span>
+                            <div class="padded centering horizontal layout" ?hidden=${!this._editing}>
+                                <pl-button class="small" @click=${this._addFieldClicked}>
+                                    <pl-icon icon="add"></pl-icon>
+                                    <div>${$l("Add Field")}</div>
+                                </pl-button>
                             </div>
                         </div>
 
                         <div class="attachments">
-                            <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
-                                style="margin-left: 1.2em;"
-                            >
+                            <h2 class="section-title section-header">
                                 <pl-icon icon="attachment" class="inline small light"></pl-icon>
                                 ${$l("Attachments")}
                             </h2>
@@ -633,7 +611,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                         <pl-attachment
                                             .info=${a}
                                             .editing=${this._editing}
-                                            class="animated ${this._editing ? "" : "hover click"} list-item"
+                                            class="${this._editing ? "" : "hover click"} list-item"
                                             @click=${() => this._openAttachment(a)}
                                             @delete=${() => this._deleteAttachment(a)}
                                         >
@@ -643,22 +621,22 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </pl-list>
 
                             <div
-                                class="double-padded text-centering border-top border-bottom hover click"
-                                @click=${() => this.addAttachment()}
+                                class="double-padded centering vertical spacing layout"
+                                ?hidden=${attachments.length > 0 && !this._editing}
                             >
-                                <span class="small ${this._isDraggingFileToAttach ? "highlighted bold" : "subtle"}">
-                                    <pl-icon class="inline" icon="add"></pl-icon> ${$l(
-                                        "Click or drag files here to add an attachment!"
-                                    )}
-                                </span>
+                                <pl-button
+                                    class="small ${this._isDraggingFileToAttach ? "primary" : ""}"
+                                    @click=${() => this.addAttachment()}
+                                >
+                                    <pl-icon icon="add"></pl-icon>
+                                    <div>${$l("Upload Attachment")}</div>
+                                </pl-button>
+                                <div class="small subtle">${$l("Drag files here to upload")}</div>
                             </div>
                         </div>
 
                         <div class="expiration">
-                            <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
-                                style="margin-left: 1.2em;"
-                            >
+                            <h2 class="section-title section-header">
                                 <pl-icon icon="expired" class="inline small light"></pl-icon>
                                 ${$l("Expiration")}
                             </h2>
@@ -672,6 +650,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                               ${$l("Expire")}
                                               <pl-input
                                                   id="expiresAfter"
+                                                  .placeholder=${$l("Days")}
                                                   class="slim margined text-right-aligning"
                                                   type="number"
                                                   pattern="[0-9]*"
@@ -690,7 +669,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                           </div>
 
                                           <div
-                                              class="double-padded text-centering border-bottom hover click"
+                                              class="double-padded text-centering hover click"
                                               @click=${() => (this._expiresAfter = undefined)}
                                               ?hidden=${!Boolean(this._expiresAfter)}
                                           >
@@ -702,7 +681,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                       `
                                     : html`
                                           <div
-                                              class="double-padded text-centering small border-top border-bottom ${isExpired
+                                              class="double-padded text-centering small border-top ${isExpired
                                                   ? "negative highlighted"
                                                   : ""}"
                                           >
@@ -719,27 +698,24 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </div>
 
                             <div
-                                class="double-padded text-centering border-top border-bottom hover click"
-                                @click=${() => this._addExpiresAfter()}
+                                class="double-padded centering horizontal layout border-top"
                                 ?hidden=${Boolean(this._expiresAfter)}
                             >
-                                <span class="small subtle">
-                                    <pl-icon class="inline" icon="add"></pl-icon> ${$l("Add Expiration")}
-                                </span>
+                                <pl-button class="small" @click=${() => this._addExpiresAfter()}>
+                                    <pl-icon icon="add"></pl-icon>
+                                    <div>${$l("Add Expiration")}</div>
+                                </pl-button>
                             </div>
                         </div>
 
                         <div class="history">
-                            <h2
-                                class="subtle horizontally-double-margined bottom-margined animated section-header"
-                                style="margin-left: 1.2em;"
-                            >
+                            <h2 class="section-title section-header">
                                 <pl-icon icon="history" class="inline small light"></pl-icon>
                                 ${$l("History")}
                             </h2>
 
                             <pl-list class="border-top block">
-                                <div class="horizontal layout border-bottom">
+                                <div class="horizontal layout">
                                     <div class="history-line"><pl-icon icon="time"></pl-icon></div>
                                     <div class="stretch history-time">
                                         ${formatDateTime(this._item.updated)}
@@ -751,7 +727,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                 ${history.map((historyEntry, index) => {
                                     return html`
                                         <div
-                                            class="horizontal layout hover click border-bottom"
+                                            class="horizontal layout hover click"
                                             @click=${() => this._showHistoryEntry(index)}
                                         >
                                             <div class="history-line"><pl-icon icon="time"></pl-icon></div>
@@ -773,16 +749,13 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                     </div>
                 </pl-scroller>
 
-                <div
-                    class="animated padded spacing evenly stretching horizontal layout save-cancel"
-                    ?hidden=${!this._editing}
-                >
+                <div class="padded spacing evenly stretching horizontal layout save-cancel" ?hidden=${!this._editing}>
                     <pl-button class="primary spacing horizontal layout" @click=${() => this.save()}>
                         <pl-icon icon="check"></pl-icon>
                         <div>${$l("Save")}</div>
                     </pl-button>
 
-                    <pl-button class="spacing horizontal layout" @click=${this.cancelEditing}>
+                    <pl-button class="transparent spacing horizontal layout" @click=${this.cancelEditing}>
                         <pl-icon icon="cancel"></pl-icon>
                         <div>${$l("Cancel")}</div>
                     </pl-button>
@@ -894,7 +867,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             return;
         }
         if (this._item!.attachments.length) {
-            await alert($l("Items with attachments cannot be moved!"), { type: "warning" });
+            await alert($l("Items with attachments cannot be moved!"), {
+                title: $l("Can’t Move Item"),
+                type: "warning",
+            });
         } else {
             const movedItems = await this._moveItemsDialog.show([{ item: this._item!, vault: this._vault! }]);
             if (movedItems && movedItems.length) {
@@ -922,6 +898,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
         if (file.size > 5e6) {
             alert($l("The selected file is too large! Only files of up to 5 MB are supported."), {
+                title: $l("File Too Large"),
                 type: "warning",
             });
             return;
@@ -955,7 +932,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 this._fields[index] = new Field({ ...this._fields[index], value: secret });
                 this.requestUpdate();
             } catch (e) {
-                await alert("Invalid Code! Please try again!", { type: "warning" });
+                await alert("Invalid Code! Please try again!", {
+                    title: $l("Invalid QR Code"),
+                    type: "warning",
+                });
                 return this._getTotpQR(index);
             }
         }
@@ -1017,15 +997,12 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     }
 
     private _drop(e: DragEvent) {
-        // console.log("drop", e, this._draggingIndex, this._dragOverIndex);
         e.preventDefault();
         e.stopPropagation();
         return false;
     }
 
-    private async _dragstart(event: DragEvent, index: number) {
-        // console.log("dragstart", event);
-        // this._draggingIndex = index;
+    private _dragstart(event: DragEvent, index: number) {
         this.dispatchEvent(
             new CustomEvent("field-dragged", {
                 detail: { item: this._item, index, event },
@@ -1033,46 +1010,5 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 composed: true,
             })
         );
-        (event.target as HTMLElement).classList.add("dragging");
-        this.classList.add("dragging");
     }
-
-    // private _dragenter(e: DragEvent, index: number) {
-    //     // console.log("dragenter", e);
-    //     e.dataTransfer!.dropEffect = "move";
-    //
-    //     this._dragOverIndex = index;
-    //
-    //     for (const [i, field] of this._fieldInputs.entries()) {
-    //         field.classList.toggle(
-    //             "dragover",
-    //             i === index && i !== this._draggingIndex && i !== this._draggingIndex - 1
-    //         );
-    //     }
-    // }
-    //
-    // private _dragover(e: DragEvent) {
-    //     e.preventDefault();
-    // }
-    //
-    // private _dragend(_e: DragEvent) {
-    //     // console.log("dragend", e, this._draggingIndex, this._dragOverIndex);
-    //
-    //     if (this._draggingIndex !== -1 || this._dragOverIndex !== -1) {
-    //         const field = this._fields[this._draggingIndex];
-    //         this._fields.splice(this._draggingIndex, 1);
-    //         const targetIndex =
-    //             this._dragOverIndex >= this._draggingIndex ? this._dragOverIndex : this._dragOverIndex + 1;
-    //         this._fields.splice(targetIndex, 0, field);
-    //         this.requestUpdate();
-    //     }
-    //
-    //     for (const field of this._fieldInputs) {
-    //         field.classList.remove("dragging");
-    //         field.classList.remove("dragover");
-    //     }
-    //     this.classList.remove("dragging");
-    //     this._dragOverIndex = -1;
-    //     this._draggingIndex = -1;
-    // }
 }

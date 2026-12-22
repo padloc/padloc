@@ -53,7 +53,7 @@ const ui = {
                 use: ["style-loader", "css-loader"],
             },
             {
-                test: /\.(woff|woff2|eot|ttf|otf|svg|png)$/,
+                test: /\.(woff|woff2|eot|ttf|otf|webp|svg|png)$/,
                 loader: "file-loader",
                 options: {
                     name: "[name].[ext]",

@@ -45,6 +45,7 @@
     "scripts": {
         "build": "webpack",
         "dev": "webpack serve",
+        "demo:company": "NODE_PATH=./node_modules webpack serve --config fixtures/company.config.js --no-client --no-web-socket-server",
         "start": "http-server ${PL_PWA_DIR:-dist} -s -p ${PL_PWA_PORT:-8080} --proxy ${PL_PWA_URL:-http://0.0.0.0:${PL_PWA_PORT:-8080}}?",
         "build_and_start": "npm run build && npm start"
     }

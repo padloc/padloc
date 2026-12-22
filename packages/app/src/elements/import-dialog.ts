@@ -1,3 +1,4 @@
+import { optionRow, vaultOption } from "./select-options";
 import { Vault } from "@padloc/core/src/vault";
 import { VaultItem, FIELD_DEFS, FieldType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -12,16 +13,6 @@ import { ToggleButton } from "./toggle-button";
 import { customElement, query, state, queryAll } from "lit/decorators.js";
 import { html, css } from "lit";
 import { selectFile } from "../lib/util";
-
-const fieldTypeOptions = Object.keys(FIELD_DEFS).map((fieldType) => ({
-    label: FIELD_DEFS[fieldType as FieldType].name as string,
-    value: fieldType,
-}));
-
-fieldTypeOptions.push({
-    label: "Ignore/skip this column",
-    value: "skip",
-});
 
 const csvSupportedFormatValues = imp.csvSupportedFormats.map((importFormat) => importFormat.value);
 
@@ -71,120 +62,128 @@ export class ImportDialog extends Dialog<File, void> {
         const hasChosenCsvSupportedFormat = Boolean(
             this._formatSelect?.value && csvSupportedFormatValues.includes(this._formatSelect?.value)
         );
+        const fieldTypeOptions = Object.values(FIELD_DEFS).map(({ type, name, icon }) => {
+            const description = type === FieldType.Totp ? $l("Generates rotating codes") : undefined;
+            return {
+                value: type as string,
+                label: description ? `${name} — ${description}` : name,
+                content: optionRow(icon, name, description),
+            };
+        });
+        const skipLabel = $l("Ignore/skip this column");
+        fieldTypeOptions.push({ value: "skip", label: skipLabel, content: optionRow("cancel", skipLabel) });
         const formatOptions = imp.supportedFormats.map((importFormat) => ({
             ...importFormat,
+            content: optionRow(importFormat.value === imp.PBES2.value ? "lock" : "file", importFormat.label),
             disabled: hasChosenCsvSupportedFormat && !csvSupportedFormatValues.includes(importFormat.value),
         }));
 
         return html`
-            <div class="padded vertical spacing layout fit-vertically">
-                <h1 class="big text-centering margined">${$l("Import Data")}</h1>
+            ${this.renderHeader($l("Import Data"), "import")}
+            <div class="dialog-body">
+                <div class="padded vertical spacing layout fit-vertically" style="min-height: 0">
+                    <pl-select
+                        id="formatSelect"
+                        .options=${formatOptions}
+                        .label=${$l("Format")}
+                        @change=${this._parseData}
+                        ?disabled=${!hasChosenCsvSupportedFormat}
+                    ></pl-select>
 
-                <pl-select
-                    id="formatSelect"
-                    .options=${formatOptions}
-                    .label=${$l("Format")}
-                    @change=${this._parseData}
-                    ?disabled=${!hasChosenCsvSupportedFormat}
-                ></pl-select>
+                    <div class="small padded" ?hidden=${this._formatSelect?.value !== imp.CSV.value}>
+                        ${$l("Choose the correct column names and types for each column below.")}
+                    </div>
 
-                <div class="small padded" ?hidden=${this._formatSelect?.value !== imp.CSV.value}>
-                    ${$l("Choose the correct column names and types for each column below.")}
-                </div>
+                    <pl-scroller class="stretch" ?hidden=${this._formatSelect?.value !== imp.CSV.value}>
+                        <ul class="vertical spacing layout">
+                            <pl-toggle-button
+                                id="csvHasColumnsOnFirstRowButton"
+                                .label=${$l("First row contains field names")}
+                                reverse
+                                @change=${() => this._parseData(true)}
+                            >
+                            </pl-toggle-button>
 
-                <pl-scroller class="stretch" ?hidden=${this._formatSelect?.value !== imp.CSV.value}>
-                    <ul class="vertical spacing layout">
-                        <pl-toggle-button
-                            class="transparent"
-                            id="csvHasColumnsOnFirstRowButton"
-                            .label=${$l("First row contains field names")}
-                            reverse
-                            @change=${() => this._parseData(true)}
-                        >
-                        </pl-toggle-button>
+                            <pl-select
+                                id=${"nameColumnSelect"}
+                                .label=${$l("Name Column")}
+                                .options=${this._columnOptions()}
+                                @change=${this._handleNameColumnChange}
+                            ></pl-select>
 
-                        <pl-select
-                            id=${"nameColumnSelect"}
-                            .label=${$l("Name Column")}
-                            .options=${this._nameColumnSelectOptions()}
-                            .selectedIndex=${this._nameColumnSelect?.selectedIndex}
-                            @change=${this._handleNameColumnChange}
-                        ></pl-select>
+                            <pl-select
+                                id=${"tagsColumnSelect"}
+                                .label=${$l("Tags Column")}
+                                .options=${[
+                                    { label: $l("None"), value: -1, content: optionRow("cancel", $l("None")) },
+                                    ...this._columnOptions(),
+                                ]}
+                                @change=${this._handleTagsColumnChange}
+                            ></pl-select>
 
-                        <pl-select
-                            id=${"tagsColumnSelect"}
-                            .label=${$l("Tags Column")}
-                            .options=${this._tagsColumnSelectOptions()}
-                            .selectedIndex=${this._tagsColumnSelect?.selectedIndex}
-                            @change=${this._handleTagsColumnChange}
-                        ></pl-select>
+                            <div class="spacer"></div>
 
-                        <div class="spacer"></div>
-
-                        ${this._itemColumns.map(
-                            (itemColumn, itemColumnIndex) => html`
-                                <li
-                                    class="padded box vertical spacing layout"
-                                    ?hidden=${itemColumn.type === "name" || itemColumn.type === "tags"}
-                                >
-                                    <div class="small margined spacing horizontal layout">
-                                        <div class="stretch">
-                                            ${csvHasColumnsOnFirstRow
-                                                ? itemColumn.name
-                                                : $l("Column {0}", (itemColumnIndex + 1).toString())}
+                            ${this._itemColumns.map(
+                                (itemColumn, itemColumnIndex) => html`
+                                    <li
+                                        class="padded box vertical spacing layout"
+                                        ?hidden=${itemColumn.type === "name" || itemColumn.type === "tags"}
+                                    >
+                                        <div class="small margined spacing horizontal layout">
+                                            <div class="stretch">
+                                                ${csvHasColumnsOnFirstRow
+                                                    ? itemColumn.name
+                                                    : $l("Column {0}", (itemColumnIndex + 1).toString())}
+                                            </div>
+                                            <div class="subtle" ?hidden=${!csvHasColumnsOnFirstRow}>
+                                                ${$l("Column {0}", (itemColumnIndex + 1).toString())}
+                                            </div>
                                         </div>
-                                        <div class="subtle" ?hidden=${!csvHasColumnsOnFirstRow}>
-                                            ${$l("Column {0}", (itemColumnIndex + 1).toString())}
+
+                                        <div class="tiny horizontally-margined subtle mono ellipsis">
+                                            ${itemColumn.values
+                                                .filter((value) => value !== "")
+                                                .slice(0, 20)
+                                                .map((value) => (value.includes(",") ? `"${value}"` : value))
+                                                .join(", ")}
                                         </div>
-                                    </div>
 
-                                    <div class="tiny horizontally-margined subtle mono ellipsis">
-                                        ${itemColumn.values
-                                            .filter((value) => value !== "")
-                                            .slice(0, 20)
-                                            .map((value) => (value.includes(",") ? `"${value}"` : value))
-                                            .join(", ")}
-                                    </div>
+                                        <pl-input
+                                            .label=${$l("Field Name")}
+                                            .placeholder=${$l("Enter field name")}
+                                            class="field-name-input"
+                                            .value=${itemColumn.displayName}
+                                            @change=${() => this._handleFieldNameChange(itemColumnIndex)}
+                                            ?hidden=${itemColumn.type === "skip"}
+                                        ></pl-input>
 
-                                    <pl-input
-                                        .label=${$l("Field Name")}
-                                        class="field-name-input"
-                                        .value=${itemColumn.displayName}
-                                        @change=${() => this._handleFieldNameChange(itemColumnIndex)}
-                                        ?hidden=${itemColumn.type === "skip"}
-                                    ></pl-input>
+                                        <pl-select
+                                            id=${`itemColumnSelect-${itemColumnIndex}`}
+                                            class="field-type-select"
+                                            .label=${$l("Field Type")}
+                                            .options=${fieldTypeOptions}
+                                            .value=${itemColumn.type}
+                                            @change=${() => this._handleFieldTypeChange(itemColumnIndex)}
+                                        ></pl-select>
+                                    </li>
+                                `
+                            )}
+                        </ul>
+                    </pl-scroller>
 
-                                    <pl-select
-                                        id=${`itemColumnSelect-${itemColumnIndex}`}
-                                        class="field-type-select"
-                                        icon=${FIELD_DEFS[itemColumn.type as FieldType]?.icon || "text"}
-                                        .label=${$l("Field Type")}
-                                        .options=${fieldTypeOptions}
-                                        .value=${itemColumn.type}
-                                        @change=${() => this._handleFieldTypeChange(itemColumnIndex)}
-                                    ></pl-select>
-                                </li>
-                            `
-                        )}
-                    </ul>
-                </pl-scroller>
-
-                <pl-select
-                    id="vaultSelect"
-                    .options=${app.vaults.map((vault) => ({
-                        disabled: !app.isEditable(vault),
-                        value: vault,
-                    }))}
-                    .label=${$l("Target Vault")}
-                ></pl-select>
-
-                <div class="horizontal evenly stretching spacing layout">
-                    <pl-button @click=${() => this._import()} class="primary" ?disabled=${!this._items.length}>
-                        ${$l("Import {0} Items", this._items.length.toString())}
-                    </pl-button>
-                    <pl-button @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+                    <pl-select
+                        id="vaultSelect"
+                        .options=${app.vaults.map((vault) => vaultOption(vault, "write"))}
+                        .label=${$l("Target Vault")}
+                    ></pl-select>
                 </div>
             </div>
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
+                <pl-button @click=${() => this._import()} class="primary" ?disabled=${!this._items.length}>
+                    ${$l("Import {0} Items", this._items.length.toString())}
+                </pl-button>
+                <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+            </footer>
         `;
     }
 
@@ -216,29 +215,16 @@ export class ImportDialog extends Dialog<File, void> {
         return result;
     }
 
-    private _nameColumnSelectOptions() {
-        const csvHasColumnsOnFirstRow = this._csvHasColumnsOnFirstRowButton?.active;
-
-        return this._itemColumns.map((itemColumn, itemColumnIndex) => ({
-            label: csvHasColumnsOnFirstRow
-                ? `${itemColumn.displayName} (${$l("Column {0}", (itemColumnIndex + 1).toString())})`
-                : $l("Column {0}", (itemColumnIndex + 1).toString()),
-            value: itemColumnIndex,
-        }));
-    }
-
-    private _tagsColumnSelectOptions() {
-        const csvHasColumnsOnFirstRow = this._csvHasColumnsOnFirstRowButton?.active;
-
-        return [
-            { label: $l("None"), value: -1 },
-            ...this._itemColumns.map((itemColumn, itemColumnIndex) => ({
-                label: csvHasColumnsOnFirstRow
-                    ? `${itemColumn.displayName} (${$l("Column {0}", (itemColumnIndex + 1).toString())})`
-                    : $l("Column {0}", (itemColumnIndex + 1).toString()),
-                value: itemColumnIndex,
-            })),
-        ];
+    private _columnOptions() {
+        return this._itemColumns.map(({ displayName }, value) => {
+            const column = $l("Column {0}", String(value + 1));
+            const name = this._csvHasColumnsOnFirstRowButton?.active && displayName;
+            return {
+                value,
+                label: name ? `${name} (${column})` : column,
+                content: optionRow("list", name || column, undefined, name ? column : undefined),
+            };
+        });
     }
 
     private _handleNameColumnChange() {
@@ -256,9 +242,11 @@ export class ImportDialog extends Dialog<File, void> {
 
     private _handleTagsColumnChange() {
         const currentTagsColumnIndex = this._itemColumns.findIndex((itemColumn) => itemColumn.type === "tags");
-        const tagsColumnIndex = this._tagsColumnSelect?.value || 0;
+        const tagsColumnIndex = this._tagsColumnSelect.value ?? -1;
 
-        this._itemColumns[tagsColumnIndex].type = "tags";
+        if (tagsColumnIndex !== -1) {
+            this._itemColumns[tagsColumnIndex].type = "tags";
+        }
 
         if (currentTagsColumnIndex !== -1) {
             this._itemColumns[currentTagsColumnIndex].type = FieldType.Text;
@@ -379,6 +367,9 @@ export class ImportDialog extends Dialog<File, void> {
         const vault = this._vaultSelect.value!;
         app.addItems(this._items, vault);
         this.done();
-        alert($l("Successfully imported {0} items.", this._items.length.toString()), { type: "success" });
+        alert($l("Successfully imported {0} items.", this._items.length.toString()), {
+            title: $l("Import Complete"),
+            type: "success",
+        });
     }
 }

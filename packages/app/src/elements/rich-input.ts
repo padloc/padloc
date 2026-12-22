@@ -1,3 +1,4 @@
+import { optionRow } from "./select-options";
 import { css, customElement, html, LitElement, property, query } from "lit-element";
 import { Editor } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
@@ -112,6 +113,14 @@ export class RichInput extends LitElement {
                 overflow-y: auto;
             }
 
+            .container::before {
+                content: attr(data-placeholder);
+                float: left;
+                height: 0;
+                pointer-events: none;
+                opacity: 0.5;
+            }
+
             ${customScrollbar(".container")}
 
             pl-textarea {
@@ -145,25 +154,25 @@ export class RichInput extends LitElement {
                         <pl-popover hide-on-click>
                             <pl-list>
                                 <div
-                                    class="small double-padded centering horizontal layout list-item hover click"
+                                    class="small popover-padded centering horizontal layout list-item hover click"
                                     @click=${() => this._editor.chain().focus().setHeading({ level: 1 }).run()}
                                 >
                                     <pl-icon icon="heading-1"></pl-icon>
                                 </div>
                                 <div
-                                    class="small double-padded centering horizontal layout list-item hover click"
+                                    class="small popover-padded centering horizontal layout list-item hover click"
                                     @click=${() => this._editor.chain().focus().setHeading({ level: 2 }).run()}
                                 >
                                     <pl-icon icon="heading-2"></pl-icon>
                                 </div>
                                 <div
-                                    class="small double-padded centering horizontal layout list-item hover click"
+                                    class="small popover-padded centering horizontal layout list-item hover click"
                                     @click=${() => this._editor.chain().focus().setHeading({ level: 3 }).run()}
                                 >
                                     <pl-icon icon="heading-3"></pl-icon>
                                 </div>
                                 <div
-                                    class="small double-padded centering horizontal layout list-item hover click"
+                                    class="small popover-padded centering horizontal layout list-item hover click"
                                     @click=${() => this._editor.chain().focus().setParagraph().run()}
                                 >
                                     <pl-icon icon="text"></pl-icon>
@@ -251,17 +260,19 @@ export class RichInput extends LitElement {
                     <div class="half-spacing left-padded horizontal layout border-left">
                         <pl-select
                             class="slim"
-                            .value=${this.mode as any}
                             .options=${[
                                 {
                                     label: "WYSIWYG",
+                                    content: optionRow("edit", "WYSIWYG"),
                                     value: "wysiwyg",
                                 },
                                 {
                                     label: "Markdown",
+                                    content: optionRow("markdown", "Markdown"),
                                     value: "markdown",
                                 },
                             ]}
+                            .value=${this.mode}
                             hidden
                         ></pl-select>
 
@@ -285,11 +296,17 @@ export class RichInput extends LitElement {
                 </div>
                 <div
                     class="double-padded container scroller stretch"
+                    data-placeholder=${this._editor.isEmpty ? $l("Enter note") : ""}
                     @click=${(e: Event) => e.stopPropagation()}
                     ?hidden=${this.mode !== "wysiwyg"}
                 ></div>
                 <div class="scrolling stretch">
-                    <pl-textarea autosize ?hidden=${this.mode !== "markdown"} class="fill-vertically"></pl-textarea>
+                    <pl-textarea
+                        .placeholder=${$l("Enter note")}
+                        autosize
+                        ?hidden=${this.mode !== "markdown"}
+                        class="fill-vertically"
+                    ></pl-textarea>
                 </div>
             </div>
         `;

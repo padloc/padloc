@@ -1,5 +1,50 @@
 import { css, unsafeCSS, CSSResult } from "lit";
 
+// Blur a separate layer so fixed descendants (such as popovers) stay viewport-relative.
+export const glassLayer = () => css`
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: var(--glass, var(--color-background));
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+`;
+
+export const overlay = (selector: ":host" | ".inner" | ".popover-menu" | "select::picker(select)") => css`
+    ${unsafeCSS(selector)} {
+        background: var(--color-background);
+        border: 1px solid var(--border-color);
+    }
+`;
+
+export const frostedOverlay = (selector: ".inner") => css`
+    ${overlay(selector)}
+
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+        ${unsafeCSS(selector)} {
+            background: var(--overlay-background, var(--color-background));
+            -webkit-backdrop-filter: blur(7px) saturate(150%);
+            backdrop-filter: blur(7px) saturate(150%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+    }
+`;
+
+export const inputLabel = css`
+    display: block;
+    align-self: flex-start;
+    padding-inline: 0.5em;
+    margin-bottom: 0.45em;
+    color: var(--input-label-color, var(--color-highlight));
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    line-height: 1.3;
+    text-align: start;
+`;
+
 export const fontWeightWithIcon = (weight: number | CSSResult) => css`
     font-weight: ${weight};
     --icon-stroke-width: clamp(1.25px, calc(${weight} * 0.005px - 0.25px), 2.25px);

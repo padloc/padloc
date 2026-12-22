@@ -8,7 +8,7 @@ import { shared } from "../styles";
 import { Button } from "./button";
 import "./list";
 import "./icon";
-import "./org-nav";
+
 import { customElement, property, query } from "lit/decorators.js";
 import { html, LitElement } from "lit";
 import "./drawer";
@@ -23,6 +23,8 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
     @property()
     orgId: string = "";
+
+    @property() backPath: string;
 
     @query("#rotateKeysButton")
     private _rotateKeysButton: Button;
@@ -73,6 +75,7 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             title: $l("Rename Organization"),
             confirmLabel: $l("Save"),
             label: $l("Company Name"),
+            placeholder: $l("Enter company name"),
             value: this._org!.name,
             validate: async (name) => {
                 if (!name) {
@@ -96,7 +99,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                 "Do you want to rotate this organization's cryptographic keys? All organization " +
                     "memberships will have to be reconfirmed but no data will be lost."
             ),
-            $l("Confirm")
+            $l("Confirm"),
+            $l("Cancel"),
+            { title: $l("Rotate Organization Keys"), icon: "key" }
         );
 
         if (!confirmed) {
@@ -113,11 +118,14 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                     "The organization's cryptographic keys have been rotated successfully and " +
                         "membership confirmation requests for all members have been sent out."
                 ),
-                { type: "success" }
+                { title: $l("Organization Keys Rotated"), type: "success" }
             );
         } catch (e) {
             this._rotateKeysButton.fail();
-            alert(e.message || $l("Something went wrong. Please try again later!"), { type: "warning" });
+            alert(e.message || $l("Something went wrong. Please try again later!"), {
+                title: $l("Key Rotation Failed"),
+                type: "warning",
+            });
         }
     }
 
@@ -131,7 +139,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             $l(
                 "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members."
             ),
-            $l("Confirm")
+            $l("Confirm"),
+            $l("Cancel"),
+            { title: $l("Enable Directory Sync"), icon: "refresh" }
         );
 
         if (!confirmed) {
@@ -153,7 +163,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             $l(
                 "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned."
             ),
-            $l("Confirm")
+            $l("Confirm"),
+            $l("Cancel"),
+            { title: $l("Disable Directory Sync"), icon: "refresh" }
         );
 
         if (!confirmed) {
@@ -182,9 +194,13 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
         return html`
             <div class="fullbleed vertical layout background">
                 <header class="padded center-aligning horizontal layout">
-                    <pl-org-nav></pl-org-nav>
-
-                    <div class="stretch"></div>
+                    <pl-button class="transparent back-button" @click=${() => this.go(this.backPath)}>
+                        <pl-icon icon="backward"></pl-icon>
+                    </pl-button>
+                    <div class="header-title half-margined stretch horizontal spacing center-aligning layout">
+                        <pl-icon icon="settings"></pl-icon>
+                        <div class="ellipsis">${$l("Settings")}</div>
+                    </div>
                 </header>
 
                 <pl-scroller class="stretch">
@@ -192,32 +208,24 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                         <div class="vertical spacing layout fill-horizontally max-width-30em">
                             ${this._renderDirectorySettings()}
 
-                            <section class="margined box">
-                                <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Security")}</h2>
+                            <section class="vertically-margined">
+                                <h2 class="padded uppercase semibold section-title">${$l("Security")}</h2>
 
-                                <div>
-                                    <div class="half-padded list-item">
-                                        <pl-button id="rotateKeysButton" @click=${this._rotateKeys}>
-                                            ${$l("Rotate Cryptographic Keys")}
-                                        </pl-button>
-                                    </div>
-                                </div>
+                                <pl-button id="rotateKeysButton" @click=${this._rotateKeys}>
+                                    ${$l("Rotate Cryptographic Keys")}
+                                </pl-button>
                             </section>
 
-                            <section class="margined box">
-                                <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("More")}</h2>
+                            <section class="vertically-margined">
+                                <h2 class="padded uppercase semibold section-title">${$l("More")}</h2>
 
-                                <div>
-                                    <div class="half-padded list-item">
-                                        <pl-button @click=${this._changeName}>
-                                            ${$l("Change Organization Name")}
-                                        </pl-button>
-                                    </div>
-                                    <div class="half-padded list-item">
-                                        <pl-button class="negative" @click=${this._deleteOrg}>
-                                            ${$l("Delete Organization")}
-                                        </pl-button>
-                                    </div>
+                                <div class="vertical spacing layout">
+                                    <pl-button @click=${this._changeName}>
+                                        ${$l("Change Organization Name")}
+                                    </pl-button>
+                                    <pl-button class="negative" @click=${this._deleteOrg}>
+                                        ${$l("Delete Organization")}
+                                    </pl-button>
                                 </div>
                             </section>
                         </div>
@@ -242,45 +250,45 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
         return html`
             <div class="vertical spacing layout fill-horizontally">
-                <section class="margined box">
-                    <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Directory Sync")}</h2>
-
-                    <div>
+                <section class="vertically-margined">
+                    <h2 class="padded uppercase semibold section-title">${$l("Directory Sync")}</h2>
+                    <div class="vertical spacing layout">
                         <pl-toggle-button
-                            class="transparent"
                             .active=${live(syncEnabled)}
                             .label=${$l("Enable Directory Sync")}
                             reverse
                             @change=${this._toggleDirectorySync}
                         >
                         </pl-toggle-button>
+
+                        <pl-drawer .collapsed=${!syncEnabled}>
+                            <div class="box">
+                                <div
+                                    class="padded click hover"
+                                    @click=${() => setClipboard(scimUrl, $l("SCIM Tenant Url"))}
+                                >
+                                    <div class="half-padded">
+                                        <div class="tiny blue highlighted">${$l("Tenant URL")}</div>
+                                        <div class="small">
+                                            <code>${scimUrl}</code>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="padded border-top click hover"
+                                    @click=${() => setClipboard(scimSecretToken, $l("SCIM Secret Token"))}
+                                >
+                                    <div class="half-padded">
+                                        <div class="tiny blue highlighted">${$l("Secret Token")}</div>
+                                        <div class="small">
+                                            <code>${scimSecretToken}</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </pl-drawer>
                     </div>
-
-                    <pl-drawer .collapsed=${!syncEnabled}>
-                        <div
-                            class="padded border-top click hover"
-                            @click=${() => setClipboard(scimUrl, $l("SCIM Tenant Url"))}
-                        >
-                            <div class="half-padded">
-                                <div class="tiny blue highlighted">${$l("Tenant URL")}</div>
-                                <div class="small">
-                                    <code>${scimUrl}</code>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div
-                            class="padded border-top click hover"
-                            @click=${() => setClipboard(scimSecretToken, $l("SCIM Secret Token"))}
-                        >
-                            <div class="half-padded">
-                                <div class="tiny blue highlighted">${$l("Secret Token")}</div>
-                                <div class="small">
-                                    <code>${scimSecretToken}</code>
-                                </div>
-                            </div>
-                        </div>
-                    </pl-drawer>
                 </section>
             </div>
         `;

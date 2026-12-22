@@ -1,9 +1,8 @@
 import { guard } from "lit/directives/guard.js";
-import { mixins } from "../styles";
 import { Scroller } from "./scroller";
 import { List } from "./list";
 import { customElement, property, query, queryAll } from "lit/decorators.js";
-import { css, html, LitElement, TemplateResult, render } from "lit";
+import { css, html, TemplateResult, render } from "lit";
 import { wait } from "@padloc/core/src/util";
 
 @customElement("pl-virtual-list")
@@ -229,45 +228,6 @@ export class VirtualList<T> extends List {
                     })}
                 </div>
             </pl-scroller>
-        `;
-    }
-}
-
-@customElement("virtual-list-test")
-export class VirtualListTest extends LitElement {
-    data: { i: number }[] = [];
-
-    constructor() {
-        super();
-        for (let i = 0; i < 10000; i++) {
-            this.data.push({ i });
-        }
-    }
-
-    static styles = [
-        css`
-            pl-virtual-list {
-                ${mixins.fullbleed()};
-                overflow-y: auto;
-            }
-
-            .item {
-                border: solid 1px;
-                margin: 5px;
-                text-align: center;
-                line-height: 90px;
-            }
-        `,
-    ];
-
-    render() {
-        return html`
-            <pl-virtual-list
-                .data=${this.data}
-                .minItemWidth=${200}
-                .itemHeight=${100}
-                .renderItem=${((item: { i: number }) => html` <div class="item">${item.i}</div> `) as any}
-            ></pl-virtual-list>
         `;
     }
 }

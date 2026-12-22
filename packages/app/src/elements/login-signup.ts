@@ -204,13 +204,20 @@ export class LoginOrSignup extends StartForm {
             }
         } catch (e: any) {
             if (e.code === ErrorCode.NOT_FOUND) {
-                await alert(e.message, { title: $l("Authentication Failed"), options: [$l("Cancel")] });
+                await alert(e.message, {
+                    type: "warning",
+                    title: $l("Authentication Failed"),
+                    options: [$l("Cancel")],
+                    cancelIndex: 0,
+                });
                 return null;
             }
 
             const choice = await alert(e.message, {
+                type: "warning",
                 title: $l("Authentication Failed"),
                 options: [$l("Try Again"), $l("Try Another Method"), $l("Cancel")],
+                cancelIndex: 2,
             });
             switch (choice) {
                 case 0:
@@ -237,7 +244,7 @@ export class LoginOrSignup extends StartForm {
         this._emailInput.blur();
 
         if (this._emailInput.invalid) {
-            alert($l("Please enter a valid email address!"));
+            alert($l("Please enter a valid email address!"), { type: "warning", title: $l("Invalid Email Address") });
             this.rumble();
             this._emailInput.focus();
             return;
@@ -285,9 +292,7 @@ export class LoginOrSignup extends StartForm {
             $l("An account with this email address does not exist!"),
             $l("Sign Up"),
             $l("Cancel"),
-            {
-                icon: "info",
-            }
+            { title: $l("Account Not Found"), icon: "info" }
         );
         if (signup) {
             router.go("start", { email });
@@ -310,7 +315,10 @@ export class LoginOrSignup extends StartForm {
         let password = this._loginPasswordInput.value;
 
         if (this._emailInput.invalid) {
-            await alert($l("Please enter a valid email address!"));
+            await alert($l("Please enter a valid email address!"), {
+                type: "warning",
+                title: $l("Invalid Email Address"),
+            });
             this.go("start");
             return;
         }
@@ -368,7 +376,8 @@ export class LoginOrSignup extends StartForm {
                         const recover = await confirm(
                             $l("Can't remember your master password?"),
                             $l("Recover Account"),
-                            $l("Try Again")
+                            $l("Try Again"),
+                            { title: $l("Recover Account"), icon: "key" }
                         );
                         if (recover) {
                             router.go("recover", { email });
@@ -414,7 +423,7 @@ export class LoginOrSignup extends StartForm {
                     await this.app.logout();
 
                     router.go("start", { email });
-                    alert(e.message, { type: "warning" });
+                    alert(e.message, { title: $l("Login Failed"), type: "warning" });
                     throw e;
             }
         }
@@ -454,7 +463,12 @@ export class LoginOrSignup extends StartForm {
             case 2:
                 newPwd = await prompt(
                     $l("We recommend using a randomly generated password that is both strong and easy to remember."),
-                    { title: $l("Choose Own Master Password"), label: $l("Enter Master Password"), type: "password" }
+                    {
+                        title: $l("Choose Own Master Password"),
+                        label: $l("Master password"),
+                        placeholder: $l("Enter master password"),
+                        type: "password",
+                    }
                 );
                 break;
         }
@@ -473,7 +487,7 @@ export class LoginOrSignup extends StartForm {
                     {
                         type: "warning",
                         title: $l("WARNING: Weak Password"),
-                        icon: null,
+                        icon: "warning",
                         preventDismiss: true,
                     }
                 );
@@ -523,7 +537,10 @@ export class LoginOrSignup extends StartForm {
                     this._accountExists();
                     return;
                 default:
-                    alert(e.message || $l("Server error."), { type: "warning" });
+                    alert(e.message || $l("Server error."), {
+                        title: $l("Sign-Up Failed"),
+                        type: "warning",
+                    });
                     throw e;
             }
         }
@@ -571,6 +588,7 @@ export class LoginOrSignup extends StartForm {
                 title: "Account Migration",
                 icon: "user",
                 options: [$l("Migrate"), $l("Learn More"), $l("Cancel")],
+                cancelIndex: 2,
             }
         );
 
@@ -634,6 +652,7 @@ export class LoginOrSignup extends StartForm {
             return true;
         } else {
             alert($l("Unfortunately we could not complete migration of your data."), {
+                title: $l("Migration Failed"),
                 type: "warning",
             });
             this._submitEmailButton.stop();
@@ -646,7 +665,7 @@ export class LoginOrSignup extends StartForm {
         css`
             pl-input:not([focused]) + .hint,
             pl-password-input:not([focused]) + .hint {
-                opacity: 0.5;
+                opacity: 0.8;
                 text-shadow: none;
             }
 
@@ -694,7 +713,7 @@ export class LoginOrSignup extends StartForm {
         return html`
             <div class="fullbleed scrolling">
                 <div class="fill centering double-padded vertical layout">
-                    <pl-logo class="animated"></pl-logo>
+                    <pl-logo draw></pl-logo>
 
                     ${this.asAdmin
                         ? html`
@@ -752,6 +771,7 @@ export class LoginOrSignup extends StartForm {
                             <div class="vertical layout" style="flex-direction: column-reverse">
                                 <pl-input
                                     id="emailInput"
+                                    .placeholder=${$l("Enter email address")}
                                     type="email"
                                     required
                                     select-on-focus
@@ -761,18 +781,22 @@ export class LoginOrSignup extends StartForm {
                                     ?disabled=${this._page !== "start"}
                                     @input=${() => this.requestUpdate()}
                                 >
+                                    ${this._labelIcon("mail")}
                                 </pl-input>
 
-                                <div class="hint">${$l("Welcome! Please enter your email address to continue.")}</div>
+                                <div class="hint bottom-margined">
+                                    ${$l("Welcome! Please enter your email address to continue.")}
+                                </div>
                             </div>
                         </pl-drawer>
 
                         <pl-drawer .collapsed=${this._page !== "start"} class="springy">
                             <div class="spacer"></div>
 
-                            <div class="horizontal spacing evenly stretching layout">
+                            <div class="top-padded horizontal spacing evenly stretching layout">
                                 <pl-button
                                     id="submitEmailButton"
+                                    class="primary"
                                     @click=${() => this._submitEmail()}
                                     ?disabled=${!this._emailInput?.value}
                                 >
@@ -798,7 +822,8 @@ export class LoginOrSignup extends StartForm {
                             <pl-input
                                 id="nameInput"
                                 maxlength=${ACCOUNT_NAME_MAX_LENGTH}
-                                .label=${$l("Your Name (Optional)")}
+                                .label=${$l("Display name")}
+                                .placeholder=${$l("Enter display name")}
                                 @enter=${() => this._tosCheckbox?.focus()}
                                 ?disabled=${this._page !== "signup" || this._step !== "consent"}
                                 @input=${() => {
@@ -807,6 +832,7 @@ export class LoginOrSignup extends StartForm {
                                     this._masterPasswordDrawer.updateInnerSize();
                                 }}
                             >
+                                ${this._labelIcon("user")}
                             </pl-input>
 
                             <div class="spacer"></div>
@@ -821,7 +847,7 @@ export class LoginOrSignup extends StartForm {
 
                             <div class="spacer"></div>
 
-                            <div class="horizontal center-aligning stretching spacing layout">
+                            <div class="top-padded horizontal center-aligning stretching spacing layout">
                                 <pl-button class="tiny transparent" @click=${() => this.go("start")}>
                                     <pl-icon icon="backward" class="right-margined"></pl-icon>
                                     <div>${$l("Change Email")}</div>
@@ -841,10 +867,12 @@ export class LoginOrSignup extends StartForm {
                                 required
                                 select-on-focus
                                 .label=${$l("Master Password")}
+                                .placeholder=${$l("Enter master password")}
                                 class="bottom-margined"
                                 @enter=${() => this._login()}
                                 @input=${() => this.requestUpdate()}
                             >
+                                ${this._labelIcon("lock")}
                             </pl-password-input>
 
                             ${this._loginError
@@ -855,7 +883,7 @@ export class LoginOrSignup extends StartForm {
                                   `
                                 : ""}
 
-                            <div class="horizontal spacing evenly stretching layout">
+                            <div class="top-padded horizontal spacing evenly stretching layout">
                                 <pl-button
                                     id="loginButton"
                                     @click=${() => this._login()}
@@ -878,9 +906,13 @@ export class LoginOrSignup extends StartForm {
 
                             <div class="text-centering section-header">
                                 <div>
-                                    <div class="small subtle">
-                                        ${this._nameInput?.value ? `${this._nameInput.value}, ` : ""}
-                                        ${$l("Say hello to your")}
+                                    <div class="small">
+                                        ${this._nameInput?.value
+                                            ? html`<span class="bold" style="color: var(--accent)"
+                                                      >${this._nameInput.value}</span
+                                                  ><span class="subtle">,</span>`
+                                            : ""}
+                                        <span class="subtle">${$l("Say hello to your")}</span>
                                     </div>
                                     <div class="large bold">${$l("Master Password")}</div>
                                     <pl-icon class="tiny subtle" icon="arrow-down"></pl-icon>
@@ -949,10 +981,12 @@ export class LoginOrSignup extends StartForm {
                                 id="repeatPasswordInput"
                                 required
                                 .label=${$l("Repeat Master Password")}
+                                .placeholder=${$l("Repeat Master Password")}
                                 class="repeat-master-password"
                                 @enter=${() => this._confirmPassword()}
                                 @focus=${() => this._revealPassphrase()}
                             >
+                                ${this._labelIcon("lock")}
                             </pl-password-input>
 
                             <div class="hint margined padded">

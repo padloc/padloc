@@ -9,7 +9,7 @@ import "./icon";
 import { Button } from "./button";
 import { Input } from "./input";
 import { customElement, property, query, state } from "lit/decorators.js";
-import { css, html } from "lit";
+import { html } from "lit";
 
 @customElement("pl-upload-dialog")
 export class UploadDialog extends Dialog<{ file: File; item: VaultItemID }, Attachment> {
@@ -92,52 +92,47 @@ export class UploadDialog extends Dialog<{ file: File; item: VaultItemID }, Atta
         }
     }
 
-    static styles = [
-        ...Dialog.styles,
-        css`
-            .inner {
-                padding: 0.5em;
-            }
-        `,
-    ];
-
     renderContent() {
         if (!this.file) {
             return html``;
         }
 
         return html`
-            <div class="padded spaced horizontal layout">
-                <pl-icon class="big" .icon=${fileIcon(this.file.type)}></pl-icon>
+            ${this.renderHeader($l("Upload Attachment"), fileIcon(this.file.type))}
+            <div class="dialog-body">
+                <div class="padded dialog-fields vertical layout">
+                    <pl-input
+                        id="nameInput"
+                        .label=${$l("Attachment Name")}
+                        .placeholder=${$l("Enter attachment name")}
+                        .value=${this.file.name}
+                    ></pl-input>
 
-                <div class="spacer"></div>
-
-                <div class="stretch spacing vertical layout">
-                    <h1 class="big">${$l("Upload Attachment")}</h1>
-
-                    <pl-input id="nameInput" .label=${$l("Attachment Name")} .value=${this.file.name}></pl-input>
-
-                    <div>
-                        ${this._progress
-                            ? $l(
-                                  "uploading... {0}/{1}",
-                                  fileSize(this._progress.loaded),
-                                  fileSize(this._progress.total)
-                              )
-                            : (this.file.type || $l("Unkown File Type")) + " - " + fileSize(this.file.size)}
+                    <div class="small subtle horizontally-half-padded horizontal center-aligning half-spacing layout">
+                        <pl-icon .icon=${fileIcon(this.file.type)}></pl-icon>
+                        <span
+                            >${this._progress
+                                ? $l(
+                                      "uploading... {0}/{1}",
+                                      fileSize(this._progress.loaded),
+                                      fileSize(this._progress.total)
+                                  )
+                                : (this.file.type || $l("Unknown File Type")) + " · " + fileSize(this.file.size)}</span
+                        >
                     </div>
 
                     <div class="negative" ?hidden=${!this._error}>${this._error}</div>
                 </div>
             </div>
-
-            <div class="horizontal spacing evenly stretching center-aligning layout">
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
                 <pl-button id="uploadButton" class="primary" @click=${this.upload}>
                     ${this._error ? $l("Retry Upload") : $l("Upload")}
                 </pl-button>
 
-                <pl-button @click=${() => this.done()} ?disabled=${!!this._progress}> ${$l("Cancel")} </pl-button>
-            </div>
+                <pl-button class="transparent" @click=${() => this.done()} ?disabled=${!!this._progress}>
+                    ${$l("Cancel")}
+                </pl-button>
+            </footer>
         `;
     }
 }

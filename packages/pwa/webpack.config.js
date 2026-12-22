@@ -1,5 +1,5 @@
 const { resolve, join } = require("path");
-const { readFileSync, writeFileSync } = require("fs");
+const { existsSync, readFileSync, writeFileSync } = require("fs");
 const { EnvironmentPlugin } = require("webpack");
 const { InjectManifest } = require("workbox-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
@@ -48,7 +48,7 @@ const htmlMetaTags = disableCsp
           },
       };
 
-module.exports = {
+const config = {
     entry: resolve(__dirname, "src/index.ts"),
     output: {
         path: out,
@@ -76,7 +76,7 @@ module.exports = {
                 use: ["style-loader", "css-loader"],
             },
             {
-                test: /\.(woff|woff2|eot|ttf|otf|svg)$/,
+                test: /\.(woff|woff2|eot|ttf|otf|webp|svg)$/,
                 use: ["file-loader"],
             },
             {
@@ -99,7 +99,6 @@ module.exports = {
             PL_SUPPORT_EMAIL: "support@padloc.app",
             PL_VERSION: version,
             PL_VENDOR_VERSION: version,
-            PL_DISABLE_SW: false,
             PL_CLIENT_SUPPORTED_AUTH_TYPES: "email",
             PL_TERMS_OF_SERVICE: terms_of_service,
         }),
@@ -163,11 +162,6 @@ module.exports = {
                 },
             ],
         }),
-        new InjectManifest({
-            swSrc: resolve(__dirname, "../app/src/sw.ts"),
-            swDest: "sw.js",
-            exclude: [/favicon\.png$/, /\.map$/],
-        }),
         {
             apply(compiler) {
                 compiler.hooks.emit.tapPromise("Generate Favicon", async (compilation) => {
@@ -178,10 +172,14 @@ module.exports = {
                         })
                         .toBuffer();
 
-                    compilation.assets["favicon.png"] = {
-                        source: () => icon,
-                        size: () => Buffer.byteLength(icon),
-                    };
+                    const darkPath = join(assetsDir, "favicon-dark.png");
+                    const darkIcon = existsSync(darkPath) ? readFileSync(darkPath) : icon;
+                    for (const [file, image] of Object.entries({ "favicon.png": icon, "favicon-dark.png": darkIcon })) {
+                        compilation.assets[file] = {
+                            source: () => image,
+                            size: () => image.length,
+                        };
+                    }
 
                     return true;
                 });
@@ -204,6 +202,7 @@ module.exports = {
                         ["map", "script-src"],
                         ["woff2", "font-src"],
                         ["svg", "img-src"],
+                        ["webp", "img-src"],
                         ["png", "img-src"],
                         ["json", "manifest-src"],
                     ]);
@@ -270,8 +269,35 @@ module.exports = {
         historyApiFallback: true,
         host: "0.0.0.0",
         port: process.env.PL_PWA_PORT || 8080,
-        // hot: false,
-        // liveReload: false,
+        // Retire old preview workers so cached bundles cannot trigger a hot-reload loop.
+        setupMiddlewares(middlewares, server) {
+            server.app.get("/sw.js", (_request, response) => {
+                response.type("js").set("Cache-Control", "no-store").send(`
+                    self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
+                    self.addEventListener("activate", event => event.waitUntil(
+                        self.clients.claim().then(() => self.registration.unregister())
+                    ));
+                `);
+            });
+            return middlewares;
+        },
         client: { overlay: false },
     },
 };
+
+module.exports = ({ WEBPACK_SERVE = false } = {}) => ({
+    ...config,
+    plugins: [
+        ...config.plugins,
+        new EnvironmentPlugin({ PL_DISABLE_SW: WEBPACK_SERVE }),
+        ...(WEBPACK_SERVE
+            ? []
+            : [
+                  new InjectManifest({
+                      swSrc: resolve(__dirname, "../app/src/sw.ts"),
+                      swDest: "sw.js",
+                      exclude: [/favicon(-dark)?\.png$/, /\.map$/],
+                  }),
+              ]),
+    ],
+});

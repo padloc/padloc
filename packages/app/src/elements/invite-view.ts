@@ -1,3 +1,4 @@
+import { stringToBase64 } from "@padloc/core/src/encoding";
 import { until } from "lit/directives/until.js";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { formatDateFromNow } from "../lib/util";
@@ -96,7 +97,7 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
             this.go(`orgs/${this.orgId}/invites`);
         } catch (e) {
             this._deleteButton && this._deleteButton.fail();
-            alert(e.message, { type: "warning" });
+            alert(e.message, { title: $l("Couldn’t Delete Invite"), type: "warning" });
         }
     }
 
@@ -112,7 +113,7 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
             this.go(`orgs/${this.orgId}/invites/${newInvite.id}`, undefined, true);
         } catch (e) {
             this._resendButton?.fail();
-            alert(e.message, { type: "warning" });
+            alert(e.message, { title: $l("Couldn’t Resend Invite"), type: "warning" });
         }
     }
 
@@ -132,10 +133,10 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
                 title: "Member Added",
                 type: "success",
             });
-            this.go(`orgs/${this.orgId}/members/${member.id}`);
+            this.go(`orgs/${this.orgId}/members/${stringToBase64(member.email)}`);
         } catch (e) {
             this._confirmButton && this._confirmButton.fail();
-            alert(e.message, { type: "warning" });
+            alert(e.message, { title: $l("Couldn’t Confirm Invite"), type: "warning" });
             throw e;
         }
     }
@@ -156,10 +157,10 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
         const status = expired
             ? { icon: "time", class: "warning", text: $l("This invite has expired") }
             : accepted
-            ? { icon: "check", class: "", text: $l("Accepted") }
+            ? { icon: "check", class: "highlight", text: $l("Accepted") }
             : {
                   icon: "time",
-                  class: "",
+                  class: "highlight",
                   text: until(
                       (async () => {
                           return $l("expires {0}", await formatDateFromNow(expires));
@@ -170,23 +171,18 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
         return html`
             <div class="fullbleed vertical layout">
                 <header class="padded horizontal center-aligning layout">
-                    <pl-button
-                        class="transparent slim back-button"
-                        @click=${() => this.go(`orgs/${this.orgId}/invites`)}
-                    >
+                    <pl-button class="transparent back-button" @click=${() => this.go(`orgs/${this.orgId}/invites`)}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 
-                    <div class="stretch large padded">${$l("Invite")}</div>
-
-                    <div class="small tag ${status.class}">
-                        <pl-icon icon="${status.icon}" class="inline"></pl-icon>
-                        ${status.text}
+                    <div class="padded stretch collapse horizontal layout spacing">
+                        <pl-icon class="header-title" icon="mail"></pl-icon>
+                        <div class="header-title ellipsis">${$l("Invite")}</div>
                     </div>
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="double-margined padded box">
+                    <div class="double-margined padded">
                         <div class="margined text-centering">
                             ${$l(
                                 purpose === "confirm_membership"
@@ -235,6 +231,11 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
 
                                 <div>${$l("Delete")}</div>
                             </pl-button>
+                        </div>
+
+                        <div class="small bold top-margined text-centering ${status.class}">
+                            <pl-icon icon=${status.icon} class="inline"></pl-icon>
+                            ${status.text}
                         </div>
                     </div>
                 </pl-scroller>

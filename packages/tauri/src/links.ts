@@ -16,6 +16,7 @@ export function launchExternalLink(value: string): void {
         const { alert } = await import("@padloc/app/src/lib/dialog");
         const { translate } = await import("@padloc/locale/src/translate");
         await alert(translate("Unable to open this link. Please check the address and try again."), {
+            title: translate("Couldn’t Open Link"),
             type: "warning",
         });
     });

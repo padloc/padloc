@@ -26,8 +26,8 @@ export class ToggleButton extends LitElement {
                 pointer-events: none;
             }
 
-            :host(.transparent) pl-button {
-                --button-ghost-border-color: transparent;
+            :host {
+                display: block;
             }
         `,
     ];

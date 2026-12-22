@@ -1,6 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { shared } from "../styles";
+import { shared, mixins } from "../styles";
 
 type PopoverAlignment =
     | "bottom"
@@ -194,9 +194,6 @@ export class Popover extends LitElement {
             width: anchorWidth,
         } = this._anchorElement.getBoundingClientRect();
         const { width: ownWidth, height: ownHeight } = this.getBoundingClientRect();
-        // --arrow-offset + --arrow-width / 2
-        const offset = 18;
-
         switch (alignment) {
             case "bottom":
                 pos.top = anchorTop + anchorHeight;
@@ -204,11 +201,11 @@ export class Popover extends LitElement {
                 break;
             case "bottom-left":
                 pos.top = anchorTop + anchorHeight;
-                pos.left = anchorLeft + anchorWidth / 2 - ownWidth + offset;
+                pos.left = anchorLeft + anchorWidth - ownWidth;
                 break;
             case "bottom-right":
                 pos.top = anchorTop + anchorHeight;
-                pos.left = anchorLeft + anchorWidth / 2 - offset;
+                pos.left = anchorLeft;
                 break;
             case "right":
                 pos.left = anchorLeft + anchorWidth;
@@ -216,11 +213,11 @@ export class Popover extends LitElement {
                 break;
             case "right-top":
                 pos.left = anchorLeft + anchorWidth;
-                pos.top = anchorTop + anchorHeight / 2 - ownHeight + offset;
+                pos.top = anchorTop + anchorHeight - ownHeight;
                 break;
             case "right-bottom":
                 pos.left = anchorLeft + anchorWidth;
-                pos.top = anchorTop + anchorHeight / 2 - offset;
+                pos.top = anchorTop;
                 break;
             case "top":
                 pos.top = anchorTop - ownHeight;
@@ -228,11 +225,11 @@ export class Popover extends LitElement {
                 break;
             case "top-left":
                 pos.top = anchorTop - ownHeight;
-                pos.left = anchorLeft + anchorWidth / 2 - ownWidth + offset;
+                pos.left = anchorLeft + anchorWidth - ownWidth;
                 break;
             case "top-right":
                 pos.top = anchorTop - ownHeight;
-                pos.left = anchorLeft + anchorWidth / 2 - offset;
+                pos.left = anchorLeft;
                 break;
             case "left":
                 pos.left = anchorLeft - ownWidth;
@@ -240,11 +237,11 @@ export class Popover extends LitElement {
                 break;
             case "left-top":
                 pos.left = anchorLeft - ownWidth;
-                pos.top = anchorTop + anchorHeight / 2 - ownHeight + offset;
+                pos.top = anchorTop + anchorHeight - ownHeight;
                 break;
             case "left-bottom":
                 pos.left = anchorLeft - ownWidth;
-                pos.top = anchorTop + anchorHeight / 2 - offset;
+                pos.top = anchorTop;
                 break;
         }
 
@@ -318,111 +315,10 @@ export class Popover extends LitElement {
                 z-index: 10;
                 transition: transform 0.3s, opacity 0.3s;
 
-                background: var(--color-background-dark);
-                border-radius: 0.5em;
-                box-shadow: rgba(0, 0, 0, 0.1) 0 0.3em 1em -0.2em, var(--border-color) 0 0 0 1px;
-
-                --arrow-offset: 12px;
-                --arrow-size: 12px;
+                border-radius: var(--border-radius);
             }
 
-            .arrow {
-                position: absolute;
-                margin: auto;
-                width: var(--arrow-size);
-                height: var(--arrow-size);
-                background: inherit;
-                transform: rotate(45deg);
-                z-index: -1;
-            }
-
-            :host(.bottom) .arrow {
-                box-shadow: var(--border-color) -1px -1px 0 0;
-                left: 0;
-                right: 0;
-                top: calc(-0.5 * var(--arrow-size));
-                border-top-left-radius: 2px;
-            }
-
-            :host(.bottom-left) .arrow {
-                box-shadow: var(--border-color) -1px -1px 0 0;
-                right: var(--arrow-offset);
-                top: calc(-0.5 * var(--arrow-size));
-                border-top-left-radius: 2px;
-            }
-
-            :host(.bottom-right) .arrow {
-                box-shadow: var(--border-color) -1px -1px 0 0;
-                left: var(--arrow-offset);
-                top: calc(-0.5 * var(--arrow-size));
-                border-top-left-radius: 2px;
-            }
-
-            :host(.right) .arrow {
-                box-shadow: var(--border-color) -1px 1px 0 0;
-                top: 0;
-                bottom: 0;
-                left: calc(-0.5 * var(--arrow-size));
-                border-bottom-left-radius: 2px;
-            }
-
-            :host(.right-top) .arrow {
-                box-shadow: var(--border-color) -1px 1px 0 0;
-                bottom: var(--arrow-offset);
-                left: calc(-0.5 * var(--arrow-size));
-                border-bottom-left-radius: 2px;
-            }
-
-            :host(.right-bottom) .arrow {
-                box-shadow: var(--border-color) -1px 1px 0 0;
-                top: var(--arrow-offset);
-                left: calc(-0.5 * var(--arrow-size));
-                border-bottom-left-radius: 2px;
-            }
-
-            :host(.top) .arrow {
-                box-shadow: var(--border-color) 1px 1px 0 0;
-                left: 0;
-                right: 0;
-                bottom: calc(-0.5 * var(--arrow-size));
-                border-bottom-right-radius: 2px;
-            }
-
-            :host(.top-left) .arrow {
-                box-shadow: var(--border-color) 1px 1px 0 0;
-                right: var(--arrow-offset);
-                bottom: calc(-0.5 * var(--arrow-size));
-                border-bottom-right-radius: 2px;
-            }
-
-            :host(.top-right) .arrow {
-                box-shadow: var(--border-color) 1px 1px 0 0;
-                left: var(--arrow-offset);
-                bottom: calc(-0.5 * var(--arrow-size));
-                border-bottom-right-radius: 2px;
-            }
-
-            :host(.left) .arrow {
-                box-shadow: var(--border-color) 1px -1px 0 0;
-                top: 0;
-                bottom: 0;
-                right: calc(-0.5 * var(--arrow-size));
-                border-top-right-radius: 2px;
-            }
-
-            :host(.left-top) .arrow {
-                box-shadow: var(--border-color) 1px -1px 0 0;
-                bottom: var(--arrow-offset);
-                right: calc(-0.5 * var(--arrow-size));
-                border-top-right-radius: 2px;
-            }
-
-            :host(.left-bottom) .arrow {
-                box-shadow: var(--border-color) 1px -1px 0 0;
-                top: var(--arrow-offset);
-                right: calc(-0.5 * var(--arrow-size));
-                border-top-right-radius: 2px;
-            }
+            ${mixins.overlay(":host")}
 
             :host(:not(.showing)) {
                 pointer-events: none;
@@ -452,9 +348,6 @@ export class Popover extends LitElement {
     ];
 
     render() {
-        return html`
-            <div class="arrow"></div>
-            <slot></slot>
-        `;
+        return html` <slot></slot> `;
     }
 }

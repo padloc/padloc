@@ -2,10 +2,10 @@ import { mixins, shared } from "../styles";
 import { Routing } from "../mixins/routing";
 import { StateMixin } from "../mixins/state";
 import { animateElement, animateCascade } from "../lib/animation";
-import { Logo } from "./logo";
+import "./logo";
 import "./icon";
-import { css, LitElement } from "lit";
-import { query, state } from "lit/decorators.js";
+import { css, html, LitElement } from "lit";
+import { state } from "lit/decorators.js";
 import { base64ToString } from "@padloc/core/src/encoding";
 
 export abstract class StartForm extends Routing(StateMixin(LitElement)) {
@@ -47,17 +47,56 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
             form {
                 width: 100%;
                 box-sizing: border-box;
-                max-width: 25em;
+                max-width: 27em;
+                --button-font-weight: var(--font-weight-semibold);
+                --button-ghost-font-weight: var(--font-weight-semibold);
+                position: relative;
+                isolation: isolate;
+                border: 1px solid transparent;
+                border-radius: var(--border-radius-large);
+            }
+
+            [slot="label-icon"] {
+                ${mixins.fontWeightWithIcon(css`var(--font-weight-semibold)`)}
+            }
+
+            /* Keep the blur off the form so fixed popovers stay viewport-relative. */
+            form::after {
+                content: "";
+                position: absolute;
+                inset: -1px;
+                z-index: -1;
+                pointer-events: none;
+                border-radius: inherit;
+                -webkit-backdrop-filter: blur(16px) saturate(105%);
+                backdrop-filter: blur(16px) saturate(105%);
                 box-shadow: var(--start-form-shadow);
-                border-radius: 1em;
                 background: var(--start-form-background, var(--color-background));
             }
 
+            form::before {
+                content: "";
+                position: absolute;
+                inset: -1px;
+                border-radius: inherit;
+                border: 1px solid transparent;
+                background: var(--start-form-border) border-box;
+                -webkit-mask: linear-gradient(white 0 0) padding-box, linear-gradient(white 0 0);
+                -webkit-mask-composite: xor;
+                mask: linear-gradient(white 0 0) padding-box, linear-gradient(white 0 0);
+                mask-composite: exclude;
+                pointer-events: none;
+            }
+
             pl-logo {
-                margin: 1.5em auto;
-                color: var(--color-background);
+                margin: 1.5em 1em;
+                color: var(--color-foreground);
                 height: var(--start-logo-height, 5em);
                 width: var(--start-logo-width, auto);
+            }
+
+            :host(:not([active])) pl-logo {
+                display: none;
             }
 
             .hint {
@@ -68,6 +107,15 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
             }
         `,
     ];
+
+    protected _labelIcon(icon: string) {
+        return html`<pl-icon
+            slot="label-icon"
+            icon=${icon}
+            class="inline right-margined"
+            aria-hidden="true"
+        ></pl-icon>`;
+    }
 
     protected get _authToken() {
         return this.router.params.authToken || "";
@@ -99,9 +147,6 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
             return null;
         }
     }
-
-    @query("pl-logo")
-    protected _logo: Logo;
 
     protected _animateIn(nodes: Iterable<Node | Element>) {
         return animateCascade(nodes, {
@@ -135,7 +180,6 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
     reset() {
         this._animateIn(this.renderRoot.querySelectorAll(".animated:not([collapsed])"));
         this.requestUpdate();
-        this._logo && setTimeout(() => (this._logo.reveal = true), 500);
     }
 
     done() {

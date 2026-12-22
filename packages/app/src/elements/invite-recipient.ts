@@ -53,7 +53,10 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
         }
 
         if (!this._codeInput.value) {
-            alert($l("Please enter a confirmation code!"));
+            alert($l("Please enter a confirmation code!"), {
+                type: "warning",
+                title: $l("Confirmation Code Required"),
+            });
             return;
         }
 
@@ -71,12 +74,18 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
                 this.go("");
             } else {
                 this._submitButton.fail();
-                alert($l("Wrong confirmation code. Please try again!"));
+                alert($l("Wrong confirmation code. Please try again!"), {
+                    type: "warning",
+                    title: $l("Invalid Confirmation Code"),
+                });
                 return;
             }
         } catch (e) {
             this._submitButton.fail();
-            alert(e.message || $l("Something went wrong. Please try again later!"), { type: "warning" });
+            alert(e.message || $l("Something went wrong. Please try again later!"), {
+                title: $l("Couldn’t Accept Invite"),
+                type: "warning",
+            });
         }
     }
 
@@ -110,7 +119,7 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
         if (!this._invite) {
             return html` <div class="fullbleed vertical layout">
                 <header class="padded horizontal center-aligning layout">
-                    <pl-button class="transparent slim back-button" @click=${() => this.go("")}>
+                    <pl-button class="transparent back-button" @click=${() => this.go("")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 
@@ -145,7 +154,7 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
         return html`
             <div class="fullbleed vertical layout">
                 <header class="padded horizontal center-aligning layout">
-                    <pl-button class="transparent slim back-button" @click=${() => this.go("")}>
+                    <pl-button class="transparent back-button" @click=${() => this.go("")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 
@@ -196,6 +205,7 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
                                           id="codeInput"
                                           class="large double-margined mono"
                                           .label=${$l("Confirmation Code")}
+                                          .placeholder=${$l("Enter confirmation code")}
                                       >
                                       </pl-input>
 

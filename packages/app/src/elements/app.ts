@@ -1,3 +1,4 @@
+import "./watercolor";
 import { css, html, LitElement } from "lit";
 import { customElement, property, state, query } from "lit/decorators.js";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -24,6 +25,7 @@ import "./invite-recipient";
 import "./report";
 import "./support";
 import "./menu";
+import "./popover";
 import { registerPlatformAuthenticator, supportsPlatformAuthenticator } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
@@ -90,6 +92,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         // this.routeChanged();
         const spinner = document.querySelector(".spinner") as HTMLElement;
         spinner.style.display = "none";
+        this.classList.add("loaded");
     }
 
     async handleRoute(
@@ -102,7 +105,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             const params = url.searchParams;
             const error = params.get("error");
             if (error) {
-                alert(error, { type: "warning" });
+                alert(error, { title: $l("Something Went Wrong"), type: "warning" });
                 this.go("", { error: undefined, code: undefined, state: undefined }, true);
                 return;
             }
@@ -147,6 +150,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
+            :host(:not(.loaded)) {
+                display: none;
+            }
+
             :host {
                 font-family: var(--font-family), var(--font-family-fallback) !important;
                 font-size: var(--font-size-base);
@@ -159,24 +166,25 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 animation: fadeIn 0.5s;
                 display: flex;
                 flex-direction: column;
-                background: var(--app-backdrop-background);
+                isolation: isolate;
                 letter-spacing: var(--letter-spacing);
                 --inset-top: max(calc(env(safe-area-inset-top, 0) - 0.5em), 0em);
                 --inset-bottom: max(calc(env(safe-area-inset-bottom, 0) - 1em), 0em);
             }
 
             .main {
+                perspective: 1000px;
                 flex: 1;
                 position: relative;
-                perspective: 1000px;
             }
 
             .wrapper {
+                --rail-width: 3.75em;
                 display: flex;
+                isolation: isolate;
                 transform-origin: 0 center;
                 transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1), filter 0.4s;
                 ${mixins.fullbleed()};
-                background: var(--color-background);
             }
 
             pl-menu {
@@ -186,6 +194,8 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             }
 
             .views {
+                --scroller-bottom-shadow-opacity: 0;
+                background: var(--color-background);
                 flex: 1;
                 position: relative;
                 overflow: hidden;
@@ -199,7 +209,8 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             .wrapper:not(.active),
             :host(.dialog-open) .wrapper {
                 transform: translate3d(0, 0, -150px) rotateX(5deg);
-                border-radius: 1em;
+                border-radius: var(--border-radius-large);
+                overflow: hidden;
             }
 
             :host(.dialog-open.hide-app) {
@@ -239,7 +250,40 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 display: none;
             }
 
-            @media (max-width: 1000px) {
+            .phone-nav {
+                display: none;
+            }
+
+            .wrapper::before {
+                ${mixins.glassLayer()}
+                background: var(--menu-background);
+            }
+
+            @media (min-width: 801px) {
+                .views {
+                    background: transparent;
+                    overflow: visible;
+                }
+
+                .views > :not(.menu-scrim) {
+                    --panel-shadow: 0 0.125em 0.5em rgb(0 0 0 / 7%);
+                    inset: var(--spacing) var(--spacing) var(--spacing) var(--panel-left-inset, 0);
+                    top: calc(var(--inset-top) + var(--spacing));
+                }
+
+                .views > :not(.menu-scrim, pl-items, pl-settings, pl-org-view, pl-report) {
+                    background: var(--color-background);
+                    border-radius: var(--border-radius-large);
+                    box-shadow: var(--panel-shadow);
+                }
+
+                .views > :is(pl-items, pl-settings, pl-org-view, pl-report) {
+                    background: transparent;
+                    overflow: visible;
+                }
+            }
+
+            @media (max-width: 1100px) {
                 .views {
                     transition: transform 0.3s cubic-bezier(0.6, 0, 0.2, 1);
                     ${mixins.fullbleed()};
@@ -247,11 +291,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
                 .views {
                     margin: 0;
-                }
-
-                .views,
-                .views > * {
-                    border-radius: 0;
+                    --panel-left-inset: var(--spacing);
                 }
 
                 :host(.menu-open) .views {
@@ -277,9 +317,108 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
             }
 
-            @media (min-width: 1200px) {
+            @media (max-width: 800px) {
+                :host {
+                    --nav-height: 3.5em;
+                    --nav-inset: max(0px, calc(env(safe-area-inset-bottom, 0px) - 0.75em));
+                    --phone-bottom: calc(var(--nav-height) + var(--nav-inset));
+                    --phone-left: env(safe-area-inset-left, 0px);
+                    --phone-right: env(safe-area-inset-right, 0px);
+                }
+
+                .views {
+                    --inset-top: 0em;
+                    --inset-bottom: 0em;
+                    inset: max(env(safe-area-inset-top, 0px), var(--spacing)) calc(var(--phone-right) + var(--spacing))
+                        var(--phone-bottom) calc(var(--phone-left) + var(--spacing));
+                    border-radius: var(--border-radius-large);
+                    box-shadow: 0 0.125em 0.5em rgb(0 0 0 / 7%);
+                }
+
+                pl-menu {
+                    margin-left: var(--phone-left);
+                    padding-top: env(safe-area-inset-top, 0px);
+                    padding-bottom: var(--nav-inset);
+                }
+
+                :host(.menu-open) .phone-nav {
+                    transform: translateX(var(--menu-width));
+                }
+
+                .phone-nav {
+                    transition: transform 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+                    position: absolute;
+                    inset: auto var(--phone-right) var(--nav-inset) var(--phone-left);
+                    height: var(--nav-height);
+                    display: grid;
+                    grid-auto-flow: column;
+                    grid-auto-columns: minmax(0, 1fr);
+                    align-items: center;
+                    padding: 0 var(--spacing);
+                }
+
+                .phone-nav button {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 2.75em;
+                    border: none;
+                    border-radius: var(--button-border-radius);
+                    background: transparent;
+                    color: var(--color-foreground);
+                    font: inherit;
+                    padding: 0;
+                    cursor: pointer;
+                }
+
+                .phone-nav button > pl-icon {
+                    font-size: calc((1em + var(--font-size-large)) / 2);
+                }
+
+                .phone-nav button:disabled {
+                    opacity: 0.5;
+                    cursor: default;
+                }
+
+                .phone-nav button[aria-current="page"],
+                .phone-nav button:active {
+                    color: var(--accent);
+                    background: var(--peach);
+                }
+
+                .phone-nav button[aria-current="page"] {
+                    box-shadow: var(--menu-item-selected-shadow);
+                }
+
+                .org-options {
+                    display: block;
+                    max-height: 50vh;
+                    max-width: 60vw;
+                    overflow: auto;
+                }
+            }
+
+            @media (min-width: 801px) and (max-width: 1100px) {
+                .views {
+                    left: var(--rail-width);
+                    overflow: visible;
+                    --panel-left-inset: 0;
+                }
+
+                :host(.menu-open) .views,
+                pl-menu.hovering + .views {
+                    transform: translateX(calc(var(--menu-width) - var(--rail-width)));
+                }
+
+                :host(:not(.menu-open)) pl-menu {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+
+            @media (min-width: 1441px) {
                 .wrapper {
-                    border-radius: 1em;
+                    border-radius: var(--border-radius-large);
                     overflow: hidden;
                     box-shadow: var(--app-wrapper-shadow);
                     margin: auto;
@@ -288,17 +427,107 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     left: 2em;
                     right: 2em;
                     bottom: 2em;
-                    max-width: 1200px;
+                    max-width: 1440px;
                     max-height: 900px;
                 }
 
-                .wrapper:not(.active),
-                :host(.dialog-open) .wrapper {
+                .wrapper:not(.active) {
                     filter: blur(2px);
                 }
             }
         `,
     ];
+
+    private _phoneNav() {
+        const account = app.account;
+        if (!account || app.state.locked) return html``;
+        const orgs = app.orgs.filter((org) => org.isAdmin(account));
+        const invites = app.authInfo?.invites || [];
+        const showCreate = !app.orgs.length && !app.getAccountFeatures().createOrg.hidden;
+        const showPicker = orgs.length !== 1 && (orgs.length > 1 || invites.length > 0 || showCreate);
+        const reportCount = app.count.report;
+        const current = (...pages: string[]) => (pages.includes(this._page) ? "page" : "false");
+        const navigate = (path: string) => {
+            this._menuOpen = false;
+            this.go(path, {});
+        };
+        return html`
+            <nav class="phone-nav">
+                <button aria-label=${$l("Menu")} aria-expanded=${this._menuOpen} @click=${this._toggleMenu}>
+                    <pl-icon icon="menu"></pl-icon>
+                </button>
+                <button
+                    aria-label=${$l("Vaults & Items")}
+                    aria-current=${current("items")}
+                    @click=${() => navigate("items")}
+                >
+                    <pl-icon icon="vaults"></pl-icon>
+                </button>
+                <button
+                    aria-label=${$l("Orgs")}
+                    ?disabled=${!orgs.length && !showPicker}
+                    aria-current=${current("orgs", "invite")}
+                    aria-haspopup=${showPicker ? "menu" : "false"}
+                    @click=${() => {
+                        this._menuOpen = false;
+                        if (orgs.length === 1) navigate(`orgs/${orgs[0].id}/members`);
+                    }}
+                >
+                    <pl-icon icon="org"></pl-icon>
+                </button>
+                ${showPicker
+                    ? html`<pl-popover hide-on-click .preferAlignment=${["top", "top-left"]}>
+                          <pl-list class="small org-options">
+                              ${orgs.map(
+                                  (org) => html` <div
+                                      class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                      @click=${() => navigate(`orgs/${org.id}/members`)}
+                                  >
+                                      <pl-icon icon="org"></pl-icon><span class="ellipsis">${org.name}</span>
+                                  </div>`
+                              )}
+                              ${invites.map(
+                                  (invite) => html` <div
+                                      class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                      @click=${() => navigate(`invite/${invite.orgId}/${invite.id}`)}
+                                  >
+                                      <pl-icon icon="mail"></pl-icon><span class="ellipsis">${invite.orgName}</span>
+                                  </div>`
+                              )}
+                              ${showCreate
+                                  ? html`
+                                        <div
+                                            class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                            @click=${this._createOrg}
+                                        >
+                                            <pl-icon icon="add"></pl-icon><span>${$l("New Organization")}</span>
+                                        </div>
+                                    `
+                                  : null}
+                          </pl-list>
+                      </pl-popover>`
+                    : null}
+                <button
+                    aria-label=${reportCount ? `${$l("Security Report")} (${reportCount})` : $l("Security Report")}
+                    aria-current=${current("report")}
+                    ?hidden=${app.getAccountFeatures().securityReport.hidden}
+                    @click=${() => navigate("report")}
+                >
+                    <pl-icon icon="audit-pass"></pl-icon>
+                    ${reportCount
+                        ? html`<span class="small bold negative highlight left-half-margined">${reportCount}</span>`
+                        : null}
+                </button>
+                <button
+                    aria-label=${$l("Settings")}
+                    aria-current=${current("settings")}
+                    @click=${() => navigate("settings")}
+                >
+                    <pl-icon icon="settings"></pl-icon>
+                </button>
+            </nav>
+        `;
+    }
 
     render() {
         const provisioning = app.getAccountProvisioning();
@@ -325,11 +554,23 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                   `
                 : ""}
 
+            <pl-watercolor aria-hidden="true"></pl-watercolor>
             <div class="main">
                 <pl-start id="startView" active></pl-start>
 
                 <div class="wrapper">
-                    <pl-menu></pl-menu>
+                    <pl-menu
+                        ?expanded=${this._menuOpen}
+                        @pointerenter=${(e: PointerEvent) => {
+                            if (e.pointerType === "mouse") (e.currentTarget as HTMLElement).classList.add("hovering");
+                        }}
+                        @pointerleave=${(e: PointerEvent) =>
+                            (e.currentTarget as HTMLElement).classList.remove("hovering")}
+                        @close-menu=${(e: Event) => {
+                            this._menuOpen = false;
+                            (e.currentTarget as HTMLElement).classList.remove("hovering");
+                        }}
+                    ></pl-menu>
 
                     <div class="views">
                         <pl-settings ?hidden=${this._page !== "settings"}></pl-settings>
@@ -352,6 +593,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                             @click=${(e: MouseEvent) => this._closeMenu(e)}
                         ></div>
                     </div>
+                    ${this._phoneNav()}
                 </div>
 
                 <slot></slot>
@@ -477,13 +719,16 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     "or edit Vault Items but your changes won't be synchronized until you're back online.",
                 process.env.PL_APP_NAME!
             ),
-            { title: $l("You're Offline") }
+            { type: "warning", title: $l("You're Offline") }
         );
     }
 
     async _enableBiometricAuth(e: CustomEvent) {
         if (!(await supportsPlatformAuthenticator())) {
-            await alert($l("Biometric unlock is not supported on this device."), { title: $l("Device Not Supported") });
+            await alert($l("Biometric unlock is not supported on this device."), {
+                type: "warning",
+                title: $l("Device Not Supported"),
+            });
             return;
         }
 
@@ -525,6 +770,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             const password = await prompt($l("Please enter your master password!"), {
                 title: $l("Biometric Unlock"),
                 label: $l("Enter Master Password"),
+                placeholder: $l("Enter master password"),
                 type: "password",
                 validate: async (pwd) => {
                     try {

@@ -13,6 +13,7 @@ const defaultPlaceholder = "";
 
 export interface PromptOptions {
     title?: string;
+    headerIcon?: string;
     message?: string | TemplateResult;
     placeholder?: string;
     label?: string;
@@ -36,6 +37,9 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
 
     @property()
     title: string = "";
+
+    @property()
+    headerIcon = "";
 
     @property()
     message: string | TemplateResult = "";
@@ -69,6 +73,10 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
     static styles = [
         ...Dialog.styles,
         css`
+            .dialog-header .title-icon[icon="mail"] {
+                transform: translateY(-0.05em);
+            }
+
             .validation-message {
                 position: relative;
                 margin-top: calc(2 * var(--spacing));
@@ -83,37 +91,44 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
 
     renderContent() {
         return html`
-            <div class="padded content">
-                <h1 class="big text-centering margined" ?hidden=${!this.title}>${this.title}</h1>
-
-                <div class="margined" ?hidden=${!this.message}>${this.message}</div>
-
-                <pl-input
-                    class="tap"
-                    .type=${this.type}
-                    .placeholder=${this.placeholder}
-                    .label=${this.label}
-                    .pattern=${this.pattern}
-                    @enter=${() => this._confirmButton.click()}
-                >
-                </pl-input>
-
-                <div class="spacer"></div>
-
-                <div class="spacing evenly stretching horizontal layout">
-                    <pl-button
-                        id="confirmButton"
-                        class="${this.type === "destructive" ? "negative" : "primary"}"
-                        @click=${() => this._confirm()}
+            ${this.title || this.headerIcon
+                ? this.renderHeader(this.title, this.headerIcon || (this.type === "password" ? "lock" : "edit"))
+                : ""}
+            <div class="dialog-body content">
+                <div class="padded">
+                    <div
+                        class="horizontally-margined bottom-margined ${this.type === "password"
+                            ? "small subtle bottom-padded"
+                            : ""}"
+                        ?hidden=${!this.message}
                     >
-                        ${this.confirmLabel}
-                    </pl-button>
+                        ${this.message}
+                    </div>
 
-                    <pl-button @click=${() => this.done(null)} ?hidden=${!this.cancelLabel}>
-                        ${this.cancelLabel}
-                    </pl-button>
+                    <pl-input
+                        class="tap"
+                        .type=${this.type}
+                        .placeholder=${this.placeholder}
+                        .label=${this.label}
+                        .pattern=${this.pattern}
+                        @enter=${() => this._confirmButton.click()}
+                    >
+                    </pl-input>
                 </div>
             </div>
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
+                <pl-button
+                    id="confirmButton"
+                    class="${this.type === "destructive" ? "negative" : "primary"}"
+                    @click=${() => this._confirm()}
+                >
+                    ${this.confirmLabel}
+                </pl-button>
+
+                <pl-button class="transparent" @click=${() => this.done(null)} ?hidden=${!this.cancelLabel}>
+                    ${this.cancelLabel}
+                </pl-button>
+            </footer>
         `;
     }
 
@@ -128,6 +143,7 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
 
     async show({
         title = "",
+        headerIcon = "",
         message = "",
         placeholder = defaultPlaceholder,
         label = "",
@@ -141,6 +157,7 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
         validate,
     }: PromptOptions = {}) {
         this.title = title;
+        this.headerIcon = headerIcon;
         this.message = message;
         this.type = type;
         this.pattern = pattern;

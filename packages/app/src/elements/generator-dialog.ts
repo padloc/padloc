@@ -12,15 +12,13 @@ export class GeneratorDialog extends Dialog<void, string> {
 
     renderContent() {
         return html`
-            <div class="padded header">
-                <div class="huge text-centering top-margined">${$l("Generate Password")}</div>
+            ${this.renderHeader($l("Generate Password"), "generate", true)}
+            <div class="dialog-body">
+                <pl-scroller class="stretch">
+                    <pl-generator></pl-generator>
+                </pl-scroller>
             </div>
-
-            <pl-scroller class="stretch">
-                <pl-generator></pl-generator>
-            </pl-scroller>
-
-            <footer class="padded horizontal evenly stretching spacing layout">
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
                 <pl-button class="primary" @click=${() => this._confirm()}>${$l("Use")}</pl-button>
                 <pl-button @click=${() => this.dismiss()}>${$l("Discard")}</pl-button>
             </footer>

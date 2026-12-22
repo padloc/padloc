@@ -24,10 +24,6 @@ export class NoteDialog extends Dialog<string, string> {
                 max-width: none;
             }
 
-            :host([open]) .scrim {
-                opacity: 1;
-            }
-
             pl-rich-input {
                 border: none;
                 padding-top: var(--inset-top) !important;

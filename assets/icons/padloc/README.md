@@ -1,15 +1,21 @@
 # Padloc Icons
 
-Original SVG geometry authored for Padloc, without importing or tracing a
-third-party icon library. No separate asset license is introduced here; the
-repository's existing licensing terms apply.
+Padloc's UI icons are original artwork covered by this repository's license.
 
-Each icon uses a `0 0 24 24` view box, a default stroke width of `1.75`, round
-caps and joins, and `currentColor`. Rectangular outlines use a 1.5-unit corner
-radius, reduced proportionally for small details. Keep artwork inside the view
-box, including its stroke. Use consistent optical weight rather than filling
-every available pixel. Check new shapes at 16px and 24px in light and dark
-themes.
+The six `brand-*` marks are adapted from
+[Font Awesome Free 6.7.2](https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs/brands)
+by Fonticons, Inc. (© 2024), under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their original paths
+are scaled and centered on the Padloc grid using `currentColor` fills. Keep the
+attribution in each SVG when redistributing it. Trademarks belong to their
+respective owners.
+
+Each original UI icon uses a `0 0 24 24` view box, a default stroke width of
+`1.75`, round caps and joins, and `currentColor`. Rectangular outlines use a
+1.5-unit corner radius, reduced proportionally for small details. Keep artwork
+inside the view box, including its stroke. Use consistent optical weight rather
+than filling every available pixel. Check new shapes at 16px and 24px in light
+and dark themes.
 
 Individual SVG files are the editable sources. `usage.json` lists the icon names
 referenced by the UI and one source location per name, including dynamic file

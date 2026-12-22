@@ -41,6 +41,7 @@ export async function confirm(
     instant?: boolean
 ) {
     options.options = [confirmLabel, cancelLabel];
+    options.cancelIndex = 1;
     options.type = options.type || "question";
     options.horizontal = typeof options.horizontal !== "undefined" ? options.horizontal : true;
     const choice = await alert(message, options, instant);

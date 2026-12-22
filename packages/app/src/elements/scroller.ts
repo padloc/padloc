@@ -85,6 +85,7 @@ export class Scroller extends LitElement {
             }
 
             .shadow.bottom {
+                opacity: var(--scroller-bottom-shadow-opacity, 1);
                 bottom: -10px;
             }
 

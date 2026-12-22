@@ -1,5 +1,6 @@
 import { css, html, LitElement, TemplateResult } from "lit";
 import { property, query } from "lit/decorators.js";
+import { inputLabel } from "../styles/mixins";
 import { shared } from "../styles";
 
 let activeInput: BaseInput | null = null;
@@ -166,22 +167,25 @@ export abstract class BaseInput extends LitElement {
                 font-size: inherit;
                 font-weight: inherit;
                 font-family: inherit;
+                color: inherit;
+                text-shadow: inherit;
+                line-height: 1.5em;
+                --padding: var(--input-padding, 0.6em);
+            }
+
+            .input-box {
                 border-width: var(--input-border-width, var(--border-width));
                 border-style: var(--input-border-style, var(--border-style));
                 border-color: var(--input-border-color, var(--border-color));
                 border-radius: var(--input-border-radius, 0.5em);
                 background: var(--input-background, transparent);
-                color: inherit;
-                text-shadow: inherit;
-                line-height: 1.5em;
-                --padding: var(--input-padding, 0.8em);
             }
 
-            :host([focused]:not([readonly])) {
+            :host([focused]:not([readonly])) .input-box {
                 border-color: var(--input-focused-border-color, var(--color-highlight));
             }
 
-            :host(.transparent) {
+            :host(.transparent) .input-box {
                 border-color: transparent;
             }
 
@@ -193,7 +197,7 @@ export abstract class BaseInput extends LitElement {
                 --padding: 0.5em;
             }
 
-            :host(.dashed) {
+            :host(.dashed) .input-box {
                 border-style: dashed;
                 border-width: 1px;
             }
@@ -221,11 +225,6 @@ export abstract class BaseInput extends LitElement {
                 box-shadow: unset;
             }
 
-            :host(:not([label=""])) .input-element {
-                padding-top: calc(var(--padding) + 0.5em);
-                padding-bottom: calc(var(--padding) - 0.5em);
-            }
-
             ::placeholder {
                 text-shadow: inherit;
                 color: inherit;
@@ -233,21 +232,8 @@ export abstract class BaseInput extends LitElement {
             }
 
             label {
-                top: var(--padding);
-                left: var(--padding);
-                opacity: 0.5;
-                transition: transform 0.2s, color 0.2s, opacity 0.5s;
+                ${inputLabel}
                 cursor: text;
-                pointer-events: none;
-                position: absolute;
-                transform-origin: center left;
-            }
-
-            label.float {
-                transform: scale(0.7) translate(0px, -0.9em);
-                color: var(--input-label-color, var(--color-highlight));
-                opacity: 1;
-                text-transform: uppercase;
             }
 
             .input-element[disabled] {
@@ -258,25 +244,16 @@ export abstract class BaseInput extends LitElement {
     ];
 
     render() {
-        const { focused, value, placeholder } = this;
         return html`
-            <div class="vertical layout">
+            ${this.label
+                ? html`<label class="tiny" for=${this._inputId}><slot name="label-icon"></slot>${this.label}</label>`
+                : ""}
+            <div class="input-box vertical layout">
                 <div>${this._renderAbove()}</div>
                 <div class="horizontal center-aligning layout stretch">
                     ${this._renderBefore()}
 
-                    <div class="input-container stretch">
-                        ${this.label
-                            ? html`
-                                  <label
-                                      class="${focused || !!value || !!placeholder ? "float" : ""}"
-                                      for=${this._inputId}
-                                      >${this.label}</label
-                                  >
-                              `
-                            : ""}
-                        ${this._renderInput()}
-                    </div>
+                    <div class="input-container stretch">${this._renderInput()}</div>
 
                     ${this._renderAfter()}
                 </div>

@@ -56,7 +56,7 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
                     <div class="stretch left-margined">
                         <div class="small highlighted">${this._vault.label} / ${this._item.name}</div>
 
-                        <div class="large">${formatDateTime(updated)}</div>
+                        <div class="large regular">${formatDateTime(updated)}</div>
 
                         <div class="small subtle">
                             <span class="semibold"> ${until(formatDateFromNow(updated))} </span>
@@ -92,7 +92,7 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
 
                 <div class="horizontal evenly stretching spacing layout top-margined">
                     <pl-button class="primary" @click=${() => this._restore()}> ${$l("Restore")} </pl-button>
-                    <pl-button @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
+                    <pl-button class="transparent" @click=${this.dismiss}> ${$l("Cancel")} </pl-button>
                 </div>
             </div>
         `;

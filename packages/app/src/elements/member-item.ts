@@ -1,7 +1,7 @@
+import { orgRowStyles } from "./org-row-styles";
 import { Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { shared } from "../styles";
-import "./randomart";
 import "./icon";
 import { customElement, property } from "lit/decorators.js";
 import { css, html, LitElement } from "lit";
@@ -14,17 +14,26 @@ export class MemberItem extends LitElement {
     @property({ attribute: false })
     org: Org;
 
-    @property({ type: Boolean, attribute: "hide-info" })
-    hideInfo: boolean = false;
+    @property({ attribute: false })
+    groupAccess?: ReadonlyMap<string, { readonly: boolean }>;
+
+    @property({ attribute: false })
+    editedVault?: { id: string; name: string; direct?: { readonly: boolean } };
 
     static styles = [
         shared,
+        orgRowStyles,
         css`
-            pl-fingerprint {
-                width: 2.5em;
-                height: 2.5em;
-                border-radius: 100%;
-                border: solid 1px var(--border-color);
+            :host([compact]) .row-details {
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                min-height: 1.4em;
+                white-space: nowrap;
+            }
+
+            :host([compact]) .row-details > span + span {
+                margin-inline-start: 0.6em;
             }
         `,
     ];
@@ -36,55 +45,59 @@ export class MemberItem extends LitElement {
         const isSuspended = this.org?.isSuspended(this.member);
         const groups = this.org?.getGroupsForMember(this.member) || [];
 
+        const vaults = this.member.vaults.flatMap(({ id, readonly }) => {
+            if (id === this.editedVault?.id) return [];
+            const vault = this.org.vaults.find((v) => v.id === id);
+            return vault ? [{ name: vault.name, readonly }] : [];
+        });
+        if (this.editedVault?.direct) {
+            vaults.unshift({ name: this.editedVault.name, readonly: this.editedVault.direct.readonly });
+        }
+        const assignments = [
+            ...groups.map(({ name }) => ({ name, grant: this.groupAccess?.get(name) })),
+            ...vaults.map((vault) => ({ name: vault.name, grant: vault })),
+        ];
+
         return html`
-            <div class="spacing horizontal center-aligning horizontal layout">
-                <pl-fingerprint .key=${this.member.publicKey}></pl-fingerprint>
+            <div class="spacing horizontal layout">
+                <pl-icon
+                    class="header-title row-icon ${isOwner ? "org-owner" : isAdmin ? "highlight" : ""}"
+                    icon=${isOwner ? "owner" : isAdmin ? "admin" : "user"}
+                    role="img"
+                    aria-label=${isOwner ? $l("Owner") : isAdmin ? $l("Admin") : $l("Member")}
+                ></pl-icon>
 
-                <div class="stretch">
-                    <div class="semibold ellipsis">${this.member.email}</div>
-
-                    <div class="small top-half-margined wrapping spacing horizontal layout">
-                        <div>${this.member.name}</div>
-                        ${this.hideInfo
-                            ? ""
-                            : html`
-                                  ${!groups.length
-                                      ? ""
-                                      : groups.length === 1
-                                      ? html`
-                                            <div class="tiny tag">
-                                                <pl-icon icon="group" class="inline"></pl-icon>
-                                                ${groups[0].name}
-                                            </div>
-                                        `
-                                      : html`
-                                            <div class="tiny tag">
-                                                <pl-icon icon="group" class="inline"></pl-icon>
-                                                ${groups.length}
-                                            </div>
-                                        `}
-                                  ${isOwner
-                                      ? html`
-                                            <div class="tiny tag warning">
-                                                <pl-icon class="inline" icon="owner"></pl-icon> ${$l("Owner")}
-                                            </div>
-                                        `
-                                      : isAdmin
-                                      ? html`
-                                            <div class="tiny tag highlight">
-                                                <pl-icon class="inline" icon="admin"></pl-icon> ${$l("Admin")}
-                                            </div>
-                                        `
-                                      : ""}
-                                  ${isProvisioned
-                                      ? html` <div class="tiny tag subtle">${$l("Provisioned")}</div> `
-                                      : isSuspended
-                                      ? html` <div class="tiny tag warning">${$l("Suspended")}</div> `
-                                      : ""}
-                              `}
+                <div class="stretch collapse">
+                    <div class="semibold ellipsis">${this.member.name.trim() || this.member.email}</div>
+                    <div class="small row-details" title=${assignments.map((g) => g.name).join(", ")}>
+                        ${isProvisioned
+                            ? html`<span class="subtle">${$l("Provisioned")}</span>`
+                            : isSuspended
+                            ? html`<span class="warning">${$l("Suspended")}</span>`
+                            : ""}
+                        ${!assignments.length
+                            ? html`<span class="subtle"
+                                  ><pl-icon class="inline" icon="hide"></pl-icon> ${$l("No access")}</span
+                              >`
+                            : ""}
+                        ${assignments.map(({ name, grant }) => {
+                            const color = !grant
+                                ? "var(--button-color)"
+                                : grant.readonly
+                                ? "var(--access-read-color)"
+                                : "var(--access-write-color)";
+                            const label = !grant ? $l("Group") : grant.readonly ? $l("Read") : $l("Write");
+                            return html`<span style="color: ${color}">
+                                <pl-icon
+                                    class="inline"
+                                    role="img"
+                                    aria-label=${label}
+                                    icon=${!grant ? "group" : grant.readonly ? "show" : "edit"}
+                                ></pl-icon>
+                                ${name}
+                            </span>`;
+                        })}
                     </div>
-
-                    <div class="small"></div>
                 </div>
             </div>
         `;

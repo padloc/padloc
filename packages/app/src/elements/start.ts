@@ -1,3 +1,4 @@
+import "./watercolor";
 import { shared, mixins } from "../styles";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
@@ -28,7 +29,7 @@ export class Start extends Routing(StateMixin(LitElement)) {
                 display: flex;
                 flex-direction: column;
                 z-index: 5;
-                background: var(--start-background);
+                isolation: isolate;
                 transition: transform 0.4s cubic-bezier(1, 0, 0.2, 1);
                 ${mixins.fullbleed()};
             }
@@ -43,6 +44,7 @@ export class Start extends Routing(StateMixin(LitElement)) {
 
     render() {
         return html`
+            <pl-watercolor start ?animate=${this.active} aria-hidden="true"></pl-watercolor>
             <pl-login-signup
                 class="fullbleed"
                 ?invisible=${!["start", "login", "signup"].includes(this._page)}

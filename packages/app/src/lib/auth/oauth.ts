@@ -29,6 +29,7 @@ export class OauthClient implements AuthClient {
                 // to be opened directly from a click handler (looking at you, Safari...).
                 if (!authWindow) {
                     await alert(html`Redirecting you to <span class="mono">${url.origin}</span>...`, {
+                        title: $l("Continue to Sign In"),
                         options: [
                             html`<div class="spacing horizontal layout">
                                 <div>${$l("Continue")}</div>

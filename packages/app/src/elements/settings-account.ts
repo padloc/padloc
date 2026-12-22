@@ -54,6 +54,7 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
             const confirmed = await prompt(message, {
                 title: $l("Change Email Address"),
                 label: $l("Enter Master Password"),
+                placeholder: $l("Enter master password"),
                 type: "password",
                 confirmLabel: $l("Continue"),
                 validate: async (pwd) => {
@@ -78,14 +79,14 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                     title: "Change Email Address",
                 });
             } catch (e) {
-                await alert(e.message, { type: "warning" });
+                await alert(e.message, { title: $l("Couldn’t Change Email"), type: "warning" });
             }
         }
         if (this._nameInput.value !== app.account!.name) {
             try {
                 await app.updateAccount(async (account) => (account.name = this._nameInput.value));
             } catch (e) {
-                alert(e.message, { type: "warning" });
+                alert(e.message, { title: $l("Couldn’t Save Display Name"), type: "warning" });
             }
         }
     }
@@ -109,7 +110,10 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
     ];
 
     private async _logout() {
-        const confirmed = await confirm($l("Do you really want to log out?"), $l("Log Out"));
+        const confirmed = await confirm($l("Do you really want to log out?"), $l("Log Out"), $l("Cancel"), {
+            title: $l("Log Out"),
+            icon: "logout",
+        });
         if (confirmed) {
             await app.logout();
             router.go("login");
@@ -120,6 +124,7 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
         const success = await prompt($l("Please enter your master password to proceed."), {
             title: $l("Delete Account"),
             label: $l("Enter Master Password"),
+            placeholder: $l("Enter master password"),
             type: "password",
             validate: async (pwd) => {
                 try {
@@ -191,61 +196,66 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
         return html`
             <div class="fullbleed vertical layout stretch background">
                 <header class="padded center-aligning horizontal layout">
-                    <pl-button class="transparent slim back-button" @click=${() => router.go("settings")}>
+                    <pl-button class="transparent back-button" @click=${() => router.go("settings")}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
-                    <pl-icon icon="user" class="left-margined vertically-padded wide-only"></pl-icon>
-                    <div class="padded stretch ellipsis">${$l("Account")}</div>
+                    <div
+                        class="header-title settings-title half-margined stretch horizontal spacing center-aligning layout"
+                    >
+                        <pl-icon icon="user" class="wide-only"></pl-icon>
+                        <div class="stretch ellipsis">${$l("Account")}</div>
+                    </div>
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="padded">
-                        <div class="margined box">
-                            <h2 class="padded uppercase bg-dark border-bottom semibold">${$l("Profile")}</h2>
+                    <div>
+                        <section class="margined">
+                            <h2 class="padded uppercase semibold section-title">${$l("Profile")}</h2>
+                            <div class="vertical double-spacing layout">
+                                <pl-input
+                                    id="emailInput"
+                                    .label=${$l("Email")}
+                                    .placeholder=${$l("Enter Email Address")}
+                                    .value=${app.account.email}
+                                    @input=${() => this.requestUpdate()}
+                                    type="email"
+                                    ?disabled=${app.getAccountFeatures().changeEmail.disabled}
+                                    @enter=${this._updateNameAndEmail}
+                                ></pl-input>
 
-                            <div>
-                                <div class="list-item">
-                                    <pl-input
-                                        id="emailInput"
-                                        .label=${$l("Email")}
-                                        .value=${app.account.email}
-                                        @input=${() => this.requestUpdate()}
-                                        type="email"
-                                        class="transparent"
-                                        ?disabled=${app.getAccountFeatures().changeEmail.disabled}
-                                        @enter=${this._updateNameAndEmail}
-                                    ></pl-input>
-                                </div>
-
-                                <div class="list-item">
-                                    <pl-input
-                                        id="nameInput"
-                                        .label=${$l("Display Name")}
-                                        .value=${app.account.name}
-                                        @input=${() => this.requestUpdate()}
-                                        class="transparent"
-                                        @enter=${this._updateNameAndEmail}
-                                    ></pl-input>
-                                </div>
+                                <pl-input
+                                    id="nameInput"
+                                    .label=${$l("Display Name")}
+                                    .placeholder=${$l("Enter display name")}
+                                    .value=${app.account.name}
+                                    @input=${() => this.requestUpdate()}
+                                    @enter=${this._updateNameAndEmail}
+                                ></pl-input>
                             </div>
 
                             <pl-drawer .collapsed=${!this.hasChanges}>
-                                <div class="horizontal padded spacing evenly stretching layout border-top">
+                                <div class="horizontal top-padded spacing evenly stretching layout">
                                     <pl-button class="primary" @click=${this._updateNameAndEmail}
                                         >${$l("Save")}</pl-button
                                     >
                                     <pl-button @click=${this._resetNameAndEmail}>${$l("Cancel")}</pl-button>
                                 </div>
                             </pl-drawer>
-                        </div>
+                        </section>
 
-                        <div class="horizontal padded spacing evenly stretching layout">
-                            <pl-button @click=${() => this._logout()}>${$l("Log Out")}</pl-button>
-
-                            <pl-button @click=${() => this._deleteAccount()} class="ghost">
-                                ${$l("Delete Account")}
-                            </pl-button>
-                        </div>
+                        <section class="margined">
+                            <h2 class="padded uppercase semibold section-title">${$l("Account Actions")}</h2>
+                            <div class="vertical spacing layout">
+                                <pl-button @click=${() => this._logout()}>
+                                    <pl-icon icon="logout" class="right-margined"></pl-icon>
+                                    ${$l("Log Out")}
+                                </pl-button>
+                                <pl-button @click=${() => this._deleteAccount()} class="negative">
+                                    <pl-icon icon="delete" class="right-margined"></pl-icon>
+                                    ${$l("Delete Account")}
+                                </pl-button>
+                            </div>
+                        </section>
                     </div>
                 </pl-scroller>
             </div>

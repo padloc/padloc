@@ -71,15 +71,29 @@ export class Dialog<I, R> extends LitElement {
                 pointer-events: none;
             }
 
+            .dialog-header {
+                padding: calc(2 * var(--spacing)) calc(2 * var(--spacing)) var(--spacing);
+                flex-shrink: 0;
+                text-align: start;
+            }
+
+            .dialog-header .title-icon {
+                /* Account for the shared SVG scale. */
+                width: 1.12em;
+                height: 1.12em;
+                font-size: calc(0.9lh / 1.12);
+            }
+
             .outer {
                 padding: 0.5em;
                 box-sizing: border-box;
-                transition: transform 400ms cubic-bezier(0.08, 0.85, 0.3, 1.15) 0s,
-                    opacity 200ms cubic-bezier(0.6, 0, 0.2, 1) 0s;
+                transition: transform 400ms cubic-bezier(0.6, 0, 0.2, 1), opacity 400ms cubic-bezier(0.6, 0, 0.2, 1);
             }
 
             .scrim {
-                background: #000000;
+                background: var(--dialog-backdrop, transparent);
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
                 opacity: 0;
                 transition: opacity 400ms cubic-bezier(0.6, 0, 0.2, 1);
                 ${mixins.fullbleed()};
@@ -87,8 +101,10 @@ export class Dialog<I, R> extends LitElement {
             }
 
             :host([open]) .scrim {
-                opacity: 0.8;
+                opacity: 1;
             }
+
+            ${mixins.overlay(".inner")}
 
             .inner {
                 position: relative;
@@ -98,17 +114,38 @@ export class Dialog<I, R> extends LitElement {
                 box-sizing: border-box;
                 max-width: var(--pl-dialog-max-width, 400px);
                 z-index: 1;
-                border-radius: 1em;
-                box-shadow: rgba(0, 0, 0, 0.25) 0 0 5px;
-                background: var(--color-background);
+                border-radius: var(--border-radius-large);
                 display: flex;
                 flex-direction: column;
             }
 
+            .dialog-body {
+                padding-top: calc(0.75 * var(--spacing));
+                display: flex;
+                flex-direction: column;
+                min-height: 0;
+                overflow: auto;
+            }
+
+            .dialog-fields {
+                gap: var(--spacing);
+            }
+
+            .dialog-actions {
+                flex-shrink: 0;
+                padding: var(--spacing);
+                max-height: 50vh;
+                overflow-y: auto;
+            }
+
+            .dialog-header + .dialog-body {
+                padding-top: 0;
+            }
+
             :host(:not([open])) .outer {
                 opacity: 0;
-                transform: scale(0.8);
-                transition: transform 200ms cubic-bezier(0.6, 0, 0.2, 1), opacity 200ms cubic-bezier(0.6, 0, 0.2, 1);
+                /* Mirror the app frame's retreat as the dialog settles into its place. */
+                transform: perspective(1000px) translateZ(150px) rotateX(-5deg);
             }
 
             .loading-scrim {
@@ -138,6 +175,21 @@ export class Dialog<I, R> extends LitElement {
             <div class="fullbleed centering vertical layout loading-scrim" ?hidden=${!this.loading}>
                 <pl-spinner ?active=${this.loading}></pl-spinner>
             </div>
+        `;
+    }
+
+    protected renderHeader(title: string, icon: string, centered = false) {
+        return html`
+            <header class="dialog-header">
+                <div
+                    class="large semibold horizontal layout center-aligning half-spacing ${centered
+                        ? "center-justifying text-centering"
+                        : ""}"
+                >
+                    <pl-icon class="title-icon" .icon=${icon}></pl-icon>
+                    <span>${title}</span>
+                </div>
+            </header>
         `;
     }
 

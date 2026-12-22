@@ -1,14 +1,18 @@
+import { vaultLabel } from "./vault-label";
+import "./drawer";
+import "./search-input";
 import { VaultItem, Field, Tag, TagInfo, AuditType, FieldType } from "@padloc/core/src/item";
 import { Vault, VaultID } from "@padloc/core/src/vault";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { debounce, wait, truncate } from "@padloc/core/src/util";
+import { debounce, wait } from "@padloc/core/src/util";
 import { AttachmentInfo } from "@padloc/core/src/attachment";
 import { StateMixin } from "../mixins/state";
 import { setClipboard } from "../lib/clipboard";
 import { app, router } from "../globals";
 import { dialog, confirm } from "../lib/dialog";
 import { mixins, shared } from "../styles";
-import { fileIcon, fileSize } from "../lib/util";
+import { until } from "lit/directives/until.js";
+import { fileIcon, fileSize, formatDateFromNow } from "../lib/util";
 import { Input } from "./input";
 import { MoveItemsDialog } from "./move-items-dialog";
 import { AttachmentDialog } from "./attachment-dialog";
@@ -17,7 +21,7 @@ import "./virtual-list";
 import "./totp";
 import "./button";
 import { customElement, property, query, queryAll, state } from "lit/decorators.js";
-import { css, html, LitElement } from "lit";
+import { css, html, LitElement, nothing } from "lit";
 import { cache } from "lit/directives/cache.js";
 import { Button } from "./button";
 import "./item-icon";
@@ -71,6 +75,26 @@ export class VaultItemListItem extends LitElement {
     @property({ attribute: false })
     selected?: boolean;
 
+    @property({ attribute: false })
+    auditType?: AuditType;
+
+    @property({ attribute: false })
+    showFields = true;
+
+    @property({ attribute: false })
+    revealOnHover = false;
+
+    @state()
+    private _revealedField?: Field;
+
+    private _maskField() {
+        this._revealedField = undefined;
+    }
+
+    willUpdate(changes: Map<string, unknown>) {
+        if (changes.has("item") || changes.has("showFields") || changes.has("revealOnHover")) this._maskField();
+    }
+
     @state()
     private _canScrollRight = false;
 
@@ -95,11 +119,25 @@ export class VaultItemListItem extends LitElement {
     @singleton("pl-note-dialog")
     private _noteDialog: NoteDialog;
 
+    private _fieldResize = new ResizeObserver(() => this._scroll());
+
+    connectedCallback() {
+        super.connectedCallback();
+        this._fieldResize.observe(this);
+    }
+
+    disconnectedCallback() {
+        this._maskField();
+        this._fieldResize.disconnect();
+        super.disconnectedCallback();
+    }
+
     updated() {
         this._scroll();
     }
 
     private _scroll() {
+        if (!this.showFields) return;
         const { scrollLeft, scrollWidth, offsetWidth } = this._scroller;
         this._canScrollLeft = scrollLeft > 8;
         this._canScrollRight = scrollLeft < scrollWidth - offsetWidth - 8;
@@ -170,7 +208,7 @@ export class VaultItemListItem extends LitElement {
             }
 
             .item-header {
-                margin: 0.25em 0 0 0.5em;
+                margin: 0.25em var(--row-inset, 0em) 0 0.5em;
             }
 
             .item-fields {
@@ -178,12 +216,36 @@ export class VaultItemListItem extends LitElement {
                 display: flex;
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
-                /* scroll-snap-type: x proximity; */
-                /* scroll-padding: 1em; */
                 scroll-behavior: smooth;
                 pointer-events: auto;
-                padding: 0 0.5em 0 3em;
-                margin: 0.25em -0.5em 0 -0.5em;
+                /* Inset the viewport, keeping the first field aligned with the item name. */
+                --edge: calc(0.5em - var(--row-inset, 0em));
+                padding: 0 var(--edge) 0 calc(2.5em + var(--edge));
+                margin: 0.25em calc(-1 * var(--edge)) 0;
+            }
+
+            .item-fields:is([can-scroll-left], [can-scroll-right]) {
+                --field-mask: linear-gradient(
+                    to right,
+                    transparent,
+                    black var(--fade-left, 0em),
+                    black calc(100% - var(--fade-right, 0em)),
+                    transparent
+                );
+                -webkit-mask-image: var(--field-mask);
+                mask-image: var(--field-mask);
+            }
+
+            :host(:hover) .item-fields {
+                --fade-width: 2.5em;
+            }
+
+            .item-fields[can-scroll-left] {
+                --fade-left: var(--fade-width, 1.5em);
+            }
+
+            .item-fields[can-scroll-right] {
+                --fade-right: var(--fade-width, 1.5em);
             }
 
             .item-field {
@@ -251,6 +313,11 @@ export class VaultItemListItem extends LitElement {
                 ${mixins.ellipsis()};
             }
 
+            .item-field[data-flagged] {
+                color: var(--color-negative);
+                --color-highlight: var(--color-negative);
+            }
+
             .item-field-value > * {
                 vertical-align: middle;
             }
@@ -298,18 +365,17 @@ export class VaultItemListItem extends LitElement {
 
     render() {
         const { item, vault, warning } = this;
-        const tags: Array<TagInfo & { icon: string; class: string }> = [];
+        const tags: Array<TagInfo & { icon: string; warning?: boolean }> = [];
 
-        // const name = vault.getLabel();
+        const expiredAt = this.auditType === AuditType.ExpiredItem ? item.expiresAt : undefined;
 
         if (warning) {
-            tags.push({ icon: "error", class: "warning", name: "" });
+            tags.push({ icon: "error", warning: true, name: "" });
         }
 
-        if (item.tags.length) {
+        if (!expiredAt && item.tags.length) {
             tags.push({
                 icon: "tag",
-                class: "",
                 ...app.getTagInfo(item.tags[0]),
             });
 
@@ -317,7 +383,6 @@ export class VaultItemListItem extends LitElement {
                 tags.push({
                     icon: "tags",
                     name: `+${item.tags.length - 1}`,
-                    class: "",
                 });
             }
         }
@@ -327,7 +392,6 @@ export class VaultItemListItem extends LitElement {
             tags.push({
                 name: attCount.toString(),
                 icon: "attachment",
-                class: "",
             });
         }
 
@@ -335,11 +399,9 @@ export class VaultItemListItem extends LitElement {
             tags.push({
                 name: "",
                 icon: "favorite",
-                class: "warning",
+                warning: true,
             });
         }
-
-        // tags.push({ name, icon: "vault", class: "highlight" });
 
         return html`
             <div class="item-header spacing center-aligning horizontal layout">
@@ -352,15 +414,21 @@ export class VaultItemListItem extends LitElement {
                 </div>
 
                 <div class="stretch collapse left-half-margined">
-                    <div class="tiny subtle">${vault.label}</div>
+                    <div class="tiny">${vaultLabel(vault)}</div>
                     <div class="ellipsis semibold" ?disabled=${!item.name}>${item.name || $l("New Item")}</div>
                 </div>
 
+                ${expiredAt
+                    ? html`<div class="tiny tag warning ellipsis" style="align-self: start">
+                          <pl-icon icon="expired" class="inline"></pl-icon>
+                          <strong>${until(formatDateFromNow(expiredAt))}.</strong>
+                      </div>`
+                    : nothing}
                 ${tags.map(
                     (tag) => html`
                         <div
-                            class="tiny tag ${tag.class} ellipsis"
-                            style="align-self: start; color: ${tag.color || "inherit"}"
+                            class="tiny tag ${tag.warning ? "warning" : ""} ${tag.color ? "colored" : ""} ellipsis"
+                            style="align-self: start; --tag-color: ${tag.color || "initial"}"
                         >
                             ${tag.icon ? html`<pl-icon icon="${tag.icon}" class="inline"></pl-icon>` : ""}
                             ${tag.name ? html`${tag.name}` : ""}
@@ -369,6 +437,13 @@ export class VaultItemListItem extends LitElement {
                 )}
             </div>
 
+            ${this.showFields ? this._renderFields() : nothing}
+        `;
+    }
+
+    private _renderFields() {
+        const { item, vault } = this;
+        return html`
             <div class="relative">
                 <pl-button
                     class="small round skinny move-left-button"
@@ -386,11 +461,26 @@ export class VaultItemListItem extends LitElement {
                     <pl-icon icon="arrow-right"></pl-icon>
                 </pl-button>
 
-                <div class="item-fields hide-scrollbar" @scroll=${this._scroll}>
+                <div
+                    class="item-fields hide-scrollbar"
+                    ?can-scroll-left=${this._canScrollLeft}
+                    ?can-scroll-right=${this._canScrollRight}
+                    @scroll=${this._scroll}
+                >
                     ${item.fields.map((f: Field, i: number) => {
                         return html`
                             <div
                                 class="item-field hover click"
+                                ?data-flagged=${this.auditType &&
+                                item.auditResults.some(
+                                    (result) => result.type === this.auditType && result.fieldIndex === i
+                                )}
+                                @pointerenter=${(e: PointerEvent) => {
+                                    if (this.revealOnHover && f.def.mask && e.pointerType === "mouse")
+                                        this._revealedField = f;
+                                }}
+                                @pointerleave=${this._maskField}
+                                @pointercancel=${this._maskField}
                                 @click=${(e: MouseEvent) => this._copyField({ vault, item }, i, e)}
                                 draggable="true"
                                 @dragstart=${(e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
@@ -403,7 +493,9 @@ export class VaultItemListItem extends LitElement {
                                     ${f.type === "totp"
                                         ? html`<pl-totp class="item-field-value" .secret=${f.value}></pl-totp>`
                                         : f.value
-                                        ? html` <div class="item-field-value">${f.format(true)}</div>`
+                                        ? html` <div class="item-field-value">
+                                              ${f.format(this._revealedField !== f)}
+                                          </div>`
                                         : html`<div class="item-field-value faded">[${$l("empty")}]</div>`}
                                 </div>
 
@@ -448,6 +540,101 @@ export class VaultItemListItem extends LitElement {
             </div>
         `;
     }
+}
+
+export const vaultItemRowStyles = css`
+    .list-item {
+        position: relative;
+        isolation: isolate;
+        --row-inset: calc(var(--spacing) / 2);
+        --list-item-border-color: var(--items-list-item-border-color);
+        /* Row and header insets, large icon and spacing before the name. */
+        --name-start: calc(1em + 1.8 * var(--font-size-large) + 0.5 * var(--spacing));
+        border-bottom: solid 1px var(--list-item-border-color);
+        border-image: linear-gradient(
+                to right,
+                transparent var(--name-start),
+                var(--list-item-border-color) var(--name-start) calc(100% - 0.5em),
+                transparent calc(100% - 0.5em)
+            )
+            1;
+    }
+
+    .list-item[aria-selected="true"] {
+        color: inherit;
+    }
+
+    .list-item[aria-selected="true"],
+    .list-item:focus:not([aria-selected="true"]) {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .list-item::before,
+    .list-item > .click::after {
+        inset: var(--row-inset);
+        width: auto;
+        height: auto;
+        border-radius: var(--border-radius);
+    }
+
+    .list-item::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        /* Fields and scroll arrows receive pointer events above the row's click target. */
+        .list-item[aria-selected="false"]:has(> .fullbleed:hover)::before {
+            background: var(--color-shade-1);
+        }
+    }
+
+    .list-item:focus-visible::before {
+        outline: 1px solid var(--color-highlight);
+    }
+
+    .list-item[aria-selected="true"]::before {
+        color: var(--list-item-selected-color);
+        box-shadow: var(--menu-item-selected-shadow);
+        background: var(--list-item-selected-background);
+    }
+`;
+
+export function vaultItemRow(
+    { item, vault, warning }: ListItem,
+    onSelect: () => void,
+    {
+        selected = false,
+        multiSelected,
+        auditType,
+    }: { selected?: boolean; multiSelected?: boolean; auditType?: AuditType } = {}
+) {
+    return html`
+        <div
+            role="option"
+            aria-selected="${selected}"
+            aria-label="${item.name}"
+            class="list-item center-aligning horizontal layout"
+            @click=${onSelect}
+        >
+            <div class="fullbleed click"></div>
+            <pl-vault-item-list-item
+                .item=${item}
+                .vault=${vault}
+                .warning=${warning}
+                .auditType=${auditType}
+                .revealOnHover=${!auditType && app.settings.unmaskListFieldsOnHover}
+                .showFields=${!!auditType || app.settings.showItemListFields}
+                ?inert=${!!auditType}
+                .selected=${multiSelected}
+                class="stretch collapse"
+            >
+            </pl-vault-item-list-item>
+        </div>
+    `;
 }
 
 @customElement("pl-items-list")
@@ -532,16 +719,20 @@ export class ItemsList extends StateMixin(LitElement) {
 
     async search(val?: string, focus = true) {
         this._filterShowing = true;
-        await this.updateComplete;
-        setTimeout(() => {
-            if (val && val !== this._filterInput.value) {
-                this._filterInput.value = val;
-                this._updateItems();
-            }
-            if (focus) {
-                this._filterInput.focus();
-            }
-        }, 100);
+        // Remove inert synchronously so iOS opens the keyboard during the tap.
+        if (focus && this.hasUpdated) {
+            this.performUpdate();
+        } else {
+            await this.updateComplete;
+        }
+        if (!this._filterShowing) return;
+        if (val && val !== this._filterInput.value) {
+            this._filterInput.value = val;
+            this._updateItems();
+        }
+        if (focus) {
+            this._filterInput.focus();
+        }
     }
 
     cancelSearch() {
@@ -596,6 +787,7 @@ export class ItemsList extends StateMixin(LitElement) {
 
     static styles = [
         shared,
+        vaultItemRowStyles,
         css`
             :host {
                 display: flex;
@@ -617,16 +809,6 @@ export class ItemsList extends StateMixin(LitElement) {
             main {
                 position: relative;
                 flex: 1;
-            }
-
-            .list-item {
-                --list-item-border-color: var(--items-list-item-border-color);
-                /* overflow: hidden; */
-                border-bottom: solid 1px var(--list-item-border-color);
-            }
-
-            .list-item[aria-selected="true"] {
-                overflow: hidden;
             }
 
             .item-check {
@@ -727,42 +909,40 @@ export class ItemsList extends StateMixin(LitElement) {
             : vault
             ? { title: vault.name, superTitle: org ? org.name : "", icon: "vaults" }
             : tag
-            ? { title: tag, superTitle: "", icon: "tags" }
+            ? { title: tag, superTitle: "", icon: "tag" }
             : audit
             ? { title: titleTextForAudit(audit), superTitle: "", icon: iconForAudit(audit) }
             : { title: $l("All Vaults"), superTitle: "", icon: "vaults" };
 
         return html`
-            <header
-                class="padded spacing horizontal center-aligning layout"
-                ?hidden=${this.multiSelect || this._filterShowing}
-            >
+            <header class="padded spacing horizontal start-aligning layout" ?hidden=${this.multiSelect}>
                 <pl-button
                     class="transparent skinny stretch menu-button header-title"
                     @click=${() =>
                         this.dispatchEvent(new CustomEvent("toggle-menu", { composed: true, bubbles: true }))}
                 >
                     <div
-                        class="half-margined fill-horizontally horizontal spacing center-aligning layout text-left-aligning"
+                        class="half-margined fill-horizontally horizontal spacing start-aligning layout text-left-aligning"
                     >
                         ${heading.iconUrl
                             ? html` <img .src=${heading.iconUrl} class="header-icon" /> `
                             : html` <pl-icon icon="${heading.icon}"></pl-icon> `}
-                        <div class="stretch collapse ellipsis">
+                        <div class="stretch collapse">
                             ${heading.superTitle
-                                ? html`<span class="highlighted">${truncate(heading.superTitle, 10)} / </span>`
-                                : ""}${heading.title}
+                                ? html`<div class="tiny regular company-name ellipsis">${heading.superTitle}</div>`
+                                : ""}
+                            <div class="ellipsis">${heading.title}</div>
                         </div>
                     </div>
                 </pl-button>
 
                 <div class="horizontal layout">
-                    <pl-button class="slim transparent" @click=${() => (this.multiSelect = true)}>
+                    <pl-button class="transparent" @click=${() => (this.multiSelect = true)}>
                         <pl-icon icon="list-check"></pl-icon>
                     </pl-button>
 
                     <pl-button
-                        class="slim transparent"
+                        class="transparent"
                         @click=${() =>
                             this.dispatchEvent(new CustomEvent("create-item", { composed: true, bubbles: true }))}
                         ?disabled=${!this._canCreateItems}
@@ -770,40 +950,24 @@ export class ItemsList extends StateMixin(LitElement) {
                         <pl-icon icon="add"></pl-icon>
                     </pl-button>
 
-                    <pl-button class="slim transparent" @click=${() => this.search()} ?hidden=${this._filterShowing}>
+                    <pl-button
+                        class="transparent"
+                        .label=${$l("Search...")}
+                        ?toggled=${this._filterShowing}
+                        @click=${() => (this._filterShowing ? this.cancelSearch() : this.search())}
+                    >
                         <pl-icon icon="search"></pl-icon>
                     </pl-button>
                 </div>
             </header>
 
-            <header
-                class="padded horizontal center-aligning layout"
-                ?hidden=${this.multiSelect || !this._filterShowing}
-            >
-                <pl-input
-                    class="slim stretch transparent"
-                    .placeholder=${$l("Type To Search")}
-                    id="filterInput"
-                    select-on-focus
-                    @input=${this._updateItems}
-                    @escape=${this.cancelSearch}
-                    @change=${this._updateFilterParam}
-                >
-                    <pl-icon slot="before" class="left-margined left-padded subtle small" icon="search"></pl-icon>
-
-                    <pl-button slot="after" class="slim transparent" @mousedown=${() => this.cancelSearch()}>
-                        <pl-icon icon="cancel"></pl-icon>
-                    </pl-button>
-                </pl-input>
-            </header>
-
             <header class="horizontal padded center-aligning layout" ?hidden=${!this.multiSelect}>
-                <pl-button class="slim transparent" @click=${() => this.cancelMultiSelect()}>
+                <pl-button class="transparent" @click=${() => this.cancelMultiSelect()}>
                     <pl-icon icon="cancel"></pl-icon>
                 </pl-button>
 
                 <pl-button
-                    class="slim transparent"
+                    class="transparent"
                     @click=${() => (this._multiSelect.size ? this.clearSelection() : this.selectAll())}
                 >
                     <pl-icon icon="checkall"> </pl-icon>
@@ -813,22 +977,27 @@ export class ItemsList extends StateMixin(LitElement) {
                     ${$l("{0} items selected", this._multiSelect.size.toString())}
                 </div>
 
-                <pl-button
-                    class="slim transparent"
-                    @click=${() => this._moveItems()}
-                    ?disabled=${!this._multiSelect.size}
-                >
+                <pl-button class="transparent" @click=${() => this._moveItems()} ?disabled=${!this._multiSelect.size}>
                     <pl-icon icon="share"></pl-icon>
                 </pl-button>
 
-                <pl-button
-                    class="slim transparent"
-                    @click=${() => this._deleteItems()}
-                    ?disabled=${!this._multiSelect.size}
-                >
+                <pl-button class="transparent" @click=${() => this._deleteItems()} ?disabled=${!this._multiSelect.size}>
                     <pl-icon icon="delete"></pl-icon>
                 </pl-button>
             </header>
+            <pl-drawer ?collapsed=${!this._filterShowing} ?inert=${!this._filterShowing}>
+                <div class="horizontally-padded bottom-padded">
+                    <pl-search-input
+                        id="filterInput"
+                        cancellable
+                        select-on-focus
+                        .placeholder=${$l("Type To Search")}
+                        @input=${this._updateItems}
+                        @cancel=${this.cancelSearch}
+                        @change=${this._updateFilterParam}
+                    ></pl-search-input>
+                </div>
+            </pl-drawer>
 
             <main>
                 <pl-virtual-list
@@ -840,6 +1009,8 @@ export class ItemsList extends StateMixin(LitElement) {
                     .guard=${(({ item, vault }: ListItem) => [
                         item.name,
                         item.tags,
+                        app.settings.showItemListFields,
+                        app.settings.unmaskListFieldsOnHover,
                         item.fields,
                         vault,
                         item.id === this.selected,
@@ -923,7 +1094,8 @@ export class ItemsList extends StateMixin(LitElement) {
                         "to and cannot be deleted. Do you want to proceed deleting the other items?"
                 ),
                 $l("Yes"),
-                $l("No")
+                $l("No"),
+                { title: $l("Some Items Can’t Be Deleted"), icon: "warning" }
             );
             if (!proceed) {
                 return;
@@ -935,7 +1107,7 @@ export class ItemsList extends StateMixin(LitElement) {
             $l("Are you sure you want to delete these items? This action can not be undone!"),
             $l("Delete {0} Items", selected.length.toString()),
             $l("Cancel"),
-            { type: "destructive" }
+            { title: $l("Delete Items"), icon: "delete", type: "destructive" }
         );
         if (confirmed) {
             await app.deleteItems(selected.map((i) => i.item));
@@ -952,7 +1124,8 @@ export class ItemsList extends StateMixin(LitElement) {
                         "Do you want to proceed moving the other items?"
                 ),
                 $l("Yes"),
-                $l("No")
+                $l("No"),
+                { title: $l("Items with Attachments"), icon: "attachment" }
             );
             if (!proceed) {
                 return;
@@ -967,7 +1140,8 @@ export class ItemsList extends StateMixin(LitElement) {
                         "access to and cannot be moved. Do you want to proceed moving the other items?"
                 ),
                 $l("Yes"),
-                $l("No")
+                $l("No"),
+                { title: $l("Read-Only Items"), icon: "lock" }
             );
             if (!proceed) {
                 return;
@@ -1032,28 +1206,10 @@ export class ItemsList extends StateMixin(LitElement) {
     }
 
     private _renderItem(li: ListItem, _index: number) {
-        const { item, vault, warning } = li;
+        const { item } = li;
         const multiSelected = this.multiSelect ? this._multiSelect.has(item.id) : undefined;
         const selected = this.multiSelect ? !!multiSelected : item.id === this.selected;
 
-        return html`
-            <div
-                role="option"
-                aria-selected="${selected}"
-                aria-label="${item.name}"
-                class="list-item center-aligning horizontal layout"
-                @click=${() => this.selectItem(li)}
-            >
-                <div class="fullbleed click" style="border-radius: inherit"></div>
-                <pl-vault-item-list-item
-                    .item=${item}
-                    .vault=${vault}
-                    .warning=${warning}
-                    .selected=${multiSelected}
-                    class="stretch collapse"
-                >
-                </pl-vault-item-list-item>
-            </div>
-        `;
+        return vaultItemRow(li, () => this.selectItem(li), { selected, multiSelected });
     }
 }

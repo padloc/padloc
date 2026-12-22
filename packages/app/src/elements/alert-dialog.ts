@@ -13,6 +13,7 @@ export interface AlertOptions {
     message?: string | TemplateResult;
     title?: string;
     options?: (string | TemplateResult)[];
+    cancelIndex?: number;
     type?: AlertType;
     icon?: string | null;
     preventDismiss?: boolean;
@@ -39,6 +40,8 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
     icon: string | null = null;
     @property({ attribute: false })
     options: (string | TemplateResult)[] = [];
+    @property({ attribute: false })
+    cancelIndex?: number;
     @property({ type: Boolean, reflect: true })
     vertical: boolean = false;
     @property()
@@ -74,37 +77,34 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         const { message, dialogTitle, options, icon, vertical } = this;
 
         return html`
-            <div class="scrolling-vertically fit">
+            ${dialogTitle ? this.renderHeader(dialogTitle, icon || "info-round") : ""}
+            <div class="dialog-body" ?hidden=${!message}>
                 <div class="padded">
-                    ${dialogTitle || message
+                    ${message
                         ? html`
-                              <div class="margined horizontal layout">
-                                  ${icon ? html` <pl-icon class="big" icon="${icon}"></pl-icon> ` : ""}
+                              <div class="horizontally-margined horizontal layout">
+                                  ${!dialogTitle && icon ? html` <pl-icon class="big" icon="${icon}"></pl-icon> ` : ""}
 
-                                  <div class="stretch fit-horizontally ${icon ? "left-margined" : ""}">
-                                      <div class="bold large bottom-half-margined">${dialogTitle}</div>
+                                  <div class="stretch fit-horizontally ${!dialogTitle && icon ? "left-margined" : ""}">
                                       <div style="word-break: break-word;">${message}</div>
                                   </div>
                               </div>
-
-                              <div class="spacer"></div>
                           `
                         : ""}
-
-                    <div
-                        class="${vertical || options.length > 2 ? "vertical" : "horizontal stretching"} spacing layout"
-                    >
-                        ${options.map(
-                            (o: any, i: number) =>
-                                html`
-                                    <pl-button class="${this._buttonClass(i)}" @click=${() => this.done(i)}>
-                                        ${o}
-                                    </pl-button>
-                                `
-                        )}
-                    </div>
                 </div>
             </div>
+            <footer
+                class="dialog-actions ${vertical || options.length > 2
+                    ? "vertical"
+                    : "horizontal stretching"} spacing layout"
+            >
+                ${options.map(
+                    (o: any, i: number) =>
+                        html`
+                            <pl-button class="${this._buttonClass(i)}" @click=${() => this.done(i)}> ${o} </pl-button>
+                        `
+                )}
+            </footer>
         `;
     }
 
@@ -117,6 +117,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         message = "",
         title = "",
         options = ["OK"],
+        cancelIndex,
         type = "info",
         preventDismiss = false,
         vertical = false,
@@ -133,6 +134,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         this.type = type;
         this.preventDismiss = preventDismiss;
         this.options = options;
+        this.cancelIndex = cancelIndex;
         this.vertical = vertical;
         this.icon = icon;
         if (typeof preventAutoClose !== "undefined") {
@@ -164,7 +166,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
             case "warning":
                 return "error";
             case "success":
-                return "success";
+                return "check";
             case "question":
             case "choice":
             case "destructive":
@@ -175,6 +177,9 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
     }
 
     private _buttonClass(i: number) {
+        if (i === this.cancelIndex) {
+            return "transparent";
+        }
         if (i === 0) {
             return this.type === "destructive" ? "negative" : this.type !== "choice" ? "primary" : "";
         } else {

@@ -40,11 +40,11 @@ export class Recover extends StartForm {
 
     render() {
         return html`
-            <div class="fullbleed center-justifying vertical layout">
+            <div class="fullbleed double-padded center-justifying vertical layout">
                 <div class="fit scrolling center-aligning vertical layout">
-                    <form class="padded spacing vertical layout">
+                    <form class="padded spacing vertical layout animated">
                         <pl-button
-                            class="small inline slim horizontal spacing center-aligning layout transparent slim back-button animated"
+                            class="small inline slim horizontal spacing center-aligning layout transparent slim back-button"
                             @click=${() => router.go("login")}
                             style="align-self: flex-start"
                         >
@@ -52,9 +52,9 @@ export class Recover extends StartForm {
                             <div>${$l("Back To Login")}</div>
                         </pl-button>
 
-                        <h1 class="huge animated text-centering">${$l("Recover Account")}</h1>
+                        <h1 class="huge text-centering">${$l("Recover Account")}</h1>
 
-                        <div class="padded text-centering small animated">
+                        <div class="padded text-centering small">
                             ${$l("Please enter your email address and new master password.")}
                         </div>
 
@@ -63,10 +63,11 @@ export class Recover extends StartForm {
                             type="email"
                             required
                             .label=${$l("Email Address")}
+                            .placeholder=${$l("Enter email address")}
                             .value=${this._email}
-                            class="animated"
                             @enter=${() => this._submit()}
                         >
+                            ${this._labelIcon("mail")}
                         </pl-input>
 
                         <pl-input
@@ -74,10 +75,11 @@ export class Recover extends StartForm {
                             type="password"
                             required
                             .label=${$l("New Master Password")}
-                            class="animated"
+                            .placeholder=${$l("Enter new master password")}
                             @change=${() => this._updatePwdStrength()}
                             @enter=${() => this._submit()}
                         >
+                            ${this._labelIcon("lock")}
                         </pl-input>
 
                         <div class="negative inverted padded text-centering card" ?hidden=${!this._weakPassword}>
@@ -89,13 +91,14 @@ export class Recover extends StartForm {
                             type="password"
                             required
                             .label=${$l("Repeat Master Password")}
-                            class="animated"
+                            .placeholder=${$l("Repeat Master Password")}
                             @enter=${() => this._submit()}
                         >
+                            ${this._labelIcon("lock")}
                         </pl-input>
 
                         <div
-                            class="negative inverted double-padded text-centering small card text-left-aligning recovery-notes animated"
+                            class="negative inverted double-padded text-centering small card text-left-aligning recovery-notes"
                         >
                             ${$l(
                                 "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible " +
@@ -126,7 +129,7 @@ export class Recover extends StartForm {
                             </ul>
                         </div>
 
-                        <pl-button id="submitButton" class="animated" @click=${() => this._submit()}>
+                        <pl-button id="submitButton" class="top-margined" @click=${() => this._submit()}>
                             ${$l("Recover Account")}
                         </pl-button>
                     </form>
@@ -145,18 +148,25 @@ export class Recover extends StartForm {
 
         if (this._emailInput.invalid) {
             await alert(this._emailInput.validationMessage || $l("Please enter a valid email address!"), {
+                title: $l("Invalid Email Address"),
                 type: "warning",
             });
             return;
         }
 
         if (!this._passwordInput.value) {
-            await alert($l("Please enter a master password!"), { type: "warning" });
+            await alert($l("Please enter a master password!"), {
+                title: $l("Master Password Required"),
+                type: "warning",
+            });
             return;
         }
 
         if (this._passwordInput.value !== this._repeatPasswordInput.value) {
-            await alert($l("You didn't repeat your master password correctly. Try again!"), { type: "warning" });
+            await alert($l("You didn't repeat your master password correctly. Try again!"), {
+                title: $l("Passwords Don’t Match"),
+                type: "warning",
+            });
             return;
         }
 
@@ -189,10 +199,7 @@ export class Recover extends StartForm {
             $l("All data in your personal vault **WILL BE DELETED** and cannot be recovered!"),
             $l("Delete data and recover account"),
             $l("Cancel"),
-            {
-                icon: "warning",
-                type: "destructive",
-            }
+            { title: $l("Recover Account"), icon: "warning", type: "destructive" }
         );
 
         if (doRecover) {

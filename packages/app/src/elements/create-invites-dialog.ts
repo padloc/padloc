@@ -105,12 +105,6 @@ export class CreateInvitesDialog extends Dialog<Org, Invite[]> {
     static styles = [
         ...Dialog.styles,
         css`
-            pl-input {
-                flex-wrap: wrap;
-                padding: 0.2em 0.7em 0.7em 0.7em;
-                --input-padding: 0.5em 0 0 0;
-            }
-
             .tag {
                 margin-top: 0.5em;
             }
@@ -121,10 +115,8 @@ export class CreateInvitesDialog extends Dialog<Org, Invite[]> {
 
             .email-count {
                 ${fontWeightWithIcon(700)}
-                position: absolute;
-                bottom: var(--spacing);
-                right: var(--spacing);
-                margin: 0;
+                margin-inline-end: var(--spacing);
+                white-space: nowrap;
                 font-size: var(--font-size-small);
             }
 
@@ -136,53 +128,53 @@ export class CreateInvitesDialog extends Dialog<Org, Invite[]> {
 
     renderContent() {
         return html`
-            <h1 class="big padded text-centering">${$l("Invite New Members")}</h1>
-
-            <div class="small subtle text-centering horizontally-padded">
-                ${$l(
-                    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
-                    this._maxEmails.toString()
-                )}
-            </div>
-
-            <pl-input
-                class="small margined"
-                .placeholder=${$l("Enter Email Address")}
-                type="email"
-                @enter=${this._enter}
-                @input=${this._input}
-                @blur=${this._enter}
-                @keydown=${this._keydown}
-            >
-                <div class="horizontal wrapping spacing layout" slot="above">
-                    ${this._emails.map(
-                        (email) => html`
-                            <div
-                                class="small center-aligning horizontal layout tag ${this._isValid(email)
-                                    ? ""
-                                    : "warning"}"
-                            >
-                                ${!this._isValid(email) ? html`<pl-icon icon="warning"></pl-icon>` : ""}
-                                <div>${email}</div>
-                                <pl-button class="small skinny transparent" @click=${() => this._remove(email)}>
-                                    <pl-icon icon="cancel"></pl-icon>
-                                </pl-button>
-                            </div>
-                        `
+            ${this.renderHeader($l("Invite New Members"), "invite")}
+            <div class="dialog-body">
+                <div class="small subtle padded horizontally-margined">
+                    ${$l(
+                        "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+                        this._maxEmails.toString()
                     )}
                 </div>
 
-                <div class="email-count" ?warning=${this._emails.length > this._maxEmails} slot="after">
-                    ${this._emails.length}/${this._maxEmails}
-                </div>
-            </pl-input>
+                <pl-input
+                    class="margined"
+                    .placeholder=${$l("Enter Email Address")}
+                    type="email"
+                    @enter=${this._enter}
+                    @input=${this._input}
+                    @blur=${this._enter}
+                    @keydown=${this._keydown}
+                >
+                    <div class="horizontal wrapping spacing layout horizontally-padded" slot="above">
+                        ${this._emails.map(
+                            (email) => html`
+                                <div
+                                    class="small center-aligning horizontal layout tag ${this._isValid(email)
+                                        ? ""
+                                        : "warning"}"
+                                >
+                                    ${!this._isValid(email) ? html`<pl-icon icon="warning"></pl-icon>` : ""}
+                                    <div>${email}</div>
+                                    <pl-button class="small skinny transparent" @click=${() => this._remove(email)}>
+                                        <pl-icon icon="cancel"></pl-icon>
+                                    </pl-button>
+                                </div>
+                            `
+                        )}
+                    </div>
 
-            <div class="margined padded inverted red card" ?hidden=${!this._error}>${this._error}</div>
+                    <div class="email-count" ?warning=${this._emails.length > this._maxEmails} slot="after">
+                        ${this._emails.length}/${this._maxEmails}
+                    </div>
+                </pl-input>
 
-            <div class="padded spacing horizontal evenly stretching layout">
-                <pl-button id="submitButton" @click=${this._submit} class="primary"> ${$l("Submit")} </pl-button>
-                <pl-button @click=${this.dismiss}>${$l("Cancel")}</pl-button>
+                <div class="margined padded inverted red card" ?hidden=${!this._error}>${this._error}</div>
             </div>
+            <footer class="dialog-actions horizontal evenly stretching spacing layout">
+                <pl-button id="submitButton" @click=${this._submit} class="primary"> ${$l("Submit")} </pl-button>
+                <pl-button class="transparent" @click=${this.dismiss}>${$l("Cancel")}</pl-button>
+            </footer>
         `;
     }
 }

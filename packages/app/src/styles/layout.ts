@@ -2,6 +2,11 @@ import { css } from "lit";
 import { fullbleed } from "./mixins";
 
 export const layout = css`
+    /* Keep the scroll cue above visible action bars inside a panel. */
+    pl-scroller:has(+ .layout:not([hidden])) {
+        --scroller-bottom-shadow-opacity: 1;
+    }
+
     .fullbleed {
         ${fullbleed()};
     }
@@ -142,11 +147,6 @@ export const layout = css`
         padding-bottom: var(--spacing);
     }
 
-    .horizontally-double-padded {
-        padding-left: calc(2 * var(--spacing));
-        padding-right: calc(2 * var(--spacing));
-    }
-
     .horizontally-half-padded {
         padding-left: calc(0.5 * var(--spacing));
         padding-right: calc(0.5 * var(--spacing));
@@ -184,22 +184,8 @@ export const layout = css`
         margin-right: calc(2 * var(--spacing));
     }
 
-    .vertically-half-margined {
-        margin-top: calc(0.5 * var(--spacing));
-        margin-bottom: calc(0.5 * var(--spacing));
-    }
-
-    .vertically-double-margined {
-        margin-top: calc(2 * var(--spacing));
-        margin-bottom: calc(2 * var(--spacing));
-    }
-
     .bottom-margined {
         margin-bottom: var(--spacing);
-    }
-
-    .bottom-half-margined {
-        margin-bottom: calc(0.5 * var(--spacing));
     }
 
     .top-margined {
@@ -279,18 +265,14 @@ export const layout = css`
         overflow: auto;
     }
 
-    .scrolling-vertically {
-        overflow: hidden auto;
-    }
-
-    .scrolling-horizontally {
-        overflow: auto hidden;
-    }
-
     .grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(var(--grid-column-width, 10em), 1fr));
         grid-gap: var(--spacing);
+    }
+
+    :host(:is(pl-member-view, pl-group-view, pl-vault-view, pl-invite-view, pl-org-settings)) header > .back-button {
+        align-self: flex-start;
     }
 
     .layout.pane {
@@ -300,7 +282,6 @@ export const layout = css`
     .layout.pane > :first-child {
         width: 100%;
         max-width: var(--pane-left-width, 25em);
-        border-right: solid 1px var(--border-color);
         flex: 1;
     }
 
@@ -308,24 +289,61 @@ export const layout = css`
         flex: 1;
     }
 
-    .min-width-10em {
-        min-width: 10em;
+    .pane > .gutter {
+        display: none;
     }
 
-    .min-width-20em {
-        min-width: 20em;
-    }
+    @media (min-width: 801px) {
+        .layout.pane {
+            overflow: visible;
+        }
 
-    .min-width-30em {
-        min-width: 30em;
-    }
+        .layout.pane > :not(.gutter) {
+            background: var(--color-background);
+            min-width: 0;
+            overflow: hidden;
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--panel-shadow);
+        }
 
-    .min-width-40em {
-        min-width: 40em;
-    }
+        .layout.pane.resizable > :first-child {
+            max-width: none;
+            flex: 0 0 calc(var(--list-width) - var(--spacing) / 2);
+        }
 
-    .max-width-10em {
-        max-width: 10em;
+        .layout.pane:not(.resizable) {
+            gap: var(--spacing);
+        }
+
+        .pane > .gutter {
+            display: grid;
+            place-items: center;
+            position: relative;
+            width: var(--spacing);
+            cursor: col-resize;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .pane > .gutter::before {
+            content: "";
+            position: absolute;
+            inset: 0 -0.25em;
+            z-index: 1;
+        }
+
+        .pane > .gutter:is(:hover, :focus-visible, :active)::after {
+            content: "";
+            height: 3em;
+            width: 0.2em;
+            border-radius: var(--border-radius);
+            background: var(--color-highlight);
+            opacity: 0.45;
+        }
+
+        .pane > .gutter:focus-visible::after {
+            opacity: 0.8;
+        }
     }
 
     .max-width-20em {
@@ -336,34 +354,27 @@ export const layout = css`
         max-width: 30em;
     }
 
-    .max-width-40em {
-        max-width: 40em;
-    }
-
-    .top-right-corner {
-        position: absolute;
-        top: var(--spacing);
-        right: var(--spacing);
-        z-index: 1;
-    }
-
-    @media (min-width: 701px) {
+    @media (min-width: 801px) {
         .back-button,
         .narrow-only {
             display: none;
         }
     }
 
-    @media (min-width: 1001px) {
+    @media (min-width: 1101px) {
         .menu-button {
             pointer-events: none !important;
         }
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 800px) {
         /* header {
             box-shadow: rgb(0 0 0 / 30%) 0px 1px 6px -3px !important;
         } */
+
+        .layout.pane {
+            background: var(--color-background);
+        }
 
         .layout.pane > :first-child {
             ${fullbleed()};

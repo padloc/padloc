@@ -309,6 +309,7 @@ export class FieldElement extends LitElement {
             case "text":
                 return html`
                     <pl-textarea
+                        .placeholder=${$l("Enter text")}
                         class="value-input"
                         autosize
                         .value=${this.field.value}

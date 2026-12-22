@@ -91,13 +91,14 @@ export class Unlock extends StartForm {
     ];
 
     render() {
-        const email = app.account && app.account.email;
+        const email = app.account?.email;
+        const name = app.account?.name?.trim();
         const invite = this._invite;
         return html`
             <div class="fullbleed double-padded center-aligning vertical layout">
                 <div class="stretch"></div>
 
-                <pl-logo class="animated"></pl-logo>
+                <pl-logo draw></pl-logo>
 
                 ${this.app.session?.asAdmin
                     ? html`
@@ -132,10 +133,15 @@ export class Unlock extends StartForm {
 
                 <form class="double-spacing double-padded vertical layout animated">
                     <div class="subtle small horizontally-padded">
-                        ${$l("Welcome back! Please enter your master password to unlock the app.")}
+                        ${name
+                            ? html`${$l("Welcome back,")} <strong class="break-words">${name}</strong>!
+                                  ${$l("Please enter your master password to unlock the app.")}`
+                            : $l("Welcome back! Please enter your master password to unlock the app.")}
                     </div>
 
                     <pl-input .label=${$l("Logged In As")} .value="${email || ""}" readonly>
+                        ${this._labelIcon("user")}
+
                         <pl-button class="slim transparent round right-half-margined" slot="after">
                             <pl-icon icon="more"></pl-icon>
                         </pl-button>
@@ -143,7 +149,7 @@ export class Unlock extends StartForm {
                         <pl-popover hide-on-click slot="after">
                             <pl-list>
                                 <div
-                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${this._logout}
                                 >
                                     <pl-icon icon="logout"></pl-icon>
@@ -151,7 +157,7 @@ export class Unlock extends StartForm {
                                 </div>
 
                                 <div
-                                    class="small double-padded list-item center-aligning spacing horizontal layout hover click"
+                                    class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
                                     @click=${() => router.go("recover", { email: app.account!.email })}
                                 >
                                     <pl-icon icon="question"></pl-icon>
@@ -164,11 +170,13 @@ export class Unlock extends StartForm {
                     <pl-password-input
                         id="passwordInput"
                         required
-                        .label=${$l("Enter Master Password")}
+                        .label=${$l("Master Password")}
+                        .placeholder=${$l("Enter master password.")}
                         select-on-focus
                         @enter=${() => this._submit()}
                         @input=${() => this.requestUpdate()}
                     >
+                        ${this._labelIcon("lock")}
                     </pl-password-input>
 
                     <pl-button
@@ -240,7 +248,8 @@ export class Unlock extends StartForm {
                 const recover = await confirm(
                     $l("Can't remember your master password?"),
                     $l("Recover Account"),
-                    $l("Try Again")
+                    $l("Try Again"),
+                    { title: $l("Recover Account"), icon: "key" }
                 );
                 if (recover) {
                     router.go("recover", { email: app.account!.email });
