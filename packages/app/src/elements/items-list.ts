@@ -719,17 +719,20 @@ export class ItemsList extends StateMixin(LitElement) {
 
     async search(val?: string, focus = true) {
         this._filterShowing = true;
-        await this.updateComplete;
-        setTimeout(() => {
-            if (!this._filterShowing) return;
-            if (val && val !== this._filterInput.value) {
-                this._filterInput.value = val;
-                this._updateItems();
-            }
-            if (focus) {
-                this._filterInput.focus();
-            }
-        }, 100);
+        // Remove inert synchronously so iOS opens the keyboard during the tap.
+        if (focus && this.hasUpdated) {
+            this.performUpdate();
+        } else {
+            await this.updateComplete;
+        }
+        if (!this._filterShowing) return;
+        if (val && val !== this._filterInput.value) {
+            this._filterInput.value = val;
+            this._updateItems();
+        }
+        if (focus) {
+            this._filterInput.focus();
+        }
     }
 
     cancelSearch() {

@@ -5,6 +5,22 @@ import { initializeExternalLinks } from "./links";
 function createApp() {
     const app = document.createElement("pl-app");
     document.body.appendChild(app);
+    window.app.loaded.then(() => {
+        document.body.classList.remove("starting");
+        const syncTheme = () => {
+            const { theme } = window.app.state.settings;
+            const scheme = theme === "auto" ? "" : theme;
+            if (document.documentElement.style.colorScheme === scheme) return;
+            document.documentElement.style.colorScheme = scheme;
+            try {
+                localStorage.setItem("padloc-startup-theme", theme);
+            } catch {
+                // The startup hint is optional.
+            }
+        };
+        syncTheme();
+        window.app.subscribe(syncTheme);
+    });
     if (isMobile) {
         import("./lifecycle")
             .then(({ initializeLifecycle }) => initializeLifecycle())
