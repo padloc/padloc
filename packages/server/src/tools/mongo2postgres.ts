@@ -20,7 +20,7 @@ function getMongoClient(config: MongoDBStorageConfig) {
 }
 
 function getPostgresPool(config: PostgresConfig) {
-    const { host, user, password, port, database, tls, tlsCAFile } = config;
+    const { host, user, password, port, database, tls, tlsCAFile, tlsRejectUnauthorized } = config;
     const tlsCAFilePath = tlsCAFile && resolve(process.cwd(), tlsCAFile);
     const ca = tlsCAFilePath && readFileSync(tlsCAFilePath).toString();
     return new Pool({
@@ -31,7 +31,7 @@ function getPostgresPool(config: PostgresConfig) {
         database,
         ssl: tls
             ? {
-                  rejectUnauthorized: false,
+                  rejectUnauthorized: tlsRejectUnauthorized,
                   ca,
               }
             : undefined,
