@@ -20,6 +20,7 @@ interface RequestOptions {
 export type PasskeyRequest =
     | (RequestOptions & {
           operation: "create";
+          rpName?: string;
           userHandle: string;
           userName: string;
           excludeCredentials: string[];
@@ -53,12 +54,14 @@ export interface ApprovalDetails {
     operation: PasskeyRequest["operation"];
     origin: string;
     locked: boolean;
+    itemName?: string;
     userName?: string;
     favicon?: string;
     choices: { icon?: string; id: string; name: string; description?: string; created?: number }[];
 }
 
 export interface SavedItem {
+    icon: string;
     id: string;
     name: string;
 }
@@ -108,6 +111,7 @@ export function isPasskeyRequest(message: unknown): message is PasskeyRequest {
     }
     if (request.operation === "create") {
         return (
+            (request.rpName === undefined || (typeof request.rpName === "string" && request.rpName.length <= 256)) &&
             isEncodedBytes(request.userHandle, 1, 64) &&
             typeof request.userName === "string" &&
             request.userName.length > 0 &&

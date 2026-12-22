@@ -208,7 +208,7 @@ suite("Vault sync integrity", () => {
         await app.syncVault({ id: vault.id });
         await other.syncVault({ id: vault.id });
         const synced = other.getItem(legacy.id)!.item;
-        assert.deepEqual(synced.passkeys, [first, next]);
+        assert.deepEqual(synced.passkeys, [next, first]);
         assert.deepEqual(synced.updated, updated);
         assert.equal(synced.history.length, 0);
         const used = new Date();
@@ -217,16 +217,30 @@ suite("Vault sync integrity", () => {
         await other.syncVault({ id: vault.id });
         await app.syncVault({ id: vault.id });
         const item = app.getItem(legacy.id)!.item;
-        assert.equal(item.passkeys[0].lastUsed, undefined);
-        assert.deepEqual(item.passkeys[1].lastUsed, used);
-        await app.updateItem(item, { passkeyOrder: [next.credentialId, first.credentialId] });
+        assert.equal(item.passkeys[1].lastUsed, undefined);
+        assert.deepEqual(item.passkeys[0].lastUsed, used);
+        await app.updateItem(item, { passkeyOrder: [first.credentialId, next.credentialId] });
         await other.syncVault({ id: vault.id });
         const reordered = other.getItem(legacy.id)!.item;
         assert.deepEqual(reordered.passkeys, [item.passkeys[1], item.passkeys[0]]);
         assert.equal(reordered.history.length, 0);
         await app.updateItem(app.getItem(legacy.id)!.item, { removePasskeys: new Set([first.credentialId]) });
         await other.syncVault({ id: vault.id });
-        assert.deepEqual(other.getItem(legacy.id)!.item.passkeys, [item.passkeys[1]]);
+        assert.deepEqual(other.getItem(legacy.id)!.item.passkeys, [item.passkeys[0]]);
+    });
+
+    test("counts items with passkeys once until the last passkey is removed", async () => {
+        const { app } = await fixture();
+        const items = app.mainVault!.items;
+        const id = "item-private";
+        assert.equal(app.count.passkeys, 0);
+        items.addPasskey(id, new Passkey({ credentialId: "first" }));
+        items.addPasskey(id, new Passkey({ credentialId: "second" }));
+        assert.equal(app.count.passkeys, 1);
+        await app.updateItem(items.get(id)!, { removePasskeys: new Set(["first"]) }, false);
+        assert.equal(app.count.passkeys, 1);
+        await app.updateItem(items.get(id)!, { removePasskeys: new Set(["second"]) }, false);
+        assert.equal(app.count.passkeys, 0);
     });
 
     test("attaching to a password item preserves existing data and rejects missing destinations", async () => {
@@ -249,6 +263,16 @@ suite("Vault sync integrity", () => {
         assert.deepEqual(item, before);
     });
 
+    test("keeps multiple pending passkeys first without disturbing a synced reorder", () => {
+        const [a, b, c, d] = ["a", "b", "c", "d"].map((credentialId) => new Passkey({ credentialId }));
+        const local = new VaultItemCollection([new VaultItem({ id: "login", passkeys: [a, b] })]);
+        local.addPasskey("login", c);
+        local.addPasskey("login", d);
+        assert.deepEqual(local.get("login")!.passkeys, [d, c, a, b]);
+        local.merge(new VaultItemCollection([new VaultItem({ id: "login", passkeys: [b, a] })]));
+        assert.deepEqual(local.get("login")!.passkeys, [d, c, b, a]);
+    });
+
     test("merges reordered passkeys with concurrent usage, additions and deletion", () => {
         const [a, b, c, d] = ["a", "b", "c", "d"].map((credentialId) => new Passkey({ credentialId }));
         const login = (...passkeys: Passkey[]) => new VaultItem({ id: "login", passkeys });
@@ -256,15 +280,15 @@ suite("Vault sync integrity", () => {
         const remote = local.clone();
         local.update(login(c, b, a));
         const used = new Date();
-        remote.update(login(new Passkey({ ...a, lastUsed: used }), c, d));
+        remote.update(login(d, new Passkey({ ...a, lastUsed: used }), c));
         remote.clearChanges();
         local.merge(remote);
         const keys = local.get("login")!.passkeys;
         assert.deepEqual(
             keys.map((key) => key.credentialId),
-            ["c", "a", "d"]
+            ["d", "c", "a"]
         );
-        assert.deepEqual(keys[1].lastUsed, used);
+        assert.deepEqual(keys[2].lastUsed, used);
     });
 
     test("concurrent passkey additions preserve field edits and do not restore a deleted credential", () => {
@@ -281,7 +305,7 @@ suite("Vault sync integrity", () => {
         assert.equal(restored.get("login")!.name, "After");
         assert.deepEqual(
             restored.get("login")!.passkeys.map((p) => p.credentialId),
-            ["right", "left"]
+            ["left", "right"]
         );
         assert.ok(restored.hasChanges);
     });

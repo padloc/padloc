@@ -74,7 +74,7 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
             this._rememberPasskeys(item);
             this._passkeyOnly.add(id);
         }
-        item.passkeys = [...item.passkeys, passkey];
+        item.passkeys = [passkey, ...item.passkeys];
         this._changes.set(id, new Date());
         return true;
     }
@@ -158,11 +158,11 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
                 }
                 merged.push(key);
             }
-            for (const key of pending.values()) {
-                if (!original.has(key.credentialId)) {
-                    merged.push(key);
-                    changed = true;
-                }
+            // Keep pending additions in their local order, ahead of the remote list.
+            const additions = [...pending.values()].filter((key) => !original.has(key.credentialId));
+            if (additions.length) {
+                merged.unshift(...additions);
+                changed = true;
             }
             const target = this._passkeyOnly.has(id) ? remote : local;
             this._rememberPasskeys(remote);

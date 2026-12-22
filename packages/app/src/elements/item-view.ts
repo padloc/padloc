@@ -1,4 +1,4 @@
-import { orderPasskeys } from "@padloc/core/src/passkey";
+import { orderPasskeys, Passkey } from "@padloc/core/src/passkey";
 import { rowActions, rowActionStyles } from "./row-actions";
 import { vaultLabel } from "./vault-label";
 import "./item-icon";
@@ -667,7 +667,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                                   ${this._editing
                                                       ? rowActions(
                                                             $l("Remove passkey"),
-                                                            () => this._removePasskey(passkey.credentialId),
+                                                            () => this._removePasskey(passkey),
                                                             passkeys.length > 1
                                                                 ? (to: number) => {
                                                                       this._passkeyOrder = moveRow(
@@ -924,10 +924,13 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
     }
 
-    private async _removePasskey(id: string) {
+    private async _removePasskey({ credentialId: id, rpId }: Passkey) {
         if (
             await confirm(
-                $l("Delete this passkey from Padloc? To revoke it, also remove it in the website's security settings."),
+                $l(
+                    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+                    rpId
+                ),
                 $l("Remove"),
                 $l("Cancel"),
                 { title: $l("Remove passkey"), type: "destructive" }

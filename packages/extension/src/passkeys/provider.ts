@@ -202,7 +202,7 @@ export class PasskeyProvider {
                 void this._run(() =>
                     resume
                         ? this._resume(ceremony, message.unlockId as string)
-                        : this._approve(ceremony, message.choice)
+                        : this._approve(ceremony, message.choice, message.itemName)
                 )
                     .catch(() => {
                         if (resume) this._finish(ceremony, { status: "native" });
@@ -228,6 +228,7 @@ export class PasskeyProvider {
         if (unlockId && this._app.mainVault) {
             if (request.operation === "create") {
                 details.userName = request.userName;
+                details.itemName = request.rpName?.trim() || ceremony.rpId;
                 details.favicon = ceremony.favicon;
                 details.choices = registrationItems(this._app.mainVault.items, ceremony.rpId, request.userName);
             } else {
@@ -280,7 +281,7 @@ export class PasskeyProvider {
         );
     }
 
-    private async _approve(ceremony: Ceremony, choice: unknown) {
+    private async _approve(ceremony: Ceremony, choice: unknown, itemName: unknown) {
         if (!(await this._isCurrent(ceremony))) {
             this._finish(ceremony, { status: "cancel" });
             return;
@@ -299,9 +300,11 @@ export class PasskeyProvider {
                 this._finish(ceremony, { status: "duplicate" });
                 return;
             }
+            const name = typeof itemName === "string" ? itemName.trim() : "";
+            if (!choice && !name) throw new Error();
             const { passkey, credential } = await createPasskey(request, origin, rpId, verified);
             if (!(await this._isCurrent(ceremony))) return;
-            savedItem = await this._savePasskey(choice, passkey, origin);
+            savedItem = await this._savePasskey(choice, passkey, origin, name);
             result = { status: "success", credential };
         } else {
             used = this._matches(ceremony).find(({ passkey }) => passkey.credentialId === choice);
@@ -329,7 +332,7 @@ export class PasskeyProvider {
         }
     }
 
-    private async _savePasskey(destination: string, passkey: Passkey, origin: string) {
+    private async _savePasskey(destination: string, passkey: Passkey, origin: string, name: string) {
         const vault = this._app.mainVault;
         if (!vault || vault.org || !this._app.isEditable(vault)) throw new Error();
         const { passkeyFormat } = vault;
@@ -347,7 +350,8 @@ export class PasskeyProvider {
             vault.items.update(
                 new VaultItem({
                     id,
-                    name: passkey.rpId + " passkey",
+                    name,
+                    icon: "passkey",
                     fields: [
                         new Field({ type: FieldType.Username, name: "Username", value: passkey.userName }),
                         new Field({ type: FieldType.Url, name: "Website", value: origin }),
@@ -368,7 +372,7 @@ export class PasskeyProvider {
                 current.items.changeSnapshot().has(id)
             )
                 throw new Error();
-            return { id, name: saved.name };
+            return { id, name: saved.name, icon: saved.icon || "web" };
         } catch (error) {
             const current = this._app.mainVault;
             const item = current?.items.get(id);

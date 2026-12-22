@@ -138,6 +138,21 @@ suite("Website passkey credentials", () => {
         assert.equal(matchingPasskeys([item], rpId, { ...create, excludeCredentials: [] }).length, 0);
     });
 
+    test("accepts an optional bounded website display name for new items", () => {
+        const request = {
+            operation: "create",
+            challenge: "AQID",
+            excludeCredentials: [],
+            userHandle: "AQ",
+            userName: "user",
+            credProps: false,
+        };
+        assert.ok(isPasskeyRequest(request));
+        assert.ok(isPasskeyRequest({ ...request, rpName: "Example Store" }));
+        assert.ok(!isPasskeyRequest({ ...request, rpName: 123 }));
+        assert.ok(!isPasskeyRequest({ ...request, rpName: "a".repeat(257) }));
+    });
+
     test("suggests matching personal items without including password values", () => {
         const match = new VaultItem({
             id: "match",

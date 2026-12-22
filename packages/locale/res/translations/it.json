@@ -820,7 +820,7 @@
     "Rimuovi Campo"
   ],
   [
-    "Delete this passkey from Padloc? To revoke it, also remove it in the website's security settings.",
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
     ""
   ],
   [
@@ -882,6 +882,10 @@
   [
     "You don't have any attachments yet.",
     "Non hai ancora nessun allegato."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    ""
   ],
   [
     "You don't have any favorites yet.",
@@ -2636,11 +2640,11 @@
     ""
   ],
   [
-    "Would you like to save this passkey in Padloc?",
+    "Save passkey in Padloc?",
     ""
   ],
   [
-    "Would you like to sign in with a passkey from Padloc?",
+    "Use passkey to sign in?",
     ""
   ],
   [

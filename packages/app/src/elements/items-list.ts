@@ -44,6 +44,7 @@ export interface ItemsFilter {
     tag?: Tag;
     favorites?: boolean;
     attachments?: boolean;
+    passkeys?: boolean;
     recent?: boolean;
     host?: boolean;
     report?: AuditType;
@@ -395,6 +396,10 @@ export class VaultItemListItem extends LitElement {
             });
         }
 
+        if (item.passkeys.length) {
+            tags.push({ name: "", icon: "passkey", color: "var(--passkey-color)" });
+        }
+
         if (app.account!.favorites.has(item.id)) {
             tags.push({
                 name: "",
@@ -428,6 +433,7 @@ export class VaultItemListItem extends LitElement {
                     (tag) => html`
                         <div
                             class="tiny tag ${tag.warning ? "warning" : ""} ${tag.color ? "colored" : ""} ellipsis"
+                            title=${tag.icon === "passkey" ? $l("Passkeys") : nothing}
                             style="align-self: start; --tag-color: ${tag.color || "initial"}"
                         >
                             ${tag.icon ? html`<pl-icon icon="${tag.icon}" class="inline"></pl-icon>` : ""}
@@ -852,7 +858,16 @@ export class ItemsList extends StateMixin(LitElement) {
     ];
 
     render() {
-        const { favorites, recent, attachments, host, vault: vaultId, tag, report: audit } = this.filter || {};
+        const {
+            favorites,
+            recent,
+            attachments,
+            passkeys,
+            host,
+            vault: vaultId,
+            tag,
+            report: audit,
+        } = this.filter || {};
         const placeholder = this._listItems.length
             ? {}
             : this._filterShowing
@@ -869,6 +884,11 @@ export class ItemsList extends StateMixin(LitElement) {
             ? {
                   icon: "attachment",
                   text: $l("You don't have any attachments yet."),
+              }
+            : passkeys
+            ? {
+                  icon: "passkey",
+                  text: $l("You don't have any passkeys yet."),
               }
             : favorites
             ? {
@@ -899,6 +919,8 @@ export class ItemsList extends StateMixin(LitElement) {
             ? { title: $l("Recently Used"), superTitle: "", icon: "time" }
             : attachments
             ? { title: $l("Attachments"), superTitle: "", icon: "attachment" }
+            : passkeys
+            ? { title: $l("Passkeys"), superTitle: "", icon: "passkey" }
             : host
             ? {
                   title: new URL(this.state.context.browser?.url!).hostname.replace(/^www\./, ""),
@@ -1156,7 +1178,16 @@ export class ItemsList extends StateMixin(LitElement) {
     }
 
     private _getItems(): ListItem[] {
-        const { vault: vaultId, tag, favorites, attachments, recent, host, report: audit } = this.filter || {};
+        const {
+            vault: vaultId,
+            tag,
+            favorites,
+            attachments,
+            passkeys,
+            recent,
+            host,
+            report: audit,
+        } = this.filter || {};
         const filter = (this._filterInput && this._filterInput.value) || "";
         const recentThreshold = new Date(Date.now() - app.settings.recentLimit * 24 * 60 * 60 * 1000);
 
@@ -1180,6 +1211,7 @@ export class ItemsList extends StateMixin(LitElement) {
                         (!tag || item.tags.includes(tag)) &&
                         (!favorites || app.account!.favorites.has(item.id)) &&
                         (!attachments || !!item.attachments.length) &&
+                        (!passkeys || !!item.passkeys.length) &&
                         (!recent ||
                             (app.state.lastUsed.has(item.id) && app.state.lastUsed.get(item.id)! > recentThreshold)) &&
                         (!audit || item.auditResults.some((auditResult) => auditResult.type === audit))

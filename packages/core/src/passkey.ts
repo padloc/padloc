@@ -20,13 +20,9 @@ export class Passkey extends Serializable {
     }
 }
 
-// Apply an editor's order to live credentials, keeping newly synced additions at the end.
+// Apply an editor's order to live credentials, keeping newly synced additions at the top.
 export function orderPasskeys(keys: Passkey[], order?: readonly string[]) {
     if (!order) return keys;
     const positions = new Map(order.map((id, i) => [id, i]));
-    return keys
-        .slice()
-        .sort(
-            (a, b) => (positions.get(a.credentialId) ?? order.length) - (positions.get(b.credentialId) ?? order.length)
-        );
+    return keys.slice().sort((a, b) => (positions.get(a.credentialId) ?? -1) - (positions.get(b.credentialId) ?? -1));
 }

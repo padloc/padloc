@@ -436,6 +436,7 @@ export class App {
         const count = {
             favorites: 0,
             attachments: 0,
+            passkeys: 0,
             recent: 0,
             total: 0,
             currentHost: this.state.context.browser?.url
@@ -453,6 +454,9 @@ export class App {
                 }
                 if (item.attachments.length) {
                     count.attachments++;
+                }
+                if (item.passkeys.length) {
+                    count.passkeys++;
                 }
                 if (this.state.lastUsed.has(item.id) && this.state.lastUsed.get(item.id)! > recentThreshold) {
                     count.recent++;

@@ -38,6 +38,7 @@ function registrationRequest(options?: CredentialCreationOptions): PasskeyReques
     return {
         operation: "create",
         rpId: key.rp.id,
+        rpName: key.rp.name?.trim().slice(0, 256),
         challenge: toBase64Url(key.challenge),
         userHandle: toBase64Url(key.user.id),
         userName: key.user.name,

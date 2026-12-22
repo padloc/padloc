@@ -27,13 +27,14 @@ export class ItemsView extends Routing(StateMixin(View)) {
 
     async handleRoute(
         [id]: [string],
-        { vault, tag, favorites, attachments, recent, host, search, report }: { [prop: string]: string }
+        { vault, tag, favorites, attachments, passkeys, recent, host, search, report }: { [prop: string]: string }
     ) {
         this.filter = {
             vault,
             tag,
             favorites: favorites === "true",
             attachments: attachments === "true",
+            passkeys: passkeys === "true",
             recent: recent === "true",
             host: host === "true",
             report: report as AuditType,

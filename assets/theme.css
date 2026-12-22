@@ -8,6 +8,7 @@ body {
     --access-read-color: #227342;
     --org-owner-color: var(--access-write-color);
     --access-write-color: #7041ac;
+    --passkey-color: #7041ac;
     --peach: #ffefe6;
     --tab-list-background: #f6f6f5;
     --tab-color: #535862;
@@ -295,6 +296,7 @@ body.theme-dark {
     --access-read-color: #87dda2;
     --org-owner-color: var(--access-write-color);
     --access-write-color: #c5a1ff;
+    --passkey-color: #c5a1ff;
     --peach: #462f27;
     --tab-list-background: #262c36;
     --tab-color: #cbd2de;

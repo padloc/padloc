@@ -1,8 +1,10 @@
 import { formatDateTime } from "@padloc/app/src/lib/util";
 import { Dialog } from "@padloc/app/src/elements/dialog";
 import { optionRow } from "@padloc/app/src/elements/select-options";
+import { Input } from "@padloc/app/src/elements/input";
 import { Select } from "@padloc/app/src/elements/select";
 import "@padloc/app/src/elements/button";
+import "@padloc/app/src/elements/drawer";
 import "@padloc/app/src/elements/item-icon";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { css, html, nothing } from "lit";
@@ -27,6 +29,12 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
     @state()
     private _savedItem?: SavedItem;
 
+    @state()
+    private _selectedIndex = 0;
+
+    @query("#itemName")
+    private _itemName?: Input;
+
     @query("#account")
     private _account?: Select<string>;
 
@@ -40,6 +48,10 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
             .account {
                 overflow-wrap: anywhere;
                 unicode-bidi: isolate;
+            }
+
+            .saved-item {
+                color: var(--passkey-color);
             }
 
             .error {
@@ -113,9 +125,13 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
             this._details.choices[0]?.id ??
             (this._details.operation === "create" ? "" : undefined);
         if (choice === undefined) return;
+        const newItem = this._details.operation === "create" && choice === "";
+        // Older workers ignore itemName and save a generated name instead.
+        if (newItem && (!this._details.itemName || !this._itemName?.reportValidity())) return;
+        const itemName = newItem ? this._itemName?.value.trim() : undefined;
         this._busy = true;
         this._error = "";
-        this._port.postMessage({ action: "approve", choice });
+        this._port.postMessage({ action: "approve", choice, itemName });
     }
 
     private _options(details: ApprovalDetails) {
@@ -153,13 +169,18 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
 
     renderContent() {
         if (this._savedItem) {
+            const { id, name } = this._savedItem;
+            // A running background worker may predate the icon in the save response.
+            const icon = this._savedItem.icon || this._details?.choices.find((item) => item.id === id)?.icon || "web";
+            const [before, after] = $l("Saved passkey to {0}.").split("{0}");
+            const item = html`<strong class="semibold saved-item"
+                ><pl-icon class="inline" aria-hidden="true" .icon=${icon}></pl-icon>&nbsp;<bdi>${name}</bdi></strong
+            >`;
             return html`
                 ${this.renderHeader($l("Passkey Saved"), "check")}
                 <div class="dialog-body" role="status">
                     <div class="padded">
-                        <div class="horizontally-margined account">
-                            ${$l("Saved passkey to {0}.", this._savedItem.name)}
-                        </div>
+                        <div class="horizontally-margined account">${before}${item}${after}</div>
                     </div>
                 </div>
                 <footer class="dialog-actions horizontal stretching spacing layout">
@@ -174,6 +195,8 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
         if (!details || details.locked) return html``;
         const create = details.operation === "create";
         const userName = create ? details.userName : details.choices.length === 1 ? details.choices[0].name : undefined;
+        const showName = create && this._selectedIndex === details.choices.length;
+        const needsReload = showName && !details.itemName;
         const canApprove = create || details.choices.length > 0;
         return html`
             ${this.renderHeader(create ? $l("Save Passkey") : $l("Sign In"), "passkey")}
@@ -182,9 +205,9 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                     <div class="horizontally-margined vertical spacing layout">
                         <div>
                             ${create
-                                ? $l("Would you like to save this passkey in Padloc?")
+                                ? $l("Save passkey in Padloc?")
                                 : canApprove
-                                ? $l("Would you like to sign in with a passkey from Padloc?")
+                                ? $l("Use passkey to sign in?")
                                 : $l("No matching passkeys in Padloc.")}
                         </div>
                         <div class="small subtle bottom-margined vertical half-spacing layout">
@@ -201,14 +224,37 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                         </div>
                     </div>
                     ${create || details.choices.length > 1
-                        ? html` <pl-select
-                              id="account"
-                              .label=${create ? $l("Save to") : $l("Passkey")}
-                              .options=${this._options(details)}
-                              .selectedIndex=${0}
-                          ></pl-select>`
-                        : ""}
-                    <div class="small error" role="alert" ?hidden=${!this._error}>${this._error}</div>
+                        ? html`<div class="vertical layout">
+                              <pl-select
+                                  id="account"
+                                  .label=${create ? $l("Save to") : $l("Passkey")}
+                                  .options=${this._options(details)}
+                                  .selectedIndex=${this._selectedIndex}
+                                  @change=${() => (this._selectedIndex = this._account!.selectedIndex)}
+                              ></pl-select>
+                              ${create && details.itemName
+                                  ? html`<pl-drawer ?collapsed=${!showName} ?inert=${!showName}
+                                        ><div style="padding-top: var(--spacing)">
+                                            <pl-input
+                                                id="itemName"
+                                                .label=${$l("Name")}
+                                                .placeholder=${$l("Enter Item Name")}
+                                                .value=${details.itemName}
+                                                required
+                                                pattern=".*\\S.*"
+                                                ?disabled=${this._busy}
+                                            ></pl-input></div
+                                    ></pl-drawer>`
+                                  : nothing}
+                          </div>`
+                        : nothing}
+                    <div class="small error" role="alert" ?hidden=${!needsReload && !this._error}>
+                        ${needsReload
+                            ? $l(
+                                  "Reload the Padloc extension and refresh this website to save a new item with a custom name."
+                              )
+                            : this._error}
+                    </div>
                 </div>
             </div>
             <footer class="dialog-actions vertical spacing layout">
@@ -216,7 +262,7 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                     id="approve"
                     class="primary"
                     ?hidden=${!canApprove}
-                    ?disabled=${this._busy}
+                    ?disabled=${this._busy || needsReload}
                     @click=${this._approve}
                 >
                     ${this._busy ? $l("Working…") : create ? $l("Save Passkey") : $l("Sign In")}
