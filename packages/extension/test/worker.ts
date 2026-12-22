@@ -467,6 +467,33 @@ describe("built MV3 worker lifecycle", function () {
 });
 
 describe(`${browserTarget} MV3 package`, () => {
+    it("keeps the page credential hooks available and delegates ordinary requests to the browser", async () => {
+        const create = async () => "native create";
+        const get = async () => "native get";
+        let wrapper = { create, get };
+        const navigator = Object.create({
+            get credentials() {
+                return wrapper;
+            },
+        });
+        const window = { top: {} };
+        window.top = window;
+        runInNewContext(readFileSync(resolve(buildDirectory, "passkey-page.js"), "utf8"), {
+            navigator,
+            window,
+            location: { origin: "https://example.com" },
+            URL,
+            PublicKeyCredential: class {},
+        });
+
+        // Simulate WebKit recreating a collected wrapper after document_start.
+        if (isSafari) wrapper = { create, get };
+        assert.notEqual(navigator.credentials.create, create);
+        assert.notEqual(navigator.credentials.get, get);
+        assert.equal(await navigator.credentials.create({}), "native create");
+        assert.equal(await navigator.credentials.get({}), "native get");
+    });
+
     it("declares MV3 APIs and exposes only packaged content-script resources", () => {
         const directory = buildDirectory;
         const manifest = JSON.parse(readFileSync(resolve(directory, "manifest.json"), "utf8"));

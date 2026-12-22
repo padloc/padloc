@@ -1,3 +1,4 @@
+import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
 import browser, { Menus, Runtime } from "webextension-polyfill";
 import { setPlatform } from "@padloc/core/src/platform";
@@ -17,21 +18,17 @@ class ExtensionBackground {
     app = new App(new FetchSender(process.env.PL_SERVER_URL!));
     private _unlockStateStore = new UnlockStateStore(new ExtensionSessionStorage(), browser.alarms);
     private _biometricHandoff = new BiometricHandoff(browser, uuid);
-    private _passkeys =
-        process.env.PL_EXTENSION_BROWSER === "chromium" || process.env.PL_EXTENSION_BROWSER === "firefox"
-            ? new PasskeyProvider(
-                  this.app,
-                  (fn) => this._run(fn),
-                  async () => (await this._restoreUnlockState())?.unlockId
-              )
-            : undefined;
+    private _passkeys = new PasskeyProvider(
+        this.app,
+        (fn) => this._run(fn),
+        async () => (await this._restoreUnlockState())?.unlockId
+    );
+    private _darkIcon = false;
     private _queue: Promise<unknown> = Promise.resolve();
     private _ready: Promise<void>;
 
     constructor() {
-        if (this._passkeys) {
-            browser.runtime.onConnect.addListener((port) => this._passkeys?.connect(port));
-        }
+        browser.runtime.onConnect.addListener((port) => this._passkeys.connect(port));
         // Register listeners synchronously on every worker start. Every handler
         // waits for initialization and runs serially to avoid lock/unlock races.
         browser.runtime.onMessage.addListener((msg: unknown, sender: Runtime.MessageSender) => {
@@ -75,6 +72,10 @@ class ExtensionBackground {
             }
         });
         this._ready = this._initialize();
+        void watchIconTheme((dark) => {
+            this._darkIcon = dark;
+            void this._run(() => this._updateIcon()).catch(() => this._reportError());
+        }).catch(() => this._reportError());
         this._refresh();
     }
 
@@ -141,7 +142,7 @@ class ExtensionBackground {
     }
 
     private async _lock(includeLockedRequests = true) {
-        this._passkeys?.cancelAll(includeLockedRequests);
+        this._passkeys.cancelAll(includeLockedRequests);
         await this._biometricHandoff.cancel();
         await this._unlockStateStore.clear();
         await this.app.lock();
@@ -285,12 +286,16 @@ class ExtensionBackground {
         return tab?.url ? this.app.state.index.matchUrl(tab.url) : 0;
     }
 
+    private _updateIcon() {
+        return browser.action.setIcon(toolbarIcon(!!this.app.account, this._darkIcon));
+    }
+
     private async _update() {
         const count = await this._getCountForTab();
         await browser.action.setBadgeText({ text: count && this.app.settings.extensionBadge ? count.toString() : "" });
         // Safari controls the badge color; tolerate hosts without the color API.
         await browser.action.setBadgeBackgroundColor?.({ color: "#ff6666" });
-        await browser.action.setIcon({ path: this.app.account ? "icon.png" : "icon-grayscale.png" });
+        await this._updateIcon();
         await browser.action.setTitle({ title: this.app.account ? process.env.PL_APP_NAME || "" : "Please Log In" });
         await browser.contextMenus.removeAll();
         if (!count || !this.app.state.loggedIn) {

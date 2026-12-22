@@ -1,3 +1,4 @@
+const { existsSync } = require("fs");
 const { resolve, join } = require("path");
 const { EnvironmentPlugin, optimize } = require("webpack");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
@@ -24,14 +25,11 @@ const { name, terms_of_service, web_extension } = require(join(assetsDir, "manif
 const ui = {
     name: "ui",
     entry: {
+        ...(browserTarget === "chromium" ? { "icon-theme": resolve(__dirname, "src/icon-theme-document.ts") } : {}),
         popup: resolve(__dirname, "src/popup.ts"),
         content: resolve(__dirname, "src/content.ts"),
-        ...(browserManifest.content_scripts
-            ? {
-                  "passkey-page": resolve(__dirname, "src/passkeys/page.ts"),
-                  "passkey-bridge": resolve(__dirname, "src/passkeys/bridge.ts"),
-              }
-            : {}),
+        "passkey-page": resolve(__dirname, "src/passkeys/page.ts"),
+        "passkey-bridge": resolve(__dirname, "src/passkeys/bridge.ts"),
     },
     output: {
         path: outputDir,
@@ -90,6 +88,15 @@ const ui = {
             PL_TERMS_OF_SERVICE: terms_of_service,
         }),
         new CleanWebpackPlugin(),
+        ...(browserTarget === "chromium"
+            ? [
+                  new HtmlWebpackPlugin({
+                      filename: "icon-theme.html",
+                      chunks: ["icon-theme"],
+                      templateContent: "<!doctype html><title>Padloc toolbar appearance</title>",
+                  }),
+              ]
+            : []),
         new HtmlWebpackPlugin({
             title: name,
             template: resolve(__dirname, "src/popup.html"),
@@ -124,23 +131,21 @@ const ui = {
                         size: () => jsonString.length,
                     };
 
-                    const baseIcon = await sharp(resolve(__dirname, assetsDir, "app-icon.png")).resize({
-                        width: 128,
-                        height: 128,
-                    });
-
-                    const iconNormal = await baseIcon.png().toBuffer();
-                    const iconGrayscale = await baseIcon.grayscale(true).png().toBuffer();
-
-                    compilation.assets["icon.png"] = {
-                        source: () => iconNormal,
-                        size: () => Buffer.byteLength(iconNormal),
-                    };
-
-                    compilation.assets["icon-grayscale.png"] = {
-                        source: () => iconGrayscale,
-                        size: () => Buffer.byteLength(iconGrayscale),
-                    };
+                    const light = resolve(assetsDir, "app-icon.png");
+                    const dark = resolve(assetsDir, "favicon-dark.png");
+                    for (const [suffix, source] of [
+                        ["", light],
+                        ["-dark", existsSync(dark) ? dark : light],
+                    ]) {
+                        const icon = sharp(source).resize(128, 128);
+                        for (const grayscale of [false, true]) {
+                            const image = await icon.clone().grayscale(grayscale).png().toBuffer();
+                            compilation.assets[`icon${grayscale ? "-grayscale" : ""}${suffix}.png`] = {
+                                source: () => image,
+                                size: () => image.length,
+                            };
+                        }
+                    }
 
                     return true;
                 });

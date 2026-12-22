@@ -43,9 +43,7 @@ export class ExtensionApp extends App {
     private _handoffRunning = false;
 
     private get _passkeyApprovalToken() {
-        return process.env.PL_EXTENSION_BROWSER === "chromium" || process.env.PL_EXTENSION_BROWSER === "firefox"
-            ? new URLSearchParams(window.location.search).get(approvalPopupParam)
-            : null;
+        return new URLSearchParams(window.location.search).get(approvalPopupParam);
     }
     private _handoffStarting = false;
 

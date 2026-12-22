@@ -205,6 +205,14 @@ if (
     typeof PublicKeyCredential !== "undefined"
 ) {
     const credentials = navigator.credentials;
+    // WebKit can collect the JavaScript wrapper between document_start and
+    // the site's first request, losing the overrides on the old instance.
+    if (
+        process.env.PL_EXTENSION_BROWSER === "safari" &&
+        !Object.prototype.hasOwnProperty.call(navigator, "credentials")
+    ) {
+        Reflect.defineProperty(navigator, "credentials", { value: credentials, configurable: true });
+    }
     const nativeCreate = credentials.create;
     const nativeGet = credentials.get;
 

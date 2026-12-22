@@ -139,12 +139,12 @@ interface PasskeySender {
     documentLifecycle?: string;
 }
 
-// Firefox omits documentLifecycle. Bind the port to its browser-reported URL
+// Firefox and Safari omit documentLifecycle. Bind the port to its browser-reported URL
 // and origin. The isolated bridge disconnects on pagehide, including bfcache.
 export function passkeyOrigin(sender: PasskeySender | undefined, target: string | undefined) {
     if (!sender?.origin || sender.origin === "null") return;
     if (target === "chromium") return sender.documentLifecycle === "active" ? sender.origin : undefined;
-    if (target !== "firefox" || !sender.url) return;
+    if ((target !== "firefox" && target !== "safari") || !sender.url) return;
     if (sender.documentLifecycle !== undefined && sender.documentLifecycle !== "active") return;
     try {
         if (new URL(sender.url).origin === sender.origin) return sender.origin;

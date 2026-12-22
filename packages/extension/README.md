@@ -24,10 +24,12 @@ distributing updates.
 
 ### Website passkey prototype
 
-Build against a local or test Padloc server from the same checkout. The Chromium
-and Firefox (149+) builds support passkeys on HTTPS sites and HTTP localhost.
-Follow the build and loading instructions for [Chromium](#chromium) or
-[Firefox](#firefox). Grant the extension access to the site you want to test.
+Build against a local or test Padloc server from the same checkout. Website
+passkeys are available on HTTPS sites and HTTP localhost in
+[Chromium](#chromium), [Firefox 149+](#firefox), and
+[Safari 18+ on macOS](#safari-on-macos). Follow the build instructions for your
+browser, grant the extension access to the site you want to test, and reload any
+open tabs for that site.
 
 Sign in to a test account and unlock the vault. On a supported website, start
 registration of a discoverable passkey using ES256 and no attestation. Under
@@ -73,7 +75,8 @@ provider.
 
 ### Safari on macOS
 
-Safari 16.4 or newer and the full Xcode installation are required. Select Xcode
+Safari 16.4 or newer and the full Xcode installation are required. Website
+passkeys require Safari 18 or newer for main-world content scripts. Select Xcode
 as the active developer directory or set `DEVELOPER_DIR` to its
 `Contents/Developer` directory.
 

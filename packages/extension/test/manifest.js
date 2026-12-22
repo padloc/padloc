@@ -12,7 +12,6 @@ assert.deepEqual(safari.commands._execute_action.suggested_key, { mac: "Command+
 assert.equal(safari.action.default_popup, "popup.html");
 assert.ok(safari.permissions.includes("scripting"));
 assert.ok(safari.permissions.includes("nativeMessaging"));
-assert.equal(safari.content_scripts, undefined);
 assert.deepEqual(safari.host_permissions, ["https://vault.example/*"]);
 assert.ok(safari.content_security_policy.extension_pages.includes("https://vault.example:8443"));
 assert.ok(!safari.content_security_policy.extension_pages.includes("unsafe-eval"));
@@ -37,6 +36,7 @@ assert.deepEqual(chromium.content_scripts, [
         world: "MAIN",
     },
 ]);
+assert.deepEqual(safari.content_scripts, chromium.content_scripts);
 const firefox = build("firefox");
 assert.ok(!firefox.permissions.includes("nativeMessaging"));
 assert.deepEqual(firefox.content_scripts, chromium.content_scripts);
@@ -65,4 +65,11 @@ assert.equal(
     "moz-extension://lkhibglpipabmpokebebeanofnkocccdlaadgbkdjgbhhkjmlebappgbpcaabfkn"
 );
 assert.throws(() => firefoxWebAuthnOrigin(""), /add-on ID/);
+assert.ok(chromium.permissions.includes("offscreen"));
+assert.ok(!firefox.permissions.includes("offscreen"));
+assert.ok(!safari.permissions.includes("offscreen"));
+assert.deepEqual(safari.action.icon_variants, [
+    { 128: "icon-dark.png", color_schemes: ["dark"] },
+    { 128: "icon.png", color_schemes: ["light"] },
+]);
 console.log("Chromium, Firefox and Safari manifest checks passed.");
