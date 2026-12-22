@@ -6,9 +6,33 @@ import { Passkey } from "@padloc/core/src/passkey";
 import { matchingPasskeys, registrationItems } from "../src/passkeys/items";
 import { suite, test } from "mocha";
 import { createPasskey, usePasskey } from "../src/passkeys/credential";
-import { fromBase64Url, isPasskeyRequest, relyingParty, toBase64Url } from "../src/passkeys/protocol";
+import { fromBase64Url, isPasskeyRequest, passkeyOrigin, relyingParty, toBase64Url } from "../src/passkeys/protocol";
 
-suite("Chrome passkey credentials", () => {
+suite("Website passkey credentials", () => {
+    test("binds Firefox requests to the sender origin without relaxing Chromium lifecycle checks", () => {
+        const origin = "https://login.example.test";
+        const sender = { origin, url: origin + "/login" };
+        assert.equal(passkeyOrigin(sender, "firefox"), origin);
+        assert.equal(passkeyOrigin(sender, "chromium"), undefined);
+        assert.equal(passkeyOrigin({ ...sender, documentLifecycle: "active" }, "chromium"), origin);
+        assert.equal(passkeyOrigin(sender, "safari"), undefined);
+        for (const target of ["firefox", "chromium"]) {
+            assert.equal(passkeyOrigin({ ...sender, documentLifecycle: "cached" }, target), undefined);
+            assert.equal(passkeyOrigin({ ...sender, documentLifecycle: "prerender" }, target), undefined);
+        }
+        for (const url of [
+            undefined,
+            "invalid",
+            origin + ":8443/",
+            origin + ".example.org/",
+            "http://login.example.test/",
+        ]) {
+            assert.equal(passkeyOrigin({ origin, url }, "firefox"), undefined);
+        }
+        assert.equal(passkeyOrigin({ url: sender.url }, "firefox"), undefined);
+        assert.equal(passkeyOrigin({ origin: "null", url: "about:blank" }, "firefox"), undefined);
+    });
+
     test("produces a discoverable ES256 credential and a verifiable assertion after serialization", async () => {
         const origin = "https://site.example.test";
         const rpId = "site.example.test";

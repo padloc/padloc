@@ -26,7 +26,7 @@ const ui = {
     entry: {
         popup: resolve(__dirname, "src/popup.ts"),
         content: resolve(__dirname, "src/content.ts"),
-        ...(browserTarget === "chromium"
+        ...(browserManifest.content_scripts
             ? {
                   "passkey-page": resolve(__dirname, "src/passkeys/page.ts"),
                   "passkey-bridge": resolve(__dirname, "src/passkeys/bridge.ts"),

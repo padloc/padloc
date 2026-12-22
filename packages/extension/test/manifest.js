@@ -39,7 +39,7 @@ assert.deepEqual(chromium.content_scripts, [
 ]);
 const firefox = build("firefox");
 assert.ok(!firefox.permissions.includes("nativeMessaging"));
-assert.equal(firefox.content_scripts, undefined);
+assert.deepEqual(firefox.content_scripts, chromium.content_scripts);
 assert.deepEqual(firefox.background, { scripts: ["background.js"], persistent: false });
 assert.equal(firefox.browser_specific_settings.gecko.id, "test@example.com");
 assert.equal(firefox.browser_specific_settings.safari, undefined);

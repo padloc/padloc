@@ -15,6 +15,7 @@ import {
     isPasskeyRequest,
     PasskeyRequest,
     relyingParty,
+    passkeyOrigin,
 } from "./protocol";
 
 interface Ceremony {
@@ -63,15 +64,11 @@ export class PasskeyProvider {
     }
 
     private _start(site: Runtime.Port, request: unknown) {
-        const sender = site.sender as
-            | (Runtime.MessageSender & { origin?: string; documentLifecycle?: string })
-            | undefined;
-        const tabId = sender?.tab?.id;
-        const origin = sender?.origin;
+        const tabId = site.sender?.tab?.id;
+        const origin = passkeyOrigin(site.sender, process.env.PL_EXTENSION_BROWSER);
         if (
             tabId === undefined ||
             !origin ||
-            sender?.documentLifecycle !== "active" ||
             !isPasskeyRequest(request) ||
             this._pending.size >= 4 ||
             this._openingTabs.has(tabId) ||
@@ -102,6 +99,14 @@ export class PasskeyProvider {
     }
 
     private async _prepare(ceremony: Ceremony) {
+        if (process.env.PL_EXTENSION_BROWSER === "firefox") {
+            // Earlier versions require a user gesture in the extension to open the popup.
+            const { version } = await browser.runtime.getBrowserInfo();
+            if (!(parseInt(version, 10) >= 149)) {
+                this._finish(ceremony, { status: "native" });
+                return;
+            }
+        }
         const available = await this._run(async () => {
             if (!this._pending.has(ceremony.token)) return false;
             const unlockId = await this._getUnlockId();

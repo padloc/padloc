@@ -18,7 +18,7 @@ class ExtensionBackground {
     private _unlockStateStore = new UnlockStateStore(new ExtensionSessionStorage(), browser.alarms);
     private _biometricHandoff = new BiometricHandoff(browser, uuid);
     private _passkeys =
-        process.env.PL_EXTENSION_BROWSER === "chromium"
+        process.env.PL_EXTENSION_BROWSER === "chromium" || process.env.PL_EXTENSION_BROWSER === "firefox"
             ? new PasskeyProvider(
                   this.app,
                   (fn) => this._run(fn),

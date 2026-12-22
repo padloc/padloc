@@ -18,7 +18,7 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
     if (browserTarget !== "chromium") {
         delete result.minimum_chrome_version;
     }
-    if (browserTarget === "chromium") {
+    if (browserTarget === "chromium" || browserTarget === "firefox") {
         const matches = ["https://*/*", "http://localhost/*"];
         result.content_scripts = [
             { matches, js: ["passkey-bridge.js"], run_at: "document_start" },

@@ -22,25 +22,22 @@ Load `packages/extension/dist` as an unpacked extension in
 `chrome://extensions`. Retain the extension's signing key and ID when
 distributing updates.
 
-#### Website passkey prototype
+### Website passkey prototype
 
 Build against a local or test Padloc server from the same checkout. The Chromium
-build includes website passkey support for HTTPS sites and HTTP localhost. Grant
-the extension access to the site you want to test.
+and Firefox (149+) builds support passkeys on HTTPS sites and HTTP localhost.
+Follow the build and loading instructions for [Chromium](#chromium) or
+[Firefox](#firefox). Grant the extension access to the site you want to test.
 
-```sh
-PL_SERVER_URL=http://localhost:3000 npm run web-extension:build
-```
-
-Load the unpacked extension, sign in to a test account, and unlock the vault. On
-a supported website, start registration of a discoverable passkey using ES256
-and no attestation. Under **Save to**, Padloc selects the first personal vault
-item with a matching username and website hostname. Choose another match or
-**Create New Item** if needed, then choose **Save Passkey**. For a sign-in test,
-unlock the same account in a second Chrome profile and start an explicit passkey
-sign-in on the site. The prototype uses the current vault unlock for user
-verification and asks you to approve each request in the popup. Dismiss the
-popup to cancel, or choose **Use Another Provider** to continue in Chrome.
+Sign in to a test account and unlock the vault. On a supported website, start
+registration of a discoverable passkey using ES256 and no attestation. Under
+**Save to**, Padloc selects the first personal vault item with a matching
+username and website hostname. Choose another match or **Create New Item** if
+needed, then choose **Save Passkey**. For a sign-in test, unlock the same
+account in another browser or profile and start an explicit passkey sign-in on
+the site. The prototype uses the current vault unlock for user verification and
+asks you to approve each request in the popup. Dismiss the popup to cancel, or
+choose **Use Another Provider** to use the browser's own provider.
 
 If the vault is locked, the toolbar popup shows Padloc's usual unlock screen.
 After unlocking, the popup shows matching passkeys and continues the current
@@ -69,7 +66,10 @@ npm run web-extension:build
 
 Load `packages/extension/dist-firefox/manifest.json` through `about:debugging`.
 Use the published add-on ID for updates. Grant host access to the API server and
-WebAuthn RP domain.
+WebAuthn RP domain. For website passkeys, also grant access to the website and
+reload any already open tabs. Firefox 149 or newer is required for Padloc to
+open the approval popup automatically. Earlier versions use Firefox’s own
+provider.
 
 ### Safari on macOS
 

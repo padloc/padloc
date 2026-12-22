@@ -3,6 +3,15 @@ import { CeremonyResult, ceremonyPort, extensionChannel, isPasskeyRequest, pageC
 
 const ports = new Map<string, ReturnType<typeof browser.runtime.connect>>();
 
+window.addEventListener(
+    "pagehide",
+    () => {
+        for (const port of ports.values()) port.disconnect();
+        ports.clear();
+    },
+    { capture: true }
+);
+
 window.addEventListener("message", (event) => {
     const data = event.data;
     if (
