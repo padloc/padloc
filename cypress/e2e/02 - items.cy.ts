@@ -88,7 +88,7 @@ describe("Items", () => {
             cy.get("main > div.centering").should("contain.text", "did not match any items");
 
             // Click clear search sign
-            cy.get("#filterInput pl-button.slim").click();
+            cy.get("#filterInput").shadow().find("pl-button").click();
 
             // Click search sign
             cy.get("pl-button:eq(3)").click();
