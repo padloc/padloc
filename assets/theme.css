@@ -218,7 +218,7 @@ body {
     --menu-item-selected-weight: 700;
     --menu-footer-border: none;
     --menu-footer-button-padding: var(--button-padding-slim);
-    --menu-footer-button-color: var(--button-color);
+    --menu-footer-button-color: var(--menu-item-color);
     --menu-footer-button-icon-size: initial;
     --menu-footer-button-label-size: 0;
 

@@ -1,0 +1,15 @@
+{
+    "app": {
+        "windows": [
+            {
+                "title": "Padloc",
+                "width": 1024,
+                "height": 768,
+                "resizable": true,
+                "fullscreen": false,
+                "titleBarStyle": "Overlay",
+                "hiddenTitle": true
+            }
+        ]
+    }
+}
