@@ -4,6 +4,7 @@ import { Account, UnlockedAccount } from "@padloc/core/src/account";
 import { App, AppState } from "@padloc/core/src/app";
 import { MemoryAttachmentStorage } from "@padloc/core/src/attachment";
 import { Auth } from "@padloc/core/src/auth";
+import { VaultItemCollection } from "@padloc/core/src/collection";
 import { RSAEncryptionParams, AESEncryptionParams } from "@padloc/core/src/crypto";
 import { Err, ErrorCode } from "@padloc/core/src/error";
 import { AuditType, Field, FieldType, VaultItem } from "@padloc/core/src/item";
@@ -157,7 +158,7 @@ suite("Vault sync integrity", () => {
         const vault = app.mainVault!;
         assert.equal(vault.toRaw().version, "4.0.0");
         const passkey = new Passkey({ credentialId: "test-credential", rpId: "example.test", privateKey: "test-key" });
-        const item = new VaultItem({ id: "passkey", passkey });
+        const item = new VaultItem({ id: "passkey", passkeys: [passkey] });
         vault.items.update(item);
         await app.saveVault(vault);
         assert.equal(vault.toRaw().version, "4.4.0");
@@ -169,11 +170,171 @@ suite("Vault sync integrity", () => {
         assert.equal(legacyUpdate.version, "4.0.0");
         await assert.rejects(updateVault(legacyUpdate), (error: Err) => error.code === ErrorCode.BAD_REQUEST);
         await second.syncVault({ id: vault.id });
-        assert.deepEqual(second.mainVault!.items.get(item.id)?.passkey, passkey);
+        assert.deepEqual(second.mainVault!.items.get(item.id)?.passkeys, [passkey]);
         await second.updateItem(second.mainVault!.items.get(item.id)!, { name: "Renamed" });
         await app.syncVault({ id: vault.id });
         assert.equal(app.mainVault!.items.get(item.id)?.name, "Renamed");
-        assert.deepEqual(app.mainVault!.items.get(item.id)?.passkey, passkey);
+        assert.deepEqual(app.mainVault!.items.get(item.id)?.passkeys, [passkey]);
+    });
+
+    test("reads legacy single passkeys and preserves both credentials through encrypted sync", async () => {
+        const { app, secondClient } = await fixture();
+        const first = new Passkey({
+            credentialId: "first",
+            userName: "Anna",
+            rpId: "example.test",
+            privateKey: "key1",
+        });
+        const next = new Passkey({ credentialId: "second", userName: "Jo", rpId: "example.test", privateKey: "key2" });
+        const legacy = new VaultItem().fromRaw({
+            version: "4.0.0",
+            id: "legacy",
+            name: "Login",
+            passkey: first.toRaw(),
+        });
+        assert.deepEqual(legacy.passkeys, [first]);
+        assert.equal(legacy.toRaw().version, "4.4.1");
+        assert.equal(legacy.toRaw().passkey, undefined);
+        const vault = app.mainVault!;
+        vault.items.update(legacy);
+        await app.saveVault(vault);
+        await app.syncVault({ id: vault.id });
+        const other = await secondClient();
+        const existing = app.getItem(legacy.id)!.item;
+        const updated = existing.updated;
+        assert.ok(vault.items.addPasskey(legacy.id, next));
+        assert.equal(vault.items.addPasskey(legacy.id, next), false);
+        await app.saveVault(vault);
+        await app.syncVault({ id: vault.id });
+        await other.syncVault({ id: vault.id });
+        const synced = other.getItem(legacy.id)!.item;
+        assert.deepEqual(synced.passkeys, [first, next]);
+        assert.deepEqual(synced.updated, updated);
+        assert.equal(synced.history.length, 0);
+        const used = new Date();
+        assert.ok(other.mainVault!.items.recordPasskeyUse(legacy.id, next.credentialId, used));
+        await other.saveVault(other.mainVault!);
+        await other.syncVault({ id: vault.id });
+        await app.syncVault({ id: vault.id });
+        const item = app.getItem(legacy.id)!.item;
+        assert.equal(item.passkeys[0].lastUsed, undefined);
+        assert.deepEqual(item.passkeys[1].lastUsed, used);
+        await app.updateItem(item, { passkeyOrder: [next.credentialId, first.credentialId] });
+        await other.syncVault({ id: vault.id });
+        const reordered = other.getItem(legacy.id)!.item;
+        assert.deepEqual(reordered.passkeys, [item.passkeys[1], item.passkeys[0]]);
+        assert.equal(reordered.history.length, 0);
+        await app.updateItem(app.getItem(legacy.id)!.item, { removePasskeys: new Set([first.credentialId]) });
+        await other.syncVault({ id: vault.id });
+        assert.deepEqual(other.getItem(legacy.id)!.item.passkeys, [item.passkeys[1]]);
+    });
+
+    test("attaching to a password item preserves existing data and rejects missing destinations", async () => {
+        const { app, secondClient } = await fixture();
+        const vault = app.mainVault!;
+        const id = "item-private";
+        await app.updateItem(vault.items.get(id)!, {
+            fields: [new Field({ type: FieldType.Password, value: "unchanged" })],
+            tags: ["example"],
+        });
+        const before = app.getItem(id)!.item.clone();
+        const key = new Passkey({ credentialId: "first", rpId: "example.test" });
+        assert.equal(vault.items.addPasskey("missing", key), false);
+        assert.ok(vault.items.addPasskey(id, key));
+        await app.saveVault(vault);
+        await app.syncVault({ id: vault.id });
+        const other = await secondClient();
+        const item = other.getItem(id)!.item;
+        before.passkeys = [key];
+        assert.deepEqual(item, before);
+    });
+
+    test("merges reordered passkeys with concurrent usage, additions and deletion", () => {
+        const [a, b, c, d] = ["a", "b", "c", "d"].map((credentialId) => new Passkey({ credentialId }));
+        const login = (...passkeys: Passkey[]) => new VaultItem({ id: "login", passkeys });
+        const local = new VaultItemCollection([login(a, b, c)]);
+        const remote = local.clone();
+        local.update(login(c, b, a));
+        const used = new Date();
+        remote.update(login(new Passkey({ ...a, lastUsed: used }), c, d));
+        remote.clearChanges();
+        local.merge(remote);
+        const keys = local.get("login")!.passkeys;
+        assert.deepEqual(
+            keys.map((key) => key.credentialId),
+            ["c", "a", "d"]
+        );
+        assert.deepEqual(keys[1].lastUsed, used);
+    });
+
+    test("concurrent passkey additions preserve field edits and do not restore a deleted credential", () => {
+        const original = new Passkey({ credentialId: "original" });
+        const local = new VaultItemCollection([new VaultItem({ id: "login", name: "Before", passkeys: [original] })]);
+        const remote = local.clone();
+        local.addPasskey("login", new Passkey({ credentialId: "left" }));
+        remote.update(
+            new VaultItem({ id: "login", name: "After", passkeys: [new Passkey({ credentialId: "right" })] })
+        );
+        remote.clearChanges();
+        const restored = local.clone();
+        restored.merge(remote);
+        assert.equal(restored.get("login")!.name, "After");
+        assert.deepEqual(
+            restored.get("login")!.passkeys.map((p) => p.credentialId),
+            ["right", "left"]
+        );
+        assert.ok(restored.hasChanges);
+    });
+
+    test("pending usage cannot restore a deleted passkey or overwrite a later use", () => {
+        const passkey = new Passkey({ credentialId: "credential" });
+        const item = new VaultItem({ id: "passkey", passkeys: [passkey] });
+        const pending = new VaultItemCollection([item]);
+        pending.recordPasskeyUse(item.id, passkey.credentialId, new Date(1000));
+        const restored = pending.clone();
+        restored.merge(new VaultItemCollection());
+        assert.equal(restored.get(item.id), null);
+        assert.equal(restored.hasChanges, false);
+
+        const newer = pending.clone();
+        newer.recordPasskeyUse(item.id, passkey.credentialId, new Date(2000));
+        newer.clearChanges();
+        pending.merge(newer);
+        assert.deepEqual(pending.get(item.id)?.passkeys[0]?.lastUsed, new Date(2000));
+        assert.equal(pending.hasChanges, false);
+    });
+
+    test("syncs passkey usage without editing history, expiration or concurrent changes", async () => {
+        const { app, secondClient } = await fixture();
+        const vault = app.mainVault!;
+        const passkey = new Passkey({ credentialId: "credential", rpId: "example.test" });
+        const item = new VaultItem({ id: "passkey", name: "Original", passkeys: [passkey], expiresAfter: 30 });
+        vault.items.update(item);
+        await app.saveVault(vault);
+        await app.syncVault({ id: vault.id });
+        const second = await secondClient();
+        const items = second.mainVault!.items;
+        assert.equal(items.get(item.id)!.passkeys[0].lastUsed, undefined);
+        const used = new Date();
+        assert.equal(items.recordPasskeyUse(item.id, "different", used), false);
+        assert.ok(items.recordPasskeyUse(item.id, passkey.credentialId, used));
+        await second.saveVault(second.mainVault!);
+        await app.updateItem(app.getItem(item.id)!.item, { name: "Renamed" });
+        const renamed = app.getItem(item.id)!.item.clone();
+        assert.equal(renamed.history.length, 1);
+        await second.syncVault({ id: vault.id });
+        await app.syncVault({ id: vault.id });
+        for (const client of [app, second]) {
+            const synced = client.getItem(item.id)!.item;
+            assert.equal(synced.name, renamed.name);
+            assert.deepEqual(synced.history, renamed.history);
+            assert.deepEqual(synced.updated, renamed.updated);
+            assert.deepEqual(synced.expiresAt, renamed.expiresAt);
+            assert.deepEqual(synced.passkeys[0].created, passkey.created);
+            assert.deepEqual(synced.passkeys[0].lastUsed, used);
+            assert.deepEqual(client.state.lastUsed.get(item.id), used);
+            assert.deepEqual(client.state.toRaw().lastUsed, [[item.id, used.toISOString()]]);
+        }
     });
 
     for (const id of ["private", "shared"]) {

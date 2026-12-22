@@ -232,6 +232,7 @@ export class ExtensionApp extends App {
             await this.app.load(false);
             const spinner = document.querySelector<HTMLElement>(".spinner");
             if (spinner) spinner.style.display = "none";
+            this.classList.add("loaded");
             const approval = (this._passkeyApproval = new PasskeyApprovalDialog());
             this.appendChild(approval);
             approval.connect(

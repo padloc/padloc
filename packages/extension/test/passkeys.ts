@@ -1,6 +1,9 @@
 import { strict as assert } from "node:assert";
 import { createHash, createPublicKey, verify } from "node:crypto";
 import { decodeCBOR } from "@levischuck/tiny-cbor";
+import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
+import { Passkey } from "@padloc/core/src/passkey";
+import { matchingPasskeys, registrationItems } from "../src/passkeys/items";
 import { suite, test } from "mocha";
 import { createPasskey, usePasskey } from "../src/passkeys/credential";
 import { fromBase64Url, isPasskeyRequest, relyingParty, toBase64Url } from "../src/passkeys/protocol";
@@ -69,6 +72,79 @@ suite("Chrome passkey credentials", () => {
             createHash("sha256").update(clientData).digest(),
         ]);
         assert.equal(verify("sha256", signed, publicKey, fromBase64Url(assertion.signature)), true);
+    });
+
+    test("matches credentials individually within a single item and respects RP and credential filters", () => {
+        const rpId = "example.test";
+        const item = new VaultItem({
+            id: "one",
+            passkeys: ["a", "b", "c"].map(
+                (credentialId) => new Passkey({ credentialId, rpId: credentialId === "c" ? "other.test" : rpId })
+            ),
+        });
+        const request = { operation: "get" as const, allowCredentials: [], challenge: "test" };
+        assert.deepEqual(
+            matchingPasskeys([item], rpId, request).map((m) => m.passkey.credentialId),
+            ["a", "b"]
+        );
+        assert.deepEqual(
+            matchingPasskeys([item], rpId, { ...request, allowCredentials: ["b", "c"] }).map(
+                (m) => m.passkey.credentialId
+            ),
+            ["b"]
+        );
+        item.passkeys.reverse();
+        assert.deepEqual(
+            matchingPasskeys([item], rpId, { ...request, allowCredentials: ["a", "b"] }).map(
+                (m) => m.passkey.credentialId
+            ),
+            ["b", "a"]
+        );
+        const create = {
+            operation: "create" as const,
+            challenge: "test",
+            excludeCredentials: ["b"],
+            userHandle: "id",
+            userName: "user",
+            credProps: false,
+        };
+        assert.equal(matchingPasskeys([item], rpId, create)[0].passkey.credentialId, "b");
+        assert.equal(matchingPasskeys([item], rpId, { ...create, excludeCredentials: [] }).length, 0);
+    });
+
+    test("suggests matching personal items without including password values", () => {
+        const match = new VaultItem({
+            id: "match",
+            name: "Z",
+            fields: [
+                new Field({ type: FieldType.Url, value: "https://example.test/path" }),
+                new Field({ type: FieldType.Username, value: "user" }),
+                new Field({ type: FieldType.Password, value: "secret" }),
+            ],
+        });
+        const other = new VaultItem({
+            id: "other",
+            name: "A",
+            icon: "login",
+            fields: [
+                new Field({ type: FieldType.Username, value: "different" }),
+                new Field({ type: FieldType.Url, value: "other.test" }),
+                new Field({ type: FieldType.Username, value: "user" }),
+                new Field({ type: FieldType.Url, value: "EXAMPLE.test/login" }),
+            ],
+        });
+        const usernameOnly = new VaultItem({ fields: [match.fields[1], other.fields[1]] });
+        const siteOnly = new VaultItem({ fields: [match.fields[0], other.fields[0]] });
+        const passkeyOnly = new VaultItem({ passkeys: [new Passkey({ rpId: "example.test", userName: "user" })] });
+        const items = [match, siteOnly, usernameOnly, passkeyOnly, other];
+        const choices = registrationItems(items, "example.test", "user");
+        assert.deepEqual(choices, [
+            { id: "other", name: "A", description: "user", icon: "login" },
+            { id: "match", name: "Z", description: "user", icon: "web" },
+        ]);
+        assert.deepEqual(registrationItems(items, "example.test", "User"), []);
+        assert.deepEqual(registrationItems(items, "login.example.test", "user"), []);
+        assert.ok(!JSON.stringify(choices).includes("secret"));
     });
 
     test("checks encoded request sizes and restricts signing to the browser-reported host", () => {

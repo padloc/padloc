@@ -1,9 +1,12 @@
+import { matchesRegistration, matchingPasskeys, registrationItems } from "./items";
+import { Passkey } from "@padloc/core/src/passkey";
 import type { App } from "@padloc/core/src/app";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import browser, { Runtime } from "webextension-polyfill";
 import { createPasskey, usePasskey } from "./credential";
 import {
     ApprovalDetails,
+    SavedItem,
     approvalPortPrefix,
     approvalPopupPath,
     CeremonyResult,
@@ -19,6 +22,7 @@ interface Ceremony {
     tabId: number;
     site: Runtime.Port;
     origin: string;
+    favicon?: string;
     rpId: string;
     request: PasskeyRequest;
     timer: ReturnType<typeof setTimeout>;
@@ -124,6 +128,9 @@ export class PasskeyProvider {
             return;
         }
 
+        if (ceremony.request.operation === "create" && this._app.settings.favicons) {
+            ceremony.favicon = tab.favIconUrl;
+        }
         const tabId = ceremony.tabId;
         this._openingTabs.add(tabId);
         try {
@@ -154,21 +161,12 @@ export class PasskeyProvider {
         const vault = this._app.mainVault;
         return (
             !!vault &&
-            (ceremony.request.operation === "create"
-                ? this._app.isEditable(vault)
-                : this._matchingItems(ceremony).length > 0)
+            (ceremony.request.operation === "create" ? this._app.isEditable(vault) : this._matches(ceremony).length > 0)
         );
     }
 
-    private _matchingItems({ rpId, request }: Ceremony): VaultItem[] {
-        const vault = this._app.mainVault;
-        if (!vault) return [];
-        const ids = request.operation === "create" ? request.excludeCredentials : request.allowCredentials;
-        return [...vault.items].filter(
-            ({ passkey }) =>
-                passkey?.rpId === rpId &&
-                ((request.operation === "get" && !ids.length) || ids.includes(passkey.credentialId))
-        );
+    private _matches({ rpId, request }: Ceremony) {
+        return matchingPasskeys(this._app.mainVault?.items ?? [], rpId, request);
     }
 
     private _connectApproval(port: Runtime.Port) {
@@ -199,7 +197,7 @@ export class PasskeyProvider {
                 void this._run(() =>
                     resume
                         ? this._resume(ceremony, message.unlockId as string)
-                        : this._approve(ceremony, message.itemId)
+                        : this._approve(ceremony, message.choice)
                 )
                     .catch(() => {
                         if (resume) this._finish(ceremony, { status: "native" });
@@ -220,12 +218,22 @@ export class PasskeyProvider {
             operation: request.operation,
             origin,
             locked: !unlockId,
-            accounts: !unlockId
-                ? []
-                : request.operation === "create"
-                ? [{ id: "", name: request.userName }]
-                : this._matchingItems(ceremony).map(({ id, passkey }) => ({ id, name: passkey!.userName })),
+            choices: [],
         };
+        if (unlockId && this._app.mainVault) {
+            if (request.operation === "create") {
+                details.userName = request.userName;
+                details.favicon = ceremony.favicon;
+                details.choices = registrationItems(this._app.mainVault.items, ceremony.rpId, request.userName);
+            } else {
+                details.choices = this._matches(ceremony).map(({ item, passkey }) => ({
+                    id: passkey.credentialId,
+                    name: passkey.userName,
+                    description: item.name,
+                    created: passkey.created.getTime(),
+                }));
+            }
+        }
         ceremony.prompt?.postMessage(details);
     }
 
@@ -267,7 +275,7 @@ export class PasskeyProvider {
         );
     }
 
-    private async _approve(ceremony: Ceremony, itemId: unknown) {
+    private async _approve(ceremony: Ceremony, choice: unknown) {
         if (!(await this._isCurrent(ceremony))) {
             this._finish(ceremony, { status: "cancel" });
             return;
@@ -278,56 +286,94 @@ export class PasskeyProvider {
         const verified = request.userVerification !== "discouraged";
 
         let result: CeremonyResult;
-        let createdItemId: string | undefined;
+        let savedItem: SavedItem | undefined;
+        let used: { item: VaultItem; passkey: Passkey } | undefined;
+        if (typeof choice !== "string") throw new Error();
         if (request.operation === "create") {
-            if (this._matchingItems(ceremony).length) {
+            if (this._matches(ceremony).length) {
                 this._finish(ceremony, { status: "duplicate" });
                 return;
             }
             const { passkey, credential } = await createPasskey(request, origin, rpId, verified);
             if (!(await this._isCurrent(ceremony))) return;
-            const item = new VaultItem({
-                id: crypto.randomUUID(),
-                name: rpId + " passkey",
-                fields: [
-                    new Field({ type: FieldType.Username, name: "Username", value: passkey.userName }),
-                    new Field({ type: FieldType.Url, name: "Website", value: origin }),
-                ],
-                passkey,
-                updatedBy: this._app.account!.id,
-            });
-            await this._savePasskey(item);
-            createdItemId = item.id;
+            savedItem = await this._savePasskey(choice, passkey, origin);
             result = { status: "success", credential };
         } else {
-            const passkey = this._matchingItems(ceremony).find(({ id }) => id === itemId)?.passkey;
-            if (!passkey || !(await this._isCurrent(ceremony))) {
+            used = this._matches(ceremony).find(({ passkey }) => passkey.credentialId === choice);
+            if (!used || !(await this._isCurrent(ceremony))) {
                 this._finish(ceremony, { status: "cancel" });
                 return;
             }
-            result = { status: "success", credential: await usePasskey(request, origin, passkey, verified) };
+            result = { status: "success", credential: await usePasskey(request, origin, used.passkey, verified) };
         }
-        if (await this._isCurrent(ceremony)) {
-            this._finish(ceremony, result, createdItemId);
-        } else {
+        if (!(await this._isCurrent(ceremony))) {
             this._finish(ceremony, { status: "cancel" });
+            return;
+        }
+        // Deliver the assertion before syncing. A failed usage write must not block sign-in.
+        this._finish(ceremony, result, savedItem);
+        const vault = this._app.mainVault;
+        if (
+            used &&
+            vault &&
+            this._app.isEditable(vault) &&
+            vault.items.recordPasskeyUse(used.item.id, used.passkey.credentialId)
+        ) {
+            await this._app.saveVault(vault);
+            await this._app.syncVault({ id: vault.id });
         }
     }
 
-    private async _savePasskey(item: VaultItem) {
+    private async _savePasskey(destination: string, passkey: Passkey, origin: string) {
         const vault = this._app.mainVault;
-        if (!vault || !this._app.isEditable(vault)) throw new Error();
+        if (!vault || vault.org || !this._app.isEditable(vault)) throw new Error();
         const { passkeyFormat } = vault;
-        vault.items.update(item);
+        const id = destination || crypto.randomUUID();
+        if (destination) {
+            const item = vault.items.get(id);
+            if (
+                !item ||
+                !matchesRegistration(item, passkey.rpId, passkey.userName) ||
+                !vault.items.addPasskey(id, passkey)
+            ) {
+                throw new Error();
+            }
+        } else {
+            vault.items.update(
+                new VaultItem({
+                    id,
+                    name: passkey.rpId + " passkey",
+                    fields: [
+                        new Field({ type: FieldType.Username, name: "Username", value: passkey.userName }),
+                        new Field({ type: FieldType.Url, name: "Website", value: origin }),
+                    ],
+                    passkeys: [passkey],
+                    updatedBy: this._app.account!.id,
+                })
+            );
+        }
         try {
             await this._app.saveVault(vault);
             await this._app.syncVault({ id: vault.id });
             const current = this._app.mainVault;
-            if (!current?.items.get(item.id) || current.items.changeSnapshot().has(item.id)) throw new Error();
+            const saved = current?.items.get(id);
+            if (
+                !current ||
+                !saved?.passkeys.some((key) => key.credentialId === passkey.credentialId) ||
+                current.items.changeSnapshot().has(id)
+            )
+                throw new Error();
+            return { id, name: saved.name };
         } catch (error) {
             const current = this._app.mainVault;
-            if (current?.items.get(item.id)) {
-                current.items.remove(item);
+            const item = current?.items.get(id);
+            if (current && item) {
+                if (destination) {
+                    // Undo only this registration, keeping other pending edits intact.
+                    item.passkeys = item.passkeys.filter((key) => key.credentialId !== passkey.credentialId);
+                } else {
+                    current.items.remove(item);
+                }
                 current.passkeyFormat = passkeyFormat;
                 await this._app.saveVault(current);
             }
@@ -335,14 +381,14 @@ export class PasskeyProvider {
         }
     }
 
-    private _finish(ceremony: Ceremony, result?: CeremonyResult, createdItemId?: string) {
+    private _finish(ceremony: Ceremony, result?: CeremonyResult, savedItem?: SavedItem) {
         if (!this._pending.delete(ceremony.token)) return;
         clearTimeout(ceremony.timer);
         clearTimeout(ceremony.popupTimer);
-        if (createdItemId && ceremony.prompt) {
+        if (savedItem && ceremony.prompt) {
             try {
-                // The popup disconnects after receiving the saved item ID.
-                ceremony.prompt.postMessage({ createdItemId });
+                // The popup disconnects after receiving the saved item's ID and name.
+                ceremony.prompt.postMessage({ savedItem });
             } catch {
                 ceremony.prompt.disconnect();
             }

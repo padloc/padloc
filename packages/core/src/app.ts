@@ -1,3 +1,4 @@
+import { orderPasskeys } from "./passkey";
 import { loadLanguage, translate as $l } from "@padloc/locale/src/translate";
 import { Storable } from "./storage";
 import { Serializable, Serialize, AsDate, AsSerializable, bytesToBase64, stringToBytes, equalBytes } from "./encoding";
@@ -258,8 +259,16 @@ export class AppState extends Storable {
     /** IDs of most recently used items. The most recently used item is last */
     @Serialize({
         arrayDeserializeIndividually: false,
-        fromRaw: (raw: [string, string][]) => new Map<string, Date>(raw.map(([id, date]) => [id, new Date(date)])),
-        toRaw: (val: any) => [...val],
+        fromRaw: (raw: [string, string][]) => {
+            const dates = new Map<string, Date>();
+            for (const [id, value] of raw) {
+                const date = new Date(value);
+                if (Number.isFinite(date.getTime())) dates.set(id, date);
+            }
+            return dates;
+        },
+        // Chrome extension storage does not preserve Date objects.
+        toRaw: (dates: Map<string, Date>) => Array.from(dates, ([id, date]) => [id, date.toISOString()]),
     })
     lastUsed = new Map<string, Date>();
 
@@ -1174,6 +1183,15 @@ export class App {
 
     /** Locally update the given `vault` object */
     putVault(vault: Vault) {
+        // Include synced passkey use in Recent without replacing newer local field usage.
+        if (vault.passkeyFormat) {
+            for (const item of vault.items) {
+                for (const { lastUsed } of item.passkeys) {
+                    const previous = this.state.lastUsed.get(item.id);
+                    if (lastUsed && (!previous || lastUsed > previous)) this.state.lastUsed.set(item.id, lastUsed);
+                }
+            }
+        }
         this.setState({
             vaults: [...this.state.vaults.filter((v) => v.id !== vault.id), vault],
         });
@@ -1656,7 +1674,7 @@ export class App {
     /** Adds a number of `items` to the given `vault` */
     async addItems(items: VaultItem[], { id }: { id: VaultID }) {
         const vault = this.getVault(id)!;
-        if (vault.org && items.some((item) => !!item.passkey)) {
+        if (vault.org && items.some((item) => item.passkeys.length > 0)) {
             throw new Err(ErrorCode.BAD_REQUEST, $l("Passkeys require a personal vault."));
         }
         vault.items.update(...items);
@@ -1699,15 +1717,22 @@ export class App {
             attachments?: AttachmentInfo[];
             auditResults?: AuditResult[];
             lastAudited?: Date;
+            passkeyOrder?: readonly string[];
+            removePasskeys?: ReadonlySet<string>;
             expiresAfter?: number;
         },
         save = true,
         sync = true
     ) {
         const { vault } = this.getItem(item.id)!;
+        const { removePasskeys, passkeyOrder, ...changes } = upd;
         const newItem = new VaultItem({
             ...item,
-            ...upd,
+            ...changes,
+            passkeys: orderPasskeys(
+                removePasskeys ? item.passkeys.filter((key) => !removePasskeys.has(key.credentialId)) : item.passkeys,
+                passkeyOrder
+            ),
             updatedBy: this.account!.id,
         });
 

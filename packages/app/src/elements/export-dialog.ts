@@ -28,7 +28,7 @@ export class ExportDialog extends Dialog<void, void> {
         const itemCount = vault instanceof Vault ? vault.items.size : totalCount;
 
         const vaults = vault instanceof Vault ? [vault] : app.vaults;
-        const hasPasskeys = vaults.some((vault) => [...vault.items].some((item) => !!item.passkey));
+        const hasPasskeys = vaults.some((vault) => [...vault.items].some((item) => item.passkeys.length > 0));
         return html`
             ${this.renderHeader($l("Export Data"), "export")}
             <div class="dialog-body">

@@ -95,6 +95,13 @@ export const MIGRATIONS: Migration[] = [
         appliesTo: (kind, raw) => kind === "vault" && raw.passkeyFormat === true,
         transforms: {},
     },
+    {
+        from: "4.4.0",
+        to: "4.4.1",
+        // Prevent single-passkey clients from silently dropping the array on write.
+        appliesTo: (kind, raw) => kind === "vaultitem" && !!raw.passkeys?.length,
+        transforms: {},
+    },
 ];
 
 export const EARLIEST_VERSION = MIGRATIONS[0].from;

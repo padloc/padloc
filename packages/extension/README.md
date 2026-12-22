@@ -34,22 +34,25 @@ PL_SERVER_URL=http://localhost:3000 npm run web-extension:build
 
 Load the unpacked extension, sign in to a test account, and unlock the vault. On
 a supported website, start registration of a discoverable passkey using ES256
-and no attestation. Choose **Save passkey** in the Padloc toolbar popup. For a
-sign-in test, unlock the same account in a second Chrome profile and start an
-explicit passkey sign-in on the site. The prototype uses the current vault
-unlock for user verification and asks you to approve each request in the popup.
-Dismiss the popup to cancel, or choose **Use another provider** to continue in
-Chrome.
+and no attestation. Under **Save to**, Padloc selects the first personal vault
+item with a matching username and website hostname. Choose another match or
+**Create New Item** if needed, then choose **Save Passkey**. For a sign-in test,
+unlock the same account in a second Chrome profile and start an explicit passkey
+sign-in on the site. The prototype uses the current vault unlock for user
+verification and asks you to approve each request in the popup. Dismiss the
+popup to cancel, or choose **Use Another Provider** to continue in Chrome.
 
 If the vault is locked, the toolbar popup shows Padloc's usual unlock screen.
 After unlocking, the popup shows matching passkeys and continues the current
 request. Credential details stay encrypted until the vault is unlocked.
 
-Each credential appears as an item in the personal vault. Use an encrypted
-Padloc export to back it up. Once a vault stores a passkey, it uses an updated
-write protocol, and older clients need to be upgraded to edit that vault. Use
-another provider for conditional autofill, cross-origin frames, parent domain RP
-IDs, or unsupported WebAuthn options.
+An item can hold multiple passkeys. Each keeps its own site, username and usage
+timestamp. Edit the item to remove a single passkey, then save. Removing a
+passkey from Padloc does not revoke it on the website. Use an encrypted Padloc
+export to back it up. Once a vault stores a passkey, it uses an updated write
+protocol, and older clients need to be upgraded to edit that vault. Use another
+provider for conditional autofill, cross-origin frames, parent domain RP IDs, or
+unsupported WebAuthn options.
 
 ### Firefox
 

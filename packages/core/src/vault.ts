@@ -89,7 +89,7 @@ export class Vault extends SharedContainer implements Storable {
      * Commit changes to `items` by reencrypting the data.
      */
     async commit() {
-        this.passkeyFormat ||= [...this.items].some((item) => !!item.passkey);
+        this.passkeyFormat ||= [...this.items].some((item) => item.passkeys.length > 0);
         await this.setData(this.items.toBytes());
     }
 

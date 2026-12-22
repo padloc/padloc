@@ -58,7 +58,7 @@ export class ImportDialog extends Dialog<File, void> {
     ];
 
     renderContent() {
-        const hasPasskeys = this._items.some((item) => !!item.passkey);
+        const hasPasskeys = this._items.some((item) => item.passkeys.length > 0);
         const csvHasColumnsOnFirstRow = this._csvHasColumnsOnFirstRowButton?.active;
         const hasChosenCsvSupportedFormat = Boolean(
             this._formatSelect?.value && csvSupportedFormatValues.includes(this._formatSelect?.value)

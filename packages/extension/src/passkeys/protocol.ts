@@ -53,10 +53,17 @@ export interface ApprovalDetails {
     operation: PasskeyRequest["operation"];
     origin: string;
     locked: boolean;
-    accounts: { id: string; name: string }[];
+    userName?: string;
+    favicon?: string;
+    choices: { icon?: string; id: string; name: string; description?: string; created?: number }[];
 }
 
-export type ApprovalMessage = ApprovalDetails | { error: true } | { createdItemId: string };
+export interface SavedItem {
+    id: string;
+    name: string;
+}
+
+export type ApprovalMessage = ApprovalDetails | { error: true } | { savedItem: SavedItem };
 
 export function toBase64Url(data: BufferSource): string {
     const bytes = ArrayBuffer.isView(data)

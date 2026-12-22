@@ -812,6 +812,10 @@
     "Дали сте сигурни дека сакате да го отстранете полето?"
   ],
   [
+    "Drag to reorder or use the up and down arrow keys",
+    "Повлечете за промена на редоследот или користете ги стрелките нагоре и надолу"
+  ],
+  [
     "Remove Field",
     "Отстрани Поле"
   ],
@@ -2596,19 +2600,47 @@
     ""
   ],
   [
-    "Passkey saved",
+    "Last used",
+    "Последна употреба"
+  ],
+  [
+    "Create New Item",
     ""
   ],
   [
-    "Open item",
+    "Save to",
     ""
   ],
   [
-    "Save a passkey in Padloc",
+    "Passkeys",
     ""
   ],
   [
-    "Sign in with a Padloc passkey",
+    "Remove passkey",
+    ""
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    ""
+  ],
+  [
+    "Passkey Saved",
+    ""
+  ],
+  [
+    "Open Item",
+    ""
+  ],
+  [
+    "Save Passkey",
+    ""
+  ],
+  [
+    "Would you like to save this passkey in Padloc?",
+    ""
+  ],
+  [
+    "Would you like to sign in with a passkey from Padloc?",
     ""
   ],
   [
@@ -2620,15 +2652,15 @@
     ""
   ],
   [
-    "Save passkey",
+    "Saved passkey to {0}.",
     ""
   ],
   [
-    "Sign in",
+    "Sign In",
     ""
   ],
   [
-    "Use another provider",
+    "Use Another Provider",
     ""
   ],
   [
