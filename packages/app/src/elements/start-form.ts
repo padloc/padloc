@@ -4,7 +4,7 @@ import { StateMixin } from "../mixins/state";
 import { animateElement, animateCascade } from "../lib/animation";
 import "./logo";
 import "./icon";
-import { css, LitElement } from "lit";
+import { css, html, LitElement } from "lit";
 import { state } from "lit/decorators.js";
 import { base64ToString } from "@padloc/core/src/encoding";
 
@@ -48,12 +48,16 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
                 width: 100%;
                 box-sizing: border-box;
                 max-width: 27em;
-                --button-padding: 0.85em;
-                --input-padding: 0.7125em;
+                --button-font-weight: var(--font-weight-semibold);
+                --button-ghost-font-weight: var(--font-weight-semibold);
                 position: relative;
                 isolation: isolate;
                 border: 1px solid transparent;
                 border-radius: var(--border-radius-large);
+            }
+
+            [slot="label-icon"] {
+                ${mixins.fontWeightWithIcon(css`var(--font-weight-semibold)`)}
             }
 
             /* Keep the blur off the form so fixed popovers stay viewport-relative. */
@@ -103,6 +107,15 @@ export abstract class StartForm extends Routing(StateMixin(LitElement)) {
             }
         `,
     ];
+
+    protected _labelIcon(icon: string) {
+        return html`<pl-icon
+            slot="label-icon"
+            icon=${icon}
+            class="inline right-margined"
+            aria-hidden="true"
+        ></pl-icon>`;
+    }
 
     protected get _authToken() {
         return this.router.params.authToken || "";

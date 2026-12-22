@@ -245,7 +245,9 @@ export abstract class BaseInput extends LitElement {
 
     render() {
         return html`
-            ${this.label ? html`<label class="tiny" for=${this._inputId}>${this.label}</label>` : ""}
+            ${this.label
+                ? html`<label class="tiny" for=${this._inputId}><slot name="label-icon"></slot>${this.label}</label>`
+                : ""}
             <div class="input-box vertical layout">
                 <div>${this._renderAbove()}</div>
                 <div class="horizontal center-aligning layout stretch">

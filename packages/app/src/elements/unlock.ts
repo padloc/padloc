@@ -140,6 +140,8 @@ export class Unlock extends StartForm {
                     </div>
 
                     <pl-input .label=${$l("Logged In As")} .value="${email || ""}" readonly>
+                        ${this._labelIcon("user")}
+
                         <pl-button class="slim transparent round right-half-margined" slot="after">
                             <pl-icon icon="more"></pl-icon>
                         </pl-button>
@@ -174,6 +176,7 @@ export class Unlock extends StartForm {
                         @enter=${() => this._submit()}
                         @input=${() => this.requestUpdate()}
                     >
+                        ${this._labelIcon("lock")}
                     </pl-password-input>
 
                     <pl-button

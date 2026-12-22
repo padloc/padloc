@@ -42,9 +42,9 @@ export class Recover extends StartForm {
         return html`
             <div class="fullbleed double-padded center-justifying vertical layout">
                 <div class="fit scrolling center-aligning vertical layout">
-                    <form class="padded spacing vertical layout">
+                    <form class="padded spacing vertical layout animated">
                         <pl-button
-                            class="small inline slim horizontal spacing center-aligning layout transparent slim back-button animated"
+                            class="small inline slim horizontal spacing center-aligning layout transparent slim back-button"
                             @click=${() => router.go("login")}
                             style="align-self: flex-start"
                         >
@@ -52,9 +52,9 @@ export class Recover extends StartForm {
                             <div>${$l("Back To Login")}</div>
                         </pl-button>
 
-                        <h1 class="huge animated text-centering">${$l("Recover Account")}</h1>
+                        <h1 class="huge text-centering">${$l("Recover Account")}</h1>
 
-                        <div class="padded text-centering small animated">
+                        <div class="padded text-centering small">
                             ${$l("Please enter your email address and new master password.")}
                         </div>
 
@@ -65,9 +65,9 @@ export class Recover extends StartForm {
                             .label=${$l("Email Address")}
                             .placeholder=${$l("Enter email address")}
                             .value=${this._email}
-                            class="animated"
                             @enter=${() => this._submit()}
                         >
+                            ${this._labelIcon("mail")}
                         </pl-input>
 
                         <pl-input
@@ -76,10 +76,10 @@ export class Recover extends StartForm {
                             required
                             .label=${$l("New Master Password")}
                             .placeholder=${$l("Enter new master password")}
-                            class="animated"
                             @change=${() => this._updatePwdStrength()}
                             @enter=${() => this._submit()}
                         >
+                            ${this._labelIcon("lock")}
                         </pl-input>
 
                         <div class="negative inverted padded text-centering card" ?hidden=${!this._weakPassword}>
@@ -92,13 +92,13 @@ export class Recover extends StartForm {
                             required
                             .label=${$l("Repeat Master Password")}
                             .placeholder=${$l("Repeat Master Password")}
-                            class="animated"
                             @enter=${() => this._submit()}
                         >
+                            ${this._labelIcon("lock")}
                         </pl-input>
 
                         <div
-                            class="negative inverted double-padded text-centering small card text-left-aligning recovery-notes animated"
+                            class="negative inverted double-padded text-centering small card text-left-aligning recovery-notes"
                         >
                             ${$l(
                                 "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible " +
@@ -129,7 +129,7 @@ export class Recover extends StartForm {
                             </ul>
                         </div>
 
-                        <pl-button id="submitButton" class="animated" @click=${() => this._submit()}>
+                        <pl-button id="submitButton" class="top-margined" @click=${() => this._submit()}>
                             ${$l("Recover Account")}
                         </pl-button>
                     </form>

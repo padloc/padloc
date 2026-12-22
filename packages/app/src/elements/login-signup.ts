@@ -781,16 +781,19 @@ export class LoginOrSignup extends StartForm {
                                     ?disabled=${this._page !== "start"}
                                     @input=${() => this.requestUpdate()}
                                 >
+                                    ${this._labelIcon("mail")}
                                 </pl-input>
 
-                                <div class="hint">${$l("Welcome! Please enter your email address to continue.")}</div>
+                                <div class="hint bottom-margined">
+                                    ${$l("Welcome! Please enter your email address to continue.")}
+                                </div>
                             </div>
                         </pl-drawer>
 
                         <pl-drawer .collapsed=${this._page !== "start"} class="springy">
                             <div class="spacer"></div>
 
-                            <div class="horizontal spacing evenly stretching layout">
+                            <div class="top-padded horizontal spacing evenly stretching layout">
                                 <pl-button
                                     id="submitEmailButton"
                                     class="primary"
@@ -829,6 +832,7 @@ export class LoginOrSignup extends StartForm {
                                     this._masterPasswordDrawer.updateInnerSize();
                                 }}
                             >
+                                ${this._labelIcon("user")}
                             </pl-input>
 
                             <div class="spacer"></div>
@@ -843,7 +847,7 @@ export class LoginOrSignup extends StartForm {
 
                             <div class="spacer"></div>
 
-                            <div class="horizontal center-aligning stretching spacing layout">
+                            <div class="top-padded horizontal center-aligning stretching spacing layout">
                                 <pl-button class="tiny transparent" @click=${() => this.go("start")}>
                                     <pl-icon icon="backward" class="right-margined"></pl-icon>
                                     <div>${$l("Change Email")}</div>
@@ -868,6 +872,7 @@ export class LoginOrSignup extends StartForm {
                                 @enter=${() => this._login()}
                                 @input=${() => this.requestUpdate()}
                             >
+                                ${this._labelIcon("lock")}
                             </pl-password-input>
 
                             ${this._loginError
@@ -878,7 +883,7 @@ export class LoginOrSignup extends StartForm {
                                   `
                                 : ""}
 
-                            <div class="horizontal spacing evenly stretching layout">
+                            <div class="top-padded horizontal spacing evenly stretching layout">
                                 <pl-button
                                     id="loginButton"
                                     @click=${() => this._login()}
@@ -981,6 +986,7 @@ export class LoginOrSignup extends StartForm {
                                 @enter=${() => this._confirmPassword()}
                                 @focus=${() => this._revealPassphrase()}
                             >
+                                ${this._labelIcon("lock")}
                             </pl-password-input>
 
                             <div class="hint margined padded">
