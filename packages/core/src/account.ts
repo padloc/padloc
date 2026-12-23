@@ -68,6 +68,9 @@ export class AccountSecrets extends Serializable {
     tags: TagInfo[] = [];
 }
 
+/** Only secrets with an explicit conflict resolution rule can be edited offline. */
+export type AccountChanges = Partial<Pick<AccountSecrets, "itemLastUsed" | "passkeyLastUsed">>;
+
 export class SecurityReportSettings extends Serializable {
     weakPasswords = true;
     reusedPasswords = true;
@@ -325,11 +328,17 @@ export class Account extends PBES2Container implements Storable {
         return true;
     }
 
-    /** Merge independent uses from other devices without rolling a timestamp back. */
-    mergeUsage(source: Pick<Account, "itemLastUsed" | "passkeyLastUsed">) {
+    /**
+     * Merge a local edit or an unlocked snapshot. Reapplying the same changes
+     * must be safe on sync retries. Return true if secrets need re-encrypting.
+     */
+    mergeChanges(source: AccountChanges) {
         let changed = false;
+        // Usage is independent per item and credential. Keep the newest date for each.
         for (const field of ["itemLastUsed", "passkeyLastUsed"] as const) {
-            for (const [id, date] of source[field]) {
+            const dates = source[field];
+            if (!dates) continue;
+            for (const [id, date] of dates) {
                 const previous = this[field].get(id);
                 if (!previous || previous < date) {
                     this[field].set(id, date);

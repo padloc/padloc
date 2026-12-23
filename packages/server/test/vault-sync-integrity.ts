@@ -374,22 +374,55 @@ suite("Vault sync integrity", () => {
         assert.equal(fresh.account!.itemLastUsed.size, 0);
     });
 
+    test("restores pending changes saved under the previous usage-only state keys", async () => {
+        const { app, secondClient } = await fixture();
+        const second = await secondClient();
+        const used = new Date(5000);
+        await app.updateLastUsed(app.getItem("item-private")!.item, undefined, used);
+        await app.lock();
+
+        const { accountChangesPending, pendingAccount, ...raw } = app.state.toRaw();
+        const beforeRefresh = new AppState().fromRaw({ ...raw, usagePending: accountChangesPending });
+        assert.equal(beforeRefresh.accountChangesPending, true);
+
+        const afterRefresh = new AppState().fromRaw({
+            ...raw,
+            account: second.account!.toRaw(),
+            usagePending: false,
+            pendingUsageAccount: raw.account,
+        });
+        assert.equal(afterRefresh.pendingAccount?.locked, true);
+        app.setState({
+            account: afterRefresh.account,
+            pendingAccount: afterRefresh.pendingAccount,
+            accountChangesPending: afterRefresh.accountChangesPending,
+        });
+        await app.unlockWithMasterKey(second.account!.masterKey!, false);
+        assert.deepEqual(app.account!.itemLastUsed.get("item-private"), used);
+        assert.equal(app.state.pendingAccount, null);
+    });
+
     test("a locked refresh keeps offline usage encrypted and uses the latest account for unlock", async () => {
         const { app, secondClient, api } = await fixture();
         const second = await secondClient();
         const used = new Date(5000);
         await app.updateLastUsed(app.getItem("item-private")!.item, undefined, used);
+        assert.equal(app.state.accountChangesPending, true);
         await app.lock();
         await second.toggleFavorite("item-shared", true);
         await app.fetchAccount();
         assert.equal(app.account!.revision, (await api.getAccount()).revision);
-        assert.equal(app.state.pendingUsageAccount?.locked, true);
+        assert.equal(app.state.accountChangesPending, false);
+        assert.equal(app.state.pendingAccount?.locked, true);
+        await app.fetchAccount();
         assert.equal(app.state.toJSON().includes(used.toISOString()), false);
         await app.unlockWithMasterKey(second.account!.masterKey!, false);
-        assert.equal(app.state.pendingUsageAccount, null);
+        assert.equal(app.state.pendingAccount, null);
+        assert.equal(app.state.accountChangesPending, true);
         assert.ok(app.account!.favorites.has("item-shared"));
         assert.deepEqual(app.account!.itemLastUsed.get("item-private"), used);
         await app.syncAccount();
+        assert.equal(app.state.accountChangesPending, false);
         await second.syncAccount();
         assert.deepEqual(second.account!.itemLastUsed.get("item-private"), used);
     });

@@ -16,7 +16,7 @@ import {
     ITEM_HISTORY_ENTRIES_LIMIT,
     TagInfo,
 } from "./item";
-import { Account, AccountID, UnlockedAccount, AsUsageDates } from "./account";
+import { Account, AccountChanges, AccountID, UnlockedAccount, AsUsageDates } from "./account";
 import { Auth, AuthPurpose, AuthType } from "./auth";
 import { Session, SessionID } from "./session";
 import {
@@ -260,14 +260,23 @@ export class AppState extends Storable {
     @AsUsageDates()
     lastUsed = new Map<string, Date>();
 
-    /** Local encrypted account contains usage waiting for sync. */
-    usagePending = false;
+    /** The current account contains local changes waiting for sync. */
+    accountChangesPending = false;
 
-    /** Keep the encrypted offline snapshot across a locked startup refresh. */
+    /** Encrypted snapshot set aside during a locked refresh until we can merge it. */
     @AsSerializable(Account)
-    pendingUsageAccount: Account | null = null;
+    pendingAccount: Account | null = null;
 
     _errors: Err[] = [];
+
+    protected _fromRaw(raw: any) {
+        // Preserve unsynced edits from builds that only tracked usage changes.
+        super._fromRaw({
+            ...raw,
+            accountChangesPending: raw.accountChangesPending ?? raw.usagePending ?? false,
+            pendingAccount: raw.pendingAccount ?? raw.pendingUsageAccount ?? null,
+        });
+    }
 
     /** Whether the app is in "locked" state */
     get locked() {
@@ -882,8 +891,8 @@ export class App {
             account: null,
             session: null,
             authInfo: null,
-            usagePending: false,
-            pendingUsageAccount: null,
+            accountChangesPending: false,
+            pendingAccount: null,
             lastUsed: new Map(),
             vaults: [],
             orgs: [],
@@ -953,28 +962,75 @@ export class App {
     }
 
     /**
-     * Replace the current account with the server's copy without losing newer local
-     * usage timestamps. Merge them while unlocked, or keep the encrypted local
-     * snapshot until the next unlock. Return true if the merged usage needs uploading.
+     * Replace the current account with the server's copy without losing local
+     * changes. Merge them while unlocked, or keep the encrypted local
+     * snapshot until the next unlock. Return true if the merged changes need uploading.
      */
     private async _mergeAccount(account: Account) {
         const current = this.account;
         if (!current || current.id !== account.id || current.locked !== account.locked) return false;
-        if (current.locked && this.state.usagePending) {
+        if (current.locked && this.state.accountChangesPending) {
             // Refresh the login data even when the master password changed elsewhere.
             // Only the current account may unlock the app.
-            this.state.pendingUsageAccount = current;
+            this.state.pendingAccount = current;
         }
         let dirty = false;
-        // A field may be used while encryption is in progress.
-        while (!account.locked && account.mergeUsage(current)) {
+        // More local edits may arrive while encryption is in progress.
+        while (!account.locked && account.mergeChanges(current)) {
             dirty = true;
             await account.commitSecrets();
         }
         if (this.account !== current || current.locked !== account.locked) return false;
-        this.setState({ account, usagePending: dirty });
+        this.setState({ account, accountChangesPending: dirty });
         await this.save();
         return dirty;
+    }
+
+    /**
+     * After unlock, recover edits from the encrypted snapshot saved during a
+     * locked refresh and import legacy item usage once. Queue any changes for sync.
+     */
+    private async _restorePendingAccountChanges() {
+        const account = this.account!;
+        const pending = this.state.pendingAccount;
+        if (!pending && !this.state.lastUsed.size) return;
+        let changed = account.mergeChanges({ itemLastUsed: this.state.lastUsed });
+        if (pending && pending.id === account.id) {
+            try {
+                await pending.unlockWithMasterKey(account.masterKey!);
+                changed = account.mergeChanges(pending) || changed;
+            } catch (error) {
+                // A password change can leave local changes encrypted with the old key.
+                if (error.code !== ErrorCode.DECRYPTION_FAILED) throw error;
+            } finally {
+                pending.lock();
+            }
+        }
+        if (changed) {
+            await account.commitSecrets();
+            this.state.accountChangesPending = true;
+        }
+        this.state.pendingAccount = null;
+        this.state.lastUsed.clear();
+        await this.save();
+    }
+
+    /** Persist local edits without a network request. Locking waits for encryption and storage. */
+    private async _saveAccountChanges(changes: AccountChanges) {
+        const account = this.account;
+        if (!account || account.locked || this._locking || !account.mergeChanges(changes)) return;
+        this.state.accountChangesPending = true;
+        this.publish();
+        const operation = (async () => {
+            await account.commitSecrets();
+            await this.save();
+        })();
+        this._syncOperations.add(operation);
+        try {
+            await operation;
+        } finally {
+            this._syncOperations.delete(operation);
+        }
     }
 
     /**
@@ -1778,60 +1834,12 @@ export class App {
         await this.updateAccount((acc) => acc.toggleFavorite(id, favorite));
     }
 
-    /**
-     * After unlock, merge legacy device-local item timestamps and any unsynced
-     * usage from the encrypted account snapshot saved during a locked refresh.
-     * Keep the newest timestamps and queue changes for the next account sync.
-     */
-    private async _restoreUsage() {
-        const account = this.account!;
-        const pending = this.state.pendingUsageAccount;
-        if (!pending && !this.state.lastUsed.size) return;
-        let changed = account.mergeUsage({ itemLastUsed: this.state.lastUsed, passkeyLastUsed: new Map() });
-        if (pending && pending.id === account.id) {
-            try {
-                await pending.unlockWithMasterKey(account.masterKey!);
-                changed = account.mergeUsage(pending) || changed;
-            } catch (error) {
-                // A password change can leave offline timestamps encrypted with the old key.
-                if (error.code !== ErrorCode.DECRYPTION_FAILED) throw error;
-            } finally {
-                pending.lock();
-            }
-        }
-        if (changed) {
-            await account.commitSecrets();
-            this.state.usagePending = true;
-        }
-        this.state.pendingUsageAccount = null;
-        this.state.lastUsed.clear();
-        await this.save();
-    }
-
     async updateLastUsed(item: VaultItem, credentialId?: string, used = new Date()) {
-        const account = this.account;
-        if (!account || account.locked || this._locking) return;
         if (credentialId && !item.passkeys.some((key) => key.credentialId === credentialId)) return;
-        if (
-            !account.mergeUsage({
-                itemLastUsed: new Map([[item.id, used]]),
-                passkeyLastUsed: credentialId ? new Map([[credentialId, used]]) : new Map(),
-            })
-        )
-            return;
-        this.state.usagePending = true;
-        this.publish();
-        // Keep offline uses encrypted locally until the next account sync.
-        const operation = (async () => {
-            await account.commitSecrets();
-            await this.save();
-        })();
-        this._syncOperations.add(operation);
-        try {
-            await operation;
-        } finally {
-            this._syncOperations.delete(operation);
-        }
+        await this._saveAccountChanges({
+            itemLastUsed: new Map([[item.id, used]]),
+            passkeyLastUsed: credentialId ? new Map([[credentialId, used]]) : undefined,
+        });
     }
 
     /** Delete a number of `items` */
@@ -2489,7 +2497,7 @@ export class App {
             })
         );
 
-        await this._restoreUsage();
+        await this._restorePendingAccountChanges();
         // Notify state change
         this.publish();
 
