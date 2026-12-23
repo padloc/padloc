@@ -42,6 +42,7 @@ function registrationRequest(options?: CredentialCreationOptions): PasskeyReques
         challenge: toBase64Url(key.challenge),
         userHandle: toBase64Url(key.user.id),
         userName: key.user.name,
+        userDisplayName: key.user.displayName?.trim().slice(0, 256),
         userVerification: key.authenticatorSelection?.userVerification,
         excludeCredentials: (key.excludeCredentials ?? []).map(({ id }) => toBase64Url(id)),
         credProps: extensions?.credProps === true,

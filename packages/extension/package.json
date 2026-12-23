@@ -20,7 +20,6 @@
         "npm": "11.20.0"
     },
     "dependencies": {
-        "@levischuck/tiny-cbor": "0.2.11",
         "@padloc/app": "4.4.0",
         "@padloc/core": "4.4.0",
         "@webcomponents/webcomponentsjs": "2.5.0",
@@ -29,6 +28,7 @@
         "ua-parser-js": "0.7.28"
     },
     "devDependencies": {
+        "@levischuck/tiny-cbor": "0.2.11",
         "clean-webpack-plugin": "3.0.0",
         "css-loader": "5.2.6",
         "file-loader": "6.2.0",

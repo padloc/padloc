@@ -23,6 +23,7 @@ export type PasskeyRequest =
           rpName?: string;
           userHandle: string;
           userName: string;
+          userDisplayName?: string;
           excludeCredentials: string[];
           credProps: boolean;
       })
@@ -113,6 +114,8 @@ export function isPasskeyRequest(message: unknown): message is PasskeyRequest {
     if (request.operation === "create") {
         return (
             (request.rpName === undefined || (typeof request.rpName === "string" && request.rpName.length <= 256)) &&
+            (request.userDisplayName === undefined ||
+                (typeof request.userDisplayName === "string" && request.userDisplayName.length <= 256)) &&
             isEncodedBytes(request.userHandle, 1, 64) &&
             typeof request.userName === "string" &&
             request.userName.length > 0 &&

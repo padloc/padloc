@@ -66,6 +66,14 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
         );
     }
 
+    /** Unrelated local edits do not change the backup state of a previously synced credential. */
+    isPasskeySynced(id: string, credentialId: string) {
+        return (
+            !!this.get(id)?.passkeys.some((key) => key.credentialId === credentialId) &&
+            (!this._changes.has(id) || !!this._passkeyBase.get(id)?.includes(credentialId))
+        );
+    }
+
     /** Attach a credential without modifying the existing fields, history or expiration. */
     addPasskey(id: string, passkey: Passkey) {
         const item = this.get(id);

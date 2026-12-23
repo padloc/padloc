@@ -4,6 +4,10 @@ import { AsDate, Serializable } from "./encoding";
 export class Passkey extends Serializable {
     credentialId = "";
     rpId = "";
+    rpName = "";
+    userDisplayName = "";
+    /** COSE algorithm. Credentials saved before this field was added use ES256. */
+    algorithm = -7;
     userHandle = "";
     userName = "";
     privateKey = "";

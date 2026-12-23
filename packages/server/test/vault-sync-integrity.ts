@@ -11,6 +11,7 @@ import { Err, ErrorCode } from "@padloc/core/src/error";
 import { AuditType, Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { StubMessenger } from "@padloc/core/src/messenger";
 import { Org } from "@padloc/core/src/org";
+import { savePasskey } from "@padloc/core/src/passkeys/items";
 import { Passkey } from "@padloc/core/src/passkey";
 import { DeviceInfo, getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
@@ -183,6 +184,35 @@ suite("Vault sync integrity", () => {
         assert.equal(app.mainVault!.error?.code, ErrorCode.UNSUPPORTED_VERSION);
         assert.ok(app.mainVault!.items.hasChanges);
         assert.equal((await api.getVault(vault.id)).requiresPasskeySupport, false);
+    });
+
+    test("registration confirms sync and preserves the backup state of existing credentials", async () => {
+        const { app, secondClient, api } = await fixture();
+        const second = await secondClient();
+        const key = new Passkey({ credentialId: "first", rpId: "example.test", userName: "alex" });
+        const vaultId = "private";
+        const saved = await savePasskey(app, key, { vaultId, name: "Example", origin: "https://example.test" });
+        const target = { vaultId, itemId: saved.id };
+        assert.equal(saved.name, "Example");
+        await savePasskey(app, new Passkey({ ...key, credentialId: "second" }), target);
+        await second.syncVault({ id: vaultId });
+        const items = second.mainVault!.items;
+        assert.deepEqual(
+            items.get(saved.id)?.passkeys.map((k) => k.credentialId),
+            ["second", "first"]
+        );
+        assert.ok(items.isPasskeySynced(saved.id, "first"));
+        items.addPasskey(saved.id, new Passkey({ ...key, credentialId: "pending" }));
+        assert.ok(items.isPasskeySynced(saved.id, "first"));
+        assert.equal(items.isPasskeySynced(saved.id, "pending"), false);
+        api.updateVault = async () => {
+            throw new Err(ErrorCode.FAILED_CONNECTION);
+        };
+        await assert.rejects(savePasskey(app, new Passkey({ ...key, credentialId: "offline" }), target));
+        assert.deepEqual(
+            app.mainVault!.items.get(saved.id)?.passkeys.map((k) => k.credentialId),
+            ["second", "first"]
+        );
     });
 
     test("syncs passkeys across clients and rejects writes from clients without passkey support", async () => {

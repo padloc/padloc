@@ -8,10 +8,22 @@ import { Account, UnlockedAccount } from "@padloc/core/src/account";
 import { App } from "@padloc/core/src/app";
 import { Org, OrgMember, OrgMemberStatus } from "@padloc/core/src/org";
 import { Vault } from "@padloc/core/src/vault";
-import { passkeyVaults, matchingPasskeys, registrationItems } from "../src/passkeys/items";
+import { passkeyVaults, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { suite, test } from "mocha";
+import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
+import { PasskeyProvider } from "../src/passkeys/provider";
 import { createPasskey, usePasskey } from "../src/passkeys/credential";
-import { fromBase64Url, isPasskeyRequest, passkeyOrigin, relyingParty, toBase64Url } from "../src/passkeys/protocol";
+import {
+    ApprovalDetails,
+    CeremonyResult,
+    approvalPortPrefix,
+    ceremonyPort,
+    fromBase64Url,
+    isPasskeyRequest,
+    passkeyOrigin,
+    relyingParty,
+    toBase64Url,
+} from "../src/passkeys/protocol";
 
 suite("Website passkey credentials", () => {
     test("binds Firefox and Safari requests to the sender origin without relaxing Chromium lifecycle checks", () => {
@@ -46,19 +58,25 @@ suite("Website passkey credentials", () => {
         const rpId = "site.example.test";
         const challenge = toBase64Url(crypto.getRandomValues(new Uint8Array(32)));
         const userHandle = toBase64Url(new Uint8Array([4, 5, 6]));
-        const { passkey, credential } = await createPasskey(
+        let passkey!: Passkey;
+        const credential = await createPasskey(
             {
                 operation: "create",
                 rpId,
                 challenge,
                 userHandle,
                 userName: "Fixture",
+                rpName: "Example",
+                userDisplayName: "Alex",
                 excludeCredentials: [],
                 credProps: true,
             },
             origin,
             rpId,
-            true
+            true,
+            async (key) => {
+                passkey = key;
+            }
         );
 
         assert.equal(JSON.stringify(credential).includes(passkey.privateKey), false);
@@ -98,17 +116,19 @@ suite("Website passkey credentials", () => {
             await downloaded.unlock(reader as UnlockedAccount);
             stored = matchingPasskeys(downloaded.items, rpId, {
                 operation: "get",
-                challenge,
                 allowCredentials: [credential.id],
             })[0].passkey;
         } finally {
             setPlatform(previous);
         }
+        assert.equal(stored.rpName, "Example");
+        assert.equal(stored.userDisplayName, "Alex");
+        assert.equal(stored.algorithm, -7);
         const assertion = await usePasskey(
             { operation: "get", rpId, challenge, allowCredentials: [] },
             origin,
             stored,
-            false
+            { userVerified: false, backedUp: true }
         );
         assert.equal(assertion.id, credential.id);
         assert.equal(assertion.userHandle, userHandle);
@@ -125,6 +145,116 @@ suite("Website passkey credentials", () => {
             createHash("sha256").update(clientData).digest(),
         ]);
         assert.equal(verify("sha256", signed, publicKey, fromBase64Url(assertion.signature)), true);
+    });
+
+    test("reuses the active vault unlock and cancels approval if the unlock expires or changes", async () => {
+        const origin = "https://example.test";
+        const { passkey } = await generatePasskey({ rpId: "example.test", userHandle: "AQ", userName: "alex" });
+        const vault = Object.assign(new Vault(), { id: "personal" });
+        vault.items.update(new VaultItem({ id: "login", passkeys: [passkey] }));
+        vault.items.clearChanges();
+        const app = {
+            account: { id: "account", locked: false, mainVault: { id: vault.id } },
+            state: { loggedIn: true },
+            vaults: [vault],
+            syncVault: async () => vault,
+            updateLastUsed: async () => {},
+            syncAccount: async () => {},
+        } as unknown as App;
+
+        const previous = process.env.PL_EXTENSION_BROWSER;
+        process.env.PL_EXTENSION_BROWSER = "chromium";
+        try {
+            for (const [verification, session] of [
+                ["required", "active"],
+                ["preferred", "active"],
+                ["discouraged", "active"],
+                ["required", "locked"],
+                ["required", "expired"],
+                ["required", "replaced"],
+            ]) {
+                let unlockId: string | undefined = session === "locked" ? undefined : "existing";
+                let popup = "";
+                const browser = {
+                    runtime: { id: "test", getURL: (path: string) => "chrome-extension://test/" + path },
+                    tabs: { get: async () => ({ active: true, windowId: 1 }) },
+                    windows: { get: async () => ({ focused: true, id: 1 }) },
+                    action: {
+                        setPopup: async (options: { popup: string }) => {
+                            popup = options.popup;
+                        },
+                        openPopup: async () => connectPopup(),
+                    },
+                };
+                const provider = new PasskeyProvider(
+                    browser as any,
+                    app,
+                    (fn) => fn(),
+                    async () => unlockId
+                );
+                const port = (name: string, sender: object, postMessage: (value: any) => void) => {
+                    let send!: (value: unknown) => void;
+                    provider.connect({
+                        name,
+                        sender: { id: "test", ...sender },
+                        postMessage,
+                        onMessage: {
+                            addListener: (fn: typeof send) => {
+                                send = fn;
+                            },
+                            removeListener: () => {},
+                        },
+                        onDisconnect: { addListener: () => {} },
+                        disconnect: () => {},
+                    } as any);
+                    return send;
+                };
+                const prompts: boolean[] = [];
+                function connectPopup() {
+                    const url = browser.runtime.getURL(popup);
+                    const token = new URL(url).searchParams.get("passkey");
+                    const send = port(approvalPortPrefix + token, { url }, (details: ApprovalDetails) => {
+                        prompts.push(details.locked);
+                        setImmediate(() => {
+                            if (details.locked) {
+                                unlockId = "fresh";
+                                send({ action: "resume", unlockId });
+                            } else {
+                                if (session === "expired") unlockId = undefined;
+                                if (session === "replaced") unlockId = "other";
+                                send({ action: "approve", choice: details.choices[0].id });
+                            }
+                        });
+                    });
+                }
+                const result = await new Promise<CeremonyResult>((resolve) => {
+                    const send = port(
+                        ceremonyPort,
+                        { tab: { id: 1 }, frameId: 0, origin, documentLifecycle: "active" },
+                        resolve
+                    );
+                    send({
+                        operation: "get",
+                        challenge: "AQID",
+                        allowCredentials: [],
+                        userVerification: verification,
+                    });
+                });
+                if (session === "expired" || session === "replaced") {
+                    assert.equal(result.status, "cancel");
+                    continue;
+                }
+                assert.equal(result.status, "success");
+                assert.deepEqual(prompts, session === "locked" ? [true, false] : [false]);
+                assert.equal(
+                    fromBase64Url(result.credential.authenticatorData)[32],
+                    verification === "discouraged" ? 0x19 : 0x1d
+                );
+            }
+        } finally {
+            if (previous === undefined) delete process.env.PL_EXTENSION_BROWSER;
+            else process.env.PL_EXTENSION_BROWSER = previous;
+        }
     });
 
     test("matches credentials individually within a single item and respects RP and credential filters", () => {
@@ -175,7 +305,9 @@ suite("Website passkey credentials", () => {
             credProps: false,
         };
         assert.ok(isPasskeyRequest(request));
-        assert.ok(isPasskeyRequest({ ...request, rpName: "Example Store" }));
+        assert.ok(isPasskeyRequest({ ...request, rpName: "Example Store", userDisplayName: "Alex" }));
+        assert.ok(!isPasskeyRequest({ ...request, userDisplayName: "a".repeat(257) }));
+        assert.ok(!isPasskeyRequest({ ...request, userDisplayName: 123 }));
         assert.ok(!isPasskeyRequest({ ...request, rpName: 123 }));
         assert.ok(!isPasskeyRequest({ ...request, rpName: "a".repeat(257) }));
     });

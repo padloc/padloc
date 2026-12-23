@@ -37,14 +37,19 @@ registration of a discoverable passkey using ES256 and no attestation. Under
 hostname, putting personal matches first. Check the destination before saving.
 Choose **Create New Item** to enter a name and select a writable vault, then
 choose **Save Passkey**. For a sign-in test, unlock the same account in another
-browser or profile and start an explicit passkey sign-in on the site. The
-prototype uses the current vault unlock for user verification and asks you to
-approve each request in the popup. Dismiss the popup to cancel, or choose **Use
-Another Provider** to use the browser's own provider.
+browser or profile and start an explicit passkey sign-in on the site. Approve
+each request in the popup. Padloc uses the active vault unlock for required and
+preferred user verification. If the vault locks or the unlock session changes
+before the request completes, Padloc cancels the request. Dismiss the popup to
+cancel, or choose **Use Another Provider** to use the browser's own provider.
 
 If the vault is locked, the toolbar popup shows Padloc's usual unlock screen.
 After unlocking, the popup shows matching passkeys and continues the current
 request. Credential details stay encrypted until the vault is unlocked.
+
+The extension validates the browser origin and constructs WebAuthn client data.
+Core signs the supplied client data hash and manages vault access. Registration
+completes only after encrypted vault sync confirms the credential.
 
 Anyone with read access to a shared vault can sign in with its passkeys.
 Registration requires write access. Item and passkey usage timestamps sync

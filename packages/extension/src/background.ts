@@ -19,6 +19,7 @@ class ExtensionBackground {
     private _unlockStateStore = new UnlockStateStore(new ExtensionSessionStorage(), browser.alarms);
     private _biometricHandoff = new BiometricHandoff(browser, uuid);
     private _passkeys = new PasskeyProvider(
+        browser,
         this.app,
         (fn) => this._run(fn),
         async () => (await this._restoreUnlockState())?.unlockId

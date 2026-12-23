@@ -1,8 +1,9 @@
-import { passkeyVaults, matchesRegistration, matchingPasskeys, registrationItems } from "./items";
+import { passkeyVaults, savePasskey, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { Passkey } from "@padloc/core/src/passkey";
 import type { App } from "@padloc/core/src/app";
-import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
-import browser, { Runtime } from "webextension-polyfill";
+import type { VaultItem } from "@padloc/core/src/item";
+import type browser from "webextension-polyfill";
+import type { Runtime } from "webextension-polyfill";
 import { createPasskey, usePasskey } from "./credential";
 import {
     ApprovalDetails,
@@ -39,13 +40,14 @@ export class PasskeyProvider {
     private _openingTabs = new Set<number>();
 
     constructor(
+        private _browser: typeof browser,
         private _app: App,
         private _run: <T>(fn: () => Promise<T>) => Promise<T>,
         private _getUnlockId: () => Promise<string | undefined>
     ) {}
 
     connect(port: Runtime.Port) {
-        if (port.sender?.id !== browser.runtime.id) return;
+        if (port.sender?.id !== this._browser.runtime.id) return;
         if (port.name === ceremonyPort && port.sender.frameId === 0) {
             const start = (request: unknown) => {
                 port.onMessage.removeListener(start);
@@ -101,7 +103,7 @@ export class PasskeyProvider {
     private async _prepare(ceremony: Ceremony) {
         if (process.env.PL_EXTENSION_BROWSER === "firefox") {
             // Earlier versions require a user gesture in the extension to open the popup.
-            const { version } = await browser.runtime.getBrowserInfo();
+            const { version } = await this._browser.runtime.getBrowserInfo();
             if (!(parseInt(version, 10) >= 149)) {
                 this._finish(ceremony, { status: "native" });
                 return;
@@ -122,8 +124,8 @@ export class PasskeyProvider {
             this._finish(ceremony, { status: "native" });
             return;
         }
-        const tab = await browser.tabs.get(ceremony.tabId);
-        const sourceWindow = tab.windowId === undefined ? undefined : await browser.windows.get(tab.windowId);
+        const tab = await this._browser.tabs.get(ceremony.tabId);
+        const sourceWindow = tab.windowId === undefined ? undefined : await this._browser.windows.get(tab.windowId);
         if (
             !tab.active ||
             !sourceWindow?.focused ||
@@ -140,8 +142,8 @@ export class PasskeyProvider {
         const tabId = ceremony.tabId;
         this._openingTabs.add(tabId);
         try {
-            await browser.action.setPopup({ tabId, popup: approvalPopupPath(ceremony.token) });
-            const active = (await browser.tabs.get(tabId)).active;
+            await this._browser.action.setPopup({ tabId, popup: approvalPopupPath(ceremony.token) });
+            const active = (await this._browser.tabs.get(tabId)).active;
             if (!this._pending.has(ceremony.token)) return;
             if (!active) {
                 this._finish(ceremony, { status: "native" });
@@ -149,12 +151,12 @@ export class PasskeyProvider {
             }
             // Opening the popup can wait on its initialization. Do this outside
             // the app queue used to serve popup requests.
-            await browser.action.openPopup({ windowId: sourceWindow.id });
+            await this._browser.action.openPopup({ windowId: sourceWindow.id });
             if (!ceremony.prompt && this._pending.has(ceremony.token)) {
                 ceremony.popupTimer = setTimeout(() => this._finish(ceremony, { status: "native" }), 8000);
             }
         } finally {
-            await browser.action.setPopup({ tabId, popup: "popup.html" }).catch(() => {});
+            await this._browser.action.setPopup({ tabId, popup: "popup.html" }).catch(() => {});
             this._openingTabs.delete(tabId);
         }
     }
@@ -200,7 +202,7 @@ export class PasskeyProvider {
             !ceremony.accountId ||
             ceremony.prompt ||
             port.sender?.tab ||
-            port.sender?.url?.split("#")[0] !== browser.runtime.getURL(approvalPopupPath(token))
+            port.sender?.url?.split("#")[0] !== this._browser.runtime.getURL(approvalPopupPath(token))
         ) {
             port.disconnect();
             return;
@@ -313,8 +315,8 @@ export class PasskeyProvider {
             return;
         }
         const { request, origin, rpId } = ceremony;
-        // This prototype reuses verification from the vault unlock. The
-        // ceremony must still belong to that same unlock when we respond.
+        // Reuse the vault unlock for verification. _isCurrent binds approval and
+        // delivery to that same live unlock, even if the vault locks and reopens.
         const verified = request.userVerification !== "discouraged";
 
         let result: CeremonyResult;
@@ -328,17 +330,32 @@ export class PasskeyProvider {
             }
             const name = typeof itemName === "string" ? itemName.trim() : "";
             if (!choice && !name) throw new Error();
-            const { passkey, credential } = await createPasskey(request, origin, rpId, verified);
-            if (!(await this._isCurrent(ceremony))) return;
-            savedItem = await this._savePasskey(choice, passkey, origin, name, vaultId);
+            const match = choice
+                ? this._destinations(rpId, request.userName).find((item) => item.id === choice)
+                : undefined;
+            const target = match
+                ? { vaultId: match.vault.id, itemId: match.itemId }
+                : !choice && typeof vaultId === "string"
+                ? { vaultId, origin, name }
+                : undefined;
+            if (!target) throw new Error();
+            const credential = await createPasskey(request, origin, rpId, verified, async (passkey) => {
+                if (!(await this._isCurrent(ceremony))) throw new Error();
+                savedItem = await savePasskey(this._app, passkey, target);
+            });
             result = { status: "success", credential };
         } else {
-            used = this._matches(ceremony).find(({ id }) => id === choice);
-            if (!used || !(await this._isCurrent(ceremony))) {
+            const match = this._matches(ceremony).find(({ id }) => id === choice);
+            if (!match || !(await this._isCurrent(ceremony))) {
                 this._finish(ceremony, { status: "cancel" });
                 return;
             }
-            result = { status: "success", credential: await usePasskey(request, origin, used.passkey, verified) };
+            used = match;
+            const backedUp = match.vault.items.isPasskeySynced(match.item.id, match.passkey.credentialId);
+            result = {
+                status: "success",
+                credential: await usePasskey(request, origin, match.passkey, { userVerified: verified, backedUp }),
+            };
         }
         if (!(await this._isCurrent(ceremony))) {
             this._finish(ceremony, { status: "cancel" });
@@ -349,69 +366,6 @@ export class PasskeyProvider {
         if (used) {
             await this._app.updateLastUsed(used.item, used.passkey.credentialId);
             await this._app.syncAccount();
-        }
-    }
-
-    private async _savePasskey(choice: string, passkey: Passkey, origin: string, name: string, vaultId: unknown) {
-        const match = choice
-            ? this._destinations(passkey.rpId, passkey.userName).find((item) => item.id === choice)
-            : undefined;
-        if (choice && !match) throw new Error();
-        const destination = match?.itemId;
-        const vault = match ? match.vault : passkeyVaults(this._app, true).find((vault) => vault.id === vaultId);
-        if (!vault || !this._app.authInfo?.supportsPasskeys) throw new Error();
-        const { requiresPasskeySupport } = vault;
-        const id = destination || crypto.randomUUID();
-        if (destination) {
-            const item = vault.items.get(id);
-            if (
-                !item ||
-                !matchesRegistration(item, passkey.rpId, passkey.userName) ||
-                !vault.items.addPasskey(id, passkey)
-            ) {
-                throw new Error();
-            }
-        } else {
-            vault.items.update(
-                new VaultItem({
-                    id,
-                    name,
-                    icon: "passkey",
-                    fields: [
-                        new Field({ type: FieldType.Username, name: "Username", value: passkey.userName }),
-                        new Field({ type: FieldType.Url, name: "Website", value: origin }),
-                    ],
-                    passkeys: [passkey],
-                    updatedBy: this._app.account!.id,
-                })
-            );
-        }
-        try {
-            await this._app.saveVault(vault);
-            await this._app.syncVault({ id: vault.id });
-            const current = this._app.getVault(vault.id);
-            const saved = current?.items.get(id);
-            if (
-                !current ||
-                !saved?.passkeys.some((key) => key.credentialId === passkey.credentialId) ||
-                current.items.changeSnapshot().has(id)
-            )
-                throw new Error();
-            return { id, name: saved.name, icon: saved.icon || "web" };
-        } catch (error) {
-            const current = this._app.getVault(vault.id);
-            const item = current?.items.get(id);
-            if (current && item) {
-                if (destination) {
-                    // Undo only this registration, keeping other pending edits intact.
-                    item.passkeys = item.passkeys.filter((key) => key.credentialId !== passkey.credentialId);
-                } else {
-                    current.items.remove(item);
-                }
-                current.requiresPasskeySupport = requiresPasskeySupport;
-                await this._app.saveVault(current);
-            }
-            throw error;
         }
     }
 
