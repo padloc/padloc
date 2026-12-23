@@ -5,6 +5,10 @@ body {
     --aqua: url("./aqua.webp");
     --violet: url("./violet.webp");
     --accent: #af431d;
+    --plan-teal: #116e71;
+    --plan-orange: #b44418;
+    --plan-purple: #79528e;
+    --plan-blue: #3867d6;
     --access-read-color: #227342;
     --org-owner-color: var(--access-write-color);
     --access-write-color: #7041ac;
@@ -292,6 +296,10 @@ body.theme-dark {
     --input-label-color: var(--color-highlight);
     --violet-boost: 0.48;
     --accent: #ffa37a;
+    --plan-teal: #81dcd3;
+    --plan-orange: var(--accent);
+    --plan-purple: #d9b3f6;
+    --plan-blue: #9abaff;
     --access-read-color: #87dda2;
     --org-owner-color: var(--access-write-color);
     --access-write-color: #c5a1ff;

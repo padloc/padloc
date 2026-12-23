@@ -9,6 +9,7 @@ import {
 import { $l } from "@padloc/locale/src/translate";
 import { html } from "lit";
 import { alert } from "./dialog";
+import { app } from "../globals";
 import "../elements/rich-content";
 import { openExternalUrl } from "@padloc/core/src/platform";
 
@@ -19,6 +20,21 @@ export function checkFeatureDisabled(feature: Feature | OrgFeature, isOwner?: bo
         alertDisabledFeature(feature, isOwner as boolean);
     }
     return feature.disabled;
+}
+
+// The combined report is available if any visible organization provides access.
+export function checkSecurityReportDisabled() {
+    const personal = app.getAccountFeatures().securityReport;
+    if (
+        !personal.disabled ||
+        app.orgs.some((org) => {
+            const feature = app.getOrgFeatures(org).securityReport;
+            return !feature.hidden && !feature.disabled;
+        })
+    )
+        return false;
+
+    return checkFeatureDisabled(personal);
 }
 
 async function alertMessage(message: string | RichContent, action?: { label: string; url: string }, title?: string) {

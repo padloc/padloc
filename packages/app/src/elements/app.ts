@@ -30,7 +30,12 @@ import { registerPlatformAuthenticator, supportsPlatformAuthenticator } from "@p
 import { AuthPurpose } from "@padloc/core/src/auth";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import "./rich-content";
-import { alertDisabledFeature, displayProvisioning, getDefaultStatusLabel } from "../lib/provisioning";
+import {
+    alertDisabledFeature,
+    checkSecurityReportDisabled,
+    displayProvisioning,
+    getDefaultStatusLabel,
+} from "../lib/provisioning";
 import { ItemsView } from "./items";
 import { wait, throttle } from "@padloc/core/src/util";
 import { auditVaults } from "../lib/audit";
@@ -133,6 +138,12 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
         if (!page || !this._pages.includes(page)) {
             this.redirect("items");
+            return;
+        }
+
+        // Direct links and history navigation bypass the menu and phone navigation.
+        if (page === "report" && checkSecurityReportDisabled()) {
+            this.go("items", {}, true);
             return;
         }
 
@@ -511,7 +522,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     aria-label=${reportCount ? `${$l("Security Report")} (${reportCount})` : $l("Security Report")}
                     aria-current=${current("report")}
                     ?hidden=${app.getAccountFeatures().securityReport.hidden}
-                    @click=${() => navigate("report")}
+                    @click=${() => !checkSecurityReportDisabled() && navigate("report")}
                 >
                     <pl-icon icon="audit-pass"></pl-icon>
                     ${reportCount
