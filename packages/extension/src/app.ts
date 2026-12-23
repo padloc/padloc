@@ -39,6 +39,7 @@ export class ExtensionApp extends App {
     private _handoffLoaded = false;
     private _handoffRunning = false;
     private _handoffStarting = false;
+    private _lastMatchingItems: string[] = [];
 
     private get _usesFirefoxHandoff() {
         return (
@@ -214,6 +215,35 @@ export class ExtensionApp extends App {
         return this.app.state.context.browser?.url ? this.app.getItemsForUrl(this.app.state.context.browser.url) : [];
     }
 
+    /**
+     * Opens the items matching the active tab, unless the route the user was
+     * on takes precedence. Items are only available while the app is unlocked.
+     */
+    private _showMatchingItems(path: string, { next, search }: { [prop: string]: string | undefined }) {
+        if (!path || path === "unlock") {
+            path = next || "items";
+        }
+        const matchingItems = this._matchingItems;
+        const hasNewMatchingItems =
+            matchingItems.length !== this._lastMatchingItems.length ||
+            matchingItems.some(({ item }) => !this._lastMatchingItems.includes(item.id));
+
+        if (!matchingItems.length || (!hasNewMatchingItems && (path !== "items" || search))) {
+            return false;
+        }
+        this.router.go("items", { host: "true" }, true);
+        this._saveRouterState();
+        return true;
+    }
+
+    async handleRoute(args: [string, string], params: { [prop: string]: string | undefined }, path: string) {
+        // The unlock view navigates to the empty path when it's done.
+        const justUnlocked = !path && this._page === "unlock" && !this.app.state.locked;
+        if (!justUnlocked || !this._showMatchingItems(path, params)) {
+            await super.handleRoute(args, params, path);
+        }
+    }
+
     async load() {
         await super.load();
 
@@ -238,24 +268,17 @@ export class ExtensionApp extends App {
         this.app.state.context.browser = tab;
 
         const routerState = await this._getRouterState();
-        const matchingItems = this._matchingItems;
-        const hasNewMatchingItems =
-            matchingItems.length !== routerState.lastMatchingItems.length ||
-            matchingItems.some(({ item }) => !routerState.lastMatchingItems.includes(item.id));
+        this._lastMatchingItems = routerState.lastMatchingItems;
 
-        if (!this.app.state.locked && routerState.path === "unlock") {
+        if (this._showMatchingItems(routerState.path, routerState.params)) {
+            // Already navigated
+        } else if (!this.app.state.locked && routerState.path === "unlock") {
             // A helper can finish authentication without going through the
             // unlock view's navigation. Never restore a stale lock screen over
             // an account whose session key was already restored successfully.
             const { next, ...params } = routerState.params;
             this.router.go(next || "items", params, true);
             await this._saveRouterState();
-        } else if (
-            matchingItems.length &&
-            (hasNewMatchingItems || (routerState.path === "items" && !routerState.params.search))
-        ) {
-            this.router.go("items", { host: "true" }, true);
-            this._saveRouterState();
         } else {
             this.router.go(routerState.path, routerState.params, true);
         }
@@ -378,8 +401,12 @@ export class ExtensionApp extends App {
 
     private async _saveRouterState() {
         const { host, ...params } = this.router.params;
-        const lastMatchingItems = this._matchingItems.map(({ item }) => item.id);
-        await this.app.storage.save(new RouterState({ path: this.router.path, params, lastMatchingItems }));
+        const path = this.router.path;
+        // While logged in, keep the last known matches until the app is unlocked and the next route is decided.
+        if (!this.app.state.loggedIn || (path && !this.app.state.locked)) {
+            this._lastMatchingItems = this._matchingItems.map(({ item }) => item.id);
+        }
+        await this.app.storage.save(new RouterState({ path, params, lastMatchingItems: this._lastMatchingItems }));
     }
 
     protected async _fieldDragged(e: CustomEvent<{ item: VaultItem; index: number; event: DragEvent }>) {
