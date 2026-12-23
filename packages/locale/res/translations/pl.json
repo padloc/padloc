@@ -368,6 +368,10 @@
     "Wpisz nazwę pola"
   ],
   [
+    "Remove Field",
+    "Usuń pole"
+  ],
+  [
     "Generate Password",
     "Wygeneruj hasło"
   ],
@@ -756,6 +760,26 @@
     ""
   ],
   [
+    "Passkeys",
+    ""
+  ],
+  [
+    "Created",
+    "Utworzone"
+  ],
+  [
+    "Last used",
+    "Ostatnio użyto"
+  ],
+  [
+    "Never",
+    "Nigdy"
+  ],
+  [
+    "Remove passkey",
+    ""
+  ],
+  [
     "Attachments",
     "Załączniki"
   ],
@@ -812,15 +836,11 @@
     "Czy na pewno chcesz usunąć to pole?"
   ],
   [
-    "Drag to reorder or use the up and down arrow keys",
-    "Przeciągnij, aby zmienić kolejność, lub użyj strzałek w górę i w dół"
-  ],
-  [
-    "Remove Field",
-    "Usuń pole"
-  ],
-  [
     "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    ""
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
     ""
   ],
   [
@@ -1396,10 +1416,6 @@
     "Do synchronizacji tego sejfu wymagana jest nowsza wersja {0}. Proszę zaktualizować do najnowszej wersji teraz!"
   ],
   [
-    "Update your Padloc server to sync vaults containing passkeys.",
-    ""
-  ],
-  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Ten sejf nie mógł zostać zsynchronizowany, ponieważ nie masz już do niego dostępu."
   ],
@@ -1438,10 +1454,6 @@
   [
     "Last Sync:",
     "Ostatnia synchronizacja:"
-  ],
-  [
-    "Never",
-    "Nigdy"
   ],
   [
     "{0} Items",
@@ -1782,6 +1794,10 @@
   [
     "Enter note",
     ""
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Przeciągnij, aby zmienić kolejność, lub użyj strzałek w górę i w dół"
   ],
   [
     "Clear search",
@@ -2608,27 +2624,11 @@
     ""
   ],
   [
-    "Last used",
-    "Ostatnio użyto"
-  ],
-  [
     "Create New Item",
     ""
   ],
   [
-    "Save to",
-    ""
-  ],
-  [
-    "Passkeys",
-    ""
-  ],
-  [
-    "Remove passkey",
-    ""
-  ],
-  [
-    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Saved passkey to {0}.",
     ""
   ],
   [
@@ -2644,6 +2644,10 @@
     ""
   ],
   [
+    "Sign In",
+    ""
+  ],
+  [
     "Save passkey in Padloc?",
     ""
   ],
@@ -2656,24 +2660,24 @@
     ""
   ],
   [
+    "Save to",
+    ""
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    ""
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    ""
+  ],
+  [
     "Working…",
-    ""
-  ],
-  [
-    "Saved passkey to {0}.",
-    ""
-  ],
-  [
-    "Sign In",
     ""
   ],
   [
     "Use Another Provider",
     ""
-  ],
-  [
-    "Created",
-    "Utworzone"
   ],
   [
     "owner",
@@ -2812,7 +2816,7 @@
     "Synchronizacja zmian lokalnych nie powiodła się, ponieważ nie masz uprawnień do zapisu dla tego sejfu."
   ],
   [
-    "Anyone with access to this vault can sign in with this passkey.",
+    "Update your Padloc server to sync vaults containing passkeys.",
     ""
   ],
   [

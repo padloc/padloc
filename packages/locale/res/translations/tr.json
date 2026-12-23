@@ -368,6 +368,10 @@
     "Alan Adı Gir"
   ],
   [
+    "Remove Field",
+    "Alanı Sil"
+  ],
+  [
     "Generate Password",
     "Parola Oluştur"
   ],
@@ -756,6 +760,26 @@
     ""
   ],
   [
+    "Passkeys",
+    ""
+  ],
+  [
+    "Created",
+    ""
+  ],
+  [
+    "Last used",
+    "Son kullanım"
+  ],
+  [
+    "Never",
+    "Asla"
+  ],
+  [
+    "Remove passkey",
+    ""
+  ],
+  [
     "Attachments",
     "Eklentiler"
   ],
@@ -812,15 +836,11 @@
     "Bu alanı silmek istediğinize emin misiniz?"
   ],
   [
-    "Drag to reorder or use the up and down arrow keys",
-    "Sıralamak için sürükleyin veya yukarı ve aşağı ok tuşlarını kullanın"
-  ],
-  [
-    "Remove Field",
-    "Alanı Sil"
-  ],
-  [
     "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    ""
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
     ""
   ],
   [
@@ -1396,10 +1416,6 @@
     "Bu kasayı senkronize etmek için daha yeni bir {0} versiyonu gerekli. Lütfen şimdi en son versiyona güncelleyin!"
   ],
   [
-    "Update your Padloc server to sync vaults containing passkeys.",
-    ""
-  ],
-  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Bu kasa senkronize edilemedi çünkü artık ona erişiminiz yok."
   ],
@@ -1438,10 +1454,6 @@
   [
     "Last Sync:",
     "Son Senk:"
-  ],
-  [
-    "Never",
-    "Asla"
   ],
   [
     "{0} Items",
@@ -1782,6 +1794,10 @@
   [
     "Enter note",
     ""
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Sıralamak için sürükleyin veya yukarı ve aşağı ok tuşlarını kullanın"
   ],
   [
     "Clear search",
@@ -2608,27 +2624,11 @@
     ""
   ],
   [
-    "Last used",
-    "Son kullanım"
-  ],
-  [
     "Create New Item",
     ""
   ],
   [
-    "Save to",
-    ""
-  ],
-  [
-    "Passkeys",
-    ""
-  ],
-  [
-    "Remove passkey",
-    ""
-  ],
-  [
-    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Saved passkey to {0}.",
     ""
   ],
   [
@@ -2644,6 +2644,10 @@
     ""
   ],
   [
+    "Sign In",
+    ""
+  ],
+  [
     "Save passkey in Padloc?",
     ""
   ],
@@ -2656,23 +2660,23 @@
     ""
   ],
   [
+    "Save to",
+    ""
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    ""
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    ""
+  ],
+  [
     "Working…",
     ""
   ],
   [
-    "Saved passkey to {0}.",
-    ""
-  ],
-  [
-    "Sign In",
-    ""
-  ],
-  [
     "Use Another Provider",
-    ""
-  ],
-  [
-    "Created",
     ""
   ],
   [
@@ -2812,7 +2816,7 @@
     "Yerel değişiklikler senkronize edilemedi çünkü bu kasaya yazma izniniz yok."
   ],
   [
-    "Anyone with access to this vault can sign in with this passkey.",
+    "Update your Padloc server to sync vaults containing passkeys.",
     ""
   ],
   [
