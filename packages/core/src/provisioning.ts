@@ -84,9 +84,6 @@ export class AccountFeatures extends Serializable {
     attachments: Feature = new Feature();
 
     @AsSerializable(Feature)
-    passkeys: Feature = new Feature();
-
-    @AsSerializable(Feature)
     securityReport: Feature = new Feature();
 
     @AsSerializable(Feature)
@@ -122,9 +119,6 @@ export class OrgFeatures extends Serializable {
 
     @AsSerializable(OrgFeature)
     attachments: OrgFeature = new OrgFeature();
-
-    @AsSerializable(OrgFeature)
-    passkeys: OrgFeature = new OrgFeature();
 
     @AsSerializable(OrgFeature)
     securityReport: OrgFeature = new OrgFeature();

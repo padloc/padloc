@@ -166,7 +166,7 @@ export class PasskeyProvider {
         await Promise.all(this._app.vaults.map(({ id }) => this._app.syncVault({ id })));
         if (!(await this._isCurrent(ceremony))) return false;
         return ceremony.request.operation === "create"
-            ? passkeyVaults(this._app).some((vault) => this._app.isEditable(vault))
+            ? passkeyVaults(this._app, true).length > 0
             : this._matches(ceremony).length > 0;
     }
 
@@ -245,19 +245,10 @@ export class PasskeyProvider {
         };
         if (unlockId) {
             if (request.operation === "create") {
-                const destinations = passkeyVaults(this._app, true);
-                if (!destinations.length) {
-                    const target = passkeyVaults(this._app).find((vault) => this._app.isEditable(vault));
-                    const feature = target && this._app.getPasskeyFeature(target);
-                    if (!feature?.disabled) return this._finish(ceremony, { status: "native" });
-                    details.upgrade = feature.message ?? { type: "plain", content: "" };
-                    ceremony.prompt?.postMessage(details);
-                    return;
-                }
                 details.userName = request.userName;
                 details.itemName = request.rpName?.trim() || ceremony.rpId;
                 details.favicon = ceremony.favicon;
-                details.vaults = destinations.map((vault) => ({
+                details.vaults = passkeyVaults(this._app, true).map((vault) => ({
                     value: vault.id,
                     label: vault.label,
                     shared: !!vault.org,
@@ -331,7 +322,6 @@ export class PasskeyProvider {
         let used: { item: VaultItem; passkey: Passkey } | undefined;
         if (typeof choice !== "string") throw new Error();
         if (request.operation === "create") {
-            if (!passkeyVaults(this._app, true).length) throw new Error();
             if (this._matches(ceremony).length) {
                 this._finish(ceremony, { status: "duplicate" });
                 return;

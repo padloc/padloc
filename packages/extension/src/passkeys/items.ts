@@ -48,7 +48,7 @@ export function passkeyVaults(app: App, write = false) {
                 const org = app.getOrg(vault.org.id);
                 if (!org?.canRead(vault, account) || org.isSuspended(account)) return false;
             } else if (vault.id !== account.mainVault.id) return false;
-            return !write || (app.isEditable(vault) && !app.getPasskeyFeature(vault).disabled);
+            return !write || app.isEditable(vault);
         })
         .sort((a, b) => Number(!!a.org) - Number(!!b.org));
 }

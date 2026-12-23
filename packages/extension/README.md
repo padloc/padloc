@@ -47,16 +47,9 @@ After unlocking, the popup shows matching passkeys and continues the current
 request. Credential details stay encrypted until the vault is unlocked.
 
 Anyone with read access to a shared vault can sign in with its passkeys.
-Registration requires write access. On Padloc Cloud, registering new passkeys
-requires Premium, Family, Team or Business. Members of an eligible active
-organization can also save passkeys in their personal vault. After a downgrade,
-existing passkeys remain available for sign-in, export and removal. All plans
-allow importing existing passkeys into writable vaults. Self-hosted servers
-enable passkeys by default.
-
-Item and passkey usage timestamps sync privately through each member's encrypted
-account, including for read-only members. Using a passkey leaves the vault and
-item history unchanged.
+Registration requires write access. Item and passkey usage timestamps sync
+privately through each member's encrypted account, including for read-only
+members. Using a passkey leaves the vault and item history unchanged.
 
 An item can hold multiple passkeys. Edit the item to remove a single passkey,
 then save. Removing a passkey from Padloc does not revoke it on the website. Use

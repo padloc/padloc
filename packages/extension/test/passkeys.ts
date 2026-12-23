@@ -5,8 +5,6 @@ import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { Passkey } from "@padloc/core/src/passkey";
 import { StubPlatform, getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { Account, UnlockedAccount } from "@padloc/core/src/account";
-import { AuthInfo } from "@padloc/core/src/api";
-import { Provisioning, OrgProvisioning } from "@padloc/core/src/provisioning";
 import { App } from "@padloc/core/src/app";
 import { Org, OrgMember, OrgMemberStatus } from "@padloc/core/src/org";
 import { Vault } from "@padloc/core/src/vault";
@@ -42,7 +40,7 @@ suite("Website passkey credentials", () => {
         }
     });
 
-    test("a member can still sign with an encrypted shared credential after a downgrade", async function () {
+    test("a second account can sign with an ES256 credential from an encrypted shared vault", async function () {
         this.timeout(15000);
         const origin = "https://site.example.test";
         const rpId = "site.example.test";
@@ -92,34 +90,13 @@ suite("Website passkey credentials", () => {
             const owner = Object.assign(new Account(), { id: "owner" });
             const reader = Object.assign(new Account(), { id: "reader" });
             await Promise.all([owner.initialize("test-only owner"), reader.initialize("test-only reader")]);
-            const org = Object.assign(new Org(), { id: "team" });
-            const member = new OrgMember({ email: reader.email, status: OrgMemberStatus.Active });
-            member.vaults.push({ id: "shared", readonly: false });
-            org.members.push(member);
-            const shared = Object.assign(new Vault(), { id: "shared", org: org.info });
+            const shared = new Vault();
             await shared.updateAccessors([owner, reader]);
             shared.items.update(new VaultItem({ id: "login", passkeys: [passkey] }));
             await shared.commit();
             const downloaded = new Vault().fromJSON(shared.toJSON());
             await downloaded.unlock(reader as UnlockedAccount);
-            const app = new App({
-                send: async () => {
-                    throw new Error("Unexpected request");
-                },
-            });
-            const plan = new OrgProvisioning({ orgId: org.id });
-            const provisioning = new Provisioning({ orgs: [plan] });
-            app.setState({
-                account: reader,
-                orgs: [org],
-                vaults: [downloaded],
-                authInfo: new AuthInfo({ provisioning }),
-            });
-            assert.equal(passkeyVaults(app, true).length, 1);
-            provisioning.account.features.passkeys.disabled = true;
-            plan.features.passkeys.disabled = true;
-            assert.equal(passkeyVaults(app, true).length, 0);
-            stored = matchingPasskeys(passkeyVaults(app)[0].items, rpId, {
+            stored = matchingPasskeys(downloaded.items, rpId, {
                 operation: "get",
                 challenge,
                 allowCredentials: [credential.id],
@@ -229,19 +206,6 @@ suite("Website passkey credentials", () => {
         assert.deepEqual(
             passkeyVaults(app, true).map((v) => v.id),
             ["private", "write"]
-        );
-        const provisioning = new Provisioning({ orgs: [new OrgProvisioning({ orgId: org.id })] });
-        app.setState({ authInfo: new AuthInfo({ provisioning }) });
-        provisioning.account.features.passkeys.disabled = true;
-        assert.deepEqual(
-            passkeyVaults(app, true).map((v) => v.id),
-            ["write"]
-        );
-        provisioning.orgs[0].features.passkeys.disabled = true;
-        assert.deepEqual(passkeyVaults(app, true), []);
-        assert.deepEqual(
-            passkeyVaults(app).map((v) => v.id),
-            ["private", "read", "write"]
         );
         member.status = OrgMemberStatus.Suspended;
         assert.deepEqual(
