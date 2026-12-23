@@ -157,6 +157,53 @@ suite("Vault sync integrity", () => {
     const previousPlatform = getPlatform();
     afterEach(() => setPlatform(previousPlatform));
 
+    for (const id of ["private", "shared"]) {
+        test(`a free user can import the first passkey into a writable ${id} vault and sync it`, async () => {
+            const { app, api, secondClient } = await fixture();
+            const plan = app.authInfo!.provisioning;
+            plan.account.features.passkeys.disabled = true;
+            plan.orgs[0].features.passkeys.disabled = true;
+            const other = await secondClient();
+            const key = new Passkey({ credentialId: "imported-key", rpId: "example.test", privateKey: "test-key" });
+            const item = new VaultItem({ id: "imported", passkeys: [key] });
+            assert.equal((await api.getVault(id)).requiresPasskeySupport, false);
+            await app.addItems([item], { id });
+            await app.syncVault({ id });
+            assert.equal((await api.getVault(id)).requiresPasskeySupport, true);
+            await other.syncVault({ id });
+            assert.deepEqual(other.getItem(item.id)!.item.passkeys, [key]);
+        });
+    }
+
+    test("a downgrade blocks passkey moves but preserves existing credentials, edits and deletion", async () => {
+        const { app, secondClient } = await fixture();
+        const key = new Passkey({ credentialId: "existing", rpId: "example.test", privateKey: "test-key" });
+        const vault = app.mainVault!;
+        vault.items.addPasskey("item-private", key);
+        await app.saveVault(vault);
+        await app.syncVault(vault);
+        const plan = app.authInfo!.provisioning;
+        plan.account.features.passkeys.disabled = true;
+        plan.orgs[0].features.passkeys.disabled = true;
+        const other = await secondClient();
+        await other.syncVault({ id: vault.id });
+        const item = other.getItem("item-private")!.item;
+        assert.deepEqual(item.passkeys, [key]);
+        await other.updateLastUsed(item, key.credentialId);
+        await other.syncAccount();
+        assert.ok(other.account!.passkeyLastUsed.has(key.credentialId));
+        await assert.rejects(other.moveItems([item], other.getVault("shared")!), {
+            code: ErrorCode.PROVISIONING_NOT_ALLOWED,
+        });
+        await other.updateItem(item, { name: "Renamed" });
+        await app.syncVault({ id: vault.id });
+        assert.deepEqual(app.getItem(item.id)!.item.passkeys, [key]);
+        assert.equal(app.getItem(item.id)!.item.name, "Renamed");
+        await other.updateItem(other.getItem(item.id)!.item, { removePasskeys: new Set([key.credentialId]) });
+        await app.syncVault({ id: vault.id });
+        assert.deepEqual(app.getItem(item.id)!.item.passkeys, []);
+    });
+
     test("syncs ordinary vaults with servers that omit capabilities", async () => {
         const { app, api, secondClient } = await fixture();
         api.getAuthInfo = async () => new AuthInfo().fromRaw({ version: "4.0.0" });

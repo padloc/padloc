@@ -1875,6 +1875,9 @@ export class App {
         if (items.some((item) => !!item.attachments.length)) {
             throw "Items with attachments cannot be moved!";
         }
+        if (items.some((item) => item.passkeys.length) && this.getPasskeyFeature(target).disabled) {
+            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, $l("Feature Unavailable"));
+        }
         const newItems = await Promise.all(items.map(async (item) => new VaultItem({ ...item, id: await uuid() })));
         await this.addItems(newItems, target);
         await this.deleteItems(items);
@@ -2421,6 +2424,11 @@ export class App {
 
     getOrgProvisioning({ id }: { id: string }) {
         return this.authInfo?.provisioning?.orgs.find((p) => p.orgId === id) || new OrgProvisioning();
+    }
+
+    /** Controls new credentials only. Existing passkeys remain usable after a downgrade. */
+    getPasskeyFeature(vault: Vault) {
+        return vault.org ? this.getOrgFeatures(vault.org).passkeys : this.getAccountFeatures().passkeys;
     }
 
     getAccountFeatures() {

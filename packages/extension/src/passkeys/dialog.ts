@@ -5,6 +5,7 @@ import { Input } from "@padloc/app/src/elements/input";
 import { Select } from "@padloc/app/src/elements/select";
 import "@padloc/app/src/elements/button";
 import "@padloc/app/src/elements/drawer";
+import "@padloc/app/src/elements/rich-content";
 import "@padloc/app/src/elements/item-icon";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { css, html, nothing } from "lit";
@@ -125,7 +126,7 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
     }
 
     private _approve() {
-        if (this._busy || !this._details || this._details.locked || !this._port) return;
+        if (this._busy || !this._details || this._details.upgrade || this._details.locked || !this._port) return;
         const choice =
             this._account?.value ??
             this._details.choices[0]?.id ??
@@ -207,11 +208,19 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
             create &&
             (showName ? details.vaults?.[this._vaultIndex]?.shared : details.choices[this._selectedIndex]?.shared);
         const needsReload = showName && !details.itemName;
-        const canApprove = create || details.choices.length > 0;
+        const canApprove = !details.upgrade && (create || details.choices.length > 0);
         return html`
             ${this.renderHeader(create ? $l("Save Passkey") : $l("Sign In"), "passkey")}
             <div class="dialog-body">
-                <div class="padded vertical layout dialog-fields">
+                ${details.upgrade
+                    ? html`<div class="padded" style="max-height: 55vh; overflow: auto">
+                          <pl-rich-content
+                              .type=${details.upgrade.type}
+                              .content=${details.upgrade.content || $l("Feature Unavailable")}
+                          ></pl-rich-content>
+                      </div>`
+                    : nothing}
+                <div class="padded vertical layout dialog-fields" ?hidden=${!!details.upgrade}>
                     <div class="horizontally-margined vertical spacing layout">
                         <div>
                             ${create

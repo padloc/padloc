@@ -93,6 +93,7 @@ export class StripeProvisioner extends BasicProvisioner {
                 "Multi-Factor authentication",
                 "Shared vaults",
                 "Encrypted file storage",
+                "Passkeys",
                 "Security Report",
                 "Built-in Authenticator / One-Time Passwords",
                 "Rich text notes with markdown support",
@@ -110,6 +111,7 @@ export class StripeProvisioner extends BasicProvisioner {
                 "Unlimited Devices",
                 "Multi-Factor Authentication",
                 "Up to 1GB encrypted file storage",
+                "Passkeys",
                 "Security Report",
                 "Built-in Authenticator / One-Time Passwords",
                 "Rich text notes with markdown support",
@@ -128,6 +130,7 @@ export class StripeProvisioner extends BasicProvisioner {
                 "Unlimited Devices",
                 "Multi-Factor Authentication",
                 "Up to 1GB encrypted file storage",
+                "Passkeys",
                 "Security Report",
                 "Built-in Authenticator / One-Time Passwords",
                 "Rich text notes with markdown support",
@@ -148,6 +151,7 @@ export class StripeProvisioner extends BasicProvisioner {
                 "Unlimited Devices",
                 "Multi-Factor Authentication",
                 "Up to 5GB encrypted file storage",
+                "Passkeys",
                 "Security Report",
                 "Built-in Authenticator / One-Time Passwords",
                 "Rich text notes with markdown support",
@@ -168,6 +172,7 @@ export class StripeProvisioner extends BasicProvisioner {
                 "Unlimited Devices",
                 "Multi-Factor Authentication",
                 "Up to 20GB encrypted file storage",
+                "Passkeys",
                 "Security Report",
                 "Built-in Authenticator / One-Time Passwords",
                 "Rich text notes with markdown support",
@@ -258,8 +263,17 @@ export class StripeProvisioner extends BasicProvisioner {
 
         provisioning = await super.getProvisioning(opts);
 
+        // Older cached Free records predate the passkeys flag. Check before applying organization benefits.
+        const { account } = provisioning;
+        if (account.features.attachments.disabled && !account.features.passkeys.disabled) {
+            await this._disablePasskeys(account.features, account);
+        }
+
         // If there's a "premium feature" disabled, try to get an org's features instead
         for (const orgProvisioning of provisioning.orgs) {
+            if (orgProvisioning.status === ProvisioningStatus.Active && !orgProvisioning.features.passkeys.disabled) {
+                account.features.passkeys.disabled = false;
+            }
             provisioning.account.features.attachments.disabled =
                 provisioning.account.features.attachments.disabled && orgProvisioning.features.attachments.disabled;
             provisioning.account.features.totpField.disabled =
@@ -478,6 +492,18 @@ export class StripeProvisioner extends BasicProvisioner {
         };
     }
 
+    private async _disablePasskeys(features: AccountFeatures, account: AccountProvisioning) {
+        features.passkeys.disabled = true;
+        features.passkeys.message = await this._getUpgradeMessage(
+            account,
+            [Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
+            undefined,
+            "Upgrade to save new passkeys. You can still sign in with your existing passkeys.",
+            true,
+            "Passkeys"
+        );
+    }
+
     private async _getAccountFeatures(tier: Tier, account: AccountProvisioning) {
         const features = new AccountFeatures();
 
@@ -491,6 +517,7 @@ export class StripeProvisioner extends BasicProvisioner {
                 true,
                 "Multi-Factor Authentication"
             );
+            await this._disablePasskeys(features, account);
             features.attachments.disabled = true;
             features.attachments.message = await this._getUpgradeMessage(
                 account,
@@ -588,6 +615,13 @@ export class StripeProvisioner extends BasicProvisioner {
 
     private async _getOrgFeatures(account: AccountProvisioning, tier: Tier, quota: OrgQuota, org?: Org | null) {
         const features = new OrgFeatures();
+        features.passkeys.disabled = ![Tier.Family, Tier.Team, Tier.Business].includes(tier);
+        if (features.passkeys.disabled) {
+            features.passkeys.message = {
+                type: "plain",
+                content: "Your organization needs a Family, Team or Business subscription to save new passkeys.",
+            };
+        }
 
         switch (tier) {
             case Tier.Family:

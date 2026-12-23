@@ -2,6 +2,7 @@ import { vaultOption } from "./select-options";
 import { Vault } from "@padloc/core/src/vault";
 import { VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
+import { checkFeatureDisabled } from "../lib/provisioning";
 import { app } from "../globals";
 import { Select } from "./select";
 import { Dialog } from "./dialog";
@@ -57,12 +58,18 @@ export class MoveItemsDialog extends Dialog<{ vault: Vault; item: VaultItem }[],
     }
 
     private async _enter() {
+        const target = this._vaultSelect.value;
+        if (
+            !target ||
+            (this.items.some(({ item }) => item.passkeys.length) && checkFeatureDisabled(app.getPasskeyFeature(target)))
+        )
+            return;
         this._enterButton.start();
         try {
             let start = Date.now();
             const moved = await app.moveItems(
                 this.items.map((i) => i.item),
-                this._vaultSelect.value!
+                target
             );
             console.log("done moving items", Date.now() - start);
             this._enterButton.success();

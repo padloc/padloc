@@ -1,3 +1,5 @@
+import type { RichContent } from "@padloc/core/src/provisioning";
+
 export const pageChannel = "padloc-passkey-page";
 export const extensionChannel = "padloc-passkey-extension";
 export const ceremonyPort = "padloc-passkey-ceremony";
@@ -54,6 +56,7 @@ export interface ApprovalDetails {
     operation: PasskeyRequest["operation"];
     origin: string;
     locked: boolean;
+    upgrade?: RichContent;
     itemName?: string;
     vaults?: { value: string; label: string; shared: boolean }[];
     userName?: string;

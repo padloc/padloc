@@ -367,7 +367,8 @@ export class ImportDialog extends Dialog<File, void> {
     }
 
     private async _import() {
-        const vault = this._vaultSelect.value!;
+        const vault = this._vaultSelect.value;
+        if (!vault) return;
         try {
             await app.addItems(this._items, vault);
         } catch (error) {
