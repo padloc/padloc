@@ -3,7 +3,12 @@ import { createHash, createPublicKey, verify } from "node:crypto";
 import { decodeCBOR } from "@levischuck/tiny-cbor";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { Passkey } from "@padloc/core/src/passkey";
-import { matchingPasskeys, registrationItems } from "../src/passkeys/items";
+import { StubPlatform, getPlatform, setPlatform } from "@padloc/core/src/platform";
+import { Account, UnlockedAccount } from "@padloc/core/src/account";
+import { App } from "@padloc/core/src/app";
+import { Org, OrgMember, OrgMemberStatus } from "@padloc/core/src/org";
+import { Vault } from "@padloc/core/src/vault";
+import { passkeyVaults, matchingPasskeys, registrationItems } from "../src/passkeys/items";
 import { suite, test } from "mocha";
 import { createPasskey, usePasskey } from "../src/passkeys/credential";
 import { fromBase64Url, isPasskeyRequest, passkeyOrigin, relyingParty, toBase64Url } from "../src/passkeys/protocol";
@@ -35,7 +40,8 @@ suite("Website passkey credentials", () => {
         }
     });
 
-    test("produces a discoverable ES256 credential and a verifiable assertion after serialization", async () => {
+    test("a second account can sign with an ES256 credential from an encrypted shared vault", async function () {
+        this.timeout(15000);
         const origin = "https://site.example.test";
         const rpId = "site.example.test";
         const challenge = toBase64Url(crypto.getRandomValues(new Uint8Array(32)));
@@ -76,7 +82,28 @@ suite("Website passkey credentials", () => {
         assert.equal(toBase64Url(coseKey.get(-2)!), jwk.x);
         assert.equal(toBase64Url(coseKey.get(-3)!), jwk.y);
 
-        const stored = passkey.clone();
+        const previous = getPlatform();
+        const { WebCryptoProvider } = require("@padloc/app/src/lib/crypto");
+        let stored: Passkey;
+        try {
+            setPlatform(Object.assign(new StubPlatform(), { crypto: new WebCryptoProvider() }));
+            const owner = Object.assign(new Account(), { id: "owner" });
+            const reader = Object.assign(new Account(), { id: "reader" });
+            await Promise.all([owner.initialize("test-only owner"), reader.initialize("test-only reader")]);
+            const shared = new Vault();
+            await shared.updateAccessors([owner, reader]);
+            shared.items.update(new VaultItem({ id: "login", passkeys: [passkey] }));
+            await shared.commit();
+            const downloaded = new Vault().fromJSON(shared.toJSON());
+            await downloaded.unlock(reader as UnlockedAccount);
+            stored = matchingPasskeys(downloaded.items, rpId, {
+                operation: "get",
+                challenge,
+                allowCredentials: [credential.id],
+            })[0].passkey;
+        } finally {
+            setPlatform(previous);
+        }
         const assertion = await usePasskey(
             { operation: "get", rpId, challenge, allowCredentials: [] },
             origin,
@@ -153,7 +180,41 @@ suite("Website passkey credentials", () => {
         assert.ok(!isPasskeyRequest({ ...request, rpName: "a".repeat(257) }));
     });
 
-    test("suggests matching personal items without including password values", () => {
+    test("allows read-only shared passkeys for sign-in and restricts registration to writable vaults", () => {
+        const account = Object.assign(new Account(), {
+            email: "test@example.test",
+            privateKey: new Uint8Array(),
+            mainVault: { id: "private" },
+        });
+        const org = Object.assign(new Org(), { id: "org", name: "Team" });
+        const member = new OrgMember({ email: account.email, status: OrgMemberStatus.Active });
+        org.members.push(member);
+        member.vaults.push({ id: "read", readonly: true }, { id: "write", readonly: false });
+        const vaults = ["read", "write", "hidden", "private"].map((id) =>
+            Object.assign(new Vault(), { id, org: id === "private" ? undefined : org.info })
+        );
+        const app = new App({
+            send: async () => {
+                throw new Error("Unexpected request");
+            },
+        });
+        app.setState({ account, orgs: [org], vaults });
+        assert.deepEqual(
+            passkeyVaults(app).map((v) => v.id),
+            ["private", "read", "write"]
+        );
+        assert.deepEqual(
+            passkeyVaults(app, true).map((v) => v.id),
+            ["private", "write"]
+        );
+        member.status = OrgMemberStatus.Suspended;
+        assert.deepEqual(
+            passkeyVaults(app).map((v) => v.id),
+            ["private"]
+        );
+    });
+
+    test("suggests matching items without including password values", () => {
         const match = new VaultItem({
             id: "match",
             name: "Z",

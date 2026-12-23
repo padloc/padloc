@@ -33,23 +33,29 @@ open tabs for that site.
 
 Sign in to a test account and unlock the vault. On a supported website, start
 registration of a discoverable passkey using ES256 and no attestation. Under
-**Save to**, Padloc selects the first personal vault item with a matching
-username and website hostname. Choose another match or **Create New Item** if
-needed, then choose **Save Passkey**. For a sign-in test, unlock the same
-account in another browser or profile and start an explicit passkey sign-in on
-the site. The prototype uses the current vault unlock for user verification and
-asks you to approve each request in the popup. Dismiss the popup to cancel, or
-choose **Use Another Provider** to use the browser's own provider.
+**Save to**, Padloc lists writable items with a matching username and website
+hostname, putting personal matches first. Check the destination before saving.
+Choose **Create New Item** to enter a name and select a writable vault, then
+choose **Save Passkey**. For a sign-in test, unlock the same account in another
+browser or profile and start an explicit passkey sign-in on the site. The
+prototype uses the current vault unlock for user verification and asks you to
+approve each request in the popup. Dismiss the popup to cancel, or choose **Use
+Another Provider** to use the browser's own provider.
 
 If the vault is locked, the toolbar popup shows Padloc's usual unlock screen.
 After unlocking, the popup shows matching passkeys and continues the current
 request. Credential details stay encrypted until the vault is unlocked.
 
-An item can hold multiple passkeys. Each keeps its own site, username and usage
-timestamp. Edit the item to remove a single passkey, then save. Removing a
-passkey from Padloc does not revoke it on the website. Use an encrypted Padloc
-export to back it up. Use another provider for conditional autofill,
-cross-origin frames, parent domain RP IDs, or unsupported WebAuthn options.
+Anyone with read access to a shared vault can sign in with its passkeys.
+Registration requires write access. Item and passkey usage timestamps sync
+privately through each member's encrypted account, including for read-only
+members. Using a passkey leaves the vault and item history unchanged.
+
+An item can hold multiple passkeys. Edit the item to remove a single passkey,
+then save. Removing a passkey from Padloc does not revoke it on the website. Use
+an encrypted Padloc export to back it up. Use another provider for conditional
+autofill, cross-origin frames, parent domain RP IDs, or unsupported WebAuthn
+options.
 
 Padloc offers registration when the server advertises `passkeys` in
 `AuthInfo.serverCapabilities`. Otherwise the browser handles registration. Once

@@ -35,6 +35,12 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
     @query("#itemName")
     private _itemName?: Input;
 
+    @state()
+    private _vaultIndex = 0;
+
+    @query("#vault")
+    private _vault?: Select<string>;
+
     @query("#account")
     private _account?: Select<string>;
 
@@ -131,7 +137,8 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
         const itemName = newItem ? this._itemName?.value.trim() : undefined;
         this._busy = true;
         this._error = "";
-        this._port.postMessage({ action: "approve", choice, itemName });
+        const vaultId = newItem ? this._vault?.value ?? this._details.vaults?.[0]?.value : undefined;
+        this._port.postMessage({ action: "approve", choice, itemName, vaultId });
     }
 
     private _options(details: ApprovalDetails) {
@@ -142,7 +149,7 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                 details.choices.some(
                     (other) => other.id !== id && other.name === name && other.description === description
                 );
-            const subtitle = duplicate ? formatDateTime(created!) : description;
+            const subtitle = duplicate ? [description, formatDateTime(created!)].join(" · ") : description;
             return {
                 value: id,
                 label: [name, subtitle].filter(Boolean).join(" · "),
@@ -196,6 +203,9 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
         const create = details.operation === "create";
         const userName = create ? details.userName : details.choices.length === 1 ? details.choices[0].name : undefined;
         const showName = create && this._selectedIndex === details.choices.length;
+        const shared =
+            create &&
+            (showName ? details.vaults?.[this._vaultIndex]?.shared : details.choices[this._selectedIndex]?.shared);
         const needsReload = showName && !details.itemName;
         const canApprove = create || details.choices.length > 0;
         return html`
@@ -223,7 +233,7 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                                 : nothing}
                         </div>
                     </div>
-                    ${create || details.choices.length > 1
+                    ${create || details.choices.length > 1 || details.choices[0]?.shared
                         ? html`<div class="vertical layout">
                               <pl-select
                                   id="account"
@@ -243,9 +253,24 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                                                 required
                                                 pattern=".*\\S.*"
                                                 ?disabled=${this._busy}
-                                            ></pl-input></div
-                                    ></pl-drawer>`
+                                            ></pl-input>
+                                            ${details.vaults && (details.vaults.length > 1 || details.vaults[0]?.shared)
+                                                ? html`<pl-select
+                                                      id="vault"
+                                                      .label=${$l("Target Vault")}
+                                                      .options=${details.vaults}
+                                                      .selectedIndex=${this._vaultIndex}
+                                                      @change=${() => (this._vaultIndex = this._vault!.selectedIndex)}
+                                                  ></pl-select>`
+                                                : nothing}
+                                        </div></pl-drawer
+                                    >`
                                   : nothing}
+                          </div>`
+                        : nothing}
+                    ${shared
+                        ? html`<div class="small horizontally-margined">
+                              ${$l("Anyone with access to this vault can sign in with this passkey.")}
                           </div>`
                         : nothing}
                     <div class="small error" role="alert" ?hidden=${!needsReload && !this._error}>

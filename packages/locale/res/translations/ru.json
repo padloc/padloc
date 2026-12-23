@@ -2812,7 +2812,7 @@
     "Не удалось синхронизировать локальные изменения, потому что у вас нет прав на запись в это хранилище."
   ],
   [
-    "Passkeys require a personal vault.",
+    "Anyone with access to this vault can sign in with this passkey.",
     ""
   ],
   [

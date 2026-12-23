@@ -175,7 +175,7 @@ export class ImportDialog extends Dialog<File, void> {
                     <pl-select
                         id="vaultSelect"
                         .options=${app.vaults
-                            .filter((vault) => !vault.org || !hasPasskeys)
+                            .filter((vault) => !hasPasskeys || app.isEditable(vault))
                             .map((vault) => vaultOption(vault, "write"))}
                         .label=${$l("Target Vault")}
                     ></pl-select>

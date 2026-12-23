@@ -79,22 +79,6 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
         return true;
     }
 
-    /** Usage syncs without resetting the modification date or item expiration. */
-    recordPasskeyUse(id: string, credentialId: string, used = new Date()) {
-        const item = this.get(id);
-        const passkey = item?.passkeys.find((p) => p.credentialId === credentialId);
-        if (!item || !passkey || (passkey.lastUsed && passkey.lastUsed >= used)) {
-            return false;
-        }
-        passkey.lastUsed = used;
-        if (!this._changes.has(id)) {
-            this._rememberPasskeys(item);
-            this._passkeyOnly.add(id);
-        }
-        this._changes.set(id, used);
-        return true;
-    }
-
     /** Cache derived audit metadata only while the audited item is still current. */
     setAuditResults(item: VaultItem, results: AuditResult[]): boolean {
         if (this.get(item.id) !== item) {
@@ -137,8 +121,7 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
             const local = this.get(id);
             if (!local) continue;
 
-            // Merge credentials independently of field edits. Keep the latest use of each
-            // surviving credential and never reintroduce a credential removed on either side.
+            // Preserve independent field edits and never restore a deleted credential.
             const base = this._passkeyBase.get(id);
             if (!base) continue;
             const pending = new Map(local.passkeys.map((p) => [p.credentialId, p]));
@@ -146,16 +129,11 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
             const merged: Passkey[] = [];
             let changed = false;
             for (const key of remote.passkeys) {
-                const ours = pending.get(key.credentialId);
-                if (!ours && original.has(key.credentialId)) {
+                if (!pending.has(key.credentialId) && original.has(key.credentialId)) {
                     changed = true;
                     continue;
                 }
                 pending.delete(key.credentialId);
-                if (ours?.lastUsed && (!key.lastUsed || ours.lastUsed > key.lastUsed)) {
-                    key.lastUsed = ours.lastUsed;
-                    changed = true;
-                }
                 merged.push(key);
             }
             // Keep pending additions in their local order, ahead of the remote list.
@@ -215,8 +193,8 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
         };
     }
 
-    protected _fromRaw({ items, changes, passkeyOnly, passkeyBase, usageOnly }: any) {
-        this._passkeyOnly = new Set(passkeyOnly ?? usageOnly);
+    protected _fromRaw({ items, changes, passkeyOnly, passkeyBase }: any) {
+        this._passkeyOnly = new Set(passkeyOnly);
         this._passkeyBase = new Map(passkeyBase);
         this._items = new Map(
             items.map((item: any) => [item.id, new VaultItem().fromRaw(item)] as [string, VaultItem])

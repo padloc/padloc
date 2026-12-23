@@ -1,4 +1,5 @@
 import { FieldType, VaultItem } from "@padloc/core/src/item";
+import type { App } from "@padloc/core/src/app";
 import { PasskeyRequest } from "./protocol";
 
 export function matchingPasskeys(items: Iterable<VaultItem>, rpId: string, request: PasskeyRequest) {
@@ -35,4 +36,19 @@ export function registrationItems(items: Iterable<VaultItem>, rpId: string, user
         .filter((item) => matchesRegistration(item, rpId, userName))
         .map((item) => ({ id: item.id, name: item.name, description: userName, icon: item.icon || "web" }))
         .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function passkeyVaults(app: App, write = false) {
+    const account = app.account;
+    if (!account || account.locked) return [];
+    return app.vaults
+        .filter((vault) => {
+            if (vault.error) return false;
+            if (vault.org) {
+                const org = app.getOrg(vault.org.id);
+                if (!org?.canRead(vault, account) || org.isSuspended(account)) return false;
+            } else if (vault.id !== account.mainVault.id) return false;
+            return !write || app.isEditable(vault);
+        })
+        .sort((a, b) => Number(!!a.org) - Number(!!b.org));
 }

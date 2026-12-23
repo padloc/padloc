@@ -55,9 +55,10 @@ export interface ApprovalDetails {
     origin: string;
     locked: boolean;
     itemName?: string;
+    vaults?: { value: string; label: string; shared: boolean }[];
     userName?: string;
     favicon?: string;
-    choices: { icon?: string; id: string; name: string; description?: string; created?: number }[];
+    choices: { shared?: boolean; icon?: string; id: string; name: string; description?: string; created?: number }[];
 }
 
 export interface SavedItem {

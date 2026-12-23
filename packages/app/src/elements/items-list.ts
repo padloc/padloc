@@ -1213,7 +1213,8 @@ export class ItemsList extends StateMixin(LitElement) {
                         (!attachments || !!item.attachments.length) &&
                         (!passkeys || !!item.passkeys.length) &&
                         (!recent ||
-                            (app.state.lastUsed.has(item.id) && app.state.lastUsed.get(item.id)! > recentThreshold)) &&
+                            (app.account?.itemLastUsed.has(item.id) &&
+                                app.account.itemLastUsed.get(item.id)! > recentThreshold)) &&
                         (!audit || item.auditResults.some((auditResult) => auditResult.type === audit))
                     ) {
                         items.push({

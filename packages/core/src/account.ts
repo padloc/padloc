@@ -1,4 +1,14 @@
-import { stringToBytes, concatBytes, Serializable, AsBytes, AsDate, AsSet, Exclude, AsSerializable } from "./encoding";
+import {
+    stringToBytes,
+    concatBytes,
+    Serialize,
+    Serializable,
+    AsBytes,
+    AsDate,
+    AsSet,
+    Exclude,
+    AsSerializable,
+} from "./encoding";
 import { RSAPublicKey, RSAPrivateKey, RSAKeyParams, HMACKey, HMACParams, HMACKeyParams } from "./crypto";
 import { getCryptoProvider as getProvider } from "./platform";
 import { Err, ErrorCode } from "./error";
@@ -11,10 +21,33 @@ import { TagInfo, VaultItemID } from "./item";
 /** Unique identifier for [[Account]] objects */
 export type AccountID = string;
 
+export function AsUsageDates() {
+    return Serialize({
+        arrayDeserializeIndividually: false,
+        fromRaw: (raw: [string, string][]) => {
+            const dates = new Map<string, Date>();
+            for (const [id, value] of raw) {
+                const date = new Date(value);
+                if (Number.isFinite(date.getTime())) dates.set(id, date);
+            }
+            return dates;
+        },
+        // Chrome extension storage does not preserve Date objects.
+        toRaw: (dates: Map<string, Date>) => Array.from(dates, ([id, date]) => [id, date.toISOString()]),
+    });
+}
+
 export class AccountSecrets extends Serializable {
-    constructor({ signingKey, privateKey, favorites, tags }: Partial<AccountSecrets> = {}) {
+    constructor({
+        signingKey,
+        privateKey,
+        favorites,
+        tags,
+        itemLastUsed = new Map(),
+        passkeyLastUsed = new Map(),
+    }: Partial<AccountSecrets> = {}) {
         super();
-        Object.assign(this, { signingKey, privateKey, favorites, tags });
+        Object.assign(this, { signingKey, privateKey, favorites, tags, itemLastUsed, passkeyLastUsed });
     }
 
     @AsBytes()
@@ -22,6 +55,12 @@ export class AccountSecrets extends Serializable {
 
     @AsBytes()
     privateKey!: Uint8Array;
+
+    @AsUsageDates()
+    itemLastUsed = new Map<VaultItemID, Date>();
+
+    @AsUsageDates()
+    passkeyLastUsed = new Map<string, Date>();
 
     @AsSet()
     favorites = new Set<VaultItemID>();
@@ -122,6 +161,12 @@ export class Account extends PBES2Container implements Storable {
     revision: string = "";
 
     @Exclude()
+    itemLastUsed = new Map<VaultItemID, Date>();
+
+    @Exclude()
+    passkeyLastUsed = new Map<string, Date>();
+
+    @Exclude()
     favorites = new Set<VaultItemID>();
 
     @Exclude()
@@ -194,6 +239,8 @@ export class Account extends PBES2Container implements Storable {
         super.lock();
         delete this.privateKey;
         delete this.signingKey;
+        this.itemLastUsed.clear();
+        this.passkeyLastUsed.clear();
         this.favorites.clear();
         this.tags = [];
     }
@@ -259,6 +306,8 @@ export class Account extends PBES2Container implements Storable {
     copySecrets(account: Account) {
         this.privateKey = account.privateKey;
         this.signingKey = account.signingKey;
+        this.itemLastUsed = new Map(account.itemLastUsed);
+        this.passkeyLastUsed = new Map(account.passkeyLastUsed);
         this.favorites = account.favorites;
         this.tags = account.tags;
         this._key = account._key;
@@ -274,6 +323,21 @@ export class Account extends PBES2Container implements Storable {
         }
 
         return true;
+    }
+
+    /** Merge independent uses from other devices without rolling a timestamp back. */
+    mergeUsage(source: Pick<Account, "itemLastUsed" | "passkeyLastUsed">) {
+        let changed = false;
+        for (const field of ["itemLastUsed", "passkeyLastUsed"] as const) {
+            for (const [id, date] of source[field]) {
+                const previous = this[field].get(id);
+                if (!previous || previous < date) {
+                    this[field].set(id, date);
+                    changed = true;
+                }
+            }
+        }
+        return changed;
     }
 
     async commitSecrets() {

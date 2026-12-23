@@ -11,9 +11,6 @@ export class Passkey extends Serializable {
     @AsDate()
     created = new Date();
 
-    @AsDate()
-    lastUsed?: Date = undefined;
-
     constructor(values: Partial<Passkey> = {}) {
         super();
         Object.assign(this, values);

@@ -628,59 +628,65 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                       ${repeat(
                                           passkeys,
                                           (passkey) => passkey.credentialId,
-                                          (passkey, index) => html`
-                                              <div data-reorder class="passkey-row border-top padded horizontal layout">
-                                                  <div class="half-margined stretch collapse">
-                                                      <div class="field-header">
-                                                          <pl-input
-                                                              class="transparent tiny name-input"
-                                                              readonly
-                                                              dir="ltr"
-                                                              .value=${passkey.rpId}
-                                                              title=${passkey.rpId}
-                                                          >
-                                                              <div class="spacer" slot="before"></div>
-                                                              <pl-icon icon="web" slot="before"></pl-icon>
-                                                          </pl-input>
-                                                      </div>
-                                                      <div class="passkey-details vertical half-spacing layout">
-                                                          <bdi>${passkey.userName}</bdi>
-                                                          <div class="small subtle">
-                                                              ${$l("Created")}:
-                                                              <strong title=${formatDateTime(passkey.created)}
-                                                                  >${until(formatDateFromNow(passkey.created))}</strong
+                                          (passkey, index) => {
+                                              const lastUsed = app.account?.passkeyLastUsed.get(passkey.credentialId);
+                                              return html`
+                                                  <div
+                                                      data-reorder
+                                                      class="passkey-row border-top padded horizontal layout"
+                                                  >
+                                                      <div class="half-margined stretch collapse">
+                                                          <div class="field-header">
+                                                              <pl-input
+                                                                  class="transparent tiny name-input"
+                                                                  readonly
+                                                                  dir="ltr"
+                                                                  .value=${passkey.rpId}
+                                                                  title=${passkey.rpId}
                                                               >
+                                                                  <div class="spacer" slot="before"></div>
+                                                                  <pl-icon icon="web" slot="before"></pl-icon>
+                                                              </pl-input>
                                                           </div>
-                                                          <div class="small subtle">
-                                                              ${$l("Last used")}:
-                                                              <strong
-                                                                  title=${passkey.lastUsed
-                                                                      ? formatDateTime(passkey.lastUsed)
-                                                                      : ""}
-                                                                  >${passkey.lastUsed
-                                                                      ? until(formatDateFromNow(passkey.lastUsed))
-                                                                      : $l("Never")}</strong
-                                                              >
+                                                          <div class="passkey-details vertical half-spacing layout">
+                                                              <bdi>${passkey.userName}</bdi>
+                                                              <div class="small subtle">
+                                                                  ${$l("Created")}:
+                                                                  <strong title=${formatDateTime(passkey.created)}
+                                                                      >${until(
+                                                                          formatDateFromNow(passkey.created)
+                                                                      )}</strong
+                                                                  >
+                                                              </div>
+                                                              <div class="small subtle">
+                                                                  ${$l("Last used")}:
+                                                                  <strong
+                                                                      title=${lastUsed ? formatDateTime(lastUsed) : ""}
+                                                                      >${lastUsed
+                                                                          ? until(formatDateFromNow(lastUsed))
+                                                                          : $l("Never")}</strong
+                                                                  >
+                                                              </div>
                                                           </div>
                                                       </div>
+                                                      ${this._editing
+                                                          ? rowActions(
+                                                                $l("Remove passkey"),
+                                                                () => this._removePasskey(passkey),
+                                                                passkeys.length > 1
+                                                                    ? (to: number) => {
+                                                                          this._passkeyOrder = moveRow(
+                                                                              passkeys,
+                                                                              index,
+                                                                              to
+                                                                          ).map((key) => key.credentialId);
+                                                                      }
+                                                                    : undefined
+                                                            )
+                                                          : ""}
                                                   </div>
-                                                  ${this._editing
-                                                      ? rowActions(
-                                                            $l("Remove passkey"),
-                                                            () => this._removePasskey(passkey),
-                                                            passkeys.length > 1
-                                                                ? (to: number) => {
-                                                                      this._passkeyOrder = moveRow(
-                                                                          passkeys,
-                                                                          index,
-                                                                          to
-                                                                      ).map((key) => key.credentialId);
-                                                                  }
-                                                                : undefined
-                                                        )
-                                                      : ""}
-                                              </div>
-                                          `
+                                              `;
+                                          }
                                       )}
                                   </div>
                               `

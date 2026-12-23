@@ -58,10 +58,10 @@ async function fixture() {
     const attachments = new MemoryAttachmentStorage();
     const server = new Server(new ServerConfig(), remote, new StubMessenger(), undefined, [], attachments);
     const provisioning = new Provisioning({ orgs: [new OrgProvisioning({ orgId: org.id })] });
-    const controller = async () =>
+    const controller = async (id = account.id) =>
         new Controller(server, {
             id: "request",
-            account: await remote.get(Account, account.id),
+            account: await remote.get(Account, id),
             auth: new Auth(),
             session: new Session(),
             provisioning,
@@ -74,6 +74,8 @@ async function fixture() {
         return new Vault().fromRaw(await (await controller()).process(request));
     };
     const api = {
+        getAccount: async () => (await controller()).getAccount(),
+        updateAccount: async (account: Account) => (await controller()).updateAccount(account),
         getAuthInfo: async () => (await controller()).getAuthInfo(),
         getOrg: async (id: string) => (await controller()).getOrg(id),
         getVault: async (id: string) => (await controller()).getVault(id),
@@ -133,6 +135,7 @@ async function fixture() {
         });
         (fresh as any).api = api;
         await fresh.load(false);
+        await fresh.fetchAccount();
         await fresh.unlockWithMasterKey(masterKey, false);
         return fresh;
     };
@@ -147,7 +150,7 @@ async function fixture() {
         await vault.unlock(reader as UnlockedAccount);
         return vault.items.get(`item-${id}`)!;
     };
-    return { app, local, remote, platform, api, edit, restart, remoteItem, secondClient, updateVault };
+    return { app, local, remote, platform, api, controller, edit, restart, remoteItem, secondClient, updateVault };
 }
 
 suite("Vault sync integrity", () => {
@@ -246,14 +249,7 @@ suite("Vault sync integrity", () => {
         assert.deepEqual(synced.passkeys, [next, first]);
         assert.deepEqual(synced.updated, updated);
         assert.equal(synced.history.length, 0);
-        const used = new Date();
-        assert.ok(other.mainVault!.items.recordPasskeyUse(login.id, next.credentialId, used));
-        await other.saveVault(other.mainVault!);
-        await other.syncVault({ id: vault.id });
-        await app.syncVault({ id: vault.id });
         const item = app.getItem(login.id)!.item;
-        assert.equal(item.passkeys[1].lastUsed, undefined);
-        assert.deepEqual(item.passkeys[0].lastUsed, used);
         await app.updateItem(item, { passkeyOrder: [first.credentialId, next.credentialId] });
         await other.syncVault({ id: vault.id });
         const reordered = other.getItem(login.id)!.item;
@@ -308,14 +304,13 @@ suite("Vault sync integrity", () => {
         assert.deepEqual(local.get("login")!.passkeys, [d, c, b, a]);
     });
 
-    test("merges reordered passkeys with concurrent usage, additions and deletion", () => {
+    test("merges reordered passkeys with concurrent additions and deletion", () => {
         const [a, b, c, d] = ["a", "b", "c", "d"].map((credentialId) => new Passkey({ credentialId }));
         const login = (...passkeys: Passkey[]) => new VaultItem({ id: "login", passkeys });
         const local = new VaultItemCollection([login(a, b, c)]);
         const remote = local.clone();
         local.update(login(c, b, a));
-        const used = new Date();
-        remote.update(login(d, new Passkey({ ...a, lastUsed: used }), c));
+        remote.update(login(d, a, c));
         remote.clearChanges();
         local.merge(remote);
         const keys = local.get("login")!.passkeys;
@@ -323,7 +318,6 @@ suite("Vault sync integrity", () => {
             keys.map((key) => key.credentialId),
             ["d", "c", "a"]
         );
-        assert.deepEqual(keys[2].lastUsed, used);
     });
 
     test("concurrent passkey additions preserve field edits and do not restore a deleted credential", () => {
@@ -345,55 +339,146 @@ suite("Vault sync integrity", () => {
         assert.ok(restored.hasChanges);
     });
 
-    test("pending usage cannot restore a deleted passkey or overwrite a later use", () => {
-        const passkey = new Passkey({ credentialId: "credential" });
-        const item = new VaultItem({ id: "passkey", passkeys: [passkey] });
-        const pending = new VaultItemCollection([item]);
-        pending.recordPasskeyUse(item.id, passkey.credentialId, new Date(1000));
-        const restored = pending.clone();
-        restored.merge(new VaultItemCollection());
-        assert.equal(restored.get(item.id), null);
-        assert.equal(restored.hasChanges, false);
-
-        const newer = pending.clone();
-        newer.recordPasskeyUse(item.id, passkey.credentialId, new Date(2000));
-        newer.clearChanges();
-        pending.merge(newer);
-        assert.deepEqual(pending.get(item.id)?.passkeys[0]?.lastUsed, new Date(2000));
-        assert.equal(pending.hasChanges, false);
+    test("merges encrypted item and passkey usage across offline devices without vault edits", async () => {
+        const { app, secondClient, restart, api } = await fixture();
+        const item = app.getItem("item-private")!.item;
+        const key = new Passkey({ credentialId: "credential" });
+        app.mainVault!.items.addPasskey(item.id, key);
+        await app.saveVault(app.mainVault!);
+        await app.syncVault({ id: "private" });
+        const second = await secondClient();
+        const before = app.getItem(item.id)!.item.toJSON();
+        const revision = app.mainVault!.revision;
+        const early = new Date(1000),
+            late = new Date(2000);
+        await app.updateLastUsed(app.getItem(item.id)!.item, key.credentialId, late);
+        const fresh = await restart();
+        assert.deepEqual(fresh.account!.passkeyLastUsed.get(key.credentialId), late);
+        await second.updateLastUsed(second.getItem(item.id)!.item, key.credentialId, early);
+        await second.updateLastUsed(second.getItem("item-shared")!.item, undefined, late);
+        await fresh.syncAccount();
+        await second.syncAccount();
+        await fresh.syncAccount();
+        for (const client of [fresh, second]) {
+            assert.deepEqual(client.account!.passkeyLastUsed.get(key.credentialId), late);
+            assert.deepEqual(client.account!.itemLastUsed.get(item.id), late);
+            assert.deepEqual(client.account!.itemLastUsed.get("item-shared"), late);
+            assert.equal(client.getItem(item.id)!.item.toJSON(), before);
+            assert.equal(client.mainVault!.items.hasChanges, false);
+            assert.equal(client.state.toJSON().includes("credential"), false);
+        }
+        assert.equal((await api.getVault("private")).revision, revision);
+        assert.equal((await api.getAccount()).toJSON().includes("item-private"), false);
+        await fresh.lock();
+        assert.equal(fresh.account!.passkeyLastUsed.size, 0);
+        assert.equal(fresh.account!.itemLastUsed.size, 0);
     });
 
-    test("syncs passkey usage without editing history, expiration or concurrent changes", async () => {
-        const { app, secondClient } = await fixture();
-        const vault = app.mainVault!;
-        const passkey = new Passkey({ credentialId: "credential", rpId: "example.test" });
-        const item = new VaultItem({ id: "passkey", name: "Original", passkeys: [passkey], expiresAfter: 30 });
-        vault.items.update(item);
+    test("a locked refresh keeps offline usage encrypted and uses the latest account for unlock", async () => {
+        const { app, secondClient, api } = await fixture();
+        const second = await secondClient();
+        const used = new Date(5000);
+        await app.updateLastUsed(app.getItem("item-private")!.item, undefined, used);
+        await app.lock();
+        await second.toggleFavorite("item-shared", true);
+        await app.fetchAccount();
+        assert.equal(app.account!.revision, (await api.getAccount()).revision);
+        assert.equal(app.state.pendingUsageAccount?.locked, true);
+        assert.equal(app.state.toJSON().includes(used.toISOString()), false);
+        await app.unlockWithMasterKey(second.account!.masterKey!, false);
+        assert.equal(app.state.pendingUsageAccount, null);
+        assert.ok(app.account!.favorites.has("item-shared"));
+        assert.deepEqual(app.account!.itemLastUsed.get("item-private"), used);
+        await app.syncAccount();
+        await second.syncAccount();
+        assert.deepEqual(second.account!.itemLastUsed.get("item-private"), used);
+    });
+
+    test("imports local usage once and retries concurrent account updates", async () => {
+        const { app, secondClient, restart } = await fixture();
+        const used = new Date(1234);
+        app.state.lastUsed.set("item-private", used);
+        await app.save();
+        const fresh = await restart();
+        assert.equal(fresh.state.lastUsed.size, 0);
+        assert.equal(fresh.account!.passkeyLastUsed.size, 0);
+        const second = await secondClient();
+        await fresh.syncAccount();
+        await second.toggleFavorite("item-shared", true);
+        await fresh.syncAccount();
+        assert.ok(fresh.account!.favorites.has("item-shared"));
+        assert.deepEqual(second.account!.itemLastUsed.get("item-private"), used);
+    });
+
+    test("read-only members sync their own passkey usage without modifying the shared vault", async () => {
+        const { app, remote, controller, api } = await fixture();
+        const org = app.getOrg("org")!;
+        const reader = Object.assign(new Account(), { id: "reader", email: "reader@example.test", name: "Reader" });
+        await reader.initialize("reader password");
+        reader.orgs.push(org.info);
+        await org.addOrUpdateMember({
+            accountId: reader.id,
+            email: reader.email,
+            name: reader.name,
+            publicKey: reader.publicKey,
+            orgSignature: await reader.signOrg({ id: org.id, publicKey: org.publicKey! }),
+        });
+        org.getMember(reader)!.vaults.push({ id: "shared", readonly: true });
+        await remote.save(reader);
+        await remote.save(org);
+        const vault = app.getVault("shared")!;
+        const key = new Passkey({ credentialId: "team-key", rpId: "example.test" });
+        vault.items.addPasskey("item-shared", key);
         await app.saveVault(vault);
         await app.syncVault({ id: vault.id });
-        const second = await secondClient();
-        const items = second.mainVault!.items;
-        assert.equal(items.get(item.id)!.passkeys[0].lastUsed, undefined);
+        const encrypted = await api.getVault(vault.id);
+        assert.ok(encrypted.requiresPasskeySupport);
+        const asReader = () => controller(reader.id);
+        const device = async (id: string) => {
+            const client = new App({
+                send: async () => {
+                    throw new Error("Unexpected request");
+                },
+            });
+            client.state.id = id;
+            await client.load(false);
+            (client as any).api = {
+                getAccount: async () => (await asReader()).getAccount(),
+                updateAccount: async (account: Account) => (await asReader()).updateAccount(account),
+                getVault: async () => (await asReader()).getVault(vault.id),
+            };
+            client.setState({
+                account: await remote.get(Account, reader.id),
+                orgs: [await remote.get(Org, org.id)],
+                authInfo: await (await asReader()).getAuthInfo(),
+            });
+            await client.unlockWithMasterKey(reader.masterKey!, false);
+            await client.syncVault({ id: vault.id });
+            return client;
+        };
+        const first = await device("reader-one"),
+            second = await device("reader-two");
+        const shared = first.getVault(vault.id)!;
+        assert.equal(first.isEditable(shared), false);
+        const item = shared.items.get("item-shared")!;
+        assert.deepEqual(item.passkeys, [key]);
+        await assert.rejects(first.addItems([item], shared), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
+        const ordinary = new VaultItem({ id: "ordinary" });
+        await assert.rejects(first.addItems([ordinary], shared), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
+        assert.equal(shared.items.get(ordinary.id), null);
+        await assert.rejects((await asReader()).updateVault(encrypted), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
         const used = new Date();
-        assert.equal(items.recordPasskeyUse(item.id, "different", used), false);
-        assert.ok(items.recordPasskeyUse(item.id, passkey.credentialId, used));
-        await second.saveVault(second.mainVault!);
-        await app.updateItem(app.getItem(item.id)!.item, { name: "Renamed" });
-        const renamed = app.getItem(item.id)!.item.clone();
-        assert.equal(renamed.history.length, 1);
-        await second.syncVault({ id: vault.id });
-        await app.syncVault({ id: vault.id });
-        for (const client of [app, second]) {
-            const synced = client.getItem(item.id)!.item;
-            assert.equal(synced.name, renamed.name);
-            assert.deepEqual(synced.history, renamed.history);
-            assert.deepEqual(synced.updated, renamed.updated);
-            assert.deepEqual(synced.expiresAt, renamed.expiresAt);
-            assert.deepEqual(synced.passkeys[0].created, passkey.created);
-            assert.deepEqual(synced.passkeys[0].lastUsed, used);
-            assert.deepEqual(client.state.lastUsed.get(item.id), used);
-            assert.deepEqual(client.state.toRaw().lastUsed, [[item.id, used.toISOString()]]);
-        }
+        await first.updateLastUsed(item, key.credentialId, used);
+        await first.syncAccount();
+        await second.syncAccount();
+        assert.deepEqual(second.account!.passkeyLastUsed.get(key.credentialId), used);
+        assert.deepEqual(second.account!.itemLastUsed.get(item.id), used);
+        await app.syncAccount();
+        assert.equal(app.account!.passkeyLastUsed.size, 0);
+        assert.equal(app.account!.itemLastUsed.size, 0);
+        assert.equal((await api.getVault(vault.id)).revision, encrypted.revision);
+        assert.equal(shared.items.hasChanges, false);
+        assert.equal(item.history.length, 0);
     });
 
     for (const id of ["private", "shared"]) {

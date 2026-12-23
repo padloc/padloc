@@ -1,4 +1,4 @@
-import { matchesRegistration, matchingPasskeys, registrationItems } from "./items";
+import { passkeyVaults, matchesRegistration, matchingPasskeys, registrationItems } from "./items";
 import { Passkey } from "@padloc/core/src/passkey";
 import type { App } from "@padloc/core/src/app";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
@@ -162,17 +162,34 @@ export class PasskeyProvider {
     private async _loadMatches(ceremony: Ceremony, unlockId: string) {
         if (!this._pending.has(ceremony.token) || this._app.account?.id !== ceremony.accountId) return false;
         ceremony.unlockId = unlockId;
-        await this._app.syncVault({ id: this._app.account!.mainVault.id });
+        // Force a refresh even when the cached vault revisions look current.
+        await Promise.all(this._app.vaults.map(({ id }) => this._app.syncVault({ id })));
         if (!(await this._isCurrent(ceremony))) return false;
-        const vault = this._app.mainVault;
-        return (
-            !!vault &&
-            (ceremony.request.operation === "create" ? this._app.isEditable(vault) : this._matches(ceremony).length > 0)
-        );
+        return ceremony.request.operation === "create"
+            ? passkeyVaults(this._app, true).length > 0
+            : this._matches(ceremony).length > 0;
     }
 
     private _matches({ rpId, request }: Ceremony) {
-        return matchingPasskeys(this._app.mainVault?.items ?? [], rpId, request);
+        return passkeyVaults(this._app).flatMap((vault) =>
+            matchingPasskeys(vault.items, rpId, request).map((match) => ({
+                ...match,
+                vault,
+                id: JSON.stringify([vault.id, match.item.id, match.passkey.credentialId]),
+            }))
+        );
+    }
+
+    private _destinations(rpId: string, userName: string) {
+        return passkeyVaults(this._app, true).flatMap((vault) =>
+            registrationItems(vault.items, rpId, userName).map((item) => ({
+                ...item,
+                vault,
+                itemId: item.id,
+                id: JSON.stringify([vault.id, item.id]),
+                description: vault.org ? vault.label : item.description,
+            }))
+        );
     }
 
     private _connectApproval(port: Runtime.Port) {
@@ -203,7 +220,7 @@ export class PasskeyProvider {
                 void this._run(() =>
                     resume
                         ? this._resume(ceremony, message.unlockId as string)
-                        : this._approve(ceremony, message.choice, message.itemName)
+                        : this._approve(ceremony, message.choice, message.itemName, message.vaultId)
                 )
                     .catch(() => {
                         if (resume) this._finish(ceremony, { status: "native" });
@@ -226,17 +243,25 @@ export class PasskeyProvider {
             locked: !unlockId,
             choices: [],
         };
-        if (unlockId && this._app.mainVault) {
+        if (unlockId) {
             if (request.operation === "create") {
                 details.userName = request.userName;
                 details.itemName = request.rpName?.trim() || ceremony.rpId;
                 details.favicon = ceremony.favicon;
-                details.choices = registrationItems(this._app.mainVault.items, ceremony.rpId, request.userName);
+                details.vaults = passkeyVaults(this._app, true).map((vault) => ({
+                    value: vault.id,
+                    label: vault.label,
+                    shared: !!vault.org,
+                }));
+                details.choices = this._destinations(ceremony.rpId, request.userName).map(
+                    ({ id, name, icon, description, vault }) => ({ id, name, icon, description, shared: !!vault.org })
+                );
             } else {
-                details.choices = this._matches(ceremony).map(({ item, passkey }) => ({
-                    id: passkey.credentialId,
+                details.choices = this._matches(ceremony).map(({ id, item, passkey, vault }) => ({
+                    id,
+                    shared: !!vault.org,
                     name: passkey.userName,
-                    description: item.name,
+                    description: vault.org ? [item.name, vault.label].join(" · ") : item.name,
                     created: passkey.created.getTime(),
                 }));
             }
@@ -282,7 +307,7 @@ export class PasskeyProvider {
         );
     }
 
-    private async _approve(ceremony: Ceremony, choice: unknown, itemName: unknown) {
+    private async _approve(ceremony: Ceremony, choice: unknown, itemName: unknown, vaultId: unknown) {
         if (!(await this._isCurrent(ceremony))) {
             this._finish(ceremony, { status: "cancel" });
             return;
@@ -305,10 +330,10 @@ export class PasskeyProvider {
             if (!choice && !name) throw new Error();
             const { passkey, credential } = await createPasskey(request, origin, rpId, verified);
             if (!(await this._isCurrent(ceremony))) return;
-            savedItem = await this._savePasskey(choice, passkey, origin, name);
+            savedItem = await this._savePasskey(choice, passkey, origin, name, vaultId);
             result = { status: "success", credential };
         } else {
-            used = this._matches(ceremony).find(({ passkey }) => passkey.credentialId === choice);
+            used = this._matches(ceremony).find(({ id }) => id === choice);
             if (!used || !(await this._isCurrent(ceremony))) {
                 this._finish(ceremony, { status: "cancel" });
                 return;
@@ -321,21 +346,20 @@ export class PasskeyProvider {
         }
         // Deliver the assertion before syncing. A failed usage write must not block sign-in.
         this._finish(ceremony, result, savedItem);
-        const vault = this._app.mainVault;
-        if (
-            used &&
-            vault &&
-            this._app.isEditable(vault) &&
-            vault.items.recordPasskeyUse(used.item.id, used.passkey.credentialId)
-        ) {
-            await this._app.saveVault(vault);
-            await this._app.syncVault({ id: vault.id });
+        if (used) {
+            await this._app.updateLastUsed(used.item, used.passkey.credentialId);
+            await this._app.syncAccount();
         }
     }
 
-    private async _savePasskey(destination: string, passkey: Passkey, origin: string, name: string) {
-        const vault = this._app.mainVault;
-        if (!vault || vault.org || !this._app.isEditable(vault)) throw new Error();
+    private async _savePasskey(choice: string, passkey: Passkey, origin: string, name: string, vaultId: unknown) {
+        const match = choice
+            ? this._destinations(passkey.rpId, passkey.userName).find((item) => item.id === choice)
+            : undefined;
+        if (choice && !match) throw new Error();
+        const destination = match?.itemId;
+        const vault = match ? match.vault : passkeyVaults(this._app, true).find((vault) => vault.id === vaultId);
+        if (!vault || !this._app.authInfo?.supportsPasskeys) throw new Error();
         const { requiresPasskeySupport } = vault;
         const id = destination || crypto.randomUUID();
         if (destination) {
@@ -365,7 +389,7 @@ export class PasskeyProvider {
         try {
             await this._app.saveVault(vault);
             await this._app.syncVault({ id: vault.id });
-            const current = this._app.mainVault;
+            const current = this._app.getVault(vault.id);
             const saved = current?.items.get(id);
             if (
                 !current ||
@@ -375,7 +399,7 @@ export class PasskeyProvider {
                 throw new Error();
             return { id, name: saved.name, icon: saved.icon || "web" };
         } catch (error) {
-            const current = this._app.mainVault;
+            const current = this._app.getVault(vault.id);
             const item = current?.items.get(id);
             if (current && item) {
                 if (destination) {

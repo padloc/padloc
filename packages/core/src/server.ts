@@ -1512,9 +1512,6 @@ export class Controller extends API {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
         }
 
-        if (supportsPasskeys && (vault.org || id !== account.mainVault.id)) {
-            throw new Err(ErrorCode.BAD_REQUEST, "Passkeys require a personal vault.");
-        }
         if (vault.requiresPasskeySupport && !supportsPasskeys) {
             throw new Err(
                 ErrorCode.UNSUPPORTED_VERSION,
@@ -1580,9 +1577,6 @@ export class Controller extends API {
         // organization (private vaults are created automatically)
         if (!vault.org) {
             throw new Err(ErrorCode.BAD_REQUEST, "Shared vaults have to be attached to an organization.");
-        }
-        if (vault.requiresPasskeySupport) {
-            throw new Err(ErrorCode.BAD_REQUEST, "Passkeys require a personal vault.");
         }
 
         const org = await this.storage.get(Org, vault.org.id);

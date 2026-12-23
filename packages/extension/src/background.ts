@@ -270,7 +270,8 @@ class ExtensionBackground {
         }
         const [, id, ind] = match;
         const item = this.app.getItem(id);
-        const field = item?.item.fields[parseInt(ind, 10)];
+        if (!item) return;
+        const field = item.item.fields[parseInt(ind, 10)];
         if (!field) {
             return;
         }
@@ -278,6 +279,7 @@ class ExtensionBackground {
         // TOTP calculation can be asynchronous: check expiry again before fill.
         if (await this._restoreUnlockState()) {
             await messageTab({ type: "fillActive", value });
+            await this.app.updateLastUsed(item.item);
         }
     }
 
