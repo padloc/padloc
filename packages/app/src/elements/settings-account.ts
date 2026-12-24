@@ -207,9 +207,9 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                     </div>
                 </header>
 
-                <pl-scroller class="stretch">
+                <pl-scroller class="stretch settings-content">
                     <div>
-                        <section class="margined">
+                        <section class="vertically-margined">
                             <h2 class="padded uppercase semibold section-title">${$l("Profile")}</h2>
                             <div class="vertical double-spacing layout">
                                 <pl-input
@@ -243,7 +243,7 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                             </pl-drawer>
                         </section>
 
-                        <section class="margined">
+                        <section class="vertically-margined">
                             <h2 class="padded uppercase semibold section-title">${$l("Account Actions")}</h2>
                             <div class="vertical spacing layout">
                                 <pl-button @click=${() => this._logout()}>

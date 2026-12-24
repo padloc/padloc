@@ -7,10 +7,10 @@ import {
     RichContent,
 } from "@padloc/core/src/provisioning";
 import { $l } from "@padloc/locale/src/translate";
-import { html } from "lit";
+
 import { alert } from "./dialog";
 import { app } from "../globals";
-import "../elements/rich-content";
+import { renderProvisioningContent } from "../elements/provisioning-content";
 import { openExternalUrl } from "@padloc/core/src/platform";
 
 export function checkFeatureDisabled(feature: Feature): boolean;
@@ -37,7 +37,11 @@ export function checkSecurityReportDisabled() {
     return checkFeatureDisabled(personal);
 }
 
-async function alertMessage(message: string | RichContent, action?: { label: string; url: string }, title?: string) {
+export async function alertMessage(
+    message: string | RichContent,
+    action?: { label: string; url: string },
+    title?: string
+) {
     if (typeof message === "string") {
         message = {
             type: "plain",
@@ -45,19 +49,16 @@ async function alertMessage(message: string | RichContent, action?: { label: str
         } as RichContent;
     }
 
-    const choice = await alert(
-        html`<pl-rich-content .content=${message.content} .type=${message.type}></pl-rich-content>`,
-        {
-            icon: "info-round",
-            width: "auto",
-            maxWidth: message?.type === "html" ? "100%" : "",
-            options: action ? [action.label!, $l("Dismiss")] : [$l("Dismiss")],
-            type: !action ? "choice" : "info",
-            title,
-            hideOnDocumentVisibilityChange: true,
-            zIndex: 20,
-        }
-    );
+    const choice = await alert(renderProvisioningContent(message), {
+        icon: "info-round",
+        width: message.styles ? "32rem" : "auto",
+        maxWidth: message?.type === "html" ? "100%" : "",
+        options: action ? [action.label!, $l("Dismiss")] : [$l("Dismiss")],
+        type: !action ? "choice" : "info",
+        title,
+        hideOnDocumentVisibilityChange: true,
+        zIndex: 20,
+    });
     if (action && choice === 0) {
         openExternalUrl(action.url);
     }

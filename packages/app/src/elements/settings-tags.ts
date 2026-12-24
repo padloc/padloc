@@ -122,8 +122,8 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                     <pl-button class="transparent" @click=${this._createTag}><pl-icon icon="add"></pl-icon></pl-button>
                 </header>
 
-                <pl-scroller class="stretch">
-                    <div class="margined">
+                <pl-scroller class="stretch settings-content">
+                    <div class="vertically-margined">
                         ${!this._tags.length
                             ? html`<div class="double-padded subtle">${$l("You don't have any tags yet.")}</div>`
                             : ""}
@@ -189,7 +189,7 @@ export class SettingsTags extends Routing(StateMixin(LitElement)) {
                         ></pl-sortable-list>
                     </div>
 
-                    <section class="margined">
+                    <section class="vertically-margined">
                         <h2 class="padded semibold horizontal center-aligning layout">
                             <div class="uppercase stretch section-title">${$l("Unlisted")}</div>
                             <pl-icon icon="info-round" class="subtle"></pl-icon>

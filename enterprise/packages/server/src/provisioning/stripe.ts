@@ -1,3 +1,4 @@
+import { stripeStyles } from "./stripe-styles";
 import Stripe from "stripe";
 import { Storage } from "@padloc/core/src/storage";
 import { readBody } from "@padloc/server/src/transport/http";
@@ -65,13 +66,29 @@ enum Tier {
 enum PortalAction {
     UpdateSubscription = "update_subscription",
     CancelSubscription = "cancel_subscription",
+    ManageSubscription = "manage_subscription",
+    ManageSeats = "manage_seats",
     ReactivateSubscription = "reactivate_subscription",
     UpdateBillingInfo = "update_billing_info",
     AddPaymentMethod = "add_payment_method",
+    ViewInvoices = "view_invoices",
+    ViewPaymentMethods = "view_payment_methods",
 }
 
 type BillingInterval = "month" | "year";
-const billingPageVersion = 13;
+const billingPageVersion = 40;
+const cardBrands = new Map([
+    ["amex", "American Express"],
+    ["cartes_bancaires", "Cartes Bancaires"],
+    ["diners", "Diners Club"],
+    ["discover", "Discover"],
+    ["eftpos_au", "eftpos"],
+    ["jcb", "JCB"],
+    ["link", "Link"],
+    ["mastercard", "Mastercard"],
+    ["unionpay", "UnionPay"],
+    ["visa", "Visa"],
+]);
 const organizationTiers = [Tier.Family, Tier.Team, Tier.Business];
 
 // Noop tag used for syntax highlighting
@@ -338,11 +355,20 @@ export class StripeProvisioner extends BasicProvisioner {
             tier: Tier.Free,
             product: null,
         };
+        const tierInfo = this._tiers[prod.tier];
+        const seatPriceId =
+            subscription &&
+            !subscription.cancel_at_period_end &&
+            subscription.items.data.length === 1 &&
+            (tierInfo.maxSeats ?? 1) > 1
+                ? item?.price.id
+                : undefined;
         return {
             ...prod,
+            seatPriceId,
             subscription,
             item,
-            tierInfo: this._tiers[prod.tier],
+            tierInfo,
             price: item?.price,
         };
     }
@@ -431,6 +457,7 @@ export class StripeProvisioner extends BasicProvisioner {
         highlightFeature?: string
     ): Promise<RichContent> {
         return {
+            styles: stripeStyles,
             type: "html",
             content: html`
                 <div class="plan-picker">
@@ -702,15 +729,15 @@ export class StripeProvisioner extends BasicProvisioner {
             if (org.members.length > provisioning.quota.members) {
                 provisioning.status = ProvisioningStatus.Frozen;
                 provisioning.statusMessage =
-                    "This organization has been frozen because it's number of members exceeds the number of seats in your current subscription. To unfreeze this organization, please either purchase additional seats or remove members until the number of members matches the number of seats.";
+                    "This organization has been frozen because its number of members exceeds the number of seats in your current subscription. To unfreeze this organization, please either purchase additional seats or remove members until the number of members matches the number of seats.";
             } else if (org.groups.length > provisioning.quota.groups) {
                 provisioning.status = ProvisioningStatus.Frozen;
                 provisioning.statusMessage =
-                    "This organization has been frozen because it's number of groups exceeds the maximum number of groups allowed in your current plan. To unfreeze this organization, please either upgrade to a higher tier or remove groups until the number of groups matches your quota";
+                    "This organization has been frozen because its number of groups exceeds the maximum number of groups allowed in your current plan. To unfreeze this organization, please either upgrade to a higher tier or remove groups until the number of groups matches your quota.";
             } else if (org.vaults.length > provisioning.quota.vaults) {
                 provisioning.status = ProvisioningStatus.Frozen;
                 provisioning.statusMessage =
-                    "This organization has been frozen because it's number of vaults exceeds the maximum number of vaults allowed in your current plan. To unfreeze this organization, please either upgrade to a higher tier or remove vaults until the number of vaults matches your quota";
+                    "This organization has been frozen because its number of vaults exceeds the maximum number of vaults allowed in your current plan. To unfreeze this organization, please either upgrade to a higher tier or remove vaults until the number of vaults matches your quota.";
             }
         }
 
@@ -781,14 +808,14 @@ export class StripeProvisioner extends BasicProvisioner {
         tier?: Tier,
         interval?: BillingInterval
     ) {
-        const { subscription } = this._getSubscriptionInfo(customer);
+        const { subscription, seatPriceId } = this._getSubscriptionInfo(customer);
 
-        if (
-            action &&
-            [PortalAction.UpdateSubscription, PortalAction.CancelSubscription].includes(action) &&
-            !subscription
-        ) {
-            tier = tier || Tier.Premium;
+        // A stale cancellation link must never start checkout.
+        if (action === PortalAction.CancelSubscription && (!subscription || subscription.cancel_at_period_end)) {
+            return null;
+        }
+        if (action === PortalAction.UpdateSubscription && !subscription) {
+            if (!tier) return null;
             const tierInfo = this._tiers[tier];
             const product = this._getProduct(tier);
             const price = interval === "year" ? product?.priceAnnual : product?.priceMonthly;
@@ -844,6 +871,33 @@ export class StripeProvisioner extends BasicProvisioner {
         };
         try {
             const session = await this._stripe.billingPortal.sessions.create(params);
+            let path: string | undefined;
+            if (action === PortalAction.ViewInvoices) {
+                path = "/invoices";
+            } else if (action === PortalAction.ViewPaymentMethods) {
+                path = "/wallet";
+            } else if (
+                subscription?.id &&
+                (action === PortalAction.ReactivateSubscription ||
+                    action === PortalAction.ManageSubscription ||
+                    action === PortalAction.ManageSeats)
+            ) {
+                path = `/subscriptions/${encodeURIComponent(subscription.id)}`;
+            }
+            if (path) {
+                // These portal paths are undocumented. Keep the portal
+                // homepage as the fallback if the session URL format changes.
+                const url = new URL(session.url);
+                if (url.pathname === "/p/session" && url.searchParams.has("secret")) {
+                    if (action === PortalAction.ManageSeats && seatPriceId) {
+                        // Keep the subscription's exact price, including its billing interval.
+                        path += "/update/confirm";
+                        url.searchParams.set("plan", seatPriceId);
+                    }
+                    url.pathname += path;
+                    return url.href;
+                }
+            }
             return session.url;
         } catch (error) {
             if (
@@ -905,7 +959,8 @@ export class StripeProvisioner extends BasicProvisioner {
                         type: "subscription_update_confirm",
                         subscription_update_confirm: {
                             subscription: subscription.id,
-                            items: [{ id: item.id, price: price.id }],
+                            // Stripe requires an explicit single seat when switching from a multi-seat plan to Premium.
+                            items: [{ id: item.id, price: price.id, ...(tier === Tier.Premium && { quantity: 1 }) }],
                         },
                     } as const;
                 }
@@ -1082,7 +1137,7 @@ export class StripeProvisioner extends BasicProvisioner {
                         const quote = annual ? product.priceAnnual : product.priceMonthly;
                         const samePlan = current && (tier === Tier.Free || price?.recurring?.interval === interval);
                         const action = samePlan
-                            ? "Manage plan"
+                            ? "Manage Subscription"
                             : tier === Tier.Free
                             ? "Switch to Free"
                             : current
@@ -1105,12 +1160,12 @@ export class StripeProvisioner extends BasicProvisioner {
                                   }).format((quote.unit_amount * quantity) / 100);
                         return {
                             label: samePlan
-                                ? html`<span class="billing-${interval} small highlighted plan-line"
+                                ? html`<span class="billing-${interval} tiny tag highlighted semibold"
                                       >Current plan</span
                                   >`
                                 : "",
                             price: html`<span class="billing-${interval}">
-                                <strong>${cost}</strong>
+                                <strong class="large">${cost}</strong>
                                 ${quote && tier !== Tier.Free
                                     ? html`<span class="small subtle plan-line"
                                           >${perSeat ? "per user<wbr>/" : "per "}${interval}</span
@@ -1119,13 +1174,15 @@ export class StripeProvisioner extends BasicProvisioner {
                             </span>`,
                             link: canChange
                                 ? html`<a
-                                      class="plan-action plain semibold billing-${interval}"
-                                      href="${await this._getPortalUrl(
-                                          account,
-                                          PortalAction.UpdateSubscription,
-                                          tier,
-                                          interval
-                                      )}"
+                                      class="plan-action plain semibold click hover billing-${interval}"
+                                      href="${samePlan
+                                          ? await this._getPortalUrl(account, PortalAction.ManageSubscription)
+                                          : await this._getPortalUrl(
+                                                account,
+                                                PortalAction.UpdateSubscription,
+                                                tier,
+                                                interval
+                                            )}"
                                       >${action}</a
                                   >`
                                 : "",
@@ -1137,9 +1194,11 @@ export class StripeProvisioner extends BasicProvisioner {
                         <summary class="horizontal start-aligning spacing layout">
                             <pl-icon class="large highlighted" icon="${info.icon}"></pl-icon>
                             <span class="vertical half-spacing stretch collapse layout">
-                                <strong>${info.name}</strong>
+                                <span class="plan-heading">
+                                    <strong class="large">${info.name}</strong>
+                                    ${options.map((o) => o.label).join("")}
+                                </span>
                                 <span class="small subtle">${info.description}</span>
-                                ${options.map((o) => o.label).join("")}
                             </span>
                             <span class="plan-price">${options.map((o) => o.price).join("")}</span>
                             <pl-icon class="small subtle plan-chevron" icon="chevron-down"></pl-icon>
@@ -1180,7 +1239,7 @@ export class StripeProvisioner extends BasicProvisioner {
         latestInvoice: Stripe.Invoice | null
     ) {
         const customer = await this._getCustomer(account);
-        const { tier, tierInfo, subscription, item } = this._getSubscriptionInfo(customer);
+        const { tierInfo, subscription, item, seatPriceId } = this._getSubscriptionInfo(customer);
         const paymentMethod =
             subscription && paymentMethods.find((pm) => pm.id === subscription.default_payment_method);
         const country = customer.address?.country || paymentMethod?.card?.country || undefined;
@@ -1190,13 +1249,36 @@ export class StripeProvisioner extends BasicProvisioner {
         const status = subscription?.status || "active";
         const paymentError = (latestInvoice?.payment_intent as Stripe.PaymentIntent)?.last_payment_error;
 
+        const cardLabel = (last4: string) => html`
+            using
+            <strong class="left-half-margined nowrap"
+                ><pl-icon icon="credit" class="inline"></pl-icon> •••• ${last4}</strong
+            >
+        `;
+
         return html`
             <div class="vertical layout">
                 <div class="padded">
-                    <div class="horizontal start-aligning layout uppercase semibold">
-                        <div class="stretch section-title">${tierInfo.name}</div>
-                        <div class="tiny tag ${["active", "trialing"].includes(status) ? "highlighted" : "warning"}">
-                            ${status}
+                    <div class="horizontal center-aligning wrapping spacing layout">
+                        <div class="stretch large semibold">${tierInfo.name}</div>
+                        <div class="horizontal center-aligning spacing layout">
+                            ${item?.quantity && item.quantity > 1
+                                ? html`
+                                      <div
+                                          class="small tag uppercase semibold nowrap horizontal center-aligning spacing layout"
+                                      >
+                                          <pl-icon icon="members" class="inline" aria-hidden="true"></pl-icon>
+                                          <span>${item.quantity} seats</span>
+                                      </div>
+                                  `
+                                : ""}
+                            <div
+                                class="small tag uppercase semibold ${["active", "trialing"].includes(status)
+                                    ? "highlighted"
+                                    : "warning"}"
+                            >
+                                ${status}
+                            </div>
                         </div>
                     </div>
                     ${subscription
@@ -1210,85 +1292,62 @@ export class StripeProvisioner extends BasicProvisioner {
                                       ? html`<pl-icon icon="error" class="inline"></pl-icon>
                                             Payment failed
                                             ${paymentError.payment_method?.card
-                                                ? html`
-                                                      using <pl-icon icon="credit" class="inline"></pl-icon> ••••
-                                                      ${paymentError.payment_method.card.last4}
-                                                  `
+                                                ? cardLabel(paymentError.payment_method.card.last4)
                                                 : ""} `
                                       : subscription.cancel_at_period_end
                                       ? html` Cancels on ${periodEnd} `
                                       : html`
                                             Renews on ${periodEnd}
-                                            ${paymentMethod?.card
-                                                ? html`
-                                                      using <pl-icon icon="credit" class="inline"></pl-icon> ••••
-                                                      ${paymentMethod.card.last4}
-                                                  `
-                                                : ""}
+                                            ${paymentMethod?.card ? cardLabel(paymentMethod.card.last4) : ""}
                                         `}
                               </div>
                           `
                         : ""}
                 </div>
-                <div class="box vertical layout stretch">
-                    <div class="small">
-                        ${tierInfo.features
-                            .map(
-                                (feature) => html`
-                                    <div class="padded list-item start-aligning spacing horizontal layout">
-                                        <pl-icon icon="check"></pl-icon>
-                                        <div class="stretch">${feature}</div>
-                                    </div>
-                                `
-                            )
-                            .join("")}
-                        <div class="padded list-item spacing vertical layout">
-                            ${subscription
-                                ? html`
-                                      ${item?.quantity && item.quantity > 1
-                                          ? html`
-                                                <div class="text-centering padded bottom-margined">
-                                                    <strong>Current seats:</strong>
-                                                    ${item.quantity}
-                                                </div>
-                                            `
-                                          : ""}
-                                      ${subscription.cancel_at_period_end
-                                          ? html`
-                                                <a
-                                                    href="${await this._getPortalUrl(
-                                                        account,
-                                                        PortalAction.ReactivateSubscription
-                                                    )}"
-                                                >
-                                                    <button class="primary text-centering fill-horizontally">
-                                                        Reactive
-                                                    </button>
-                                                </a>
-                                            `
-                                          : html`
-                                                <a
-                                                    href="${await this._getPortalUrl(
-                                                        account,
-                                                        PortalAction.UpdateSubscription,
-                                                        tier
-                                                    )}"
-                                                >
-                                                    <button class="text-centering fill-horizontally">Update</button>
-                                                </a>
-                                                <a href="#billing-plans">
-                                                    <button class="primary text-centering fill-horizontally">
-                                                        Switch Plan
-                                                    </button>
-                                                </a>
-                                            `}
-                                  `
-                                : html`
-                                      <a href="#billing-plans">
-                                          <button class="primary text-centering fill-horizontally">Upgrade</button>
-                                      </a>
-                                  `}
-                        </div>
+                <div class="vertical layout stretch">
+                    <div class="vertically-padded spacing vertical layout">
+                        ${subscription?.cancel_at_period_end
+                            ? html`
+                                  <a href="${await this._getPortalUrl(account, PortalAction.ReactivateSubscription)}">
+                                      <button class="click hover primary text-centering fill-horizontally">
+                                          Reactivate
+                                      </button>
+                                  </a>
+                              `
+                            : html`
+                                  ${seatPriceId
+                                      ? html`
+                                            <a href="${await this._getPortalUrl(account, PortalAction.ManageSeats)}">
+                                                <button class="click hover text-centering fill-horizontally">
+                                                    Manage Seats
+                                                </button>
+                                            </a>
+                                        `
+                                      : ""}
+                                  <details class="change-plan" data-dialog>
+                                      <summary class="click hover text-centering semibold">
+                                          ${subscription ? "Switch Plan" : "Upgrade"}
+                                      </summary>
+                                      ${await this._renderPlans(
+                                          [Tier.Free, Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
+                                          account
+                                      )}
+                                  </details>
+                                  ${subscription
+                                      ? html`
+                                            <a
+                                                href="${await this._getPortalUrl(
+                                                    account,
+                                                    PortalAction.CancelSubscription
+                                                )}"
+                                            >
+                                                <button class="click hover negative text-centering fill-horizontally">
+                                                    Cancel Subscription
+                                                </button>
+                                            </a>
+                                        `
+                                      : ""}
+                              `}
                     </div>
                 </div>
             </div>
@@ -1296,9 +1355,11 @@ export class StripeProvisioner extends BasicProvisioner {
                 ? html`
                       <div class="vertical layout">
                           <div class="padded">
-                              <div class="horizontal start-aligning layout uppercase semibold">
-                                  <div class="stretch section-title">Latest Invoice</div>
-                                  <div class="tiny tag ${paymentError ? "negative" : ""} highlighted">
+                              <div class="horizontal center-aligning layout">
+                                  <div class="stretch large semibold">Latest Invoice</div>
+                                  <div
+                                      class="small tag uppercase semibold ${paymentError ? "negative" : ""} highlighted"
+                                  >
                                       ${paymentError ? "failed payment" : latestInvoice.status}
                                   </div>
                               </div>
@@ -1306,13 +1367,13 @@ export class StripeProvisioner extends BasicProvisioner {
                                   ${new Date(latestInvoice.created * 1000).toLocaleDateString(country)}
                               </div>
                           </div>
-                          <div class="box vertical layout stretch">
+                          <div class="vertical layout stretch">
                               <div>
                                   <a
                                       href="${latestInvoice.hosted_invoice_url!}"
                                       class="${paymentError ? "negative highlighted" : ""}"
                                   >
-                                      <div class="small double-padded list-item">
+                                      <div class="padded">
                                           ${latestInvoice.lines.data
                                               .map(
                                                   (line) => html`
@@ -1332,10 +1393,7 @@ export class StripeProvisioner extends BasicProvisioner {
                                               ? html`
                                                     <div class="horizontal top-margined layout">
                                                         <div class="stretch"></div>
-                                                        <div
-                                                            class="bold padded"
-                                                            style="margin-right: -0.5em; border-top: solid 1px;"
-                                                        >
+                                                        <div class="bold">
                                                             ${new Intl.NumberFormat(country, {
                                                                 style: "currency",
                                                                 currency: latestInvoice.currency,
@@ -1355,9 +1413,11 @@ export class StripeProvisioner extends BasicProvisioner {
                                               : ""}
                                       </div>
                                   </a>
-                                  <div class="small padded list-item spacing vertical layout">
-                                      <a href="${await this._getPortalUrl(account)}">
-                                          <button class="text-centering fill-horizontally">All Invoices</button>
+                                  <div class="vertically-padded spacing vertical layout">
+                                      <a href="${await this._getPortalUrl(account, PortalAction.ViewInvoices)}">
+                                          <button class="click hover text-centering fill-horizontally">
+                                              All Invoices
+                                          </button>
                                       </a>
                                   </div>
                               </div>
@@ -1378,15 +1438,14 @@ export class StripeProvisioner extends BasicProvisioner {
         const paymentError = paymentIntent?.last_payment_error;
         return html`
             <div class="vertical layout">
-                <div class="padded uppercase semibold section-title">Billing Address</div>
-                <div class="box vertical layout stretch">
-                    <div class="small vertical layout">
-                        <div class="list-item padded">
-                            <div class="small highlighted">Email</div>
+                <div class="vertical layout stretch">
+                    <div class="vertical layout">
+                        <div class="padded">
+                            <div class="tiny input-label">Email</div>
                             <div>${customer.email}</div>
                         </div>
-                        <div class="list-item padded">
-                            <div class="small highlighted">Address</div>
+                        <div class="padded">
+                            <div class="tiny input-label">Address</div>
                             ${customer.name ? html`<div>${customer.name}</div>` : ""}
                             ${customer.address?.line1 ? html`<div>${customer.address?.line1}</div>` : ""}
                             ${customer.address?.line2 ? html`<div>${customer.address?.line2}</div>` : ""}
@@ -1396,15 +1455,15 @@ export class StripeProvisioner extends BasicProvisioner {
                         </div>
                         ${customer.tax_ids?.data[0]
                             ? html`
-                                  <div class="list-item padded">
-                                      <div class="small highlighted">Tax ID</div>
+                                  <div class="padded">
+                                      <div class="tiny input-label">Tax ID</div>
                                       <div>${customer.tax_ids.data[0].value}</div>
                                   </div>
                               `
                             : ""}
-                        <div class="padded list-item">
+                        <div class="vertically-padded">
                             <a href="${await this._getPortalUrl(account, PortalAction.UpdateBillingInfo)}">
-                                <button class="text-centering fill-horizontally">Update</button>
+                                <button class="click hover text-centering fill-horizontally">Update</button>
                             </a>
                         </div>
                     </div>
@@ -1412,24 +1471,27 @@ export class StripeProvisioner extends BasicProvisioner {
             </div>
 
             <div class="vertical layout">
-                <div class="padded uppercase semibold section-title">Payment Methods</div>
-                <div class="box vertical layout stretch">
-                    <div class="small vertical layout">
+                <h2 class="padded uppercase semibold section-title">Payment Methods</h2>
+                <div class="vertical layout stretch">
+                    <div class="vertical layout">
                         ${paymentMethods
                             .map(({ id, card }) => {
                                 return html`
                                     ${card
                                         ? html`
-                                              <div class="double-padded list-item">
+                                              <div class="padded">
                                                   <div class="center-aligning spacing horizontal layout">
                                                       <pl-icon icon="credit"></pl-icon>
-                                                      <div class="stretch">•••• ${card.last4}</div>
-                                                      <div class="subtle">
+                                                      <div class="stretch">
+                                                          ${cardBrands.get(card.brand) || ""}
+                                                          <span class="nowrap">•••• ${card.last4}</span>
+                                                      </div>
+                                                      <div class="small subtle nowrap">
                                                           Expires ${card.exp_month} / ${card.exp_year}
                                                       </div>
                                                   </div>
                                                   ${paymentError && paymentError.payment_method?.id === id
-                                                      ? html`<div class="negative highlighted top-margined">
+                                                      ? html`<div class="small negative highlighted top-margined">
                                                             <pl-icon icon="error" class="inline"></pl-icon>
                                                             ${paymentError.message ||
                                                             "There was a problem with your payment method."}
@@ -1441,16 +1503,18 @@ export class StripeProvisioner extends BasicProvisioner {
                                 `;
                             })
                             .join("")}
-                        <div class="padded list-item stretch">
+                        <div class="vertically-padded stretch">
                             ${paymentMethods.length
                                 ? html`
-                                      <a href="${await this._getPortalUrl(account)}">
-                                          <button class="text-centering fill-horizontally">Update</button>
+                                      <a href="${await this._getPortalUrl(account, PortalAction.ViewPaymentMethods)}">
+                                          <button class="click hover text-centering fill-horizontally">Update</button>
                                       </a>
                                   `
                                 : html`
                                       <a href="${await this._getPortalUrl(account, PortalAction.AddPaymentMethod)}">
-                                          <button class="text-centering fill-horizontally">Add Payment Method</button>
+                                          <button class="click hover text-centering fill-horizontally">
+                                              Add Payment Method
+                                          </button>
                                       </a>
                                   `}
                         </div>
@@ -1466,26 +1530,24 @@ export class StripeProvisioner extends BasicProvisioner {
         latestInvoice: Stripe.Invoice | null
     ): Promise<RichContent> {
         return {
+            styles: stripeStyles,
             type: "html",
             content: html`
                 <div>
-                    <h2 class="padded">Subscription</h2>
+                    <h2 class="padded uppercase semibold section-title">Subscription</h2>
 
-                    <div class="grid" style="--grid-column-width: 15em; align-items: start;">
+                    <div class="vertical spacing layout">
                         ${await this._renderSubscription(account, paymentMethods, latestInvoice)}
                     </div>
                 </div>
 
                 <div>
-                    <h2 class="padded">Billing Info</h2>
+                    <h2 class="padded uppercase semibold section-title">Billing Info</h2>
 
-                    <div class="grid" style="--grid-column-width: 15em; align-items: start;">
+                    <div class="vertical spacing layout">
                         ${await this._renderCustomerInfo(account, paymentMethods, latestInvoice)}
                     </div>
                 </div>
-
-                <h2 class="padded" id="billing-plans">Plans</h2>
-                ${await this._renderPlans([Tier.Free, Tier.Premium, Tier.Family, Tier.Team, Tier.Business], account)}
             `,
         };
     }

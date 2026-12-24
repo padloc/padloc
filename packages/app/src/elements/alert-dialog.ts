@@ -58,7 +58,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
                 --pl-dialog-max-width: 20em;
             }
 
-            .dialog-body .horizontally-margined:has(pl-rich-content[has-plan-picker]) {
+            .dialog-body .horizontally-margined:has(pl-provisioning-content) {
                 margin-inline: 0;
             }
 

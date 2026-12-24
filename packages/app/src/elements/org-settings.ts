@@ -191,44 +191,56 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             return;
         }
 
+        const showBilling =
+            this.app.account && org.isOwner(this.app.account) && this.app.getAccountProvisioning().billingPage;
+
         return html`
             <div class="fullbleed vertical layout background">
                 <header class="padded center-aligning horizontal layout">
                     <pl-button class="transparent back-button" @click=${() => this.go(this.backPath)}>
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
-                    <div class="header-title half-margined stretch horizontal spacing center-aligning layout">
+                    <div
+                        class="header-title settings-title half-margined stretch horizontal spacing center-aligning layout"
+                    >
                         <pl-icon icon="settings"></pl-icon>
                         <div class="ellipsis">${$l("Settings")}</div>
                     </div>
                 </header>
 
-                <pl-scroller class="stretch">
-                    <div class="vertical center-aligning padded layout">
-                        <div class="vertical spacing layout fill-horizontally max-width-30em">
-                            ${this._renderDirectorySettings()}
+                <pl-scroller class="stretch settings-content">
+                    <div class="vertical spacing layout vertically-padded">
+                        ${this._renderDirectorySettings()}
 
-                            <section class="vertically-margined">
-                                <h2 class="padded uppercase semibold section-title">${$l("Security")}</h2>
+                        <section class="vertically-margined">
+                            <h2 class="padded uppercase semibold section-title">${$l("Security")}</h2>
 
-                                <pl-button id="rotateKeysButton" @click=${this._rotateKeys}>
-                                    ${$l("Rotate Cryptographic Keys")}
+                            <pl-button id="rotateKeysButton" @click=${this._rotateKeys}>
+                                ${$l("Rotate Cryptographic Keys")}
+                            </pl-button>
+                        </section>
+
+                        ${showBilling
+                            ? html`
+                                  <section class="vertically-margined">
+                                      <h2 class="padded uppercase semibold section-title">${$l("Billing")}</h2>
+                                      <pl-button @click=${() => this.go("settings/billing")}>
+                                          ${$l("Manage Billing")}
+                                      </pl-button>
+                                  </section>
+                              `
+                            : ""}
+
+                        <section class="vertically-margined">
+                            <h2 class="padded uppercase semibold section-title">${$l("More")}</h2>
+
+                            <div class="vertical spacing layout">
+                                <pl-button @click=${this._changeName}> ${$l("Change Organization Name")} </pl-button>
+                                <pl-button class="negative" @click=${this._deleteOrg}>
+                                    ${$l("Delete Organization")}
                                 </pl-button>
-                            </section>
-
-                            <section class="vertically-margined">
-                                <h2 class="padded uppercase semibold section-title">${$l("More")}</h2>
-
-                                <div class="vertical spacing layout">
-                                    <pl-button @click=${this._changeName}>
-                                        ${$l("Change Organization Name")}
-                                    </pl-button>
-                                    <pl-button class="negative" @click=${this._deleteOrg}>
-                                        ${$l("Delete Organization")}
-                                    </pl-button>
-                                </div>
-                            </section>
-                        </div>
+                            </div>
+                        </section>
                     </div>
                 </pl-scroller>
             </div>
