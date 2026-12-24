@@ -147,7 +147,8 @@ export const stripeStyles = /* css */ `
         text-align: left;
     }
     .plan-picker > p {
-        padding: 0 var(--spacing) var(--spacing);
+        text-align: center;
+        padding: var(--spacing) calc(2 * var(--spacing));
     }
     .plan-list {
         --box-border-width: 0;

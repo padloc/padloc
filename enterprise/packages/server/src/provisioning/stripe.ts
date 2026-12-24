@@ -76,7 +76,7 @@ enum PortalAction {
 }
 
 type BillingInterval = "month" | "year";
-const billingPageVersion = 46;
+const billingPageVersion = 50;
 const cardBrands = new Map([
     ["amex", "American Express"],
     ["cartes_bancaires", "Cartes Bancaires"],
@@ -252,6 +252,9 @@ export class StripeProvisioner extends BasicProvisioner {
         }
 
         provisioning = await super.getProvisioning(opts);
+
+        // Ownership can change between billing syncs, including when a frozen org is deleted.
+        provisioning.account.features.createOrg.hidden = provisioning.account.orgs.length > 0;
 
         // If there's a "premium feature" disabled, try to get an org's features instead
         for (const orgProvisioning of provisioning.orgs) {
@@ -462,8 +465,8 @@ export class StripeProvisioner extends BasicProvisioner {
             content: html`
                 <div class="plan-picker">
                     <p>
-                        <strong>${featureName}</strong> is not available in your current plan. Please upgrade to
-                        continue.
+                        <strong>${featureName}</strong> is not available in your current plan. Please choose a
+                        compatible plan to enable this feature.
                     </p>
                     ${allowUpdate ? "" : html`<p class="small">Only the organization owner can change plans.</p>`}
                     ${await this._renderPlans(tiers, account, allowUpdate, highlightFeature)}
@@ -774,9 +777,6 @@ export class StripeProvisioner extends BasicProvisioner {
                 account.actionUrl = "";
         }
 
-        account.quota = this._getAccountQuota(tier);
-        account.features = await this._getAccountFeatures(tier, account);
-
         if (!account.metaData) {
             account.metaData = {};
         }
@@ -788,6 +788,9 @@ export class StripeProvisioner extends BasicProvisioner {
             account.metaData.firstTrialStarted = Date.now();
         }
 
+        // Both selectors read the current plan from account.metaData.customer.
+        account.quota = this._getAccountQuota(tier);
+        account.features = await this._getAccountFeatures(tier, account);
         account.billingPage = await this._renderBillingPage(account, paymentMethods, latestInvoice);
 
         const existingOrg = orgs.find((o) => o.owner.email === account.email);
@@ -796,8 +799,6 @@ export class StripeProvisioner extends BasicProvisioner {
             const org = await this._getOrgProvisioning(account, customer, existingOrg);
             await this.storage.save(org);
             account.orgs = [org.id];
-            // Org will be auto-created, so hide create org button now
-            account.features.createOrg.hidden = true;
         }
 
         account.metaData.billingPageVersion = billingPageVersion;

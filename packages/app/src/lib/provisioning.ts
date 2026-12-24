@@ -50,7 +50,7 @@ export async function alertMessage(
     }
 
     const choice = await alert(renderProvisioningContent(message), {
-        icon: "info-round",
+        icon: title ? "info-round" : null,
         width: message.styles ? "32rem" : "auto",
         maxWidth: message?.type === "html" ? "100%" : "",
         options: action ? [action.label!, $l("Dismiss")] : [$l("Dismiss")],
@@ -72,7 +72,7 @@ export async function alertDisabledFeature(feature: Feature | OrgFeature, isOwne
     alertMessage(
         message || "",
         feature.actionLabel && feature.actionUrl ? { label: feature.actionLabel, url: feature.actionUrl } : undefined,
-        $l("Feature Unavailable")
+        message?.styles ? undefined : $l("Feature Unavailable")
     );
 }
 
