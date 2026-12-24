@@ -23,8 +23,23 @@ assert.equal(chromium.minimum_chrome_version, "127");
 assert.ok(chromium.commands._execute_action.suggested_key.windows);
 assert.equal(chromium.browser_specific_settings, undefined);
 assert.ok(!chromium.permissions.includes("nativeMessaging"));
+assert.deepEqual(chromium.content_scripts, [
+    {
+        matches: ["https://*/*", "http://localhost/*"],
+        js: ["passkey-bridge.js"],
+        run_at: "document_start",
+    },
+    {
+        matches: ["https://*/*", "http://localhost/*"],
+        js: ["passkey-page.js"],
+        run_at: "document_start",
+        world: "MAIN",
+    },
+]);
+assert.deepEqual(safari.content_scripts, chromium.content_scripts);
 const firefox = build("firefox");
 assert.ok(!firefox.permissions.includes("nativeMessaging"));
+assert.deepEqual(firefox.content_scripts, chromium.content_scripts);
 assert.deepEqual(firefox.background, { scripts: ["background.js"], persistent: false });
 assert.equal(firefox.browser_specific_settings.gecko.id, "test@example.com");
 assert.equal(firefox.browser_specific_settings.safari, undefined);
@@ -50,4 +65,11 @@ assert.equal(
     "moz-extension://lkhibglpipabmpokebebeanofnkocccdlaadgbkdjgbhhkjmlebappgbpcaabfkn"
 );
 assert.throws(() => firefoxWebAuthnOrigin(""), /add-on ID/);
+assert.ok(chromium.permissions.includes("offscreen"));
+assert.ok(!firefox.permissions.includes("offscreen"));
+assert.ok(!safari.permissions.includes("offscreen"));
+assert.deepEqual(safari.action.icon_variants, [
+    { 128: "icon-dark.png", color_schemes: ["dark"] },
+    { 128: "icon.png", color_schemes: ["light"] },
+]);
 console.log("Chromium, Firefox and Safari manifest checks passed.");

@@ -28,6 +28,7 @@
         "ua-parser-js": "0.7.28"
     },
     "devDependencies": {
+        "@levischuck/tiny-cbor": "0.2.11",
         "clean-webpack-plugin": "3.0.0",
         "css-loader": "5.2.6",
         "file-loader": "6.2.0",
@@ -45,11 +46,12 @@
         "mocha": "12.0.3",
         "@types/mocha": "8.2.2",
         "@types/ua-parser-js": "0.7.36",
+        "json5": "2.2.3",
         "jsdom": "19.0.0"
     },
     "scripts": {
         "build": "webpack",
-        "test": "node test/manifest.js && TS_NODE_PROJECT=test/tsconfig.json mocha --no-experimental-strip-types -r ts-node/register test/unlock-state.ts test/fetch.ts test/route.ts test/biometric.ts test/biometric-handoff.ts test/safari-biometric.ts",
+        "test": "node test/manifest.js && TS_NODE_PROJECT=test/tsconfig.json mocha --no-experimental-strip-types -r ts-node/register test/unlock-state.ts test/fetch.ts test/route.ts test/biometric.ts test/biometric-handoff.ts test/safari-biometric.ts test/passkeys.ts",
         "test:worker": "TS_NODE_PROJECT=test/tsconfig.json mocha --no-experimental-strip-types -r ts-node/register test/worker.ts",
         "build:safari": "PL_EXTENSION_BROWSER=safari webpack",
         "safari:project": "node scripts/safari-project.js"

@@ -300,6 +300,10 @@
     ""
   ],
   [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    ""
+  ],
+  [
     "Export {0} Items",
     ""
   ],
@@ -361,6 +365,10 @@
   ],
   [
     "Enter Field Name",
+    ""
+  ],
+  [
+    "Remove Field",
     ""
   ],
   [
@@ -748,6 +756,30 @@
     ""
   ],
   [
+    "Passkey",
+    ""
+  ],
+  [
+    "Passkeys",
+    ""
+  ],
+  [
+    "Created",
+    ""
+  ],
+  [
+    "Last used",
+    ""
+  ],
+  [
+    "Never",
+    ""
+  ],
+  [
+    "Remove passkey",
+    ""
+  ],
+  [
     "Attachments",
     ""
   ],
@@ -804,7 +836,11 @@
     ""
   ],
   [
-    "Remove Field",
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    ""
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
     ""
   ],
   [
@@ -865,6 +901,10 @@
   ],
   [
     "You don't have any attachments yet.",
+    ""
+  ],
+  [
+    "You don't have any passkeys yet.",
     ""
   ],
   [
@@ -1416,10 +1456,6 @@
     ""
   ],
   [
-    "Never",
-    ""
-  ],
-  [
     "{0} Items",
     ""
   ],
@@ -1757,6 +1793,10 @@
   ],
   [
     "Enter note",
+    ""
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
     ""
   ],
   [
@@ -2580,7 +2620,63 @@
     ""
   ],
   [
-    "Created",
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    ""
+  ],
+  [
+    "Create New Item",
+    ""
+  ],
+  [
+    "Saved passkey to {0}.",
+    ""
+  ],
+  [
+    "Passkey Saved",
+    ""
+  ],
+  [
+    "Open Item",
+    ""
+  ],
+  [
+    "Save Passkey",
+    ""
+  ],
+  [
+    "Sign In",
+    ""
+  ],
+  [
+    "Save passkey in Padloc?",
+    ""
+  ],
+  [
+    "Use passkey to sign in?",
+    ""
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    ""
+  ],
+  [
+    "Save to",
+    ""
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    ""
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    ""
+  ],
+  [
+    "Working…",
+    ""
+  ],
+  [
+    "Use Another Provider",
     ""
   ],
   [
@@ -2717,6 +2813,10 @@
   ],
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",
+    ""
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
     ""
   ],
   [

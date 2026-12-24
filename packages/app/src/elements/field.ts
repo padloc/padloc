@@ -1,3 +1,4 @@
+import { rowActions, rowActionStyles } from "./row-actions";
 import { Field, FieldType, FIELD_DEFS, AuditResult, AuditType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { mixins, shared } from "../styles";
@@ -22,6 +23,20 @@ import { RichInput } from "./rich-input";
 import { singleton } from "../lib/singleton";
 import { NoteDialog } from "./note-dialog";
 
+export const fieldHeaderStyles = css`
+    .field-header {
+        --input-padding: 0.3em;
+        margin: 0.2em 0;
+        color: var(--item-view-field-name-color, var(--color-highlight));
+        ${mixins.fontWeightWithIcon(css`var(--item-view-field-name-weight, 400)`)}
+    }
+
+    .field-header .name-input {
+        text-transform: uppercase;
+        background: transparent;
+    }
+`;
+
 @customElement("pl-field")
 export class FieldElement extends LitElement {
     @property({ type: Boolean })
@@ -30,11 +45,8 @@ export class FieldElement extends LitElement {
     @property({ attribute: false })
     field: Field;
 
-    @property({ type: Boolean })
-    canMoveUp: boolean;
-
-    @property({ type: Boolean })
-    canMoveDown: boolean;
+    @property({ attribute: false })
+    moveRow?: (to: number) => void;
 
     @property({ attribute: false })
     auditResults: AuditResult[] = [];
@@ -213,6 +225,8 @@ export class FieldElement extends LitElement {
 
     static styles = [
         shared,
+        fieldHeaderStyles,
+        rowActionStyles,
         css`
             :host {
                 display: block;
@@ -222,18 +236,6 @@ export class FieldElement extends LitElement {
 
             :host(.dragging) {
                 opacity: 0.999;
-            }
-
-            .field-header {
-                --input-padding: 0.3em;
-                margin: 0.2em 0;
-                color: var(--item-view-field-name-color, var(--color-highlight));
-                ${mixins.fontWeightWithIcon(css`var(--item-view-field-name-weight, 400)`)}
-            }
-
-            .name-input {
-                text-transform: uppercase;
-                background: transparent;
             }
 
             .value-input,
@@ -260,11 +262,6 @@ export class FieldElement extends LitElement {
 
             .value-display.small {
                 margin-left: 1.8em;
-            }
-
-            .move-button {
-                display: flex;
-                --button-padding: 0 0.5em;
             }
 
             :host([draggable]),
@@ -522,29 +519,9 @@ export class FieldElement extends LitElement {
                     </div>
                 </div>
 
-                <div class="left-margined horizontal centering layout" ?hidden=${!this.editing}>
-                    <pl-button class="transparent skinny" @click=${() => this.dispatchEvent(new CustomEvent("remove"))}>
-                        <pl-icon icon="delete"></pl-icon>
-                    </pl-button>
-
-                    <div class="vertical centering layout">
-                        <pl-button
-                            class="transparent move-button"
-                            @click=${() => this.dispatchEvent(new CustomEvent("moveup"))}
-                            ?disabled=${!this.canMoveUp}
-                        >
-                            <pl-icon icon="dropup"></pl-icon>
-                        </pl-button>
-
-                        <pl-button
-                            class="transparent move-button"
-                            @click=${() => this.dispatchEvent(new CustomEvent("movedown"))}
-                            ?disabled=${!this.canMoveDown}
-                        >
-                            <pl-icon icon="dropdown"></pl-icon>
-                        </pl-button>
-                    </div>
-                </div>
+                ${this.editing
+                    ? rowActions($l("Remove Field"), () => this.dispatchEvent(new CustomEvent("remove")), this.moveRow)
+                    : ""}
             </div>
 
             <pl-drawer class="drawer" collapsed>

@@ -11,6 +11,7 @@
         "tsconfig.json"
     ],
     "dependencies": {
+        "@levischuck/tiny-cbor": "0.2.11",
         "@padloc/locale": "4.4.0",
         "typescript": "5.6.3"
     },

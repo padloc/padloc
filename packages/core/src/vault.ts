@@ -41,6 +41,9 @@ export class Vault extends SharedContainer implements Storable {
      */
     revision: string = "";
 
+    /** Once enabled, the server only accepts writes from clients that preserve passkeys. */
+    requiresPasskeySupport = false;
+
     /**
      * A collection [[VaultItem]]s representing the senstive data store in this vault
      *
@@ -86,6 +89,7 @@ export class Vault extends SharedContainer implements Storable {
      * Commit changes to `items` by reencrypting the data.
      */
     async commit() {
+        this.requiresPasskeySupport ||= [...this.items].some((item) => item.passkeys.length > 0);
         await this.setData(this.items.toBytes());
     }
 
@@ -96,6 +100,7 @@ export class Vault extends SharedContainer implements Storable {
         this.items.merge(vault.items);
         this.name = vault.name;
         this.revision = vault.revision;
+        this.requiresPasskeySupport ||= vault.requiresPasskeySupport;
         this.org = vault.org;
         this.accessors = vault.accessors;
         this._key = vault._key;

@@ -1,4 +1,5 @@
 import { Serializable } from "./encoding";
+import { Passkey, orderPasskeys } from "./passkey";
 import { AuditResult, VaultItem } from "./item";
 
 /**
@@ -29,6 +30,10 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
     private _items: Map<string, VaultItem>;
     private _changes = new Map<string, Date>();
 
+    // IDs at the first local edit distinguish additions from concurrent deletions.
+    private _passkeyBase = new Map<string, string[]>();
+    private _passkeyOnly = new Set<string>();
+
     constructor(items: VaultItem[] = []) {
         super();
         this._items = new Map(items.map((item) => [item.id, item] as [string, VaultItem]));
@@ -45,10 +50,41 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
      */
     update(...items: VaultItem[]) {
         for (const item of items) {
+            const previous = this.get(item.id);
+            if (previous && !this._changes.has(item.id)) this._rememberPasskeys(previous);
+            this._passkeyOnly.delete(item.id);
             item.updated = new Date();
             this._items.set(item.id, item);
             this._changes.set(item.id, item.updated);
         }
+    }
+
+    private _rememberPasskeys(item: VaultItem) {
+        this._passkeyBase.set(
+            item.id,
+            item.passkeys.map((p) => p.credentialId)
+        );
+    }
+
+    /** Unrelated local edits do not change the backup state of a previously synced credential. */
+    isPasskeySynced(id: string, credentialId: string) {
+        return (
+            !!this.get(id)?.passkeys.some((key) => key.credentialId === credentialId) &&
+            (!this._changes.has(id) || !!this._passkeyBase.get(id)?.includes(credentialId))
+        );
+    }
+
+    /** Attach a credential without modifying the existing fields, history or expiration. */
+    addPasskey(id: string, passkey: Passkey) {
+        const item = this.get(id);
+        if (!item || item.passkeys.some((p) => p.credentialId === passkey.credentialId)) return false;
+        if (!this._changes.has(id)) {
+            this._rememberPasskeys(item);
+            this._passkeyOnly.add(id);
+        }
+        item.passkeys = [passkey, ...item.passkeys];
+        this._changes.set(id, new Date());
+        return true;
     }
 
     /** Cache derived audit metadata only while the audited item is still current. */
@@ -66,6 +102,8 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
      */
     remove(...items: VaultItem[]) {
         for (const item of items) {
+            this._passkeyOnly.delete(item.id);
+            this._passkeyBase.delete(item.id);
             this._items.delete(item.id);
             this._changes.set(item.id, new Date());
         }
@@ -75,26 +113,66 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
      * Merges in changes from another [[VaultItemCollection]] instance.
      */
     merge(coll: VaultItemCollection) {
-        // Delete any items from this collection that don't
-        // exist in the other collection and haven't been changed recently
         for (const item of this) {
-            if (!this._changes.has(item.id) && !coll.get(item.id)) {
+            if (!coll.get(item.id) && (!this._changes.has(item.id) || this._passkeyOnly.has(item.id))) {
                 this._items.delete(item.id);
+                this._clearChange(item.id);
             }
         }
 
-        // Get changes items from other collection (but only if they haven't recently changed locally)
-        for (const item of coll) {
-            if (!this._changes.has(item.id)) {
-                this._items.set(item.id, item);
+        for (const remote of coll) {
+            const id = remote.id;
+            if (!this._changes.has(id)) {
+                this._items.set(id, remote);
+                continue;
             }
+            const local = this.get(id);
+            if (!local) continue;
+
+            // Preserve independent field edits and never restore a deleted credential.
+            const base = this._passkeyBase.get(id);
+            if (!base) continue;
+            const pending = new Map(local.passkeys.map((p) => [p.credentialId, p]));
+            const original = new Set(base);
+            const merged: Passkey[] = [];
+            let changed = false;
+            for (const key of remote.passkeys) {
+                if (!pending.has(key.credentialId) && original.has(key.credentialId)) {
+                    changed = true;
+                    continue;
+                }
+                pending.delete(key.credentialId);
+                merged.push(key);
+            }
+            // Keep pending additions in their local order, ahead of the remote list.
+            const additions = [...pending.values()].filter((key) => !original.has(key.credentialId));
+            if (additions.length) {
+                merged.unshift(...additions);
+                changed = true;
+            }
+            const target = this._passkeyOnly.has(id) ? remote : local;
+            this._rememberPasskeys(remote);
+            // Only override the remote order if we moved surviving credentials locally.
+            const order = local.passkeys.map((key) => key.credentialId);
+            const surviving = new Set(order);
+            const before = base.filter((id) => surviving.has(id));
+            const reordered = order.filter((id) => original.has(id)).some((id, i) => id !== before[i]);
+            target.passkeys = reordered ? orderPasskeys(merged, order) : merged;
+            this._items.set(id, target);
+            if (!changed && this._passkeyOnly.has(id)) this._clearChange(id);
         }
+    }
+
+    private _clearChange(id: string) {
+        this._changes.delete(id);
+        this._passkeyOnly.delete(id);
+        this._passkeyBase.delete(id);
     }
 
     clearChanges(before?: Date) {
         for (const [id, changed] of this._changes.entries()) {
             if (!before || changed <= before) {
-                this._changes.delete(id);
+                this._clearChange(id);
             }
         }
     }
@@ -109,7 +187,7 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
         for (const [id, changed] of snapshot) {
             // A newer edit replaces the Date object even when the clock has not advanced.
             if (this._changes.get(id) === changed) {
-                this._changes.delete(id);
+                this._clearChange(id);
             }
         }
     }
@@ -118,13 +196,21 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
         return {
             items: Array.from(this).map((item) => item.toRaw(version)),
             changes: [...this._changes],
+            ...(this._passkeyBase.size ? { passkeyBase: [...this._passkeyBase] } : {}),
+            ...(this._passkeyOnly.size ? { passkeyOnly: [...this._passkeyOnly] } : {}),
         };
     }
 
-    protected _fromRaw({ items, changes }: any) {
+    protected _fromRaw({ items, changes, passkeyOnly, passkeyBase }: any) {
+        this._passkeyOnly = new Set(passkeyOnly);
+        this._passkeyBase = new Map(passkeyBase);
         this._items = new Map(
             items.map((item: any) => [item.id, new VaultItem().fromRaw(item)] as [string, VaultItem])
         );
+        for (const id of this._passkeyOnly) {
+            const item = this.get(id);
+            if (item && !this._passkeyBase.has(id)) this._rememberPasskeys(item);
+        }
         this._changes = new Map<string, Date>(
             changes && changes.map(([id, date]: [string, string]) => [id, new Date(date)])
         );

@@ -22,6 +22,51 @@ Load `packages/extension/dist` as an unpacked extension in
 `chrome://extensions`. Retain the extension's signing key and ID when
 distributing updates.
 
+### Website passkey prototype
+
+Build against a local or test Padloc server from the same checkout. Website
+passkeys are available on HTTPS sites and HTTP localhost in
+[Chromium](#chromium), [Firefox 149+](#firefox), and
+[Safari 18+ on macOS](#safari-on-macos). Follow the build instructions for your
+browser, grant the extension access to the site you want to test, and reload any
+open tabs for that site.
+
+Sign in to a test account and unlock the vault. On a supported website, start
+registration of a discoverable passkey using ES256 and no attestation. Under
+**Save to**, Padloc lists writable items with a matching username and website
+hostname, putting personal matches first. Check the destination before saving.
+Choose **Create New Item** to enter a name and select a writable vault, then
+choose **Save Passkey**. For a sign-in test, unlock the same account in another
+browser or profile and start an explicit passkey sign-in on the site. Approve
+each request in the popup. Padloc uses the active vault unlock for required and
+preferred user verification. If the vault locks or the unlock session changes
+before the request completes, Padloc cancels the request. Dismiss the popup to
+cancel, or choose **Use Another Provider** to use the browser's own provider.
+
+If the vault is locked, the toolbar popup shows Padloc's usual unlock screen.
+After unlocking, the popup shows matching passkeys and continues the current
+request. Credential details stay encrypted until the vault is unlocked.
+
+The extension validates the browser origin and constructs WebAuthn client data.
+Core signs the supplied client data hash and manages vault access. Registration
+completes only after encrypted vault sync confirms the credential.
+
+Anyone with read access to a shared vault can sign in with its passkeys.
+Registration requires write access. Item and passkey usage timestamps sync
+privately through each member's encrypted account, including for read-only
+members. Using a passkey leaves the vault and item history unchanged.
+
+An item can hold multiple passkeys. Edit the item to remove a single passkey,
+then save. Removing a passkey from Padloc does not revoke it on the website. Use
+an encrypted Padloc export to back it up. Use another provider for conditional
+autofill, cross-origin frames, parent domain RP IDs, or unsupported WebAuthn
+options.
+
+Padloc offers registration when the server advertises `passkeys` in
+`AuthInfo.serverCapabilities`. Otherwise the browser handles registration. Once
+a vault stores a passkey, the server rejects writes from older clients and
+Padloc checks cached server capabilities before uploading changes to that vault.
+
 ### Firefox
 
 Firefox 128 or newer; biometric unlock requires Firefox 150 or newer and a
@@ -37,11 +82,15 @@ npm run web-extension:build
 
 Load `packages/extension/dist-firefox/manifest.json` through `about:debugging`.
 Use the published add-on ID for updates. Grant host access to the API server and
-WebAuthn RP domain.
+WebAuthn RP domain. For website passkeys, also grant access to the website and
+reload any already open tabs. Firefox 149 or newer is required for Padloc to
+open the approval popup automatically. Earlier versions use Firefox’s own
+provider.
 
 ### Safari on macOS
 
-Safari 16.4 or newer and the full Xcode installation are required. Select Xcode
+Safari 16.4 or newer and the full Xcode installation are required. Website
+passkeys require Safari 18 or newer for main-world content scripts. Select Xcode
 as the active developer directory or set `DEVELOPER_DIR` to its
 `Contents/Developer` directory.
 

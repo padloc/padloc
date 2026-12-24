@@ -47,90 +47,54 @@ const project = readdirSync(projectRoot).find((name) => name.endsWith(".xcodepro
 if (!project) {
     throw new Error("Safari converter did not generate an Xcode project.");
 }
-const projectFile = resolve(projectRoot, project, "project.pbxproj");
-const parsed = spawnSync("plutil", ["-convert", "json", "-o", "-", projectFile], { encoding: "utf8" });
-if (parsed.status !== 0) {
-    throw new Error(parsed.stderr || "Could not read generated Xcode project.");
-}
-const converted = spawnSync("plutil", ["-convert", "xml1", projectFile], { stdio: "inherit" });
-if (converted.status !== 0) throw new Error("Could not convert generated Xcode project.");
-const { objects } = JSON.parse(parsed.stdout);
 const bundleId = process.env.PL_SAFARI_BUNDLE_IDENTIFIER || "app.padloc.safari";
-// Preserve higher minimums selected by newer Xcode converters.
-const macOSDeploymentTarget = Math.max(
-    11,
-    ...Object.values(objects).map((object) => parseFloat(object.buildSettings?.MACOSX_DEPLOYMENT_TARGET) || 0)
-).toFixed(1);
-for (const target of Object.values(objects)) {
-    const suffix =
-        target.productType === "com.apple.product-type.application"
-            ? ""
-            : target.productType === "com.apple.product-type.app-extension"
-            ? ".Extension"
-            : null;
-    if (suffix === null) continue;
-    if (suffix === ".Extension") {
-        copyFileSync(
-            resolve(__dirname, "../native/safari/Biometric.entitlements"),
-            resolve(projectRoot, "Biometric.entitlements")
-        );
+const team = process.env.PL_APPLE_DEVELOPMENT_TEAM;
+
+function configureTarget(settings, isExtension, deploymentTarget) {
+    settings.PRODUCT_BUNDLE_IDENTIFIER = bundleId + (isExtension ? ".Extension" : "");
+    settings.MACOSX_DEPLOYMENT_TARGET = deploymentTarget;
+    if (isExtension) settings.CODE_SIGN_ENTITLEMENTS = "Biometric.entitlements";
+    if (team) settings.DEVELOPMENT_TEAM = team;
+}
+
+copyFileSync(
+    resolve(__dirname, "../native/safari/Biometric.entitlements"),
+    resolve(projectRoot, "Biometric.entitlements")
+);
+const modern = resolve(projectRoot, project, "project.xcproj");
+if (existsSync(modern)) {
+    // Newer converters produce JSON with trailing commas and inline target settings.
+    const data = require("json5").parse(readFileSync(modern, "utf8"));
+    for (const target of data.targets) {
+        const type = target["product-type"];
+        if (type !== "application" && type !== "app-extension") continue;
+        const settings = target["build-settings"];
+        const minimum = settings.MACOSX_DEPLOYMENT_TARGET || data["build-settings"].MACOSX_DEPLOYMENT_TARGET;
+        configureTarget(settings, type === "app-extension", Math.max(11, parseFloat(minimum) || 0).toFixed(1));
     }
-    for (const configId of objects[target.buildConfigurationList].buildConfigurations) {
-        // Converter defaults vary across Xcode versions. Safari Web Extensions
-        // and the native biometric bridge require a modern macOS target.
-        const deploymentTarget = spawnSync(
-            "plutil",
-            [
-                "-replace",
-                `objects.${configId}.buildSettings.MACOSX_DEPLOYMENT_TARGET`,
-                "-string",
-                macOSDeploymentTarget,
-                projectFile,
-            ],
-            { stdio: "inherit" }
-        );
-        if (deploymentTarget.status !== 0) throw new Error("Could not set Safari deployment target.");
-        const updated = spawnSync(
-            "plutil",
-            [
-                "-replace",
-                `objects.${configId}.buildSettings.PRODUCT_BUNDLE_IDENTIFIER`,
-                "-string",
-                bundleId + suffix,
-                projectFile,
-            ],
-            { stdio: "inherit" }
-        );
-        if (updated.status !== 0) throw new Error("Could not set generated bundle identifier.");
-        if (suffix === ".Extension") {
-            const entitlements = spawnSync(
-                "plutil",
-                [
-                    "-replace",
-                    `objects.${configId}.buildSettings.CODE_SIGN_ENTITLEMENTS`,
-                    "-string",
-                    "Biometric.entitlements",
-                    projectFile,
-                ],
-                { stdio: "inherit" }
-            );
-            if (entitlements.status !== 0) throw new Error("Could not configure biometric Keychain entitlements.");
-        }
-        if (process.env.PL_APPLE_DEVELOPMENT_TEAM) {
-            const signed = spawnSync(
-                "plutil",
-                [
-                    "-replace",
-                    `objects.${configId}.buildSettings.DEVELOPMENT_TEAM`,
-                    "-string",
-                    process.env.PL_APPLE_DEVELOPMENT_TEAM,
-                    projectFile,
-                ],
-                { stdio: "inherit" }
-            );
-            if (signed.status !== 0) throw new Error("Could not set development team.");
+    writeFileSync(modern, JSON.stringify(data, null, 2) + "\n");
+} else {
+    const projectFile = resolve(projectRoot, project, "project.pbxproj");
+    const parsed = spawnSync("plutil", ["-convert", "json", "-o", "-", projectFile], { encoding: "utf8" });
+    if (parsed.status !== 0) throw new Error(parsed.stderr || "Could not read generated Xcode project.");
+    const data = JSON.parse(parsed.stdout);
+    const { objects } = data;
+    const minimum = Math.max(
+        11,
+        ...Object.values(objects).map((o) => parseFloat(o.buildSettings?.MACOSX_DEPLOYMENT_TARGET) || 0)
+    ).toFixed(1);
+    for (const target of Object.values(objects)) {
+        const type = target.productType;
+        if (type !== "com.apple.product-type.application" && type !== "com.apple.product-type.app-extension") continue;
+        for (const configId of objects[target.buildConfigurationList].buildConfigurations) {
+            configureTarget(objects[configId].buildSettings, type === "com.apple.product-type.app-extension", minimum);
         }
     }
+    const converted = spawnSync("plutil", ["-convert", "xml1", "-o", projectFile, "-"], {
+        input: JSON.stringify(data),
+        encoding: "utf8",
+    });
+    if (converted.status !== 0) throw new Error(converted.stderr || "Could not convert generated Xcode project.");
 }
 
 // Keep native code tracked outside the converter's generated output.

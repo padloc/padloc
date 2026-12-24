@@ -4,6 +4,10 @@ import { mixins } from "../styles";
 
 @customElement("pl-scroller")
 export class Scroller extends LitElement {
+    scrollImmediately(top: number) {
+        this._content.scrollBy({ top, behavior: "instant" });
+    }
+
     get scrollTop() {
         return (this._content && this._content.scrollTop) || 0;
     }

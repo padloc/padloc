@@ -1,6 +1,7 @@
+import { orderPasskeys } from "./passkey";
 import { loadLanguage, translate as $l } from "@padloc/locale/src/translate";
 import { Storable } from "./storage";
-import { Serializable, Serialize, AsDate, AsSerializable, bytesToBase64, stringToBytes, equalBytes } from "./encoding";
+import { Serializable, AsDate, AsSerializable, bytesToBase64, stringToBytes, equalBytes } from "./encoding";
 import { Invite, InvitePurpose } from "./invite";
 import { Vault, VaultID } from "./vault";
 import { Org, OrgID, OrgMember, OrgRole, Group, UnlockedOrg, OrgInfo, ActiveOrgMember, OrgMemberStatus } from "./org";
@@ -15,7 +16,7 @@ import {
     ITEM_HISTORY_ENTRIES_LIMIT,
     TagInfo,
 } from "./item";
-import { Account, AccountID, UnlockedAccount } from "./account";
+import { Account, AccountChanges, AccountID, UnlockedAccount, AsUsageDates } from "./account";
 import { Auth, AuthPurpose, AuthType } from "./auth";
 import { Session, SessionID } from "./session";
 import {
@@ -255,15 +256,27 @@ export class AppState extends Storable {
     @AsSerializable(Index)
     index: Index = new Index();
 
-    /** IDs of most recently used items. The most recently used item is last */
-    @Serialize({
-        arrayDeserializeIndividually: false,
-        fromRaw: (raw: [string, string][]) => new Map<string, Date>(raw.map(([id, date]) => [id, new Date(date)])),
-        toRaw: (val: any) => [...val],
-    })
+    /** Legacy device-local usage, consumed on first unlock. */
+    @AsUsageDates()
     lastUsed = new Map<string, Date>();
 
+    /** The current account contains local changes waiting for sync. */
+    accountChangesPending = false;
+
+    /** Encrypted snapshot set aside during a locked refresh until we can merge it. */
+    @AsSerializable(Account)
+    pendingAccount: Account | null = null;
+
     _errors: Err[] = [];
+
+    protected _fromRaw(raw: any) {
+        // Preserve unsynced edits from builds that only tracked usage changes.
+        super._fromRaw({
+            ...raw,
+            accountChangesPending: raw.accountChangesPending ?? raw.usagePending ?? false,
+            pendingAccount: raw.pendingAccount ?? raw.pendingUsageAccount ?? null,
+        });
+    }
 
     /** Whether the app is in "locked" state */
     get locked() {
@@ -427,6 +440,7 @@ export class App {
         const count = {
             favorites: 0,
             attachments: 0,
+            passkeys: 0,
             recent: 0,
             total: 0,
             currentHost: this.state.context.browser?.url
@@ -445,7 +459,13 @@ export class App {
                 if (item.attachments.length) {
                     count.attachments++;
                 }
-                if (this.state.lastUsed.has(item.id) && this.state.lastUsed.get(item.id)! > recentThreshold) {
+                if (item.passkeys.length) {
+                    count.passkeys++;
+                }
+                if (
+                    this.account?.itemLastUsed.has(item.id) &&
+                    this.account.itemLastUsed.get(item.id)! > recentThreshold
+                ) {
                     count.recent++;
                 }
                 if (item.auditResults?.length) {
@@ -665,7 +685,7 @@ export class App {
         this._updateSyncingState();
         try {
             await this.fetchAuthInfo();
-            await this.fetchAccount();
+            await this.syncAccount();
             await this.fetchOrgs();
             await this.autoHandleInvites();
             await this.syncVaults();
@@ -871,6 +891,9 @@ export class App {
             account: null,
             session: null,
             authInfo: null,
+            accountChangesPending: false,
+            pendingAccount: null,
+            lastUsed: new Map(),
             vaults: [],
             orgs: [],
             index: new Index(),
@@ -916,11 +939,8 @@ export class App {
 
         const account = await this.api.changeEmail(new ChangeEmailParams({ authToken: token, email }));
 
-        account.copySecrets(this.account);
-
-        // Update and save state
-        this.setState({ account });
-        await this.save();
+        await account.unlockWithMasterKey(this.account.masterKey!);
+        await this._mergeAccount(account);
 
         await this.fetchOrgs();
     }
@@ -930,16 +950,87 @@ export class App {
      */
     async fetchAccount() {
         const account = await this.api.getAccount();
+        const key = !this.state.locked && this.account?.masterKey;
+        if (key) await account.unlockWithMasterKey(key);
+        return this._mergeAccount(account);
+    }
 
-        // Copy over secret properties so we don't have to
-        // unlock the account object again.
-        if (this.account) {
-            account.copySecrets(this.account);
+    async syncAccount() {
+        if (await this.fetchAccount()) {
+            await this.updateAccount((account) => account.commitSecrets());
         }
+    }
 
-        // Update and save state
-        this.setState({ account });
+    /**
+     * Replace the current account with the server's copy without losing local
+     * changes. Merge them while unlocked, or keep the encrypted local
+     * snapshot until the next unlock. Return true if the merged changes need uploading.
+     */
+    private async _mergeAccount(account: Account) {
+        const current = this.account;
+        if (!current || current.id !== account.id || current.locked !== account.locked) return false;
+        if (current.locked && this.state.accountChangesPending) {
+            // Refresh the login data even when the master password changed elsewhere.
+            // Only the current account may unlock the app.
+            this.state.pendingAccount = current;
+        }
+        let dirty = false;
+        // More local edits may arrive while encryption is in progress.
+        while (!account.locked && account.mergeChanges(current)) {
+            dirty = true;
+            await account.commitSecrets();
+        }
+        if (this.account !== current || current.locked !== account.locked) return false;
+        this.setState({ account, accountChangesPending: dirty });
         await this.save();
+        return dirty;
+    }
+
+    /**
+     * After unlock, recover edits from the encrypted snapshot saved during a
+     * locked refresh and import legacy item usage once. Queue any changes for sync.
+     */
+    private async _restorePendingAccountChanges() {
+        const account = this.account!;
+        const pending = this.state.pendingAccount;
+        if (!pending && !this.state.lastUsed.size) return;
+        let changed = account.mergeChanges({ itemLastUsed: this.state.lastUsed });
+        if (pending && pending.id === account.id) {
+            try {
+                await pending.unlockWithMasterKey(account.masterKey!);
+                changed = account.mergeChanges(pending) || changed;
+            } catch (error) {
+                // A password change can leave local changes encrypted with the old key.
+                if (error.code !== ErrorCode.DECRYPTION_FAILED) throw error;
+            } finally {
+                pending.lock();
+            }
+        }
+        if (changed) {
+            await account.commitSecrets();
+            this.state.accountChangesPending = true;
+        }
+        this.state.pendingAccount = null;
+        this.state.lastUsed.clear();
+        await this.save();
+    }
+
+    /** Persist local edits without a network request. Locking waits for encryption and storage. */
+    private async _saveAccountChanges(changes: AccountChanges) {
+        const account = this.account;
+        if (!account || account.locked || this._locking || !account.mergeChanges(changes)) return;
+        this.state.accountChangesPending = true;
+        this.publish();
+        const operation = (async () => {
+            await account.commitSecrets();
+            await this.save();
+        })();
+        this._syncOperations.add(operation);
+        try {
+            await operation;
+        } finally {
+            this._syncOperations.delete(operation);
+        }
     }
 
     /**
@@ -957,7 +1048,7 @@ export class App {
      * Updates the users [[Account]] information
      * @param transform A function applying the changes to the account
      */
-    async updateAccount(transform: (account: Account) => Promise<any>) {
+    async updateAccount(transform: (account: Account) => Promise<any>): Promise<void> {
         if (!this.account) {
             throw "User needs to be logged in in order to update their account!";
         }
@@ -978,7 +1069,7 @@ export class App {
             // get the current version and then retry
             if (e.code === ErrorCode.OUTDATED_REVISION) {
                 await this.fetchAccount();
-                await this.updateAccount(transform);
+                return this.updateAccount(transform);
             } else {
                 throw e;
             }
@@ -988,9 +1079,7 @@ export class App {
             await account.unlockWithMasterKey(masterKey);
         }
 
-        // Update and save state
-        this.setState({ account });
-        await this.save();
+        await this._mergeAccount(account);
     }
 
     /**
@@ -1570,6 +1659,12 @@ export class App {
 
         // Push updated vault object to [[Server]]
         try {
+            if (vault.requiresPasskeySupport && !this.authInfo?.supportsPasskeys) {
+                throw new Err(
+                    ErrorCode.UNSUPPORTED_VERSION,
+                    $l("Update your Padloc server to sync vaults containing passkeys.")
+                );
+            }
             vault = await this.api.updateVault(vault);
             await vault.unlock(account as UnlockedAccount);
 
@@ -1656,6 +1751,9 @@ export class App {
     /** Adds a number of `items` to the given `vault` */
     async addItems(items: VaultItem[], { id }: { id: VaultID }) {
         const vault = this.getVault(id)!;
+        if (!this.isEditable(vault)) {
+            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
+        }
         vault.items.update(...items);
 
         await this.saveVault(vault);
@@ -1696,15 +1794,22 @@ export class App {
             attachments?: AttachmentInfo[];
             auditResults?: AuditResult[];
             lastAudited?: Date;
+            passkeyOrder?: readonly string[];
+            removePasskeys?: ReadonlySet<string>;
             expiresAfter?: number;
         },
         save = true,
         sync = true
     ) {
         const { vault } = this.getItem(item.id)!;
+        const { removePasskeys, passkeyOrder, ...changes } = upd;
         const newItem = new VaultItem({
             ...item,
-            ...upd,
+            ...changes,
+            passkeys: orderPasskeys(
+                removePasskeys ? item.passkeys.filter((key) => !removePasskeys.has(key.credentialId)) : item.passkeys,
+                passkeyOrder
+            ),
             updatedBy: this.account!.id,
         });
 
@@ -1729,9 +1834,12 @@ export class App {
         await this.updateAccount((acc) => acc.toggleFavorite(id, favorite));
     }
 
-    async updateLastUsed(item: VaultItem) {
-        this.state.lastUsed.set(item.id, new Date());
-        this.publish();
+    async updateLastUsed(item: VaultItem, credentialId?: string, used = new Date()) {
+        if (credentialId && !item.passkeys.some((key) => key.credentialId === credentialId)) return;
+        await this._saveAccountChanges({
+            itemLastUsed: new Map([[item.id, used]]),
+            passkeyLastUsed: credentialId ? new Map([[credentialId, used]]) : undefined,
+        });
     }
 
     /** Delete a number of `items` */
@@ -2389,6 +2497,7 @@ export class App {
             })
         );
 
+        await this._restorePendingAccountChanges();
         // Notify state change
         this.publish();
 
