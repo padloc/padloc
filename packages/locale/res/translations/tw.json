@@ -1596,6 +1596,14 @@
     "倒換密鑰"
   ],
   [
+    "Billing",
+    "帳單"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "更改組織名稱"
   ],
@@ -1640,15 +1648,19 @@
     "創建密碼庫"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "此組織已凍結"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1874,10 +1886,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "帳單"
   ],
   [
     "Display",

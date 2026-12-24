@@ -1596,6 +1596,14 @@
     "Сменить криптографический ключ"
   ],
   [
+    "Billing",
+    "Биллинг"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Сменить название организации"
   ],
@@ -1640,15 +1648,19 @@
     "Создать хранилище"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "Эта организация заморожена"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1874,10 +1886,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "Биллинг"
   ],
   [
     "Display",

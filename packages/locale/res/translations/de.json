@@ -1596,6 +1596,14 @@
     "Kryptographische Schlüssel Durchwechseln"
   ],
   [
+    "Billing",
+    "Bezahlung"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Organisationsnamen Ändern"
   ],
@@ -1640,15 +1648,19 @@
     "Tresor Erstellen"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "Diese Organisation ist eingefroren"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1874,10 +1886,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "Bezahlung"
   ],
   [
     "Display",

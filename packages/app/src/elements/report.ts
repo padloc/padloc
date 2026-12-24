@@ -14,7 +14,7 @@ import "./popover";
 import { PaneSplit } from "./pane-split";
 import { repeat } from "lit/directives/repeat.js";
 import { Org } from "@padloc/core/src/org";
-import "./rich-content";
+import { checkFeatureDisabled } from "../lib/provisioning";
 
 @customElement("pl-report")
 export class Audit extends StateMixin(Routing(View)) {
@@ -73,7 +73,18 @@ export class Audit extends StateMixin(Routing(View)) {
     ];
 
     render() {
-        const allItems = app.auditedItems;
+        const personal = app.getAccountFeatures().securityReport;
+        const allowedOrgs = new Set(
+            app.orgs
+                .filter((org) => {
+                    const feature = app.getOrgFeatures(org).securityReport;
+                    return !feature.disabled && !feature.hidden;
+                })
+                .map((org) => org.id)
+        );
+        const allItems = app.auditedItems.filter(({ vault }) =>
+            vault.org ? allowedOrgs.has(vault.org.id) : !personal.disabled
+        );
         const mainVault = app.mainVault;
         const scope = this._selected;
         const selectedId = scope?.id ?? null;
@@ -144,7 +155,7 @@ export class Audit extends StateMixin(Routing(View)) {
                               label: $l("Vault"),
                               options: tabs,
                               selected: selectedId,
-                              onSelect: (id) => (this._selectedId = id),
+                              onSelect: (id) => this._selectScope(id),
                               panel: "categories",
                               className: "top-margined small",
                           })
@@ -225,34 +236,14 @@ export class Audit extends StateMixin(Routing(View)) {
         </div>`;
     }
 
-    private _notice() {
-        if (!app.orgs.length || this._selected === app.mainVault) {
-            const feature = app.getAccountFeatures().securityReport;
-            if (feature.disabled && feature.message) {
-                return html`
-                    <pl-rich-content
-                        .type=${feature.message?.type}
-                        .content=${feature.message?.content}
-                        style="display: block; overflow: hidden; padding: 1em;"
-                    ></pl-rich-content>
-                `;
-            }
-        } else if (this._selected instanceof Org) {
-            const feature = app.getOrgFeatures(this._selected).securityReport;
-            const message = this._selected.isOwner(app.account!)
-                ? feature.messageOwner || feature.message
-                : feature.message;
-            if (feature.disabled && message) {
-                return html`
-                    <pl-rich-content
-                        .type=${message?.type}
-                        .content=${message?.content}
-                        style="display: block; overflow: hidden; padding: 1em;"
-                    ></pl-rich-content>
-                `;
-            }
-        }
+    private _selectScope(id: string | null) {
+        if (id === app.mainVault?.id && checkFeatureDisabled(app.getAccountFeatures().securityReport)) return;
+        const org = id && app.getOrg(id);
+        if (org && checkFeatureDisabled(app.getOrgFeatures(org).securityReport, org.isOwner(app.account!))) return;
+        this._selectedId = id;
+    }
 
+    private _notice() {
         if (
             !app.account?.settings.securityReport.weakPasswords &&
             !app.account?.settings.securityReport.reusedPasswords &&

@@ -4,6 +4,7 @@ import { Vault } from "@padloc/core/src/vault";
 import { app } from "../globals";
 import { shared } from "../styles";
 import { alert } from "../lib/dialog";
+import { checkSecurityReportDisabled } from "../lib/provisioning";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
 import "./logo";
@@ -594,7 +595,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
                     <div
                         class="menu-item"
-                        @click=${() => this._goTo("report")}
+                        @click=${() => !checkSecurityReportDisabled() && this._goTo("report")}
                         aria-selected=${this.selected === "report"}
                         ?hidden=${app.getAccountFeatures().securityReport.hidden}
                     >

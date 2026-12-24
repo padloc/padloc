@@ -1596,6 +1596,14 @@
     "Ruota chiavi crittografiche"
   ],
   [
+    "Billing",
+    "Fatturazione"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Cambia nome organizzazione"
   ],
@@ -1640,15 +1648,19 @@
     "Crea Archivio"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "Questa organizzazione è congelata"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1874,10 +1886,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "Fatturazione"
   ],
   [
     "Display",

@@ -5,7 +5,8 @@ import { router } from "../globals";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { customElement } from "lit/decorators.js";
 import { shared } from "../styles";
-import "./rich-content";
+import { alertMessage } from "../lib/provisioning";
+import { renderProvisioningContent } from "./provisioning-content";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 
 @customElement("pl-settings-billing")
@@ -40,15 +41,12 @@ export class SettingsBilling extends StateMixin(LitElement) {
                         : ""}
                 </header>
 
-                <pl-scroller class="stretch">
-                    <div>
-                        <div class="spacing vertical layout">
-                            <pl-rich-content
-                                .content=${provisioning.billingPage?.content || provisioning.statusMessage}
-                                .type=${provisioning.billingPage?.type || "markdown"}
-                                class="padded"
-                            ></pl-rich-content>
-                        </div>
+                <pl-scroller class="stretch settings-content">
+                    <div class="vertically-padded">
+                        ${renderProvisioningContent(
+                            provisioning.billingPage || provisioning.statusMessage,
+                            (message, title) => alertMessage(message, undefined, title)
+                        )}
                     </div>
                 </pl-scroller>
             </div>

@@ -23,7 +23,7 @@ import "./group-view";
 import "./invite-item";
 import "./invite-view";
 import "./org-settings";
-import "./rich-content";
+import { renderProvisioningContent } from "./provisioning-content";
 import "./scroller";
 import "./list";
 import "./virtual-list";
@@ -155,6 +155,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
         if (!org || !account || !org.isAdmin(account)) return;
         const owner = org.isOwner(account);
         const { quota, status, statusMessage } = this.app.getOrgProvisioning(org);
+        const frozen = status === ProvisioningStatus.Frozen;
         const section = this._section;
         const invites = section === "invites";
         const tabs = [
@@ -226,24 +227,43 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                                 <div class="stretch ellipsis">${org.name}</div>
                             </div></pl-button
                         >
+                        ${frozen
+                            ? html`<pl-button
+                                  class="negative slim"
+                                  title=${$l("This org is frozen")}
+                                  @click=${async () => {
+                                      const showBilling = owner && !!this.app.getAccountProvisioning().billingPage;
+                                      const choice = await alert(renderProvisioningContent(statusMessage), {
+                                          title: $l("This org is frozen"),
+                                          icon: "frozen",
+                                          options: showBilling
+                                              ? [$l("Review Billing"), $l("Dismiss")]
+                                              : [$l("Dismiss")],
+                                      });
+                                      if (showBilling && choice === 0) this.go("settings/billing");
+                                  }}
+                              >
+                                  <pl-icon icon="frozen"></pl-icon>
+                                  <span class="small semibold left-half-margined">${$l("Frozen")}</span>
+                              </pl-button>`
+                            : owner
+                            ? html`<pl-button
+                                  class="transparent"
+                                  title=${$l("Invites")}
+                                  aria-label=${$l("Invites")}
+                                  ?toggled=${invites && !this._settings}
+                                  @click=${() =>
+                                      this.go(
+                                          `${this._base}/${invites && !this._settings ? this._lastTab : "invites"}`
+                                      )}
+                              >
+                                  <pl-icon icon="mail"></pl-icon>${org.invites.length
+                                      ? html`<span class="tiny bold left-half-margined">${org.invites.length}</span>`
+                                      : nothing}</pl-button
+                              >`
+                            : nothing}
                         ${owner
                             ? html`
-                                  <pl-button
-                                      class="transparent"
-                                      title=${$l("Invites")}
-                                      aria-label=${$l("Invites")}
-                                      ?toggled=${invites && !this._settings}
-                                      @click=${() =>
-                                          this.go(
-                                              `${this._base}/${invites && !this._settings ? this._lastTab : "invites"}`
-                                          )}
-                                  >
-                                      <pl-icon icon="mail"></pl-icon>${org.invites.length
-                                          ? html`<span class="tiny bold left-half-margined"
-                                                >${org.invites.length}</span
-                                            >`
-                                          : nothing}</pl-button
-                                  >
                                   <pl-button
                                       class="transparent"
                                       title=${$l("Settings")}
@@ -255,7 +275,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                               `
                             : nothing}
                     </div>
-                    ${invites
+                    ${invites && !frozen
                         ? nothing
                         : pillGroup({
                               label: $l("Organization"),
@@ -309,22 +329,6 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                             ></pl-search-input>
                         </div>
                     </pl-drawer>
-                    ${status === ProvisioningStatus.Frozen
-                        ? html`<div class="margined padded box negative highlighted">
-                              <pl-icon icon="frozen" class="right-margined"></pl-icon
-                              ><strong>${$l("This org is frozen")}</strong>
-                              <pl-rich-content
-                                  class="block"
-                                  .content=${statusMessage}
-                                  type="markdown"
-                              ></pl-rich-content>
-                              ${owner
-                                  ? html`<pl-button class="transparent" @click=${() => this.go("settings/billing")}
-                                        >${$l("Review Billing")}</pl-button
-                                    >`
-                                  : nothing}
-                          </div>`
-                        : nothing}
                     ${members.length
                         ? repeat(
                               [filter],

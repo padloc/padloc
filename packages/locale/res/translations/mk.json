@@ -1596,6 +1596,14 @@
     "Ротирај Криптографски Клучеви"
   ],
   [
+    "Billing",
+    "Плаќање"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Промени Име на Организација"
   ],
@@ -1640,15 +1648,19 @@
     "Креирај Сеф"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "Оваа организација е замрзната!"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1874,10 +1886,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "Плаќање"
   ],
   [
     "Display",

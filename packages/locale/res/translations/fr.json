@@ -1596,6 +1596,14 @@
     "Rotation des clés de chiffrement"
   ],
   [
+    "Billing",
+    "Facturation"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Changer le nom de l'organisation"
   ],
@@ -1640,15 +1648,19 @@
     "Créer un coffre-fort"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "Cette organisation est gelée"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1874,10 +1886,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "Facturation"
   ],
   [
     "Display",

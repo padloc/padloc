@@ -828,8 +828,8 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                     </div>
                 </header>
 
-                <pl-scroller class="stretch">
-                    <div class="wrapper padded vertical layout">
+                <pl-scroller class="stretch settings-content">
+                    <div class="wrapper vertically-padded vertical layout">
                         <h2 class="padded uppercase semibold section-title">${$l("Master Password")}</h2>
                         <pl-button @click=${() => this._changePassword()}> ${$l("Change Master Password")} </pl-button>
 
