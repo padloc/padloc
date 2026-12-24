@@ -1,4 +1,4 @@
-import { stripeStyles } from "./stripe-styles";
+import { legacyPlanStyles, stripeStyles } from "./stripe-styles";
 import Stripe from "stripe";
 import { Storage } from "@padloc/core/src/storage";
 import { readBody } from "@padloc/server/src/transport/http";
@@ -76,7 +76,7 @@ enum PortalAction {
 }
 
 type BillingInterval = "month" | "year";
-const billingPageVersion = 42;
+const billingPageVersion = 46;
 const cardBrands = new Map([
     ["amex", "American Express"],
     ["cartes_bancaires", "Cartes Bancaires"],
@@ -1232,6 +1232,9 @@ export class StripeProvisioner extends BasicProvisioner {
             })
         );
         return html`<div class="plan-list">
+            <style>
+                ${legacyPlanStyles}
+            </style>
             ${tabs}
             <div class="box">${rows.join("")}</div>
         </div>`;
@@ -1252,6 +1255,56 @@ export class StripeProvisioner extends BasicProvisioner {
         );
         const status = subscription?.status || "active";
         const paymentError = (latestInvoice?.payment_intent as Stripe.PaymentIntent)?.last_payment_error;
+
+        const invoiceDetails = latestInvoice
+            ? html`
+                  <div class="padded ${paymentError ? "negative highlighted" : ""}">
+                      ${latestInvoice.lines.data
+                          .map(
+                              (line) => html`
+                                  <div class="spacing horizontal layout">
+                                      <div class="stretch">${line.description}</div>
+                                      <div class="bold">
+                                          ${new Intl.NumberFormat(country, {
+                                              style: "currency",
+                                              currency: line.currency,
+                                          }).format(line.amount / 100)}
+                                      </div>
+                                  </div>
+                              `
+                          )
+                          .join("")}
+                      <div class="horizontal center-aligning top-margined layout">
+                          <div
+                              class="stretch small semibold horizontal center-aligning half-spacing layout invoice-action"
+                          >
+                              ${latestInvoice.hosted_invoice_url
+                                  ? html`<span>View Invoice</span
+                                        ><pl-icon icon="arrow-right" aria-hidden="true"></pl-icon>`
+                                  : ""}
+                          </div>
+                          ${latestInvoice.lines.data.length > 1
+                              ? html`
+                                    <div class="bold">
+                                        ${new Intl.NumberFormat(country, {
+                                            style: "currency",
+                                            currency: latestInvoice.currency,
+                                        }).format(latestInvoice.total / 100)}
+                                    </div>
+                                `
+                              : ""}
+                      </div>
+                      ${paymentError
+                          ? html`
+                                <div class="top-margined bold">
+                                    <pl-icon icon="error" class="inline"></pl-icon>
+                                    ${paymentError.message || "There was a problem with your payment method."}
+                                </div>
+                            `
+                          : ""}
+                  </div>
+              `
+            : "";
 
         const cardLabel = (last4: string) => html`
             using
@@ -1331,6 +1384,7 @@ export class StripeProvisioner extends BasicProvisioner {
                                   <details class="change-plan" data-dialog>
                                       <summary class="click hover text-centering semibold">
                                           ${subscription ? "Switch Plan" : "Upgrade"}
+                                          <pl-icon icon="chevron-down" aria-hidden="true"></pl-icon>
                                       </summary>
                                       ${await this._renderPlans(
                                           [Tier.Free, Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
@@ -1373,50 +1427,11 @@ export class StripeProvisioner extends BasicProvisioner {
                           </div>
                           <div class="vertical layout stretch">
                               <div>
-                                  <a
-                                      href="${latestInvoice.hosted_invoice_url!}"
-                                      class="${paymentError ? "negative highlighted" : ""}"
-                                  >
-                                      <div class="padded">
-                                          ${latestInvoice.lines.data
-                                              .map(
-                                                  (line) => html`
-                                                      <div class="spacing horizontal layout">
-                                                          <div class="stretch">${line.description}</div>
-                                                          <div class="bold">
-                                                              ${new Intl.NumberFormat(country, {
-                                                                  style: "currency",
-                                                                  currency: line.currency,
-                                                              }).format(line.amount / 100)}
-                                                          </div>
-                                                      </div>
-                                                  `
-                                              )
-                                              .join("")}
-                                          ${latestInvoice.lines.data.length > 1
-                                              ? html`
-                                                    <div class="horizontal top-margined layout">
-                                                        <div class="stretch"></div>
-                                                        <div class="bold">
-                                                            ${new Intl.NumberFormat(country, {
-                                                                style: "currency",
-                                                                currency: latestInvoice.currency,
-                                                            }).format(latestInvoice.total / 100)}
-                                                        </div>
-                                                    </div>
-                                                `
-                                              : ""}
-                                          ${paymentError
-                                              ? html`
-                                                    <div class="top-margined bold">
-                                                        <pl-icon icon="error" class="inline"></pl-icon>
-                                                        ${paymentError.message ||
-                                                        "There was a problem with your payment method."}
-                                                    </div>
-                                                `
-                                              : ""}
-                                      </div>
-                                  </a>
+                                  ${latestInvoice.hosted_invoice_url
+                                      ? html`<a href="${latestInvoice.hosted_invoice_url}" class="invoice-link plain"
+                                            >${invoiceDetails}</a
+                                        >`
+                                      : invoiceDetails}
                                   <div class="vertically-padded spacing vertical layout">
                                       <a href="${await this._getPortalUrl(account, PortalAction.ViewInvoices)}">
                                           <button class="click hover text-centering fill-horizontally">
