@@ -76,7 +76,7 @@ enum PortalAction {
 }
 
 type BillingInterval = "month" | "year";
-const billingPageVersion = 40;
+const billingPageVersion = 42;
 const cardBrands = new Map([
     ["amex", "American Express"],
     ["cartes_bancaires", "Cartes Bancaires"],
@@ -710,36 +710,40 @@ export class StripeProvisioner extends BasicProvisioner {
             features: await this._getOrgFeatures(account, tier, quota, org),
         });
 
-        switch (subscription?.status || "canceled") {
-            case "canceled":
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because the subscription was canceled! Please renew the subscription to unfreeze it!";
-                break;
-            case "unpaid":
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because there was a problem with the last payment. Please review your billing info and update your payment method if necessary!";
-                break;
-            default:
-                provisioning.status = ProvisioningStatus.Active;
+        let reason: string;
+        let resolution: string;
+        if (!organizationTiers.includes(tier)) {
+            reason = `The ${this._tiers[tier].name} plan doesn't support sharing data through organizations.`;
+            resolution =
+                subscription?.status === "unpaid"
+                    ? "Pay the outstanding invoice, then switch to Family, Team, or Business to unfreeze the organization."
+                    : "Switch to Family, Team, or Business to unfreeze the organization.";
+        } else if (!subscription || subscription.status === "canceled") {
+            reason = "The organization's subscription has ended.";
+            resolution = "Renew the subscription to unfreeze the organization.";
+        } else if (subscription.status === "unpaid") {
+            reason = "The last subscription payment failed.";
+            resolution = "Review the billing details and pay the outstanding invoice to unfreeze the organization.";
+        } else if (org && org.members.length > quota.members) {
+            reason = "This organization has more members than seats.";
+            resolution = "Add seats or remove members to bring the organization within its seat limit.";
+        } else if (org && org.groups.length > quota.groups) {
+            reason = "This organization exceeds the plan's group limit.";
+            resolution = "Switch to a plan that supports more groups or remove groups to stay within the limit.";
+        } else if (org && org.vaults.length > quota.vaults) {
+            reason = "This organization exceeds the plan's vault limit.";
+            resolution = "Switch to a plan that supports more vaults or remove vaults to stay within the limit.";
+        } else {
+            provisioning.status = ProvisioningStatus.Active;
+            return provisioning;
         }
 
-        if (org && provisioning.status === ProvisioningStatus.Active) {
-            if (org.members.length > provisioning.quota.members) {
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because its number of members exceeds the number of seats in your current subscription. To unfreeze this organization, please either purchase additional seats or remove members until the number of members matches the number of seats.";
-            } else if (org.groups.length > provisioning.quota.groups) {
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because its number of groups exceeds the maximum number of groups allowed in your current plan. To unfreeze this organization, please either upgrade to a higher tier or remove groups until the number of groups matches your quota.";
-            } else if (org.vaults.length > provisioning.quota.vaults) {
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because its number of vaults exceeds the maximum number of vaults allowed in your current plan. To unfreeze this organization, please either upgrade to a higher tier or remove vaults until the number of vaults matches your quota.";
-            }
-        }
+        provisioning.status = ProvisioningStatus.Frozen;
+        provisioning.statusMessage = [
+            reason,
+            "While the organization is frozen, shared vaults are read-only. Members can still view items they have access to, but they can't add, edit, or delete items.",
+            resolution,
+        ].join("\n\n");
 
         return provisioning;
     }
