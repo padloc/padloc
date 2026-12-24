@@ -1560,6 +1560,14 @@
     ""
   ],
   [
+    "Billing",
+    ""
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     ""
   ],
@@ -1604,15 +1612,19 @@
     ""
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     ""
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1833,10 +1845,6 @@
   ],
   [
     "Account Actions",
-    ""
-  ],
-  [
-    "Billing",
     ""
   ],
   [

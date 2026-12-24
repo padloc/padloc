@@ -1560,6 +1560,14 @@
     "Rotar Claves Criptográficas"
   ],
   [
+    "Billing",
+    ""
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Cambiar Nombre de Organización"
   ],
@@ -1604,15 +1612,19 @@
     "Crear almacén"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     ""
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1833,10 +1845,6 @@
   ],
   [
     "Account Actions",
-    ""
-  ],
-  [
-    "Billing",
     ""
   ],
   [

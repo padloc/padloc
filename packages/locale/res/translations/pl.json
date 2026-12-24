@@ -1560,6 +1560,14 @@
     "Zmień klucze kryptograficzne"
   ],
   [
+    "Billing",
+    "Rachunki"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Zmień nazwę organizacji"
   ],
@@ -1604,15 +1612,19 @@
     "Utwórz sejf"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "Ta organizacja jest zamrożona"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1834,10 +1846,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "Rachunki"
   ],
   [
     "Display",

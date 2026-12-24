@@ -76,7 +76,7 @@ enum PortalAction {
 }
 
 type BillingInterval = "month" | "year";
-const billingPageVersion = 50;
+const billingPageVersion = 51;
 const cardBrands = new Map([
     ["amex", "American Express"],
     ["cartes_bancaires", "Cartes Bancaires"],
@@ -121,7 +121,7 @@ export class StripeProvisioner extends BasicProvisioner {
         [Tier.Premium]: {
             order: 1,
             name: "Premium",
-            icon: "user",
+            icon: "favorite",
             description: "End-to-end encrypted file storage, rich notes and more.",
             minSeats: undefined,
             maxSeats: undefined,

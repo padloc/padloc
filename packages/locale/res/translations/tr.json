@@ -1560,6 +1560,14 @@
     "Kriptografik Anahtarları Döndür"
   ],
   [
+    "Billing",
+    "Faturalandırma"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Organizasyon Adını Değiştir"
   ],
@@ -1604,15 +1612,19 @@
     "Kasa Oluştur"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "Bu organizasyonun dondurulmuş"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1834,10 +1846,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "Faturalandırma"
   ],
   [
     "Display",
