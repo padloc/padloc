@@ -40,7 +40,6 @@
         "webpack": "5.112.0",
         "webpack-cli": "5.1.4",
         "webpack-dev-server": "5.2.7",
-        "webpack-pwa-manifest": "4.3.0",
         "workbox-cli": "7.4.1",
         "workbox-webpack-plugin": "7.4.1"
     },

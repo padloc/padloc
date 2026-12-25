@@ -23,8 +23,13 @@ and this project adheres to
     requests from disrupting the server.
 -   Remove the manual Stripe sync endpoint, which allowed unauthorized callers
     to trigger billing updates.
+-   Update dependencies to address known vulnerabilities in the server, clients
+    and build tools.
 
 ### Before upgrading a self-hosted server
+
+-   **MongoDB.** If you use MongoDB for storage or logging, make sure your
+    database server runs MongoDB 4.4 or later before upgrading Padloc.
 
 -   **Directory provisioning (enterprise).** If you use
     `PL_PROVISIONING_BACKEND=directory`, set

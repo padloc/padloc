@@ -4,8 +4,7 @@ const { EnvironmentPlugin } = require("webpack");
 const { InjectManifest } = require("workbox-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
-const WebpackPwaManifest = require("webpack-pwa-manifest");
-const sharp = require("sharp");
+const webManifest = require("../app/webpack-manifest");
 const { version } = require("../../package.json");
 
 function removeTrailingSlash(url) {
@@ -153,40 +152,12 @@ module.exports = {
             template: resolve(__dirname, "src/index.html"),
             meta: htmlMetaTags,
         }),
-        new WebpackPwaManifest({
-            name: name,
-            short_name: name,
-            icons: [
-                {
-                    src: resolve(__dirname, assetsDir, "app-icon.png"),
-                    sizes: [96, 128, 192, 256, 384, 512],
-                },
-            ],
-        }),
+        webManifest(name, resolve(assetsDir, "app-icon.png")),
         new InjectManifest({
             swSrc: resolve(__dirname, "../app/src/sw.ts"),
             swDest: "sw.js",
             exclude: [/favicon\.png$/, /\.map$/],
         }),
-        {
-            apply(compiler) {
-                compiler.hooks.emit.tapPromise("Generate Favicon", async (compilation) => {
-                    const icon = await sharp(resolve(__dirname, assetsDir, "app-icon.png"))
-                        .resize({
-                            width: 256,
-                            height: 256,
-                        })
-                        .toBuffer();
-
-                    compilation.assets["favicon.png"] = {
-                        source: () => icon,
-                        size: () => Buffer.byteLength(icon),
-                    };
-
-                    return true;
-                });
-            },
-        },
         {
             apply(compiler) {
                 if (disableCsp) {
