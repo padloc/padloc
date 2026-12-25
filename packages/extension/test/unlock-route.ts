@@ -34,7 +34,11 @@ describe("popup route after unlocking", () => {
         setGlobal("SVGCircleElement", class {});
 
         const browser = {
-            runtime: { sendMessage: async () => null, onMessage: { addListener() {} } },
+            runtime: {
+                sendMessage: async () => null,
+                onMessage: { addListener() {} },
+                getURL: (path: string) => `https://extension.test/${path}`,
+            },
             tabs: { query: async () => [{ url: activeTab }] },
         };
         const loadModule = Module._load;
@@ -141,6 +145,50 @@ describe("popup route after unlocking", () => {
         await settle();
         await unlock("invite/org/invite");
         assert.equal(router.path, "invite/org/invite");
+    });
+
+    /** Opens the item of a passkey just saved for the active tab, making it a new match */
+    async function openSavedPasskey(locked: boolean) {
+        await open(other, false);
+        router.go("settings", {});
+        await settle();
+        account.locked = locked;
+        activeTab = shop;
+        await popup._openSavedPasskey("saved");
+        await settle();
+    }
+
+    it("opens the item of a saved passkey", async () => {
+        await openSavedPasskey(false);
+        assertRoute("items/saved");
+        close();
+
+        await openSavedPasskey(true);
+        assert.equal(router.path, "unlock");
+        await unlock();
+        assertRoute("items/saved");
+    });
+
+    it("opens the item of a saved passkey after reopening the locked popup", async () => {
+        for (const locked of [true, false]) {
+            await openSavedPasskey(true);
+            close();
+            await open(shop, locked);
+            if (locked) await unlock();
+            assertRoute("items/saved");
+            close();
+        }
+        // Once opened, it's a saved page like any other
+        await open(bank, true);
+        await unlock();
+        assertRoute("items", { host: "true" });
+    });
+
+    it("doesn't look for matching items in the passkey approval popup", async () => {
+        await reopenLocked(bank);
+        Object.defineProperty(popup, "_passkeyApprovalToken", { value: "token" });
+        await unlock();
+        assertRoute("items");
     });
 
     it("clears the saved matching items when logging out", async () => {

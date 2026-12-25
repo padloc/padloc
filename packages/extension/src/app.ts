@@ -24,6 +24,7 @@ class RouterState extends Storable {
     path = "";
     params: { [key: string]: string } = {};
     lastMatchingItems: string[] = [];
+    savedPasskeyPath = "";
 
     constructor(vals: Partial<RouterState> = {}) {
         super();
@@ -47,6 +48,7 @@ export class ExtensionApp extends App {
     }
     private _handoffStarting = false;
     private _lastMatchingItems: string[] = [];
+    private _savedPasskeyPath = "";
 
     private get _usesFirefoxHandoff() {
         return (
@@ -227,6 +229,9 @@ export class ExtensionApp extends App {
      * on takes precedence. Items are only available while the app is unlocked.
      */
     private _showMatchingItems(path: string, { next, search }: { [prop: string]: string | undefined }) {
+        if (next && next === this._savedPasskeyPath) {
+            return false;
+        }
         if (!path || path === "unlock") {
             path = next || "items";
         }
@@ -246,7 +251,7 @@ export class ExtensionApp extends App {
     async handleRoute(args: [string, string], params: { [prop: string]: string | undefined }, path: string) {
         // The unlock view navigates to the empty path when it's done.
         const justUnlocked = !path && this._page === "unlock" && !this.app.state.locked;
-        if (!justUnlocked || !this._showMatchingItems(path, params)) {
+        if (!justUnlocked || this._passkeyApprovalToken || !this._showMatchingItems(path, params)) {
             await super.handleRoute(args, params, path);
         }
     }
@@ -306,9 +311,11 @@ export class ExtensionApp extends App {
 
         const routerState = await this._getRouterState();
         this._lastMatchingItems = routerState.lastMatchingItems;
+        this._savedPasskeyPath = routerState.savedPasskeyPath;
 
         if (savedPasskeyId) {
-            this.router.go(`items/${encodeURIComponent(savedPasskeyId)}`, {}, true);
+            this._savedPasskeyPath = `items/${encodeURIComponent(savedPasskeyId)}`;
+            this.router.go(this._savedPasskeyPath, {}, true);
             await this._saveRouterState();
         } else if (this._showMatchingItems(routerState.path, routerState.params)) {
             // Already navigated
@@ -465,8 +472,16 @@ export class ExtensionApp extends App {
         // While logged in, keep the last known matches until the app is unlocked and the next route is decided.
         if (!this.app.state.loggedIn || (path && !this.app.state.locked)) {
             this._lastMatchingItems = this._matchingItems.map(({ item }) => item.id);
+            this._savedPasskeyPath = "";
         }
-        await this.app.storage.save(new RouterState({ path, params, lastMatchingItems: this._lastMatchingItems }));
+        await this.app.storage.save(
+            new RouterState({
+                path,
+                params,
+                lastMatchingItems: this._lastMatchingItems,
+                savedPasskeyPath: this._savedPasskeyPath,
+            })
+        );
     }
 
     protected async _fieldDragged(e: CustomEvent<{ item: VaultItem; index: number; event: DragEvent }>) {
