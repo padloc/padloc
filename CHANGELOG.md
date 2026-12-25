@@ -23,10 +23,9 @@ and this project adheres to
     continue, but SCIM no longer provisions new accounts or revokes server
     access when users are suspended or deleted. See the
     [directory provisioning guide](enterprise/packages/server/README.md#directory-provisioning).
--   **Manual Stripe sync (enterprise).** If you call `POST /sync`, set a
-    dedicated `PL_PROVISIONING_STRIPE_SYNC_KEY` and update callers to send
-    `Authorization: Bearer <key>` over HTTPS. Without a key, the endpoint
-    returns HTTP 404. Automatic sync and Stripe webhooks need no changes.
+-   **Stripe billing (enterprise).** The manual `POST /sync` endpoint has been
+    removed. Remove any calls to it from your scripts or scheduled jobs.
+    Automatic billing sync and Stripe webhooks need no changes.
 -   **Mixpanel logging.** The server no longer supports Mixpanel. Before
     restarting, unset any `PL_LOGGING_BACKEND` or `PL_LOGGING_SECONDARY_BACKEND`
     set to `mixpanel`, or switch to a supported backend such as `std`. Remove

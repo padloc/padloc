@@ -34,10 +34,7 @@ enterprise server also accepts `api`, `stripe`, `directory`, and `oauth`:
 -   `stripe` uses `PL_PROVISIONING_STRIPE_*` configuration, including
     `SECRET_KEY` and `PUBLIC_KEY`; its billing/webhook endpoint uses `PORT`
     (default `4000`). Normal startup loads plans from the configured Stripe
-    account. To enable manual billing sync via `POST /sync`, set a dedicated
-    `PL_PROVISIONING_STRIPE_SYNC_KEY` and send it as
-    `Authorization: Bearer <key>` over HTTPS. Without this key, the endpoint
-    returns 404. Automatic sync and Stripe webhooks do not require this key.
+    account. Billing updates sync automatically and through Stripe webhooks.
 -   `directory` and `oauth` use their corresponding
     `PL_PROVISIONING_DIRECTORY_*` and `PL_PROVISIONING_OAUTH_*` settings
     alongside directory/auth configuration.
