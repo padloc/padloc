@@ -498,10 +498,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     private _phoneNav() {
         const account = app.account;
         if (!account || app.state.locked) return html``;
-        const orgs = app.orgs.filter((org) => org.isAdmin(account));
+        const managedOrgs = app.orgs.filter((org) => org.isAdmin(account));
         const invites = inviteActions();
-        const showCreate = !app.orgs.length && !app.getAccountFeatures().createOrg.hidden;
-        const showPicker = orgs.length > 1 || invites.length > 0 || showCreate;
+        const { status, features } = app.getAccountProvisioning();
+        const { createOrg } = features;
+        const showCreate =
+            !managedOrgs.length && status === ProvisioningStatus.Active && !createOrg.hidden && !createOrg.disabled;
+        const showPicker = managedOrgs.length > 1 || invites.length > 0 || showCreate;
         const reportCount = app.count.report;
         const current = (...pages: string[]) => (pages.includes(this._page) ? "page" : "false");
         const navigate = (path: string) => {
@@ -524,12 +527,12 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     aria-label=${invites.length
                         ? `${$l("Spaces")}, ${$l("Invites")} (${invites.length})`
                         : $l("Spaces")}
-                    ?disabled=${!orgs.length && !showPicker}
+                    ?disabled=${!managedOrgs.length && !showPicker}
                     aria-current=${current("orgs")}
                     aria-haspopup=${showPicker ? "menu" : "false"}
                     @click=${() => {
                         this._menuOpen = false;
-                        if (!showPicker && orgs.length === 1) navigate(`orgs/${orgs[0].id}/members`);
+                        if (!showPicker && managedOrgs.length === 1) navigate(`orgs/${managedOrgs[0].id}/members`);
                     }}
                 >
                     <pl-icon icon="org"></pl-icon>
@@ -540,7 +543,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 ${showPicker
                     ? html`<pl-popover hide-on-click .preferAlignment=${["top", "top-left"]}>
                           <pl-list class="small org-options">
-                              ${orgs.map(
+                              ${managedOrgs.map(
                                   (org) => html` <div
                                       class="popover-padded list-item center-aligning spacing horizontal layout hover click"
                                       @click=${() => navigate(`orgs/${org.id}/members`)}
@@ -760,7 +763,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     }
 
     async _createOrg() {
-        const feature = app.getAccountFeatures().createOrg;
+        const provisioning = app.getAccountProvisioning();
+        const feature = provisioning.features.createOrg;
+        if (feature.hidden) return;
+        if (provisioning.status !== ProvisioningStatus.Active) {
+            displayProvisioning(provisioning);
+            return;
+        }
         if (feature.disabled) {
             alertDisabledFeature(feature);
             return;

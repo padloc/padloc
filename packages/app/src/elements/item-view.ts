@@ -905,6 +905,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
 
         app.updateItem(this._item!, {
+            initialSave: this.isNew,
             name: this._nameInput.value,
             passkeyOrder: this._passkeyOrder,
             removePasskeys: this._removedPasskeys,

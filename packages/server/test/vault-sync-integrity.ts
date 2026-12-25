@@ -545,6 +545,26 @@ suite("Vault sync integrity", () => {
     });
 
     for (const id of ["private", "shared"]) {
+        test(`the first save of a new ${id} item skips the template and later edits preserve history`, async () => {
+            const { app, remoteItem } = await fixture();
+            const item = () => app.getItem(`item-${id}`)!.item;
+            await app.updateItem(item(), {
+                initialSave: true,
+                name: "First save",
+                fields: [new Field({ type: FieldType.Username, value: "alice" })],
+                tags: ["work"],
+            });
+            assert.equal((await remoteItem(id)).history.length, 0);
+
+            await app.updateItem(item(), { name: "Second save" });
+            const saved = await remoteItem(id);
+            assert.equal(saved.history.length, 1);
+            assert.equal(saved.history[0].name, "First save");
+            assert.equal(saved.history[0].fields[0].value, "alice");
+            assert.deepEqual(saved.history[0].tags, ["work"]);
+            assert.equal(saved.history[0].updatedBy, app.account!.id);
+        });
+
         test(`auditing a stale ${id} password preserves the synced rotation and history`, async () => {
             const { app, secondClient, remoteItem } = await fixture();
             const itemId = `item-${id}`;
