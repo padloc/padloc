@@ -13,6 +13,25 @@ and this project adheres to
 -   Fix several security issues in the Padloc server. We recommend upgrading
     self-hosted deployments to 4.4.1.
 
+### Before upgrading a self-hosted server
+
+-   **Directory provisioning (enterprise).** If you use
+    `PL_PROVISIONING_BACKEND=directory`, set
+    `PL_PROVISIONING_DIRECTORY_TRUSTED_ORG_IDS` to a comma-separated list of
+    organization IDs authorized to manage accounts across the entire server.
+    With an empty or unset list, organization membership and group sync
+    continue, but SCIM no longer provisions new accounts or revokes server
+    access when users are suspended or deleted. See the
+    [directory provisioning guide](enterprise/packages/server/README.md#directory-provisioning).
+-   **Manual Stripe sync (enterprise).** If you call `POST /sync`, set a
+    dedicated `PL_PROVISIONING_STRIPE_SYNC_KEY` and update callers to send
+    `Authorization: Bearer <key>` over HTTPS. Without a key, the endpoint
+    returns HTTP 404. Automatic sync and Stripe webhooks need no changes.
+-   **Mixpanel logging.** The server no longer supports Mixpanel. Before
+    restarting, unset any `PL_LOGGING_BACKEND` or `PL_LOGGING_SECONDARY_BACKEND`
+    set to `mixpanel`, or switch to a supported backend such as `std`. Remove
+    obsolete `PL_LOGGING_MIXPANEL_*` settings.
+
 ### Bug fixes
 
 -   Import one-time password fields from 1Password exports even when the secret
@@ -30,9 +49,13 @@ and this project adheres to
 
 ### Self-hosting
 
--   Return HTTP 503 from the health endpoint when a configured database,
-    attachment storage or SMTP check fails or times out.
+-   Use `/healthcheck` as a readiness probe. It now returns HTTP 503 when a
+    configured database, attachment storage or SMTP check fails or times out. If
+    you restrict S3 access by prefix, allow the server to list objects under
+    `__padloc_healthcheck__/`.
     ([#853](https://github.com/padloc/padloc/pull/853))
+-   The default `void` logging backend now writes error diagnostics to the
+    server console. Use `std` to log other events as well.
 -   Add optional
     [Better Stack error logging](enterprise/packages/server/README.md#logging)
     to the enterprise server.
@@ -40,6 +63,11 @@ and this project adheres to
 
 ### Development & Build
 
+-   Add permission regression tests for the server and SCIM, including checks
+    for permission changes during active sessions.
+-   Add a [Compose deployment guide](deploy/compose/README.md) for deploying a
+    pinned server image and web app archive.
+    ([#841](https://github.com/padloc/padloc/pull/841))
 -   Include signed Android APKs and portable web app archives in release builds.
     ([#830](https://github.com/padloc/padloc/pull/830),
     [#840](https://github.com/padloc/padloc/pull/840))
