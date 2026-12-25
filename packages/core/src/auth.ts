@@ -191,6 +191,9 @@ export class Auth extends Serializable implements Storable {
 
     accountStatus: AccountStatus = AccountStatus.Unregistered;
 
+    /** Full locale of the last device authenticated by the account owner. */
+    locale?: string = undefined;
+
     /** Verifier used for SRP session negotiation */
     @AsBytes()
     verifier?: Uint8Array;

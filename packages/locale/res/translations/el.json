@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "Εντάξει"
+  ],
+  [
+    "Something Went Wrong",
+    "Κάτι πήγε στραβά"
+  ],
+  [
+    "Menu",
+    "Μενού"
+  ],
+  [
+    "Vaults & Items",
+    "Θησαυροφυλάκια και στοιχεία"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "Προσκλήσεις"
+  ],
+  [
+    "Create Shared Space",
+    "Δημιουργία κοινόχρηστου Space"
+  ],
+  [
+    "Security Report",
+    "Αναφορά ασφάλειας"
+  ],
+  [
+    "Settings",
+    "Ρυθμίσεις"
+  ],
+  [
+    "o f f l i n e",
+    "ε κ τ ό ς  σ ύ ν δ ε σ η ς"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "Η εφαρμογή δεν μπορεί να συνδεθεί με τους διακομιστές του {0}, πιθανόν λόγω διακοπής της σύνδεσης στο διαδίκτυο. Μπορείτε να ανοίγετε τα θησαυροφυλάκια, να δημιουργείτε και να επεξεργάζεστε στοιχεία. Οι αλλαγές θα συγχρονιστούν μόλις συνδεθείτε ξανά."
+  ],
+  [
+    "You're Offline",
+    "Είστε εκτός σύνδεσης"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Η συσκευή δεν υποστηρίζει βιομετρικό ξεκλείδωμα."
+  ],
+  [
+    "Device Not Supported",
+    "Μη υποστηριζόμενη συσκευή"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Θέλετε να ενεργοποιήσετε το βιομετρικό ξεκλείδωμα σε αυτή τη συσκευή;"
+  ],
+  [
+    "Setup",
+    "Ρύθμιση"
+  ],
+  [
+    "Cancel",
+    "Ακύρωση"
+  ],
+  [
+    "Biometric Unlock",
+    "Βιομετρικό ξεκλείδωμα"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "Η βιομετρική επαλήθευση απέτυχε. Η ρύθμιση ακυρώθηκε. Αιτία: {0}"
+  ],
+  [
+    "Setup Failed",
+    "Αποτυχία ρύθμισης"
+  ],
+  [
+    "Please enter your master password!",
+    "Εισαγάγετε τον κύριο κωδικό πρόσβασής σας!"
+  ],
+  [
+    "Enter Master Password",
+    "Εισαγάγετε τον κύριο κωδικό πρόσβασης"
+  ],
+  [
+    "Enter master password",
+    "Εισαγάγετε τον κύριο κωδικό πρόσβασης"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Λάθος κωδικός πρόσβασης. Δοκιμάστε ξανά!"
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "Το βιομετρικό ξεκλείδωμα ενεργοποιήθηκε!"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Θέλετε σίγουρα να διαγράψετε αυτό το συνημμένο;"
+  ],
+  [
+    "Delete",
+    "Διαγραφή"
+  ],
+  [
+    "Delete Attachment",
+    "Διαγραφή συνημμένου"
+  ],
+  [
+    "Download failed!",
+    "Η λήψη απέτυχε!"
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Να αποθηκευτεί το αρχείο στον δίσκο; ΠΡΟΣΟΧΗ! Το αρχείο θα μείνει εκτεθειμένο και απροστάτευτο στον δίσκο σας!"
+  ],
+  [
+    "Save",
+    "Αποθήκευση"
+  ],
+  [
+    "Save To Disk",
+    "Αποθήκευση στον δίσκο"
+  ],
+  [
+    "Edit Name",
+    "Επεξεργασία ονόματος"
+  ],
+  [
+    "Attachment Name",
+    "Όνομα συνημμένου"
+  ],
+  [
+    "Enter attachment name",
+    "Εισαγάγετε όνομα συνημμένου"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Εισαγάγετε όνομα συνημμένου!"
+  ],
+  [
+    "Unknown File Type",
+    "Άγνωστος τύπος αρχείου"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "λήψη… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Δεν υπάρχει διαθέσιμη προεπισκόπηση."
+  ],
+  [
+    "Enter Attachment Name",
+    "Εισαγάγετε όνομα συνημμένου"
+  ],
+  [
+    "Unnamed",
+    "Χωρίς όνομα"
+  ],
+  [
+    "View",
+    "Προβολή"
+  ],
+  [
+    "Download",
+    "Λήψη"
+  ],
+  [
+    "Copied To Clipboard",
+    "Αντιγράφηκε στο πρόχειρο"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Η αντιγραφή στο πρόχειρο απέτυχε. Δοκιμάστε ξανά."
+  ],
+  [
+    "Clipboard Error",
+    "Σφάλμα προχείρου"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Η εκκαθάριση του προχείρου απέτυχε. Δοκιμάστε ξανά."
+  ],
+  [
+    "More",
+    "Περισσότερα"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Εισαγάγετε τουλάχιστον μία διεύθυνση email!"
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Εισαγάγατε πάρα πολλές διευθύνσεις email. Αφαιρέστε μερικές πριν από την υποβολή."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Ορισμένες διευθύνσεις email φαίνονται μη έγκυρες."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Κάτι πήγε στραβά. Δοκιμάστε ξανά αργότερα!"
+  ],
+  [
+    "Invite New Members",
+    "Πρόσκληση νέων μελών"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Εισαγάγετε έως {0} διευθύνσεις email των ατόμων που θέλετε να προσκαλέσετε. Χωρίστε τις με κενά ή κόμματα."
+  ],
+  [
+    "Enter Email Address",
+    "Εισαγάγετε διεύθυνση email"
+  ],
+  [
+    "Submit",
+    "Υποβολή"
+  ],
+  [
+    "New Vault Item",
+    "Νέο στοιχείο θησαυροφυλακίου"
+  ],
+  [
+    "Select Vault",
+    "Επιλογή θησαυροφυλακίου"
+  ],
+  [
+    "Item Type",
+    "Τύπος στοιχείου"
+  ],
+  [
+    "Create",
+    "Δημιουργία"
+  ],
+  [
+    "Current Tab",
+    "Τρέχουσα καρτέλα"
+  ],
+  [
+    "Username",
+    "Όνομα χρήστη"
+  ],
+  [
+    "Password",
+    "Κωδικός πρόσβασης"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Εισαγάγετε όνομα για το Space!"
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Κάτι πήγε στραβά. Δοκιμάστε ξανά αργότερα!"
+  ],
+  [
+    "Create a Space",
+    "Δημιουργία Space"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Μοιραστείτε με ασφάλεια κωδικούς πρόσβασης και άλλα στοιχεία με την οικογένεια, τους φίλους ή την ομάδα σας."
+  ],
+  [
+    "Space Name",
+    "Όνομα Space"
+  ],
+  [
+    "Enter Space Name",
+    "Εισαγάγετε όνομα Space"
+  ],
+  [
+    "Create Space",
+    "Δημιουργία Space"
+  ],
+  [
+    "All Vaults",
+    "Όλα τα θησαυροφυλάκια"
+  ],
+  [
+    "Export Data",
+    "Εξαγωγή δεδομένων"
+  ],
+  [
+    "Target Vault",
+    "Θησαυροφυλάκιο προορισμού"
+  ],
+  [
+    "Password-protected",
+    "Με προστασία κωδικού πρόσβασης"
+  ],
+  [
+    "Unencrypted",
+    "Χωρίς κρυπτογράφηση"
+  ],
+  [
+    "Format",
+    "Μορφή"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "ΠΡΟΣΟΧΗ! Η εξαγωγή σε CSV αποθηκεύει τα δεδομένα χωρίς κρυπτογράφηση. Οποιοσδήποτε μπορεί να τα διαβάσει. Συνιστούμε ανεπιφύλακτα την εξαγωγή σε ασφαλές, κρυπτογραφημένο αρχείο!"
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "Η εξαγωγή σε CSV παραλείπει τα κλειδιά πρόσβασης. Για να τα συμπεριλάβετε στο αντίγραφο ασφαλείας, επιλέξτε κρυπτογραφημένη εξαγωγή."
+  ],
+  [
+    "Export {0} Items",
+    "Εξαγωγή στοιχείων ({0})"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Επιλέξτε κωδικό πρόσβασης για την προστασία του αντιγράφου ασφαλείας!"
+  ],
+  [
+    "Choose Password",
+    "Επιλογή κωδικού πρόσβασης"
+  ],
+  [
+    "Please choose a password!",
+    "Επιλέξτε κωδικό πρόσβασης!"
+  ],
+  [
+    "Please repeat the password!",
+    "Επαναλάβετε τον κωδικό πρόσβασης!"
+  ],
+  [
+    "Password not repeated correctly!",
+    "Οι κωδικοί πρόσβασης δεν ταιριάζουν!"
+  ],
+  [
+    "Expand",
+    "Ανάπτυξη"
+  ],
+  [
+    "Copy",
+    "Αντιγραφή"
+  ],
+  [
+    "Edit",
+    "Επεξεργασία"
+  ],
+  [
+    "empty",
+    "κενό"
+  ],
+  [
+    "Enter text",
+    "Εισαγάγετε κείμενο"
+  ],
+  [
+    "Enter Secret",
+    "Εισαγάγετε μυστικό κλειδί"
+  ],
+  [
+    "Scan QR Code",
+    "Σάρωση κωδικού QR"
+  ],
+  [
+    "Enter Password",
+    "Εισαγάγετε κωδικό πρόσβασης"
+  ],
+  [
+    "Enter Value Here",
+    "Εισαγάγετε την τιμή εδώ"
+  ],
+  [
+    "Enter Field Name",
+    "Εισαγάγετε όνομα πεδίου"
+  ],
+  [
+    "Remove Field",
+    "Αφαίρεση πεδίου"
+  ],
+  [
+    "Generate Password",
+    "Δημιουργία κωδικού πρόσβασης"
+  ],
+  [
+    "Use",
+    "Χρήση"
+  ],
+  [
+    "Discard",
+    "Απόρριψη"
+  ],
+  [
+    "Password Generator",
+    "Γεννήτρια κωδικών πρόσβασης"
+  ],
+  [
+    "Dash",
+    "Παύλα"
+  ],
+  [
+    "Underscore",
+    "Κάτω παύλα"
+  ],
+  [
+    "Slash",
+    "Κάθετος"
+  ],
+  [
+    "Space Character",
+    "Κενό διάστημα"
+  ],
+  [
+    "passphrase",
+    "συνθηματική φράση"
+  ],
+  [
+    "random string",
+    "τυχαία συμβολοσειρά"
+  ],
+  [
+    "Word Separator",
+    "Διαχωριστικό λέξεων"
+  ],
+  [
+    "Language",
+    "Γλώσσα"
+  ],
+  [
+    "words",
+    "λέξεις"
+  ],
+  [
+    "length",
+    "μήκος"
+  ],
+  [
+    "Remove {0} from group",
+    "Αφαίρεση από την ομάδα: {0}"
+  ],
+  [
+    "Add {0} to group",
+    "Προσθήκη στην ομάδα: {0}"
+  ],
+  [
+    "Nothing Found",
+    "Δεν βρέθηκε τίποτα"
+  ],
+  [
+    "Please enter a Group name!",
+    "Εισαγάγετε όνομα ομάδας!"
+  ],
+  [
+    "Group name required!",
+    "Απαιτείται όνομα ομάδας!"
+  ],
+  [
+    "Couldn’t Save Group",
+    "Αδυναμία αποθήκευσης ομάδας"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "Θέλετε σίγουρα να αφαιρέσετε αυτή την ομάδα από το Space;"
+  ],
+  [
+    "Remove",
+    "Αφαίρεση"
+  ],
+  [
+    "Remove Group",
+    "Αφαίρεση ομάδας"
+  ],
+  [
+    "No group selected.",
+    "Δεν επιλέχθηκε ομάδα."
+  ],
+  [
+    "Rename",
+    "Μετονομασία"
+  ],
+  [
+    "Duplicate",
+    "Δημιουργία αντιγράφου"
+  ],
+  [
+    "Group access",
+    "Πρόσβαση ομάδας"
+  ],
+  [
+    "Restored from {0}",
+    "Επαναφορά από {0}"
+  ],
+  [
+    "by {0}",
+    "από {0}"
+  ],
+  [
+    "You",
+    "Εσείς"
+  ],
+  [
+    "Unknown user",
+    "Άγνωστος χρήστης"
+  ],
+  [
+    "Name",
+    "Όνομα"
+  ],
+  [
+    "<Unnamed>",
+    "<Χωρίς όνομα>"
+  ],
+  [
+    "Tags",
+    "Ετικέτες"
+  ],
+  [
+    "Restore",
+    "Επαναφορά"
+  ],
+  [
+    "no tags",
+    "χωρίς ετικέτες"
+  ],
+  [
+    "Fields",
+    "Πεδία"
+  ],
+  [
+    "no value",
+    "χωρίς τιμή"
+  ],
+  [
+    "restore",
+    "επαναφορά"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Θέλετε σίγουρα να επαναφέρετε το στοιχείο σε αυτή την έκδοση;"
+  ],
+  [
+    "Restore Version",
+    "Επαναφορά έκδοσης"
+  ],
+  [
+    "Generates rotating codes",
+    "Δημιουργεί κωδικούς που αλλάζουν περιοδικά"
+  ],
+  [
+    "Ignore/skip this column",
+    "Παράλειψη αυτής της στήλης"
+  ],
+  [
+    "Import Data",
+    "Εισαγωγή δεδομένων"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Επιλέξτε το σωστό όνομα και τύπο για κάθε στήλη παρακάτω."
+  ],
+  [
+    "First row contains field names",
+    "Η πρώτη σειρά περιέχει ονόματα πεδίων"
+  ],
+  [
+    "Name Column",
+    "Στήλη ονομάτων"
+  ],
+  [
+    "Tags Column",
+    "Στήλη ετικετών"
+  ],
+  [
+    "None",
+    "Κανένα"
+  ],
+  [
+    "Column {0}",
+    "Στήλη {0}"
+  ],
+  [
+    "Field Name",
+    "Όνομα πεδίου"
+  ],
+  [
+    "Enter field name",
+    "Εισαγάγετε όνομα πεδίου"
+  ],
+  [
+    "Field Type",
+    "Τύπος πεδίου"
+  ],
+  [
+    "Import {0} Items",
+    "Εισαγωγή στοιχείων ({0})"
+  ],
+  [
+    "This file is protected by a password.",
+    "Αυτό το αρχείο προστατεύεται με κωδικό πρόσβασης."
+  ],
+  [
+    "Wrong Password",
+    "Λάθος κωδικός πρόσβασης"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "Στοιχεία που εισήχθησαν επιτυχώς: {0}."
+  ],
+  [
+    "Import Complete",
+    "Η εισαγωγή ολοκληρώθηκε"
+  ],
+  [
+    "expired",
+    "έληξε"
+  ],
+  [
+    "accepted",
+    "έγινε αποδεκτή"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "Απαιτείται κωδικός επιβεβαίωσης"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Εισαγάγετε κωδικό επιβεβαίωσης!"
+  ],
+  [
+    "Invalid Confirmation Code",
+    "Μη έγκυρος κωδικός επιβεβαίωσης"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Λάθος κωδικός επιβεβαίωσης. Δοκιμάστε ξανά!"
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "Αδυναμία αποδοχής πρόσκλησης"
+  ],
+  [
+    "Invite Accepted",
+    "Η πρόσκληση έγινε αποδεκτή"
+  ],
+  [
+    "Invite",
+    "Πρόσκληση"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Αποδεχτήκατε την πρόσκληση. Θα ειδοποιηθείτε μόλις αποκτήσετε πρόσβαση."
+  ],
+  [
+    "Invite not found.",
+    "Η πρόσκληση δεν βρέθηκε."
+  ],
+  [
+    "Dismiss",
+    "Κλείσιμο"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "Το αίτημα από {0} αφορά την επιβεβαίωση της συμμετοχής σας στο"
+  ],
+  [
+    "{0} invited you to join",
+    "Έχετε πρόσκληση από {0} για συμμετοχή στο"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Έχετε ήδη αποδεχτεί αυτή την πρόσκληση!"
+  ],
+  [
+    "This invite has expired!",
+    "Αυτή η πρόσκληση έχει λήξει!"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Εισαγάγετε τον κωδικό επιβεβαίωσης που σας έδωσε ο κάτοχος του Space!"
+  ],
+  [
+    "Confirmation Code",
+    "Κωδικός επιβεβαίωσης"
+  ],
+  [
+    "Enter confirmation code",
+    "Εισαγάγετε κωδικό επιβεβαίωσης"
+  ],
+  [
+    "Accept Invite",
+    "Αποδοχή πρόσκλησης"
+  ],
+  [
+    "Not Now",
+    "Όχι τώρα"
+  ],
+  [
+    "This invite has expired",
+    "Η πρόσκληση έχει λήξει"
+  ],
+  [
+    "Accepted",
+    "Έγινε αποδεκτή"
+  ],
+  [
+    "expires {0}",
+    "λήγει {0}"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Θέλετε σίγουρα να διαγράψετε την πρόσκληση;"
+  ],
+  [
+    "Delete Invite",
+    "Διαγραφή πρόσκλησης"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "Αδυναμία διαγραφής πρόσκλησης"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "Αδυναμία επαναποστολής πρόσκλησης"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "Νέο μέλος στο Space σας: {0}!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "Αδυναμία επιβεβαίωσης πρόσκλησης"
+  ],
+  [
+    "No invite selected.",
+    "Δεν επιλέχθηκε πρόσκληση."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "Το μέλος {0} επιβεβαίωσε τη συμμετοχή του στο"
+  ],
+  [
+    "{0} accepted your invite to join",
+    "Το μέλος {0} αποδέχτηκε την πρόσκλησή σας για συμμετοχή στο"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "Θα χρειαστεί επίσης ο ακόλουθος κωδικός επιβεβαίωσης. Στείλτε τον χωριστά από την πρόσκληση:"
+  ],
+  [
+    "Resend",
+    "Επαναποστολή"
+  ],
+  [
+    "No item selected.",
+    "Δεν επιλέχθηκε στοιχείο."
+  ],
+  [
+    "Restored",
+    "Επαναφορά"
+  ],
+  [
+    "Created",
+    "Δημιουργία"
+  ],
+  [
+    "Edited",
+    "Επεξεργασία"
+  ],
+  [
+    "Enter Item Name",
+    "Εισαγάγετε όνομα στοιχείου"
+  ],
+  [
+    "Favorite",
+    "Αγαπημένο"
+  ],
+  [
+    "Field",
+    "Πεδίο"
+  ],
+  [
+    "More Options",
+    "Περισσότερες επιλογές"
+  ],
+  [
+    "Move To Vault ...",
+    "Μετακίνηση σε θησαυροφυλάκιο…"
+  ],
+  [
+    "Delete Item",
+    "Διαγραφή στοιχείου"
+  ],
+  [
+    "tags",
+    "ετικέτες"
+  ],
+  [
+    "Add Field",
+    "Προσθήκη πεδίου"
+  ],
+  [
+    "Passkey",
+    "Κλειδί πρόσβασης"
+  ],
+  [
+    "Passkeys",
+    "Κλειδιά πρόσβασης"
+  ],
+  [
+    "Last used",
+    "Τελευταία χρήση"
+  ],
+  [
+    "Never",
+    "Ποτέ"
+  ],
+  [
+    "Remove passkey",
+    "Αφαίρεση κλειδιού πρόσβασης"
+  ],
+  [
+    "Attachments",
+    "Συνημμένα"
+  ],
+  [
+    "Upload Attachment",
+    "Μεταφόρτωση συνημμένου"
+  ],
+  [
+    "Drag files here to upload",
+    "Σύρετε εδώ τα αρχεία για μεταφόρτωση"
+  ],
+  [
+    "Expiration",
+    "Λήξη"
+  ],
+  [
+    "Expire",
+    "Λήξη σε"
+  ],
+  [
+    "Days",
+    "Ημέρες"
+  ],
+  [
+    "days after being updated.",
+    "ημέρες από την ενημέρωση."
+  ],
+  [
+    "Remove Expiration",
+    "Κατάργηση λήξης"
+  ],
+  [
+    "Expires",
+    "Λήγει"
+  ],
+  [
+    "Expired",
+    "Έληξε"
+  ],
+  [
+    "Add Expiration",
+    "Προσθήκη λήξης"
+  ],
+  [
+    "History",
+    "Ιστορικό"
+  ],
+  [
+    "Current Version",
+    "Τρέχουσα έκδοση"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Θέλετε σίγουρα να αφαιρέσετε αυτό το πεδίο;"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "Να διαγραφεί αυτό το κλειδί πρόσβασης από το Padloc; Για ανάκληση, αφαιρέστε το και από τις ρυθμίσεις ασφαλείας του λογαριασμού σας στον ιστότοπο {0}."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Να διαγραφεί αυτό το στοιχείο και όλα τα κλειδιά πρόσβασής του; Για να τα ανακαλέσετε, αφαιρέστε τα και από τους ιστοτόπους όπου τα καταχωρίσατε."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Θέλετε σίγουρα να διαγράψετε αυτό το στοιχείο;"
+  ],
+  [
+    "Delete Vault Item",
+    "Διαγραφή στοιχείου θησαυροφυλακίου"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Δεν είναι δυνατή η μετακίνηση στοιχείων με συνημμένα!"
+  ],
+  [
+    "Can’t Move Item",
+    "Αδυναμία μετακίνησης στοιχείου"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "Το επιλεγμένο αρχείο είναι πολύ μεγάλο! Υποστηρίζονται αρχεία έως 5 MB."
+  ],
+  [
+    "File Too Large",
+    "Πολύ μεγάλο αρχείο"
+  ],
+  [
+    "File uploaded successfully!",
+    "Το αρχείο μεταφορτώθηκε!"
+  ],
+  [
+    "Invalid QR Code",
+    "Μη έγκυρος κωδικός QR"
+  ],
+  [
+    "New Item",
+    "Νέο στοιχείο"
+  ],
+  [
+    "copied",
+    "αντιγράφηκε"
+  ],
+  [
+    "No Fields",
+    "Χωρίς πεδία"
+  ],
+  [
+    "This item has no fields.",
+    "Αυτό το στοιχείο δεν έχει πεδία."
+  ],
+  [
+    "Your search did not match any items.",
+    "Δεν βρέθηκαν στοιχεία που να ταιριάζουν στην αναζήτηση."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "Αυτό το θησαυροφυλάκιο δεν έχει ακόμη στοιχεία."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "Δεν έχετε ακόμη συνημμένα."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "Δεν έχετε ακόμη κλειδιά πρόσβασης."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "Δεν έχετε ακόμη αγαπημένα."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Δεν έχετε χρησιμοποιήσει πρόσφατα κανένα στοιχείο!"
+  ],
+  [
+    "You don't have any items yet.",
+    "Δεν έχετε ακόμη στοιχεία."
+  ],
+  [
+    "Favorites",
+    "Αγαπημένα"
+  ],
+  [
+    "Recently Used",
+    "Πρόσφατα"
+  ],
+  [
+    "Search...",
+    "Αναζήτηση…"
+  ],
+  [
+    "{0} items selected",
+    "Επιλεγμένα στοιχεία: {0}"
+  ],
+  [
+    "Type To Search",
+    "Πληκτρολογήστε για αναζήτηση"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Κάποια επιλεγμένα στοιχεία δεν μπορούν να διαγραφούν επειδή δεν έχετε δικαίωμα εγγραφής στα θησαυροφυλάκιά τους. Να διαγραφούν τα υπόλοιπα;"
+  ],
+  [
+    "Yes",
+    "Ναι"
+  ],
+  [
+    "No",
+    "Όχι"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "Ορισμένα στοιχεία δεν μπορούν να διαγραφούν"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Θέλετε σίγουρα να διαγράψετε αυτά τα στοιχεία; Η ενέργεια δεν αναιρείται!"
+  ],
+  [
+    "Delete {0} Items",
+    "Διαγραφή στοιχείων ({0})"
+  ],
+  [
+    "Delete Items",
+    "Διαγραφή στοιχείων"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Κάποια επιλεγμένα στοιχεία έχουν συνημμένα και δεν μπορούν να μετακινηθούν. Να μετακινηθούν τα υπόλοιπα;"
+  ],
+  [
+    "Items with Attachments",
+    "Στοιχεία με συνημμένα"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Κάποια επιλεγμένα στοιχεία δεν μπορούν να μετακινηθούν επειδή δεν έχετε δικαίωμα εγγραφής στα θησαυροφυλάκιά τους. Να μετακινηθούν τα υπόλοιπα;"
+  ],
+  [
+    "Read-Only Items",
+    "Στοιχεία μόνο για ανάγνωση"
+  ],
+  [
+    "Authentication Failed",
+    "Αποτυχία ελέγχου ταυτότητας"
+  ],
+  [
+    "Try Again",
+    "Δοκιμάστε ξανά"
+  ],
+  [
+    "Try Another Method",
+    "Δοκιμάστε άλλη μέθοδο"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Εισαγάγετε έγκυρη διεύθυνση email!"
+  ],
+  [
+    "Invalid Email Address",
+    "Μη έγκυρη διεύθυνση email"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Δεν υπάρχει λογαριασμός με αυτή τη διεύθυνση email!"
+  ],
+  [
+    "Sign Up",
+    "Εγγραφή"
+  ],
+  [
+    "Account Not Found",
+    "Ο λογαριασμός δεν βρέθηκε"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Να προστεθεί αυτή η συσκευή στις αξιόπιστες συσκευές;"
+  ],
+  [
+    "Add Trusted Device",
+    "Προσθήκη αξιόπιστης συσκευής"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "Η επαλήθευση του email σας απέτυχε. Ξεκινήστε από την αρχή!"
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Λάθος κύριος κωδικός πρόσβασης. Δοκιμάστε ξανά!"
+  ],
+  [
+    "Can't remember your master password?",
+    "Ξεχάσατε τον κύριο κωδικό πρόσβασής σας;"
+  ],
+  [
+    "Recover Account",
+    "Ανάκτηση λογαριασμού"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "Η επαλήθευση της συνεδρίας απέτυχε. Ξεκινήστε από την αρχή!"
+  ],
+  [
+    "Login Failed",
+    "Αποτυχία σύνδεσης"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "Συνιστούμε έναν τυχαία δημιουργημένο κωδικό πρόσβασης που είναι ισχυρός και εύκολος στην απομνημόνευση."
+  ],
+  [
+    "Keep This One",
+    "Διατήρηση αυτού του κωδικού"
+  ],
+  [
+    "Generate Another",
+    "Δημιουργία άλλου"
+  ],
+  [
+    "Choose My Own",
+    "Επιλογή δικού μου"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Θέλετε διαφορετικό κύριο κωδικό πρόσβασης;"
+  ],
+  [
+    "Choose Own Master Password",
+    "Επιλογή δικού μου κύριου κωδικού"
+  ],
+  [
+    "Master password",
+    "Κύριος κωδικός πρόσβασης"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "Ο κωδικός σας είναι αδύναμος, οπότε διευκολύνει την παραβίαση της κρυπτογράφησης των δεδομένων σας. Χρησιμοποιήστε μεγαλύτερο κωδικό ή συνδυάστε κεφαλαία, πεζά, ειδικούς χαρακτήρες και αριθμούς!"
+  ],
+  [
+    "Choose Different Password",
+    "Επιλογή άλλου κωδικού"
+  ],
+  [
+    "Use Anyway",
+    "Χρήση ούτως ή άλλως"
+  ],
+  [
+    "WARNING: Weak Password",
+    "ΠΡΟΣΟΧΗ! Αδύναμος κωδικός"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "Οι κύριοι κωδικοί δεν ταιριάζουν. Δοκιμάστε ξανά!"
+  ],
+  [
+    "Server error.",
+    "Σφάλμα διακομιστή."
+  ],
+  [
+    "Sign-Up Failed",
+    "Αποτυχία εγγραφής"
+  ],
+  [
+    "An account with this email address already exists!",
+    "Υπάρχει ήδη λογαριασμός με αυτή τη διεύθυνση email!"
+  ],
+  [
+    "Login",
+    "Σύνδεση"
+  ],
+  [
+    "Change Email",
+    "Αλλαγή email"
+  ],
+  [
+    "Account Exists",
+    "Ο λογαριασμός υπάρχει ήδη"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Δεν έχετε ακόμη λογαριασμό Padloc 4, αλλά βρήκαμε λογαριασμό από παλαιότερη έκδοση. Θέλετε να τον μεταφέρετε τώρα στο Padloc 4;"
+  ],
+  [
+    "Migrate",
+    "Μεταφορά"
+  ],
+  [
+    "Learn More",
+    "Μάθετε περισσότερα"
+  ],
+  [
+    "Migrating Account",
+    "Μεταφορά λογαριασμού"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "Ο λογαριασμός και όλα τα σχετικά δεδομένα μεταφέρθηκαν! Θέλετε να διαγράψετε τώρα τον παλιό λογαριασμό;"
+  ],
+  [
+    "Delete Legacy Account",
+    "Διαγραφή παλιού λογαριασμού"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Έτοιμοι! Οι παλιότερες εκδόσεις της εφαρμογής δεν παρέχουν πρόσβαση στον λογαριασμό Padloc 4. Εγκαταστήστε την τελευταία έκδοση σε όλες τις συσκευές σας. (Θα βρείτε συνδέσμους για όλες τις πλατφόρμες στο https://padloc.app/downloads/). Καλή χρήση του Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "Η μεταφορά ολοκληρώθηκε"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Δυστυχώς, η μεταφορά των δεδομένων σας δεν ολοκληρώθηκε."
+  ],
+  [
+    "Migration Failed",
+    "Η μεταφορά απέτυχε"
+  ],
+  [
+    "Admin Portal",
+    "Πύλη διαχειριστή"
+  ],
+  [
+    "has invited you to join their Space",
+    "σας προσκαλεί στο δικό του Space"
+  ],
+  [
+    "Enter email address",
+    "Εισαγάγετε διεύθυνση email"
+  ],
+  [
+    "Email Address",
+    "Διεύθυνση email"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Καλώς ήρθατε! Εισαγάγετε τη διεύθυνση email σας για να συνεχίσετε."
+  ],
+  [
+    "Continue",
+    "Συνέχεια"
+  ],
+  [
+    "Display name",
+    "Εμφανιζόμενο όνομα"
+  ],
+  [
+    "Enter display name",
+    "Εισαγάγετε εμφανιζόμενο όνομα"
+  ],
+  [
+    "Create Account",
+    "Δημιουργία λογαριασμού"
+  ],
+  [
+    "Master Password",
+    "Κύριος κωδικός πρόσβασης"
+  ],
+  [
+    "Say hello to your",
+    "Αυτός είναι ο δικός σας"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Πατήστε για εμφάνιση]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Τοποθετήστε τον δείκτη για εμφάνιση]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Η τυχαία συνθηματική φράση δημιουργήθηκε ειδικά για εσάς. Είναι ασφαλής και εύκολη στην απομνημόνευση."
+  ],
+  [
+    "Don't like it?",
+    "Δεν σας αρέσει;"
+  ],
+  [
+    "Try Another One",
+    "Δοκιμάστε άλλον"
+  ],
+  [
+    "Choose Your Own",
+    "Επιλέξτε δικό σας"
+  ],
+  [
+    "Change Name",
+    "Αλλαγή ονόματος"
+  ],
+  [
+    "Repeat Master Password",
+    "Επαναλάβετε τον κύριο κωδικό"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "Ο κύριος κωδικός πρόσβασης είναι ο τελευταίος που θα χρειαστεί να θυμάστε. Απομνημονεύστε τον και μην τον αποκαλύψετε ποτέ σε κανέναν, ούτε σε εμάς! Συνιστούμε να τον γράψετε σε χαρτί και να τον φυλάξετε σε ασφαλές μέρος, τουλάχιστον μέχρι να τον μάθετε καλά."
+  ],
+  [
+    "Change Password",
+    "Αλλαγή κωδικού πρόσβασης"
+  ],
+  [
+    "All set!",
+    "Όλα έτοιμα!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "Ο λογαριασμός δημιουργήθηκε. Καλή χρήση του {0}!"
+  ],
+  [
+    "Get Started",
+    "Έναρξη"
+  ],
+  [
+    "Owner",
+    "Κάτοχος"
+  ],
+  [
+    "Admin",
+    "Διαχειριστής"
+  ],
+  [
+    "Member",
+    "Μέλος"
+  ],
+  [
+    "Provisioned",
+    "Αυτόματη παροχή"
+  ],
+  [
+    "Suspended",
+    "Σε αναστολή"
+  ],
+  [
+    "No access",
+    "Χωρίς πρόσβαση"
+  ],
+  [
+    "Group",
+    "Ομάδα"
+  ],
+  [
+    "Read",
+    "Ανάγνωση"
+  ],
+  [
+    "Write",
+    "Εγγραφή"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Αυτό το Space δεν έχει ακόμη ομάδες."
+  ],
+  [
+    "Add to group",
+    "Προσθήκη σε ομάδα"
+  ],
+  [
+    "Remove from {0}",
+    "Αφαίρεση από {0}"
+  ],
+  [
+    "Add to {0}",
+    "Προσθήκη σε {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Παρουσιάστηκε σφάλμα κατά την επεξεργασία του αιτήματός σας. Δοκιμάστε ξανά αργότερα!"
+  ],
+  [
+    "Couldn’t Save Member",
+    "Αδυναμία αποθήκευσης μέλους"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "Θέλετε σίγουρα να αφαιρέσετε αυτό το μέλος από το Space;"
+  ],
+  [
+    "Remove Member",
+    "Αφαίρεση μέλους"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "Αδυναμία αφαίρεσης μέλους"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Θέλετε σίγουρα να ορίσετε αυτό το μέλος ως διαχειριστή; Οι διαχειριστές μπορούν να διαχειρίζονται θησαυροφυλάκια, ομάδες και δικαιώματα."
+  ],
+  [
+    "Make Admin",
+    "Ορισμός ως διαχειριστή"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "Αδυναμία ορισμού διαχειριστή"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Θέλετε σίγουρα να μεταβιβάσετε την κυριότητα αυτού του Space στον χρήστη {0};"
+  ],
+  [
+    "Make Owner",
+    "Ορισμός ως κατόχου"
+  ],
+  [
+    "Transfer Ownership",
+    "Μεταβίβαση κυριότητας"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Η κυριότητα του Space μεταβιβάστηκε!"
+  ],
+  [
+    "Ownership Transferred",
+    "Η κυριότητα μεταβιβάστηκε"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "Αποτυχία μεταβίβασης κυριότητας"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Θέλετε σίγουρα να αφαιρέσετε τον ρόλο διαχειριστή από αυτό το μέλος;"
+  ],
+  [
+    "Remove Admin",
+    "Αφαίρεση δικαιωμάτων διαχειριστή"
+  ],
+  [
+    "Remove Admin Role",
+    "Αφαίρεση ρόλου διαχειριστή"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "Αδυναμία αφαίρεσης ρόλου διαχειριστή"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Θέλετε σίγουρα να θέσετε αυτό το μέλος σε αναστολή;"
+  ],
+  [
+    "Suspend Member",
+    "Αναστολή μέλους"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "Αδυναμία αναστολής μέλους"
+  ],
+  [
+    "No member selected.",
+    "Δεν επιλέχθηκε μέλος."
+  ],
+  [
+    "Suspend",
+    "Αναστολή"
+  ],
+  [
+    "Unsuspend",
+    "Άρση αναστολής"
+  ],
+  [
+    "Member access",
+    "Πρόσβαση μέλους"
+  ],
+  [
+    "Close",
+    "Κλείσιμο"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "Για τον συγχρονισμό αυτού του θησαυροφυλακίου απαιτείται νεότερη έκδοση του {0}. Ενημερώστε την εφαρμογή στην τελευταία έκδοση!"
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Ο συγχρονισμός απέτυχε επειδή δεν έχετε πλέον πρόσβαση στο θησαυροφυλάκιο."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Ο συγχρονισμός απέτυχε επειδή δεν έχετε προς το παρόν πρόσβαση στα δεδομένα του θησαυροφυλακίου."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Παρουσιάστηκε άγνωστο σφάλμα κατά τον συγχρονισμό του θησαυροφυλακίου. Αν το πρόβλημα επιμένει, επικοινωνήστε με την υποστήριξη."
+  ],
+  [
+    "My Vault",
+    "Το θησαυροφυλάκιό μου"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "Δεν έχουν κοινοποιηθεί ακόμη θησαυροφυλάκια σε εσάς."
+  ],
+  [
+    "Manage",
+    "Διαχείριση"
+  ],
+  [
+    "New Space",
+    "Νέο Space"
+  ],
+  [
+    "Manage Tags",
+    "Διαχείριση ετικετών"
+  ],
+  [
+    "Support",
+    "Υποστήριξη"
+  ],
+  [
+    "Lock App",
+    "Κλείδωμα εφαρμογής"
+  ],
+  [
+    "Theme:",
+    "Θέμα:"
+  ],
+  [
+    "Last Sync:",
+    "Τελευταίος συγχρονισμός:"
+  ],
+  [
+    "{0} Items",
+    "στοιχεία ({0})"
+  ],
+  [
+    "Move {0} To",
+    "Μετακίνηση {0} σε"
+  ],
+  [
+    "No target vaults available!",
+    "Δεν υπάρχουν διαθέσιμα θησαυροφυλάκια προορισμού!"
+  ],
+  [
+    "Vault",
+    "Θησαυροφυλάκιο"
+  ],
+  [
+    "Move Item",
+    "Μετακίνηση στοιχείου"
+  ],
+  [
+    "Move Items",
+    "Μετακίνηση στοιχείων"
+  ],
+  [
+    "Couldn’t Move Items",
+    "Αδυναμία μετακίνησης στοιχείων"
+  ],
+  [
+    "Members",
+    "Μέλη"
+  ],
+  [
+    "Groups",
+    "Ομάδες"
+  ],
+  [
+    "Vaults",
+    "Θησαυροφυλάκια"
+  ],
+  [
+    "via",
+    "μέσω"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "Αυτό το Space δεν έχει ακόμη θησαυροφυλάκια."
+  ],
+  [
+    "Access to {0}",
+    "Πρόσβαση σε {0}"
+  ],
+  [
+    "Add members",
+    "Προσθήκη μελών"
+  ],
+  [
+    "Search members",
+    "Αναζήτηση μελών"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Θέλετε σίγουρα να διαγράψετε αυτό το Space; Θα χαθούν όλα τα συνδεδεμένα θησαυροφυλάκια και τα δεδομένα τους. Η ενέργεια δεν αναιρείται."
+  ],
+  [
+    "Delete Space",
+    "Διαγραφή Space"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Πληκτρολογήστε «DELETE» για επιβεβαίωση"
+  ],
+  [
+    "Space deleted successfully.",
+    "Το Space διαγράφηκε."
+  ],
+  [
+    "Rename Space",
+    "Μετονομασία Space"
+  ],
+  [
+    "Company Name",
+    "Επωνυμία εταιρείας"
+  ],
+  [
+    "Enter company name",
+    "Εισαγάγετε επωνυμία εταιρείας"
+  ],
+  [
+    "Please enter a name!",
+    "Εισαγάγετε όνομα!"
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Να αντικατασταθούν τα κρυπτογραφικά κλειδιά αυτού του Space; Θα χρειαστεί νέα επιβεβαίωση της συμμετοχής όλων των μελών, αλλά δεν θα χαθούν δεδομένα."
+  ],
+  [
+    "Confirm",
+    "Επιβεβαίωση"
+  ],
+  [
+    "Rotate Space Keys",
+    "Αντικατάσταση κλειδιών Space"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Τα κρυπτογραφικά κλειδιά του Space αντικαταστάθηκαν. Στάλθηκαν αιτήματα επιβεβαίωσης συμμετοχής σε όλα τα μέλη."
+  ],
+  [
+    "Space Keys Rotated",
+    "Τα κλειδιά του Space αντικαταστάθηκαν"
+  ],
+  [
+    "Key Rotation Failed",
+    "Αποτυχία αντικατάστασης κλειδιών"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Να ενεργοποιηθεί ο συγχρονισμός καταλόγου μέσω SCIM για αυτό το Space; Θα λάβετε μια μοναδική διεύθυνση URL για τον διακομιστή Active Directory ή LDAP, ώστε να συγχρονίζετε και να προσθέτετε μέλη."
+  ],
+  [
+    "Enable Directory Sync",
+    "Ενεργοποίηση συγχρονισμού καταλόγου"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Να απενεργοποιηθεί ο συγχρονισμός καταλόγου; Τα μέλη δεν θα συγχρονίζονται και δεν θα προστίθενται πλέον αυτόματα."
+  ],
+  [
+    "Disable Directory Sync",
+    "Απενεργοποίηση συγχρονισμού καταλόγου"
+  ],
+  [
+    "Security",
+    "Ασφάλεια"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Αντικατάσταση κρυπτογραφικών κλειδιών"
+  ],
+  [
+    "Billing",
+    "Χρεώσεις"
+  ],
+  [
+    "Manage Billing",
+    "Διαχείριση χρεώσεων"
+  ],
+  [
+    "Change Space Name",
+    "Αλλαγή ονόματος Space"
+  ],
+  [
+    "Directory Sync",
+    "Συγχρονισμός καταλόγου"
+  ],
+  [
+    "SCIM Tenant Url",
+    "URL μισθωτή SCIM"
+  ],
+  [
+    "Tenant URL",
+    "URL μισθωτή"
+  ],
+  [
+    "SCIM Secret Token",
+    "Μυστικό διακριτικό SCIM"
+  ],
+  [
+    "Secret Token",
+    "Μυστικό διακριτικό"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "Προσκλήσεις που δημιουργήθηκαν: {0}"
+  ],
+  [
+    "Invites Created",
+    "Οι προσκλήσεις δημιουργήθηκαν"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "Προσκλήσεις σε αναμονή επιβεβαίωσης από εσάς"
+  ],
+  [
+    "Create Group",
+    "Δημιουργία ομάδας"
+  ],
+  [
+    "Create Vault",
+    "Δημιουργία θησαυροφυλακίου"
+  ],
+  [
+    "This Space is frozen",
+    "Αυτό το Space έχει παγώσει"
+  ],
+  [
+    "Review Billing",
+    "Έλεγχος χρεώσεων"
+  ],
+  [
+    "Frozen",
+    "Σε πάγωμα"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "Αυτό το Space δεν έχει ακόμη προσκλήσεις."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "Αποτυχία σάρωσης κωδικού QR. Σφάλμα: "
+  ],
+  [
+    "QR Scan Failed",
+    "Αποτυχία σάρωσης QR"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "Δεν ήταν δυνατή η διακοπή του σαρωτή QR. Κλείστε και ανοίξτε ξανά την εφαρμογή."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "Αδυναμία διακοπής σαρωτή"
+  ],
+  [
+    "Public Key Fingerprint",
+    "Αποτύπωμα δημόσιου κλειδιού"
+  ],
+  [
+    "Back To Login",
+    "Επιστροφή στη σύνδεση"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Εισαγάγετε τη διεύθυνση email και τον νέο κύριο κωδικό σας."
+  ],
+  [
+    "New Master Password",
+    "Νέος κύριος κωδικός πρόσβασης"
+  ],
+  [
+    "Enter new master password",
+    "Εισαγάγετε νέο κύριο κωδικό"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "ΠΡΟΣΟΧΗ! Αδύναμος κωδικός!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "ΣΗΜΑΝΤΙΚΟ! ΔΙΑΒΑΣΤΕ ΠΡΟΣΕΚΤΙΚΑ: Το {0} έχει σχεδιαστεί έτσι ώστε, ακόμη κι αν θέλαμε, να μην μπορούμε να αποκτήσουμε πρόσβαση στα κρυπτογραφημένα δεδομένα των θησαυροφυλακίων σας. Αυτό είναι απαραίτητο για την ασφάλειά σας, αλλά έχει τις εξής συνέπειες:"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "Όλα τα δεδομένα στο προσωπικό σας θησαυροφυλάκιο θα χαθούν οριστικά και δεν θα μπορούν να ανακτηθούν."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Η συμμετοχή σας σε όλα τα Spaces θα ανασταλεί προσωρινά μέχρι να την επιβεβαιώσουν οι κάτοχοί τους."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Όλα τα μέλη των Spaces που σας ανήκουν θα τεθούν προσωρινά σε αναστολή μέχρι να τα επιβεβαιώσετε."
+  ],
+  [
+    "Please enter a master password!",
+    "Εισαγάγετε κύριο κωδικό πρόσβασης!"
+  ],
+  [
+    "Master Password Required",
+    "Απαιτείται κύριος κωδικός"
+  ],
+  [
+    "Passwords Don’t Match",
+    "Οι κωδικοί δεν ταιριάζουν"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "Όλα τα δεδομένα στο προσωπικό σας θησαυροφυλάκιο **ΘΑ ΔΙΑΓΡΑΦΟΥΝ** και δεν θα μπορούν να ανακτηθούν!"
+  ],
+  [
+    "Delete data and recover account",
+    "Διαγραφή δεδομένων και ανάκτηση λογαριασμού"
+  ],
+  [
+    "Account recovery successful!",
+    "Ο λογαριασμός ανακτήθηκε!"
+  ],
+  [
+    "Account Recovery",
+    "Ανάκτηση λογαριασμού"
+  ],
+  [
+    "All",
+    "Όλα"
+  ],
+  [
+    "Info",
+    "Πληροφορίες"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Όλες οι αναφορές ασφάλειας έχουν απενεργοποιηθεί."
+  ],
+  [
+    "Enable In Settings",
+    "Ενεργοποίηση στις ρυθμίσεις"
+  ],
+  [
+    "Text Mode",
+    "Λειτουργία κειμένου"
+  ],
+  [
+    "Bold",
+    "Έντονα"
+  ],
+  [
+    "Italic",
+    "Πλάγια"
+  ],
+  [
+    "Strikethrough",
+    "Διαγράμμιση"
+  ],
+  [
+    "Unordered List",
+    "Λίστα με κουκκίδες"
+  ],
+  [
+    "Ordered List",
+    "Αριθμημένη λίστα"
+  ],
+  [
+    "Blockquote",
+    "Παράθεση"
+  ],
+  [
+    "Code Block",
+    "Μπλοκ κώδικα"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Εισαγωγή οριζόντιας γραμμής"
+  ],
+  [
+    "Enter note",
+    "Εισαγάγετε σημείωση"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Σύρετε για αλλαγή σειράς ή χρησιμοποιήστε τα βέλη πάνω και κάτω"
+  ],
+  [
+    "Clear search",
+    "Εκκαθάριση αναζήτησης"
+  ],
+  [
+    "Read-only",
+    "Μόνο για ανάγνωση"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Θέλετε σίγουρα να αλλάξετε τη διεύθυνση email σας σε {0}; Εισαγάγετε τον κύριο κωδικό σας για να συνεχίσετε."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "ΠΡΟΣΟΧΗ! Η συμμετοχή σας στα Spaces που δεν σας ανήκουν θα ανασταλεί. Θα χάσετε την πρόσβαση στα κοινόχρηστα θησαυροφυλάκια μέχρι να άρει την αναστολή ο κάτοχος του αντίστοιχου Space."
+  ],
+  [
+    "Change Email Address",
+    "Αλλαγή διεύθυνσης email"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "Η διεύθυνση email άλλαξε!"
+  ],
+  [
+    "Couldn’t Change Email",
+    "Αδυναμία αλλαγής email"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "Αδυναμία αποθήκευσης εμφανιζόμενου ονόματος"
+  ],
+  [
+    "Do you really want to log out?",
+    "Θέλετε σίγουρα να αποσυνδεθείτε;"
+  ],
+  [
+    "Log Out",
+    "Αποσύνδεση"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Εισαγάγετε τον κύριο κωδικό πρόσβασής σας για να συνεχίσετε."
+  ],
+  [
+    "Delete Account",
+    "Διαγραφή λογαριασμού"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Θέλετε σίγουρα να διαγράψετε αυτόν τον λογαριασμό; Θα χάσετε όλα τα συνδεδεμένα θησαυροφυλάκια και τα δεδομένα τους και θα ακυρωθούν αμέσως όλες οι ενεργές συνδρομές. Αυτή η ενέργεια δεν αναιρείται!"
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Μαζί με τον λογαριασμό σας θα διαγραφούν και τα παρακάτω Spaces που σας ανήκουν:"
+  ],
+  [
+    "Account",
+    "Λογαριασμός"
+  ],
+  [
+    "Profile",
+    "Προφίλ"
+  ],
+  [
+    "Email",
+    "Email"
+  ],
+  [
+    "Display Name",
+    "Εμφανιζόμενο όνομα"
+  ],
+  [
+    "Account Actions",
+    "Ενέργειες λογαριασμού"
+  ],
+  [
+    "Display",
+    "Εμφάνιση"
+  ],
+  [
+    "Theme",
+    "Θέμα"
+  ],
+  [
+    "System",
+    "Συστήματος"
+  ],
+  [
+    "Light",
+    "Φωτεινό"
+  ],
+  [
+    "Dark",
+    "Σκούρο"
+  ],
+  [
+    "List View",
+    "Προβολή λίστας"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "Εμφάνιση πεδίων κάτω από το όνομα κάθε στοιχείου. Απενεργοποιήστε αυτή την επιλογή για πιο συμπαγή λίστα."
+  ],
+  [
+    "Show Fields",
+    "Εμφάνιση πεδίων"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "Αποκαλύψτε ένα κρυμμένο πεδίο στη λίστα στοιχείων του θησαυροφυλακίου περνώντας τον δείκτη από πάνω του."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "Αποκάλυψη κρυμμένων πεδίων με τον δείκτη"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "Αυτόματη φόρτωση εικονιδίων ιστοτόπων για στοιχεία με URL."
+  ],
+  [
+    "Enable Favicons",
+    "Ενεργοποίηση εικονιδίων ιστοτόπων"
+  ],
+  [
+    "Detail View",
+    "Προβολή λεπτομερειών"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "Αποκαλύψτε κρυμμένες τιμές, όπως κωδικούς πρόσβασης και αριθμούς πιστωτικών καρτών, περνώντας τον δείκτη από πάνω τους."
+  ],
+  [
+    "Extension",
+    "Επέκταση"
+  ],
+  [
+    "Badge",
+    "Σήμα"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Αν ενεργοποιήσετε αυτή την επιλογή, στο εικονίδιο της επέκτασης θα εμφανίζεται ένα σήμα με το πλήθος των στοιχείων που αντιστοιχούν στην ενεργή καρτέλα, εφόσον υπάρχουν. ΣΗΜΕΙΩΣΗ: Η αλλαγή μπορεί να χρειαστεί έως και ένα λεπτό για να εφαρμοστεί."
+  ],
+  [
+    "Enable Badge",
+    "Ενεργοποίηση σήματος"
+  ],
+  [
+    "Please enter your current password!",
+    "Εισαγάγετε τον τρέχοντα κωδικό πρόσβασής σας!"
+  ],
+  [
+    "Change Master Password",
+    "Αλλαγή κύριου κωδικού πρόσβασης"
+  ],
+  [
+    "Enter Current Password",
+    "Εισαγάγετε τον τρέχοντα κωδικό πρόσβασης"
+  ],
+  [
+    "Enter current password",
+    "Εισαγάγετε τον τρέχοντα κωδικό πρόσβασης"
+  ],
+  [
+    "Now choose a new master password!",
+    "Τώρα επιλέξτε νέο κύριο κωδικό πρόσβασης!"
+  ],
+  [
+    "Enter New Password",
+    "Εισαγάγετε νέο κωδικό πρόσβασης"
+  ],
+  [
+    "Enter new password",
+    "Εισαγάγετε νέο κωδικό πρόσβασης"
+  ],
+  [
+    "Please enter a password!",
+    "Εισαγάγετε κωδικό πρόσβασης!"
+  ],
+  [
+    "Please confirm your new password!",
+    "Επιβεβαιώστε τον νέο κωδικό πρόσβασής σας!"
+  ],
+  [
+    "Repeat New Password",
+    "Επαναλάβετε τον νέο κωδικό πρόσβασης"
+  ],
+  [
+    "Repeat new password",
+    "Επαναλάβετε τον νέο κωδικό πρόσβασης"
+  ],
+  [
+    "Master password changed successfully.",
+    "Ο κύριος κωδικός πρόσβασης άλλαξε με επιτυχία."
+  ],
+  [
+    "Master Password Changed",
+    "Ο κύριος κωδικός πρόσβασης άλλαξε"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Θέλετε σίγουρα να απενεργοποιήσετε το βιομετρικό ξεκλείδωμα σε αυτή τη συσκευή;"
+  ],
+  [
+    "Disable",
+    "Απενεργοποίηση"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Απενεργοποίηση βιομετρικού ξεκλειδώματος"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Τι είδους μέσο ελέγχου ταυτότητας πολλών παραγόντων θέλετε να προσθέσετε;"
+  ],
+  [
+    "Failed to add authenticator",
+    "Αδυναμία προσθήκης μέσου ελέγχου ταυτότητας"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Θέλετε σίγουρα να διαγράψετε αυτό το μέσο ελέγχου ταυτότητας;"
+  ],
+  [
+    "Delete Authenticator",
+    "Διαγραφή μέσου ελέγχου ταυτότητας"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Θέλετε σίγουρα να τερματίσετε αυτή τη συνεδρία;"
+  ],
+  [
+    "Revoke",
+    "Ανάκληση"
+  ],
+  [
+    "Revoke Session",
+    "Τερματισμός συνεδρίας"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Θέλετε σίγουρα να αφαιρέσετε αυτή τη συσκευή από τις αξιόπιστες συσκευές σας;"
+  ],
+  [
+    "Remove Trusted Device",
+    "Αφαίρεση αξιόπιστης συσκευής"
+  ],
+  [
+    "The test was successfull!",
+    "Η δοκιμή ήταν επιτυχής!"
+  ],
+  [
+    "Test Authenticator",
+    "Δοκιμή μέσου ελέγχου ταυτότητας"
+  ],
+  [
+    "Test failed!",
+    "Η δοκιμή απέτυχε!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "Η δοκιμή απέτυχε! Σφάλμα: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Θέλετε σίγουρα να ανακαλέσετε το βιομετρικό ξεκλείδωμα για τη συσκευή «{0}»;"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Ανάκληση βιομετρικού ξεκλειδώματος"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Έλεγχος ταυτότητας πολλών παραγόντων"
+  ],
+  [
+    "not activated",
+    "χωρίς ενεργοποίηση"
+  ],
+  [
+    "revoked",
+    "ανακλήθηκε"
+  ],
+  [
+    "never",
+    "ποτέ"
+  ],
+  [
+    "Test",
+    "Δοκιμή"
+  ],
+  [
+    "Add MFA Method",
+    "Προσθήκη μεθόδου MFA"
+  ],
+  [
+    "Unknown Device",
+    "Άγνωστη συσκευή"
+  ],
+  [
+    "Active Sessions",
+    "Ενεργές συνεδρίες"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "Οι ενεργές συνεδρίες δείχνουν από ποιες συσκευές ή προγράμματα περιήγησης έχετε συνδεθεί στον λογαριασμό σας. Οι συνεδρίες δεν τερματίζονται αυτόματα όταν κλείνετε ή απεγκαθιστάτε το Padloc (ή όταν κλείνετε την καρτέλα του προγράμματος περιήγησης στη διαδικτυακή έκδοση). Έτσι, ενδέχεται να βλέπετε ενεργές συνεδρίες ακόμα και σε συσκευές όπου έχετε καιρό να χρησιμοποιήσετε το Padloc. Αν δεν ξέρετε σε ποια συσκευή ανήκει μια συνεδρία, απλώς τερματίστε τη."
+  ],
+  [
+    "Unknown",
+    "Άγνωστο"
+  ],
+  [
+    "Unknown City",
+    "Άγνωστη πόλη"
+  ],
+  [
+    "Unknown Country",
+    "Άγνωστη χώρα"
+  ],
+  [
+    "Current Session",
+    "Τρέχουσα συνεδρία"
+  ],
+  [
+    "Trusted Devices",
+    "Αξιόπιστες συσκευές"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "Οι αξιόπιστες συσκευές εξαιρούνται από τον έλεγχο ταυτότητας πολλών παραγόντων. Για να συνδεθείτε από αυτές αρκούν το email και ο κύριος κωδικός πρόσβασής σας. Αν έχετε χάσει ή δεν αναγνωρίζετε κάποια από αυτές τις συσκευές, φροντίστε να την αφαιρέσετε."
+  ],
+  [
+    "Current Device",
+    "Τρέχουσα συσκευή"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "Δεν έχετε ακόμα αξιόπιστες συσκευές."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "Η συσκευή δεν υποστηρίζει βιομετρικό ξεκλείδωμα."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "Ενεργοποίηση βιομετρικού ξεκλειδώματος"
+  ],
+  [
+    "Manage other devices",
+    "Διαχείριση άλλων συσκευών"
+  ],
+  [
+    "Weak Passwords",
+    "Αδύναμοι κωδικοί πρόσβασης"
+  ],
+  [
+    "Reused Passwords",
+    "Επαναχρησιμοποιημένοι κωδικοί πρόσβασης"
+  ],
+  [
+    "Compromised Passwords",
+    "Παραβιασμένοι κωδικοί πρόσβασης"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Στοιχεία που λήγουν σύντομα ή έχουν λήξει"
+  ],
+  [
+    "Email Notifications",
+    "Ειδοποιήσεις μέσω email"
+  ],
+  [
+    "Failed Login Attempts",
+    "Αποτυχημένες προσπάθειες σύνδεσης"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Νέες συνδέσεις (από νέες ή μη αξιόπιστες συσκευές)"
+  ],
+  [
+    "Auto Lock",
+    "Αυτόματο κλείδωμα"
+  ],
+  [
+    "Lock Automatically",
+    "Αυτόματο κλείδωμα"
+  ],
+  [
+    " min",
+    " λεπτά"
+  ],
+  [
+    "After",
+    "Μετά από"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Εισαγάγετε το νέο όνομα της ετικέτας."
+  ],
+  [
+    "Rename Tag",
+    "Μετονομασία ετικέτας"
+  ],
+  [
+    "Enter tag name",
+    "Εισαγάγετε όνομα ετικέτας"
+  ],
+  [
+    "Create Tag",
+    "Δημιουργία ετικέτας"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Θέλετε σίγουρα να διαγράψετε αυτή την ετικέτα; Θα αφαιρεθεί από όλα τα στοιχεία των θησαυροφυλακίων."
+  ],
+  [
+    "Delete Tag",
+    "Διαγραφή ετικέτας"
+  ],
+  [
+    "You don't have any tags yet.",
+    "Δεν έχετε ακόμα ετικέτες."
+  ],
+  [
+    "Unlist",
+    "Απόκρυψη από τη λίστα"
+  ],
+  [
+    "Unlisted",
+    "Κρυφές ετικέτες"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "Οι κρυφές ετικέτες εξακολουθούν να εμφανίζονται στα στοιχεία του θησαυροφυλακίου, αλλά δεν εμφανίζονται στο κύριο μενού ή στις προτάσεις."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "Δεν έχετε κρυφές ετικέτες."
+  ],
+  [
+    "Remove From Unlisted",
+    "Επαναφορά στη λίστα"
+  ],
+  [
+    "Tools",
+    "Εργαλεία"
+  ],
+  [
+    "Import / Export",
+    "Εισαγωγή / εξαγωγή"
+  ],
+  [
+    "Import...",
+    "Εισαγωγή…"
+  ],
+  [
+    "Export...",
+    "Εξαγωγή…"
+  ],
+  [
+    "Add Tag",
+    "Προσθήκη ετικέτας"
+  ],
+  [
+    "Add Tag...",
+    "Προσθήκη ετικέτας…"
+  ],
+  [
+    "Type tag name...",
+    "Πληκτρολογήστε όνομα ετικέτας…"
+  ],
+  [
+    "Invalid Code",
+    "Μη έγκυρος κωδικός"
+  ],
+  [
+    "Welcome back,",
+    "Καλώς επιστρέψατε,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "Εισαγάγετε τον κύριο κωδικό πρόσβασής σας για να ξεκλειδώσετε την εφαρμογή."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "Καλώς επιστρέψατε! Εισαγάγετε τον κύριο κωδικό πρόσβασής σας για να ξεκλειδώσετε την εφαρμογή."
+  ],
+  [
+    "Logged In As",
+    "Έχετε συνδεθεί ως"
+  ],
+  [
+    "Enter master password.",
+    "Εισαγάγετε τον κύριο κωδικό πρόσβασής σας."
+  ],
+  [
+    "Unlock",
+    "Ξεκλείδωμα"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "Πάρα πολλές αποτυχημένες προσπάθειες ξεκλειδώματος. Θα πρέπει να συνδεθείτε ξανά."
+  ],
+  [
+    "Failed To Unlock",
+    "Αποτυχία ξεκλειδώματος"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Λάθος κωδικός πρόσβασης! Δοκιμάστε ξανά."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Θέλετε σίγουρα να αποσυνδεθείτε από αυτόν τον λογαριασμό;"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "Το βιομετρικό ξεκλείδωμα έληξε. Ολοκληρώστε τη ρύθμιση για να το ενεργοποιήσετε ξανά."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Αποτυχία βιομετρικού ξεκλειδώματος"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "Το βιομετρικό ξεκλείδωμα απέτυχε! Αιτία: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Υπέρβαση ορίου αποθηκευτικού χώρου!"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "Η μεταφόρτωση απέτυχε! Δοκιμάστε ξανά!"
+  ],
+  [
+    "uploading... {0}/{1}",
+    "μεταφόρτωση… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "Νέα προσπάθεια μεταφόρτωσης"
+  ],
+  [
+    "Upload",
+    "Μεταφόρτωση"
+  ],
+  [
+    "Items",
+    "Στοιχεία"
+  ],
+  [
+    "Access for {0}",
+    "Πρόσβαση για {0}"
+  ],
+  [
+    "New Vault",
+    "Νέο θησαυροφυλάκιο"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Εισαγάγετε όνομα θησαυροφυλακίου!"
+  ],
+  [
+    "Vault name required!",
+    "Απαιτείται όνομα θησαυροφυλακίου!"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Εισαγάγετε διαφορετικό όνομα θησαυροφυλακίου!"
+  ],
+  [
+    "Reserved Name!",
+    "Δεσμευμένο όνομα!"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Δώστε πρόσβαση σε αυτό το θησαυροφυλάκιο σε τουλάχιστον ένα μέλος ή μία ομάδα!"
+  ],
+  [
+    "Vault Access Required",
+    "Απαιτείται πρόσβαση στο θησαυροφυλάκιο"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "Αδυναμία αποθήκευσης θησαυροφυλακίου"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Θέλετε σίγουρα να διαγράψετε αυτό το θησαυροφυλάκιο; Θα χαθούν όλα τα δεδομένα που περιέχει! Αυτή η ενέργεια δεν αναιρείται."
+  ],
+  [
+    "Delete Vault",
+    "Διαγραφή θησαυροφυλακίου"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Το θησαυροφυλάκιο διαγράφηκε με επιτυχία!"
+  ],
+  [
+    "No vault selected.",
+    "Δεν έχει επιλεγεί θησαυροφυλάκιο."
+  ],
+  [
+    "Vault access",
+    "Πρόσβαση στο θησαυροφυλάκιο"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "Η εφαρμογή δεν μπόρεσε να συνδεθεί με τους διακομιστές μας. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο ή δοκιμάστε αργότερα!"
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "Δεν έχετε στοιχεία με αδύναμους κωδικούς πρόσβασης!"
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "Δεν έχετε στοιχεία με επαναχρησιμοποιημένους κωδικούς πρόσβασης!"
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "Δεν έχετε στοιχεία με παραβιασμένους κωδικούς πρόσβασης!"
+  ],
+  [
+    "You don't have any expired items!",
+    "Δεν έχετε ληγμένα στοιχεία!"
+  ],
+  [
+    "You don't have any insecure items!",
+    "Δεν έχετε μη ασφαλή στοιχεία!"
+  ],
+  [
+    "Expired Items",
+    "Ληγμένα στοιχεία"
+  ],
+  [
+    "Insecure",
+    "Μη ασφαλή"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "Οι κωδικοί πρόσβασης θεωρούνται αδύναμοι αν είναι πολύ σύντομοι, έχουν μικρή ποικιλία χαρακτήρων ή περιέχουν κοινές λέξεις ή φράσεις. Συνήθως δεν προσφέρουν αρκετή προστασία από αυτοματοποιημένες απόπειρες εύρεσης του κωδικού. Αντικαταστήστε τους με ισχυρούς κωδικούς που δημιουργούνται τυχαία."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Συνιστούμε να αποφεύγετε τη χρήση του ίδιου κωδικού πρόσβασης σε διαφορετικές υπηρεσίες. Μια διαρροή δεδομένων σε μία από αυτές θέτει αυτόματα σε κίνδυνο όλους τους άλλους λογαριασμούς με τον ίδιο κωδικό. Δημιουργήστε έναν ισχυρό, τυχαίο και μοναδικό κωδικό πρόσβασης για κάθε στοιχείο του θησαυροφυλακίου."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "Η σύγκριση με μια βάση δεδομένων γνωστών παραβιάσεων έδειξε ότι αυτοί οι κωδικοί πρόσβασης έχουν διαρρεύσει στο παρελθόν. Δεν θεωρούνται πλέον ασφαλείς και πρέπει να τους αλλάξετε αμέσως."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Τα ληγμένα στοιχεία έχουν ξεπεράσει την καθορισμένη ημερομηνία λήξης τους, επειδή δεν έχουν ενημερωθεί για τον ορισμένο αριθμό ημερών. Ανανεώστε τα το συντομότερο δυνατό."
+  ],
+  [
+    "One-Time Password",
+    "Κωδικός μίας χρήσης"
+  ],
+  [
+    "Card Number",
+    "Αριθμός κάρτας"
+  ],
+  [
+    "Card Owner",
+    "Κάτοχος κάρτας"
+  ],
+  [
+    "Valid Until",
+    "Ισχύει έως"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Σημειώσεις"
+  ],
+  [
+    "Other Username",
+    "Άλλο όνομα χρήστη"
+  ],
+  [
+    "Cardholder Name",
+    "Ονοματεπώνυμο κατόχου κάρτας"
+  ],
+  [
+    "Expiry Date",
+    "Ημερομηνία λήξης"
+  ],
+  [
+    "Zip Code",
+    "Ταχυδρομικός κώδικας"
+  ],
+  [
+    "Full Name",
+    "Ονοματεπώνυμο"
+  ],
+  [
+    "Phone Number",
+    "Αριθμός τηλεφώνου"
+  ],
+  [
+    "Address 1",
+    "Διεύθυνση 1"
+  ],
+  [
+    "Address 2",
+    "Διεύθυνση 2"
+  ],
+  [
+    "City",
+    "Πόλη"
+  ],
+  [
+    "Country",
+    "Χώρα"
+  ],
+  [
+    "State",
+    "Πολιτεία / Περιφέρεια"
+  ],
+  [
+    "{0} on {1}",
+    "{0} σε {1}"
+  ],
+  [
+    "{0} Device",
+    "Συσκευή {0}"
+  ],
+  [
+    "Authentication type not supported!",
+    "Αυτός ο τύπος ελέγχου ταυτότητας δεν υποστηρίζεται!"
+  ],
+  [
+    "Setup Canceled",
+    "Η ρύθμιση ακυρώθηκε"
+  ],
+  [
+    "The request was canceled.",
+    "Το αίτημα ακυρώθηκε."
+  ],
+  [
+    "Feature Unavailable",
+    "Μη διαθέσιμη λειτουργία"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "Ο λογαριασμός σας έχει παγώσει. Εξακολουθείτε να έχετε πρόσβαση στα δεδομένα σας, αλλά δεν μπορείτε να δημιουργήσετε νέα στοιχεία στα θησαυροφυλάκια ή να επεξεργαστείτε τα υπάρχοντα."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "Η λειτουργία του λογαριασμού σας έχει ανασταλεί και δεν μπορείτε πλέον να χρησιμοποιείτε την υπηρεσία. Αν πιστεύετε ότι πρόκειται για λάθος, επικοινωνήστε με τον διαχειριστή της υπηρεσίας ή την υποστήριξη πελατών."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "Αυτή τη στιγμή δεν έχετε άδεια χρήσης της υπηρεσίας. Ζητήστε πρόσβαση από τον διαχειριστή της υπηρεσίας."
+  ],
+  [
+    "Active",
+    "Ενεργός"
+  ],
+  [
+    "Account Deleted",
+    "Ο λογαριασμός διαγράφηκε"
+  ],
+  [
+    "Account Frozen",
+    "Ο λογαριασμός έχει παγώσει"
+  ],
+  [
+    "Account Suspended",
+    "Λογαριασμός σε αναστολή"
+  ],
+  [
+    "Access Denied",
+    "Δεν επιτρέπεται η πρόσβαση"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "Η συνεδρία σας έληξε. Συνδεθείτε ξανά!"
+  ],
+  [
+    "Session Expired",
+    "Η συνεδρία έληξε"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Ορισμένα δεδομένα του λογαριασμού σας αποθηκεύτηκαν με νεότερη έκδοση της εφαρμογής και δεν μπορούν να αποκωδικοποιηθούν. Εγκαταστήστε την τελευταία έκδοση!"
+  ],
+  [
+    "Update Required",
+    "Απαιτείται ενημέρωση"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Θέλετε σίγουρα να αποχωρήσετε από αυτή τη σελίδα; Όλες οι αλλαγές θα χαθούν."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "Μια νέα ενημέρωση είναι έτοιμη για εγκατάσταση! Θέλετε να την εγκαταστήσετε τώρα;"
+  ],
+  [
+    "Install & Reload",
+    "Εγκατάσταση και επαναφόρτωση"
+  ],
+  [
+    "Later",
+    "Αργότερα"
+  ],
+  [
+    "Update Available",
+    "Διαθέσιμη ενημέρωση"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Το Padloc δεν μπόρεσε να ολοκληρώσει το αίτημα. Ελέγξτε αν μπορεί να συγχρονιστεί το θησαυροφυλάκιο ή επιλέξτε άλλον πάροχο."
+  ],
+  [
+    "Create New Item",
+    "Δημιουργία νέου στοιχείου"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "Το κλειδί πρόσβασης αποθηκεύτηκε στο {0}."
+  ],
+  [
+    "Passkey Saved",
+    "Το κλειδί πρόσβασης αποθηκεύτηκε"
+  ],
+  [
+    "Open Item",
+    "Άνοιγμα στοιχείου"
+  ],
+  [
+    "Save Passkey",
+    "Αποθήκευση κλειδιού πρόσβασης"
+  ],
+  [
+    "Sign In",
+    "Σύνδεση"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Να αποθηκευτεί το κλειδί πρόσβασης στο Padloc;"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Να γίνει σύνδεση με κλειδί πρόσβασης;"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Δεν υπάρχουν αντίστοιχα κλειδιά πρόσβασης στο Padloc."
+  ],
+  [
+    "Save to",
+    "Αποθήκευση σε"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Όποιος έχει πρόσβαση σε αυτό το θησαυροφυλάκιο μπορεί να συνδεθεί με αυτό το κλειδί πρόσβασης."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Για να αποθηκεύσετε νέο στοιχείο με δικό σας όνομα, φορτώστε ξανά την επέκταση Padloc και ανανεώστε αυτή τη σελίδα."
+  ],
+  [
+    "Working…",
+    "Επεξεργασία…"
+  ],
+  [
+    "Use Another Provider",
+    "Χρήση άλλου παρόχου"
+  ],
+  [
+    "owner",
+    "κάτοχος"
+  ],
+  [
+    "Raw Data",
+    "Ακατέργαστα δεδομένα"
+  ],
+  [
+    "Done",
+    "Τέλος"
+  ],
+  [
+    "Accounts",
+    "Λογαριασμοί"
+  ],
+  [
+    "Logs",
+    "Αρχεία καταγραφής"
+  ],
+  [
+    "lines",
+    "γραμμές"
+  ],
+  [
+    "Time",
+    "Ώρα"
+  ],
+  [
+    "Class",
+    "Κλάση"
+  ],
+  [
+    "User",
+    "Χρήστης"
+  ],
+  [
+    "Device",
+    "Συσκευή"
+  ],
+  [
+    "App Version",
+    "Έκδοση εφαρμογής"
+  ],
+  [
+    "Location",
+    "Τοποθεσία"
+  ],
+  [
+    "Unknown Location",
+    "Άγνωστη τοποθεσία"
+  ],
+  [
+    "Changes",
+    "Αλλαγές"
+  ],
+  [
+    "Object",
+    "Αντικείμενο"
+  ],
+  [
+    "Audit Logs",
+    "Αρχεία καταγραφής ελέγχου"
+  ],
+  [
+    "API Requests",
+    "Αιτήματα API"
+  ],
+  [
+    "Display events between",
+    "Εμφάνιση συμβάντων από"
+  ],
+  [
+    "and",
+    "έως"
+  ],
+  [
+    "Apply",
+    "Εφαρμογή"
+  ],
+  [
+    "Filter By Email Address...",
+    "Φιλτράρισμα κατά διεύθυνση email…"
+  ],
+  [
+    "Action",
+    "Ενέργεια"
+  ],
+  [
+    "Endpoint",
+    "Τελικό σημείο"
+  ],
+  [
+    "Response Time",
+    "Χρόνος απόκρισης"
+  ],
+  [
+    "admin",
+    "διαχειριστής"
+  ],
+  [
+    "Request",
+    "Αίτημα"
+  ],
+  [
+    "Method",
+    "Μέθοδος"
+  ],
+  [
+    "Params",
+    "Παράμετροι"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Σας έχει δοθεί πρόσβαση σε αυτό το θησαυροφυλάκιο. Για να δείτε τα περιεχόμενά του, πρέπει πρώτα να συνδεθεί στον λογαριασμό του κάποιος άλλος με πρόσβαση σε αυτό. Μόλις αποκτήσετε πλήρη πρόσβαση, αυτή η προειδοποίηση θα εξαφανιστεί αυτόματα."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Δεν ήταν δυνατός ο συγχρονισμός των τοπικών αλλαγών λόγω προβλήματος κατά την ανάκτηση πληροφοριών για το Space στο οποίο ανήκει το θησαυροφυλάκιο. Αν το πρόβλημα επιμένει, επικοινωνήστε με την υποστήριξη πελατών!"
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Ο συγχρονισμός των τοπικών αλλαγών απέτυχε επειδή το Space στο οποίο ανήκει το θησαυροφυλάκιο έχει παγώσει."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "Ο συγχρονισμός των τοπικών αλλαγών απέτυχε επειδή δεν έχετε δικαίωμα εγγραφής σε αυτό το θησαυροφυλάκιο."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "Ενημερώστε τον διακομιστή Padloc για να συγχρονίσετε θησαυροφυλάκια που περιέχουν κλειδιά πρόσβασης."
+  ],
+  [
+    "This group name is not available!",
+    "Αυτό το όνομα ομάδας δεν είναι διαθέσιμο!"
+  ],
+  [
+    "Open",
+    "Άνοιγμα"
+  ],
+  [
+    "Date",
+    "Ημερομηνία"
+  ],
+  [
+    "Month",
+    "Μήνας"
+  ],
+  [
+    "Credit Card Number",
+    "Αριθμός πιστωτικής κάρτας"
+  ],
+  [
+    "PIN",
+    "PIN"
+  ],
+  [
+    "Plain Text",
+    "Απλό κείμενο"
+  ],
+  [
+    "Richtext / Markdown",
+    "Μορφοποιημένο κείμενο / Markdown"
+  ],
+  [
+    "Website / App",
+    "Ιστότοπος / Εφαρμογή"
+  ],
+  [
+    "Computer",
+    "Υπολογιστής"
+  ],
+  [
+    "Credit Card",
+    "Πιστωτική κάρτα"
+  ],
+  [
+    "Bank Account",
+    "Τραπεζικός λογαριασμός"
+  ],
+  [
+    "Account Owner",
+    "Δικαιούχος λογαριασμού"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "PIN κάρτας"
+  ],
+  [
+    "WIFI Password",
+    "Κωδικός πρόσβασης Wi-Fi"
+  ],
+  [
+    "Passport",
+    "Διαβατήριο"
+  ],
+  [
+    "Passport Number",
+    "Αριθμός διαβατηρίου"
+  ],
+  [
+    "Birthdate",
+    "Ημερομηνία γέννησης"
+  ],
+  [
+    "Birthplace",
+    "Τόπος γέννησης"
+  ],
+  [
+    "Issued On",
+    "Ημερομηνία έκδοσης"
+  ],
+  [
+    "Note",
+    "Σημείωση"
+  ],
+  [
+    "Authenticator",
+    "Μέσο ελέγχου ταυτότητας"
+  ],
+  [
+    "Document",
+    "Έγγραφο"
+  ],
+  [
+    "Custom",
+    "Προσαρμοσμένο"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "Επαλήθευση email (αναγνωριστικό αιτήματος: {0})"
+  ],
+  [
+    "Verify your email",
+    "Επαληθεύστε το email σας"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Εισαγάγετε αυτόν τον κωδικό στο Padloc για να επαληθεύσετε τη διεύθυνση email σας."
+  ],
+  [
+    "Request ID",
+    "Αναγνωριστικό αιτήματος"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Αν δεν ζητήσατε αυτόν τον κωδικό, μπορείτε να αγνοήσετε το email. Μην κοινοποιείτε ποτέ τον κωδικό σας σε κανέναν."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Θα χρειαστείτε τον κωδικό επιβεβαίωσης που σας έστειλε ξεχωριστά ο κάτοχος του Space."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "Έχετε πρόσκληση από {0} για το Space «{2}» στο {1}"
+  ],
+  [
+    "You’re invited to a Space",
+    "Έχετε πρόσκληση σε Space"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "Έχετε πρόσκληση από {0} για συμμετοχή στο {1} στο Padloc."
+  ],
+  [
+    "View Invite",
+    "Προβολή πρόσκλησης"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Επιβεβαιώστε τη συμμετοχή σας στο Space «{1}» στο {0}"
+  ],
+  [
+    "Confirm your membership",
+    "Επιβεβαιώστε τη συμμετοχή σας"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "Λάβατε αίτημα από {0} για επιβεβαίωση της συμμετοχής σας στο Space {1} στο Padloc."
+  ],
+  [
+    "Confirm Membership",
+    "Επιβεβαίωση συμμετοχής"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "Το μέλος {0} αποδέχτηκε την πρόσκλησή σας!"
+  ],
+  [
+    "Invite accepted",
+    "Η πρόσκληση έγινε αποδεκτή"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "Το μέλος {0} αποδέχτηκε την πρόσκλησή σας για συμμετοχή στο {1}."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Ελέγξτε τα στοιχεία του νέου μέλους στο Padloc και επιβεβαιώστε τη συμμετοχή του για να αποκτήσει πρόσβαση στο Space."
+  ],
+  [
+    "Review Membership",
+    "Έλεγχος συμμετοχής"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "Είστε πλέον μέλος του {0} στο {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Συμμετέχετε πλέον στο {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Ανοίξτε το Padloc για να δείτε τα θησαυροφυλάκια που μοιράστηκαν μαζί σας."
+  ],
+  [
+    "Open Padloc",
+    "Άνοιγμα Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Οι τοποθεσίες που προσδιορίζονται από τη διεύθυνση IP είναι κατά προσέγγιση και ενδέχεται να μην είναι ακριβείς."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Αν ήσασταν εσείς, δεν χρειάζεται να κάνετε τίποτα."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Στο Padloc ανοίξτε τις Ρυθμίσεις → Ασφάλεια. Τερματίστε τις συνεδρίες που δεν αναγνωρίζετε και αφαιρέστε τις άγνωστες συσκευές από τη λίστα αξιόπιστων συσκευών."
+  ],
+  [
+    "Manage Logins",
+    "Διαχείριση συνδέσεων"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Αποτυχημένη προσπάθεια σύνδεσης από {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Αποτυχημένες προσπάθειες σύνδεσης"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Κάποιος προσπάθησε αρκετές φορές να συνδεθεί στον λογαριασμό σας στο Padloc από {0}. Οι προσπάθειες απέτυχαν."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Αν αυτή η συσκευή ήταν αξιόπιστη, το Padloc την αφαίρεσε αυτόματα από τις αξιόπιστες συσκευές σας."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Δεν αναγνωρίζετε αυτές τις προσπάθειες;"
+  ],
+  [
+    "New Login from {0}",
+    "Νέα σύνδεση από {0}"
+  ],
+  [
+    "New login to your account",
+    "Νέα σύνδεση στον λογαριασμό σας"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Κάποιος συνδέθηκε στον λογαριασμό σας στο Padloc από {0}."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Δεν αναγνωρίζετε αυτή τη σύνδεση;"
+  ],
+  [
+    "Then change your master password.",
+    "Στη συνέχεια αλλάξτε τον κύριο κωδικό πρόσβασής σας."
+  ],
+  [
+    "{0} in {1}",
+    "{0} (τοποθεσία: {1})"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} σε άγνωστη τοποθεσία"
+  ],
+  [
+    "unknown location",
+    "άγνωστη τοποθεσία"
+  ]
+]

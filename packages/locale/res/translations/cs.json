@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "OK"
+  ],
+  [
+    "Something Went Wrong",
+    "Něco se pokazilo"
+  ],
+  [
+    "Menu",
+    "Nabídka"
+  ],
+  [
+    "Vaults & Items",
+    "Trezory a položky"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "Pozvánky"
+  ],
+  [
+    "Create Shared Space",
+    "Vytvořit sdílený Space"
+  ],
+  [
+    "Security Report",
+    "Zpráva o zabezpečení"
+  ],
+  [
+    "Settings",
+    "Nastavení"
+  ],
+  [
+    "o f f l i n e",
+    "o f f l i n e"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "Aplikace se teď nemůže připojit k serverům {0}, nejspíš kvůli výpadku internetu. Trezory můžete dál otevírat a položky vytvářet i upravovat. Změny se synchronizují, až budete znovu online."
+  ],
+  [
+    "You're Offline",
+    "Jste offline"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Toto zařízení nepodporuje biometrické odemykání."
+  ],
+  [
+    "Device Not Supported",
+    "Nepodporované zařízení"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Zapnout na tomto zařízení biometrické odemykání?"
+  ],
+  [
+    "Setup",
+    "Nastavit"
+  ],
+  [
+    "Cancel",
+    "Zrušit"
+  ],
+  [
+    "Biometric Unlock",
+    "Biometrické odemykání"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "Biometrické ověření se nezdařilo. Nastavení bylo zrušeno. Důvod: {0}"
+  ],
+  [
+    "Setup Failed",
+    "Nastavení se nezdařilo"
+  ],
+  [
+    "Please enter your master password!",
+    "Zadejte hlavní heslo!"
+  ],
+  [
+    "Enter Master Password",
+    "Zadejte hlavní heslo"
+  ],
+  [
+    "Enter master password",
+    "Zadejte hlavní heslo"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Nesprávné heslo. Zkuste to znovu!"
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "Biometrické odemykání bylo aktivováno!"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Opravdu chcete tuto přílohu smazat?"
+  ],
+  [
+    "Delete",
+    "Smazat"
+  ],
+  [
+    "Delete Attachment",
+    "Smazat přílohu"
+  ],
+  [
+    "Download failed!",
+    "Stažení se nezdařilo!"
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Uložit soubor na disk? POZOR: Na disku bude soubor nechráněný a bude si ho moci přečíst kdokoli!"
+  ],
+  [
+    "Save",
+    "Uložit"
+  ],
+  [
+    "Save To Disk",
+    "Uložit na disk"
+  ],
+  [
+    "Edit Name",
+    "Upravit název"
+  ],
+  [
+    "Attachment Name",
+    "Název přílohy"
+  ],
+  [
+    "Enter attachment name",
+    "Zadejte název přílohy"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Zadejte název přílohy!"
+  ],
+  [
+    "Unknown File Type",
+    "Neznámý typ souboru"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "stahování… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Náhled není k dispozici."
+  ],
+  [
+    "Enter Attachment Name",
+    "Zadejte název přílohy"
+  ],
+  [
+    "Unnamed",
+    "Bez názvu"
+  ],
+  [
+    "View",
+    "Zobrazit"
+  ],
+  [
+    "Download",
+    "Stáhnout"
+  ],
+  [
+    "Copied To Clipboard",
+    "Zkopírováno do schránky"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Kopírování do schránky se nezdařilo. Zkuste to znovu."
+  ],
+  [
+    "Clipboard Error",
+    "Chyba schránky"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Schránku se nepodařilo vymazat. Zkuste to znovu."
+  ],
+  [
+    "More",
+    "Další"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Zadejte alespoň jednu e-mailovou adresu!"
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Zadali jste příliš mnoho e-mailových adres. Před odesláním některé odeberte."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Některé zadané e-mailové adresy nejsou platné."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Něco se pokazilo. Zkuste to později!"
+  ],
+  [
+    "Invite New Members",
+    "Pozvat nové členy"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Zadejte e-mailové adresy pozvaných osob (nejvýše {0}). Oddělte je mezerami nebo čárkami."
+  ],
+  [
+    "Enter Email Address",
+    "Zadejte e-mailovou adresu"
+  ],
+  [
+    "Submit",
+    "Odeslat"
+  ],
+  [
+    "New Vault Item",
+    "Nová položka trezoru"
+  ],
+  [
+    "Select Vault",
+    "Vybrat trezor"
+  ],
+  [
+    "Item Type",
+    "Typ položky"
+  ],
+  [
+    "Create",
+    "Vytvořit"
+  ],
+  [
+    "Current Tab",
+    "Aktuální karta"
+  ],
+  [
+    "Username",
+    "Uživatelské jméno"
+  ],
+  [
+    "Password",
+    "Heslo"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Zadejte název Space!"
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Něco se pokazilo. Zkuste to později!"
+  ],
+  [
+    "Create a Space",
+    "Vytvořit Space"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Bezpečně sdílejte hesla a další položky s rodinou, přáteli nebo týmem."
+  ],
+  [
+    "Space Name",
+    "Název Space"
+  ],
+  [
+    "Enter Space Name",
+    "Zadejte název Space"
+  ],
+  [
+    "Create Space",
+    "Vytvořit Space"
+  ],
+  [
+    "All Vaults",
+    "Všechny trezory"
+  ],
+  [
+    "Export Data",
+    "Exportovat data"
+  ],
+  [
+    "Target Vault",
+    "Cílový trezor"
+  ],
+  [
+    "Password-protected",
+    "Chráněno heslem"
+  ],
+  [
+    "Unencrypted",
+    "Nešifrované"
+  ],
+  [
+    "Format",
+    "Formát"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "POZOR: Při exportu do CSV se data uloží bez šifrování a bude si je moci přečíst kdokoli. Důrazně doporučujeme export do zabezpečeného šifrovaného souboru!"
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "Export do CSV vynechá přístupové klíče. Pro jejich zálohu zvolte šifrovaný export."
+  ],
+  [
+    "Export {0} Items",
+    "Exportovat položky ({0})"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Zvolte heslo k ochraně této zálohy!"
+  ],
+  [
+    "Choose Password",
+    "Zvolit heslo"
+  ],
+  [
+    "Please choose a password!",
+    "Zvolte heslo!"
+  ],
+  [
+    "Please repeat the password!",
+    "Zopakujte heslo!"
+  ],
+  [
+    "Password not repeated correctly!",
+    "Hesla se neshodují!"
+  ],
+  [
+    "Expand",
+    "Rozbalit"
+  ],
+  [
+    "Copy",
+    "Kopírovat"
+  ],
+  [
+    "Edit",
+    "Upravit"
+  ],
+  [
+    "empty",
+    "prázdné"
+  ],
+  [
+    "Enter text",
+    "Zadejte text"
+  ],
+  [
+    "Enter Secret",
+    "Zadejte tajný klíč"
+  ],
+  [
+    "Scan QR Code",
+    "Naskenovat QR kód"
+  ],
+  [
+    "Enter Password",
+    "Zadejte heslo"
+  ],
+  [
+    "Enter Value Here",
+    "Sem zadejte hodnotu"
+  ],
+  [
+    "Enter Field Name",
+    "Zadejte název pole"
+  ],
+  [
+    "Remove Field",
+    "Odebrat pole"
+  ],
+  [
+    "Generate Password",
+    "Vygenerovat heslo"
+  ],
+  [
+    "Use",
+    "Použít"
+  ],
+  [
+    "Discard",
+    "Zahodit"
+  ],
+  [
+    "Password Generator",
+    "Generátor hesel"
+  ],
+  [
+    "Dash",
+    "Spojovník"
+  ],
+  [
+    "Underscore",
+    "Podtržítko"
+  ],
+  [
+    "Slash",
+    "Lomítko"
+  ],
+  [
+    "Space Character",
+    "Mezera"
+  ],
+  [
+    "passphrase",
+    "heslová fráze"
+  ],
+  [
+    "random string",
+    "náhodný řetězec"
+  ],
+  [
+    "Word Separator",
+    "Oddělovač slov"
+  ],
+  [
+    "Language",
+    "Jazyk"
+  ],
+  [
+    "words",
+    "slova"
+  ],
+  [
+    "length",
+    "délka"
+  ],
+  [
+    "Remove {0} from group",
+    "Odebrat ze skupiny: {0}"
+  ],
+  [
+    "Add {0} to group",
+    "Přidat do skupiny: {0}"
+  ],
+  [
+    "Nothing Found",
+    "Nic nenalezeno"
+  ],
+  [
+    "Please enter a Group name!",
+    "Zadejte název skupiny!"
+  ],
+  [
+    "Group name required!",
+    "Název skupiny je povinný!"
+  ],
+  [
+    "Couldn’t Save Group",
+    "Skupinu se nepodařilo uložit"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "Opravdu chcete tuto skupinu odebrat ze Space?"
+  ],
+  [
+    "Remove",
+    "Odebrat"
+  ],
+  [
+    "Remove Group",
+    "Odebrat skupinu"
+  ],
+  [
+    "No group selected.",
+    "Není vybrána žádná skupina."
+  ],
+  [
+    "Rename",
+    "Přejmenovat"
+  ],
+  [
+    "Duplicate",
+    "Duplikovat"
+  ],
+  [
+    "Group access",
+    "Přístup skupiny"
+  ],
+  [
+    "Restored from {0}",
+    "Obnoveno z verze z {0}"
+  ],
+  [
+    "by {0}",
+    "Autor: {0}"
+  ],
+  [
+    "You",
+    "Vy"
+  ],
+  [
+    "Unknown user",
+    "Neznámý uživatel"
+  ],
+  [
+    "Name",
+    "Název"
+  ],
+  [
+    "<Unnamed>",
+    "<Bez názvu>"
+  ],
+  [
+    "Tags",
+    "Štítky"
+  ],
+  [
+    "Restore",
+    "Obnovit"
+  ],
+  [
+    "no tags",
+    "bez štítků"
+  ],
+  [
+    "Fields",
+    "Pole"
+  ],
+  [
+    "no value",
+    "bez hodnoty"
+  ],
+  [
+    "restore",
+    "obnovit"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Opravdu chcete položku vrátit do této verze?"
+  ],
+  [
+    "Restore Version",
+    "Obnovit verzi"
+  ],
+  [
+    "Generates rotating codes",
+    "Generuje pravidelně se měnící kódy"
+  ],
+  [
+    "Ignore/skip this column",
+    "Přeskočit tento sloupec"
+  ],
+  [
+    "Import Data",
+    "Importovat data"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Vyberte správné názvy a typy pro všechny sloupce níže."
+  ],
+  [
+    "First row contains field names",
+    "První řádek obsahuje názvy polí"
+  ],
+  [
+    "Name Column",
+    "Sloupec s názvy"
+  ],
+  [
+    "Tags Column",
+    "Sloupec se štítky"
+  ],
+  [
+    "None",
+    "Žádný"
+  ],
+  [
+    "Column {0}",
+    "Sloupec {0}"
+  ],
+  [
+    "Field Name",
+    "Název pole"
+  ],
+  [
+    "Enter field name",
+    "Zadejte název pole"
+  ],
+  [
+    "Field Type",
+    "Typ pole"
+  ],
+  [
+    "Import {0} Items",
+    "Importovat položky ({0})"
+  ],
+  [
+    "This file is protected by a password.",
+    "Tento soubor je chráněn heslem."
+  ],
+  [
+    "Wrong Password",
+    "Nesprávné heslo"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "Úspěšně importováno položek: {0}."
+  ],
+  [
+    "Import Complete",
+    "Import dokončen"
+  ],
+  [
+    "expired",
+    "platnost vypršela"
+  ],
+  [
+    "accepted",
+    "přijato"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "Je vyžadován potvrzovací kód"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Zadejte potvrzovací kód!"
+  ],
+  [
+    "Invalid Confirmation Code",
+    "Neplatný potvrzovací kód"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Nesprávný potvrzovací kód. Zkuste to znovu!"
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "Pozvánku se nepodařilo přijmout"
+  ],
+  [
+    "Invite Accepted",
+    "Pozvánka přijata"
+  ],
+  [
+    "Invite",
+    "Pozvánka"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Pozvánku jste přijali. Až získáte přístup, dáme vám vědět."
+  ],
+  [
+    "Invite not found.",
+    "Pozvánka nenalezena."
+  ],
+  [
+    "Dismiss",
+    "Zavřít"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} žádá o potvrzení vašeho členství v"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} vás zve do"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Tuto pozvánku jste už přijali!"
+  ],
+  [
+    "This invite has expired!",
+    "Platnost této pozvánky vypršela!"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Zadejte potvrzovací kód od vlastníka Space!"
+  ],
+  [
+    "Confirmation Code",
+    "Potvrzovací kód"
+  ],
+  [
+    "Enter confirmation code",
+    "Zadejte potvrzovací kód"
+  ],
+  [
+    "Accept Invite",
+    "Přijmout pozvánku"
+  ],
+  [
+    "Not Now",
+    "Teď ne"
+  ],
+  [
+    "This invite has expired",
+    "Platnost pozvánky vypršela"
+  ],
+  [
+    "Accepted",
+    "Přijato"
+  ],
+  [
+    "expires {0}",
+    "vyprší {0}"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Opravdu chcete pozvánku smazat?"
+  ],
+  [
+    "Delete Invite",
+    "Smazat pozvánku"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "Pozvánku se nepodařilo smazat"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "Pozvánku se nepodařilo odeslat znovu"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} je teď členem vašeho Space!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "Pozvánku se nepodařilo potvrdit"
+  ],
+  [
+    "No invite selected.",
+    "Není vybrána žádná pozvánka."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} potvrzuje své členství v"
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} přijímá vaši pozvánku do"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "Pozvaná osoba potřebuje také následující potvrzovací kód. Předejte jí ho odděleně od pozvánky:"
+  ],
+  [
+    "Resend",
+    "Odeslat znovu"
+  ],
+  [
+    "No item selected.",
+    "Není vybrána žádná položka."
+  ],
+  [
+    "Restored",
+    "Obnoveno"
+  ],
+  [
+    "Created",
+    "Vytvořeno"
+  ],
+  [
+    "Edited",
+    "Upraveno"
+  ],
+  [
+    "Enter Item Name",
+    "Zadejte název položky"
+  ],
+  [
+    "Favorite",
+    "Oblíbené"
+  ],
+  [
+    "Field",
+    "Pole"
+  ],
+  [
+    "More Options",
+    "Další možnosti"
+  ],
+  [
+    "Move To Vault ...",
+    "Přesunout do trezoru…"
+  ],
+  [
+    "Delete Item",
+    "Smazat položku"
+  ],
+  [
+    "tags",
+    "štítky"
+  ],
+  [
+    "Add Field",
+    "Přidat pole"
+  ],
+  [
+    "Passkey",
+    "Přístupový klíč"
+  ],
+  [
+    "Passkeys",
+    "Přístupové klíče"
+  ],
+  [
+    "Last used",
+    "Poslední použití"
+  ],
+  [
+    "Never",
+    "Nikdy"
+  ],
+  [
+    "Remove passkey",
+    "Odebrat přístupový klíč"
+  ],
+  [
+    "Attachments",
+    "Přílohy"
+  ],
+  [
+    "Upload Attachment",
+    "Nahrát přílohu"
+  ],
+  [
+    "Drag files here to upload",
+    "Soubory nahrajete přetažením sem"
+  ],
+  [
+    "Expiration",
+    "Platnost"
+  ],
+  [
+    "Expire",
+    "Platnost vyprší za"
+  ],
+  [
+    "Days",
+    "Dny"
+  ],
+  [
+    "days after being updated.",
+    "dní od aktualizace."
+  ],
+  [
+    "Remove Expiration",
+    "Odebrat omezení platnosti"
+  ],
+  [
+    "Expires",
+    "Platnost vyprší"
+  ],
+  [
+    "Expired",
+    "Platnost vypršela"
+  ],
+  [
+    "Add Expiration",
+    "Nastavit platnost"
+  ],
+  [
+    "History",
+    "Historie"
+  ],
+  [
+    "Current Version",
+    "Aktuální verze"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Opravdu chcete toto pole odebrat?"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "Smazat tento přístupový klíč z Padloc? Pokud ho chcete zneplatnit, odeberte ho také v nastavení zabezpečení účtu na webu {0}."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Smazat tuto položku i všechny její přístupové klíče? Pokud chcete klíče zneplatnit, odeberte je také z webů, na kterých jste je zaregistrovali."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Opravdu chcete tuto položku smazat?"
+  ],
+  [
+    "Delete Vault Item",
+    "Smazat položku z trezoru"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Položky s přílohami nelze přesunout!"
+  ],
+  [
+    "Can’t Move Item",
+    "Položku nelze přesunout"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "Vybraný soubor je příliš velký. Maximální podporovaná velikost je 5 MB."
+  ],
+  [
+    "File Too Large",
+    "Soubor je příliš velký"
+  ],
+  [
+    "File uploaded successfully!",
+    "Soubor byl nahrán!"
+  ],
+  [
+    "Invalid QR Code",
+    "Neplatný QR kód"
+  ],
+  [
+    "New Item",
+    "Nová položka"
+  ],
+  [
+    "copied",
+    "zkopírováno"
+  ],
+  [
+    "No Fields",
+    "Žádná pole"
+  ],
+  [
+    "This item has no fields.",
+    "Tato položka nemá žádná pole."
+  ],
+  [
+    "Your search did not match any items.",
+    "Nebyly nalezeny žádné odpovídající položky."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "V tomto trezoru zatím nic není."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "Zatím nemáte žádné přílohy."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "Zatím nemáte žádné přístupové klíče."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "Zatím nemáte žádné oblíbené položky."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Nemáte žádné nedávno použité položky!"
+  ],
+  [
+    "You don't have any items yet.",
+    "Zatím nemáte žádné položky."
+  ],
+  [
+    "Favorites",
+    "Oblíbené"
+  ],
+  [
+    "Recently Used",
+    "Nedávno použité"
+  ],
+  [
+    "Search...",
+    "Hledat…"
+  ],
+  [
+    "{0} items selected",
+    "Vybráno položek: {0}"
+  ],
+  [
+    "Type To Search",
+    "Začněte psát pro vyhledávání"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Některé vybrané položky nelze smazat, protože nemáte právo zápisu do jejich trezorů. Smazat ostatní položky?"
+  ],
+  [
+    "Yes",
+    "Ano"
+  ],
+  [
+    "No",
+    "Ne"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "Některé položky nelze smazat"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Opravdu chcete tyto položky smazat? Tuto akci nelze vrátit zpět!"
+  ],
+  [
+    "Delete {0} Items",
+    "Smazat položky ({0})"
+  ],
+  [
+    "Delete Items",
+    "Smazat položky"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Některé vybrané položky mají přílohy a nelze je přesunout. Přesunout ostatní položky?"
+  ],
+  [
+    "Items with Attachments",
+    "Položky s přílohami"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Některé vybrané položky nelze přesunout, protože nemáte právo zápisu do jejich trezorů. Přesunout ostatní položky?"
+  ],
+  [
+    "Read-Only Items",
+    "Položky jen pro čtení"
+  ],
+  [
+    "Authentication Failed",
+    "Ověření se nezdařilo"
+  ],
+  [
+    "Try Again",
+    "Zkusit znovu"
+  ],
+  [
+    "Try Another Method",
+    "Zkusit jinou metodu"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Zadejte platnou e-mailovou adresu!"
+  ],
+  [
+    "Invalid Email Address",
+    "Neplatná e-mailová adresa"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Účet s touto e-mailovou adresou neexistuje!"
+  ],
+  [
+    "Sign Up",
+    "Zaregistrovat se"
+  ],
+  [
+    "Account Not Found",
+    "Účet nenalezen"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Přidat toto zařízení mezi důvěryhodná?"
+  ],
+  [
+    "Add Trusted Device",
+    "Přidat důvěryhodné zařízení"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "E-mailovou adresu se nepodařilo ověřit. Začněte znovu!"
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Nesprávné hlavní heslo. Zkuste to znovu!"
+  ],
+  [
+    "Can't remember your master password?",
+    "Nepamatujete si hlavní heslo?"
+  ],
+  [
+    "Recover Account",
+    "Obnovit účet"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "Relaci se nepodařilo ověřit. Začněte znovu!"
+  ],
+  [
+    "Login Failed",
+    "Přihlášení se nezdařilo"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "Doporučujeme náhodně vygenerované heslo, které je silné a snadno se pamatuje."
+  ],
+  [
+    "Keep This One",
+    "Ponechat toto heslo"
+  ],
+  [
+    "Generate Another",
+    "Vygenerovat jiné"
+  ],
+  [
+    "Choose My Own",
+    "Zvolit vlastní"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Chcete jiné hlavní heslo?"
+  ],
+  [
+    "Choose Own Master Password",
+    "Zvolit vlastní hlavní heslo"
+  ],
+  [
+    "Master password",
+    "Hlavní heslo"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "Zadané heslo je slabé a útočníkům usnadňuje prolomení šifrování vašich dat. Použijte delší heslo nebo kombinaci velkých a malých písmen, speciálních znaků a číslic!"
+  ],
+  [
+    "Choose Different Password",
+    "Zvolit jiné heslo"
+  ],
+  [
+    "Use Anyway",
+    "Přesto použít"
+  ],
+  [
+    "WARNING: Weak Password",
+    "VAROVÁNÍ: Slabé heslo"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "Zadaná hlavní hesla se neshodují. Zkuste to znovu!"
+  ],
+  [
+    "Server error.",
+    "Chyba serveru."
+  ],
+  [
+    "Sign-Up Failed",
+    "Registrace se nezdařila"
+  ],
+  [
+    "An account with this email address already exists!",
+    "Účet s touto e-mailovou adresou už existuje!"
+  ],
+  [
+    "Login",
+    "Přihlásit se"
+  ],
+  [
+    "Change Email",
+    "Změnit e-mail"
+  ],
+  [
+    "Account Exists",
+    "Účet už existuje"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Účet Padloc 4 ještě nemáte, ale našli jsme účet ze starší verze. Převést ho teď do Padloc 4?"
+  ],
+  [
+    "Migrate",
+    "Převést"
+  ],
+  [
+    "Learn More",
+    "Další informace"
+  ],
+  [
+    "Migrating Account",
+    "Převod účtu"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "Účet i všechna související data byly úspěšně převedeny! Chcete teď starý účet smazat?"
+  ],
+  [
+    "Delete Legacy Account",
+    "Smazat starý účet"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Hotovo! Ke svému účtu Padloc 4 se ve starších verzích aplikace nepřihlásíte. Nainstalujte si proto na všech zařízeních nejnovější verzi. (Odkazy ke stažení pro všechny platformy najdete na https://padloc.app/downloads/). Užijte si Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "Převod dokončen"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Převod dat se bohužel nepodařilo dokončit."
+  ],
+  [
+    "Migration Failed",
+    "Převod se nezdařil"
+  ],
+  [
+    "Admin Portal",
+    "Portál správce"
+  ],
+  [
+    "has invited you to join their Space",
+    "vás zve do svého Space"
+  ],
+  [
+    "Enter email address",
+    "Zadejte e-mailovou adresu"
+  ],
+  [
+    "Email Address",
+    "E-mailová adresa"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Vítejte! Pokračujte zadáním e-mailové adresy."
+  ],
+  [
+    "Continue",
+    "Pokračovat"
+  ],
+  [
+    "Display name",
+    "Zobrazované jméno"
+  ],
+  [
+    "Enter display name",
+    "Zadejte zobrazované jméno"
+  ],
+  [
+    "Create Account",
+    "Vytvořit účet"
+  ],
+  [
+    "Master Password",
+    "Hlavní heslo"
+  ],
+  [
+    "Say hello to your",
+    "Toto je vaše"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Klepnutím zobrazíte]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Zobrazíte najetím myší]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Tuto náhodnou heslovou frázi jsme vygenerovali jen pro vás. Je bezpečná a snadno se pamatuje."
+  ],
+  [
+    "Don't like it?",
+    "Nelíbí se vám?"
+  ],
+  [
+    "Try Another One",
+    "Zkusit jiné"
+  ],
+  [
+    "Choose Your Own",
+    "Zvolit vlastní"
+  ],
+  [
+    "Change Name",
+    "Změnit jméno"
+  ],
+  [
+    "Repeat Master Password",
+    "Zopakujte hlavní heslo"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "Hlavní heslo je poslední heslo, které si budete muset pamatovat. Dobře si ho zapamatujte a nikdy ho nikomu neprozrazujte, ani nám! Doporučujeme napsat si ho na papír a uložit ho na bezpečné místo, alespoň dokud si ho spolehlivě nezapamatujete."
+  ],
+  [
+    "Change Password",
+    "Změnit heslo"
+  ],
+  [
+    "All set!",
+    "Hotovo!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "Účet byl vytvořen. Užijte si {0}!"
+  ],
+  [
+    "Get Started",
+    "Začít"
+  ],
+  [
+    "Owner",
+    "Vlastník"
+  ],
+  [
+    "Admin",
+    "Správce"
+  ],
+  [
+    "Member",
+    "Člen"
+  ],
+  [
+    "Provisioned",
+    "Automaticky zřízeno"
+  ],
+  [
+    "Suspended",
+    "Pozastaveno"
+  ],
+  [
+    "No access",
+    "Bez přístupu"
+  ],
+  [
+    "Group",
+    "Skupina"
+  ],
+  [
+    "Read",
+    "Čtení"
+  ],
+  [
+    "Write",
+    "Zápis"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "V tomto Space zatím nejsou žádné skupiny."
+  ],
+  [
+    "Add to group",
+    "Přidat do skupiny"
+  ],
+  [
+    "Remove from {0}",
+    "Odebrat z {0}"
+  ],
+  [
+    "Add to {0}",
+    "Přidat do {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Při zpracování požadavku nastala chyba. Zkuste to později!"
+  ],
+  [
+    "Couldn’t Save Member",
+    "Člena se nepodařilo uložit"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "Opravdu chcete tohoto člena odebrat ze Space?"
+  ],
+  [
+    "Remove Member",
+    "Odebrat člena"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "Člena se nepodařilo odebrat"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Opravdu chcete tohoto člena jmenovat správcem? Správci mohou spravovat trezory, skupiny a oprávnění."
+  ],
+  [
+    "Make Admin",
+    "Jmenovat správcem"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "Správce se nepodařilo jmenovat"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Opravdu chcete převést vlastnictví tohoto Space na uživatele {0}?"
+  ],
+  [
+    "Make Owner",
+    "Nastavit jako vlastníka"
+  ],
+  [
+    "Transfer Ownership",
+    "Převést vlastnictví"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Vlastnictví Space bylo převedeno!"
+  ],
+  [
+    "Ownership Transferred",
+    "Vlastnictví převedeno"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "Převod vlastnictví se nezdařil"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Opravdu chcete tomuto členovi odebrat roli správce?"
+  ],
+  [
+    "Remove Admin",
+    "Odebrat oprávnění správce"
+  ],
+  [
+    "Remove Admin Role",
+    "Odebrat roli správce"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "Roli správce se nepodařilo odebrat"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Opravdu chcete pozastavit členství tohoto uživatele?"
+  ],
+  [
+    "Suspend Member",
+    "Pozastavit členství"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "Členství se nepodařilo pozastavit"
+  ],
+  [
+    "No member selected.",
+    "Není vybrán žádný člen."
+  ],
+  [
+    "Suspend",
+    "Pozastavit"
+  ],
+  [
+    "Unsuspend",
+    "Obnovit členství"
+  ],
+  [
+    "Member access",
+    "Přístup člena"
+  ],
+  [
+    "Close",
+    "Zavřít"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "K synchronizaci tohoto trezoru potřebujete novější verzi {0}. Aktualizujte aplikaci na nejnovější verzi!"
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Trezor nelze synchronizovat, protože už k němu nemáte přístup."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Trezor nelze synchronizovat, protože teď nemáte přístup k jeho datům."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Při synchronizaci tohoto trezoru došlo k neznámé chybě. Pokud potíže přetrvají, kontaktujte zákaznickou podporu."
+  ],
+  [
+    "My Vault",
+    "Můj trezor"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "Zatím s vámi nikdo nesdílí žádný trezor."
+  ],
+  [
+    "Manage",
+    "Spravovat"
+  ],
+  [
+    "New Space",
+    "Nový Space"
+  ],
+  [
+    "Manage Tags",
+    "Spravovat štítky"
+  ],
+  [
+    "Support",
+    "Podpora"
+  ],
+  [
+    "Lock App",
+    "Zamknout aplikaci"
+  ],
+  [
+    "Theme:",
+    "Motiv:"
+  ],
+  [
+    "Last Sync:",
+    "Poslední synchronizace:"
+  ],
+  [
+    "{0} Items",
+    "položky ({0})"
+  ],
+  [
+    "Move {0} To",
+    "Přesunout {0} do"
+  ],
+  [
+    "No target vaults available!",
+    "Žádné cílové trezory nejsou k dispozici!"
+  ],
+  [
+    "Vault",
+    "Trezor"
+  ],
+  [
+    "Move Item",
+    "Přesunout položku"
+  ],
+  [
+    "Move Items",
+    "Přesunout položky"
+  ],
+  [
+    "Couldn’t Move Items",
+    "Položky se nepodařilo přesunout"
+  ],
+  [
+    "Members",
+    "Členové"
+  ],
+  [
+    "Groups",
+    "Skupiny"
+  ],
+  [
+    "Vaults",
+    "Trezory"
+  ],
+  [
+    "via",
+    "přes"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "V tomto Space zatím nejsou žádné trezory."
+  ],
+  [
+    "Access to {0}",
+    "Přístup k {0}"
+  ],
+  [
+    "Add members",
+    "Přidat členy"
+  ],
+  [
+    "Search members",
+    "Hledat členy"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Opravdu chcete tento Space smazat? Přijdete o všechny související trezory i jejich obsah. Tuto akci nelze vrátit zpět."
+  ],
+  [
+    "Delete Space",
+    "Smazat Space"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Pro potvrzení napište „DELETE“"
+  ],
+  [
+    "Space deleted successfully.",
+    "Space byl smazán."
+  ],
+  [
+    "Rename Space",
+    "Přejmenovat Space"
+  ],
+  [
+    "Company Name",
+    "Název společnosti"
+  ],
+  [
+    "Enter company name",
+    "Zadejte název společnosti"
+  ],
+  [
+    "Please enter a name!",
+    "Zadejte název!"
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Chcete vyměnit kryptografické klíče tohoto Space? Všechna členství bude nutné znovu potvrdit, ale žádná data se neztratí."
+  ],
+  [
+    "Confirm",
+    "Potvrdit"
+  ],
+  [
+    "Rotate Space Keys",
+    "Vyměnit klíče Space"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Kryptografické klíče Space byly vyměněny. Všem členům jsme odeslali žádost o potvrzení členství."
+  ],
+  [
+    "Space Keys Rotated",
+    "Klíče Space vyměněny"
+  ],
+  [
+    "Key Rotation Failed",
+    "Výměna klíčů se nezdařila"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Zapnout pro tento Space synchronizaci adresáře přes SCIM? Získáte jedinečnou adresu URL, kterou zadáte na serveru Active Directory nebo LDAP pro synchronizaci a přidávání členů."
+  ],
+  [
+    "Enable Directory Sync",
+    "Zapnout synchronizaci adresáře"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vypnout synchronizaci adresáře? Členové se už nebudou automaticky synchronizovat ani přidávat."
+  ],
+  [
+    "Disable Directory Sync",
+    "Vypnout synchronizaci adresáře"
+  ],
+  [
+    "Security",
+    "Zabezpečení"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Vyměnit kryptografické klíče"
+  ],
+  [
+    "Billing",
+    "Fakturace"
+  ],
+  [
+    "Manage Billing",
+    "Spravovat fakturaci"
+  ],
+  [
+    "Change Space Name",
+    "Změnit název Space"
+  ],
+  [
+    "Directory Sync",
+    "Synchronizace adresáře"
+  ],
+  [
+    "SCIM Tenant Url",
+    "URL tenanta SCIM"
+  ],
+  [
+    "Tenant URL",
+    "URL tenanta"
+  ],
+  [
+    "SCIM Secret Token",
+    "Tajný token SCIM"
+  ],
+  [
+    "Secret Token",
+    "Tajný token"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "Počet vytvořených pozvánek: {0}"
+  ],
+  [
+    "Invites Created",
+    "Pozvánky vytvořeny"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "Pozvánky čekající na vaše potvrzení"
+  ],
+  [
+    "Create Group",
+    "Vytvořit skupinu"
+  ],
+  [
+    "Create Vault",
+    "Vytvořit trezor"
+  ],
+  [
+    "This Space is frozen",
+    "Tento Space je zmrazený"
+  ],
+  [
+    "Review Billing",
+    "Zkontrolovat fakturaci"
+  ],
+  [
+    "Frozen",
+    "Zmrazeno"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "V tomto Space zatím nejsou žádné pozvánky."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "QR kód se nepodařilo načíst. Chyba: "
+  ],
+  [
+    "QR Scan Failed",
+    "Skenování QR kódu se nezdařilo"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "Čtečku QR kódů nelze zastavit. Zavřete aplikaci a otevřete ji znovu."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "Čtečku nelze zastavit"
+  ],
+  [
+    "Public Key Fingerprint",
+    "Otisk veřejného klíče"
+  ],
+  [
+    "Back To Login",
+    "Zpět k přihlášení"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Zadejte e-mailovou adresu a nové hlavní heslo."
+  ],
+  [
+    "New Master Password",
+    "Nové hlavní heslo"
+  ],
+  [
+    "Enter new master password",
+    "Zadejte nové hlavní heslo"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "VAROVÁNÍ: Slabé heslo!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "DŮLEŽITÉ, ČTĚTE POZORNĚ: Aplikace {0} je navržena tak, že k zašifrovaným datům v žádném z vašich trezorů nemáme přístup, ani kdybychom chtěli. Toto nezbytné bezpečnostní opatření má následující důsledky:"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "Všechna data ve vašem soukromém trezoru budou nenávratně ztracena."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Vaše členství ve všech Spaces budou dočasně pozastavena, dokud je příslušní vlastníci nepotvrdí."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Všem členům vašich Spaces bude členství dočasně pozastaveno, dokud ho nepotvrdíte."
+  ],
+  [
+    "Please enter a master password!",
+    "Zadejte hlavní heslo!"
+  ],
+  [
+    "Master Password Required",
+    "Je vyžadováno hlavní heslo"
+  ],
+  [
+    "Passwords Don’t Match",
+    "Hesla se neshodují"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "Všechna data ve vašem osobním trezoru **BUDOU SMAZÁNA** a nebude je možné obnovit!"
+  ],
+  [
+    "Delete data and recover account",
+    "Smazat data a obnovit účet"
+  ],
+  [
+    "Account recovery successful!",
+    "Účet byl obnoven!"
+  ],
+  [
+    "Account Recovery",
+    "Obnovení účtu"
+  ],
+  [
+    "All",
+    "Vše"
+  ],
+  [
+    "Info",
+    "Informace"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Všechny zprávy o zabezpečení jsou vypnuté."
+  ],
+  [
+    "Enable In Settings",
+    "Zapnout v nastavení"
+  ],
+  [
+    "Text Mode",
+    "Textový režim"
+  ],
+  [
+    "Bold",
+    "Tučné"
+  ],
+  [
+    "Italic",
+    "Kurzíva"
+  ],
+  [
+    "Strikethrough",
+    "Přeškrtnuté"
+  ],
+  [
+    "Unordered List",
+    "Seznam s odrážkami"
+  ],
+  [
+    "Ordered List",
+    "Číslovaný seznam"
+  ],
+  [
+    "Blockquote",
+    "Citace"
+  ],
+  [
+    "Code Block",
+    "Blok kódu"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Vložit vodorovnou čáru"
+  ],
+  [
+    "Enter note",
+    "Zadejte poznámku"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Pořadí změníte přetažením nebo šipkami nahoru a dolů"
+  ],
+  [
+    "Clear search",
+    "Vymazat hledání"
+  ],
+  [
+    "Read-only",
+    "Jen pro čtení"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Opravdu chcete změnit e-mailovou adresu na {0}? Pokračujte zadáním hlavního hesla."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "VAROVÁNÍ: Ve všech Spaces, které nevlastníte, bude vaše členství pozastaveno. Přístup ke sdíleným trezorům ztratíte, dokud vám vlastník Space členství neobnoví."
+  ],
+  [
+    "Change Email Address",
+    "Změnit e-mailovou adresu"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "E-mailová adresa byla změněna!"
+  ],
+  [
+    "Couldn’t Change Email",
+    "E-mailovou adresu se nepodařilo změnit"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "Zobrazované jméno se nepodařilo uložit"
+  ],
+  [
+    "Do you really want to log out?",
+    "Opravdu se chcete odhlásit?"
+  ],
+  [
+    "Log Out",
+    "Odhlásit se"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Pokračujte zadáním hlavního hesla."
+  ],
+  [
+    "Delete Account",
+    "Smazat účet"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Opravdu chcete tento účet smazat? Přijdete o všechny související trezory včetně jejich obsahu a všechna aktivní předplatná budou okamžitě zrušena. Tuto akci nelze vrátit zpět!"
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Spolu s účtem budou smazány i následující Spaces, které vlastníte:"
+  ],
+  [
+    "Account",
+    "Účet"
+  ],
+  [
+    "Profile",
+    "Profil"
+  ],
+  [
+    "Email",
+    "E-mail"
+  ],
+  [
+    "Display Name",
+    "Zobrazované jméno"
+  ],
+  [
+    "Account Actions",
+    "Akce s účtem"
+  ],
+  [
+    "Display",
+    "Zobrazení"
+  ],
+  [
+    "Theme",
+    "Motiv"
+  ],
+  [
+    "System",
+    "Systémový"
+  ],
+  [
+    "Light",
+    "Světlý"
+  ],
+  [
+    "Dark",
+    "Tmavý"
+  ],
+  [
+    "List View",
+    "Zobrazení seznamu"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "Zobrazit pole pod názvem každé položky. Vypnutím této možnosti získáte kompaktnější seznam."
+  ],
+  [
+    "Show Fields",
+    "Zobrazit pole"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "Zobrazit skryté pole v seznamu položek trezoru, když na něj najedete myší."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "Zobrazit skrytá pole při najetí myší"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "Automaticky načítat ikony webů u položek s adresou URL."
+  ],
+  [
+    "Enable Favicons",
+    "Zapnout ikony webů"
+  ],
+  [
+    "Detail View",
+    "Zobrazení podrobností"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "Zobrazit skryté hodnoty, jako jsou hesla a čísla platebních karet, když na ně najedete myší."
+  ],
+  [
+    "Extension",
+    "Rozšíření"
+  ],
+  [
+    "Badge",
+    "Odznak"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Pokud tuto možnost zapnete, na ikoně rozšíření se zobrazí odznak s počtem položek odpovídajících aktivní kartě, pokud nějaké existují. POZNÁMKA: Změna se může projevit až za minutu."
+  ],
+  [
+    "Enable Badge",
+    "Zapnout odznak"
+  ],
+  [
+    "Please enter your current password!",
+    "Zadejte své současné heslo!"
+  ],
+  [
+    "Change Master Password",
+    "Změnit hlavní heslo"
+  ],
+  [
+    "Enter Current Password",
+    "Zadejte současné heslo"
+  ],
+  [
+    "Enter current password",
+    "Zadejte současné heslo"
+  ],
+  [
+    "Now choose a new master password!",
+    "Teď si zvolte nové hlavní heslo!"
+  ],
+  [
+    "Enter New Password",
+    "Zadejte nové heslo"
+  ],
+  [
+    "Enter new password",
+    "Zadejte nové heslo"
+  ],
+  [
+    "Please enter a password!",
+    "Zadejte heslo!"
+  ],
+  [
+    "Please confirm your new password!",
+    "Potvrďte nové heslo!"
+  ],
+  [
+    "Repeat New Password",
+    "Zopakujte nové heslo"
+  ],
+  [
+    "Repeat new password",
+    "Zopakujte nové heslo"
+  ],
+  [
+    "Master password changed successfully.",
+    "Hlavní heslo bylo úspěšně změněno."
+  ],
+  [
+    "Master Password Changed",
+    "Hlavní heslo změněno"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Opravdu chcete na tomto zařízení vypnout biometrické odemykání?"
+  ],
+  [
+    "Disable",
+    "Vypnout"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Vypnout biometrické odemykání"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Jaký typ ověřovacího prostředku chcete přidat pro vícefaktorové ověřování?"
+  ],
+  [
+    "Failed to add authenticator",
+    "Ověřovací prostředek se nepodařilo přidat"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Opravdu chcete tento ověřovací prostředek smazat?"
+  ],
+  [
+    "Delete Authenticator",
+    "Smazat ověřovací prostředek"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Opravdu chcete tuto relaci ukončit?"
+  ],
+  [
+    "Revoke",
+    "Odvolat"
+  ],
+  [
+    "Revoke Session",
+    "Ukončit relaci"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Opravdu chcete toto zařízení odebrat ze seznamu důvěryhodných zařízení?"
+  ],
+  [
+    "Remove Trusted Device",
+    "Odebrat důvěryhodné zařízení"
+  ],
+  [
+    "The test was successfull!",
+    "Test proběhl úspěšně!"
+  ],
+  [
+    "Test Authenticator",
+    "Otestovat ověřovací prostředek"
+  ],
+  [
+    "Test failed!",
+    "Test se nezdařil!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "Test se nezdařil! Chyba: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Opravdu chcete pro zařízení „{0}“ zrušit biometrické odemykání?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Zrušit biometrické odemykání"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Vícefaktorové ověřování"
+  ],
+  [
+    "not activated",
+    "neaktivní"
+  ],
+  [
+    "revoked",
+    "odvoláno"
+  ],
+  [
+    "never",
+    "nikdy"
+  ],
+  [
+    "Test",
+    "Otestovat"
+  ],
+  [
+    "Add MFA Method",
+    "Přidat metodu MFA"
+  ],
+  [
+    "Unknown Device",
+    "Neznámé zařízení"
+  ],
+  [
+    "Active Sessions",
+    "Aktivní relace"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "Aktivní relace ukazují, ze kterých zařízení nebo prohlížečů jste právě přihlášeni ke svému účtu. Zavřením ani odinstalováním aplikace Padloc (nebo zavřením karty prohlížeče u webové aplikace) se relace automaticky neukončí. Mezi aktivními relacemi tak můžete najít i zařízení, na kterých jste Padloc už delší dobu nepoužili. Pokud nevíte, ke kterému zařízení relace patří, jednoduše ji ukončete."
+  ],
+  [
+    "Unknown",
+    "Neznámé"
+  ],
+  [
+    "Unknown City",
+    "Neznámé město"
+  ],
+  [
+    "Unknown Country",
+    "Neznámá země"
+  ],
+  [
+    "Current Session",
+    "Aktuální relace"
+  ],
+  [
+    "Trusted Devices",
+    "Důvěryhodná zařízení"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "Na důvěryhodná zařízení se nevztahuje vícefaktorové ověřování. K přihlášení z nich vám stačí e-mail a hlavní heslo. Pokud jste některé z těchto zařízení ztratili nebo ho nepoznáváte, nezapomeňte ho odebrat."
+  ],
+  [
+    "Current Device",
+    "Aktuální zařízení"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "Zatím nemáte žádná důvěryhodná zařízení."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "Toto zařízení nepodporuje biometrické odemykání."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "Zapnout biometrické odemykání"
+  ],
+  [
+    "Manage other devices",
+    "Spravovat další zařízení"
+  ],
+  [
+    "Weak Passwords",
+    "Slabá hesla"
+  ],
+  [
+    "Reused Passwords",
+    "Opakovaně používaná hesla"
+  ],
+  [
+    "Compromised Passwords",
+    "Uniklá hesla"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Položky, kterým končí nebo už vypršela platnost"
+  ],
+  [
+    "Email Notifications",
+    "E-mailová oznámení"
+  ],
+  [
+    "Failed Login Attempts",
+    "Neúspěšné pokusy o přihlášení"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Nová přihlášení (z nových nebo nedůvěryhodných zařízení)"
+  ],
+  [
+    "Auto Lock",
+    "Automatické zamykání"
+  ],
+  [
+    "Lock Automatically",
+    "Automaticky zamykat"
+  ],
+  [
+    " min",
+    " min"
+  ],
+  [
+    "After",
+    "Po"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Zadejte nový název štítku."
+  ],
+  [
+    "Rename Tag",
+    "Přejmenovat štítek"
+  ],
+  [
+    "Enter tag name",
+    "Zadejte název štítku"
+  ],
+  [
+    "Create Tag",
+    "Vytvořit štítek"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Opravdu chcete tento štítek smazat? Bude odebrán ze všech položek v trezorech."
+  ],
+  [
+    "Delete Tag",
+    "Smazat štítek"
+  ],
+  [
+    "You don't have any tags yet.",
+    "Zatím nemáte žádné štítky."
+  ],
+  [
+    "Unlist",
+    "Skrýt v seznamu"
+  ],
+  [
+    "Unlisted",
+    "Skryté v seznamu"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "Skryté štítky se dál zobrazují u položek v trezorech, ale nejsou vidět v hlavní nabídce ani v návrzích."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "Nemáte žádné skryté štítky."
+  ],
+  [
+    "Remove From Unlisted",
+    "Znovu zobrazit v seznamu"
+  ],
+  [
+    "Tools",
+    "Nástroje"
+  ],
+  [
+    "Import / Export",
+    "Import / export"
+  ],
+  [
+    "Import...",
+    "Importovat…"
+  ],
+  [
+    "Export...",
+    "Exportovat…"
+  ],
+  [
+    "Add Tag",
+    "Přidat štítek"
+  ],
+  [
+    "Add Tag...",
+    "Přidat štítek…"
+  ],
+  [
+    "Type tag name...",
+    "Zadejte název štítku…"
+  ],
+  [
+    "Invalid Code",
+    "Neplatný kód"
+  ],
+  [
+    "Welcome back,",
+    "Vítejte zpět,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "Aplikaci odemknete zadáním hlavního hesla."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "Vítejte zpět! Aplikaci odemknete zadáním hlavního hesla."
+  ],
+  [
+    "Logged In As",
+    "Přihlášený účet"
+  ],
+  [
+    "Enter master password.",
+    "Zadejte hlavní heslo."
+  ],
+  [
+    "Unlock",
+    "Odemknout"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "Příliš mnoho neúspěšných pokusů o odemknutí. Musíte se znovu přihlásit."
+  ],
+  [
+    "Failed To Unlock",
+    "Odemknutí se nezdařilo"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Nesprávné heslo! Zkuste to znovu."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Opravdu se chcete odhlásit z tohoto účtu?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "Platnost biometrického odemykání vypršela. Znovu ho zapnete dokončením nastavení."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Biometrické odemknutí se nezdařilo"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "Biometrické odemknutí se nezdařilo! Důvod: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Překročen limit úložiště!"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "Nahrávání se nezdařilo! Zkuste to znovu!"
+  ],
+  [
+    "uploading... {0}/{1}",
+    "nahrávání… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "Zkusit nahrát znovu"
+  ],
+  [
+    "Upload",
+    "Nahrát"
+  ],
+  [
+    "Items",
+    "Položky"
+  ],
+  [
+    "Access for {0}",
+    "Přístup pro {0}"
+  ],
+  [
+    "New Vault",
+    "Nový trezor"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Zadejte název trezoru!"
+  ],
+  [
+    "Vault name required!",
+    "Je třeba zadat název trezoru!"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Zadejte jiný název trezoru!"
+  ],
+  [
+    "Reserved Name!",
+    "Vyhrazený název!"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Přiřaďte tomuto trezoru alespoň jednoho člena nebo skupinu!"
+  ],
+  [
+    "Vault Access Required",
+    "Je vyžadován přístup k trezoru"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "Trezor se nepodařilo uložit"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Opravdu chcete tento trezor smazat? Přijdete o všechna data, která jsou v něm uložená! Tuto akci nelze vrátit zpět."
+  ],
+  [
+    "Delete Vault",
+    "Smazat trezor"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Trezor byl úspěšně smazán!"
+  ],
+  [
+    "No vault selected.",
+    "Není vybrán žádný trezor."
+  ],
+  [
+    "Vault access",
+    "Přístup k trezoru"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "Aplikace se nemohla připojit k našim serverům. Zkontrolujte připojení k internetu nebo to zkuste později!"
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "Nemáte žádné položky se slabým heslem!"
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "Nemáte žádné položky s opakovaně používaným heslem!"
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "Nemáte žádné položky s uniklým heslem!"
+  ],
+  [
+    "You don't have any expired items!",
+    "Nemáte žádné položky s prošlou platností!"
+  ],
+  [
+    "You don't have any insecure items!",
+    "Nemáte žádné nezabezpečené položky!"
+  ],
+  [
+    "Expired Items",
+    "Položky s prošlou platností"
+  ],
+  [
+    "Insecure",
+    "Nezabezpečené"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "Za slabá se považují hesla, která jsou příliš krátká, málo rozmanitá nebo obsahují běžná slova či fráze. Taková hesla zpravidla neposkytují dostatečnou ochranu před automatizovaným hádáním. Nahraďte je silnými, náhodně vygenerovanými hesly."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Důrazně nedoporučujeme používat stejné heslo na více místech. Únik dat na jednom z nich ohrozí i všechny ostatní účty, kde toto heslo používáte. Pro každou položku v trezoru doporučujeme vygenerovat silné, náhodné a jedinečné heslo."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "Porovnáním s databází známých úniků dat jsme zjistili, že tato hesla v minulosti unikla. Už je nelze považovat za bezpečná a měli byste je okamžitě změnit."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Položkám, které nebyly aktualizovány po nastavený počet dní, vypršela platnost. Co nejdříve jejich údaje obměňte."
+  ],
+  [
+    "One-Time Password",
+    "Jednorázové heslo"
+  ],
+  [
+    "Card Number",
+    "Číslo karty"
+  ],
+  [
+    "Card Owner",
+    "Držitel karty"
+  ],
+  [
+    "Valid Until",
+    "Platnost do"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Poznámky"
+  ],
+  [
+    "Other Username",
+    "Další uživatelské jméno"
+  ],
+  [
+    "Cardholder Name",
+    "Jméno držitele karty"
+  ],
+  [
+    "Expiry Date",
+    "Datum vypršení platnosti"
+  ],
+  [
+    "Zip Code",
+    "PSČ"
+  ],
+  [
+    "Full Name",
+    "Celé jméno"
+  ],
+  [
+    "Phone Number",
+    "Telefonní číslo"
+  ],
+  [
+    "Address 1",
+    "Adresa, řádek 1"
+  ],
+  [
+    "Address 2",
+    "Adresa, řádek 2"
+  ],
+  [
+    "City",
+    "Město"
+  ],
+  [
+    "Country",
+    "Země"
+  ],
+  [
+    "State",
+    "Stát / kraj"
+  ],
+  [
+    "{0} on {1}",
+    "{0} na {1}"
+  ],
+  [
+    "{0} Device",
+    "Zařízení {0}"
+  ],
+  [
+    "Authentication type not supported!",
+    "Tento typ ověření není podporován!"
+  ],
+  [
+    "Setup Canceled",
+    "Nastavení zrušeno"
+  ],
+  [
+    "The request was canceled.",
+    "Požadavek byl zrušen."
+  ],
+  [
+    "Feature Unavailable",
+    "Funkce není dostupná"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "Váš účet je zmrazený. Ke stávajícím datům máte stále přístup, ale nemůžete vytvářet nové položky v trezorech ani upravovat stávající."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "Váš účet byl pozastaven, takže tuto službu už nemůžete používat. Pokud se domníváte, že jde o omyl, kontaktujte správce služby nebo zákaznickou podporu."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "Momentálně nemáte oprávnění používat tuto službu. Požádejte správce služby o přístup."
+  ],
+  [
+    "Active",
+    "Aktivní"
+  ],
+  [
+    "Account Deleted",
+    "Účet smazán"
+  ],
+  [
+    "Account Frozen",
+    "Účet zmrazen"
+  ],
+  [
+    "Account Suspended",
+    "Účet pozastaven"
+  ],
+  [
+    "Access Denied",
+    "Přístup odepřen"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "Platnost relace vypršela. Přihlaste se znovu!"
+  ],
+  [
+    "Session Expired",
+    "Platnost relace vypršela"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Některá data spojená s vaším účtem byla uložena novější verzí aplikace a nelze je dekódovat. Nainstalujte nejnovější verzi!"
+  ],
+  [
+    "Update Required",
+    "Je nutná aktualizace"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Opravdu chcete tuto stránku opustit? Veškeré změny budou ztraceny."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "Aktualizace je připravena k instalaci! Chcete ji nainstalovat hned?"
+  ],
+  [
+    "Install & Reload",
+    "Nainstalovat a znovu načíst"
+  ],
+  [
+    "Later",
+    "Později"
+  ],
+  [
+    "Update Available",
+    "Dostupná aktualizace"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc nemohl požadavek dokončit. Zkontrolujte, zda lze trezor synchronizovat, nebo zvolte jiného poskytovatele."
+  ],
+  [
+    "Create New Item",
+    "Vytvořit novou položku"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "Přístupový klíč uložen do {0}."
+  ],
+  [
+    "Passkey Saved",
+    "Přístupový klíč uložen"
+  ],
+  [
+    "Open Item",
+    "Otevřít položku"
+  ],
+  [
+    "Save Passkey",
+    "Uložit přístupový klíč"
+  ],
+  [
+    "Sign In",
+    "Přihlásit se"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Uložit přístupový klíč do Padloc?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Přihlásit se pomocí přístupového klíče?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "V Padloc nejsou žádné odpovídající přístupové klíče."
+  ],
+  [
+    "Save to",
+    "Uložit do"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Pomocí tohoto přístupového klíče se může přihlásit každý, kdo má přístup k tomuto trezoru."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Chcete-li uložit novou položku s vlastním názvem, znovu načtěte rozšíření Padloc a obnovte tuto stránku."
+  ],
+  [
+    "Working…",
+    "Zpracovává se…"
+  ],
+  [
+    "Use Another Provider",
+    "Použít jiného poskytovatele"
+  ],
+  [
+    "owner",
+    "vlastník"
+  ],
+  [
+    "Raw Data",
+    "Nezpracovaná data"
+  ],
+  [
+    "Done",
+    "Hotovo"
+  ],
+  [
+    "Accounts",
+    "Účty"
+  ],
+  [
+    "Logs",
+    "Protokoly"
+  ],
+  [
+    "lines",
+    "řádků"
+  ],
+  [
+    "Time",
+    "Čas"
+  ],
+  [
+    "Class",
+    "Třída"
+  ],
+  [
+    "User",
+    "Uživatel"
+  ],
+  [
+    "Device",
+    "Zařízení"
+  ],
+  [
+    "App Version",
+    "Verze aplikace"
+  ],
+  [
+    "Location",
+    "Poloha"
+  ],
+  [
+    "Unknown Location",
+    "Neznámá poloha"
+  ],
+  [
+    "Changes",
+    "Změny"
+  ],
+  [
+    "Object",
+    "Objekt"
+  ],
+  [
+    "Audit Logs",
+    "Protokoly auditu"
+  ],
+  [
+    "API Requests",
+    "Požadavky API"
+  ],
+  [
+    "Display events between",
+    "Zobrazit události od"
+  ],
+  [
+    "and",
+    "do"
+  ],
+  [
+    "Apply",
+    "Použít"
+  ],
+  [
+    "Filter By Email Address...",
+    "Filtrovat podle e-mailové adresy…"
+  ],
+  [
+    "Action",
+    "Akce"
+  ],
+  [
+    "Endpoint",
+    "Koncový bod"
+  ],
+  [
+    "Response Time",
+    "Doba odezvy"
+  ],
+  [
+    "admin",
+    "správce"
+  ],
+  [
+    "Request",
+    "Požadavek"
+  ],
+  [
+    "Method",
+    "Metoda"
+  ],
+  [
+    "Params",
+    "Parametry"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Získali jste přístup k tomuto trezoru, ale jeho obsah uvidíte až poté, co se ke svému účtu přihlásí někdo další s přístupem k trezoru. Jakmile budete mít plný přístup, toto upozornění automaticky zmizí."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Místní změny v trezoru se nepodařilo synchronizovat kvůli problému s načítáním údajů o Space, do kterého trezor patří. Pokud problém přetrvává, kontaktujte zákaznickou podporu!"
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Místní změny se nepodařilo synchronizovat, protože Space, do kterého trezor patří, je zmrazený."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "Místní změny se nepodařilo synchronizovat, protože nemáte oprávnění zapisovat do tohoto trezoru."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "Chcete-li synchronizovat trezory s přístupovými klíči, aktualizujte server Padloc."
+  ],
+  [
+    "This group name is not available!",
+    "Tento název skupiny není k dispozici!"
+  ],
+  [
+    "Open",
+    "Otevřít"
+  ],
+  [
+    "Date",
+    "Datum"
+  ],
+  [
+    "Month",
+    "Měsíc"
+  ],
+  [
+    "Credit Card Number",
+    "Číslo platební karty"
+  ],
+  [
+    "PIN",
+    "PIN"
+  ],
+  [
+    "Plain Text",
+    "Prostý text"
+  ],
+  [
+    "Richtext / Markdown",
+    "Formátovaný text / Markdown"
+  ],
+  [
+    "Website / App",
+    "Web / aplikace"
+  ],
+  [
+    "Computer",
+    "Počítač"
+  ],
+  [
+    "Credit Card",
+    "Platební karta"
+  ],
+  [
+    "Bank Account",
+    "Bankovní účet"
+  ],
+  [
+    "Account Owner",
+    "Majitel účtu"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "PIN karty"
+  ],
+  [
+    "WIFI Password",
+    "Heslo k Wi-Fi"
+  ],
+  [
+    "Passport",
+    "Cestovní pas"
+  ],
+  [
+    "Passport Number",
+    "Číslo pasu"
+  ],
+  [
+    "Birthdate",
+    "Datum narození"
+  ],
+  [
+    "Birthplace",
+    "Místo narození"
+  ],
+  [
+    "Issued On",
+    "Datum vydání"
+  ],
+  [
+    "Note",
+    "Poznámka"
+  ],
+  [
+    "Authenticator",
+    "Ověřovací prostředek"
+  ],
+  [
+    "Document",
+    "Dokument"
+  ],
+  [
+    "Custom",
+    "Vlastní"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "Ověření e-mailové adresy (ID požadavku: {0})"
+  ],
+  [
+    "Verify your email",
+    "Ověřte svou e-mailovou adresu"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Zadáním tohoto kódu v Padloc ověříte svou e-mailovou adresu."
+  ],
+  [
+    "Request ID",
+    "ID požadavku"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Pokud jste si tento kód nevyžádali, můžete tento e-mail ignorovat. Kód nikdy nikomu nesdělujte."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Budete potřebovat potvrzovací kód, který vám vlastník Space poslal zvlášť."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} vás zve do Space „{2}“ v aplikaci {1}"
+  ],
+  [
+    "You’re invited to a Space",
+    "Máte pozvánku do Space"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} vás zve do {1} v aplikaci Padloc."
+  ],
+  [
+    "View Invite",
+    "Zobrazit pozvánku"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Potvrďte své členství ve Space „{1}“ v aplikaci {0}"
+  ],
+  [
+    "Confirm your membership",
+    "Potvrďte své členství"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} vás žádá o potvrzení členství ve Space {1} v aplikaci Padloc."
+  ],
+  [
+    "Confirm Membership",
+    "Potvrdit členství"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} přijímá vaši pozvánku!"
+  ],
+  [
+    "Invite accepted",
+    "Pozvánka přijata"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} přijímá vaši pozvánku do {1}."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Zkontrolujte údaje nového člena v Padloc a potvrďte jeho členství, aby získal přístup do Space."
+  ],
+  [
+    "Review Membership",
+    "Zkontrolovat členství"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "Úspěšně jste se připojili k {0} v aplikaci {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Připojili jste se k {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Otevřete Padloc a podívejte se, které trezory s vámi ostatní sdílejí."
+  ],
+  [
+    "Open Padloc",
+    "Otevřít Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Poloha určená podle IP adresy je pouze přibližná a může být nepřesná."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Pokud jste to byli vy, nemusíte nic dělat."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "V Padloc otevřete Nastavení → Zabezpečení. Ukončete všechny relace, které nepoznáváte, a odeberte neznámá zařízení ze seznamu důvěryhodných."
+  ],
+  [
+    "Manage Logins",
+    "Spravovat přihlášení"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Neúspěšný pokus o přihlášení: {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Neúspěšné pokusy o přihlášení"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Někdo se několikrát pokusil přihlásit k vašemu účtu Padloc: {0}. Tyto pokusy byly neúspěšné."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Pokud toto zařízení bylo důvěryhodné, Padloc ho automaticky odebral ze seznamu důvěryhodných zařízení."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Tyto pokusy o přihlášení nepoznáváte?"
+  ],
+  [
+    "New Login from {0}",
+    "Nové přihlášení: {0}"
+  ],
+  [
+    "New login to your account",
+    "Nové přihlášení k vašemu účtu"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Někdo se přihlásil k vašemu účtu Padloc: {0}."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Toto přihlášení nepoznáváte?"
+  ],
+  [
+    "Then change your master password.",
+    "Potom si změňte hlavní heslo."
+  ],
+  [
+    "{0} in {1}",
+    "{0} (poloha: {1})"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} na neznámém místě"
+  ],
+  [
+    "unknown location",
+    "neznámá poloha"
+  ]
+]

@@ -5,15 +5,15 @@
   ],
   [
     "Something Went Wrong",
-    ""
+    "Algo salió mal"
   ],
   [
     "Menu",
-    ""
+    "Menú"
   ],
   [
     "Vaults & Items",
-    ""
+    "Almacenes y elementos"
   ],
   [
     "Spaces",
@@ -21,7 +21,7 @@
   ],
   [
     "Invites",
-    ""
+    "Invitaciones"
   ],
   [
     "Create Shared Space",
@@ -29,7 +29,7 @@
   ],
   [
     "Security Report",
-    ""
+    "Informe de seguridad"
   ],
   [
     "Settings",
@@ -37,23 +37,23 @@
   ],
   [
     "o f f l i n e",
-    "o f f l i n e"
+    "sin conexión"
   ],
   [
     "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
-    ""
+    "La aplicación no puede conectarse a los servidores de {0}, probablemente porque no hay conexión a Internet. Puedes seguir accediendo a tus almacenes y crear o editar elementos. Los cambios se sincronizarán cuando vuelvas a tener conexión."
   ],
   [
     "You're Offline",
-    "Estás Offline"
+    "Sin conexión"
   ],
   [
     "Biometric unlock is not supported on this device.",
-    ""
+    "Este dispositivo no admite el desbloqueo biométrico."
   ],
   [
     "Device Not Supported",
-    ""
+    "Dispositivo no compatible"
   ],
   [
     "Do you want to enable biometric unlock for this device?",
@@ -69,35 +69,35 @@
   ],
   [
     "Biometric Unlock",
-    "Desbloqueo Biométrico"
+    "Desbloqueo biométrico"
   ],
   [
     "Biometric authentication failed! Canceling Setup. (Reason: {0})",
-    ""
+    "Error de autenticación biométrica. Se ha cancelado la configuración. Motivo: {0}"
   ],
   [
     "Setup Failed",
-    "Configuración Fallida"
+    "Error de configuración"
   ],
   [
     "Please enter your master password!",
-    "¡Por favor, introduce tu contraseña maestra!"
+    "Introduce tu contraseña maestra."
   ],
   [
     "Enter Master Password",
-    "Introduce tu Contraseña Maestra"
+    "Introduce la contraseña maestra"
   ],
   [
     "Enter master password",
-    ""
+    "Introduce la contraseña maestra"
   ],
   [
     "Wrong password! Please try again!",
-    "¡Contraseña errónea! ¡Por favor, inténtalo de nuevo!"
+    "Contraseña incorrecta. Inténtalo de nuevo."
   ],
   [
     "Biometric unlock activated successfully!",
-    "!Desbloqueo biométrico activado correctamente!"
+    "¡Desbloqueo biométrico activado!"
   ],
   [
     "Are you sure you want to delete this attachment?",
@@ -117,7 +117,7 @@
   ],
   [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
-    "¿Quieres guardar este archivo en tu disco? AVISO: ¡Hacer esto deja el archivo expuesto y desprotegido en tu disco duro!"
+    "¿Quieres guardar este archivo en el disco? ADVERTENCIA: el archivo quedará expuesto y sin protección."
   ],
   [
     "Save",
@@ -125,19 +125,19 @@
   ],
   [
     "Save To Disk",
-    "Guardar En Disco"
+    "Guardar en disco"
   ],
   [
     "Edit Name",
-    "Editar Nombre"
+    "Editar nombre"
   ],
   [
     "Attachment Name",
-    "Nombre de Adjunto"
+    "Nombre del archivo adjunto"
   ],
   [
     "Enter attachment name",
-    ""
+    "Introduce el nombre del archivo adjunto"
   ],
   [
     "Please enter an attachment name!",
@@ -145,19 +145,19 @@
   ],
   [
     "Unknown File Type",
-    "Tipo de Archivo Desconocido"
+    "Tipo de archivo desconocido"
   ],
   [
     "downloading... {0}/{1}",
-    "descargando... {0}/{1}"
+    "descargando… {0}/{1}"
   ],
   [
     "No preview available.",
-    ""
+    "Vista previa no disponible."
   ],
   [
     "Enter Attachment Name",
-    ""
+    "Introduce el nombre del archivo adjunto"
   ],
   [
     "Unnamed",
@@ -165,59 +165,59 @@
   ],
   [
     "View",
-    ""
+    "Ver"
   ],
   [
     "Download",
-    ""
+    "Descargar"
   ],
   [
     "Copied To Clipboard",
-    ""
+    "Copiado al portapapeles"
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "No se ha podido copiar al portapapeles. Inténtalo de nuevo."
   ],
   [
     "Clipboard Error",
-    ""
+    "Error del portapapeles"
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "No se ha podido vaciar el portapapeles. Inténtalo de nuevo."
   ],
   [
     "More",
-    ""
+    "Más"
   ],
   [
     "Please enter at least one email address!",
-    "¡Por favor, introduce al menos una dirección de email!"
+    "Introduce al menos una dirección de correo electrónico."
   ],
   [
     "You have entered too many email addresses! Please delete some before submitting!",
-    "¡Has introducido demasiadas direcciones de email! ¡Por favor, elimina algunas antes de enviar!"
+    "Has introducido demasiadas direcciones de correo electrónico. Elimina algunas antes de enviar."
   ],
   [
     "Some of the emails you entered appear to be invalid!",
-    "!Parece que algunos emails que has introducido no son válidos!"
+    "Algunas de las direcciones de correo electrónico no son válidas."
   ],
   [
     "Something went wrong! Please try again later!",
-    "¡Algo salió mal! ¡Por favor, inténtalo de nuevo más tarde!"
+    "Algo salió mal. Inténtalo más tarde."
   ],
   [
     "Invite New Members",
-    "Invitar A Nuevos Miembros"
+    "Invitar a nuevos miembros"
   ],
   [
     "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
-    "¡Por favor, introduce hasta {0} direcciones de email de personas a las que quieres invitar, separadas por espacios o comas!"
+    "Introduce hasta {0} direcciones de correo electrónico de las personas que quieras invitar. Sepáralas con espacios o comas."
   ],
   [
     "Enter Email Address",
-    "Introduce Email"
+    "Introduce la dirección de correo electrónico"
   ],
   [
     "Submit",
@@ -225,11 +225,11 @@
   ],
   [
     "New Vault Item",
-    "Nuevo Elemento de Almacén"
+    "Nuevo elemento del almacén"
   ],
   [
     "Select Vault",
-    ""
+    "Seleccionar almacén"
   ],
   [
     "Item Type",
@@ -241,11 +241,11 @@
   ],
   [
     "Current Tab",
-    ""
+    "Pestaña actual"
   ],
   [
     "Username",
-    "Nombre de Usuario"
+    "Nombre de usuario"
   ],
   [
     "Password",
@@ -261,7 +261,7 @@
   ],
   [
     "Something went wrong. Please try again later!",
-    "Algo salió mal. ¡Por favor, inténtalo de nuevo!"
+    "Algo salió mal. Inténtalo más tarde."
   ],
   [
     "Create a Space",
@@ -285,15 +285,15 @@
   ],
   [
     "All Vaults",
-    ""
+    "Todos los almacenes"
   ],
   [
     "Export Data",
-    "Exportar Datos"
+    "Exportar datos"
   ],
   [
     "Target Vault",
-    "Almacén de Destino"
+    "Almacén de destino"
   ],
   [
     "Password-protected",
@@ -309,83 +309,83 @@
   ],
   [
     "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
-    ""
+    "ADVERTENCIA: al exportar en formato CSV, los datos se guardarán sin cifrar y cualquiera podrá leerlos. Te recomendamos que los exportes en un archivo cifrado seguro."
   ],
   [
     "CSV exports omit passkeys. Choose encrypted export to back them up.",
-    ""
+    "Las exportaciones en CSV no incluyen las claves de acceso. Elige la exportación cifrada para guardar una copia."
   ],
   [
     "Export {0} Items",
-    "Exportar {0} Elementos"
+    "Exportar {0} elementos"
   ],
   [
     "Please choose a password to protect this backup with!",
-    "!Por favor, elige una contraseña para proteger este backup!"
+    "Elige una contraseña para proteger esta copia de seguridad."
   ],
   [
     "Choose Password",
-    "Elige Contraseña"
+    "Elige contraseña"
   ],
   [
     "Please choose a password!",
-    "¡Por favor, introduce una contraseña!"
+    "Elige una contraseña."
   ],
   [
     "Please repeat the password!",
-    "¡Por favor, repite la contraseña!"
+    "Repite la contraseña."
   ],
   [
     "Password not repeated correctly!",
-    "¡Contraseña repetida incorrecta!"
+    "Las contraseñas no coinciden."
   ],
   [
     "Expand",
-    ""
+    "Ampliar"
   ],
   [
     "Copy",
-    ""
+    "Copiar"
   ],
   [
     "Edit",
-    ""
+    "Editar"
   ],
   [
     "empty",
-    ""
+    "vacío"
   ],
   [
     "Enter text",
-    ""
+    "Introduce texto"
   ],
   [
     "Enter Secret",
-    "Introduce Secreto"
+    "Introduce la clave secreta"
   ],
   [
     "Scan QR Code",
-    "Escanear Código QR"
+    "Escanear código QR"
   ],
   [
     "Enter Password",
-    "Introduce Contraseña"
+    "Introduce contraseña"
   ],
   [
     "Enter Value Here",
-    "Introduce Valor Aquí"
+    "Introduce el valor aquí"
   ],
   [
     "Enter Field Name",
-    "Introduce Nombre de Campo"
+    "Introduce el nombre del campo"
   ],
   [
     "Remove Field",
-    ""
+    "Eliminar campo"
   ],
   [
     "Generate Password",
-    "Generar Contraseña"
+    "Generar contraseña"
   ],
   [
     "Use",
@@ -397,19 +397,19 @@
   ],
   [
     "Password Generator",
-    ""
+    "Generador de contraseñas"
   ],
   [
     "Dash",
-    "Guión"
+    "Guion"
   ],
   [
     "Underscore",
-    "Guión Bajo"
+    "Guion bajo"
   ],
   [
     "Slash",
-    "Barra Oblícua"
+    "Barra inclinada"
   ],
   [
     "Space Character",
@@ -421,11 +421,11 @@
   ],
   [
     "random string",
-    "cadena de texto aleatoria"
+    "cadena aleatoria"
   ],
   [
     "Word Separator",
-    "Separador de Palabra"
+    "Separador de palabras"
   ],
   [
     "Language",
@@ -441,27 +441,27 @@
   ],
   [
     "Remove {0} from group",
-    ""
+    "Quitar a {0} del grupo"
   ],
   [
     "Add {0} to group",
-    ""
+    "Añadir a {0} al grupo"
   ],
   [
     "Nothing Found",
-    ""
+    "Sin resultados"
   ],
   [
     "Please enter a Group name!",
-    ""
+    "Introduce un nombre para el grupo."
   ],
   [
     "Group name required!",
-    ""
+    "El nombre del grupo es obligatorio."
   ],
   [
     "Couldn’t Save Group",
-    ""
+    "No se ha podido guardar el grupo"
   ],
   [
     "Are you sure you want to remove this group from this Space?",
@@ -473,27 +473,27 @@
   ],
   [
     "Remove Group",
-    ""
+    "Eliminar grupo"
   ],
   [
     "No group selected.",
-    ""
+    "Ningún grupo seleccionado."
   ],
   [
     "Rename",
-    ""
+    "Cambiar nombre"
   ],
   [
     "Duplicate",
-    ""
+    "Duplicar"
   ],
   [
     "Group access",
-    ""
+    "Acceso del grupo"
   ],
   [
     "Restored from {0}",
-    "Restaurado a partir de la versión del {0}"
+    "Restaurado a partir de la versión de {0}"
   ],
   [
     "by {0}",
@@ -501,11 +501,11 @@
   ],
   [
     "You",
-    ""
+    "Tú"
   ],
   [
     "Unknown user",
-    ""
+    "Usuario desconocido"
   ],
   [
     "Name",
@@ -513,7 +513,7 @@
   ],
   [
     "<Unnamed>",
-    ""
+    "<Sin nombre>"
   ],
   [
     "Tags",
@@ -521,7 +521,7 @@
   ],
   [
     "Restore",
-    ""
+    "Restaurar"
   ],
   [
     "no tags",
@@ -529,7 +529,7 @@
   ],
   [
     "Fields",
-    ""
+    "Campos"
   ],
   [
     "no value",
@@ -537,15 +537,15 @@
   ],
   [
     "restore",
-    ""
+    "restaurar"
   ],
   [
     "Are you sure you want to restore your item to this version?",
-    ""
+    "¿Quieres restaurar esta versión del elemento?"
   ],
   [
     "Restore Version",
-    ""
+    "Restaurar versión"
   ],
   [
     "Generates rotating codes",
@@ -557,47 +557,47 @@
   ],
   [
     "Import Data",
-    "Importar Datos"
+    "Importar datos"
   ],
   [
     "Choose the correct column names and types for each column below.",
-    ""
+    "Elige el nombre y el tipo de cada columna."
   ],
   [
     "First row contains field names",
-    ""
+    "La primera fila contiene los nombres de los campos"
   ],
   [
     "Name Column",
-    ""
+    "Columna del nombre"
   ],
   [
     "Tags Column",
-    ""
+    "Columna de etiquetas"
   ],
   [
     "None",
-    ""
+    "Ninguno"
   ],
   [
     "Column {0}",
-    ""
+    "Columna {0}"
   ],
   [
     "Field Name",
-    ""
+    "Nombre del campo"
   ],
   [
     "Enter field name",
-    ""
+    "Introduce el nombre del campo"
   ],
   [
     "Field Type",
-    ""
+    "Tipo de campo"
   ],
   [
     "Import {0} Items",
-    "Importar {0} Elementos"
+    "Importar {0} elementos"
   ],
   [
     "This file is protected by a password.",
@@ -605,23 +605,23 @@
   ],
   [
     "Wrong Password",
-    "Contraseña Incorrecta"
+    "Contraseña incorrecta"
   ],
   [
     "Successfully imported {0} items.",
-    "{0} elementos importados correctamente"
+    "Se han importado {0} elementos."
   ],
   [
     "Import Complete",
-    ""
+    "Importación completada"
   ],
   [
     "expired",
-    "expirado"
+    "caducada"
   ],
   [
     "accepted",
-    "aceptado"
+    "aceptada"
   ],
   [
     "{0}",
@@ -629,7 +629,7 @@
   ],
   [
     "Confirmation Code Required",
-    ""
+    "Código de confirmación obligatorio"
   ],
   [
     "Please enter a confirmation code!",
@@ -637,51 +637,51 @@
   ],
   [
     "Invalid Confirmation Code",
-    ""
+    "Código de confirmación no válido"
   ],
   [
     "Wrong confirmation code. Please try again!",
-    "Código de confirmación incorrecto. ¡Por favor, intentalo de nuevo!"
+    "Código de confirmación incorrecto. Inténtalo de nuevo."
   ],
   [
     "Couldn’t Accept Invite",
-    ""
+    "No se ha podido aceptar la invitación"
   ],
   [
     "Invite Accepted",
-    ""
+    "Invitación aceptada"
   ],
   [
     "Invite",
-    ""
+    "Invitación"
   ],
   [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Has aceptado la invitación correctamente. Serás notificado/a una vez que se te haya concedido acceso."
+    "Has aceptado la invitación. Te avisaremos cuando se te conceda acceso."
   ],
   [
     "Invite not found.",
-    ""
+    "No se ha encontrado la invitación."
   ],
   [
     "Dismiss",
-    ""
+    "Cerrar"
   ],
   [
     "{0} requested to confirm your membership with",
-    ""
+    "{0} te ha pedido que confirmes tu pertenencia a"
   ],
   [
     "{0} invited you to join",
-    ""
+    "{0} te ha invitado a unirte a"
   ],
   [
     "You have already accepted this invite!",
-    ""
+    "Ya has aceptado esta invitación."
   ],
   [
     "This invite has expired!",
-    ""
+    "¡Esta invitación ha caducado!"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",
@@ -689,11 +689,11 @@
   ],
   [
     "Confirmation Code",
-    "Código de Confirmación"
+    "Código de confirmación"
   ],
   [
     "Enter confirmation code",
-    ""
+    "Introduce el código de confirmación"
   ],
   [
     "Accept Invite",
@@ -705,31 +705,31 @@
   ],
   [
     "This invite has expired",
-    "Esta invitación ha expirado"
+    "Esta invitación ha caducado"
   ],
   [
     "Accepted",
-    "Aceptado"
+    "Aceptada"
   ],
   [
     "expires {0}",
-    "expira {0}"
+    "caduca {0}"
   ],
   [
     "Are you sure you want to delete this invite?",
-    ""
+    "¿Quieres eliminar esta invitación?"
   ],
   [
     "Delete Invite",
-    ""
+    "Eliminar invitación"
   ],
   [
     "Couldn’t Delete Invite",
-    ""
+    "No se ha podido eliminar la invitación"
   ],
   [
     "Couldn’t Resend Invite",
-    ""
+    "No se ha podido reenviar la invitación"
   ],
   [
     "{0} was successfully added to your Space!",
@@ -737,23 +737,23 @@
   ],
   [
     "Couldn’t Confirm Invite",
-    ""
+    "No se ha podido confirmar la invitación"
   ],
   [
     "No invite selected.",
-    ""
+    "Ninguna invitación seleccionada."
   ],
   [
     "{0} confirmed their membership in",
-    ""
+    "{0} ha confirmado su pertenencia a"
   ],
   [
     "{0} accepted your invite to join",
-    ""
+    "{0} ha aceptado tu invitación para unirse a"
   ],
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
-    "También necesitarán el siguiente código de confirmación, el cual deberás comunicarles de forma separada:"
+    "También necesitará este código de confirmación. Comunícaselo por separado:"
   ],
   [
     "Resend",
@@ -761,7 +761,7 @@
   ],
   [
     "No item selected.",
-    ""
+    "Ningún elemento seleccionado."
   ],
   [
     "Restored",
@@ -769,19 +769,19 @@
   ],
   [
     "Created",
-    ""
+    "Creado"
   ],
   [
     "Edited",
-    ""
+    "Editado"
   ],
   [
     "Enter Item Name",
-    "Introduce Nombre de Elemento"
+    "Introduce el nombre del elemento"
   ],
   [
     "Favorite",
-    ""
+    "Favorito"
   ],
   [
     "Field",
@@ -789,31 +789,31 @@
   ],
   [
     "More Options",
-    ""
+    "Más opciones"
   ],
   [
     "Move To Vault ...",
-    ""
+    "Mover al almacén…"
   ],
   [
     "Delete Item",
-    ""
+    "Eliminar elemento"
   ],
   [
     "tags",
-    ""
+    "etiquetas"
   ],
   [
     "Add Field",
-    ""
+    "Añadir campo"
   ],
   [
     "Passkey",
-    ""
+    "Clave de acceso"
   ],
   [
     "Passkeys",
-    ""
+    "Claves de acceso"
   ],
   [
     "Last used",
@@ -821,11 +821,11 @@
   ],
   [
     "Never",
-    ""
+    "Nunca"
   ],
   [
     "Remove passkey",
-    ""
+    "Eliminar clave de acceso"
   ],
   [
     "Attachments",
@@ -833,99 +833,99 @@
   ],
   [
     "Upload Attachment",
-    "Cargar Adjunto"
+    "Subir archivo adjunto"
   ],
   [
     "Drag files here to upload",
-    ""
+    "Arrastra aquí los archivos para subirlos"
   ],
   [
     "Expiration",
-    ""
+    "Caducidad"
   ],
   [
     "Expire",
-    ""
+    "Caduca"
   ],
   [
     "Days",
-    ""
+    "Días"
   ],
   [
     "days after being updated.",
-    ""
+    "días después de la actualización."
   ],
   [
     "Remove Expiration",
-    ""
+    "Quitar caducidad"
   ],
   [
     "Expires",
-    "Expira"
+    "Caduca"
   ],
   [
     "Expired",
-    ""
+    "Caducado"
   ],
   [
     "Add Expiration",
-    ""
+    "Añadir caducidad"
   ],
   [
     "History",
-    ""
+    "Historial"
   ],
   [
     "Current Version",
-    ""
+    "Versión actual"
   ],
   [
     "Are you sure you want to remove this field?",
-    ""
+    "¿Quieres eliminar este campo?"
   ],
   [
     "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
-    ""
+    "¿Quieres eliminar esta clave de acceso de Padloc? Para revocarla, elimínala también de los ajustes de seguridad de tu cuenta en {0}."
   ],
   [
     "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
-    ""
+    "¿Quieres eliminar este elemento y todas sus claves de acceso? Para revocarlas, elimínalas también de los sitios web donde las registraste."
   ],
   [
     "Are you sure you want to delete this item?",
-    "¿Estás seguro/a de que quieres eliminar este elemento?"
+    "¿Quieres eliminar este elemento?"
   ],
   [
     "Delete Vault Item",
-    ""
+    "Eliminar elemento del almacén"
   ],
   [
     "Items with attachments cannot be moved!",
-    "¡Elementos con adjuntos no se pueden mover!"
+    "No se pueden mover elementos con archivos adjuntos."
   ],
   [
     "Can’t Move Item",
-    ""
+    "No se puede mover el elemento"
   ],
   [
     "The selected file is too large! Only files of up to 5 MB are supported.",
-    "¡El archivo seleccionado es demasiado grande! Sólo archivos de hasta 5 MB son soportados."
+    "El archivo seleccionado es demasiado grande. Solo se admiten archivos de hasta 5 MB."
   ],
   [
     "File Too Large",
-    ""
+    "Archivo demasiado grande"
   ],
   [
     "File uploaded successfully!",
-    "¡Archivo cargado correctamente!"
+    "¡Archivo subido correctamente!"
   ],
   [
     "Invalid QR Code",
-    ""
+    "Código QR no válido"
   ],
   [
     "New Item",
-    ""
+    "Nuevo elemento"
   ],
   [
     "copied",
@@ -933,7 +933,7 @@
   ],
   [
     "No Fields",
-    "Sin Campos"
+    "Sin campos"
   ],
   [
     "This item has no fields.",
@@ -953,7 +953,7 @@
   ],
   [
     "You don't have any passkeys yet.",
-    ""
+    "Aún no tienes claves de acceso."
   ],
   [
     "You don't have any favorites yet.",
@@ -973,11 +973,11 @@
   ],
   [
     "Recently Used",
-    "Usados Recientemente"
+    "Usados recientemente"
   ],
   [
     "Search...",
-    "Buscar..."
+    "Buscar…"
   ],
   [
     "{0} items selected",
@@ -985,11 +985,11 @@
   ],
   [
     "Type To Search",
-    "Escribe Para Buscar"
+    "Escribe para buscar"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
-    "Algunos elementos en tu selección son de Almacénes sobre los que no tienes permiso de escritura y no se pueden eliminar. ¿Quieres proceder a eliminar el resto de elementos?"
+    "No puedes eliminar algunos elementos seleccionados porque no tienes permiso de escritura en sus almacenes. ¿Quieres eliminar los demás?"
   ],
   [
     "Yes",
@@ -1001,59 +1001,59 @@
   ],
   [
     "Some Items Can’t Be Deleted",
-    ""
+    "No se pueden eliminar algunos elementos"
   ],
   [
     "Are you sure you want to delete these items? This action can not be undone!",
-    "¿Estás seguro/a de que quieres eliminar estos elementos? ¡Esta acción no se puede deshacer!"
+    "¿Quieres eliminar estos elementos? Esta acción no se puede deshacer."
   ],
   [
     "Delete {0} Items",
-    "Eliminar {0} Elementos"
+    "Eliminar {0} elementos"
   ],
   [
     "Delete Items",
-    ""
+    "Eliminar elementos"
   ],
   [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
-    "Algunos elementos en tu selección tienen adjuntos y no se pueden mover. ¿Quieres proceder a mover el resto de elementos?"
+    "Algunos elementos seleccionados tienen archivos adjuntos y no se pueden mover. ¿Quieres mover los demás?"
   ],
   [
     "Items with Attachments",
-    ""
+    "Elementos con archivos adjuntos"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
-    "Algunos elementos en tu selección son de Almacénes sobre los que no tienes premiso de escritura y no se pueden mover. ¿Quieres proceder a mover el resto de elementos?"
+    "No puedes mover algunos elementos seleccionados porque no tienes permiso de escritura en sus almacenes. ¿Quieres mover los demás?"
   ],
   [
     "Read-Only Items",
-    ""
+    "Elementos de solo lectura"
   ],
   [
     "Authentication Failed",
-    ""
+    "Error de autenticación"
   ],
   [
     "Try Again",
-    "Inténtalo de Nuevo"
+    "Inténtalo de nuevo"
   ],
   [
     "Try Another Method",
-    ""
+    "Probar otro método"
   ],
   [
     "Please enter a valid email address!",
-    "¡Por favor, introduce una dirección email válida!"
+    "Introduce una dirección de correo electrónico válida."
   ],
   [
     "Invalid Email Address",
-    ""
+    "Dirección de correo electrónico no válida"
   ],
   [
     "An account with this email address does not exist!",
-    "¡No existe una cuenta con esta dirección de email!"
+    "No existe ninguna cuenta con esta dirección de correo electrónico."
   ],
   [
     "Sign Up",
@@ -1061,39 +1061,39 @@
   ],
   [
     "Account Not Found",
-    ""
+    "Cuenta no encontrada"
   ],
   [
     "Do you want to add this device as a trusted device?",
-    ""
+    "¿Quieres añadir este dispositivo a los dispositivos de confianza?"
   ],
   [
     "Add Trusted Device",
-    ""
+    "Añadir dispositivo de confianza"
   ],
   [
     "We failed to verify your email address. Please start over!",
-    ""
+    "No hemos podido verificar tu dirección de correo electrónico. Vuelve a empezar."
   ],
   [
     "Wrong master password. Please try again!",
-    ""
+    "Contraseña maestra incorrecta. Inténtalo de nuevo."
   ],
   [
     "Can't remember your master password?",
-    "¿No puedes recordar tu contraseña maestra?"
+    "¿No recuerdas tu contraseña maestra?"
   ],
   [
     "Recover Account",
-    "Recuperar Cuenta"
+    "Recuperar cuenta"
   ],
   [
     "We failed to verify your session. Please start over!",
-    ""
+    "No hemos podido verificar tu sesión. Vuelve a empezar."
   ],
   [
     "Login Failed",
-    ""
+    "Error al iniciar sesión"
   ],
   [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
@@ -1101,35 +1101,35 @@
   ],
   [
     "Keep This One",
-    "Mantener Esta"
+    "Quedarme con esta"
   ],
   [
     "Generate Another",
-    "Generar Otra"
+    "Generar otra"
   ],
   [
     "Choose My Own",
-    "Elegir Una Propia"
+    "Elegir una propia"
   ],
   [
     "Want A Different Master Password?",
-    "¿Quieres Una Contraseña Maestra Diferente?"
+    "¿Quieres otra contraseña maestra?"
   ],
   [
     "Choose Own Master Password",
-    "Elegir Una Contraseña Maestra Propia"
+    "Elegir mi propia contraseña maestra"
   ],
   [
     "Master password",
-    ""
+    "Contraseña maestra"
   ],
   [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
-    "La contraseña que has introducido es débil, lo que hace más fácil a atacantes romper la encriptación usada para proteger tus datos. Intenta usar una contraseña más larga o incluir alguna variación en mayúsculas, minúsculas o caracteres especiales así como números."
+    "La contraseña que has introducido es débil. Esto facilita que un atacante descifre tus datos. Usa una contraseña más larga o combina mayúsculas, minúsculas, números y caracteres especiales."
   ],
   [
     "Choose Different Password",
-    "Elige una Contraseña Diferente"
+    "Elige una contraseña diferente"
   ],
   [
     "Use Anyway",
@@ -1137,79 +1137,79 @@
   ],
   [
     "WARNING: Weak Password",
-    "AVISO: Contraseña Débil"
+    "ADVERTENCIA: contraseña débil"
   ],
   [
     "You didn't repeat your master password correctly. Try again!",
-    "No repetiste tu contraseña maestra correctamente. ¡Inténtalo de nuevo!"
+    "Las contraseñas maestras no coinciden. Inténtalo de nuevo."
   ],
   [
     "Server error.",
-    ""
+    "Error del servidor."
   ],
   [
     "Sign-Up Failed",
-    ""
+    "Error de registro"
   ],
   [
     "An account with this email address already exists!",
-    "¡Una cuenta con esta dirección email ya existe!"
+    "Ya existe una cuenta con esta dirección de correo electrónico."
   ],
   [
     "Login",
-    "Iniciar Sesión"
+    "Iniciar sesión"
   ],
   [
     "Change Email",
-    "Cambiar Email"
+    "Cambiar correo electrónico"
   ],
   [
     "Account Exists",
-    ""
+    "La cuenta ya existe"
   ],
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
-    ""
+    "Aún no tienes una cuenta de Padloc 4, pero hemos encontrado una de una versión anterior. ¿Quieres migrar tu cuenta a Padloc 4 ahora?"
   ],
   [
     "Migrate",
-    ""
+    "Migrar"
   ],
   [
     "Learn More",
-    "Aprender Más"
+    "Más información"
   ],
   [
     "Migrating Account",
-    ""
+    "Migrando la cuenta"
   ],
   [
     "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
-    ""
+    "¡Se han migrado tu cuenta y todos los datos asociados! ¿Quieres eliminar ahora tu cuenta anterior?"
   ],
   [
     "Delete Legacy Account",
-    ""
+    "Eliminar cuenta anterior"
   ],
   [
     "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
-    ""
+    "¡Listo! No podrás acceder a tu cuenta de Padloc 4 con versiones anteriores de la aplicación. Instala la última versión en todos tus dispositivos. Encontrarás los enlaces de descarga para todas las plataformas en https://padloc.app/downloads/. ¡Disfruta de Padloc 4!"
   ],
   [
     "Migration Complete",
-    ""
+    "Migración completada"
   ],
   [
     "Unfortunately we could not complete migration of your data.",
-    ""
+    "No hemos podido completar la migración de tus datos."
   ],
   [
     "Migration Failed",
-    ""
+    "Error de migración"
   ],
   [
     "Admin Portal",
-    ""
+    "Portal de administración"
   ],
   [
     "has invited you to join their Space",
@@ -1217,15 +1217,15 @@
   ],
   [
     "Enter email address",
-    ""
+    "Introduce la dirección de correo electrónico"
   ],
   [
     "Email Address",
-    "Dirección Email"
+    "Dirección de correo electrónico"
   ],
   [
     "Welcome! Please enter your email address to continue.",
-    ""
+    "¡Te damos la bienvenida! Introduce tu dirección de correo electrónico para continuar."
   ],
   [
     "Continue",
@@ -1233,43 +1233,43 @@
   ],
   [
     "Display name",
-    ""
+    "Nombre visible"
   ],
   [
     "Enter display name",
-    ""
+    "Introduce el nombre visible"
   ],
   [
     "Create Account",
-    ""
+    "Crear cuenta"
   ],
   [
     "Master Password",
-    "Contraseña Maestra"
+    "Contraseña maestra"
   ],
   [
     "Say hello to your",
-    "Di hola a tu"
+    "Te presentamos tu"
   ],
   [
     "[Tap To Reveal]",
-    "[Pulsa para Mostrar]"
+    "[Pulsa para mostrar]"
   ],
   [
     "[Hover To Reveal]",
-    "[Pasa por encima para Mostrar]"
+    "[Pasa el cursor para mostrar]"
   ],
   [
     "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
-    ""
+    "Hemos generado esta frase de contraseña aleatoria para ti. Está diseñada para ser segura y fácil de recordar."
   ],
   [
     "Don't like it?",
-    ""
+    "¿No te gusta?"
   ],
   [
     "Try Another One",
-    "Intenta una nueva"
+    "Probar otra"
   ],
   [
     "Choose Your Own",
@@ -1277,35 +1277,35 @@
   ],
   [
     "Change Name",
-    ""
+    "Cambiar nombre"
   ],
   [
     "Repeat Master Password",
-    "Repite la Contraseña Maestra"
+    "Repite la contraseña maestra"
   ],
   [
     "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
-    ""
+    "¡Tu contraseña maestra es la última contraseña que tendrás que recordar! Memorízala y no se la reveles a nadie, ni siquiera a nosotros. Te recomendamos que la anotes en papel y la guardes en un lugar seguro, al menos hasta que te la sepas de memoria."
   ],
   [
     "Change Password",
-    ""
+    "Cambiar contraseña"
   ],
   [
     "All set!",
-    ""
+    "¡Todo listo!"
   ],
   [
     "Your account was created successfully. Enjoy using {0}!",
-    ""
+    "Tu cuenta se ha creado correctamente. ¡Disfruta de {0}!"
   ],
   [
     "Get Started",
-    ""
+    "Empezar"
   ],
   [
     "Owner",
-    "Dueño/a"
+    "Propietario"
   ],
   [
     "Admin",
@@ -1313,11 +1313,11 @@
   ],
   [
     "Member",
-    ""
+    "Miembro"
   ],
   [
     "Provisioned",
-    ""
+    "Aprovisionado"
   ],
   [
     "Suspended",
@@ -1325,19 +1325,19 @@
   ],
   [
     "No access",
-    ""
+    "Sin acceso"
   ],
   [
     "Group",
-    ""
+    "Grupo"
   ],
   [
     "Read",
-    ""
+    "Lectura"
   ],
   [
     "Write",
-    ""
+    "Escritura"
   ],
   [
     "This Space does not have any groups yet.",
@@ -1345,23 +1345,23 @@
   ],
   [
     "Add to group",
-    ""
+    "Añadir al grupo"
   ],
   [
     "Remove from {0}",
-    ""
+    "Quitar de {0}"
   ],
   [
     "Add to {0}",
-    ""
+    "Añadir a {0}"
   ],
   [
     "Something went wrong while processing your request. Please try again later!",
-    ""
+    "Se ha producido un error al procesar tu solicitud. Inténtalo más tarde."
   ],
   [
     "Couldn’t Save Member",
-    ""
+    "No se ha podido guardar el miembro"
   ],
   [
     "Are you sure you want to remove this member from this Space?",
@@ -1369,23 +1369,23 @@
   ],
   [
     "Remove Member",
-    "Eliminar Miembro"
+    "Eliminar miembro"
   ],
   [
     "Couldn’t Remove Member",
-    ""
+    "No se ha podido quitar al miembro"
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
-    "¿Estas seguro/a de que quieres hacer a este miembro un administrador? Los administradores pueden gestionar alamcenes, grupos y permisos"
+    "¿Quieres convertir a este miembro en administrador? Los administradores pueden gestionar almacenes, grupos y permisos."
   ],
   [
     "Make Admin",
-    "Crear Administrador"
+    "Nombrar administrador"
   ],
   [
     "Couldn’t Make Admin",
-    ""
+    "No se ha podido nombrar administrador al miembro"
   ],
   [
     "Are you sure you want to transfer this Space's ownership to {0}?",
@@ -1393,11 +1393,11 @@
   ],
   [
     "Make Owner",
-    ""
+    "Nombrar propietario"
   ],
   [
     "Transfer Ownership",
-    ""
+    "Transferir propiedad"
   ],
   [
     "Ownership of the Space was transferred successfully!",
@@ -1405,43 +1405,43 @@
   ],
   [
     "Ownership Transferred",
-    ""
+    "Propiedad transferida"
   ],
   [
     "Ownership Transfer Failed",
-    ""
+    "Error al transferir la propiedad"
   ],
   [
     "Are you sure you want to remove this member as admin?",
-    "¿Estás seguro/a de que quieres eliminar a este miembro como administrador?"
+    "¿Quieres quitarle a este miembro el rol de administrador?"
   ],
   [
     "Remove Admin",
-    "Eliminar Administrador"
+    "Retirar permisos de administrador"
   ],
   [
     "Remove Admin Role",
-    ""
+    "Quitar rol de administrador"
   ],
   [
     "Couldn’t Remove Admin Role",
-    ""
+    "No se ha podido quitar el rol de administrador"
   ],
   [
     "Are you sure you want to suspend this member?",
-    "¿Estás seguro/a de que quieres suspender a este miembro?"
+    "¿Quieres suspender a este miembro?"
   ],
   [
     "Suspend Member",
-    "Suspender Miembro"
+    "Suspender miembro"
   ],
   [
     "Couldn’t Suspend Member",
-    ""
+    "No se ha podido suspender al miembro"
   ],
   [
     "No member selected.",
-    ""
+    "Ningún miembro seleccionado."
   ],
   [
     "Suspend",
@@ -1453,39 +1453,39 @@
   ],
   [
     "Member access",
-    ""
+    "Acceso del miembro"
   ],
   [
     "Close",
-    ""
+    "Cerrar"
   ],
   [
     "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
-    ""
+    "Se necesita una versión más reciente de {0} para sincronizar este almacén. Actualiza a la última versión."
   ],
   [
     "This vault could not be synchronized because you no longer have access to it.",
-    ""
+    "No se ha podido sincronizar este almacén porque ya no tienes acceso a él."
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
-    ""
+    "No se ha podido sincronizar este almacén porque actualmente no tienes acceso a sus datos."
   ],
   [
     "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
-    ""
+    "Se ha producido un error desconocido al sincronizar este almacén. Si el problema persiste, ponte en contacto con el servicio de asistencia."
   ],
   [
     "My Vault",
-    "Mi Almacén"
+    "Mi almacén"
   ],
   [
     "No vaults shared with you yet.",
-    ""
+    "Aún no han compartido ningún almacén contigo."
   ],
   [
     "Manage",
-    ""
+    "Gestionar"
   ],
   [
     "New Space",
@@ -1493,7 +1493,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "Gestionar etiquetas"
   ],
   [
     "Support",
@@ -1501,27 +1501,27 @@
   ],
   [
     "Lock App",
-    ""
+    "Bloquear aplicación"
   ],
   [
     "Theme:",
-    ""
+    "Tema:"
   ],
   [
     "Last Sync:",
-    ""
+    "Última sincronización:"
   ],
   [
     "{0} Items",
-    "{0} Elementos"
+    "{0} elementos"
   ],
   [
     "Move {0} To",
-    "Mover {0} A"
+    "Mover {0} a"
   ],
   [
     "No target vaults available!",
-    "¡No hay almacénes de destino disponibles!"
+    "No hay almacenes de destino disponibles."
   ],
   [
     "Vault",
@@ -1529,15 +1529,15 @@
   ],
   [
     "Move Item",
-    "Mover Elemento"
+    "Mover elemento"
   ],
   [
     "Move Items",
-    "Mover Elementos"
+    "Mover elementos"
   ],
   [
     "Couldn’t Move Items",
-    ""
+    "No se han podido mover los elementos"
   ],
   [
     "Members",
@@ -1549,11 +1549,11 @@
   ],
   [
     "Vaults",
-    "Almacénes"
+    "Almacenes"
   ],
   [
     "via",
-    ""
+    "a través de"
   ],
   [
     "This Space does not have any vaults yet.",
@@ -1561,15 +1561,15 @@
   ],
   [
     "Access to {0}",
-    ""
+    "Acceso a {0}"
   ],
   [
     "Add members",
-    ""
+    "Añadir miembros"
   ],
   [
     "Search members",
-    ""
+    "Buscar miembros"
   ],
   [
     "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
@@ -1593,11 +1593,11 @@
   ],
   [
     "Company Name",
-    "Nombre de Compañía"
+    "Nombre de la empresa"
   ],
   [
     "Enter company name",
-    ""
+    "Introduce el nombre de la empresa"
   ],
   [
     "Please enter a name!",
@@ -1625,7 +1625,7 @@
   ],
   [
     "Key Rotation Failed",
-    ""
+    "Error al renovar las claves"
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
@@ -1633,15 +1633,15 @@
   ],
   [
     "Enable Directory Sync",
-    ""
+    "Activar sincronización de directorios"
   ],
   [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    ""
+    "¿Quieres desactivar la sincronización de directorios? Tus miembros ya no se sincronizarán ni se aprovisionarán automáticamente."
   ],
   [
     "Disable Directory Sync",
-    ""
+    "Desactivar sincronización de directorios"
   ],
   [
     "Security",
@@ -1649,15 +1649,15 @@
   ],
   [
     "Rotate Cryptographic Keys",
-    "Rotar Claves Criptográficas"
+    "Renovar claves criptográficas"
   ],
   [
     "Billing",
-    ""
+    "Facturación"
   ],
   [
     "Manage Billing",
-    ""
+    "Gestionar facturación"
   ],
   [
     "Change Space Name",
@@ -1665,35 +1665,35 @@
   ],
   [
     "Directory Sync",
-    ""
+    "Sincronización de directorios"
   ],
   [
     "SCIM Tenant Url",
-    ""
+    "URL del inquilino SCIM"
   ],
   [
     "Tenant URL",
-    ""
+    "URL del inquilino"
   ],
   [
     "SCIM Secret Token",
-    ""
+    "Token secreto de SCIM"
   ],
   [
     "Secret Token",
-    ""
+    "Token secreto"
   ],
   [
     "Successfully created {0} invites!",
-    "¡{0} invitaciones creadas correctamente!"
+    "Se han creado {0} invitaciones."
   ],
   [
     "Invites Created",
-    ""
+    "Invitaciones creadas"
   ],
   [
     "Invites awaiting your confirmation",
-    ""
+    "Invitaciones pendientes de tu confirmación"
   ],
   [
     "Create Group",
@@ -1709,11 +1709,11 @@
   ],
   [
     "Review Billing",
-    ""
+    "Revisar facturación"
   ],
   [
     "Frozen",
-    ""
+    "Congelado"
   ],
   [
     "Space",
@@ -1725,51 +1725,51 @@
   ],
   [
     "Failed to scan QR code. Error: ",
-    "Escaneo QR fallido: Error: "
+    "No se ha podido escanear el código QR. Error: "
   ],
   [
     "QR Scan Failed",
-    ""
+    "Error al escanear el código QR"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "No se ha podido detener el lector de códigos QR. Cierra y vuelve a abrir la aplicación."
   ],
   [
     "Couldn’t Stop Scanner",
-    ""
+    "No se ha podido detener el lector"
   ],
   [
     "Public Key Fingerprint",
-    ""
+    "Huella digital de la clave pública"
   ],
   [
     "Back To Login",
-    ""
+    "Volver al inicio de sesión"
   ],
   [
     "Please enter your email address and new master password.",
-    "Por favor, introduce tu dirección email y una nueva contraseña maestra"
+    "Introduce tu dirección de correo electrónico y la nueva contraseña maestra."
   ],
   [
     "New Master Password",
-    "Nueva Contraseña Maestra"
+    "Nueva contraseña maestra"
   ],
   [
     "Enter new master password",
-    ""
+    "Introduce la nueva contraseña maestra"
   ],
   [
     "WARNING: Weak Password!",
-    "AVISO: ¡Contraseña Débil!"
+    "ADVERTENCIA: ¡contraseña débil!"
   ],
   [
     "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
-    ""
+    "IMPORTANTE, LEE ATENTAMENTE: {0} está diseñado de modo que no podamos acceder a los datos cifrados de ninguno de tus almacenes, aunque quisiéramos. Esta protección es esencial para la seguridad de tus datos y tiene las siguientes consecuencias:"
   ],
   [
     "Any data stored in your private vault can not be recovered and will be permantently lost.",
-    "Cualquier dato guardado en tu almacén privado no puede ser recuperado y estará perdido permanentemente"
+    "Todos los datos de tu almacén privado se perderán de forma permanente y no podrás recuperarlos."
   ],
   [
     "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
@@ -1785,83 +1785,83 @@
   ],
   [
     "Master Password Required",
-    ""
+    "Se requiere la contraseña maestra"
   ],
   [
     "Passwords Don’t Match",
-    ""
+    "Las contraseñas no coinciden"
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "Todos los datos de tu almacén personal **SE ELIMINARÁN** y no podrás recuperarlos."
   ],
   [
     "Delete data and recover account",
-    ""
+    "Eliminar los datos y recuperar la cuenta"
   ],
   [
     "Account recovery successful!",
-    "¡Recuperación de contraseña correcta!"
+    "¡Cuenta recuperada correctamente!"
   ],
   [
     "Account Recovery",
-    ""
+    "Recuperación de cuenta"
   ],
   [
     "All",
-    ""
+    "Todo"
   ],
   [
     "Info",
-    ""
+    "Información"
   ],
   [
     "All Security Reports have been disabled.",
-    ""
+    "Se han desactivado todos los informes de seguridad."
   ],
   [
     "Enable In Settings",
-    ""
+    "Activar en los ajustes"
   ],
   [
     "Text Mode",
-    ""
+    "Modo de texto"
   ],
   [
     "Bold",
-    ""
+    "Negrita"
   ],
   [
     "Italic",
-    ""
+    "Cursiva"
   ],
   [
     "Strikethrough",
-    ""
+    "Tachado"
   ],
   [
     "Unordered List",
-    ""
+    "Lista con viñetas"
   ],
   [
     "Ordered List",
-    ""
+    "Lista numerada"
   ],
   [
     "Blockquote",
-    ""
+    "Cita"
   ],
   [
     "Code Block",
-    ""
+    "Bloque de código"
   ],
   [
     "Insert Horizontal Line",
-    ""
+    "Insertar línea horizontal"
   ],
   [
     "Enter note",
-    ""
+    "Escribe una nota"
   ],
   [
     "Drag to reorder or use the up and down arrow keys",
@@ -1869,7 +1869,7 @@
   ],
   [
     "Clear search",
-    ""
+    "Borrar búsqueda"
   ],
   [
     "Read-only",
@@ -1877,7 +1877,7 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "¿Quieres cambiar tu dirección de correo electrónico a {0}? Introduce la contraseña maestra para continuar."
   ],
   [
     "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
@@ -1885,19 +1885,19 @@
   ],
   [
     "Change Email Address",
-    ""
+    "Cambiar dirección de correo electrónico"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "¡Se ha cambiado tu dirección de correo electrónico!"
   ],
   [
     "Couldn’t Change Email",
-    ""
+    "No se ha podido cambiar el correo electrónico"
   ],
   [
     "Couldn’t Save Display Name",
-    ""
+    "No se ha podido guardar el nombre visible"
   ],
   [
     "Do you really want to log out?",
@@ -1905,7 +1905,7 @@
   ],
   [
     "Log Out",
-    "Cerrar Sesión"
+    "Cerrar sesión"
   ],
   [
     "Please enter your master password to proceed.",
@@ -1913,11 +1913,11 @@
   ],
   [
     "Delete Account",
-    "Eliminar Cuenta"
+    "Eliminar cuenta"
   ],
   [
     "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
-    "¿Estás seguro/a de borrar esta cuenta? Todos los almacénes asociados y sus datos se perderán, y cualquier subscripción activa será cancelada inmediatamente. ¡Esta acción no puede deshacerse!"
+    "¿Quieres eliminar esta cuenta? Se perderán todos los almacenes asociados y los datos que contienen. Las suscripciones activas se cancelarán de inmediato. Esta acción es irreversible."
   ],
   [
     "The following Spaces are owned by you and will be deleted along with your account:",
@@ -1925,7 +1925,7 @@
   ],
   [
     "Account",
-    ""
+    "Cuenta"
   ],
   [
     "Profile",
@@ -1933,23 +1933,23 @@
   ],
   [
     "Email",
-    ""
+    "Correo electrónico"
   ],
   [
     "Display Name",
-    ""
+    "Nombre visible"
   ],
   [
     "Account Actions",
-    ""
+    "Acciones de la cuenta"
   ],
   [
     "Display",
-    ""
+    "Visualización"
   ],
   [
     "Theme",
-    ""
+    "Tema"
   ],
   [
     "System",
@@ -1965,71 +1965,71 @@
   ],
   [
     "List View",
-    ""
+    "Vista de lista"
   ],
   [
     "Show fields below each item name. Turn this off for a more compact list.",
-    ""
+    "Muestra los campos debajo del nombre de cada elemento. Desactiva esta opción para ver una lista más compacta."
   ],
   [
     "Show Fields",
-    ""
+    "Mostrar campos"
   ],
   [
     "Reveal a masked field when you hover over it in the vault item list.",
-    ""
+    "Muestra el contenido de un campo oculto al pasar el cursor sobre él en la lista de elementos del almacén."
   ],
   [
     "Reveal Masked Fields on Hover",
-    ""
+    "Mostrar campos ocultos al pasar el cursor"
   ],
   [
     "Automatically load website icons for items with a URL.",
-    ""
+    "Carga automáticamente los iconos de los sitios web de los elementos que tienen una URL."
   ],
   [
     "Enable Favicons",
-    ""
+    "Activar iconos de sitios web"
   ],
   [
     "Detail View",
-    ""
+    "Vista detallada"
   ],
   [
     "Reveal masked values such as passwords and credit card numbers when you hover over them.",
-    ""
+    "Revela los valores ocultos, como contraseñas y números de tarjetas de crédito, al pasar el cursor sobre ellos."
   ],
   [
     "Extension",
-    ""
+    "Extensión"
   ],
   [
     "Badge",
-    ""
+    "Indicador"
   ],
   [
     "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    ""
+    "Si activas esta opción, el icono de la extensión mostrará cuántos elementos coinciden con la pestaña activa, si los hay. El cambio puede tardar hasta un minuto en aplicarse."
   ],
   [
     "Enable Badge",
-    ""
+    "Activar indicador"
   ],
   [
     "Please enter your current password!",
-    "¡Por favor, inserta tu contraseña actual!"
+    "Introduce tu contraseña actual."
   ],
   [
     "Change Master Password",
-    "Cambiar Contraseña Maestra"
+    "Cambiar contraseña maestra"
   ],
   [
     "Enter Current Password",
-    "Instar Contraseña Actual"
+    "Introduce la contraseña actual"
   ],
   [
     "Enter current password",
-    ""
+    "Introduce la contraseña actual"
   ],
   [
     "Now choose a new master password!",
@@ -2037,15 +2037,15 @@
   ],
   [
     "Enter New Password",
-    "Insertar Nueva Contraseña"
+    "Introduce la nueva contraseña"
   ],
   [
     "Enter new password",
-    ""
+    "Introduce la nueva contraseña"
   ],
   [
     "Please enter a password!",
-    "¡Por favor, inserta una contraseña!"
+    "Introduce una contraseña."
   ],
   [
     "Please confirm your new password!",
@@ -2053,207 +2053,207 @@
   ],
   [
     "Repeat New Password",
-    "Repetir Nueva Contraseña"
+    "Repite la nueva contraseña"
   ],
   [
     "Repeat new password",
-    ""
+    "Repite la nueva contraseña"
   ],
   [
     "Master password changed successfully.",
-    "Contraseña maestra cambiada correctamente"
+    "Contraseña maestra cambiada correctamente."
   ],
   [
     "Master Password Changed",
-    ""
+    "Contraseña maestra cambiada"
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
-    ""
+    "¿Quieres desactivar el desbloqueo biométrico de este dispositivo?"
   ],
   [
     "Disable",
-    ""
+    "Desactivar"
   ],
   [
     "Disable Biometric Unlock",
-    ""
+    "Desactivar desbloqueo biométrico"
   ],
   [
     "What kind of multi-factor authenticator would you like to add?",
-    ""
+    "¿Qué método de autenticación multifactor quieres añadir?"
   ],
   [
     "Failed to add authenticator",
-    ""
+    "No se ha podido añadir el autenticador"
   ],
   [
     "Are you sure you want to delete this authenticator?",
-    ""
+    "¿Quieres eliminar este autenticador?"
   ],
   [
     "Delete Authenticator",
-    ""
+    "Eliminar autenticador"
   ],
   [
     "Are you sure you want to revoke this session?",
-    ""
+    "¿Quieres revocar esta sesión?"
   ],
   [
     "Revoke",
-    ""
+    "Revocar"
   ],
   [
     "Revoke Session",
-    ""
+    "Revocar sesión"
   ],
   [
     "Are you sure you want to remove this device from your trusted devices?",
-    ""
+    "¿Quieres quitar este dispositivo de la lista de dispositivos de confianza?"
   ],
   [
     "Remove Trusted Device",
-    ""
+    "Quitar dispositivo de confianza"
   ],
   [
     "The test was successfull!",
-    ""
+    "¡Prueba completada correctamente!"
   ],
   [
     "Test Authenticator",
-    ""
+    "Probar autenticador"
   ],
   [
     "Test failed!",
-    ""
+    "¡La prueba ha fallado!"
   ],
   [
     "Test failed! Error: {0}",
-    ""
+    "La prueba ha fallado. Error: {0}"
   ],
   [
     "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
-    ""
+    "¿Quieres revocar el desbloqueo biométrico del dispositivo «{0}»?"
   ],
   [
     "Revoke Biometric Unlock",
-    ""
+    "Revocar desbloqueo biométrico"
   ],
   [
     "Multi-Factor Authentication",
-    ""
+    "Autenticación multifactor"
   ],
   [
     "not activated",
-    ""
+    "sin activar"
   ],
   [
     "revoked",
-    ""
+    "revocado"
   ],
   [
     "never",
-    ""
+    "nunca"
   ],
   [
     "Test",
-    ""
+    "Probar"
   ],
   [
     "Add MFA Method",
-    ""
+    "Añadir método de autenticación multifactor"
   ],
   [
     "Unknown Device",
-    ""
+    "Dispositivo desconocido"
   ],
   [
     "Active Sessions",
-    ""
+    "Sesiones activas"
   ],
   [
     "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
-    ""
+    "Las sesiones activas indican desde qué dispositivos o navegadores se ha iniciado sesión en tu cuenta. Las sesiones no se revocan automáticamente al cerrar o desinstalar Padloc, ni al cerrar la pestaña del navegador si usas la aplicación web. Por eso, los dispositivos en los que hace tiempo que no usas Padloc pueden seguir apareciendo como sesiones activas. Si no reconoces el dispositivo de una sesión, revócala."
   ],
   [
     "Unknown",
-    ""
+    "Desconocido"
   ],
   [
     "Unknown City",
-    ""
+    "Ciudad desconocida"
   ],
   [
     "Unknown Country",
-    ""
+    "País desconocido"
   ],
   [
     "Current Session",
-    ""
+    "Sesión actual"
   ],
   [
     "Trusted Devices",
-    ""
+    "Dispositivos de confianza"
   ],
   [
     "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
-    ""
+    "En los dispositivos de confianza no se exige la autenticación multifactor. Para iniciar sesión, solo necesitas tu dirección de correo electrónico y tu contraseña maestra. Si has perdido alguno de estos dispositivos o no lo reconoces, elimínalo de la lista."
   ],
   [
     "Current Device",
-    ""
+    "Dispositivo actual"
   ],
   [
     "You don't have any trusted devices yet.",
-    ""
+    "Aún no tienes dispositivos de confianza."
   ],
   [
     "Biometric unlock not supported on this device.",
-    ""
+    "Este dispositivo no admite el desbloqueo biométrico."
   ],
   [
     "Enable Biometric Unlock",
-    ""
+    "Activar desbloqueo biométrico"
   ],
   [
     "Manage other devices",
-    ""
+    "Gestionar otros dispositivos"
   ],
   [
     "Weak Passwords",
-    ""
+    "Contraseñas débiles"
   ],
   [
     "Reused Passwords",
-    ""
+    "Contraseñas reutilizadas"
   ],
   [
     "Compromised Passwords",
-    ""
+    "Contraseñas comprometidas"
   ],
   [
     "Expiring or Expired Items",
-    ""
+    "Elementos caducados o a punto de caducar"
   ],
   [
     "Email Notifications",
-    ""
+    "Notificaciones por correo electrónico"
   ],
   [
     "Failed Login Attempts",
-    ""
+    "Intentos fallidos de inicio de sesión"
   ],
   [
     "New Logins (on new or untrusted devices)",
-    ""
+    "Nuevos inicios de sesión en dispositivos nuevos o que no son de confianza"
   ],
   [
     "Auto Lock",
-    "Bloqueo Automático"
+    "Bloqueo automático"
   ],
   [
     "Lock Automatically",
-    "Bloquear Automáticamente"
+    "Bloquear automáticamente"
   ],
   [
     " min",
@@ -2261,31 +2261,31 @@
   ],
   [
     "After",
-    "Después"
+    "Después de"
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "Introduce el nuevo nombre de la etiqueta."
   ],
   [
     "Rename Tag",
-    ""
+    "Cambiar nombre de etiqueta"
   ],
   [
     "Enter tag name",
-    ""
+    "Introduce el nombre de la etiqueta"
   ],
   [
     "Create Tag",
-    ""
+    "Crear etiqueta"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "¿Quieres eliminar esta etiqueta? Se quitará de todos los elementos de los almacenes."
   ],
   [
     "Delete Tag",
-    ""
+    "Eliminar etiqueta"
   ],
   [
     "You don't have any tags yet.",
@@ -2293,27 +2293,27 @@
   ],
   [
     "Unlist",
-    ""
+    "Ocultar de la lista"
   ],
   [
     "Unlisted",
-    ""
+    "Ocultas"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "Las etiquetas ocultas siguen apareciendo en los elementos de los almacenes, pero no en el menú principal ni en las sugerencias."
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "No tienes etiquetas ocultas."
   ],
   [
     "Remove From Unlisted",
-    ""
+    "Volver a mostrar en la lista"
   ],
   [
     "Tools",
-    ""
+    "Herramientas"
   ],
   [
     "Import / Export",
@@ -2321,47 +2321,47 @@
   ],
   [
     "Import...",
-    "Importar..."
+    "Importar…"
   ],
   [
     "Export...",
-    "Exportar..."
+    "Exportar…"
   ],
   [
     "Add Tag",
-    ""
+    "Añadir etiqueta"
   ],
   [
     "Add Tag...",
-    ""
+    "Añadir etiqueta…"
   ],
   [
     "Type tag name...",
-    ""
+    "Escribe el nombre de la etiqueta…"
   ],
   [
     "Invalid Code",
-    "Código Invalido"
+    "Código no válido"
   ],
   [
     "Welcome back,",
-    ""
+    "¡Hola de nuevo,"
   ],
   [
     "Please enter your master password to unlock the app.",
-    ""
+    "Introduce la contraseña maestra para desbloquear la aplicación."
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
-    ""
+    "¡Hola de nuevo! Introduce la contraseña maestra para desbloquear la aplicación."
   ],
   [
     "Logged In As",
-    "Sesión Iniciada Como"
+    "Sesión iniciada como"
   ],
   [
     "Enter master password.",
-    ""
+    "Introduce la contraseña maestra."
   ],
   [
     "Unlock",
@@ -2369,175 +2369,175 @@
   ],
   [
     "Failed to unlock too many times. You will have to login again.",
-    ""
+    "Demasiados intentos de desbloqueo fallidos. Tendrás que volver a iniciar sesión."
   ],
   [
     "Failed To Unlock",
-    "Fallo al Desbloquear"
+    "Error al desbloquear"
   ],
   [
     "Wrong password! Please try again.",
-    "¡Contraseña incorrecta! Por favor, inténtalo de nuevo."
+    "Contraseña incorrecta. Inténtalo de nuevo."
   ],
   [
     "Are you sure you want to log out of this account?",
-    "¿Estás seguro/a de que quieres cerrar la sesión de esta cuenta?"
+    "¿Quieres cerrar la sesión de esta cuenta?"
   ],
   [
     "Biometric unlock expired. Complete setup to reeneable.",
-    "Desbloqueo Biométrico expirado. Completa la configuración para rehabilitarlo."
+    "El desbloqueo biométrico ha caducado. Completa la configuración para reactivarlo."
   ],
   [
     "Biometric Unlock Failed",
-    ""
+    "Error de desbloqueo biométrico"
   ],
   [
     "Biometric unlock failed! Reason: {0}",
-    "¡Desbloqueo Biométrico fallido! Motivo: {0}"
+    "Error de desbloqueo biométrico. Motivo: {0}"
   ],
   [
     "Storage limit exceeded!",
-    "¡Límite de Almacénamiento superado!"
+    "¡Se ha superado el límite de almacenamiento!"
   ],
   [
     "Upload failed! Please try again!",
-    "¡Carga fallida! ¡Por favor, inténtalo de nuevo!"
+    "Error al subir el archivo. Inténtalo de nuevo."
   ],
   [
     "uploading... {0}/{1}",
-    "cargando... {0}/{1}"
+    "subiendo… {0}/{1}"
   ],
   [
     "Retry Upload",
-    "Reintentar Carga"
+    "Volver a subir"
   ],
   [
     "Upload",
-    "Cargar"
+    "Subir"
   ],
   [
     "Items",
-    ""
+    "Elementos"
   ],
   [
     "Access for {0}",
-    ""
+    "Acceso para {0}"
   ],
   [
     "New Vault",
-    "Nuevo Almacén"
+    "Nuevo almacén"
   ],
   [
     "Please enter a Vault name!",
-    ""
+    "Introduce un nombre para el almacén."
   ],
   [
     "Vault name required!",
-    ""
+    "El nombre del almacén es obligatorio."
   ],
   [
     "Please enter a different Vault name!",
-    ""
+    "Introduce otro nombre para el almacén."
   ],
   [
     "Reserved Name!",
-    ""
+    "Nombre reservado"
   ],
   [
     "Please assign at least one member or group to this vault!",
-    ""
+    "Asigna al menos un miembro o grupo a este almacén."
   ],
   [
     "Vault Access Required",
-    ""
+    "Se requiere acceso al almacén"
   ],
   [
     "Couldn’t Save Vault",
-    ""
+    "No se ha podido guardar el almacén"
   ],
   [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
-    "¿Estás seguro/a de que quieres eliminar este almacén? ¡Todos los datos guardados en el mismo se perderán! Esta acción no se puede deshacer."
+    "¿Quieres eliminar este almacén? Se perderán todos sus datos. Esta acción es irreversible."
   ],
   [
     "Delete Vault",
-    "Eliminar Almacén"
+    "Eliminar almacén"
   ],
   [
     "Vault deleted successfully!",
-    ""
+    "¡Almacén eliminado correctamente!"
   ],
   [
     "No vault selected.",
-    ""
+    "Ningún almacén seleccionado."
   ],
   [
     "Vault access",
-    ""
+    "Acceso al almacén"
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
-    ""
+    "La aplicación no ha podido conectarse a nuestros servidores. Comprueba tu conexión a Internet o inténtalo más tarde."
   ],
   [
     "You don't have any items with weak passwords!",
-    ""
+    "No tienes elementos con contraseñas débiles."
   ],
   [
     "You don't have any items with reused passwords!",
-    ""
+    "No tienes elementos con contraseñas reutilizadas."
   ],
   [
     "You don't have any items with compromised passwords!",
-    ""
+    "No tienes elementos con contraseñas comprometidas."
   ],
   [
     "You don't have any expired items!",
-    ""
+    "No tienes elementos caducados."
   ],
   [
     "You don't have any insecure items!",
-    ""
+    "No tienes elementos inseguros."
   ],
   [
     "Expired Items",
-    ""
+    "Elementos caducados"
   ],
   [
     "Insecure",
-    ""
+    "Inseguro"
   ],
   [
     "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
-    ""
+    "Las contraseñas son débiles si son demasiado cortas, tienen poca variedad de caracteres o contienen palabras o frases comunes. No suelen protegerte lo suficiente frente a intentos automatizados de adivinarlas. Sustitúyelas por contraseñas seguras generadas al azar."
   ],
   [
     "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
-    ""
+    "Evita reutilizar contraseñas. Si se filtra una contraseña, todas las cuentas que la usan quedarán comprometidas. Te recomendamos generar una contraseña segura, aleatoria y única para cada elemento del almacén."
   ],
   [
     "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
-    ""
+    "Estas contraseñas aparecen en una base de datos de filtraciones conocidas. Ya no se consideran seguras y debes cambiarlas de inmediato."
   ],
   [
     "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
-    ""
+    "Los elementos caducados han superado el número de días establecido desde la última actualización. Actualízalos lo antes posible."
   ],
   [
     "One-Time Password",
-    ""
+    "Contraseña de un solo uso"
   ],
   [
     "Card Number",
-    "Número de Tarjeta"
+    "Número de tarjeta"
   ],
   [
     "Card Owner",
-    "Dueño de la Tarjeta"
+    "Titular de la tarjeta"
   ],
   [
     "Valid Until",
-    "Válido Hasta"
+    "Válida hasta"
   ],
   [
     "CVC",
@@ -2549,39 +2549,39 @@
   ],
   [
     "Other Username",
-    ""
+    "Otro nombre de usuario"
   ],
   [
     "Cardholder Name",
-    ""
+    "Nombre del titular de la tarjeta"
   ],
   [
     "Expiry Date",
-    ""
+    "Fecha de caducidad"
   ],
   [
     "Zip Code",
-    ""
+    "Código postal"
   ],
   [
     "Full Name",
-    "Nombre Completo"
+    "Nombre completo"
   ],
   [
     "Phone Number",
-    "Número de Teléfono"
+    "Número de teléfono"
   ],
   [
     "Address 1",
-    ""
+    "Dirección 1"
   ],
   [
     "Address 2",
-    ""
+    "Dirección 2"
   ],
   [
     "City",
-    ""
+    "Ciudad"
   ],
   [
     "Country",
@@ -2589,83 +2589,83 @@
   ],
   [
     "State",
-    ""
+    "Estado o provincia"
   ],
   [
     "{0} on {1}",
-    "{0} de {1}"
+    "{0} en {1}"
   ],
   [
     "{0} Device",
-    "{0} Dispositivo"
+    "Dispositivo {0}"
   ],
   [
     "Authentication type not supported!",
-    ""
+    "Tipo de autenticación no compatible."
   ],
   [
     "Setup Canceled",
-    ""
+    "Configuración cancelada"
   ],
   [
     "The request was canceled.",
-    ""
+    "Se ha cancelado la solicitud."
   ],
   [
     "Feature Unavailable",
-    ""
+    "Función no disponible"
   ],
   [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
-    ""
+    "Tu cuenta está congelada. Puedes acceder a tus datos, pero no puedes crear ni editar elementos en los almacenes."
   ],
   [
     "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
-    ""
+    "Se ha suspendido tu cuenta y ya no puedes usar este servicio. Si crees que se trata de un error, ponte en contacto con el administrador del servicio o con el equipo de asistencia."
   ],
   [
     "You don't currently have permission to use this service. Please contact the service administrator to request access.",
-    ""
+    "Actualmente no tienes permiso para usar este servicio. Ponte en contacto con el administrador del servicio para solicitar acceso."
   ],
   [
     "Active",
-    ""
+    "Activo"
   ],
   [
     "Account Deleted",
-    ""
+    "Cuenta eliminada"
   ],
   [
     "Account Frozen",
-    ""
+    "Cuenta congelada"
   ],
   [
     "Account Suspended",
-    ""
+    "Cuenta suspendida"
   ],
   [
     "Access Denied",
-    ""
+    "Acceso denegado"
   ],
   [
     "Your session has expired. Please log in again!",
-    "Tu sesión ha expirado. ¡Por favor, Inicia sesión de nuevo!"
+    "Tu sesión ha caducado. Vuelve a iniciar sesión."
   ],
   [
     "Session Expired",
-    ""
+    "Sesión caducada"
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
+    "Algunos datos de tu cuenta se guardaron con una versión más reciente de esta aplicación y no se pueden descodificar. Instala la última versión."
   ],
   [
     "Update Required",
-    ""
+    "Actualización necesaria"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
-    ""
+    "¿Quieres salir de esta página? Se perderán los cambios."
   ],
   [
     "A new update is ready to install! Do you want to install it now?",
@@ -2673,191 +2673,191 @@
   ],
   [
     "Install & Reload",
-    "Instalar & Recargar"
+    "Instalar y volver a cargar"
   ],
   [
     "Later",
-    "Después"
+    "Más tarde"
   ],
   [
     "Update Available",
-    ""
+    "Actualización disponible"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    ""
+    "Padloc no ha podido completar la solicitud. Comprueba que el almacén se pueda sincronizar o elige otro proveedor."
   ],
   [
     "Create New Item",
-    ""
+    "Crear elemento"
   ],
   [
     "Saved passkey to {0}.",
-    ""
+    "Clave de acceso guardada en {0}."
   ],
   [
     "Passkey Saved",
-    ""
+    "Clave de acceso guardada"
   ],
   [
     "Open Item",
-    ""
+    "Abrir elemento"
   ],
   [
     "Save Passkey",
-    ""
+    "Guardar clave de acceso"
   ],
   [
     "Sign In",
-    ""
+    "Iniciar sesión"
   ],
   [
     "Save passkey in Padloc?",
-    ""
+    "¿Guardar la clave de acceso en Padloc?"
   ],
   [
     "Use passkey to sign in?",
-    ""
+    "¿Usar la clave de acceso para iniciar sesión?"
   ],
   [
     "No matching passkeys in Padloc.",
-    ""
+    "No hay claves de acceso coincidentes en Padloc."
   ],
   [
     "Save to",
-    ""
+    "Guardar en"
   ],
   [
     "Anyone with access to this vault can sign in with this passkey.",
-    ""
+    "Cualquier persona con acceso a este almacén puede iniciar sesión con esta clave de acceso."
   ],
   [
     "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    ""
+    "Vuelve a cargar la extensión de Padloc y actualiza esta página web para guardar un elemento nuevo con un nombre personalizado."
   ],
   [
     "Working…",
-    ""
+    "Procesando…"
   ],
   [
     "Use Another Provider",
-    ""
+    "Usar otro proveedor"
   ],
   [
     "owner",
-    ""
+    "propietario"
   ],
   [
     "Raw Data",
-    ""
+    "Datos sin procesar"
   ],
   [
     "Done",
-    ""
+    "Listo"
   ],
   [
     "Accounts",
-    ""
+    "Cuentas"
   ],
   [
     "Logs",
-    ""
+    "Registros"
   ],
   [
     "lines",
-    ""
+    "líneas"
   ],
   [
     "Time",
-    ""
+    "Hora"
   ],
   [
     "Class",
-    ""
+    "Clase"
   ],
   [
     "User",
-    ""
+    "Usuario"
   ],
   [
     "Device",
-    ""
+    "Dispositivo"
   ],
   [
     "App Version",
-    ""
+    "Versión de la aplicación"
   ],
   [
     "Location",
-    ""
+    "Ubicación"
   ],
   [
     "Unknown Location",
-    ""
+    "Ubicación desconocida"
   ],
   [
     "Changes",
-    ""
+    "Cambios"
   ],
   [
     "Object",
-    ""
+    "Objeto"
   ],
   [
     "Audit Logs",
-    ""
+    "Registros de auditoría"
   ],
   [
     "API Requests",
-    ""
+    "Solicitudes de API"
   ],
   [
     "Display events between",
-    ""
+    "Mostrar eventos entre"
   ],
   [
     "and",
-    ""
+    "y"
   ],
   [
     "Apply",
-    ""
+    "Aplicar"
   ],
   [
     "Filter By Email Address...",
-    ""
+    "Filtrar por dirección de correo electrónico…"
   ],
   [
     "Action",
-    ""
+    "Acción"
   ],
   [
     "Endpoint",
-    ""
+    "Punto de conexión"
   ],
   [
     "Response Time",
-    ""
+    "Tiempo de respuesta"
   ],
   [
     "admin",
-    ""
+    "administrador"
   ],
   [
     "Request",
-    ""
+    "Solicitud"
   ],
   [
     "Method",
-    ""
+    "Método"
   ],
   [
     "Params",
-    ""
+    "Parámetros"
   ],
   [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
-    ""
+    "Se te ha concedido acceso a este almacén. Para ver su contenido, primero debe iniciar sesión otra persona con acceso al almacén. Este aviso desaparecerá automáticamente cuando tengas acceso completo."
   ],
   [
     "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
@@ -2869,19 +2869,19 @@
   ],
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",
-    ""
+    "No se han podido sincronizar los cambios locales porque no tienes permiso de escritura en este almacén."
   ],
   [
     "Update your Padloc server to sync vaults containing passkeys.",
-    ""
+    "Actualiza tu servidor de Padloc para sincronizar los almacenes que contienen claves de acceso."
   ],
   [
     "This group name is not available!",
-    ""
+    "Este nombre de grupo no está disponible."
   ],
   [
     "Open",
-    ""
+    "Abrir"
   ],
   [
     "Date",
@@ -2893,7 +2893,7 @@
   ],
   [
     "Credit Card Number",
-    "Número de Tarjeta de Crédito"
+    "Número de tarjeta de crédito"
   ],
   [
     "PIN",
@@ -2901,31 +2901,31 @@
   ],
   [
     "Plain Text",
-    ""
+    "Texto sin formato"
   ],
   [
     "Richtext / Markdown",
-    ""
+    "Texto enriquecido / Markdown"
   ],
   [
     "Website / App",
-    ""
+    "Sitio web / Aplicación"
   ],
   [
     "Computer",
-    ""
+    "Ordenador"
   ],
   [
     "Credit Card",
-    "Tarjeta de Crédito"
+    "Tarjeta de crédito"
   ],
   [
     "Bank Account",
-    "Número De Cuenta"
+    "Cuenta bancaria"
   ],
   [
     "Account Owner",
-    "Dueño de la Cuenta"
+    "Titular de la cuenta"
   ],
   [
     "IBAN",
@@ -2937,11 +2937,11 @@
   ],
   [
     "Card PIN",
-    "PIN de la Tarjeta"
+    "PIN de la tarjeta"
   ],
   [
     "WIFI Password",
-    "Contraseña WIFI"
+    "Contraseña de la red Wi-Fi"
   ],
   [
     "Passport",
@@ -2949,19 +2949,19 @@
   ],
   [
     "Passport Number",
-    "Número de Pasaporte"
+    "Número de pasaporte"
   ],
   [
     "Birthdate",
-    "Fecha de Nacimiento"
+    "Fecha de nacimiento"
   ],
   [
     "Birthplace",
-    "Lugar de Nacimiento"
+    "Lugar de nacimiento"
   ],
   [
     "Issued On",
-    "Emitido en"
+    "Fecha de expedición"
   ],
   [
     "Note",
@@ -2969,7 +2969,7 @@
   ],
   [
     "Authenticator",
-    ""
+    "Autenticador"
   ],
   [
     "Document",
@@ -2978,5 +2978,165 @@
   [
     "Custom",
     "Personalizado"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "Verificación del correo electrónico (ID de solicitud: {0})"
+  ],
+  [
+    "Verify your email",
+    "Verifica tu correo electrónico"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Introduce este código en Padloc para verificar tu dirección de correo electrónico."
+  ],
+  [
+    "Request ID",
+    "ID de solicitud"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Si no solicitaste este código, puedes ignorar este mensaje. No compartas el código con nadie."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Necesitarás el código de confirmación que te enviará por separado el propietario del Space."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} te ha invitado al Space «{2}» de {1}"
+  ],
+  [
+    "You’re invited to a Space",
+    "Te han invitado a un Space"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} te ha invitado a unirte a {1} en Padloc."
+  ],
+  [
+    "View Invite",
+    "Ver invitación"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Confirma tu pertenencia al Space «{1}» en {0}"
+  ],
+  [
+    "Confirm your membership",
+    "Confirma tu pertenencia al Space"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} te ha pedido que confirmes que eres miembro del Space {1} de Padloc."
+  ],
+  [
+    "Confirm Membership",
+    "Confirmar pertenencia"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "¡{0} ha aceptado tu invitación!"
+  ],
+  [
+    "Invite accepted",
+    "Invitación aceptada"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} ha aceptado tu invitación para unirse a {1}."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Revisa sus datos en Padloc y confirma su incorporación para darle acceso al Space."
+  ],
+  [
+    "Review Membership",
+    "Revisar solicitud"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "¡Te has unido a {0} en {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Te has unido a {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Abre Padloc para ver los almacenes que han compartido contigo."
+  ],
+  [
+    "Open Padloc",
+    "Abrir Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Las ubicaciones basadas en la dirección IP son aproximadas y pueden ser inexactas."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Si has sido tú, no tienes que hacer nada."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Abre Ajustes → Seguridad en Padloc. Cierra las sesiones que no reconozcas y elimina los dispositivos desconocidos de la lista de dispositivos de confianza."
+  ],
+  [
+    "Manage Logins",
+    "Gestionar sesiones"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Intento de inicio de sesión fallido desde {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Intentos de inicio de sesión fallidos"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Alguien ha intentado iniciar sesión varias veces en tu cuenta de Padloc desde {0} sin éxito."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Si este dispositivo era de confianza, Padloc lo ha eliminado automáticamente de la lista de dispositivos de confianza."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "¿No reconoces estos intentos?"
+  ],
+  [
+    "New Login from {0}",
+    "Nuevo inicio de sesión desde {0}"
+  ],
+  [
+    "New login to your account",
+    "Nuevo inicio de sesión en tu cuenta"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Alguien ha iniciado sesión en tu cuenta de Padloc desde {0}."
+  ],
+  [
+    "Don’t recognize this login?",
+    "¿No reconoces este inicio de sesión?"
+  ],
+  [
+    "Then change your master password.",
+    "Después, cambia tu contraseña maestra."
+  ],
+  [
+    "{0} in {1}",
+    "{0} en {1}"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} en una ubicación desconocida"
+  ],
+  [
+    "unknown location",
+    "una ubicación desconocida"
   ]
 ]

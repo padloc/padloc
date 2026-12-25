@@ -1,7 +1,7 @@
 # Padloc Localization Package
 
-This package contains translations, word lists and various localization tools
-for the Padloc app.
+This package contains shared translations for the Padloc app and transactional
+emails, along with word lists and localization tools.
 
 ## How To Contribute
 
@@ -24,15 +24,22 @@ improve translations in your language. Translations are stored as simple
 ]
 ```
 
-To add or update a translation for a given text, simply locate the translation
-file for your language in the
-[translations directory](packages/locale/res/translations/), find the text you
-want to translate and insert your translation below. If no translation file for
-you language exists yet, you can start from scratch, using
-[this empty translations file](packages/locale/res/translations/_template.json).
-Simply copy it and name it `xx.json`, replacing "xx" with the appropriate
-lowercase
-[country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements).
+Find your language in the [translations directory](res/translations/) and edit
+the second string in each pair. Keep the English key unchanged and preserve all
+numbered placeholders. You can reorder them to suit the translation.
+
+For a new language, copy the [template](res/translations/_template.json) to
+`xx.json` using the lowercase language code. The app loads catalogs based on the
+device locale. Register the catalog in [messenger.ts](../core/src/messenger.ts)
+to enable it for email too, and add a rendering case to the
+[email tests](../server/test/transactional-emails.ts).
+
+[Locale matching](src/translate.ts) maps Norwegian `no` to Bokmål (`nb.json`).
+Simplified Chinese uses `zh.json`. Traditional Chinese uses the legacy `tw.json`
+catalog for `zh-Hant`, `zh-TW`, `zh-HK` and `zh-MO`.
+
+Run `npm run locale:extract` from the repository root to update the template and
+catalogs after changing English source strings.
 
 ### Word Lists
 

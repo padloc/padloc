@@ -1,14 +1,14 @@
-Failed login attempts
+{{ heading }}
 
-Someone tried to sign in to your Padloc account several times from {{ location }}. These attempts failed.
+{{ intro }}
 
-If this device was trusted, Padloc automatically removed it from your trusted devices.
+{{ trustedDevice }}
 
-If this was you, no action is needed.
+{{ reassurance }}
 
-Don’t recognize these attempts? Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.
+{{ warning }} {{ instructions }}
 
-Manage Logins
+{{ action }}
 {{ manageLoginsUrl }}
 
 {{ geoipAttribution }}

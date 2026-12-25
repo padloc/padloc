@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "OK"
+  ],
+  [
+    "Something Went Wrong",
+    "Noget gik galt"
+  ],
+  [
+    "Menu",
+    "Menu"
+  ],
+  [
+    "Vaults & Items",
+    "Bokse og elementer"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "Invitationer"
+  ],
+  [
+    "Create Shared Space",
+    "Opret et delt Space"
+  ],
+  [
+    "Security Report",
+    "Sikkerhedsrapport"
+  ],
+  [
+    "Settings",
+    "Indstillinger"
+  ],
+  [
+    "o f f l i n e",
+    "o f f l i n e"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "Appen kan ikke oprette forbindelse til serverne for {0} lige nu. Det skyldes sandsynligvis, at du ikke har internetforbindelse. Du kan stadig åbne dine bokse og oprette eller redigere elementer, men ændringerne synkroniseres først, når du er online igen."
+  ],
+  [
+    "You're Offline",
+    "Du er offline"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Denne enhed understøtter ikke biometrisk oplåsning."
+  ],
+  [
+    "Device Not Supported",
+    "Enheden understøttes ikke"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Vil du aktivere biometrisk oplåsning på denne enhed?"
+  ],
+  [
+    "Setup",
+    "Konfigurer"
+  ],
+  [
+    "Cancel",
+    "Annuller"
+  ],
+  [
+    "Biometric Unlock",
+    "Biometrisk oplåsning"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "Biometrisk godkendelse mislykkedes. Opsætningen afbrydes. Årsag: {0}"
+  ],
+  [
+    "Setup Failed",
+    "Opsætningen mislykkedes"
+  ],
+  [
+    "Please enter your master password!",
+    "Indtast din hovedadgangskode."
+  ],
+  [
+    "Enter Master Password",
+    "Indtast hovedadgangskode"
+  ],
+  [
+    "Enter master password",
+    "Indtast hovedadgangskode"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Forkert adgangskode. Prøv igen."
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "Biometrisk oplåsning er aktiveret!"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Vil du slette denne vedhæftede fil?"
+  ],
+  [
+    "Delete",
+    "Slet"
+  ],
+  [
+    "Delete Attachment",
+    "Slet vedhæftet fil"
+  ],
+  [
+    "Download failed!",
+    "Download mislykkedes."
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Vil du gemme filen på harddisken? ADVARSEL: Filen vil derefter ligge ubeskyttet på harddisken."
+  ],
+  [
+    "Save",
+    "Gem"
+  ],
+  [
+    "Save To Disk",
+    "Gem på disk"
+  ],
+  [
+    "Edit Name",
+    "Rediger navn"
+  ],
+  [
+    "Attachment Name",
+    "Navn på vedhæftet fil"
+  ],
+  [
+    "Enter attachment name",
+    "Indtast navnet på den vedhæftede fil"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Angiv et navn til den vedhæftede fil."
+  ],
+  [
+    "Unknown File Type",
+    "Ukendt filtype"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "henter… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Ingen forhåndsvisning tilgængelig."
+  ],
+  [
+    "Enter Attachment Name",
+    "Indtast navnet på den vedhæftede fil"
+  ],
+  [
+    "Unnamed",
+    "Unavngivet"
+  ],
+  [
+    "View",
+    "Vis"
+  ],
+  [
+    "Download",
+    "Hent"
+  ],
+  [
+    "Copied To Clipboard",
+    "Kopieret til udklipsholderen"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Kunne ikke kopiere til udklipsholderen. Prøv igen."
+  ],
+  [
+    "Clipboard Error",
+    "Fejl i udklipsholderen"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Kunne ikke rydde udklipsholderen. Prøv igen."
+  ],
+  [
+    "More",
+    "Mere"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Angiv mindst én mailadresse."
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Du har indtastet for mange mailadresser. Slet nogle af dem, før du sender."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Nogle af mailadresserne ser ud til at være ugyldige."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Noget gik galt. Prøv igen senere."
+  ],
+  [
+    "Invite New Members",
+    "Inviter nye medlemmer"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Angiv op til {0} mailadresser på de personer, du vil invitere. Adskil adresserne med mellemrum eller kommaer."
+  ],
+  [
+    "Enter Email Address",
+    "Indtast mailadresse"
+  ],
+  [
+    "Submit",
+    "Send"
+  ],
+  [
+    "New Vault Item",
+    "Nyt element i boksen"
+  ],
+  [
+    "Select Vault",
+    "Vælg boks"
+  ],
+  [
+    "Item Type",
+    "Elementtype"
+  ],
+  [
+    "Create",
+    "Opret"
+  ],
+  [
+    "Current Tab",
+    "Aktuel fane"
+  ],
+  [
+    "Username",
+    "Brugernavn"
+  ],
+  [
+    "Password",
+    "Adgangskode"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Giv dit Space et navn."
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Noget gik galt. Prøv igen senere."
+  ],
+  [
+    "Create a Space",
+    "Opret et Space"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Del adgangskoder og andre elementer sikkert med familie, venner eller kolleger."
+  ],
+  [
+    "Space Name",
+    "Navn på Space"
+  ],
+  [
+    "Enter Space Name",
+    "Indtast navn på Space"
+  ],
+  [
+    "Create Space",
+    "Opret Space"
+  ],
+  [
+    "All Vaults",
+    "Alle bokse"
+  ],
+  [
+    "Export Data",
+    "Eksportér data"
+  ],
+  [
+    "Target Vault",
+    "Destinationsboks"
+  ],
+  [
+    "Password-protected",
+    "Beskyttet med adgangskode"
+  ],
+  [
+    "Unencrypted",
+    "Ukrypteret"
+  ],
+  [
+    "Format",
+    "Format"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "ADVARSEL: Ved eksport til CSV gemmes dine data uden kryptering. Alle kan læse dem. Vi anbefaler kraftigt, at du i stedet eksporterer til en sikker, krypteret fil."
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "CSV-eksport medtager ikke adgangsnøgler. Vælg krypteret eksport for at sikkerhedskopiere dem."
+  ],
+  [
+    "Export {0} Items",
+    "Eksportér {0} elementer"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Vælg en adgangskode til at beskytte sikkerhedskopien."
+  ],
+  [
+    "Choose Password",
+    "Vælg adgangskode"
+  ],
+  [
+    "Please choose a password!",
+    "Vælg en adgangskode."
+  ],
+  [
+    "Please repeat the password!",
+    "Gentag adgangskoden."
+  ],
+  [
+    "Password not repeated correctly!",
+    "Adgangskoderne er ikke ens."
+  ],
+  [
+    "Expand",
+    "Fold ud"
+  ],
+  [
+    "Copy",
+    "Kopiér"
+  ],
+  [
+    "Edit",
+    "Rediger"
+  ],
+  [
+    "empty",
+    "tom"
+  ],
+  [
+    "Enter text",
+    "Indtast tekst"
+  ],
+  [
+    "Enter Secret",
+    "Indtast hemmelig nøgle"
+  ],
+  [
+    "Scan QR Code",
+    "Scan QR-kode"
+  ],
+  [
+    "Enter Password",
+    "Indtast adgangskode"
+  ],
+  [
+    "Enter Value Here",
+    "Indtast værdi her"
+  ],
+  [
+    "Enter Field Name",
+    "Indtast feltnavn"
+  ],
+  [
+    "Remove Field",
+    "Fjern felt"
+  ],
+  [
+    "Generate Password",
+    "Generér adgangskode"
+  ],
+  [
+    "Use",
+    "Brug"
+  ],
+  [
+    "Discard",
+    "Kassér"
+  ],
+  [
+    "Password Generator",
+    "Adgangskodegenerator"
+  ],
+  [
+    "Dash",
+    "Bindestreg"
+  ],
+  [
+    "Underscore",
+    "Understregningstegn"
+  ],
+  [
+    "Slash",
+    "Skråstreg"
+  ],
+  [
+    "Space Character",
+    "Mellemrum"
+  ],
+  [
+    "passphrase",
+    "adgangssætning"
+  ],
+  [
+    "random string",
+    "tilfældig tegnstreng"
+  ],
+  [
+    "Word Separator",
+    "Ordseparator"
+  ],
+  [
+    "Language",
+    "Sprog"
+  ],
+  [
+    "words",
+    "ord"
+  ],
+  [
+    "length",
+    "længde"
+  ],
+  [
+    "Remove {0} from group",
+    "Fjern {0} fra gruppen"
+  ],
+  [
+    "Add {0} to group",
+    "Føj {0} til gruppen"
+  ],
+  [
+    "Nothing Found",
+    "Ingen resultater"
+  ],
+  [
+    "Please enter a Group name!",
+    "Angiv et gruppenavn."
+  ],
+  [
+    "Group name required!",
+    "Gruppenavn er påkrævet"
+  ],
+  [
+    "Couldn’t Save Group",
+    "Kunne ikke gemme gruppen"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "Vil du fjerne gruppen fra dette Space?"
+  ],
+  [
+    "Remove",
+    "Fjern"
+  ],
+  [
+    "Remove Group",
+    "Fjern gruppe"
+  ],
+  [
+    "No group selected.",
+    "Ingen gruppe valgt."
+  ],
+  [
+    "Rename",
+    "Omdøb"
+  ],
+  [
+    "Duplicate",
+    "Dupliker"
+  ],
+  [
+    "Group access",
+    "Gruppeadgang"
+  ],
+  [
+    "Restored from {0}",
+    "Gendannet fra {0}"
+  ],
+  [
+    "by {0}",
+    "af {0}"
+  ],
+  [
+    "You",
+    "Du"
+  ],
+  [
+    "Unknown user",
+    "Ukendt bruger"
+  ],
+  [
+    "Name",
+    "Navn"
+  ],
+  [
+    "<Unnamed>",
+    "<Unavngivet>"
+  ],
+  [
+    "Tags",
+    "Tags"
+  ],
+  [
+    "Restore",
+    "Gendan"
+  ],
+  [
+    "no tags",
+    "ingen tags"
+  ],
+  [
+    "Fields",
+    "Felter"
+  ],
+  [
+    "no value",
+    "ingen værdi"
+  ],
+  [
+    "restore",
+    "gendan"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Vil du gendanne denne version af elementet?"
+  ],
+  [
+    "Restore Version",
+    "Gendan version"
+  ],
+  [
+    "Generates rotating codes",
+    "Genererer koder, der skifter løbende"
+  ],
+  [
+    "Ignore/skip this column",
+    "Spring denne kolonne over"
+  ],
+  [
+    "Import Data",
+    "Importér data"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Vælg det rigtige navn og den rigtige type for hver kolonne nedenfor."
+  ],
+  [
+    "First row contains field names",
+    "Første række indeholder feltnavne"
+  ],
+  [
+    "Name Column",
+    "Navnekolonne"
+  ],
+  [
+    "Tags Column",
+    "Kolonne med tags"
+  ],
+  [
+    "None",
+    "Ingen"
+  ],
+  [
+    "Column {0}",
+    "Kolonne {0}"
+  ],
+  [
+    "Field Name",
+    "Feltnavn"
+  ],
+  [
+    "Enter field name",
+    "Indtast feltnavn"
+  ],
+  [
+    "Field Type",
+    "Felttype"
+  ],
+  [
+    "Import {0} Items",
+    "Importér {0} elementer"
+  ],
+  [
+    "This file is protected by a password.",
+    "Filen er beskyttet med en adgangskode."
+  ],
+  [
+    "Wrong Password",
+    "Forkert adgangskode"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "{0} elementer er importeret."
+  ],
+  [
+    "Import Complete",
+    "Import fuldført"
+  ],
+  [
+    "expired",
+    "udløbet"
+  ],
+  [
+    "accepted",
+    "accepteret"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "Bekræftelseskode påkrævet"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Indtast en bekræftelseskode."
+  ],
+  [
+    "Invalid Confirmation Code",
+    "Ugyldig bekræftelseskode"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Forkert bekræftelseskode. Prøv igen."
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "Kunne ikke acceptere invitationen"
+  ],
+  [
+    "Invite Accepted",
+    "Invitation accepteret"
+  ],
+  [
+    "Invite",
+    "Invitation"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Du har accepteret invitationen. Du får besked, når du har fået adgang."
+  ],
+  [
+    "Invite not found.",
+    "Invitationen blev ikke fundet."
+  ],
+  [
+    "Dismiss",
+    "Luk"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} beder dig bekræfte dit medlemskab af"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} har inviteret dig til"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Du har allerede accepteret invitationen."
+  ],
+  [
+    "This invite has expired!",
+    "Invitationen er udløbet."
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Indtast den bekræftelseskode, du har fået af ejeren af dette Space."
+  ],
+  [
+    "Confirmation Code",
+    "Bekræftelseskode"
+  ],
+  [
+    "Enter confirmation code",
+    "Indtast bekræftelseskode"
+  ],
+  [
+    "Accept Invite",
+    "Acceptér invitation"
+  ],
+  [
+    "Not Now",
+    "Ikke nu"
+  ],
+  [
+    "This invite has expired",
+    "Invitationen er udløbet"
+  ],
+  [
+    "Accepted",
+    "Accepteret"
+  ],
+  [
+    "expires {0}",
+    "udløber {0}"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Vil du slette invitationen?"
+  ],
+  [
+    "Delete Invite",
+    "Slet invitation"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "Kunne ikke slette invitationen"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "Kunne ikke sende invitationen igen"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} er føjet til dit Space!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "Kunne ikke bekræfte invitationen"
+  ],
+  [
+    "No invite selected.",
+    "Ingen invitation valgt."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} har bekræftet sit medlemskab af"
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} har accepteret din invitation til"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "Personen skal også bruge følgende bekræftelseskode. Send den separat:"
+  ],
+  [
+    "Resend",
+    "Send igen"
+  ],
+  [
+    "No item selected.",
+    "Intet element valgt."
+  ],
+  [
+    "Restored",
+    "Gendannet"
+  ],
+  [
+    "Created",
+    "Oprettet"
+  ],
+  [
+    "Edited",
+    "Redigeret"
+  ],
+  [
+    "Enter Item Name",
+    "Indtast elementets navn"
+  ],
+  [
+    "Favorite",
+    "Favorit"
+  ],
+  [
+    "Field",
+    "Felt"
+  ],
+  [
+    "More Options",
+    "Flere muligheder"
+  ],
+  [
+    "Move To Vault ...",
+    "Flyt til boks…"
+  ],
+  [
+    "Delete Item",
+    "Slet element"
+  ],
+  [
+    "tags",
+    "tags"
+  ],
+  [
+    "Add Field",
+    "Tilføj felt"
+  ],
+  [
+    "Passkey",
+    "Adgangsnøgle"
+  ],
+  [
+    "Passkeys",
+    "Adgangsnøgler"
+  ],
+  [
+    "Last used",
+    "Senest brugt"
+  ],
+  [
+    "Never",
+    "Aldrig"
+  ],
+  [
+    "Remove passkey",
+    "Fjern adgangsnøgle"
+  ],
+  [
+    "Attachments",
+    "Vedhæftede filer"
+  ],
+  [
+    "Upload Attachment",
+    "Upload vedhæftet fil"
+  ],
+  [
+    "Drag files here to upload",
+    "Træk filer hertil for at uploade dem"
+  ],
+  [
+    "Expiration",
+    "Udløb"
+  ],
+  [
+    "Expire",
+    "Udløber"
+  ],
+  [
+    "Days",
+    "Dage"
+  ],
+  [
+    "days after being updated.",
+    "dage efter seneste opdatering."
+  ],
+  [
+    "Remove Expiration",
+    "Fjern udløbsdato"
+  ],
+  [
+    "Expires",
+    "Udløber"
+  ],
+  [
+    "Expired",
+    "Udløb"
+  ],
+  [
+    "Add Expiration",
+    "Tilføj udløbsdato"
+  ],
+  [
+    "History",
+    "Historik"
+  ],
+  [
+    "Current Version",
+    "Aktuel version"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Vil du fjerne dette felt?"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "Vil du slette adgangsnøglen fra Padloc? For at tilbagekalde den skal du også fjerne den i sikkerhedsindstillingerne for din konto på {0}."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Vil du slette elementet og alle dets adgangsnøgler? For at tilbagekalde nøglerne skal du også fjerne dem på de websteder, hvor du registrerede dem."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Vil du slette dette element?"
+  ],
+  [
+    "Delete Vault Item",
+    "Slet element fra boksen"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Elementer med vedhæftede filer kan ikke flyttes."
+  ],
+  [
+    "Can’t Move Item",
+    "Kan ikke flytte elementet"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "Filen er for stor. Den må højst fylde 5 MB."
+  ],
+  [
+    "File Too Large",
+    "Filen er for stor"
+  ],
+  [
+    "File uploaded successfully!",
+    "Filen er uploadet."
+  ],
+  [
+    "Invalid QR Code",
+    "Ugyldig QR-kode"
+  ],
+  [
+    "New Item",
+    "Nyt element"
+  ],
+  [
+    "copied",
+    "kopieret"
+  ],
+  [
+    "No Fields",
+    "Ingen felter"
+  ],
+  [
+    "This item has no fields.",
+    "Dette element har ingen felter."
+  ],
+  [
+    "Your search did not match any items.",
+    "Ingen elementer matchede din søgning."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "Boksen indeholder endnu ingen elementer."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "Du har endnu ingen vedhæftede filer."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "Du har endnu ingen adgangsnøgler."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "Du har endnu ingen favoritter."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Du har ikke brugt nogen elementer for nylig."
+  ],
+  [
+    "You don't have any items yet.",
+    "Du har endnu ingen elementer."
+  ],
+  [
+    "Favorites",
+    "Favoritter"
+  ],
+  [
+    "Recently Used",
+    "Senest brugt"
+  ],
+  [
+    "Search...",
+    "Søg…"
+  ],
+  [
+    "{0} items selected",
+    "{0} elementer valgt"
+  ],
+  [
+    "Type To Search",
+    "Skriv for at søge"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Nogle af de valgte elementer kan ikke slettes, fordi du ikke har skriveadgang til deres bokse. Vil du slette de andre elementer?"
+  ],
+  [
+    "Yes",
+    "Ja"
+  ],
+  [
+    "No",
+    "Nej"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "Nogle elementer kan ikke slettes"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Vil du slette disse elementer? Handlingen kan ikke fortrydes."
+  ],
+  [
+    "Delete {0} Items",
+    "Slet {0} elementer"
+  ],
+  [
+    "Delete Items",
+    "Slet elementer"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Nogle af de valgte elementer har vedhæftede filer og kan ikke flyttes. Vil du flytte de andre elementer?"
+  ],
+  [
+    "Items with Attachments",
+    "Elementer med vedhæftede filer"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Nogle af de valgte elementer kan ikke flyttes, fordi du ikke har skriveadgang til deres bokse. Vil du flytte de andre elementer?"
+  ],
+  [
+    "Read-Only Items",
+    "Skrivebeskyttede elementer"
+  ],
+  [
+    "Authentication Failed",
+    "Godkendelsen mislykkedes"
+  ],
+  [
+    "Try Again",
+    "Prøv igen"
+  ],
+  [
+    "Try Another Method",
+    "Prøv en anden metode"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Angiv en gyldig mailadresse."
+  ],
+  [
+    "Invalid Email Address",
+    "Ugyldig mailadresse"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Der findes ingen konto med denne mailadresse."
+  ],
+  [
+    "Sign Up",
+    "Tilmeld dig"
+  ],
+  [
+    "Account Not Found",
+    "Kontoen blev ikke fundet"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Vil du tilføje denne enhed som en enhed, du har tillid til?"
+  ],
+  [
+    "Add Trusted Device",
+    "Tilføj enhed, du har tillid til"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "Vi kunne ikke bekræfte din mailadresse. Start forfra."
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Forkert hovedadgangskode. Prøv igen."
+  ],
+  [
+    "Can't remember your master password?",
+    "Har du glemt din hovedadgangskode?"
+  ],
+  [
+    "Recover Account",
+    "Gendan konto"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "Vi kunne ikke bekræfte din session. Start forfra."
+  ],
+  [
+    "Login Failed",
+    "Login mislykkedes"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "Vi anbefaler en tilfældigt genereret adgangskode, der både er stærk og nem at huske."
+  ],
+  [
+    "Keep This One",
+    "Behold denne"
+  ],
+  [
+    "Generate Another",
+    "Generér en ny"
+  ],
+  [
+    "Choose My Own",
+    "Vælg min egen"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Vil du have en anden hovedadgangskode?"
+  ],
+  [
+    "Choose Own Master Password",
+    "Vælg egen hovedadgangskode"
+  ],
+  [
+    "Master password",
+    "Hovedadgangskode"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "Adgangskoden er svag og gør det lettere for angribere at bryde den kryptering, der beskytter dine data. Vælg en længere adgangskode, eller bland store og små bogstaver, specialtegn og tal."
+  ],
+  [
+    "Choose Different Password",
+    "Vælg en anden adgangskode"
+  ],
+  [
+    "Use Anyway",
+    "Brug alligevel"
+  ],
+  [
+    "WARNING: Weak Password",
+    "ADVARSEL: Svag adgangskode"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "Hovedadgangskoderne er ikke ens. Prøv igen."
+  ],
+  [
+    "Server error.",
+    "Serverfejl."
+  ],
+  [
+    "Sign-Up Failed",
+    "Tilmelding mislykkedes"
+  ],
+  [
+    "An account with this email address already exists!",
+    "Der findes allerede en konto med denne mailadresse."
+  ],
+  [
+    "Login",
+    "Log ind"
+  ],
+  [
+    "Change Email",
+    "Skift mailadresse"
+  ],
+  [
+    "Account Exists",
+    "Kontoen findes allerede"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Du har ikke en Padloc 4-konto endnu, men vi fandt en konto fra en ældre version. Vil du flytte kontoen til Padloc 4 nu?"
+  ],
+  [
+    "Migrate",
+    "Flyt"
+  ],
+  [
+    "Learn More",
+    "Læs mere"
+  ],
+  [
+    "Migrating Account",
+    "Flytter kontoen"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "Din konto og alle tilhørende data er flyttet. Vil du slette din gamle konto nu?"
+  ],
+  [
+    "Delete Legacy Account",
+    "Slet gammel konto"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Så er det klaret! Du kan ikke få adgang til din Padloc 4-konto med ældre udgaver af appen. Installér den nyeste version på alle dine enheder. Du finder links til alle platforme på https://padloc.app/downloads/. God fornøjelse med Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "Flytning fuldført"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Vi kunne ikke fuldføre flytningen af dine data."
+  ],
+  [
+    "Migration Failed",
+    "Flytningen mislykkedes"
+  ],
+  [
+    "Admin Portal",
+    "Administratorportal"
+  ],
+  [
+    "has invited you to join their Space",
+    "har inviteret dig til sit Space"
+  ],
+  [
+    "Enter email address",
+    "Indtast mailadresse"
+  ],
+  [
+    "Email Address",
+    "Mailadresse"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Velkommen! Indtast din mailadresse for at fortsætte."
+  ],
+  [
+    "Continue",
+    "Fortsæt"
+  ],
+  [
+    "Display name",
+    "Vist navn"
+  ],
+  [
+    "Enter display name",
+    "Indtast dit viste navn"
+  ],
+  [
+    "Create Account",
+    "Opret konto"
+  ],
+  [
+    "Master Password",
+    "Hovedadgangskode"
+  ],
+  [
+    "Say hello to your",
+    "Her er din"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Tryk for at vise]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Hold markøren over for at vise]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Denne tilfældige adgangssætning er lavet specielt til dig. Den er både sikker og nem at huske."
+  ],
+  [
+    "Don't like it?",
+    "Kan du ikke lide den?"
+  ],
+  [
+    "Try Another One",
+    "Prøv en anden"
+  ],
+  [
+    "Choose Your Own",
+    "Vælg din egen"
+  ],
+  [
+    "Change Name",
+    "Skift navn"
+  ],
+  [
+    "Repeat Master Password",
+    "Gentag hovedadgangskoden"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "Din hovedadgangskode er den sidste adgangskode, du skal huske. Lær den udenad, og giv den aldrig til nogen, heller ikke os! Vi anbefaler, at du skriver den ned på papir og opbevarer den et sikkert sted, indtil du kan den udenad."
+  ],
+  [
+    "Change Password",
+    "Skift adgangskode"
+  ],
+  [
+    "All set!",
+    "Alt er klart!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "Din konto er oprettet. God fornøjelse med {0}!"
+  ],
+  [
+    "Get Started",
+    "Kom i gang"
+  ],
+  [
+    "Owner",
+    "Ejer"
+  ],
+  [
+    "Admin",
+    "Administrator"
+  ],
+  [
+    "Member",
+    "Medlem"
+  ],
+  [
+    "Provisioned",
+    "Klargjort"
+  ],
+  [
+    "Suspended",
+    "Suspenderet"
+  ],
+  [
+    "No access",
+    "Ingen adgang"
+  ],
+  [
+    "Group",
+    "Gruppe"
+  ],
+  [
+    "Read",
+    "Læs"
+  ],
+  [
+    "Write",
+    "Skriv"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Dette Space har endnu ingen grupper."
+  ],
+  [
+    "Add to group",
+    "Føj til gruppe"
+  ],
+  [
+    "Remove from {0}",
+    "Fjern fra {0}"
+  ],
+  [
+    "Add to {0}",
+    "Føj til {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Noget gik galt under behandlingen af din anmodning. Prøv igen senere."
+  ],
+  [
+    "Couldn’t Save Member",
+    "Kunne ikke gemme medlemmet"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "Vil du fjerne dette medlem fra dette Space?"
+  ],
+  [
+    "Remove Member",
+    "Fjern medlem"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "Kunne ikke fjerne medlemmet"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Vil du gøre medlemmet til administrator? Administratorer kan administrere bokse, grupper og tilladelser."
+  ],
+  [
+    "Make Admin",
+    "Gør til administrator"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "Kunne ikke gøre medlemmet til administrator"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Vil du overdrage ejerskabet af dette Space til {0}?"
+  ],
+  [
+    "Make Owner",
+    "Gør til ejer"
+  ],
+  [
+    "Transfer Ownership",
+    "Overdrag ejerskab"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Ejerskabet af dette Space er overdraget."
+  ],
+  [
+    "Ownership Transferred",
+    "Ejerskab overdraget"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "Overdragelse af ejerskab mislykkedes"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Vil du fratage medlemmet administratorrollen?"
+  ],
+  [
+    "Remove Admin",
+    "Fjern administrator"
+  ],
+  [
+    "Remove Admin Role",
+    "Fjern administratorrolle"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "Kunne ikke fjerne administratorrollen"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Vil du suspendere medlemmet?"
+  ],
+  [
+    "Suspend Member",
+    "Suspender medlem"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "Kunne ikke suspendere medlemmet"
+  ],
+  [
+    "No member selected.",
+    "Intet medlem valgt."
+  ],
+  [
+    "Suspend",
+    "Suspender"
+  ],
+  [
+    "Unsuspend",
+    "Ophæv suspendering"
+  ],
+  [
+    "Member access",
+    "Medlemmets adgang"
+  ],
+  [
+    "Close",
+    "Luk"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "Du skal bruge en nyere version af {0} for at synkronisere boksen. Opdatér til den nyeste version nu."
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Boksen kunne ikke synkroniseres, fordi du ikke længere har adgang til den."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Boksen kunne ikke synkroniseres, fordi du ikke har adgang til indholdet i øjeblikket."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Der opstod en ukendt fejl under synkronisering af boksen. Kontakt kundeservice, hvis problemet fortsætter."
+  ],
+  [
+    "My Vault",
+    "Min boks"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "Ingen har delt bokse med dig endnu."
+  ],
+  [
+    "Manage",
+    "Administrer"
+  ],
+  [
+    "New Space",
+    "Nyt Space"
+  ],
+  [
+    "Manage Tags",
+    "Administrer tags"
+  ],
+  [
+    "Support",
+    "Support"
+  ],
+  [
+    "Lock App",
+    "Lås appen"
+  ],
+  [
+    "Theme:",
+    "Tema:"
+  ],
+  [
+    "Last Sync:",
+    "Seneste synkronisering:"
+  ],
+  [
+    "{0} Items",
+    "{0} elementer"
+  ],
+  [
+    "Move {0} To",
+    "Flyt {0} til"
+  ],
+  [
+    "No target vaults available!",
+    "Der er ingen bokse at flytte til."
+  ],
+  [
+    "Vault",
+    "Boks"
+  ],
+  [
+    "Move Item",
+    "Flyt element"
+  ],
+  [
+    "Move Items",
+    "Flyt elementer"
+  ],
+  [
+    "Couldn’t Move Items",
+    "Kunne ikke flytte elementerne"
+  ],
+  [
+    "Members",
+    "Medlemmer"
+  ],
+  [
+    "Groups",
+    "Grupper"
+  ],
+  [
+    "Vaults",
+    "Bokse"
+  ],
+  [
+    "via",
+    "via"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "Dette Space har endnu ingen bokse."
+  ],
+  [
+    "Access to {0}",
+    "Adgang til {0}"
+  ],
+  [
+    "Add members",
+    "Tilføj medlemmer"
+  ],
+  [
+    "Search members",
+    "Søg efter medlemmer"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Vil du slette dette Space? Alle tilknyttede bokse og deres indhold går tabt. Handlingen kan ikke fortrydes."
+  ],
+  [
+    "Delete Space",
+    "Slet Space"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Skriv 'DELETE' for at bekræfte"
+  ],
+  [
+    "Space deleted successfully.",
+    "Dit Space er slettet."
+  ],
+  [
+    "Rename Space",
+    "Omdøb Space"
+  ],
+  [
+    "Company Name",
+    "Virksomhedsnavn"
+  ],
+  [
+    "Enter company name",
+    "Indtast virksomhedsnavn"
+  ],
+  [
+    "Please enter a name!",
+    "Angiv et navn."
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Vil du udskifte krypteringsnøglerne for dette Space? Alle medlemskaber skal bekræftes igen, men ingen data går tabt."
+  ],
+  [
+    "Confirm",
+    "Bekræft"
+  ],
+  [
+    "Rotate Space Keys",
+    "Udskift nøgler til Space"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Nøglerne til dette Space er udskiftet. Alle medlemmer er blevet bedt om at bekræfte deres medlemskab."
+  ],
+  [
+    "Space Keys Rotated",
+    "Nøgler til Space er udskiftet"
+  ],
+  [
+    "Key Rotation Failed",
+    "Udskiftning af nøgler mislykkedes"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Vil du aktivere katalogsynkronisering via SCIM for dette Space? Du får en unik URL, som du angiver på din Active Directory- eller LDAP-server for at synkronisere og klargøre medlemmer."
+  ],
+  [
+    "Enable Directory Sync",
+    "Aktivér katalogsynkronisering"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vil du deaktivere katalogsynkronisering? Medlemmerne bliver ikke længere synkroniseret og klargjort automatisk."
+  ],
+  [
+    "Disable Directory Sync",
+    "Deaktivér katalogsynkronisering"
+  ],
+  [
+    "Security",
+    "Sikkerhed"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Udskift kryptografiske nøgler"
+  ],
+  [
+    "Billing",
+    "Fakturering"
+  ],
+  [
+    "Manage Billing",
+    "Administrer fakturering"
+  ],
+  [
+    "Change Space Name",
+    "Skift navn på Space"
+  ],
+  [
+    "Directory Sync",
+    "Katalogsynkronisering"
+  ],
+  [
+    "SCIM Tenant Url",
+    "URL til SCIM-lejer"
+  ],
+  [
+    "Tenant URL",
+    "URL til lejer"
+  ],
+  [
+    "SCIM Secret Token",
+    "Hemmeligt SCIM-token"
+  ],
+  [
+    "Secret Token",
+    "Hemmeligt token"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "Der er oprettet {0} invitationer."
+  ],
+  [
+    "Invites Created",
+    "Invitationer oprettet"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "Invitationer, der afventer din bekræftelse"
+  ],
+  [
+    "Create Group",
+    "Opret gruppe"
+  ],
+  [
+    "Create Vault",
+    "Opret boks"
+  ],
+  [
+    "This Space is frozen",
+    "Dette Space er frosset"
+  ],
+  [
+    "Review Billing",
+    "Gennemgå fakturering"
+  ],
+  [
+    "Frozen",
+    "Frosset"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "Dette Space har endnu ingen invitationer."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "Kunne ikke scanne QR-koden. Fejl: "
+  ],
+  [
+    "QR Scan Failed",
+    "QR-scanning mislykkedes"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "Kunne ikke stoppe QR-scanneren. Luk appen, og åbn den igen."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "Kunne ikke stoppe scanneren"
+  ],
+  [
+    "Public Key Fingerprint",
+    "Fingeraftryk for offentlig nøgle"
+  ],
+  [
+    "Back To Login",
+    "Tilbage til login"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Indtast din mailadresse og din nye hovedadgangskode."
+  ],
+  [
+    "New Master Password",
+    "Ny hovedadgangskode"
+  ],
+  [
+    "Enter new master password",
+    "Indtast ny hovedadgangskode"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "ADVARSEL: Svag adgangskode!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "VIGTIGT, LÆS GRUNDIGT: {0} er designet, så vi ikke kan få adgang til krypterede data i dine bokse, selv hvis vi ville. Det er afgørende for sikkerheden, men det betyder også følgende:"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "Alle data i din private boks går permanent tabt og kan ikke gendannes."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Dine medlemskaber af alle Spaces suspenderes midlertidigt, indtil de enkelte ejere bekræfter dem."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Alle medlemmer af de Spaces, du ejer, suspenderes midlertidigt, indtil du bekræfter dem."
+  ],
+  [
+    "Please enter a master password!",
+    "Indtast en hovedadgangskode."
+  ],
+  [
+    "Master Password Required",
+    "Hovedadgangskode påkrævet"
+  ],
+  [
+    "Passwords Don’t Match",
+    "Adgangskoderne er ikke ens"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "Alle data i din personlige boks **BLIVER SLETTET** og kan ikke gendannes!"
+  ],
+  [
+    "Delete data and recover account",
+    "Slet data, og gendan konto"
+  ],
+  [
+    "Account recovery successful!",
+    "Kontoen er gendannet!"
+  ],
+  [
+    "Account Recovery",
+    "Kontogendannelse"
+  ],
+  [
+    "All",
+    "Alle"
+  ],
+  [
+    "Info",
+    "Info"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Alle sikkerhedsrapporter er deaktiveret."
+  ],
+  [
+    "Enable In Settings",
+    "Aktivér i indstillingerne"
+  ],
+  [
+    "Text Mode",
+    "Teksttilstand"
+  ],
+  [
+    "Bold",
+    "Fed"
+  ],
+  [
+    "Italic",
+    "Kursiv"
+  ],
+  [
+    "Strikethrough",
+    "Gennemstreget"
+  ],
+  [
+    "Unordered List",
+    "Punktopstilling"
+  ],
+  [
+    "Ordered List",
+    "Nummereret liste"
+  ],
+  [
+    "Blockquote",
+    "Blokcitat"
+  ],
+  [
+    "Code Block",
+    "Kodeblok"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Indsæt vandret linje"
+  ],
+  [
+    "Enter note",
+    "Indtast note"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Træk for at ændre rækkefølgen, eller brug pil op og pil ned"
+  ],
+  [
+    "Clear search",
+    "Ryd søgning"
+  ],
+  [
+    "Read-only",
+    "Skrivebeskyttet"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Vil du ændre din mailadresse til {0}? Indtast din hovedadgangskode for at fortsætte."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "ADVARSEL: Du suspenderes fra alle Spaces, du ikke ejer, og mister adgangen til deres delte bokse, indtil de enkelte ejere ophæver suspenderingen."
+  ],
+  [
+    "Change Email Address",
+    "Skift mailadresse"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "Din mailadresse er ændret!"
+  ],
+  [
+    "Couldn’t Change Email",
+    "Kunne ikke ændre mailadressen"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "Kunne ikke gemme det viste navn"
+  ],
+  [
+    "Do you really want to log out?",
+    "Vil du virkelig logge ud?"
+  ],
+  [
+    "Log Out",
+    "Log ud"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Indtast din hovedadgangskode for at fortsætte."
+  ],
+  [
+    "Delete Account",
+    "Slet konto"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Vil du slette kontoen? Alle tilknyttede bokse og deres indhold går tabt, og alle aktive abonnementer opsiges med det samme. Handlingen kan ikke fortrydes."
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Du ejer følgende Spaces, som slettes sammen med din konto:"
+  ],
+  [
+    "Account",
+    "Konto"
+  ],
+  [
+    "Profile",
+    "Profil"
+  ],
+  [
+    "Email",
+    "Mail"
+  ],
+  [
+    "Display Name",
+    "Vist navn"
+  ],
+  [
+    "Account Actions",
+    "Kontohandlinger"
+  ],
+  [
+    "Display",
+    "Visning"
+  ],
+  [
+    "Theme",
+    "Tema"
+  ],
+  [
+    "System",
+    "System"
+  ],
+  [
+    "Light",
+    "Lyst"
+  ],
+  [
+    "Dark",
+    "Mørkt"
+  ],
+  [
+    "List View",
+    "Listevisning"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "Vis felterne under navnet på hvert element. Slå dette fra for at få en mere kompakt liste."
+  ],
+  [
+    "Show Fields",
+    "Vis felter"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "Vis et skjult felt, når du holder markøren over det på listen over elementer i boksen."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "Vis skjulte felter, når markøren føres over dem"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "Hent automatisk webstedsikoner for elementer med en URL."
+  ],
+  [
+    "Enable Favicons",
+    "Aktivér webstedsikoner"
+  ],
+  [
+    "Detail View",
+    "Detaljevisning"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "Vis skjulte værdier som adgangskoder og kreditkortnumre, når du holder markøren over dem."
+  ],
+  [
+    "Extension",
+    "Udvidelse"
+  ],
+  [
+    "Badge",
+    "Mærke"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Når indstillingen er slået til, viser et mærke på udvidelsens ikon antallet af elementer, der matcher den aktive fane, hvis der er nogen. Det kan tage op til et minut, før ændringen træder i kraft."
+  ],
+  [
+    "Enable Badge",
+    "Vis mærke"
+  ],
+  [
+    "Please enter your current password!",
+    "Indtast din nuværende adgangskode."
+  ],
+  [
+    "Change Master Password",
+    "Skift hovedadgangskode"
+  ],
+  [
+    "Enter Current Password",
+    "Indtast nuværende adgangskode"
+  ],
+  [
+    "Enter current password",
+    "Indtast nuværende adgangskode"
+  ],
+  [
+    "Now choose a new master password!",
+    "Vælg nu en ny hovedadgangskode."
+  ],
+  [
+    "Enter New Password",
+    "Indtast ny adgangskode"
+  ],
+  [
+    "Enter new password",
+    "Indtast ny adgangskode"
+  ],
+  [
+    "Please enter a password!",
+    "Indtast en adgangskode."
+  ],
+  [
+    "Please confirm your new password!",
+    "Bekræft din nye adgangskode."
+  ],
+  [
+    "Repeat New Password",
+    "Gentag ny adgangskode"
+  ],
+  [
+    "Repeat new password",
+    "Gentag ny adgangskode"
+  ],
+  [
+    "Master password changed successfully.",
+    "Hovedadgangskoden er ændret."
+  ],
+  [
+    "Master Password Changed",
+    "Hovedadgangskoden er ændret"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Vil du deaktivere biometrisk oplåsning på denne enhed?"
+  ],
+  [
+    "Disable",
+    "Deaktivér"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Deaktivér biometrisk oplåsning"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Hvilken metode til multifaktorgodkendelse vil du tilføje?"
+  ],
+  [
+    "Failed to add authenticator",
+    "Kunne ikke tilføje godkendelsesmetoden"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Vil du slette denne godkendelsesmetode?"
+  ],
+  [
+    "Delete Authenticator",
+    "Slet godkendelsesmetode"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Vil du tilbagekalde denne session?"
+  ],
+  [
+    "Revoke",
+    "Tilbagekald"
+  ],
+  [
+    "Revoke Session",
+    "Tilbagekald session"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Vil du fjerne enheden fra listen over enheder, du har tillid til?"
+  ],
+  [
+    "Remove Trusted Device",
+    "Fjern enhed, du har tillid til"
+  ],
+  [
+    "The test was successfull!",
+    "Testen lykkedes!"
+  ],
+  [
+    "Test Authenticator",
+    "Test godkendelsesmetode"
+  ],
+  [
+    "Test failed!",
+    "Testen mislykkedes!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "Testen mislykkedes. Fejl: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Vil du tilbagekalde biometrisk oplåsning for enheden »{0}«?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Tilbagekald biometrisk oplåsning"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Multifaktorgodkendelse"
+  ],
+  [
+    "not activated",
+    "ikke aktiveret"
+  ],
+  [
+    "revoked",
+    "tilbagekaldt"
+  ],
+  [
+    "never",
+    "aldrig"
+  ],
+  [
+    "Test",
+    "Test"
+  ],
+  [
+    "Add MFA Method",
+    "Tilføj MFA-metode"
+  ],
+  [
+    "Unknown Device",
+    "Ukendt enhed"
+  ],
+  [
+    "Active Sessions",
+    "Aktive sessioner"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "Aktive sessioner viser, hvilke enheder eller browsere der er logget ind på din konto. Sessionerne tilbagekaldes ikke automatisk, når du lukker eller afinstallerer Padloc, eller når du lukker fanen i browseren, hvis du bruger webappen. Derfor kan der stadig være aktive sessioner på enheder, hvor du ikke har brugt Padloc længe. Hvis du er usikker på, hvilken enhed en session tilhører, kan du tilbagekalde den."
+  ],
+  [
+    "Unknown",
+    "Ukendt"
+  ],
+  [
+    "Unknown City",
+    "Ukendt by"
+  ],
+  [
+    "Unknown Country",
+    "Ukendt land"
+  ],
+  [
+    "Current Session",
+    "Aktuel session"
+  ],
+  [
+    "Trusted Devices",
+    "Enheder, du har tillid til"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "Enheder, du har tillid til, er undtaget fra multifaktorgodkendelse. Du skal kun bruge din mailadresse og din hovedadgangskode for at logge ind på dem. Fjern enheder, du har mistet eller ikke genkender."
+  ],
+  [
+    "Current Device",
+    "Denne enhed"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "Du har endnu ikke angivet nogen enheder, du har tillid til."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "Denne enhed understøtter ikke biometrisk oplåsning."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "Aktivér biometrisk oplåsning"
+  ],
+  [
+    "Manage other devices",
+    "Administrer andre enheder"
+  ],
+  [
+    "Weak Passwords",
+    "Svage adgangskoder"
+  ],
+  [
+    "Reused Passwords",
+    "Genbrugte adgangskoder"
+  ],
+  [
+    "Compromised Passwords",
+    "Lækkede adgangskoder"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Elementer, der snart udløber eller er udløbet"
+  ],
+  [
+    "Email Notifications",
+    "Mailnotifikationer"
+  ],
+  [
+    "Failed Login Attempts",
+    "Mislykkede loginforsøg"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Nye login (på nye enheder eller enheder, du ikke har tillid til)"
+  ],
+  [
+    "Auto Lock",
+    "Automatisk lås"
+  ],
+  [
+    "Lock Automatically",
+    "Lås automatisk"
+  ],
+  [
+    " min",
+    " min"
+  ],
+  [
+    "After",
+    "Efter"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Indtast det nye navn på tagget."
+  ],
+  [
+    "Rename Tag",
+    "Omdøb tag"
+  ],
+  [
+    "Enter tag name",
+    "Indtast tagnavn"
+  ],
+  [
+    "Create Tag",
+    "Opret tag"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Vil du slette dette tag? Det fjernes fra alle elementer i alle bokse."
+  ],
+  [
+    "Delete Tag",
+    "Slet tag"
+  ],
+  [
+    "You don't have any tags yet.",
+    "Du har endnu ingen tags."
+  ],
+  [
+    "Unlist",
+    "Skjul på listen"
+  ],
+  [
+    "Unlisted",
+    "Skjulte"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "Skjulte tags vises stadig på elementerne i boksene, men ikke i hovedmenuen eller blandt forslagene."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "Du har ingen skjulte tags."
+  ],
+  [
+    "Remove From Unlisted",
+    "Vis på listen igen"
+  ],
+  [
+    "Tools",
+    "Værktøjer"
+  ],
+  [
+    "Import / Export",
+    "Import / eksport"
+  ],
+  [
+    "Import...",
+    "Importér…"
+  ],
+  [
+    "Export...",
+    "Eksportér…"
+  ],
+  [
+    "Add Tag",
+    "Tilføj tag"
+  ],
+  [
+    "Add Tag...",
+    "Tilføj tag…"
+  ],
+  [
+    "Type tag name...",
+    "Skriv tagnavn…"
+  ],
+  [
+    "Invalid Code",
+    "Ugyldig kode"
+  ],
+  [
+    "Welcome back,",
+    "Velkommen tilbage,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "Indtast din hovedadgangskode for at låse appen op."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "Velkommen tilbage! Indtast din hovedadgangskode for at låse appen op."
+  ],
+  [
+    "Logged In As",
+    "Logget ind som"
+  ],
+  [
+    "Enter master password.",
+    "Indtast hovedadgangskode."
+  ],
+  [
+    "Unlock",
+    "Lås op"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "For mange mislykkede forsøg på at låse op. Du skal logge ind igen."
+  ],
+  [
+    "Failed To Unlock",
+    "Oplåsning mislykkedes"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Forkert adgangskode. Prøv igen."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Vil du logge ud af denne konto?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "Biometrisk oplåsning er udløbet. Gennemfør opsætningen for at aktivere den igen."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Biometrisk oplåsning mislykkedes"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "Biometrisk oplåsning mislykkedes. Årsag: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Lagergrænsen er overskredet."
+  ],
+  [
+    "Upload failed! Please try again!",
+    "Upload mislykkedes. Prøv igen."
+  ],
+  [
+    "uploading... {0}/{1}",
+    "uploader… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "Prøv at uploade igen"
+  ],
+  [
+    "Upload",
+    "Upload"
+  ],
+  [
+    "Items",
+    "Elementer"
+  ],
+  [
+    "Access for {0}",
+    "Adgang for {0}"
+  ],
+  [
+    "New Vault",
+    "Ny boks"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Giv boksen et navn."
+  ],
+  [
+    "Vault name required!",
+    "Boksen skal have et navn."
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Giv boksen et andet navn."
+  ],
+  [
+    "Reserved Name!",
+    "Reserveret navn"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Tildel mindst ét medlem eller én gruppe til boksen."
+  ],
+  [
+    "Vault Access Required",
+    "Adgang til boksen påkrævet"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "Kunne ikke gemme boksen"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Vil du slette boksen? Alle data i den går tabt. Handlingen kan ikke fortrydes."
+  ],
+  [
+    "Delete Vault",
+    "Slet boks"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Boksen er slettet."
+  ],
+  [
+    "No vault selected.",
+    "Ingen boks valgt."
+  ],
+  [
+    "Vault access",
+    "Adgang til boks"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "Appen kunne ikke oprette forbindelse til vores servere. Tjek din internetforbindelse, eller prøv igen senere."
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "Du har ingen elementer med svage adgangskoder."
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "Du har ingen elementer med genbrugte adgangskoder."
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "Du har ingen elementer med lækkede adgangskoder."
+  ],
+  [
+    "You don't have any expired items!",
+    "Du har ingen udløbne elementer."
+  ],
+  [
+    "You don't have any insecure items!",
+    "Du har ingen usikre elementer."
+  ],
+  [
+    "Expired Items",
+    "Udløbne elementer"
+  ],
+  [
+    "Insecure",
+    "Usikker"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "Adgangskoder er svage, hvis de er for korte, mangler variation eller indeholder almindelige ord eller sætninger. De beskytter normalt ikke godt nok mod automatiske forsøg på at gætte dem. Erstat dem med stærke, tilfældigt genererede adgangskoder."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Undgå at bruge samme adgangskode flere steder. Hvis den lækkes ét sted, er alle konti med samme adgangskode i fare. Vi anbefaler en stærk, tilfældig og unik adgangskode til hvert element i boksen."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "Adgangskoderne er fundet i en database over kendte datalæk. De er ikke længere sikre og bør skiftes med det samme."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Udløbne elementer er ikke blevet opdateret inden for det angivne antal dage. Opdatér dem hurtigst muligt."
+  ],
+  [
+    "One-Time Password",
+    "Engangskode"
+  ],
+  [
+    "Card Number",
+    "Kortnummer"
+  ],
+  [
+    "Card Owner",
+    "Kortholder"
+  ],
+  [
+    "Valid Until",
+    "Gyldigt til"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Noter"
+  ],
+  [
+    "Other Username",
+    "Andet brugernavn"
+  ],
+  [
+    "Cardholder Name",
+    "Kortholders navn"
+  ],
+  [
+    "Expiry Date",
+    "Udløbsdato"
+  ],
+  [
+    "Zip Code",
+    "Postnummer"
+  ],
+  [
+    "Full Name",
+    "Fulde navn"
+  ],
+  [
+    "Phone Number",
+    "Telefonnummer"
+  ],
+  [
+    "Address 1",
+    "Adresse 1"
+  ],
+  [
+    "Address 2",
+    "Adresse 2"
+  ],
+  [
+    "City",
+    "By"
+  ],
+  [
+    "Country",
+    "Land"
+  ],
+  [
+    "State",
+    "Delstat"
+  ],
+  [
+    "{0} on {1}",
+    "{0} på {1}"
+  ],
+  [
+    "{0} Device",
+    "{0}-enhed"
+  ],
+  [
+    "Authentication type not supported!",
+    "Godkendelsesmetoden understøttes ikke."
+  ],
+  [
+    "Setup Canceled",
+    "Opsætningen blev annulleret"
+  ],
+  [
+    "The request was canceled.",
+    "Anmodningen blev annulleret."
+  ],
+  [
+    "Feature Unavailable",
+    "Funktionen er ikke tilgængelig"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "Din konto er frosset. Du har stadig adgang til dine eksisterende data, men du kan ikke oprette eller redigere elementer i boksene."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "Din konto er suspenderet, så du kan ikke længere bruge tjenesten. Kontakt tjenestens administrator eller kundeservice, hvis du mener, at kontoen er suspenderet ved en fejl."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "Du har i øjeblikket ikke tilladelse til at bruge tjenesten. Kontakt tjenestens administrator for at få adgang."
+  ],
+  [
+    "Active",
+    "Aktiv"
+  ],
+  [
+    "Account Deleted",
+    "Kontoen er slettet"
+  ],
+  [
+    "Account Frozen",
+    "Kontoen er frosset"
+  ],
+  [
+    "Account Suspended",
+    "Kontoen er suspenderet"
+  ],
+  [
+    "Access Denied",
+    "Adgang nægtet"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "Din session er udløbet. Log ind igen."
+  ],
+  [
+    "Session Expired",
+    "Sessionen er udløbet"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Nogle kontodata er gemt med en nyere version af appen og kan ikke afkodes. Installér den nyeste version."
+  ],
+  [
+    "Update Required",
+    "Opdatering påkrævet"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Vil du forlade siden? Alle ændringer går tabt."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "En ny opdatering er klar til installation. Vil du installere den nu?"
+  ],
+  [
+    "Install & Reload",
+    "Installér og genindlæs"
+  ],
+  [
+    "Later",
+    "Senere"
+  ],
+  [
+    "Update Available",
+    "Opdatering tilgængelig"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc kunne ikke gennemføre anmodningen. Kontrollér, at boksen kan synkroniseres, eller vælg en anden udbyder."
+  ],
+  [
+    "Create New Item",
+    "Opret nyt element"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "Adgangsnøglen er gemt i {0}."
+  ],
+  [
+    "Passkey Saved",
+    "Adgangsnøglen er gemt"
+  ],
+  [
+    "Open Item",
+    "Åbn element"
+  ],
+  [
+    "Save Passkey",
+    "Gem adgangsnøgle"
+  ],
+  [
+    "Sign In",
+    "Log ind"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Vil du gemme adgangsnøglen i Padloc?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Vil du logge ind med en adgangsnøgle?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Ingen matchende adgangsnøgler i Padloc."
+  ],
+  [
+    "Save to",
+    "Gem i"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Alle med adgang til boksen kan logge ind med denne adgangsnøgle."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Genindlæs Padloc-udvidelsen, og opdatér denne webside for at gemme et nyt element med et selvvalgt navn."
+  ],
+  [
+    "Working…",
+    "Arbejder…"
+  ],
+  [
+    "Use Another Provider",
+    "Brug en anden udbyder"
+  ],
+  [
+    "owner",
+    "ejer"
+  ],
+  [
+    "Raw Data",
+    "Rådata"
+  ],
+  [
+    "Done",
+    "Færdig"
+  ],
+  [
+    "Accounts",
+    "Konti"
+  ],
+  [
+    "Logs",
+    "Logfiler"
+  ],
+  [
+    "lines",
+    "linjer"
+  ],
+  [
+    "Time",
+    "Tid"
+  ],
+  [
+    "Class",
+    "Klasse"
+  ],
+  [
+    "User",
+    "Bruger"
+  ],
+  [
+    "Device",
+    "Enhed"
+  ],
+  [
+    "App Version",
+    "Appversion"
+  ],
+  [
+    "Location",
+    "Placering"
+  ],
+  [
+    "Unknown Location",
+    "Ukendt placering"
+  ],
+  [
+    "Changes",
+    "Ændringer"
+  ],
+  [
+    "Object",
+    "Objekt"
+  ],
+  [
+    "Audit Logs",
+    "Revisionslogfiler"
+  ],
+  [
+    "API Requests",
+    "API-anmodninger"
+  ],
+  [
+    "Display events between",
+    "Vis hændelser mellem"
+  ],
+  [
+    "and",
+    "og"
+  ],
+  [
+    "Apply",
+    "Anvend"
+  ],
+  [
+    "Filter By Email Address...",
+    "Filtrer efter mailadresse…"
+  ],
+  [
+    "Action",
+    "Handling"
+  ],
+  [
+    "Endpoint",
+    "Slutpunkt"
+  ],
+  [
+    "Response Time",
+    "Svarstid"
+  ],
+  [
+    "admin",
+    "administrator"
+  ],
+  [
+    "Request",
+    "Anmodning"
+  ],
+  [
+    "Method",
+    "Metode"
+  ],
+  [
+    "Params",
+    "Parametre"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Du har fået adgang til denne boks. Før du kan se indholdet, skal en anden person med adgang til boksen logge ind på sin konto. Advarslen forsvinder automatisk, når du har fuld adgang."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Lokale ændringer kunne ikke synkroniseres, fordi oplysninger om det Space, boksen tilhører, ikke kunne hentes. Kontakt kundeservice, hvis problemet fortsætter."
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Lokale ændringer kunne ikke synkroniseres, fordi det Space, boksen tilhører, er frosset."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "Lokale ændringer kunne ikke synkroniseres, fordi du ikke har skriveadgang til boksen."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "Opdatér din Padloc-server for at synkronisere bokse med adgangsnøgler."
+  ],
+  [
+    "This group name is not available!",
+    "Gruppenavnet er ikke ledigt."
+  ],
+  [
+    "Open",
+    "Åbn"
+  ],
+  [
+    "Date",
+    "Dato"
+  ],
+  [
+    "Month",
+    "Måned"
+  ],
+  [
+    "Credit Card Number",
+    "Kreditkortnummer"
+  ],
+  [
+    "PIN",
+    "PIN"
+  ],
+  [
+    "Plain Text",
+    "Almindelig tekst"
+  ],
+  [
+    "Richtext / Markdown",
+    "Formateret tekst / Markdown"
+  ],
+  [
+    "Website / App",
+    "Websted / app"
+  ],
+  [
+    "Computer",
+    "Computer"
+  ],
+  [
+    "Credit Card",
+    "Kreditkort"
+  ],
+  [
+    "Bank Account",
+    "Bankkonto"
+  ],
+  [
+    "Account Owner",
+    "Kontohaver"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "Kortets pinkode"
+  ],
+  [
+    "WIFI Password",
+    "Wi-Fi-adgangskode"
+  ],
+  [
+    "Passport",
+    "Pas"
+  ],
+  [
+    "Passport Number",
+    "Pasnummer"
+  ],
+  [
+    "Birthdate",
+    "Fødselsdato"
+  ],
+  [
+    "Birthplace",
+    "Fødested"
+  ],
+  [
+    "Issued On",
+    "Udstedt den"
+  ],
+  [
+    "Note",
+    "Note"
+  ],
+  [
+    "Authenticator",
+    "Godkendelsesmetode"
+  ],
+  [
+    "Document",
+    "Dokument"
+  ],
+  [
+    "Custom",
+    "Tilpasset"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "Bekræftelse af mailadresse (anmodnings-id: {0})"
+  ],
+  [
+    "Verify your email",
+    "Bekræft din mailadresse"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Indtast koden i Padloc for at bekræfte din mailadresse."
+  ],
+  [
+    "Request ID",
+    "Anmodnings-id"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Hvis du ikke har bedt om koden, kan du se bort fra denne mail. Del aldrig koden med nogen."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Du skal bruge den bekræftelseskode, som ejeren af dette Space sender separat."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} har inviteret dig til »{2}«, et Space i {1}"
+  ],
+  [
+    "You’re invited to a Space",
+    "Du er inviteret til et Space"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} har inviteret dig til {1} i Padloc."
+  ],
+  [
+    "View Invite",
+    "Vis invitation"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Bekræft dit medlemskab af »{1}«, et Space i {0}"
+  ],
+  [
+    "Confirm your membership",
+    "Bekræft dit medlemskab"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} beder dig bekræfte dit medlemskab af {1}, et Space i Padloc."
+  ],
+  [
+    "Confirm Membership",
+    "Bekræft medlemskab"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} har accepteret din invitation!"
+  ],
+  [
+    "Invite accepted",
+    "Invitation accepteret"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} har accepteret din invitation til {1}."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Tjek oplysningerne i Padloc, og bekræft medlemskabet for at give personen adgang til dette Space."
+  ],
+  [
+    "Review Membership",
+    "Gennemgå medlemskab"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "Du er nu medlem af {0} i {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Du er nu medlem af {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Åbn Padloc for at se de bokse, der er delt med dig."
+  ],
+  [
+    "Open Padloc",
+    "Åbn Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Placeringer baseret på IP-adresser er omtrentlige og kan være upræcise."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Hvis det var dig, behøver du ikke gøre noget."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Åbn Indstillinger → Sikkerhed i Padloc. Afslut sessioner, du ikke genkender, og fjern ukendte enheder fra listen over enheder, du har tillid til."
+  ],
+  [
+    "Manage Logins",
+    "Administrer login"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Mislykket loginforsøg fra {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Mislykkede loginforsøg"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Nogen forsøgte flere gange at logge ind på din Padloc-konto fra {0}. Ingen af forsøgene lykkedes."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Hvis du havde tillid til enheden, har Padloc automatisk fjernet den fra listen over enheder, du har tillid til."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Genkender du ikke forsøgene?"
+  ],
+  [
+    "New Login from {0}",
+    "Nyt login fra {0}"
+  ],
+  [
+    "New login to your account",
+    "Nyt login på din konto"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Nogen har logget ind på din Padloc-konto fra {0}."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Genkender du ikke dette login?"
+  ],
+  [
+    "Then change your master password.",
+    "Skift derefter din hovedadgangskode."
+  ],
+  [
+    "{0} in {1}",
+    "{0} i {1}"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} på en ukendt placering"
+  ],
+  [
+    "unknown location",
+    "en ukendt placering"
+  ]
+]

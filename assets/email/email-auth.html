@@ -1,7 +1,7 @@
 <h1 style="margin: 0 0 16px; font-size: 28px; line-height: 35px; letter-spacing: -0.6px; color: #292d34">
-    Verify your email
+    {{ heading }}
 </h1>
-<p style="margin: 16px 0 0">Enter this code in Padloc to verify your email address.</p>
+<p style="margin: 16px 0 0">{{ intro }}</p>
 <p
     class="code"
     style="
@@ -18,8 +18,6 @@
     {{ code }}
 </p>
 <p class="secondary" style="margin: 8px 0 0; text-align: center; font-size: 14px; color: #60656d">
-    Request ID <strong>{{ requestId }}</strong>
+    {{ requestLabel }} <strong>{{ requestId }}</strong>
 </p>
-<p class="secondary" style="margin: 24px 0 0; font-size: 14px; line-height: 21px; color: #60656d">
-    If you didn’t request this code, you can ignore this email. Never share your code with anyone.
-</p>
+<p class="secondary" style="margin: 24px 0 0; font-size: 14px; line-height: 21px; color: #60656d">{{ warning }}</p>

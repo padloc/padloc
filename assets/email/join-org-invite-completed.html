@@ -1,7 +1,7 @@
 <h1 style="margin: 0 0 16px; font-size: 28px; line-height: 35px; letter-spacing: -0.6px; color: #292d34">
-    You’ve joined {{ orgName }}
+    {{ heading }}
 </h1>
-<p style="margin: 16px 0 0">Open Padloc to see the vaults shared with you.</p>
+<p style="margin: 16px 0 0">{{ intro }}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top: 24px">
     <tr>
         <td class="action" bgcolor="#126861" style="border-radius: 12px; mso-padding-alt: 13px 22px">
@@ -14,7 +14,7 @@
                     text-decoration: none;
                 "
                 href="{{ openAppUrl }}"
-                >Open Padloc</a
+                >{{ action }}</a
             >
         </td>
     </tr>

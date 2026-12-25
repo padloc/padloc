@@ -1,10 +1,10 @@
-Invite accepted
+{{ heading }}
 
-{{ invitee }} accepted your invite to join {{ orgName }}.
+{{ intro }}
 
-Check their details in Padloc and confirm their membership to give them access to the Space.
+{{ instructions }}
 
-Review Membership
+{{ action }}
 {{ confirmMemberUrl }}
 
 Padloc · https://padloc.app

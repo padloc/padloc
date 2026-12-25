@@ -5,15 +5,15 @@
   ],
   [
     "Something Went Wrong",
-    ""
+    "Bir şeyler ters gitti"
   ],
   [
     "Menu",
-    ""
+    "Menü"
   ],
   [
     "Vaults & Items",
-    "Kasalar & Kayıtlar"
+    "Kasalar ve Kayıtlar"
   ],
   [
     "Spaces",
@@ -29,7 +29,7 @@
   ],
   [
     "Security Report",
-    "Güvenlik Raporları"
+    "Güvenlik Raporu"
   ],
   [
     "Settings",
@@ -41,7 +41,7 @@
   ],
   [
     "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
-    "Görünüşe göre uygulama şu anda {0} sunucularına bağlanamıyor, muhtemelen internet bağlantısı yok. Yine de kasalarınıza erişebilir hatta yeni Kasa Kayıtları oluşturup düzenleyebilirsiniz ancak çevrimiçi olana kadar değişiklikleriniz senkronize olmaz."
+    "Uygulama şu anda {0} sunucularına bağlanamıyor. İnternet bağlantınız olmayabilir. Kasalarınıza erişebilir, kayıt oluşturabilir veya düzenleyebilirsiniz. Değişiklikleriniz tekrar çevrimiçi olduğunuzda eşitlenir."
   ],
   [
     "You're Offline",
@@ -73,11 +73,11 @@
   ],
   [
     "Biometric authentication failed! Canceling Setup. (Reason: {0})",
-    "Biyometrik doğrulama başarısız! Kurulum iptal ediliyor. (Sebep: {0}"
+    "Biyometrik doğrulama başarısız oldu! Kurulum iptal ediliyor. (Neden: {0})"
   ],
   [
     "Setup Failed",
-    "İşlem Başarısız"
+    "Kurulum Başarısız"
   ],
   [
     "Please enter your master password!",
@@ -85,11 +85,11 @@
   ],
   [
     "Enter Master Password",
-    "Ana Parola Gir"
+    "Ana Parolayı Gir"
   ],
   [
     "Enter master password",
-    ""
+    "Ana parolanızı girin"
   ],
   [
     "Wrong password! Please try again!",
@@ -101,7 +101,7 @@
   ],
   [
     "Are you sure you want to delete this attachment?",
-    "Bu eklentiyi silmek istediğinize emin misiniz?"
+    "Bu eki silmek istediğinizden emin misiniz?"
   ],
   [
     "Delete",
@@ -109,7 +109,7 @@
   ],
   [
     "Delete Attachment",
-    "Eklentiyi Sil"
+    "Eki Sil"
   ],
   [
     "Download failed!",
@@ -117,7 +117,7 @@
   ],
   [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
-    "Bu dosyayı diskinize kaydetmek istiyor musunuz? UYARI: Bunu yapmak dosyayı harddiskinizde korumasız bırakacak!"
+    "Bu dosyayı diskinize kaydetmek istiyor musunuz? UYARI: Dosya diskinizde korumasız kalır ve başkaları tarafından okunabilir!"
   ],
   [
     "Save",
@@ -133,15 +133,15 @@
   ],
   [
     "Attachment Name",
-    "Eklenti Adı"
+    "Ek Adı"
   ],
   [
     "Enter attachment name",
-    ""
+    "Ek adını girin"
   ],
   [
     "Please enter an attachment name!",
-    "Lütfen bir eklenti adı girin!"
+    "Lütfen ek için bir ad girin!"
   ],
   [
     "Unknown File Type",
@@ -157,7 +157,7 @@
   ],
   [
     "Enter Attachment Name",
-    "Eklenti Adı Gir"
+    "Ek Adını Gir"
   ],
   [
     "Unnamed",
@@ -177,31 +177,31 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Panoya kopyalanamadı. Lütfen tekrar deneyin."
   ],
   [
     "Clipboard Error",
-    ""
+    "Pano Hatası"
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Pano temizlenemedi. Lütfen tekrar deneyin."
   ],
   [
     "More",
-    "Daha"
+    "Daha Fazla"
   ],
   [
     "Please enter at least one email address!",
-    "Lütfen en az bir eposta adresi girin!"
+    "Lütfen en az bir e-posta adresi girin!"
   ],
   [
     "You have entered too many email addresses! Please delete some before submitting!",
-    "Çok fazla eposta adresi girdiniz! Lütfen göndermeden önce bazılarını silin!"
+    "Çok fazla e-posta adresi girdiniz! Lütfen göndermeden önce bazılarını silin!"
   ],
   [
     "Some of the emails you entered appear to be invalid!",
-    "Girdiğiniz epostalardan bazıları geçersiz görünüyor!"
+    "Girdiğiniz e-postalardan bazıları geçersiz görünüyor!"
   ],
   [
     "Something went wrong! Please try again later!",
@@ -213,11 +213,11 @@
   ],
   [
     "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
-    "Lütfen davet edeceğiniz kişiler için en fazla {0} eposta adresi girin, boşluk veya virgül ile ayırın!"
+    "Davet etmek istediğiniz kişilerin e-posta adreslerini boşluk veya virgülle ayırarak girin (en fazla {0} adres)."
   ],
   [
     "Enter Email Address",
-    "Eposta Adresi Gir"
+    "E-posta Adresi Gir"
   ],
   [
     "Submit",
@@ -233,7 +233,7 @@
   ],
   [
     "Item Type",
-    "Öğe türü"
+    "Kayıt Türü"
   ],
   [
     "Create",
@@ -241,7 +241,7 @@
   ],
   [
     "Current Tab",
-    "Mevcut Sekme"
+    "Geçerli Sekme"
   ],
   [
     "Username",
@@ -269,7 +269,7 @@
   ],
   [
     "Share passwords and other items securely with your family, friends, or team.",
-    "Parolaları ve diğer öğeleri ailenizle, arkadaşlarınızla veya ekibinizle güvenle paylaşın."
+    "Parolalarınızı ve diğer kayıtlarınızı ailenizle, arkadaşlarınızla veya ekibinizle güvenle paylaşın."
   ],
   [
     "Space Name",
@@ -309,15 +309,15 @@
   ],
   [
     "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
-    ""
+    "UYARI: CSV biçiminde dışa aktarılan veriler şifrelenmez ve herkes tarafından okunabilir. Bunun yerine verilerinizi güvenli, şifrelenmiş bir dosya olarak dışa aktarmanızı önemle öneririz!"
   ],
   [
     "CSV exports omit passkeys. Choose encrypted export to back them up.",
-    ""
+    "CSV dosyaları geçiş anahtarlarını içermez. Bunları yedeklemek için şifreli dışa aktarmayı seçin."
   ],
   [
     "Export {0} Items",
-    "{0} Ögeyi Dışa Aktar"
+    "{0} Kaydı Dışa Aktar"
   ],
   [
     "Please choose a password to protect this backup with!",
@@ -337,7 +337,7 @@
   ],
   [
     "Password not repeated correctly!",
-    "Parola doğru olarak tekrarlanmadı!"
+    "Parolalar eşleşmiyor!"
   ],
   [
     "Expand",
@@ -357,15 +357,15 @@
   ],
   [
     "Enter text",
-    ""
+    "Metin girin"
   ],
   [
     "Enter Secret",
-    "Gizli Kod Gir"
+    "Gizli Anahtarı Gir"
   ],
   [
     "Scan QR Code",
-    "QR Kod Tara"
+    "QR Kodunu Tara"
   ],
   [
     "Enter Password",
@@ -381,7 +381,7 @@
   ],
   [
     "Remove Field",
-    "Alanı Sil"
+    "Alanı Kaldır"
   ],
   [
     "Generate Password",
@@ -393,7 +393,7 @@
   ],
   [
     "Discard",
-    "At"
+    "Vazgeç"
   ],
   [
     "Password Generator",
@@ -409,7 +409,7 @@
   ],
   [
     "Slash",
-    "Taksim"
+    "Eğik Çizgi"
   ],
   [
     "Space Character",
@@ -417,7 +417,7 @@
   ],
   [
     "passphrase",
-    "sözparola"
+    "parola cümlesi"
   ],
   [
     "random string",
@@ -425,7 +425,7 @@
   ],
   [
     "Word Separator",
-    "Sözcük Ayırtacı"
+    "Sözcük Ayırıcı"
   ],
   [
     "Language",
@@ -441,11 +441,11 @@
   ],
   [
     "Remove {0} from group",
-    ""
+    "{0} adlı üyeyi gruptan çıkar"
   ],
   [
     "Add {0} to group",
-    ""
+    "{0} adlı üyeyi gruba ekle"
   ],
   [
     "Nothing Found",
@@ -453,7 +453,7 @@
   ],
   [
     "Please enter a Group name!",
-    "Lütfen bir Grup adı girin!"
+    "Lütfen bir grup adı girin!"
   ],
   [
     "Group name required!",
@@ -461,7 +461,7 @@
   ],
   [
     "Couldn’t Save Group",
-    ""
+    "Grup Kaydedilemedi"
   ],
   [
     "Are you sure you want to remove this group from this Space?",
@@ -469,11 +469,11 @@
   ],
   [
     "Remove",
-    "Sil"
+    "Kaldır"
   ],
   [
     "Remove Group",
-    "Grubu Sil"
+    "Grubu Kaldır"
   ],
   [
     "No group selected.",
@@ -481,15 +481,15 @@
   ],
   [
     "Rename",
-    ""
+    "Yeniden Adlandır"
   ],
   [
     "Duplicate",
-    "Kopyala"
+    "Çoğalt"
   ],
   [
     "Group access",
-    ""
+    "Grup erişimi"
   ],
   [
     "Restored from {0}",
@@ -501,11 +501,11 @@
   ],
   [
     "You",
-    ""
+    "Siz"
   ],
   [
     "Unknown user",
-    ""
+    "Bilinmeyen kullanıcı"
   ],
   [
     "Name",
@@ -513,7 +513,7 @@
   ],
   [
     "<Unnamed>",
-    ""
+    "<Adsız>"
   ],
   [
     "Tags",
@@ -521,7 +521,7 @@
   ],
   [
     "Restore",
-    ""
+    "Geri Yükle"
   ],
   [
     "no tags",
@@ -537,15 +537,15 @@
   ],
   [
     "restore",
-    ""
+    "geri yükle"
   ],
   [
     "Are you sure you want to restore your item to this version?",
-    ""
+    "Kaydı bu sürüme geri yüklemek istediğinizden emin misiniz?"
   ],
   [
     "Restore Version",
-    ""
+    "Sürümü Geri Yükle"
   ],
   [
     "Generates rotating codes",
@@ -589,7 +589,7 @@
   ],
   [
     "Enter field name",
-    ""
+    "Alan adını girin"
   ],
   [
     "Field Type",
@@ -613,7 +613,7 @@
   ],
   [
     "Import Complete",
-    ""
+    "İçe Aktarma Tamamlandı"
   ],
   [
     "expired",
@@ -629,7 +629,7 @@
   ],
   [
     "Confirmation Code Required",
-    ""
+    "Onay Kodu Gerekli"
   ],
   [
     "Please enter a confirmation code!",
@@ -637,7 +637,7 @@
   ],
   [
     "Invalid Confirmation Code",
-    ""
+    "Geçersiz Onay Kodu"
   ],
   [
     "Wrong confirmation code. Please try again!",
@@ -645,7 +645,7 @@
   ],
   [
     "Couldn’t Accept Invite",
-    ""
+    "Davet Kabul Edilemedi"
   ],
   [
     "Invite Accepted",
@@ -665,15 +665,15 @@
   ],
   [
     "Dismiss",
-    "Reddet"
+    "Kapat"
   ],
   [
     "{0} requested to confirm your membership with",
-    "{0} üyeliğinizi onaylamayı rica etti"
+    "{0} şu Space için üyeliğinizi onaylamanızı istedi:"
   ],
   [
     "{0} invited you to join",
-    "{0} katılmaya davet etti"
+    "{0} sizi şu Space’e davet etti:"
   ],
   [
     "You have already accepted this invite!",
@@ -693,7 +693,7 @@
   ],
   [
     "Enter confirmation code",
-    ""
+    "Onay kodunu girin"
   ],
   [
     "Accept Invite",
@@ -713,11 +713,11 @@
   ],
   [
     "expires {0}",
-    "{0} süresi dolar"
+    "{0} sona eriyor"
   ],
   [
     "Are you sure you want to delete this invite?",
-    "Bu daveti silmek istediğinize emin misiniz?"
+    "Bu daveti silmek istediğinizden emin misiniz?"
   ],
   [
     "Delete Invite",
@@ -725,11 +725,11 @@
   ],
   [
     "Couldn’t Delete Invite",
-    ""
+    "Davet Silinemedi"
   ],
   [
     "Couldn’t Resend Invite",
-    ""
+    "Davet Yeniden Gönderilemedi"
   ],
   [
     "{0} was successfully added to your Space!",
@@ -737,23 +737,23 @@
   ],
   [
     "Couldn’t Confirm Invite",
-    ""
+    "Davet Onaylanamadı"
   ],
   [
     "No invite selected.",
-    "Davet seçilmedi"
+    "Davet seçilmedi."
   ],
   [
     "{0} confirmed their membership in",
-    ""
+    "{0} şu Space için üyeliğini onayladı:"
   ],
   [
     "{0} accepted your invite to join",
-    ""
+    "{0} şu Space’e katılma davetinizi kabul etti:"
   ],
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
-    "Onlara ayrıca göndermeniz gereken şu onay koduna da ihtiyaç duyacaklar:"
+    "Davet edilen kişiye aşağıdaki onay kodunu ayrıca iletin:"
   ],
   [
     "Resend",
@@ -769,11 +769,11 @@
   ],
   [
     "Created",
-    ""
+    "Oluşturuldu"
   ],
   [
     "Edited",
-    ""
+    "Düzenlendi"
   ],
   [
     "Enter Item Name",
@@ -809,11 +809,11 @@
   ],
   [
     "Passkey",
-    ""
+    "Geçiş anahtarı"
   ],
   [
     "Passkeys",
-    ""
+    "Geçiş anahtarları"
   ],
   [
     "Last used",
@@ -825,39 +825,39 @@
   ],
   [
     "Remove passkey",
-    ""
+    "Geçiş anahtarını kaldır"
   ],
   [
     "Attachments",
-    "Eklentiler"
+    "Ekler"
   ],
   [
     "Upload Attachment",
-    "Eklenti Yükle"
+    "Ek Yükle"
   ],
   [
     "Drag files here to upload",
-    ""
+    "Yüklemek için dosyaları buraya sürükleyin"
   ],
   [
     "Expiration",
-    ""
+    "Son Kullanma Tarihi"
   ],
   [
     "Expire",
-    ""
+    "Son güncellemeden"
   ],
   [
     "Days",
-    ""
+    "Gün"
   ],
   [
     "days after being updated.",
-    ""
+    "gün sonra süresi dolar."
   ],
   [
     "Remove Expiration",
-    ""
+    "Son Kullanma Tarihini Kaldır"
   ],
   [
     "Expires",
@@ -865,35 +865,35 @@
   ],
   [
     "Expired",
-    ""
+    "Süresi Doldu"
   ],
   [
     "Add Expiration",
-    ""
+    "Son Kullanma Tarihi Ekle"
   ],
   [
     "History",
-    ""
+    "Geçmiş"
   ],
   [
     "Current Version",
-    ""
+    "Geçerli Sürüm"
   ],
   [
     "Are you sure you want to remove this field?",
-    "Bu alanı silmek istediğinize emin misiniz?"
+    "Bu alanı silmek istediğinizden emin misiniz?"
   ],
   [
     "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
-    ""
+    "Bu geçiş anahtarı Padloc’tan silinsin mi? Anahtarı geçersiz kılmak için {0} sitesindeki hesabınızın güvenlik ayarlarından da kaldırın."
   ],
   [
     "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
-    ""
+    "Bu kayıt ve tüm geçiş anahtarları silinsin mi? Anahtarları geçersiz kılmak için kaydettiğiniz web sitelerinden de kaldırın."
   ],
   [
     "Are you sure you want to delete this item?",
-    "Bu kaydı silmek istediğinize emin misiniz?"
+    "Bu kaydı silmek istediğinizden emin misiniz?"
   ],
   [
     "Delete Vault Item",
@@ -901,11 +901,11 @@
   ],
   [
     "Items with attachments cannot be moved!",
-    "Eklenti içeren kayıtlar taşınamaz!"
+    "Ek içeren kayıtlar taşınamaz!"
   ],
   [
     "Can’t Move Item",
-    ""
+    "Kayıt Taşınamıyor"
   ],
   [
     "The selected file is too large! Only files of up to 5 MB are supported.",
@@ -913,7 +913,7 @@
   ],
   [
     "File Too Large",
-    ""
+    "Dosya Çok Büyük"
   ],
   [
     "File uploaded successfully!",
@@ -921,7 +921,7 @@
   ],
   [
     "Invalid QR Code",
-    ""
+    "Geçersiz QR Kodu"
   ],
   [
     "New Item",
@@ -949,11 +949,11 @@
   ],
   [
     "You don't have any attachments yet.",
-    "Henüz bir eklentiniz yok."
+    "Henüz ekiniz yok."
   ],
   [
     "You don't have any passkeys yet.",
-    ""
+    "Henüz geçiş anahtarınız yok."
   ],
   [
     "You don't have any favorites yet.",
@@ -989,7 +989,7 @@
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
-    "Seçtiğiniz kayıtlardan bazıları yazma erişiminiz olmayan Kasalardan ve silinemiyor. Diğer kayıtları silmeye devam etmek ister misiniz?"
+    "Yazma izniniz olmayan kasalardaki kayıtlar silinemez. Seçtiğiniz diğer kayıtları silmek istiyor musunuz?"
   ],
   [
     "Yes",
@@ -1001,11 +1001,11 @@
   ],
   [
     "Some Items Can’t Be Deleted",
-    ""
+    "Bazı Kayıtlar Silinemiyor"
   ],
   [
     "Are you sure you want to delete these items? This action can not be undone!",
-    "Bu kayıtları silmek istediğinize emin misiniz? Bu işlem geri alınamaz!"
+    "Bu kayıtları silmek istediğinizden emin misiniz? Bu işlem geri alınamaz!"
   ],
   [
     "Delete {0} Items",
@@ -1013,23 +1013,23 @@
   ],
   [
     "Delete Items",
-    ""
+    "Kayıtları Sil"
   ],
   [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
-    "Seçtiğiniz kayıtlardan bazıları eklenti içeriyor ve taşınamıyor. Diğer kayıtları taşımaya devam etmek ister misiniz?"
+    "Seçtiğiniz bazı kayıtlar ek içerdiğinden taşınamaz. Diğer kayıtları taşımak istiyor musunuz?"
   ],
   [
     "Items with Attachments",
-    ""
+    "Ek İçeren Kayıtlar"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
-    "Seçtiğiniz kayıtlardan bazıları yazma erişiminiz olmayan Kasalardan ve taşınamıyor. Diğer kayıtları taşımaya devam etmek ister misiniz?"
+    "Yazma izniniz olmayan kasalardaki kayıtlar taşınamaz. Seçtiğiniz diğer kayıtları taşımak istiyor musunuz?"
   ],
   [
     "Read-Only Items",
-    ""
+    "Salt Okunur Kayıtlar"
   ],
   [
     "Authentication Failed",
@@ -1045,15 +1045,15 @@
   ],
   [
     "Please enter a valid email address!",
-    "Lütfen geçerli bir eposta adresi girin!"
+    "Lütfen geçerli bir e-posta adresi girin!"
   ],
   [
     "Invalid Email Address",
-    ""
+    "Geçersiz E-posta Adresi"
   ],
   [
     "An account with this email address does not exist!",
-    "Bu eposta adresiyle kayıtlı bir hesap yok!"
+    "Bu e-posta adresiyle kayıtlı bir hesap yok!"
   ],
   [
     "Sign Up",
@@ -1061,7 +1061,7 @@
   ],
   [
     "Account Not Found",
-    ""
+    "Hesap Bulunamadı"
   ],
   [
     "Do you want to add this device as a trusted device?",
@@ -1073,7 +1073,7 @@
   ],
   [
     "We failed to verify your email address. Please start over!",
-    "Eposta adresini doğrulayamadık. Lütfen yeniden başlayın!"
+    "E-posta adresini doğrulayamadık. Lütfen yeniden başlayın!"
   ],
   [
     "Wrong master password. Please try again!",
@@ -1089,11 +1089,11 @@
   ],
   [
     "We failed to verify your session. Please start over!",
-    ""
+    "Oturumunuzu doğrulayamadık. Lütfen baştan başlayın!"
   ],
   [
     "Login Failed",
-    ""
+    "Giriş Başarısız"
   ],
   [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
@@ -1105,7 +1105,7 @@
   ],
   [
     "Generate Another",
-    "Başka Oluştur"
+    "Başka Bir Parola Oluştur"
   ],
   [
     "Choose My Own",
@@ -1121,7 +1121,7 @@
   ],
   [
     "Master password",
-    ""
+    "Ana parola"
   ],
   [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
@@ -1149,11 +1149,11 @@
   ],
   [
     "Sign-Up Failed",
-    ""
+    "Kayıt Başarısız"
   ],
   [
     "An account with this email address already exists!",
-    "Bu eposta adresiyle kayıtlı bir hesap zaten var! "
+    "Bu e-posta adresiyle kayıtlı bir hesap zaten var!"
   ],
   [
     "Login",
@@ -1161,7 +1161,7 @@
   ],
   [
     "Change Email",
-    "Eposta Değiştir"
+    "E-posta Adresini Değiştir"
   ],
   [
     "Account Exists",
@@ -1205,11 +1205,11 @@
   ],
   [
     "Migration Failed",
-    ""
+    "Aktarım Başarısız"
   ],
   [
     "Admin Portal",
-    ""
+    "Yönetici Portalı"
   ],
   [
     "has invited you to join their Space",
@@ -1217,15 +1217,15 @@
   ],
   [
     "Enter email address",
-    ""
+    "E-posta adresinizi girin"
   ],
   [
     "Email Address",
-    "Eposta Adresi"
+    "E-posta Adresi"
   ],
   [
     "Welcome! Please enter your email address to continue.",
-    "Hoşgeldiniz! Lütfen devam etmek için eposta adresinizi girin."
+    "Hoş geldiniz! Devam etmek için e-posta adresinizi girin."
   ],
   [
     "Continue",
@@ -1233,11 +1233,11 @@
   ],
   [
     "Display name",
-    ""
+    "Görünen ad"
   ],
   [
     "Enter display name",
-    ""
+    "Görünen adı girin"
   ],
   [
     "Create Account",
@@ -1249,19 +1249,19 @@
   ],
   [
     "Say hello to your",
-    "İşte burada sizin"
+    "İşte"
   ],
   [
     "[Tap To Reveal]",
-    "[Göstermek için Tıklayın]"
+    "[Göstermek için dokunun]"
   ],
   [
     "[Hover To Reveal]",
-    "[Göstermek için Üzerine Gelin]"
+    "[Göstermek için imleci üzerine getirin]"
   ],
   [
     "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
-    "Bu rastgele sözparola sadece sizin için oluşturuldu ve hem güvenli hem kolay hatırlanır olması için tasarlandı."
+    "Bu rastgele parola cümlesi, hem güvenli hem de hatırlaması kolay olacak şekilde size özel oluşturuldu."
   ],
   [
     "Don't like it?",
@@ -1269,7 +1269,7 @@
   ],
   [
     "Try Another One",
-    "Başka Deneyin"
+    "Başka Bir Tane Dene"
   ],
   [
     "Choose Your Own",
@@ -1297,7 +1297,7 @@
   ],
   [
     "Your account was created successfully. Enjoy using {0}!",
-    "Hesabınız başarıyla oluşturuldu. Kullanmanın tadını çıkarın {0}!"
+    "Hesabınız başarıyla oluşturuldu. {0} ile keyifli kullanımlar!"
   ],
   [
     "Get Started",
@@ -1313,7 +1313,7 @@
   ],
   [
     "Member",
-    ""
+    "Üye"
   ],
   [
     "Provisioned",
@@ -1325,19 +1325,19 @@
   ],
   [
     "No access",
-    ""
+    "Erişim yok"
   ],
   [
     "Group",
-    ""
+    "Grup"
   ],
   [
     "Read",
-    ""
+    "Okuma"
   ],
   [
     "Write",
-    ""
+    "Yazma"
   ],
   [
     "This Space does not have any groups yet.",
@@ -1345,15 +1345,15 @@
   ],
   [
     "Add to group",
-    ""
+    "Gruba ekle"
   ],
   [
     "Remove from {0}",
-    ""
+    "{0} grubundan çıkar"
   ],
   [
     "Add to {0}",
-    ""
+    "{0} grubuna ekle"
   ],
   [
     "Something went wrong while processing your request. Please try again later!",
@@ -1361,7 +1361,7 @@
   ],
   [
     "Couldn’t Save Member",
-    ""
+    "Üye Kaydedilemedi"
   ],
   [
     "Are you sure you want to remove this member from this Space?",
@@ -1369,15 +1369,15 @@
   ],
   [
     "Remove Member",
-    "Üyeyi Sil"
+    "Üyeyi Kaldır"
   ],
   [
     "Couldn’t Remove Member",
-    ""
+    "Üye Kaldırılamadı"
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
-    "Bu üyeyi yönetici yapmak istediğinize emin misiniz? Yöneticiler kasaları, grupları ve izinleri yönetebilir."
+    "Bu üyeyi yönetici yapmak istediğinizden emin misiniz? Yöneticiler kasaları, grupları ve izinleri yönetebilir."
   ],
   [
     "Make Admin",
@@ -1385,7 +1385,7 @@
   ],
   [
     "Couldn’t Make Admin",
-    ""
+    "Yönetici Yapılamadı"
   ],
   [
     "Are you sure you want to transfer this Space's ownership to {0}?",
@@ -1397,7 +1397,7 @@
   ],
   [
     "Transfer Ownership",
-    ""
+    "Sahipliği Devret"
   ],
   [
     "Ownership of the Space was transferred successfully!",
@@ -1405,31 +1405,31 @@
   ],
   [
     "Ownership Transferred",
-    ""
+    "Sahiplik Devredildi"
   ],
   [
     "Ownership Transfer Failed",
-    ""
+    "Sahiplik Devredilemedi"
   ],
   [
     "Are you sure you want to remove this member as admin?",
-    "Bu üyenin yöneticiliğini silmek istediğinize emin misiniz?"
+    "Bu üyenin yönetici rolünü kaldırmak istediğinizden emin misiniz?"
   ],
   [
     "Remove Admin",
-    "Yöneticiyi Sil"
+    "Yönetici Yetkilerini Kaldır"
   ],
   [
     "Remove Admin Role",
-    ""
+    "Yönetici Rolünü Kaldır"
   ],
   [
     "Couldn’t Remove Admin Role",
-    ""
+    "Yönetici Rolü Kaldırılamadı"
   ],
   [
     "Are you sure you want to suspend this member?",
-    "Bu üyeyi askıya almak istediğinize emin misiniz?"
+    "Bu üyeyi askıya almak istediğinizden emin misiniz?"
   ],
   [
     "Suspend Member",
@@ -1437,7 +1437,7 @@
   ],
   [
     "Couldn’t Suspend Member",
-    ""
+    "Üye Askıya Alınamadı"
   ],
   [
     "No member selected.",
@@ -1449,11 +1449,11 @@
   ],
   [
     "Unsuspend",
-    "Geri Al"
+    "Askıdan Al"
   ],
   [
     "Member access",
-    ""
+    "Üye erişimi"
   ],
   [
     "Close",
@@ -1461,19 +1461,19 @@
   ],
   [
     "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
-    "Bu kasayı senkronize etmek için daha yeni bir {0} versiyonu gerekli. Lütfen şimdi en son versiyona güncelleyin!"
+    "Bu kasayı eşitlemek için daha yeni bir {0} sürümü gerekiyor. Lütfen en son sürüme güncelleyin!"
   ],
   [
     "This vault could not be synchronized because you no longer have access to it.",
-    "Bu kasa senkronize edilemedi çünkü artık ona erişiminiz yok."
+    "Bu kasaya artık erişiminiz olmadığı için kasa eşitlenemedi."
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
-    "Bu kasa senkronize edilemedi çünkü şu anda verilerine erişiminiz yok."
+    "Bu kasanın verilerine şu anda erişemediğiniz için kasa eşitlenemedi."
   ],
   [
     "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
-    "Bu kasayı senkronize ederken bilinmeyen bir hata oluştu. Eğer bu sorun devam ederse lütfen müşteri desteğine başvurun."
+    "Bu kasa eşitlenirken bilinmeyen bir hata oluştu. Sorun devam ederse lütfen müşteri desteğine başvurun."
   ],
   [
     "My Vault",
@@ -1481,11 +1481,11 @@
   ],
   [
     "No vaults shared with you yet.",
-    ""
+    "Henüz sizinle paylaşılan bir kasa yok."
   ],
   [
     "Manage",
-    ""
+    "Yönet"
   ],
   [
     "New Space",
@@ -1493,7 +1493,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "Etiketleri Yönet"
   ],
   [
     "Support",
@@ -1509,7 +1509,7 @@
   ],
   [
     "Last Sync:",
-    "Son Senk:"
+    "Son Eşitleme:"
   ],
   [
     "{0} Items",
@@ -1517,11 +1517,11 @@
   ],
   [
     "Move {0} To",
-    "{0} Şuraya Taşı"
+    "{0} için hedef seçin"
   ],
   [
     "No target vaults available!",
-    "Hedefte bir kasa yok!"
+    "Kullanılabilir hedef kasa yok!"
   ],
   [
     "Vault",
@@ -1537,7 +1537,7 @@
   ],
   [
     "Couldn’t Move Items",
-    ""
+    "Kayıtlar Taşınamadı"
   ],
   [
     "Members",
@@ -1553,7 +1553,7 @@
   ],
   [
     "via",
-    ""
+    "aracılığıyla"
   ],
   [
     "This Space does not have any vaults yet.",
@@ -1561,15 +1561,15 @@
   ],
   [
     "Access to {0}",
-    ""
+    "{0} erişimi"
   ],
   [
     "Add members",
-    ""
+    "Üye ekle"
   ],
   [
     "Search members",
-    ""
+    "Üye ara"
   ],
   [
     "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
@@ -1597,7 +1597,7 @@
   ],
   [
     "Enter company name",
-    ""
+    "Şirket adını girin"
   ],
   [
     "Please enter a name!",
@@ -1625,7 +1625,7 @@
   ],
   [
     "Key Rotation Failed",
-    ""
+    "Anahtarlar Yenilenemedi"
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
@@ -1633,15 +1633,15 @@
   ],
   [
     "Enable Directory Sync",
-    "Dizin Senk Etkinleştir"
+    "Dizin Eşitlemeyi Etkinleştir"
   ],
   [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Dizin Senkronizasyonunu devre dışı bırakmak istiyor musunuz? Üyeleriniz artık otomatik olarak senkronize edilmeyecek ve sağlanmayacak."
+    "Dizin eşitlemeyi devre dışı bırakmak istiyor musunuz? Üyeleriniz artık otomatik olarak eşitlenmeyecek ve sağlanmayacak."
   ],
   [
     "Disable Directory Sync",
-    ""
+    "Dizin Eşitlemeyi Devre Dışı Bırak"
   ],
   [
     "Security",
@@ -1649,7 +1649,7 @@
   ],
   [
     "Rotate Cryptographic Keys",
-    "Kriptografik Anahtarları Döndür"
+    "Şifreleme Anahtarlarını Yenile"
   ],
   [
     "Billing",
@@ -1657,7 +1657,7 @@
   ],
   [
     "Manage Billing",
-    ""
+    "Faturalandırmayı Yönet"
   ],
   [
     "Change Space Name",
@@ -1665,23 +1665,23 @@
   ],
   [
     "Directory Sync",
-    "Dizin Senkronizasyonu"
+    "Dizin Eşitleme"
   ],
   [
     "SCIM Tenant Url",
-    "SCIM Tenant URL"
+    "SCIM Kiracı URL’si"
   ],
   [
     "Tenant URL",
-    "Tenant URL"
+    "Kiracı URL’si"
   ],
   [
     "SCIM Secret Token",
-    "SCIM Gizli Simgesi"
+    "Gizli SCIM Belirteci"
   ],
   [
     "Secret Token",
-    "Gizli Simge"
+    "Gizli Belirteç"
   ],
   [
     "Successfully created {0} invites!",
@@ -1689,11 +1689,11 @@
   ],
   [
     "Invites Created",
-    ""
+    "Davetler Oluşturuldu"
   ],
   [
     "Invites awaiting your confirmation",
-    ""
+    "Onayınızı bekleyen davetler"
   ],
   [
     "Create Group",
@@ -1709,11 +1709,11 @@
   ],
   [
     "Review Billing",
-    ""
+    "Faturalandırmayı İncele"
   ],
   [
     "Frozen",
-    ""
+    "Donduruldu"
   ],
   [
     "Space",
@@ -1725,23 +1725,23 @@
   ],
   [
     "Failed to scan QR code. Error: ",
-    "QR kod tarama başarısız. Hata: "
+    "QR kodu taranamadı. Hata: "
   ],
   [
     "QR Scan Failed",
-    ""
+    "QR Kodu Taranamadı"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "QR tarayıcısı durdurulamadı. Lütfen uygulamayı kapatıp yeniden açın."
   ],
   [
     "Couldn’t Stop Scanner",
-    ""
+    "Tarayıcı Durdurulamadı"
   ],
   [
     "Public Key Fingerprint",
-    "Genel Anahtar Parmak İzi"
+    "Açık Anahtar Parmak İzi"
   ],
   [
     "Back To Login",
@@ -1749,7 +1749,7 @@
   ],
   [
     "Please enter your email address and new master password.",
-    "Lütfen eposta adresinizi ve yeni ana parolanızı girin."
+    "Lütfen e-posta adresinizi ve yeni ana parolanızı girin."
   ],
   [
     "New Master Password",
@@ -1757,7 +1757,7 @@
   ],
   [
     "Enter new master password",
-    ""
+    "Yeni ana parolanızı girin"
   ],
   [
     "WARNING: Weak Password!",
@@ -1785,19 +1785,19 @@
   ],
   [
     "Master Password Required",
-    ""
+    "Ana Parola Gerekli"
   ],
   [
     "Passwords Don’t Match",
-    ""
+    "Parolalar Eşleşmiyor"
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "Kişisel kasanızdaki tüm veriler **SİLİNECEK** ve kurtarılamayacak!"
   ],
   [
     "Delete data and recover account",
-    ""
+    "Verileri sil ve hesabı kurtar"
   ],
   [
     "Account recovery successful!",
@@ -1809,11 +1809,11 @@
   ],
   [
     "All",
-    ""
+    "Tümü"
   ],
   [
     "Info",
-    ""
+    "Bilgi"
   ],
   [
     "All Security Reports have been disabled.",
@@ -1833,7 +1833,7 @@
   ],
   [
     "Italic",
-    "Eğik"
+    "İtalik"
   ],
   [
     "Strikethrough",
@@ -1857,11 +1857,11 @@
   ],
   [
     "Insert Horizontal Line",
-    "Yatay Çizgi Yerleştir"
+    "Yatay Çizgi Ekle"
   ],
   [
     "Enter note",
-    ""
+    "Not girin"
   ],
   [
     "Drag to reorder or use the up and down arrow keys",
@@ -1869,7 +1869,7 @@
   ],
   [
     "Clear search",
-    ""
+    "Aramayı temizle"
   ],
   [
     "Read-only",
@@ -1877,7 +1877,7 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "E-posta adresinizi {0} olarak değiştirmek istediğinizden emin misiniz? Devam etmek için lütfen ana parolanızı girin."
   ],
   [
     "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
@@ -1885,19 +1885,19 @@
   ],
   [
     "Change Email Address",
-    ""
+    "E-posta Adresini Değiştir"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "E-posta adresiniz başarıyla değiştirildi!"
   ],
   [
     "Couldn’t Change Email",
-    ""
+    "E-posta Adresi Değiştirilemedi"
   ],
   [
     "Couldn’t Save Display Name",
-    ""
+    "Görünen Ad Kaydedilemedi"
   ],
   [
     "Do you really want to log out?",
@@ -1917,7 +1917,7 @@
   ],
   [
     "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
-    "Bu hesabı silmek istediğinize emin misiniz? İlgili tüm kasalar ve içerdiği tüm veriler kaybolacak ve aktif bir abonelik varsa hemen iptal edilecek. Bu işlem geri alınamaz!"
+    "Bu hesabı silmek istediğinizden emin misiniz? İlgili tüm kasalar ve içerdiği tüm veriler kaybolacak ve aktif bir abonelik varsa hemen iptal edilecek. Bu işlem geri alınamaz!"
   ],
   [
     "The following Spaces are owned by you and will be deleted along with your account:",
@@ -1933,7 +1933,7 @@
   ],
   [
     "Email",
-    "Eposta"
+    "E-posta"
   ],
   [
     "Display Name",
@@ -1941,7 +1941,7 @@
   ],
   [
     "Account Actions",
-    ""
+    "Hesap İşlemleri"
   ],
   [
     "Display",
@@ -1965,27 +1965,27 @@
   ],
   [
     "List View",
-    ""
+    "Liste Görünümü"
   ],
   [
     "Show fields below each item name. Turn this off for a more compact list.",
-    ""
+    "Her kaydın adının altında alanları gösterir. Daha kompakt bir liste için bu seçeneği kapatın."
   ],
   [
     "Show Fields",
-    ""
+    "Alanları Göster"
   ],
   [
     "Reveal a masked field when you hover over it in the vault item list.",
-    ""
+    "Kasa kayıtları listesinde gizlenmiş bir alanın üzerine geldiğinizde içeriğini gösterir."
   ],
   [
     "Reveal Masked Fields on Hover",
-    ""
+    "Üzerine Gelince Gizli Alanları Göster"
   ],
   [
     "Automatically load website icons for items with a URL.",
-    ""
+    "URL içeren kayıtlar için web sitesi simgelerini otomatik olarak yükler."
   ],
   [
     "Enable Favicons",
@@ -1993,11 +1993,11 @@
   ],
   [
     "Detail View",
-    ""
+    "Ayrıntı Görünümü"
   ],
   [
     "Reveal masked values such as passwords and credit card numbers when you hover over them.",
-    ""
+    "Parolalar ve kredi kartı numaraları gibi gizlenmiş değerlerin üzerine geldiğinizde bunları gösterir."
   ],
   [
     "Extension",
@@ -2029,7 +2029,7 @@
   ],
   [
     "Enter current password",
-    ""
+    "Mevcut parolanızı girin"
   ],
   [
     "Now choose a new master password!",
@@ -2041,7 +2041,7 @@
   ],
   [
     "Enter new password",
-    ""
+    "Yeni parolanızı girin"
   ],
   [
     "Please enter a password!",
@@ -2057,7 +2057,7 @@
   ],
   [
     "Repeat new password",
-    ""
+    "Yeni parolanızı tekrar girin"
   ],
   [
     "Master password changed successfully.",
@@ -2065,11 +2065,11 @@
   ],
   [
     "Master Password Changed",
-    ""
+    "Ana Parola Değiştirildi"
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
-    "Bu cihaz için biyometrik kilit açmayı devre dışı bırakmak istediğinize emin misiniz?"
+    "Bu cihaz için biyometrik kilit açmayı devre dışı bırakmak istediğinizden emin misiniz?"
   ],
   [
     "Disable",
@@ -2085,11 +2085,11 @@
   ],
   [
     "Failed to add authenticator",
-    "Doğrulayıcı eklemek başarısız"
+    "Doğrulayıcı eklenemedi"
   ],
   [
     "Are you sure you want to delete this authenticator?",
-    "Bu doğrulayıcıyı silmek istediğinize emin misiniz?"
+    "Bu doğrulayıcıyı silmek istediğinizden emin misiniz?"
   ],
   [
     "Delete Authenticator",
@@ -2097,7 +2097,7 @@
   ],
   [
     "Are you sure you want to revoke this session?",
-    "Bu oturumu iptal etmek istediğinize emin misiniz?"
+    "Bu oturumu sonlandırmak istediğinizden emin misiniz?"
   ],
   [
     "Revoke",
@@ -2105,11 +2105,11 @@
   ],
   [
     "Revoke Session",
-    "Oturumu İptal Et"
+    "Oturumu Sonlandır"
   ],
   [
     "Are you sure you want to remove this device from your trusted devices?",
-    "Bu cihazı güvenilen cihazlardan kaldırmak istediğinize emin misiniz?"
+    "Bu cihazı güvenilen cihazlardan kaldırmak istediğinizden emin misiniz?"
   ],
   [
     "Remove Trusted Device",
@@ -2133,7 +2133,7 @@
   ],
   [
     "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
-    "\"{0}\" cihazı için biyometrik kilit açmayı iptal etmek istediğinize emin misiniz?"
+    "\"{0}\" cihazı için biyometrik kilit açmayı iptal etmek istediğinizden emin misiniz?"
   ],
   [
     "Revoke Biometric Unlock",
@@ -2161,7 +2161,7 @@
   ],
   [
     "Add MFA Method",
-    "ÇFD Metodu Ekle"
+    "MFA Yöntemi Ekle"
   ],
   [
     "Unknown Device",
@@ -2173,7 +2173,7 @@
   ],
   [
     "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
-    ""
+    "Aktif oturumlar, hesabınıza hangi cihazlardan veya tarayıcılardan giriş yapıldığını gösterir. Padloc uygulamasını kapatmak veya kaldırmak ya da web uygulamasının açık olduğu sekmeyi kapatmak oturumu otomatik olarak sonlandırmaz. Bu yüzden bir süredir Padloc’u kullanmadığınız cihazlarda da aktif oturumlar görebilirsiniz. Bir oturumun hangi cihaza ait olduğundan emin değilseniz oturumu sonlandırın."
   ],
   [
     "Unknown",
@@ -2197,27 +2197,27 @@
   ],
   [
     "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
-    ""
+    "Güvenilen cihazlarda çok faktörlü doğrulama gerekmez. Bu cihazlardan giriş yapmak için e-posta adresiniz ve ana parolanız yeterlidir. Kaybettiğiniz veya tanımadığınız cihazları bu listeden kaldırın."
   ],
   [
     "Current Device",
-    "Mevcut Cihazlar"
+    "Mevcut Cihaz"
   ],
   [
     "You don't have any trusted devices yet.",
-    ""
+    "Henüz güvenilen cihazınız yok."
   ],
   [
     "Biometric unlock not supported on this device.",
-    ""
+    "Bu cihaz biyometrik kilit açmayı desteklemiyor."
   ],
   [
     "Enable Biometric Unlock",
-    ""
+    "Biyometrik Kilit Açmayı Etkinleştir"
   ],
   [
     "Manage other devices",
-    ""
+    "Diğer cihazları yönet"
   ],
   [
     "Weak Passwords",
@@ -2225,31 +2225,31 @@
   ],
   [
     "Reused Passwords",
-    "Yinelenen Parolalar"
+    "Tekrar Kullanılan Parolalar"
   ],
   [
     "Compromised Passwords",
-    "Tehlikeli Parolalar"
+    "Sızdırılmış Parolalar"
   ],
   [
     "Expiring or Expired Items",
-    ""
+    "Süresi Dolmak Üzere Olan veya Dolmuş Kayıtlar"
   ],
   [
     "Email Notifications",
-    ""
+    "E-posta Bildirimleri"
   ],
   [
     "Failed Login Attempts",
-    ""
+    "Başarısız Giriş Denemeleri"
   ],
   [
     "New Logins (on new or untrusted devices)",
-    ""
+    "Yeni Girişler (yeni veya güvenilmeyen cihazlarda)"
   ],
   [
     "Auto Lock",
-    "Oto Kilit"
+    "Otomatik Kilit"
   ],
   [
     "Lock Automatically",
@@ -2265,27 +2265,27 @@
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "Lütfen yeni etiket adını girin."
   ],
   [
     "Rename Tag",
-    ""
+    "Etiketi Yeniden Adlandır"
   ],
   [
     "Enter tag name",
-    ""
+    "Etiket adını girin"
   ],
   [
     "Create Tag",
-    ""
+    "Etiket Oluştur"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "Bu etiketi silmek istediğinizden emin misiniz? Etiket tüm kasa kayıtlarından kaldırılacak."
   ],
   [
     "Delete Tag",
-    ""
+    "Etiketi Sil"
   ],
   [
     "You don't have any tags yet.",
@@ -2293,23 +2293,23 @@
   ],
   [
     "Unlist",
-    ""
+    "Listeden Gizle"
   ],
   [
     "Unlisted",
-    ""
+    "Gizlenenler"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "Gizlenen etiketler kasa kayıtlarında görünmeye devam eder ancak ana menüde ve önerilerde gösterilmez."
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "Gizlenen etiketiniz yok."
   ],
   [
     "Remove From Unlisted",
-    ""
+    "Yeniden Listele"
   ],
   [
     "Tools",
@@ -2329,11 +2329,11 @@
   ],
   [
     "Add Tag",
-    ""
+    "Etiket Ekle"
   ],
   [
     "Add Tag...",
-    ""
+    "Etiket Ekle…"
   ],
   [
     "Type tag name...",
@@ -2345,15 +2345,15 @@
   ],
   [
     "Welcome back,",
-    ""
+    "Tekrar hoş geldiniz,"
   ],
   [
     "Please enter your master password to unlock the app.",
-    ""
+    "Uygulamanın kilidini açmak için ana parolanızı girin."
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
-    "Tekrar Hoşgeldiniz! Lütfen uygulamanın kilidini açmak için ana parolanızı girin."
+    "Tekrar hoş geldiniz! Uygulamanın kilidini açmak için ana parolanızı girin."
   ],
   [
     "Logged In As",
@@ -2361,7 +2361,7 @@
   ],
   [
     "Enter master password.",
-    ""
+    "Ana parolanızı girin."
   ],
   [
     "Unlock",
@@ -2369,7 +2369,7 @@
   ],
   [
     "Failed to unlock too many times. You will have to login again.",
-    ""
+    "Çok fazla kilit açma girişimi başarısız oldu. Tekrar giriş yapmanız gerekiyor."
   ],
   [
     "Failed To Unlock",
@@ -2381,7 +2381,7 @@
   ],
   [
     "Are you sure you want to log out of this account?",
-    "Bu hesaptan çıkış yapmak istediğinize emin misiniz?"
+    "Bu hesaptan çıkış yapmak istediğinizden emin misiniz?"
   ],
   [
     "Biometric unlock expired. Complete setup to reeneable.",
@@ -2417,11 +2417,11 @@
   ],
   [
     "Items",
-    ""
+    "Kayıtlar"
   ],
   [
     "Access for {0}",
-    ""
+    "{0} için erişim"
   ],
   [
     "New Vault",
@@ -2429,7 +2429,7 @@
   ],
   [
     "Please enter a Vault name!",
-    "Lütfen bir Kasa adı girin!"
+    "Lütfen bir kasa adı girin!"
   ],
   [
     "Vault name required!",
@@ -2437,11 +2437,11 @@
   ],
   [
     "Please enter a different Vault name!",
-    "Lütfen başka bir Kasa adı girin!"
+    "Lütfen farklı bir kasa adı girin!"
   ],
   [
     "Reserved Name!",
-    "Rezerve Ad!"
+    "Ayrılmış Ad!"
   ],
   [
     "Please assign at least one member or group to this vault!",
@@ -2449,15 +2449,15 @@
   ],
   [
     "Vault Access Required",
-    ""
+    "Kasa Erişimi Gerekli"
   ],
   [
     "Couldn’t Save Vault",
-    ""
+    "Kasa Kaydedilemedi"
   ],
   [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
-    "Bu kasayı silmek istediğinize emin misiniz? Sakladığı tüm veriler kaybolacak! Bu işlem geri alınamaz."
+    "Bu kasayı silmek istediğinizden emin misiniz? Sakladığı tüm veriler kaybolacak! Bu işlem geri alınamaz."
   ],
   [
     "Delete Vault",
@@ -2473,7 +2473,7 @@
   ],
   [
     "Vault access",
-    ""
+    "Kasa erişimi"
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
@@ -2485,15 +2485,15 @@
   ],
   [
     "You don't have any items with reused passwords!",
-    "Yinelenen parola içeren hiçbir kaydınız yok!"
+    "Tekrar kullanılan parola içeren kaydınız yok!"
   ],
   [
     "You don't have any items with compromised passwords!",
-    "Tehlikeli parola içeren hiçbir kaydınız yok!"
+    "Sızdırılmış parola içeren kaydınız yok!"
   ],
   [
     "You don't have any expired items!",
-    ""
+    "Süresi dolmuş kaydınız yok!"
   ],
   [
     "You don't have any insecure items!",
@@ -2501,7 +2501,7 @@
   ],
   [
     "Expired Items",
-    ""
+    "Süresi Dolmuş Kayıtlar"
   ],
   [
     "Insecure",
@@ -2509,7 +2509,7 @@
   ],
   [
     "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
-    "Parolalar çok kısa olduğunda, çeşitli karakterler içermediğinde ve sık kullanılan ifadeleri içerdiğinde zayıf kabul edilir. Bu parolalar genellikle otomatik tahmin girişimlerine karşı yeterli koruma sağlamaz ve güçlü, rastgele oluşturulmuş parolalar ile değiştirilmelidir."
+    "Çok kısa olan, yeterince çeşitli karakter içermeyen veya sık kullanılan sözcük ya da ifadelerden oluşan parolalar zayıf kabul edilir. Bu parolalar genellikle otomatik tahmin girişimlerine karşı yeterli koruma sağlamaz. Bunları güçlü, rastgele oluşturulmuş parolalarla değiştirin."
   ],
   [
     "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
@@ -2517,15 +2517,15 @@
   ],
   [
     "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
-    "Tehlikeli parolalar, bilinen veri ihlallerinden oluşan bir veritabanıyla karşılaştırılarak geçmişte sızdırıldığı belirlenen parolalardır. Bu parolalar artık güvenli kabul edilmez ve hemen değiştirilmelidir."
+    "Sızdırılmış parolalar, bilinen veri ihlallerinin yer aldığı bir veritabanıyla karşılaştırılarak daha önce açığa çıktığı belirlenen parolalardır. Bu parolalar artık güvenli değildir ve hemen değiştirilmelidir."
   ],
   [
     "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
-    ""
+    "Belirlenen gün sayısı içinde güncellenmeyen kayıtların süresi dolmuş sayılır. Bu kayıtlardaki bilgileri en kısa sürede yenileyin."
   ],
   [
     "One-Time Password",
-    "Tek Seferlik Parola"
+    "Tek Kullanımlık Parola"
   ],
   [
     "Card Number",
@@ -2549,19 +2549,19 @@
   ],
   [
     "Other Username",
-    ""
+    "Diğer Kullanıcı Adı"
   ],
   [
     "Cardholder Name",
-    ""
+    "Kart Sahibinin Adı"
   ],
   [
     "Expiry Date",
-    ""
+    "Son Kullanma Tarihi"
   ],
   [
     "Zip Code",
-    ""
+    "Posta Kodu"
   ],
   [
     "Full Name",
@@ -2573,15 +2573,15 @@
   ],
   [
     "Address 1",
-    ""
+    "Adres 1"
   ],
   [
     "Address 2",
-    ""
+    "Adres 2"
   ],
   [
     "City",
-    ""
+    "Şehir"
   ],
   [
     "Country",
@@ -2589,15 +2589,15 @@
   ],
   [
     "State",
-    ""
+    "Eyalet"
   ],
   [
     "{0} on {1}",
-    "{1} için {0}"
+    "{1} üzerinde {0}"
   ],
   [
     "{0} Device",
-    "{0} Cihaz"
+    "{0} Cihazı"
   ],
   [
     "Authentication type not supported!",
@@ -2613,7 +2613,7 @@
   ],
   [
     "Feature Unavailable",
-    ""
+    "Özellik Kullanılamıyor"
   ],
   [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
@@ -2653,11 +2653,11 @@
   ],
   [
     "Session Expired",
-    ""
+    "Oturumun Süresi Doldu"
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
+    "Hesabınızdaki bazı veriler bu uygulamanın daha yeni bir sürümüyle kaydedildiği için çözümlenemiyor. Lütfen en son sürümü yükleyin!"
   ],
   [
     "Update Required",
@@ -2665,7 +2665,7 @@
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
-    "Bu sayfadan ayrılmak istediğinize emin misiniz? Yapılan değişiklikler kaybolacak."
+    "Bu sayfadan ayrılmak istediğinizden emin misiniz? Yapılan değişiklikler kaybolacak."
   ],
   [
     "A new update is ready to install! Do you want to install it now?",
@@ -2673,7 +2673,7 @@
   ],
   [
     "Install & Reload",
-    "Yükle & Yeniden Başlat"
+    "Yükle ve Yeniden Yükle"
   ],
   [
     "Later",
@@ -2685,179 +2685,179 @@
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    ""
+    "Padloc isteği tamamlayamadı. Kasanın eşitlenebildiğini kontrol edin veya başka bir sağlayıcı seçin."
   ],
   [
     "Create New Item",
-    ""
+    "Yeni Kayıt Oluştur"
   ],
   [
     "Saved passkey to {0}.",
-    ""
+    "Geçiş anahtarı şuraya kaydedildi: {0}."
   ],
   [
     "Passkey Saved",
-    ""
+    "Geçiş Anahtarı Kaydedildi"
   ],
   [
     "Open Item",
-    ""
+    "Kaydı Aç"
   ],
   [
     "Save Passkey",
-    ""
+    "Geçiş Anahtarını Kaydet"
   ],
   [
     "Sign In",
-    ""
+    "Giriş Yap"
   ],
   [
     "Save passkey in Padloc?",
-    ""
+    "Geçiş anahtarı Padloc’a kaydedilsin mi?"
   ],
   [
     "Use passkey to sign in?",
-    ""
+    "Giriş yapmak için geçiş anahtarı kullanılsın mı?"
   ],
   [
     "No matching passkeys in Padloc.",
-    ""
+    "Padloc’ta eşleşen geçiş anahtarı yok."
   ],
   [
     "Save to",
-    ""
+    "Kayıt yeri"
   ],
   [
     "Anyone with access to this vault can sign in with this passkey.",
-    ""
+    "Bu kasaya erişimi olan herkes bu geçiş anahtarıyla giriş yapabilir."
   ],
   [
     "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    ""
+    "Özel bir adla yeni bir kayıt kaydetmek için Padloc uzantısını yeniden yükleyip bu sayfayı yenileyin."
   ],
   [
     "Working…",
-    ""
+    "İşleniyor…"
   ],
   [
     "Use Another Provider",
-    ""
+    "Başka Sağlayıcı Kullan"
   ],
   [
     "owner",
-    ""
+    "sahip"
   ],
   [
     "Raw Data",
-    ""
+    "Ham Veriler"
   ],
   [
     "Done",
-    ""
+    "Bitti"
   ],
   [
     "Accounts",
-    ""
+    "Hesaplar"
   ],
   [
     "Logs",
-    ""
+    "Günlükler"
   ],
   [
     "lines",
-    ""
+    "satır"
   ],
   [
     "Time",
-    ""
+    "Saat"
   ],
   [
     "Class",
-    ""
+    "Sınıf"
   ],
   [
     "User",
-    ""
+    "Kullanıcı"
   ],
   [
     "Device",
-    ""
+    "Cihaz"
   ],
   [
     "App Version",
-    ""
+    "Uygulama Sürümü"
   ],
   [
     "Location",
-    ""
+    "Konum"
   ],
   [
     "Unknown Location",
-    ""
+    "Bilinmeyen Konum"
   ],
   [
     "Changes",
-    ""
+    "Değişiklikler"
   ],
   [
     "Object",
-    ""
+    "Nesne"
   ],
   [
     "Audit Logs",
-    ""
+    "Denetim Günlükleri"
   ],
   [
     "API Requests",
-    ""
+    "API İstekleri"
   ],
   [
     "Display events between",
-    ""
+    "Etkinlikleri şu tarihler arasında göster:"
   ],
   [
     "and",
-    ""
+    "ve"
   ],
   [
     "Apply",
-    ""
+    "Uygula"
   ],
   [
     "Filter By Email Address...",
-    ""
+    "E-posta adresine göre filtrele…"
   ],
   [
     "Action",
-    ""
+    "İşlem"
   ],
   [
     "Endpoint",
-    ""
+    "Uç Nokta"
   ],
   [
     "Response Time",
-    ""
+    "Yanıt Süresi"
   ],
   [
     "admin",
-    ""
+    "yönetici"
   ],
   [
     "Request",
-    ""
+    "İstek"
   ],
   [
     "Method",
-    ""
+    "Yöntem"
   ],
   [
     "Params",
-    ""
+    "Parametreler"
   ],
   [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
-    ""
+    "Bu kasaya erişim izniniz var. Ancak içeriğini görebilmeniz için önce kasaya erişimi olan başka birinin hesabına giriş yapması gerekir. Tam erişiminiz olduğunda bu uyarı kendiliğinden kaybolur."
   ],
   [
     "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
@@ -2869,15 +2869,15 @@
   ],
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",
-    "Yerel değişiklikler senkronize edilemedi çünkü bu kasaya yazma izniniz yok."
+    "Bu kasaya yazma izniniz olmadığından yerel değişiklikler eşitlenemedi."
   ],
   [
     "Update your Padloc server to sync vaults containing passkeys.",
-    ""
+    "Geçiş anahtarı içeren kasaları eşitlemek için Padloc sunucunuzu güncelleyin."
   ],
   [
     "This group name is not available!",
-    "Bu grup adı mevcut değil!"
+    "Bu grup adı kullanılamıyor!"
   ],
   [
     "Open",
@@ -2909,7 +2909,7 @@
   ],
   [
     "Website / App",
-    "Websitesi / Uygulama"
+    "Web Sitesi / Uygulama"
   ],
   [
     "Computer",
@@ -2937,11 +2937,11 @@
   ],
   [
     "Card PIN",
-    "Kart PIN"
+    "Kart PIN’i"
   ],
   [
     "WIFI Password",
-    "WIFI Parolası"
+    "Wi-Fi Parolası"
   ],
   [
     "Passport",
@@ -2978,5 +2978,165 @@
   [
     "Custom",
     "Özel"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "E-posta doğrulaması (istek kimliği: {0})"
+  ],
+  [
+    "Verify your email",
+    "E-posta adresinizi doğrulayın"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "E-posta adresinizi doğrulamak için bu kodu Padloc’a girin."
+  ],
+  [
+    "Request ID",
+    "İstek kimliği"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Bu kodu siz istemediyseniz bu e-postayı yok sayabilirsiniz. Kodunuzu asla kimseyle paylaşmayın."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Space sahibinin size ayrıca göndereceği onay koduna ihtiyacınız olacak."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} sizi {1} üzerinde “{2}” adlı Space’e davet etti"
+  ],
+  [
+    "You’re invited to a Space",
+    "Bir Space’e davet edildiniz"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} sizi Padloc’ta {1} adlı Space’e davet etti."
+  ],
+  [
+    "View Invite",
+    "Daveti görüntüle"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "{0} üzerinde “{1}” adlı Space’teki üyeliğinizi onaylayın"
+  ],
+  [
+    "Confirm your membership",
+    "Üyeliğinizi onaylayın"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} sizden Padloc’ta {1} adlı Space’teki üyeliğinizi onaylamanızı istedi."
+  ],
+  [
+    "Confirm Membership",
+    "Üyeliği onayla"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} davetinizi kabul etti!"
+  ],
+  [
+    "Invite accepted",
+    "Davet kabul edildi"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0}, {1} adlı Space’e katılma davetinizi kabul etti."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Bu kişinin bilgilerini Padloc’ta kontrol edin ve Space’e erişim vermek için üyeliğini onaylayın."
+  ],
+  [
+    "Review Membership",
+    "Üyeliği incele"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "{1} üzerinde “{0}” adlı Space’e katıldınız!"
+  ],
+  [
+    "You’ve joined {0}",
+    "“{0}” adlı Space’e katıldınız"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Sizinle paylaşılan kasaları görmek için Padloc’u açın."
+  ],
+  [
+    "Open Padloc",
+    "Padloc’u aç"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "IP adresine dayalı konum bilgileri yaklaşıktır ve hatalı olabilir."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Bu işlemi siz yaptıysanız bir şey yapmanız gerekmez."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Padloc’ta Ayarlar → Güvenlik bölümünü açın. Tanımadığınız oturumları sonlandırın ve bilmediğiniz cihazları güvenilen cihazlar listesinden kaldırın."
+  ],
+  [
+    "Manage Logins",
+    "Oturumları yönet"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Başarısız giriş denemesi – {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Başarısız giriş denemeleri"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Birisi Padloc hesabınıza birkaç kez giriş yapmayı denedi ({0}). Bu denemelerin tümü başarısız oldu."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Bu cihaz güvenilen cihazlar listenizdeyse Padloc cihazı listeden otomatik olarak kaldırdı."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Bu denemeler size ait değil mi?"
+  ],
+  [
+    "New Login from {0}",
+    "Yeni giriş – {0}"
+  ],
+  [
+    "New login to your account",
+    "Hesabınıza yeni bir giriş yapıldı"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Birisi Padloc hesabınıza giriş yaptı ({0})."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Bu giriş size ait değil mi?"
+  ],
+  [
+    "Then change your master password.",
+    "Ardından ana parolanızı değiştirin."
+  ],
+  [
+    "{0} in {1}",
+    "{0} – {1}"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} – bilinmeyen konum"
+  ],
+  [
+    "unknown location",
+    "bilinmeyen konum"
   ]
 ]

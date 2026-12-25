@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "OK"
+  ],
+  [
+    "Something Went Wrong",
+    "Ocorreu um erro"
+  ],
+  [
+    "Menu",
+    "Menu"
+  ],
+  [
+    "Vaults & Items",
+    "Cofres e itens"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "Convites"
+  ],
+  [
+    "Create Shared Space",
+    "Criar Space partilhado"
+  ],
+  [
+    "Security Report",
+    "Relatório de segurança"
+  ],
+  [
+    "Settings",
+    "Definições"
+  ],
+  [
+    "o f f l i n e",
+    "o f f l i n e"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "Neste momento, a aplicação não consegue ligar-se aos servidores de {0}, provavelmente por falta de ligação à Internet. Pode continuar a aceder aos cofres e até criar ou editar itens, mas as alterações só serão sincronizadas quando voltar a ter ligação."
+  ],
+  [
+    "You're Offline",
+    "Sem ligação à Internet"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Este dispositivo não suporta o desbloqueio biométrico."
+  ],
+  [
+    "Device Not Supported",
+    "Dispositivo não suportado"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Pretende ativar o desbloqueio biométrico neste dispositivo?"
+  ],
+  [
+    "Setup",
+    "Configurar"
+  ],
+  [
+    "Cancel",
+    "Cancelar"
+  ],
+  [
+    "Biometric Unlock",
+    "Desbloqueio biométrico"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "A autenticação biométrica falhou. A configuração será cancelada. Motivo: {0}"
+  ],
+  [
+    "Setup Failed",
+    "Falha na configuração"
+  ],
+  [
+    "Please enter your master password!",
+    "Introduza a sua palavra-passe principal."
+  ],
+  [
+    "Enter Master Password",
+    "Introduzir palavra-passe principal"
+  ],
+  [
+    "Enter master password",
+    "Introduza a palavra-passe principal"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Palavra-passe incorreta. Tente novamente."
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "O desbloqueio biométrico foi ativado."
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Tem a certeza de que pretende eliminar este anexo?"
+  ],
+  [
+    "Delete",
+    "Eliminar"
+  ],
+  [
+    "Delete Attachment",
+    "Eliminar anexo"
+  ],
+  [
+    "Download failed!",
+    "A transferência falhou."
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Pretende guardar este ficheiro no disco? Atenção! O ficheiro ficará desprotegido no disco e poderá ser lido por outras pessoas."
+  ],
+  [
+    "Save",
+    "Guardar"
+  ],
+  [
+    "Save To Disk",
+    "Guardar no disco"
+  ],
+  [
+    "Edit Name",
+    "Editar nome"
+  ],
+  [
+    "Attachment Name",
+    "Nome do anexo"
+  ],
+  [
+    "Enter attachment name",
+    "Introduza o nome do anexo"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Introduza um nome para o anexo."
+  ],
+  [
+    "Unknown File Type",
+    "Tipo de ficheiro desconhecido"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "A transferir… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Pré-visualização indisponível."
+  ],
+  [
+    "Enter Attachment Name",
+    "Introduzir nome do anexo"
+  ],
+  [
+    "Unnamed",
+    "Sem nome"
+  ],
+  [
+    "View",
+    "Ver"
+  ],
+  [
+    "Download",
+    "Transferir"
+  ],
+  [
+    "Copied To Clipboard",
+    "Copiado para a área de transferência"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Não foi possível copiar para a área de transferência. Tente novamente."
+  ],
+  [
+    "Clipboard Error",
+    "Erro na área de transferência"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Não foi possível limpar a área de transferência. Tente novamente."
+  ],
+  [
+    "More",
+    "Mais"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Introduza pelo menos um endereço de e-mail."
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Introduziu demasiados endereços de e-mail. Remova alguns antes de enviar."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Alguns dos endereços de e-mail introduzidos parecem inválidos."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Ocorreu um erro. Tente novamente mais tarde."
+  ],
+  [
+    "Invite New Members",
+    "Convidar novos membros"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Introduza até {0} endereços de e-mail das pessoas que pretende convidar, separados por espaços ou vírgulas."
+  ],
+  [
+    "Enter Email Address",
+    "Introduzir endereço de e-mail"
+  ],
+  [
+    "Submit",
+    "Enviar"
+  ],
+  [
+    "New Vault Item",
+    "Novo item do cofre"
+  ],
+  [
+    "Select Vault",
+    "Selecionar cofre"
+  ],
+  [
+    "Item Type",
+    "Tipo de item"
+  ],
+  [
+    "Create",
+    "Criar"
+  ],
+  [
+    "Current Tab",
+    "Separador atual"
+  ],
+  [
+    "Username",
+    "Nome de utilizador"
+  ],
+  [
+    "Password",
+    "Palavra-passe"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Introduza um nome para o Space."
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Ocorreu um erro. Tente novamente mais tarde."
+  ],
+  [
+    "Create a Space",
+    "Criar um Space"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Partilhe palavras-passe e outros itens em segurança com a família, os amigos ou a equipa."
+  ],
+  [
+    "Space Name",
+    "Nome do Space"
+  ],
+  [
+    "Enter Space Name",
+    "Introduza o nome do Space"
+  ],
+  [
+    "Create Space",
+    "Criar Space"
+  ],
+  [
+    "All Vaults",
+    "Todos os cofres"
+  ],
+  [
+    "Export Data",
+    "Exportar dados"
+  ],
+  [
+    "Target Vault",
+    "Cofre de destino"
+  ],
+  [
+    "Password-protected",
+    "Protegido por palavra-passe"
+  ],
+  [
+    "Unencrypted",
+    "Sem encriptação"
+  ],
+  [
+    "Format",
+    "Formato"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "Atenção! Ao exportar para CSV, os dados são guardados sem qualquer encriptação e podem ser lidos por qualquer pessoa. Recomendamos vivamente a exportação para um ficheiro seguro e encriptado."
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "A exportação para CSV não inclui chaves de acesso. Escolha a exportação encriptada para criar uma cópia de segurança das mesmas."
+  ],
+  [
+    "Export {0} Items",
+    "Exportar {0} itens"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Escolha uma palavra-passe para proteger esta cópia de segurança."
+  ],
+  [
+    "Choose Password",
+    "Escolher palavra-passe"
+  ],
+  [
+    "Please choose a password!",
+    "Escolha uma palavra-passe."
+  ],
+  [
+    "Please repeat the password!",
+    "Repita a palavra-passe."
+  ],
+  [
+    "Password not repeated correctly!",
+    "As palavras-passe não coincidem."
+  ],
+  [
+    "Expand",
+    "Expandir"
+  ],
+  [
+    "Copy",
+    "Copiar"
+  ],
+  [
+    "Edit",
+    "Editar"
+  ],
+  [
+    "empty",
+    "vazio"
+  ],
+  [
+    "Enter text",
+    "Introduza texto"
+  ],
+  [
+    "Enter Secret",
+    "Introduzir chave secreta"
+  ],
+  [
+    "Scan QR Code",
+    "Ler código QR"
+  ],
+  [
+    "Enter Password",
+    "Introduzir palavra-passe"
+  ],
+  [
+    "Enter Value Here",
+    "Introduza aqui um valor"
+  ],
+  [
+    "Enter Field Name",
+    "Introduzir nome do campo"
+  ],
+  [
+    "Remove Field",
+    "Remover campo"
+  ],
+  [
+    "Generate Password",
+    "Gerar palavra-passe"
+  ],
+  [
+    "Use",
+    "Usar"
+  ],
+  [
+    "Discard",
+    "Descartar"
+  ],
+  [
+    "Password Generator",
+    "Gerador de palavras-passe"
+  ],
+  [
+    "Dash",
+    "Hífen"
+  ],
+  [
+    "Underscore",
+    "Sublinhado"
+  ],
+  [
+    "Slash",
+    "Barra"
+  ],
+  [
+    "Space Character",
+    "Espaço"
+  ],
+  [
+    "passphrase",
+    "frase-passe"
+  ],
+  [
+    "random string",
+    "sequência aleatória"
+  ],
+  [
+    "Word Separator",
+    "Separador de palavras"
+  ],
+  [
+    "Language",
+    "Idioma"
+  ],
+  [
+    "words",
+    "palavras"
+  ],
+  [
+    "length",
+    "comprimento"
+  ],
+  [
+    "Remove {0} from group",
+    "Remover {0} do grupo"
+  ],
+  [
+    "Add {0} to group",
+    "Adicionar {0} ao grupo"
+  ],
+  [
+    "Nothing Found",
+    "Nenhum resultado"
+  ],
+  [
+    "Please enter a Group name!",
+    "Introduza um nome para o grupo."
+  ],
+  [
+    "Group name required!",
+    "Nome do grupo obrigatório"
+  ],
+  [
+    "Couldn’t Save Group",
+    "Não foi possível guardar o grupo"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "Tem a certeza de que pretende remover este grupo do Space?"
+  ],
+  [
+    "Remove",
+    "Remover"
+  ],
+  [
+    "Remove Group",
+    "Remover grupo"
+  ],
+  [
+    "No group selected.",
+    "Nenhum grupo selecionado."
+  ],
+  [
+    "Rename",
+    "Mudar o nome"
+  ],
+  [
+    "Duplicate",
+    "Duplicar"
+  ],
+  [
+    "Group access",
+    "Acesso do grupo"
+  ],
+  [
+    "Restored from {0}",
+    "Restaurado a partir de {0}"
+  ],
+  [
+    "by {0}",
+    "por {0}"
+  ],
+  [
+    "You",
+    "Você"
+  ],
+  [
+    "Unknown user",
+    "Utilizador desconhecido"
+  ],
+  [
+    "Name",
+    "Nome"
+  ],
+  [
+    "<Unnamed>",
+    "<Sem nome>"
+  ],
+  [
+    "Tags",
+    "Etiquetas"
+  ],
+  [
+    "Restore",
+    "Restaurar"
+  ],
+  [
+    "no tags",
+    "sem etiquetas"
+  ],
+  [
+    "Fields",
+    "Campos"
+  ],
+  [
+    "no value",
+    "sem valor"
+  ],
+  [
+    "restore",
+    "restaurar"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Tem a certeza de que pretende restaurar esta versão do item?"
+  ],
+  [
+    "Restore Version",
+    "Restaurar versão"
+  ],
+  [
+    "Generates rotating codes",
+    "Gera códigos que mudam periodicamente"
+  ],
+  [
+    "Ignore/skip this column",
+    "Ignorar esta coluna"
+  ],
+  [
+    "Import Data",
+    "Importar dados"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Escolha o nome e o tipo corretos para cada coluna abaixo."
+  ],
+  [
+    "First row contains field names",
+    "A primeira linha contém os nomes dos campos"
+  ],
+  [
+    "Name Column",
+    "Coluna de nomes"
+  ],
+  [
+    "Tags Column",
+    "Coluna de etiquetas"
+  ],
+  [
+    "None",
+    "Nenhum"
+  ],
+  [
+    "Column {0}",
+    "Coluna {0}"
+  ],
+  [
+    "Field Name",
+    "Nome do campo"
+  ],
+  [
+    "Enter field name",
+    "Introduza o nome do campo"
+  ],
+  [
+    "Field Type",
+    "Tipo de campo"
+  ],
+  [
+    "Import {0} Items",
+    "Importar {0} itens"
+  ],
+  [
+    "This file is protected by a password.",
+    "Este ficheiro está protegido por palavra-passe."
+  ],
+  [
+    "Wrong Password",
+    "Palavra-passe incorreta"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "Foram importados {0} itens."
+  ],
+  [
+    "Import Complete",
+    "Importação concluída"
+  ],
+  [
+    "expired",
+    "expirado"
+  ],
+  [
+    "accepted",
+    "aceite"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "Código de confirmação obrigatório"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Introduza um código de confirmação."
+  ],
+  [
+    "Invalid Confirmation Code",
+    "Código de confirmação inválido"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Código de confirmação incorreto. Tente novamente."
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "Não foi possível aceitar o convite"
+  ],
+  [
+    "Invite Accepted",
+    "Convite aceite"
+  ],
+  [
+    "Invite",
+    "Convite"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Aceitou o convite. Receberá uma notificação assim que lhe for concedido acesso."
+  ],
+  [
+    "Invite not found.",
+    "Convite não encontrado."
+  ],
+  [
+    "Dismiss",
+    "Fechar"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} pediu que confirme a sua participação em"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} enviou-lhe um convite para se juntar a"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Já aceitou este convite."
+  ],
+  [
+    "This invite has expired!",
+    "Este convite expirou!"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Introduza o código de confirmação fornecido pelo proprietário do Space."
+  ],
+  [
+    "Confirmation Code",
+    "Código de confirmação"
+  ],
+  [
+    "Enter confirmation code",
+    "Introduza o código de confirmação"
+  ],
+  [
+    "Accept Invite",
+    "Aceitar convite"
+  ],
+  [
+    "Not Now",
+    "Agora não"
+  ],
+  [
+    "This invite has expired",
+    "Este convite expirou"
+  ],
+  [
+    "Accepted",
+    "Aceite"
+  ],
+  [
+    "expires {0}",
+    "expira {0}"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Tem a certeza de que pretende eliminar este convite?"
+  ],
+  [
+    "Delete Invite",
+    "Eliminar convite"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "Não foi possível eliminar o convite"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "Não foi possível reenviar o convite"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} faz agora parte do seu Space!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "Não foi possível confirmar o convite"
+  ],
+  [
+    "No invite selected.",
+    "Nenhum convite selecionado."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} confirmou a sua participação em"
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} aceitou o seu convite para se juntar a"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "Esta pessoa também precisa do código de confirmação abaixo. Envie-o em separado."
+  ],
+  [
+    "Resend",
+    "Reenviar"
+  ],
+  [
+    "No item selected.",
+    "Nenhum item selecionado."
+  ],
+  [
+    "Restored",
+    "Restaurado"
+  ],
+  [
+    "Created",
+    "Criado"
+  ],
+  [
+    "Edited",
+    "Editado"
+  ],
+  [
+    "Enter Item Name",
+    "Introduzir nome do item"
+  ],
+  [
+    "Favorite",
+    "Favorito"
+  ],
+  [
+    "Field",
+    "Campo"
+  ],
+  [
+    "More Options",
+    "Mais opções"
+  ],
+  [
+    "Move To Vault ...",
+    "Mover para o cofre…"
+  ],
+  [
+    "Delete Item",
+    "Eliminar item"
+  ],
+  [
+    "tags",
+    "etiquetas"
+  ],
+  [
+    "Add Field",
+    "Adicionar campo"
+  ],
+  [
+    "Passkey",
+    "Chave de acesso"
+  ],
+  [
+    "Passkeys",
+    "Chaves de acesso"
+  ],
+  [
+    "Last used",
+    "Última utilização"
+  ],
+  [
+    "Never",
+    "Nunca"
+  ],
+  [
+    "Remove passkey",
+    "Remover chave de acesso"
+  ],
+  [
+    "Attachments",
+    "Anexos"
+  ],
+  [
+    "Upload Attachment",
+    "Carregar anexo"
+  ],
+  [
+    "Drag files here to upload",
+    "Arraste os ficheiros para aqui para os carregar"
+  ],
+  [
+    "Expiration",
+    "Validade"
+  ],
+  [
+    "Expire",
+    "Expirar"
+  ],
+  [
+    "Days",
+    "Dias"
+  ],
+  [
+    "days after being updated.",
+    "dias após a última atualização."
+  ],
+  [
+    "Remove Expiration",
+    "Remover prazo de validade"
+  ],
+  [
+    "Expires",
+    "Expira"
+  ],
+  [
+    "Expired",
+    "Expirado"
+  ],
+  [
+    "Add Expiration",
+    "Adicionar prazo de validade"
+  ],
+  [
+    "History",
+    "Histórico"
+  ],
+  [
+    "Current Version",
+    "Versão atual"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Tem a certeza de que pretende remover este campo?"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "Eliminar esta chave de acesso do Padloc? Para a revogar, remova-a também das definições de segurança da sua conta em {0}."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Eliminar este item e todas as suas chaves de acesso? Para as revogar, remova-as também dos sites onde as registou."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Tem a certeza de que pretende eliminar este item?"
+  ],
+  [
+    "Delete Vault Item",
+    "Eliminar item do cofre"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Não é possível mover itens com anexos."
+  ],
+  [
+    "Can’t Move Item",
+    "Não é possível mover o item"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "O ficheiro selecionado é demasiado grande. O tamanho máximo permitido é de 5 MB."
+  ],
+  [
+    "File Too Large",
+    "Ficheiro demasiado grande"
+  ],
+  [
+    "File uploaded successfully!",
+    "Ficheiro carregado com sucesso."
+  ],
+  [
+    "Invalid QR Code",
+    "Código QR inválido"
+  ],
+  [
+    "New Item",
+    "Novo item"
+  ],
+  [
+    "copied",
+    "copiado"
+  ],
+  [
+    "No Fields",
+    "Sem campos"
+  ],
+  [
+    "This item has no fields.",
+    "Este item não tem campos."
+  ],
+  [
+    "Your search did not match any items.",
+    "Nenhum item corresponde à sua pesquisa."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "Este cofre ainda não contém itens."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "Ainda não tem anexos."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "Ainda não tem chaves de acesso."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "Ainda não tem favoritos."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Não utilizou nenhum item recentemente."
+  ],
+  [
+    "You don't have any items yet.",
+    "Ainda não tem itens."
+  ],
+  [
+    "Favorites",
+    "Favoritos"
+  ],
+  [
+    "Recently Used",
+    "Utilizados recentemente"
+  ],
+  [
+    "Search...",
+    "Pesquisar…"
+  ],
+  [
+    "{0} items selected",
+    "{0} itens selecionados"
+  ],
+  [
+    "Type To Search",
+    "Escreva para pesquisar"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Alguns dos itens selecionados pertencem a cofres sem permissão de escrita e não podem ser eliminados. Pretende eliminar os restantes itens?"
+  ],
+  [
+    "Yes",
+    "Sim"
+  ],
+  [
+    "No",
+    "Não"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "Não é possível eliminar alguns itens"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Tem a certeza de que pretende eliminar estes itens? Esta ação é irreversível."
+  ],
+  [
+    "Delete {0} Items",
+    "Eliminar {0} itens"
+  ],
+  [
+    "Delete Items",
+    "Eliminar itens"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Alguns dos itens selecionados têm anexos e não podem ser movidos. Pretende mover os restantes itens?"
+  ],
+  [
+    "Items with Attachments",
+    "Itens com anexos"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Alguns dos itens selecionados pertencem a cofres sem permissão de escrita e não podem ser movidos. Pretende mover os restantes itens?"
+  ],
+  [
+    "Read-Only Items",
+    "Itens só de leitura"
+  ],
+  [
+    "Authentication Failed",
+    "Falha na autenticação"
+  ],
+  [
+    "Try Again",
+    "Tentar novamente"
+  ],
+  [
+    "Try Another Method",
+    "Tentar outro método"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Introduza um endereço de e-mail válido."
+  ],
+  [
+    "Invalid Email Address",
+    "Endereço de e-mail inválido"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Não existe nenhuma conta com este endereço de e-mail."
+  ],
+  [
+    "Sign Up",
+    "Criar conta"
+  ],
+  [
+    "Account Not Found",
+    "Conta não encontrada"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Pretende adicionar este dispositivo à lista de dispositivos de confiança?"
+  ],
+  [
+    "Add Trusted Device",
+    "Adicionar dispositivo de confiança"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "Não foi possível verificar o seu endereço de e-mail. Comece de novo."
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Palavra-passe principal incorreta. Tente novamente."
+  ],
+  [
+    "Can't remember your master password?",
+    "Não se lembra da sua palavra-passe principal?"
+  ],
+  [
+    "Recover Account",
+    "Recuperar conta"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "Não foi possível verificar a sua sessão. Comece de novo."
+  ],
+  [
+    "Login Failed",
+    "Falha ao iniciar sessão"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "Recomendamos uma palavra-passe gerada aleatoriamente que seja forte e fácil de memorizar."
+  ],
+  [
+    "Keep This One",
+    "Manter esta"
+  ],
+  [
+    "Generate Another",
+    "Gerar outra"
+  ],
+  [
+    "Choose My Own",
+    "Escolher a minha"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Quer outra palavra-passe principal?"
+  ],
+  [
+    "Choose Own Master Password",
+    "Escolher a minha palavra-passe principal"
+  ],
+  [
+    "Master password",
+    "Palavra-passe principal"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "A palavra-passe introduzida é fraca, o que torna mais fácil decifrar os seus dados encriptados. Use uma palavra-passe mais longa ou combine letras maiúsculas e minúsculas, carateres especiais e números."
+  ],
+  [
+    "Choose Different Password",
+    "Escolher outra palavra-passe"
+  ],
+  [
+    "Use Anyway",
+    "Usar mesmo assim"
+  ],
+  [
+    "WARNING: Weak Password",
+    "Atenção! Palavra-passe fraca"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "As palavras-passe principais não coincidem. Tente novamente."
+  ],
+  [
+    "Server error.",
+    "Erro do servidor."
+  ],
+  [
+    "Sign-Up Failed",
+    "Não foi possível criar a conta"
+  ],
+  [
+    "An account with this email address already exists!",
+    "Já existe uma conta com este endereço de e-mail."
+  ],
+  [
+    "Login",
+    "Iniciar sessão"
+  ],
+  [
+    "Change Email",
+    "Alterar e-mail"
+  ],
+  [
+    "Account Exists",
+    "A conta já existe"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Ainda não tem uma conta do Padloc 4, mas encontrámos uma conta de uma versão anterior. Pretende migrar a sua conta para o Padloc 4 agora?"
+  ],
+  [
+    "Migrate",
+    "Migrar"
+  ],
+  [
+    "Learn More",
+    "Saber mais"
+  ],
+  [
+    "Migrating Account",
+    "A migrar a conta"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "A sua conta e todos os dados associados foram migrados. Pretende eliminar a conta antiga agora?"
+  ],
+  [
+    "Delete Legacy Account",
+    "Eliminar conta antiga"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Tudo pronto! As versões anteriores da aplicação não permitem aceder à sua conta do Padloc 4. Instale a versão mais recente em todos os seus dispositivos. Pode encontrar as ligações para todas as plataformas em https://padloc.app/downloads/. Desfrute do Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "Migração concluída"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Infelizmente, não foi possível concluir a migração dos seus dados."
+  ],
+  [
+    "Migration Failed",
+    "Falha na migração"
+  ],
+  [
+    "Admin Portal",
+    "Portal de administração"
+  ],
+  [
+    "has invited you to join their Space",
+    "enviou-lhe um convite para se juntar ao seu Space"
+  ],
+  [
+    "Enter email address",
+    "Introduza o endereço de e-mail"
+  ],
+  [
+    "Email Address",
+    "Endereço de e-mail"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Boas-vindas! Introduza o seu endereço de e-mail para continuar."
+  ],
+  [
+    "Continue",
+    "Continuar"
+  ],
+  [
+    "Display name",
+    "Nome a apresentar"
+  ],
+  [
+    "Enter display name",
+    "Introduza o nome a apresentar"
+  ],
+  [
+    "Create Account",
+    "Criar conta"
+  ],
+  [
+    "Master Password",
+    "Palavra-passe principal"
+  ],
+  [
+    "Say hello to your",
+    "Conheça a sua"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Toque para revelar]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Passe o cursor para revelar]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Esta frase-passe aleatória foi gerada especialmente para si. Foi concebida para ser segura e fácil de memorizar."
+  ],
+  [
+    "Don't like it?",
+    "Não gosta?"
+  ],
+  [
+    "Try Another One",
+    "Experimentar outra"
+  ],
+  [
+    "Choose Your Own",
+    "Escolher a minha"
+  ],
+  [
+    "Change Name",
+    "Alterar nome"
+  ],
+  [
+    "Repeat Master Password",
+    "Repetir palavra-passe principal"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "A sua palavra-passe principal é a última palavra-passe que terá de memorizar! Memorize-a e nunca a revele a ninguém, nem mesmo a nós. Recomendamos que a escreva num papel e o guarde num local seguro, pelo menos até ter a certeza de que a memorizou."
+  ],
+  [
+    "Change Password",
+    "Alterar palavra-passe"
+  ],
+  [
+    "All set!",
+    "Tudo pronto!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "A sua conta foi criada. Desfrute de {0}!"
+  ],
+  [
+    "Get Started",
+    "Começar"
+  ],
+  [
+    "Owner",
+    "Proprietário"
+  ],
+  [
+    "Admin",
+    "Administrador"
+  ],
+  [
+    "Member",
+    "Membro"
+  ],
+  [
+    "Provisioned",
+    "Aprovisionado"
+  ],
+  [
+    "Suspended",
+    "Suspenso"
+  ],
+  [
+    "No access",
+    "Sem acesso"
+  ],
+  [
+    "Group",
+    "Grupo"
+  ],
+  [
+    "Read",
+    "Leitura"
+  ],
+  [
+    "Write",
+    "Escrita"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Este Space ainda não tem grupos."
+  ],
+  [
+    "Add to group",
+    "Adicionar ao grupo"
+  ],
+  [
+    "Remove from {0}",
+    "Remover de {0}"
+  ],
+  [
+    "Add to {0}",
+    "Adicionar a {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Ocorreu um erro ao processar o pedido. Tente novamente mais tarde."
+  ],
+  [
+    "Couldn’t Save Member",
+    "Não foi possível guardar o membro"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "Tem a certeza de que pretende remover este membro do Space?"
+  ],
+  [
+    "Remove Member",
+    "Remover membro"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "Não foi possível remover o membro"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Tem a certeza de que pretende tornar este membro administrador? Os administradores podem gerir cofres, grupos e permissões."
+  ],
+  [
+    "Make Admin",
+    "Tornar administrador"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "Não foi possível tornar o membro administrador"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Tem a certeza de que pretende transferir a propriedade deste Space para {0}?"
+  ],
+  [
+    "Make Owner",
+    "Tornar proprietário"
+  ],
+  [
+    "Transfer Ownership",
+    "Transferir propriedade"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "A propriedade do Space foi transferida com sucesso."
+  ],
+  [
+    "Ownership Transferred",
+    "Propriedade transferida"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "Falha na transferência de propriedade"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Tem a certeza de que pretende retirar a função de administrador a este membro?"
+  ],
+  [
+    "Remove Admin",
+    "Retirar privilégios de administrador"
+  ],
+  [
+    "Remove Admin Role",
+    "Remover função de administrador"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "Não foi possível remover a função de administrador"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Tem a certeza de que pretende suspender este membro?"
+  ],
+  [
+    "Suspend Member",
+    "Suspender membro"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "Não foi possível suspender o membro"
+  ],
+  [
+    "No member selected.",
+    "Nenhum membro selecionado."
+  ],
+  [
+    "Suspend",
+    "Suspender"
+  ],
+  [
+    "Unsuspend",
+    "Reativar"
+  ],
+  [
+    "Member access",
+    "Acesso do membro"
+  ],
+  [
+    "Close",
+    "Fechar"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "Precisa de uma versão mais recente de {0} para sincronizar este cofre. Atualize para a versão mais recente."
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Não foi possível sincronizar este cofre porque já não tem acesso ao mesmo."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Não foi possível sincronizar este cofre porque neste momento não tem acesso aos respetivos dados."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Ocorreu um erro desconhecido ao sincronizar este cofre. Se o problema persistir, contacte o apoio ao cliente."
+  ],
+  [
+    "My Vault",
+    "O meu cofre"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "Ainda não há cofres partilhados consigo."
+  ],
+  [
+    "Manage",
+    "Gerir"
+  ],
+  [
+    "New Space",
+    "Novo Space"
+  ],
+  [
+    "Manage Tags",
+    "Gerir etiquetas"
+  ],
+  [
+    "Support",
+    "Apoio"
+  ],
+  [
+    "Lock App",
+    "Bloquear aplicação"
+  ],
+  [
+    "Theme:",
+    "Tema:"
+  ],
+  [
+    "Last Sync:",
+    "Última sincronização:"
+  ],
+  [
+    "{0} Items",
+    "{0} itens"
+  ],
+  [
+    "Move {0} To",
+    "Mover {0} para"
+  ],
+  [
+    "No target vaults available!",
+    "Não há cofres de destino disponíveis."
+  ],
+  [
+    "Vault",
+    "Cofre"
+  ],
+  [
+    "Move Item",
+    "Mover item"
+  ],
+  [
+    "Move Items",
+    "Mover itens"
+  ],
+  [
+    "Couldn’t Move Items",
+    "Não foi possível mover os itens"
+  ],
+  [
+    "Members",
+    "Membros"
+  ],
+  [
+    "Groups",
+    "Grupos"
+  ],
+  [
+    "Vaults",
+    "Cofres"
+  ],
+  [
+    "via",
+    "via"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "Este Space ainda não tem cofres."
+  ],
+  [
+    "Access to {0}",
+    "Acesso a {0}"
+  ],
+  [
+    "Add members",
+    "Adicionar membros"
+  ],
+  [
+    "Search members",
+    "Pesquisar membros"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Tem a certeza de que pretende eliminar este Space? Todos os cofres associados e os respetivos dados serão perdidos. Esta ação é irreversível."
+  ],
+  [
+    "Delete Space",
+    "Eliminar Space"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Escreva 'DELETE' para confirmar"
+  ],
+  [
+    "Space deleted successfully.",
+    "Space eliminado com sucesso."
+  ],
+  [
+    "Rename Space",
+    "Mudar o nome do Space"
+  ],
+  [
+    "Company Name",
+    "Nome da empresa"
+  ],
+  [
+    "Enter company name",
+    "Introduza o nome da empresa"
+  ],
+  [
+    "Please enter a name!",
+    "Introduza um nome."
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Pretende renovar as chaves criptográficas deste Space? Será necessário voltar a confirmar a participação de todos os membros, mas não se perderão dados."
+  ],
+  [
+    "Confirm",
+    "Confirmar"
+  ],
+  [
+    "Rotate Space Keys",
+    "Renovar chaves do Space"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "As chaves criptográficas do Space foram renovadas e foram enviados pedidos de confirmação de participação a todos os membros."
+  ],
+  [
+    "Space Keys Rotated",
+    "Chaves do Space renovadas"
+  ],
+  [
+    "Key Rotation Failed",
+    "Falha na renovação das chaves"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Pretende ativar a sincronização de diretórios via SCIM para este Space? Receberá um URL exclusivo para configurar no servidor Active Directory ou LDAP para sincronizar e aprovisionar membros."
+  ],
+  [
+    "Enable Directory Sync",
+    "Ativar sincronização de diretórios"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Pretende desativar a sincronização de diretórios? Os membros deixarão de ser sincronizados e aprovisionados automaticamente."
+  ],
+  [
+    "Disable Directory Sync",
+    "Desativar sincronização de diretórios"
+  ],
+  [
+    "Security",
+    "Segurança"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Renovar chaves criptográficas"
+  ],
+  [
+    "Billing",
+    "Faturação"
+  ],
+  [
+    "Manage Billing",
+    "Gerir faturação"
+  ],
+  [
+    "Change Space Name",
+    "Alterar nome do Space"
+  ],
+  [
+    "Directory Sync",
+    "Sincronização de diretórios"
+  ],
+  [
+    "SCIM Tenant Url",
+    "URL do inquilino SCIM"
+  ],
+  [
+    "Tenant URL",
+    "URL do inquilino"
+  ],
+  [
+    "SCIM Secret Token",
+    "Token secreto SCIM"
+  ],
+  [
+    "Secret Token",
+    "Token secreto"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "Foram criados {0} convites."
+  ],
+  [
+    "Invites Created",
+    "Convites criados"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "Convites que aguardam a sua confirmação"
+  ],
+  [
+    "Create Group",
+    "Criar grupo"
+  ],
+  [
+    "Create Vault",
+    "Criar cofre"
+  ],
+  [
+    "This Space is frozen",
+    "Este Space está congelado"
+  ],
+  [
+    "Review Billing",
+    "Verificar faturação"
+  ],
+  [
+    "Frozen",
+    "Congelado"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "Este Space ainda não tem convites."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "Não foi possível ler o código QR. Erro: "
+  ],
+  [
+    "QR Scan Failed",
+    "Falha na leitura do código QR"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "Não foi possível parar o leitor de códigos QR. Feche e volte a abrir a aplicação."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "Não foi possível parar o leitor"
+  ],
+  [
+    "Public Key Fingerprint",
+    "Impressão digital da chave pública"
+  ],
+  [
+    "Back To Login",
+    "Voltar ao início de sessão"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Introduza o seu endereço de e-mail e a nova palavra-passe principal."
+  ],
+  [
+    "New Master Password",
+    "Nova palavra-passe principal"
+  ],
+  [
+    "Enter new master password",
+    "Introduza a nova palavra-passe principal"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "Atenção! Palavra-passe fraca!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "Atenção, leia com cuidado. A forma como {0} foi concebido impede-nos de aceder aos dados encriptados dos seus cofres, mesmo que o quiséssemos. Esta proteção é essencial para a segurança dos seus dados, mas tem as seguintes consequências."
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "Todos os dados do seu cofre privado serão perdidos de forma permanente e não poderão ser recuperados."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "A sua participação em cada Space ficará temporariamente suspensa até ser confirmada pelo respetivo proprietário."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Todos os membros dos Spaces de que é proprietário ficarão temporariamente suspensos até que confirme a sua participação."
+  ],
+  [
+    "Please enter a master password!",
+    "Introduza uma palavra-passe principal."
+  ],
+  [
+    "Master Password Required",
+    "Palavra-passe principal obrigatória"
+  ],
+  [
+    "Passwords Don’t Match",
+    "As palavras-passe não coincidem"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "Todos os dados do seu cofre pessoal **SERÃO ELIMINADOS** e não poderão ser recuperados!"
+  ],
+  [
+    "Delete data and recover account",
+    "Eliminar dados e recuperar conta"
+  ],
+  [
+    "Account recovery successful!",
+    "Conta recuperada com sucesso."
+  ],
+  [
+    "Account Recovery",
+    "Recuperação da conta"
+  ],
+  [
+    "All",
+    "Todos"
+  ],
+  [
+    "Info",
+    "Informações"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Todos os relatórios de segurança foram desativados."
+  ],
+  [
+    "Enable In Settings",
+    "Ativar nas definições"
+  ],
+  [
+    "Text Mode",
+    "Modo de texto"
+  ],
+  [
+    "Bold",
+    "Negrito"
+  ],
+  [
+    "Italic",
+    "Itálico"
+  ],
+  [
+    "Strikethrough",
+    "Rasurado"
+  ],
+  [
+    "Unordered List",
+    "Lista com marcas"
+  ],
+  [
+    "Ordered List",
+    "Lista numerada"
+  ],
+  [
+    "Blockquote",
+    "Bloco de citação"
+  ],
+  [
+    "Code Block",
+    "Bloco de código"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Inserir linha horizontal"
+  ],
+  [
+    "Enter note",
+    "Introduza uma nota"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Arraste ou use as teclas de seta para cima e para baixo para alterar a ordem"
+  ],
+  [
+    "Clear search",
+    "Limpar pesquisa"
+  ],
+  [
+    "Read-only",
+    "Só de leitura"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Tem a certeza de que pretende alterar o seu endereço de e-mail para {0}? Introduza a palavra-passe principal para continuar."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "Atenção! O seu acesso aos Spaces de que não é proprietário ficará suspenso. Perderá o acesso aos cofres partilhados de cada um desses Spaces até que o respetivo proprietário levante a suspensão."
+  ],
+  [
+    "Change Email Address",
+    "Alterar endereço de e-mail"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "O seu endereço de e-mail foi alterado."
+  ],
+  [
+    "Couldn’t Change Email",
+    "Não foi possível alterar o e-mail"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "Não foi possível guardar o nome a apresentar"
+  ],
+  [
+    "Do you really want to log out?",
+    "Tem a certeza de que pretende terminar sessão?"
+  ],
+  [
+    "Log Out",
+    "Terminar sessão"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Introduza a palavra-passe principal para continuar."
+  ],
+  [
+    "Delete Account",
+    "Eliminar conta"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Tem a certeza de que pretende eliminar esta conta? Todos os cofres associados e os respetivos dados serão perdidos e as subscrições ativas serão canceladas de imediato. Esta ação é irreversível."
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "É proprietário dos seguintes Spaces, que serão eliminados com a sua conta."
+  ],
+  [
+    "Account",
+    "Conta"
+  ],
+  [
+    "Profile",
+    "Perfil"
+  ],
+  [
+    "Email",
+    "E-mail"
+  ],
+  [
+    "Display Name",
+    "Nome a apresentar"
+  ],
+  [
+    "Account Actions",
+    "Ações da conta"
+  ],
+  [
+    "Display",
+    "Apresentação"
+  ],
+  [
+    "Theme",
+    "Tema"
+  ],
+  [
+    "System",
+    "Sistema"
+  ],
+  [
+    "Light",
+    "Claro"
+  ],
+  [
+    "Dark",
+    "Escuro"
+  ],
+  [
+    "List View",
+    "Vista de lista"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "Mostre os campos por baixo do nome de cada item. Desative esta opção para uma lista mais compacta."
+  ],
+  [
+    "Show Fields",
+    "Mostrar campos"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "Revele um campo oculto ao passar o cursor sobre ele na lista de itens do cofre."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "Revelar campos ocultos ao passar o cursor"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "Carregue automaticamente os ícones dos sites para os itens com um URL."
+  ],
+  [
+    "Enable Favicons",
+    "Ativar ícones dos sites"
+  ],
+  [
+    "Detail View",
+    "Vista de detalhes"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "Revele valores ocultos, como palavras-passe e números de cartões de crédito, ao passar o cursor sobre eles."
+  ],
+  [
+    "Extension",
+    "Extensão"
+  ],
+  [
+    "Badge",
+    "Emblema"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Se ativar esta opção e houver itens correspondentes ao separador ativo, o ícone da extensão apresentará um emblema com o número de itens. Atenção! A alteração pode demorar até um minuto a entrar em vigor."
+  ],
+  [
+    "Enable Badge",
+    "Ativar emblema"
+  ],
+  [
+    "Please enter your current password!",
+    "Introduza a sua palavra-passe atual."
+  ],
+  [
+    "Change Master Password",
+    "Alterar palavra-passe principal"
+  ],
+  [
+    "Enter Current Password",
+    "Introduzir palavra-passe atual"
+  ],
+  [
+    "Enter current password",
+    "Introduza a palavra-passe atual"
+  ],
+  [
+    "Now choose a new master password!",
+    "Escolha agora uma nova palavra-passe principal."
+  ],
+  [
+    "Enter New Password",
+    "Introduzir nova palavra-passe"
+  ],
+  [
+    "Enter new password",
+    "Introduza a nova palavra-passe"
+  ],
+  [
+    "Please enter a password!",
+    "Introduza uma palavra-passe."
+  ],
+  [
+    "Please confirm your new password!",
+    "Confirme a nova palavra-passe."
+  ],
+  [
+    "Repeat New Password",
+    "Repetir nova palavra-passe"
+  ],
+  [
+    "Repeat new password",
+    "Repita a nova palavra-passe"
+  ],
+  [
+    "Master password changed successfully.",
+    "A palavra-passe principal foi alterada com sucesso."
+  ],
+  [
+    "Master Password Changed",
+    "Palavra-passe principal alterada"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Tem a certeza de que pretende desativar o desbloqueio biométrico neste dispositivo?"
+  ],
+  [
+    "Disable",
+    "Desativar"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Desativar desbloqueio biométrico"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Que método de autenticação multifator pretende adicionar?"
+  ],
+  [
+    "Failed to add authenticator",
+    "Não foi possível adicionar o autenticador"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Tem a certeza de que pretende eliminar este autenticador?"
+  ],
+  [
+    "Delete Authenticator",
+    "Eliminar autenticador"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Tem a certeza de que pretende terminar esta sessão?"
+  ],
+  [
+    "Revoke",
+    "Revogar"
+  ],
+  [
+    "Revoke Session",
+    "Terminar sessão"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Tem a certeza de que pretende remover este dispositivo da lista de dispositivos de confiança?"
+  ],
+  [
+    "Remove Trusted Device",
+    "Remover dispositivo de confiança"
+  ],
+  [
+    "The test was successfull!",
+    "O teste foi concluído com sucesso!"
+  ],
+  [
+    "Test Authenticator",
+    "Testar autenticador"
+  ],
+  [
+    "Test failed!",
+    "O teste falhou!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "O teste falhou! Erro: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Tem a certeza de que pretende revogar o desbloqueio biométrico do dispositivo «{0}»?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Revogar desbloqueio biométrico"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Autenticação multifator"
+  ],
+  [
+    "not activated",
+    "não ativado"
+  ],
+  [
+    "revoked",
+    "revogado"
+  ],
+  [
+    "never",
+    "nunca"
+  ],
+  [
+    "Test",
+    "Testar"
+  ],
+  [
+    "Add MFA Method",
+    "Adicionar método de MFA"
+  ],
+  [
+    "Unknown Device",
+    "Dispositivo desconhecido"
+  ],
+  [
+    "Active Sessions",
+    "Sessões ativas"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "As sessões ativas mostram os dispositivos e navegadores em que tem sessão iniciada na sua conta. Fechar ou desinstalar a aplicação Padloc ou fechar o separador da aplicação Web não termina automaticamente a sessão. Por isso, pode ver sessões ativas em dispositivos onde já não usa o Padloc há algum tempo. Se não souber a que dispositivo pertence uma sessão, termine-a."
+  ],
+  [
+    "Unknown",
+    "Desconhecido"
+  ],
+  [
+    "Unknown City",
+    "Cidade desconhecida"
+  ],
+  [
+    "Unknown Country",
+    "País desconhecido"
+  ],
+  [
+    "Current Session",
+    "Sessão atual"
+  ],
+  [
+    "Trusted Devices",
+    "Dispositivos de confiança"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "Os dispositivos de confiança estão isentos da autenticação multifator. Para iniciar sessão nestes dispositivos, basta indicar o endereço de e-mail e a palavra-passe principal. Remova os dispositivos que perdeu ou que não reconhece."
+  ],
+  [
+    "Current Device",
+    "Dispositivo atual"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "Ainda não tem dispositivos de confiança."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "Este dispositivo não suporta o desbloqueio biométrico."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "Ativar desbloqueio biométrico"
+  ],
+  [
+    "Manage other devices",
+    "Gerir outros dispositivos"
+  ],
+  [
+    "Weak Passwords",
+    "Palavras-passe fracas"
+  ],
+  [
+    "Reused Passwords",
+    "Palavras-passe reutilizadas"
+  ],
+  [
+    "Compromised Passwords",
+    "Palavras-passe comprometidas"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Itens expirados ou prestes a expirar"
+  ],
+  [
+    "Email Notifications",
+    "Notificações por e-mail"
+  ],
+  [
+    "Failed Login Attempts",
+    "Tentativas de acesso sem sucesso"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Novos acessos (em dispositivos novos ou que não são de confiança)"
+  ],
+  [
+    "Auto Lock",
+    "Bloqueio automático"
+  ],
+  [
+    "Lock Automatically",
+    "Bloquear automaticamente"
+  ],
+  [
+    " min",
+    " min"
+  ],
+  [
+    "After",
+    "Após"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Introduza o novo nome da etiqueta."
+  ],
+  [
+    "Rename Tag",
+    "Mudar o nome da etiqueta"
+  ],
+  [
+    "Enter tag name",
+    "Introduza o nome da etiqueta"
+  ],
+  [
+    "Create Tag",
+    "Criar etiqueta"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Tem a certeza de que pretende eliminar esta etiqueta? A etiqueta será removida de todos os itens dos cofres."
+  ],
+  [
+    "Delete Tag",
+    "Eliminar etiqueta"
+  ],
+  [
+    "You don't have any tags yet.",
+    "Ainda não tem etiquetas."
+  ],
+  [
+    "Unlist",
+    "Ocultar"
+  ],
+  [
+    "Unlisted",
+    "Ocultas"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "As etiquetas ocultas continuam visíveis nos itens dos cofres, mas não aparecem no menu principal nem nas sugestões."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "Não tem etiquetas ocultas."
+  ],
+  [
+    "Remove From Unlisted",
+    "Voltar a mostrar"
+  ],
+  [
+    "Tools",
+    "Ferramentas"
+  ],
+  [
+    "Import / Export",
+    "Importar / Exportar"
+  ],
+  [
+    "Import...",
+    "Importar…"
+  ],
+  [
+    "Export...",
+    "Exportar…"
+  ],
+  [
+    "Add Tag",
+    "Adicionar etiqueta"
+  ],
+  [
+    "Add Tag...",
+    "Adicionar etiqueta…"
+  ],
+  [
+    "Type tag name...",
+    "Escreva o nome da etiqueta…"
+  ],
+  [
+    "Invalid Code",
+    "Código inválido"
+  ],
+  [
+    "Welcome back,",
+    "Olá de novo,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "Introduza a sua palavra-passe principal para desbloquear a aplicação."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "Olá de novo! Introduza a sua palavra-passe principal para desbloquear a aplicação."
+  ],
+  [
+    "Logged In As",
+    "Sessão iniciada como"
+  ],
+  [
+    "Enter master password.",
+    "Introduza a sua palavra-passe principal."
+  ],
+  [
+    "Unlock",
+    "Desbloquear"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "O número de tentativas de desbloqueio falhadas foi excedido. Terá de iniciar sessão novamente."
+  ],
+  [
+    "Failed To Unlock",
+    "Falha ao desbloquear"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Palavra-passe incorreta. Tente novamente."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Tem a certeza de que pretende terminar sessão nesta conta?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "O desbloqueio biométrico expirou. Conclua a configuração para o reativar."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Falha no desbloqueio biométrico"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "O desbloqueio biométrico falhou. Motivo: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Limite de armazenamento excedido!"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "O carregamento falhou. Tente novamente."
+  ],
+  [
+    "uploading... {0}/{1}",
+    "a carregar… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "Tentar carregar novamente"
+  ],
+  [
+    "Upload",
+    "Carregar"
+  ],
+  [
+    "Items",
+    "Itens"
+  ],
+  [
+    "Access for {0}",
+    "Acesso para {0}"
+  ],
+  [
+    "New Vault",
+    "Novo cofre"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Introduza um nome para o cofre."
+  ],
+  [
+    "Vault name required!",
+    "Nome do cofre obrigatório"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Introduza outro nome para o cofre."
+  ],
+  [
+    "Reserved Name!",
+    "Nome reservado!"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Atribua pelo menos um membro ou grupo a este cofre."
+  ],
+  [
+    "Vault Access Required",
+    "É necessário acesso ao cofre"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "Não foi possível guardar o cofre"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Tem a certeza de que pretende eliminar este cofre? Todos os dados nele guardados serão perdidos. Esta ação não pode ser anulada."
+  ],
+  [
+    "Delete Vault",
+    "Eliminar cofre"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Cofre eliminado com sucesso!"
+  ],
+  [
+    "No vault selected.",
+    "Nenhum cofre selecionado."
+  ],
+  [
+    "Vault access",
+    "Acesso ao cofre"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "A aplicação não conseguiu ligar-se aos nossos servidores. Verifique a sua ligação à Internet ou tente novamente mais tarde."
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "Não tem itens com palavras-passe fracas."
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "Não tem itens com palavras-passe reutilizadas."
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "Não tem itens com palavras-passe comprometidas."
+  ],
+  [
+    "You don't have any expired items!",
+    "Não tem itens expirados."
+  ],
+  [
+    "You don't have any insecure items!",
+    "Não tem itens inseguros."
+  ],
+  [
+    "Expired Items",
+    "Itens expirados"
+  ],
+  [
+    "Insecure",
+    "Inseguro"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "As palavras-passe são consideradas fracas se forem demasiado curtas, tiverem pouca variedade ou contiverem palavras ou expressões comuns. Geralmente não oferecem proteção suficiente contra tentativas automáticas de as adivinhar. Substitua-as por palavras-passe fortes geradas aleatoriamente."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Desaconselhamos a utilização da mesma palavra-passe em vários locais. Se houver uma fuga de dados num deles, todas as contas que utilizam essa palavra-passe ficam em risco. Recomendamos que gere uma palavra-passe forte, aleatória e única para cada item do cofre."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "As palavras-passe comprometidas são as que foram encontradas numa base de dados de fugas de dados conhecidas. Estas palavras-passe já não são seguras e devem ser alteradas de imediato."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Os itens expiram quando não são atualizados dentro do número de dias definido. Renove os dados destes itens assim que possível."
+  ],
+  [
+    "One-Time Password",
+    "Palavra-passe de utilização única"
+  ],
+  [
+    "Card Number",
+    "Número do cartão"
+  ],
+  [
+    "Card Owner",
+    "Titular do cartão"
+  ],
+  [
+    "Valid Until",
+    "Válido até"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Notas"
+  ],
+  [
+    "Other Username",
+    "Outro nome de utilizador"
+  ],
+  [
+    "Cardholder Name",
+    "Nome do titular do cartão"
+  ],
+  [
+    "Expiry Date",
+    "Data de validade"
+  ],
+  [
+    "Zip Code",
+    "Código postal"
+  ],
+  [
+    "Full Name",
+    "Nome completo"
+  ],
+  [
+    "Phone Number",
+    "Número de telefone"
+  ],
+  [
+    "Address 1",
+    "Endereço 1"
+  ],
+  [
+    "Address 2",
+    "Endereço 2"
+  ],
+  [
+    "City",
+    "Localidade"
+  ],
+  [
+    "Country",
+    "País"
+  ],
+  [
+    "State",
+    "Estado ou distrito"
+  ],
+  [
+    "{0} on {1}",
+    "{0} em {1}"
+  ],
+  [
+    "{0} Device",
+    "Dispositivo {0}"
+  ],
+  [
+    "Authentication type not supported!",
+    "Tipo de autenticação não suportado."
+  ],
+  [
+    "Setup Canceled",
+    "Configuração cancelada"
+  ],
+  [
+    "The request was canceled.",
+    "O pedido foi cancelado."
+  ],
+  [
+    "Feature Unavailable",
+    "Funcionalidade indisponível"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "A sua conta foi congelada. Pode continuar a aceder aos dados existentes, mas não pode criar novos itens nos cofres nem editar os atuais."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "A sua conta foi suspensa e já não pode utilizar este serviço. Se considerar que houve um erro, contacte o administrador do serviço ou o apoio ao cliente."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "De momento, não tem permissão para utilizar este serviço. Contacte o administrador do serviço para solicitar acesso."
+  ],
+  [
+    "Active",
+    "Ativa"
+  ],
+  [
+    "Account Deleted",
+    "Conta eliminada"
+  ],
+  [
+    "Account Frozen",
+    "Conta congelada"
+  ],
+  [
+    "Account Suspended",
+    "Conta suspensa"
+  ],
+  [
+    "Access Denied",
+    "Acesso negado"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "A sua sessão expirou. Inicie sessão novamente."
+  ],
+  [
+    "Session Expired",
+    "Sessão expirada"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Alguns dados da sua conta foram guardados com uma versão mais recente da aplicação e não podem ser descodificados. Instale a versão mais recente."
+  ],
+  [
+    "Update Required",
+    "Atualização necessária"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Tem a certeza de que pretende sair desta página? As alterações serão perdidas."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "Há uma atualização pronta a instalar. Pretende instalá-la agora?"
+  ],
+  [
+    "Install & Reload",
+    "Instalar e recarregar"
+  ],
+  [
+    "Later",
+    "Mais tarde"
+  ],
+  [
+    "Update Available",
+    "Atualização disponível"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "O Padloc não conseguiu concluir o pedido. Verifique se o cofre pode ser sincronizado ou escolha outro fornecedor."
+  ],
+  [
+    "Create New Item",
+    "Criar novo item"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "Chave de acesso guardada em {0}."
+  ],
+  [
+    "Passkey Saved",
+    "Chave de acesso guardada"
+  ],
+  [
+    "Open Item",
+    "Abrir item"
+  ],
+  [
+    "Save Passkey",
+    "Guardar chave de acesso"
+  ],
+  [
+    "Sign In",
+    "Iniciar sessão"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Guardar a chave de acesso no Padloc?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Usar a chave de acesso para iniciar sessão?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Não há chaves de acesso correspondentes no Padloc."
+  ],
+  [
+    "Save to",
+    "Guardar em"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Qualquer pessoa com acesso a este cofre pode iniciar sessão com esta chave de acesso."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Recarregue a extensão do Padloc e atualize este site para guardar um novo item com um nome personalizado."
+  ],
+  [
+    "Working…",
+    "A processar…"
+  ],
+  [
+    "Use Another Provider",
+    "Usar outro fornecedor"
+  ],
+  [
+    "owner",
+    "proprietário"
+  ],
+  [
+    "Raw Data",
+    "Dados em bruto"
+  ],
+  [
+    "Done",
+    "Concluído"
+  ],
+  [
+    "Accounts",
+    "Contas"
+  ],
+  [
+    "Logs",
+    "Registos"
+  ],
+  [
+    "lines",
+    "linhas"
+  ],
+  [
+    "Time",
+    "Hora"
+  ],
+  [
+    "Class",
+    "Classe"
+  ],
+  [
+    "User",
+    "Utilizador"
+  ],
+  [
+    "Device",
+    "Dispositivo"
+  ],
+  [
+    "App Version",
+    "Versão da aplicação"
+  ],
+  [
+    "Location",
+    "Localização"
+  ],
+  [
+    "Unknown Location",
+    "Localização desconhecida"
+  ],
+  [
+    "Changes",
+    "Alterações"
+  ],
+  [
+    "Object",
+    "Objeto"
+  ],
+  [
+    "Audit Logs",
+    "Registos de auditoria"
+  ],
+  [
+    "API Requests",
+    "Pedidos à API"
+  ],
+  [
+    "Display events between",
+    "Mostrar eventos entre"
+  ],
+  [
+    "and",
+    "e"
+  ],
+  [
+    "Apply",
+    "Aplicar"
+  ],
+  [
+    "Filter By Email Address...",
+    "Filtrar por endereço de e-mail…"
+  ],
+  [
+    "Action",
+    "Ação"
+  ],
+  [
+    "Endpoint",
+    "Ponto de extremidade"
+  ],
+  [
+    "Response Time",
+    "Tempo de resposta"
+  ],
+  [
+    "admin",
+    "administrador"
+  ],
+  [
+    "Request",
+    "Pedido"
+  ],
+  [
+    "Method",
+    "Método"
+  ],
+  [
+    "Params",
+    "Parâmetros"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Foi-lhe concedido acesso a este cofre. Para ver o conteúdo, é necessário que outra pessoa com acesso ao cofre inicie sessão na respetiva conta. Este aviso desaparece automaticamente assim que tiver acesso total."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Não foi possível sincronizar as alterações locais porque ocorreu um problema ao obter informações sobre o Space a que este cofre pertence. Se o problema persistir, contacte o apoio ao cliente."
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Não foi possível sincronizar as alterações locais porque o Space a que este cofre pertence está congelado."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "Não foi possível sincronizar as alterações locais porque não tem permissão de escrita neste cofre."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "Atualize o servidor Padloc para sincronizar cofres que contêm chaves de acesso."
+  ],
+  [
+    "This group name is not available!",
+    "Este nome de grupo não está disponível."
+  ],
+  [
+    "Open",
+    "Abrir"
+  ],
+  [
+    "Date",
+    "Data"
+  ],
+  [
+    "Month",
+    "Mês"
+  ],
+  [
+    "Credit Card Number",
+    "Número do cartão de crédito"
+  ],
+  [
+    "PIN",
+    "PIN"
+  ],
+  [
+    "Plain Text",
+    "Texto simples"
+  ],
+  [
+    "Richtext / Markdown",
+    "Texto formatado / Markdown"
+  ],
+  [
+    "Website / App",
+    "Site / Aplicação"
+  ],
+  [
+    "Computer",
+    "Computador"
+  ],
+  [
+    "Credit Card",
+    "Cartão de crédito"
+  ],
+  [
+    "Bank Account",
+    "Conta bancária"
+  ],
+  [
+    "Account Owner",
+    "Titular da conta"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "PIN do cartão"
+  ],
+  [
+    "WIFI Password",
+    "Palavra-passe da rede Wi-Fi"
+  ],
+  [
+    "Passport",
+    "Passaporte"
+  ],
+  [
+    "Passport Number",
+    "Número do passaporte"
+  ],
+  [
+    "Birthdate",
+    "Data de nascimento"
+  ],
+  [
+    "Birthplace",
+    "Local de nascimento"
+  ],
+  [
+    "Issued On",
+    "Data de emissão"
+  ],
+  [
+    "Note",
+    "Nota"
+  ],
+  [
+    "Authenticator",
+    "Autenticador"
+  ],
+  [
+    "Document",
+    "Documento"
+  ],
+  [
+    "Custom",
+    "Personalizado"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "Verificação de e-mail (ID do pedido: {0})"
+  ],
+  [
+    "Verify your email",
+    "Confirme o seu endereço de e-mail"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Introduza este código no Padloc para confirmar o seu endereço de e-mail."
+  ],
+  [
+    "Request ID",
+    "ID do pedido"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Se não pediu este código, pode ignorar este e-mail. Nunca partilhe o código com ninguém."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Vai precisar do código de confirmação que o proprietário do Space enviará em separado."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} enviou-lhe um convite para o Space «{2}» no {1}"
+  ],
+  [
+    "You’re invited to a Space",
+    "Recebeu um convite para um Space"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} enviou-lhe um convite para se juntar a {1} no Padloc."
+  ],
+  [
+    "View Invite",
+    "Ver convite"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Confirme a sua participação no Space «{1}» no {0}"
+  ],
+  [
+    "Confirm your membership",
+    "Confirme a sua participação"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} pediu que confirme a sua participação no Space {1} no Padloc."
+  ],
+  [
+    "Confirm Membership",
+    "Confirmar participação"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} aceitou o seu convite!"
+  ],
+  [
+    "Invite accepted",
+    "Convite aceite"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} aceitou o seu convite para se juntar a {1}."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Verifique os dados desta pessoa no Padloc e confirme a sua participação para conceder acesso ao Space."
+  ],
+  [
+    "Review Membership",
+    "Rever participação"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "Agora faz parte de {0} no {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Agora faz parte de {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Abra o Padloc para ver os cofres partilhados consigo."
+  ],
+  [
+    "Open Padloc",
+    "Abrir o Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "A localização estimada com base no endereço IP é aproximada e pode estar incorreta."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Se foi você, não precisa de fazer nada."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "No Padloc, abra Definições → Segurança. Termine as sessões que não reconhece e remova os dispositivos desconhecidos da lista de dispositivos de confiança."
+  ],
+  [
+    "Manage Logins",
+    "Gerir sessões"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Tentativa de acesso sem sucesso – {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Tentativas de acesso sem sucesso"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Alguém tentou várias vezes aceder à sua conta Padloc ({0}), sem sucesso."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Se este dispositivo era de confiança, o Padloc removeu-o automaticamente da lista de dispositivos de confiança."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Não reconhece estas tentativas?"
+  ],
+  [
+    "New Login from {0}",
+    "Novo acesso – {0}"
+  ],
+  [
+    "New login to your account",
+    "Novo acesso à sua conta"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Alguém acedeu à sua conta Padloc ({0})."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Não reconhece este acesso?"
+  ],
+  [
+    "Then change your master password.",
+    "Em seguida, altere a sua palavra-passe principal."
+  ],
+  [
+    "{0} in {1}",
+    "{0} em {1}"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} numa localização desconhecida"
+  ],
+  [
+    "unknown location",
+    "localização desconhecida"
+  ]
+]

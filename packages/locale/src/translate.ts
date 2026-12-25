@@ -1,4 +1,4 @@
-const loadLanguagePromises = new Map<string, Promise<void>>();
+const loadLanguagePromises = new Map<string, Promise<string>>();
 const languages = new Map<string, Map<string, string>>();
 let defaultLanguage = "en";
 
@@ -10,35 +10,39 @@ export function getDefaultLanguage() {
     return defaultLanguage;
 }
 
-export async function loadLanguage(lang: string, setDefault = true): Promise<void> {
-    lang = lang.toLowerCase();
+/** Map Norwegian and Chinese variants to their shared app and email catalogs. */
+export function catalogLocale(locale: string) {
+    const tag = locale.toLowerCase().replace(/_/g, "-");
+    const [language, variant] = tag.split("-");
+    if (language === "no") return "nb";
+    if (language === "zh") return ["hant", "tw", "hk", "mo"].includes(variant) ? "tw" : "zh";
+    return tag;
+}
 
-    if (loadLanguagePromises.has(lang)) {
-        return loadLanguagePromises.get(lang);
-    }
+// Cache the resolved catalog, not the caller's choice of default language.
+function loadCatalog(lang: string): Promise<string> {
+    const cached = loadLanguagePromises.get(lang);
+    if (cached) return cached;
 
     const promise = (async () => {
+        if (lang === "en") return lang;
         try {
             const { default: items } = await import(`../res/translations/${lang}.json`);
-
             languages.set(lang, new Map<string, string>(items));
-
-            if (setDefault) {
-                defaultLanguage = lang;
-            }
+            return lang;
         } catch (e) {
             const dashIndex = lang.lastIndexOf("-");
-            if (dashIndex !== -1) {
-                return loadLanguage(lang.substring(0, dashIndex));
-            } else {
-                throw e;
-            }
+            if (dashIndex === -1) throw e;
+            return loadCatalog(lang.substring(0, dashIndex));
         }
     })();
-
     loadLanguagePromises.set(lang, promise);
-
     return promise;
+}
+
+export async function loadLanguage(lang: string, setDefault = true): Promise<void> {
+    const resolved = await loadCatalog(catalogLocale(lang));
+    if (setDefault) defaultLanguage = resolved;
 }
 
 /**
@@ -57,6 +61,17 @@ export function resolveLanguage(locale: string, supportedLanguages: { [lang: str
     }
 
     return Object.keys(supportedLanguages)[0];
+}
+
+/** Substitute each argument once, keeping user-provided dollar signs and placeholders literal. */
+export function formatTranslation(message: string, args: string[]) {
+    return message.replace(/\{(\d+)\}/g, (token, index) => args[Number(index)] ?? token);
+}
+
+/** A translator bound to one catalog, independent of the application's current language. */
+export function createTranslator(entries: string[][] = []) {
+    const catalog = new Map(entries.map(([source, translation]) => [source, translation] as const));
+    return (message: string, ...args: string[]) => formatTranslation(catalog.get(message) || message, args);
 }
 
 /**

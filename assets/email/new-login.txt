@@ -1,12 +1,12 @@
-New login to your account
+{{ heading }}
 
-Someone signed in to your Padloc account from {{ location }}.
+{{ intro }}
 
-If this was you, no action is needed.
+{{ reassurance }}
 
-Don’t recognize this login? Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices. Then change your master password.
+{{ warning }} {{ instructions }} {{ passwordAdvice }}
 
-Manage Logins
+{{ action }}
 {{ manageLoginsUrl }}
 
 {{ geoipAttribution }}

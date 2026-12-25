@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "OK"
+  ],
+  [
+    "Something Went Wrong",
+    "Noe gikk galt"
+  ],
+  [
+    "Menu",
+    "Meny"
+  ],
+  [
+    "Vaults & Items",
+    "Hvelv og elementer"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "Invitasjoner"
+  ],
+  [
+    "Create Shared Space",
+    "Opprett et delt Space"
+  ],
+  [
+    "Security Report",
+    "Sikkerhetsrapport"
+  ],
+  [
+    "Settings",
+    "Innstillinger"
+  ],
+  [
+    "o f f l i n e",
+    "o f f l i n e"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "Appen kan ikke koble til serverne for {0} akkurat nå. Det skyldes trolig at du mangler internettforbindelse. Du kan fortsatt åpne hvelvene dine og opprette eller redigere elementer, men endringene synkroniseres først når du er på nett igjen."
+  ],
+  [
+    "You're Offline",
+    "Du er frakoblet"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Denne enheten støtter ikke biometrisk opplåsing."
+  ],
+  [
+    "Device Not Supported",
+    "Enheten støttes ikke"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Vil du aktivere biometrisk opplåsing på denne enheten?"
+  ],
+  [
+    "Setup",
+    "Konfigurer"
+  ],
+  [
+    "Cancel",
+    "Avbryt"
+  ],
+  [
+    "Biometric Unlock",
+    "Biometrisk opplåsing"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "Biometrisk autentisering mislyktes. Oppsettet avbrytes. Årsak: {0}"
+  ],
+  [
+    "Setup Failed",
+    "Oppsettet mislyktes"
+  ],
+  [
+    "Please enter your master password!",
+    "Skriv inn hovedpassordet ditt."
+  ],
+  [
+    "Enter Master Password",
+    "Skriv inn hovedpassord"
+  ],
+  [
+    "Enter master password",
+    "Skriv inn hovedpassord"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Feil passord. Prøv igjen."
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "Biometrisk opplåsing er aktivert!"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Vil du slette dette vedlegget?"
+  ],
+  [
+    "Delete",
+    "Slett"
+  ],
+  [
+    "Delete Attachment",
+    "Slett vedlegg"
+  ],
+  [
+    "Download failed!",
+    "Nedlastingen mislyktes."
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Vil du lagre filen på harddisken? ADVARSEL: Filen vil da ligge ubeskyttet på harddisken."
+  ],
+  [
+    "Save",
+    "Lagre"
+  ],
+  [
+    "Save To Disk",
+    "Lagre på disk"
+  ],
+  [
+    "Edit Name",
+    "Rediger navn"
+  ],
+  [
+    "Attachment Name",
+    "Navn på vedlegg"
+  ],
+  [
+    "Enter attachment name",
+    "Skriv inn navnet på vedlegget"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Gi vedlegget et navn."
+  ],
+  [
+    "Unknown File Type",
+    "Ukjent filtype"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "laster ned… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Ingen forhåndsvisning tilgjengelig."
+  ],
+  [
+    "Enter Attachment Name",
+    "Skriv inn navnet på vedlegget"
+  ],
+  [
+    "Unnamed",
+    "Uten navn"
+  ],
+  [
+    "View",
+    "Vis"
+  ],
+  [
+    "Download",
+    "Last ned"
+  ],
+  [
+    "Copied To Clipboard",
+    "Kopiert til utklippstavlen"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Kunne ikke kopiere til utklippstavlen. Prøv igjen."
+  ],
+  [
+    "Clipboard Error",
+    "Feil på utklippstavlen"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Kunne ikke tømme utklippstavlen. Prøv igjen."
+  ],
+  [
+    "More",
+    "Mer"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Skriv inn minst én e-postadresse."
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Du har skrevet inn for mange e-postadresser. Fjern noen før du sender."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Noen av e-postadressene ser ut til å være ugyldige."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Noe gikk galt. Prøv igjen senere."
+  ],
+  [
+    "Invite New Members",
+    "Inviter nye medlemmer"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Skriv inn opptil {0} e-postadresser til personene du vil invitere. Skill adressene med mellomrom eller komma."
+  ],
+  [
+    "Enter Email Address",
+    "Skriv inn e-postadresse"
+  ],
+  [
+    "Submit",
+    "Send"
+  ],
+  [
+    "New Vault Item",
+    "Nytt element i hvelvet"
+  ],
+  [
+    "Select Vault",
+    "Velg hvelv"
+  ],
+  [
+    "Item Type",
+    "Elementtype"
+  ],
+  [
+    "Create",
+    "Opprett"
+  ],
+  [
+    "Current Tab",
+    "Gjeldende fane"
+  ],
+  [
+    "Username",
+    "Brukernavn"
+  ],
+  [
+    "Password",
+    "Passord"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Gi ditt Space et navn."
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Noe gikk galt. Prøv igjen senere."
+  ],
+  [
+    "Create a Space",
+    "Opprett et Space"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Del passord og andre elementer trygt med familie, venner eller kolleger."
+  ],
+  [
+    "Space Name",
+    "Navn på Space"
+  ],
+  [
+    "Enter Space Name",
+    "Skriv inn navn på Space"
+  ],
+  [
+    "Create Space",
+    "Opprett Space"
+  ],
+  [
+    "All Vaults",
+    "Alle hvelv"
+  ],
+  [
+    "Export Data",
+    "Eksporter data"
+  ],
+  [
+    "Target Vault",
+    "Målhvelv"
+  ],
+  [
+    "Password-protected",
+    "Passordbeskyttet"
+  ],
+  [
+    "Unencrypted",
+    "Ukryptert"
+  ],
+  [
+    "Format",
+    "Format"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "ADVARSEL: Når du eksporterer til CSV, lagres dataene uten kryptering. Alle kan lese dem. Vi anbefaler på det sterkeste at du heller eksporterer til en sikker, kryptert fil."
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "CSV-eksport inkluderer ikke passnøkler. Velg kryptert eksport for å sikkerhetskopiere dem."
+  ],
+  [
+    "Export {0} Items",
+    "Eksporter {0} elementer"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Velg et passord for å beskytte sikkerhetskopien."
+  ],
+  [
+    "Choose Password",
+    "Velg passord"
+  ],
+  [
+    "Please choose a password!",
+    "Velg et passord."
+  ],
+  [
+    "Please repeat the password!",
+    "Gjenta passordet."
+  ],
+  [
+    "Password not repeated correctly!",
+    "Passordene er ikke like."
+  ],
+  [
+    "Expand",
+    "Utvid"
+  ],
+  [
+    "Copy",
+    "Kopier"
+  ],
+  [
+    "Edit",
+    "Rediger"
+  ],
+  [
+    "empty",
+    "tom"
+  ],
+  [
+    "Enter text",
+    "Skriv inn tekst"
+  ],
+  [
+    "Enter Secret",
+    "Skriv inn hemmelig nøkkel"
+  ],
+  [
+    "Scan QR Code",
+    "Skann QR-kode"
+  ],
+  [
+    "Enter Password",
+    "Skriv inn passord"
+  ],
+  [
+    "Enter Value Here",
+    "Skriv inn verdi her"
+  ],
+  [
+    "Enter Field Name",
+    "Skriv inn feltnavn"
+  ],
+  [
+    "Remove Field",
+    "Fjern felt"
+  ],
+  [
+    "Generate Password",
+    "Generer passord"
+  ],
+  [
+    "Use",
+    "Bruk"
+  ],
+  [
+    "Discard",
+    "Forkast"
+  ],
+  [
+    "Password Generator",
+    "Passordgenerator"
+  ],
+  [
+    "Dash",
+    "Bindestrek"
+  ],
+  [
+    "Underscore",
+    "Understrek"
+  ],
+  [
+    "Slash",
+    "Skråstrek"
+  ],
+  [
+    "Space Character",
+    "Mellomrom"
+  ],
+  [
+    "passphrase",
+    "passordfrase"
+  ],
+  [
+    "random string",
+    "tilfeldig tegnstreng"
+  ],
+  [
+    "Word Separator",
+    "Ordskilletegn"
+  ],
+  [
+    "Language",
+    "Språk"
+  ],
+  [
+    "words",
+    "ord"
+  ],
+  [
+    "length",
+    "lengde"
+  ],
+  [
+    "Remove {0} from group",
+    "Fjern {0} fra gruppen"
+  ],
+  [
+    "Add {0} to group",
+    "Legg til {0} i gruppen"
+  ],
+  [
+    "Nothing Found",
+    "Ingen treff"
+  ],
+  [
+    "Please enter a Group name!",
+    "Skriv inn et gruppenavn."
+  ],
+  [
+    "Group name required!",
+    "Gruppenavn er påkrevd"
+  ],
+  [
+    "Couldn’t Save Group",
+    "Kunne ikke lagre gruppen"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "Vil du fjerne gruppen fra dette Space?"
+  ],
+  [
+    "Remove",
+    "Fjern"
+  ],
+  [
+    "Remove Group",
+    "Fjern gruppe"
+  ],
+  [
+    "No group selected.",
+    "Ingen gruppe valgt."
+  ],
+  [
+    "Rename",
+    "Gi nytt navn"
+  ],
+  [
+    "Duplicate",
+    "Dupliser"
+  ],
+  [
+    "Group access",
+    "Gruppetilgang"
+  ],
+  [
+    "Restored from {0}",
+    "Gjenopprettet fra {0}"
+  ],
+  [
+    "by {0}",
+    "av {0}"
+  ],
+  [
+    "You",
+    "Du"
+  ],
+  [
+    "Unknown user",
+    "Ukjent bruker"
+  ],
+  [
+    "Name",
+    "Navn"
+  ],
+  [
+    "<Unnamed>",
+    "<Uten navn>"
+  ],
+  [
+    "Tags",
+    "Tagger"
+  ],
+  [
+    "Restore",
+    "Gjenopprett"
+  ],
+  [
+    "no tags",
+    "ingen tagger"
+  ],
+  [
+    "Fields",
+    "Felter"
+  ],
+  [
+    "no value",
+    "ingen verdi"
+  ],
+  [
+    "restore",
+    "gjenopprett"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Vil du gjenopprette denne versjonen av elementet?"
+  ],
+  [
+    "Restore Version",
+    "Gjenopprett versjon"
+  ],
+  [
+    "Generates rotating codes",
+    "Genererer koder som endres jevnlig"
+  ],
+  [
+    "Ignore/skip this column",
+    "Hopp over denne kolonnen"
+  ],
+  [
+    "Import Data",
+    "Importer data"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Velg riktig navn og type for hver kolonne nedenfor."
+  ],
+  [
+    "First row contains field names",
+    "Første rad inneholder feltnavn"
+  ],
+  [
+    "Name Column",
+    "Navnekolonne"
+  ],
+  [
+    "Tags Column",
+    "Kolonne med tagger"
+  ],
+  [
+    "None",
+    "Ingen"
+  ],
+  [
+    "Column {0}",
+    "Kolonne {0}"
+  ],
+  [
+    "Field Name",
+    "Feltnavn"
+  ],
+  [
+    "Enter field name",
+    "Skriv inn feltnavn"
+  ],
+  [
+    "Field Type",
+    "Felttype"
+  ],
+  [
+    "Import {0} Items",
+    "Importer {0} elementer"
+  ],
+  [
+    "This file is protected by a password.",
+    "Filen er passordbeskyttet."
+  ],
+  [
+    "Wrong Password",
+    "Feil passord"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "{0} elementer er importert."
+  ],
+  [
+    "Import Complete",
+    "Import fullført"
+  ],
+  [
+    "expired",
+    "utløpt"
+  ],
+  [
+    "accepted",
+    "godtatt"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "Bekreftelseskode kreves"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Skriv inn en bekreftelseskode."
+  ],
+  [
+    "Invalid Confirmation Code",
+    "Ugyldig bekreftelseskode"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Feil bekreftelseskode. Prøv igjen."
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "Kunne ikke godta invitasjonen"
+  ],
+  [
+    "Invite Accepted",
+    "Invitasjon godtatt"
+  ],
+  [
+    "Invite",
+    "Invitasjon"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Du har godtatt invitasjonen. Du får beskjed når du har fått tilgang."
+  ],
+  [
+    "Invite not found.",
+    "Fant ikke invitasjonen."
+  ],
+  [
+    "Dismiss",
+    "Lukk"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} ber deg bekrefte medlemskapet ditt i"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} har invitert deg til"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Du har allerede godtatt invitasjonen."
+  ],
+  [
+    "This invite has expired!",
+    "Invitasjonen er utløpt."
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Skriv inn bekreftelseskoden du fikk fra eieren av dette Space."
+  ],
+  [
+    "Confirmation Code",
+    "Bekreftelseskode"
+  ],
+  [
+    "Enter confirmation code",
+    "Skriv inn bekreftelseskode"
+  ],
+  [
+    "Accept Invite",
+    "Godta invitasjon"
+  ],
+  [
+    "Not Now",
+    "Ikke nå"
+  ],
+  [
+    "This invite has expired",
+    "Invitasjonen er utløpt"
+  ],
+  [
+    "Accepted",
+    "Godtatt"
+  ],
+  [
+    "expires {0}",
+    "utløper {0}"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Vil du slette invitasjonen?"
+  ],
+  [
+    "Delete Invite",
+    "Slett invitasjon"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "Kunne ikke slette invitasjonen"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "Kunne ikke sende invitasjonen på nytt"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} er lagt til i ditt Space!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "Kunne ikke bekrefte invitasjonen"
+  ],
+  [
+    "No invite selected.",
+    "Ingen invitasjon valgt."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} har bekreftet medlemskapet sitt i"
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} har godtatt invitasjonen din til"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "Personen trenger også denne bekreftelseskoden. Send den separat:"
+  ],
+  [
+    "Resend",
+    "Send på nytt"
+  ],
+  [
+    "No item selected.",
+    "Ingen elementer valgt."
+  ],
+  [
+    "Restored",
+    "Gjenopprettet"
+  ],
+  [
+    "Created",
+    "Opprettet"
+  ],
+  [
+    "Edited",
+    "Redigert"
+  ],
+  [
+    "Enter Item Name",
+    "Skriv inn navnet på elementet"
+  ],
+  [
+    "Favorite",
+    "Favoritt"
+  ],
+  [
+    "Field",
+    "Felt"
+  ],
+  [
+    "More Options",
+    "Flere alternativer"
+  ],
+  [
+    "Move To Vault ...",
+    "Flytt til hvelv…"
+  ],
+  [
+    "Delete Item",
+    "Slett element"
+  ],
+  [
+    "tags",
+    "tagger"
+  ],
+  [
+    "Add Field",
+    "Legg til felt"
+  ],
+  [
+    "Passkey",
+    "Passnøkkel"
+  ],
+  [
+    "Passkeys",
+    "Passnøkler"
+  ],
+  [
+    "Last used",
+    "Sist brukt"
+  ],
+  [
+    "Never",
+    "Aldri"
+  ],
+  [
+    "Remove passkey",
+    "Fjern passnøkkel"
+  ],
+  [
+    "Attachments",
+    "Vedlegg"
+  ],
+  [
+    "Upload Attachment",
+    "Last opp vedlegg"
+  ],
+  [
+    "Drag files here to upload",
+    "Dra filer hit for å laste dem opp"
+  ],
+  [
+    "Expiration",
+    "Utløp"
+  ],
+  [
+    "Expire",
+    "Utløper"
+  ],
+  [
+    "Days",
+    "Dager"
+  ],
+  [
+    "days after being updated.",
+    "dager etter siste oppdatering."
+  ],
+  [
+    "Remove Expiration",
+    "Fjern utløpsdato"
+  ],
+  [
+    "Expires",
+    "Utløper"
+  ],
+  [
+    "Expired",
+    "Utløp"
+  ],
+  [
+    "Add Expiration",
+    "Legg til utløpsdato"
+  ],
+  [
+    "History",
+    "Historikk"
+  ],
+  [
+    "Current Version",
+    "Gjeldende versjon"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Vil du fjerne dette feltet?"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "Vil du slette passnøkkelen fra Padloc? For å tilbakekalle den må du også fjerne den i sikkerhetsinnstillingene for kontoen din på {0}."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Vil du slette elementet og alle passnøklene som tilhører det? For å tilbakekalle nøklene må du også fjerne dem på nettstedene der du registrerte dem."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Vil du slette dette elementet?"
+  ],
+  [
+    "Delete Vault Item",
+    "Slett element fra hvelvet"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Elementer med vedlegg kan ikke flyttes."
+  ],
+  [
+    "Can’t Move Item",
+    "Kan ikke flytte elementet"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "Filen er for stor. Den kan være på maks 5 MB."
+  ],
+  [
+    "File Too Large",
+    "Filen er for stor"
+  ],
+  [
+    "File uploaded successfully!",
+    "Filen er lastet opp."
+  ],
+  [
+    "Invalid QR Code",
+    "Ugyldig QR-kode"
+  ],
+  [
+    "New Item",
+    "Nytt element"
+  ],
+  [
+    "copied",
+    "kopiert"
+  ],
+  [
+    "No Fields",
+    "Ingen felter"
+  ],
+  [
+    "This item has no fields.",
+    "Dette elementet har ingen felter."
+  ],
+  [
+    "Your search did not match any items.",
+    "Ingen elementer samsvarte med søket ditt."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "Hvelvet har ingen elementer ennå."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "Du har ingen vedlegg ennå."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "Du har ingen passnøkler ennå."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "Du har ingen favoritter ennå."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Du har ikke brukt noen elementer i det siste."
+  ],
+  [
+    "You don't have any items yet.",
+    "Du har ingen elementer ennå."
+  ],
+  [
+    "Favorites",
+    "Favoritter"
+  ],
+  [
+    "Recently Used",
+    "Nylig brukt"
+  ],
+  [
+    "Search...",
+    "Søk…"
+  ],
+  [
+    "{0} items selected",
+    "{0} elementer valgt"
+  ],
+  [
+    "Type To Search",
+    "Skriv for å søke"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Noen av de valgte elementene kan ikke slettes fordi du mangler skrivetilgang til hvelvene de ligger i. Vil du slette de andre elementene?"
+  ],
+  [
+    "Yes",
+    "Ja"
+  ],
+  [
+    "No",
+    "Nei"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "Enkelte elementer kan ikke slettes"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Vil du slette disse elementene? Handlingen kan ikke angres."
+  ],
+  [
+    "Delete {0} Items",
+    "Slett {0} elementer"
+  ],
+  [
+    "Delete Items",
+    "Slett elementer"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Noen av de valgte elementene har vedlegg og kan ikke flyttes. Vil du flytte de andre elementene?"
+  ],
+  [
+    "Items with Attachments",
+    "Elementer med vedlegg"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Noen av de valgte elementene kan ikke flyttes fordi du mangler skrivetilgang til hvelvene de ligger i. Vil du flytte de andre elementene?"
+  ],
+  [
+    "Read-Only Items",
+    "Skrivebeskyttede elementer"
+  ],
+  [
+    "Authentication Failed",
+    "Autentiseringen mislyktes"
+  ],
+  [
+    "Try Again",
+    "Prøv igjen"
+  ],
+  [
+    "Try Another Method",
+    "Prøv en annen metode"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Skriv inn en gyldig e-postadresse."
+  ],
+  [
+    "Invalid Email Address",
+    "Ugyldig e-postadresse"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Det finnes ingen konto med denne e-postadressen."
+  ],
+  [
+    "Sign Up",
+    "Registrer deg"
+  ],
+  [
+    "Account Not Found",
+    "Fant ikke kontoen"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Vil du legge til denne enheten som en klarert enhet?"
+  ],
+  [
+    "Add Trusted Device",
+    "Legg til klarert enhet"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "Vi kunne ikke bekrefte e-postadressen din. Start på nytt."
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Feil hovedpassord. Prøv igjen."
+  ],
+  [
+    "Can't remember your master password?",
+    "Har du glemt hovedpassordet ditt?"
+  ],
+  [
+    "Recover Account",
+    "Gjenopprett konto"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "Vi kunne ikke bekrefte økten din. Start på nytt."
+  ],
+  [
+    "Login Failed",
+    "Innloggingen mislyktes"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "Vi anbefaler et tilfeldig generert passord som er både sterkt og lett å huske."
+  ],
+  [
+    "Keep This One",
+    "Behold dette"
+  ],
+  [
+    "Generate Another",
+    "Generer et nytt"
+  ],
+  [
+    "Choose My Own",
+    "Velg mitt eget"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Vil du ha et annet hovedpassord?"
+  ],
+  [
+    "Choose Own Master Password",
+    "Velg eget hovedpassord"
+  ],
+  [
+    "Master password",
+    "Hovedpassord"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "Passordet er svakt og gjør det lettere for angripere å knekke krypteringen som beskytter dataene dine. Velg et lengre passord eller bland store og små bokstaver, spesialtegn og tall."
+  ],
+  [
+    "Choose Different Password",
+    "Velg et annet passord"
+  ],
+  [
+    "Use Anyway",
+    "Bruk likevel"
+  ],
+  [
+    "WARNING: Weak Password",
+    "ADVARSEL: Svakt passord"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "Hovedpassordene er ikke like. Prøv igjen."
+  ],
+  [
+    "Server error.",
+    "Serverfeil."
+  ],
+  [
+    "Sign-Up Failed",
+    "Registreringen mislyktes"
+  ],
+  [
+    "An account with this email address already exists!",
+    "Det finnes allerede en konto med denne e-postadressen."
+  ],
+  [
+    "Login",
+    "Logg inn"
+  ],
+  [
+    "Change Email",
+    "Endre e-postadresse"
+  ],
+  [
+    "Account Exists",
+    "Kontoen finnes allerede"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Du har ingen Padloc 4-konto ennå, men vi fant en konto fra en eldre versjon. Vil du flytte kontoen til Padloc 4 nå?"
+  ],
+  [
+    "Migrate",
+    "Flytt"
+  ],
+  [
+    "Learn More",
+    "Les mer"
+  ],
+  [
+    "Migrating Account",
+    "Flytter kontoen"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "Kontoen din og alle tilhørende data er flyttet. Vil du slette den gamle kontoen nå?"
+  ],
+  [
+    "Delete Legacy Account",
+    "Slett gammel konto"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Ferdig! Du får ikke tilgang til Padloc 4-kontoen din med eldre versjoner av appen. Installer den nyeste versjonen på alle enhetene dine. Du finner nedlastingslenker for alle plattformer på https://padloc.app/downloads/. Lykke til med Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "Flytting fullført"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Vi kunne ikke fullføre flyttingen av dataene dine."
+  ],
+  [
+    "Migration Failed",
+    "Flyttingen mislyktes"
+  ],
+  [
+    "Admin Portal",
+    "Administratorportal"
+  ],
+  [
+    "has invited you to join their Space",
+    "har invitert deg til sitt Space"
+  ],
+  [
+    "Enter email address",
+    "Skriv inn e-postadresse"
+  ],
+  [
+    "Email Address",
+    "E-postadresse"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Velkommen! Skriv inn e-postadressen din for å fortsette."
+  ],
+  [
+    "Continue",
+    "Fortsett"
+  ],
+  [
+    "Display name",
+    "Visningsnavn"
+  ],
+  [
+    "Enter display name",
+    "Skriv inn visningsnavn"
+  ],
+  [
+    "Create Account",
+    "Opprett konto"
+  ],
+  [
+    "Master Password",
+    "Hovedpassord"
+  ],
+  [
+    "Say hello to your",
+    "Her er ditt"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Trykk for å vise]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Hold pekeren over for å vise]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Denne tilfeldige passordfrasen er laget spesielt for deg. Den er både sikker og lett å huske."
+  ],
+  [
+    "Don't like it?",
+    "Liker du den ikke?"
+  ],
+  [
+    "Try Another One",
+    "Prøv en annen"
+  ],
+  [
+    "Choose Your Own",
+    "Velg din egen"
+  ],
+  [
+    "Change Name",
+    "Endre navn"
+  ],
+  [
+    "Repeat Master Password",
+    "Gjenta hovedpassordet"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "Hovedpassordet ditt er det siste passordet du trenger å huske. Lær det utenat og del det aldri med noen, heller ikke med oss! Vi anbefaler at du skriver det ned på papir og oppbevarer det på et trygt sted til du kan det utenat."
+  ],
+  [
+    "Change Password",
+    "Endre passord"
+  ],
+  [
+    "All set!",
+    "Alt er klart!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "Kontoen din er opprettet. Lykke til med {0}!"
+  ],
+  [
+    "Get Started",
+    "Kom i gang"
+  ],
+  [
+    "Owner",
+    "Eier"
+  ],
+  [
+    "Admin",
+    "Administrator"
+  ],
+  [
+    "Member",
+    "Medlem"
+  ],
+  [
+    "Provisioned",
+    "Klargjort"
+  ],
+  [
+    "Suspended",
+    "Suspendert"
+  ],
+  [
+    "No access",
+    "Ingen tilgang"
+  ],
+  [
+    "Group",
+    "Gruppe"
+  ],
+  [
+    "Read",
+    "Les"
+  ],
+  [
+    "Write",
+    "Skriv"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Dette Space har ingen grupper ennå."
+  ],
+  [
+    "Add to group",
+    "Legg til i gruppe"
+  ],
+  [
+    "Remove from {0}",
+    "Fjern fra {0}"
+  ],
+  [
+    "Add to {0}",
+    "Legg til i {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Noe gikk galt under behandlingen av forespørselen din. Prøv igjen senere."
+  ],
+  [
+    "Couldn’t Save Member",
+    "Kunne ikke lagre medlemmet"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "Vil du fjerne dette medlemmet fra dette Space?"
+  ],
+  [
+    "Remove Member",
+    "Fjern medlem"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "Kunne ikke fjerne medlemmet"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Vil du gjøre medlemmet til administrator? Administratorer kan administrere hvelv, grupper og tillatelser."
+  ],
+  [
+    "Make Admin",
+    "Gjør til administrator"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "Kunne ikke gjøre medlemmet til administrator"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Vil du overføre eierskapet til dette Space til {0}?"
+  ],
+  [
+    "Make Owner",
+    "Gjør til eier"
+  ],
+  [
+    "Transfer Ownership",
+    "Overfør eierskap"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Eierskapet til dette Space er overført."
+  ],
+  [
+    "Ownership Transferred",
+    "Eierskap overført"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "Overføring av eierskap mislyktes"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Vil du fjerne administratorrollen fra medlemmet?"
+  ],
+  [
+    "Remove Admin",
+    "Fjern administrator"
+  ],
+  [
+    "Remove Admin Role",
+    "Fjern administratorrolle"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "Kunne ikke fjerne administratorrollen"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Vil du suspendere medlemmet?"
+  ],
+  [
+    "Suspend Member",
+    "Suspender medlem"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "Kunne ikke suspendere medlemmet"
+  ],
+  [
+    "No member selected.",
+    "Ingen medlemmer valgt."
+  ],
+  [
+    "Suspend",
+    "Suspender"
+  ],
+  [
+    "Unsuspend",
+    "Opphev suspensjon"
+  ],
+  [
+    "Member access",
+    "Medlemmets tilgang"
+  ],
+  [
+    "Close",
+    "Lukk"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "Du trenger en nyere versjon av {0} for å synkronisere hvelvet. Oppdater til nyeste versjon nå."
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Hvelvet kunne ikke synkroniseres fordi du ikke lenger har tilgang til det."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Hvelvet kunne ikke synkroniseres fordi du ikke har tilgang til innholdet for øyeblikket."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Det oppstod en ukjent feil under synkronisering av hvelvet. Kontakt kundestøtte hvis problemet vedvarer."
+  ],
+  [
+    "My Vault",
+    "Mitt hvelv"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "Ingen har delt hvelv med deg ennå."
+  ],
+  [
+    "Manage",
+    "Administrer"
+  ],
+  [
+    "New Space",
+    "Nytt Space"
+  ],
+  [
+    "Manage Tags",
+    "Administrer tagger"
+  ],
+  [
+    "Support",
+    "Brukerstøtte"
+  ],
+  [
+    "Lock App",
+    "Lås appen"
+  ],
+  [
+    "Theme:",
+    "Tema:"
+  ],
+  [
+    "Last Sync:",
+    "Siste synkronisering:"
+  ],
+  [
+    "{0} Items",
+    "{0} elementer"
+  ],
+  [
+    "Move {0} To",
+    "Flytt {0} til"
+  ],
+  [
+    "No target vaults available!",
+    "Det finnes ingen hvelv å flytte til."
+  ],
+  [
+    "Vault",
+    "Hvelv"
+  ],
+  [
+    "Move Item",
+    "Flytt element"
+  ],
+  [
+    "Move Items",
+    "Flytt elementer"
+  ],
+  [
+    "Couldn’t Move Items",
+    "Kunne ikke flytte elementene"
+  ],
+  [
+    "Members",
+    "Medlemmer"
+  ],
+  [
+    "Groups",
+    "Grupper"
+  ],
+  [
+    "Vaults",
+    "Hvelv"
+  ],
+  [
+    "via",
+    "via"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "Dette Space har ingen hvelv ennå."
+  ],
+  [
+    "Access to {0}",
+    "Tilgang til {0}"
+  ],
+  [
+    "Add members",
+    "Legg til medlemmer"
+  ],
+  [
+    "Search members",
+    "Søk etter medlemmer"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Vil du slette dette Space? Alle tilknyttede hvelv og innholdet i dem går tapt. Handlingen kan ikke angres."
+  ],
+  [
+    "Delete Space",
+    "Slett Space"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Skriv 'DELETE' for å bekrefte"
+  ],
+  [
+    "Space deleted successfully.",
+    "Ditt Space er slettet."
+  ],
+  [
+    "Rename Space",
+    "Gi Space nytt navn"
+  ],
+  [
+    "Company Name",
+    "Firmanavn"
+  ],
+  [
+    "Enter company name",
+    "Skriv inn firmanavn"
+  ],
+  [
+    "Please enter a name!",
+    "Skriv inn et navn."
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Vil du bytte ut krypteringsnøklene for dette Space? Alle medlemskap må bekreftes på nytt, men ingen data går tapt."
+  ],
+  [
+    "Confirm",
+    "Bekreft"
+  ],
+  [
+    "Rotate Space Keys",
+    "Bytt nøkler for Space"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Nøklene for dette Space er byttet ut. Alle medlemmene er bedt om å bekrefte medlemskapet sitt."
+  ],
+  [
+    "Space Keys Rotated",
+    "Nøkler for Space er byttet ut"
+  ],
+  [
+    "Key Rotation Failed",
+    "Nøkkelbyttet mislyktes"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Vil du aktivere katalogsynkronisering via SCIM for dette Space? Du får en unik nettadresse som du angir på Active Directory- eller LDAP-serveren for å synkronisere og klargjøre medlemmer."
+  ],
+  [
+    "Enable Directory Sync",
+    "Aktiver katalogsynkronisering"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vil du deaktivere katalogsynkronisering? Medlemmene blir ikke lenger synkronisert og klargjort automatisk."
+  ],
+  [
+    "Disable Directory Sync",
+    "Deaktiver katalogsynkronisering"
+  ],
+  [
+    "Security",
+    "Sikkerhet"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Bytt kryptografiske nøkler"
+  ],
+  [
+    "Billing",
+    "Fakturering"
+  ],
+  [
+    "Manage Billing",
+    "Administrer fakturering"
+  ],
+  [
+    "Change Space Name",
+    "Endre navn på Space"
+  ],
+  [
+    "Directory Sync",
+    "Katalogsynkronisering"
+  ],
+  [
+    "SCIM Tenant Url",
+    "URL for SCIM-leier"
+  ],
+  [
+    "Tenant URL",
+    "URL for leier"
+  ],
+  [
+    "SCIM Secret Token",
+    "Hemmelig SCIM-token"
+  ],
+  [
+    "Secret Token",
+    "Hemmelig token"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "{0} invitasjoner er opprettet."
+  ],
+  [
+    "Invites Created",
+    "Invitasjoner opprettet"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "Invitasjoner som venter på bekreftelse fra deg"
+  ],
+  [
+    "Create Group",
+    "Opprett gruppe"
+  ],
+  [
+    "Create Vault",
+    "Opprett hvelv"
+  ],
+  [
+    "This Space is frozen",
+    "Dette Space er fryst"
+  ],
+  [
+    "Review Billing",
+    "Se gjennom fakturering"
+  ],
+  [
+    "Frozen",
+    "Fryst"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "Dette Space har ingen invitasjoner ennå."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "Kunne ikke skanne QR-koden. Feil: "
+  ],
+  [
+    "QR Scan Failed",
+    "QR-skanningen mislyktes"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "Kunne ikke stoppe QR-skanneren. Lukk appen og åpne den på nytt."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "Kunne ikke stoppe skanneren"
+  ],
+  [
+    "Public Key Fingerprint",
+    "Fingeravtrykk for offentlig nøkkel"
+  ],
+  [
+    "Back To Login",
+    "Tilbake til innlogging"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Skriv inn e-postadressen din og det nye hovedpassordet."
+  ],
+  [
+    "New Master Password",
+    "Nytt hovedpassord"
+  ],
+  [
+    "Enter new master password",
+    "Skriv inn nytt hovedpassord"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "ADVARSEL: Svakt passord!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "VIKTIG, LES NØYE: {0} er laget slik at vi ikke kan få tilgang til krypterte data i hvelvene dine, selv om vi ville. Dette er avgjørende for sikkerheten, men det innebærer også følgende:"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "Alle data i det private hvelvet ditt går tapt for godt og kan ikke gjenopprettes."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Medlemskapene dine i alle Spaces blir midlertidig suspendert til de respektive eierne bekrefter dem."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Alle medlemmer i Spaces du eier, blir midlertidig suspendert til du bekrefter dem."
+  ],
+  [
+    "Please enter a master password!",
+    "Skriv inn et hovedpassord."
+  ],
+  [
+    "Master Password Required",
+    "Hovedpassord kreves"
+  ],
+  [
+    "Passwords Don’t Match",
+    "Passordene er ikke like"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "Alle data i det personlige hvelvet ditt **BLIR SLETTET** og kan ikke gjenopprettes!"
+  ],
+  [
+    "Delete data and recover account",
+    "Slett data og gjenopprett konto"
+  ],
+  [
+    "Account recovery successful!",
+    "Kontoen er gjenopprettet!"
+  ],
+  [
+    "Account Recovery",
+    "Kontogjenoppretting"
+  ],
+  [
+    "All",
+    "Alle"
+  ],
+  [
+    "Info",
+    "Info"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Alle sikkerhetsrapporter er deaktivert."
+  ],
+  [
+    "Enable In Settings",
+    "Aktiver i innstillingene"
+  ],
+  [
+    "Text Mode",
+    "Tekstmodus"
+  ],
+  [
+    "Bold",
+    "Fet"
+  ],
+  [
+    "Italic",
+    "Kursiv"
+  ],
+  [
+    "Strikethrough",
+    "Gjennomstreket"
+  ],
+  [
+    "Unordered List",
+    "Punktliste"
+  ],
+  [
+    "Ordered List",
+    "Nummerert liste"
+  ],
+  [
+    "Blockquote",
+    "Blokksitat"
+  ],
+  [
+    "Code Block",
+    "Kodeblokk"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Sett inn vannrett linje"
+  ],
+  [
+    "Enter note",
+    "Skriv inn notat"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Dra for å endre rekkefølgen, eller bruk piltastene opp og ned"
+  ],
+  [
+    "Clear search",
+    "Tøm søk"
+  ],
+  [
+    "Read-only",
+    "Skrivebeskyttet"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Vil du endre e-postadressen din til {0}? Skriv inn hovedpassordet ditt for å fortsette."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "ADVARSEL: Du blir suspendert fra alle Spaces du ikke eier, og mister tilgangen til de delte hvelvene der til de respektive eierne opphever suspensjonen."
+  ],
+  [
+    "Change Email Address",
+    "Endre e-postadresse"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "E-postadressen din er endret!"
+  ],
+  [
+    "Couldn’t Change Email",
+    "Kunne ikke endre e-postadressen"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "Kunne ikke lagre visningsnavnet"
+  ],
+  [
+    "Do you really want to log out?",
+    "Vil du virkelig logge ut?"
+  ],
+  [
+    "Log Out",
+    "Logg ut"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Skriv inn hovedpassordet ditt for å fortsette."
+  ],
+  [
+    "Delete Account",
+    "Slett konto"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Vil du slette kontoen? Alle tilknyttede hvelv og innholdet i dem går tapt, og alle aktive abonnementer avsluttes umiddelbart. Handlingen kan ikke angres."
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Du eier følgende Spaces, som slettes sammen med kontoen din:"
+  ],
+  [
+    "Account",
+    "Konto"
+  ],
+  [
+    "Profile",
+    "Profil"
+  ],
+  [
+    "Email",
+    "E-post"
+  ],
+  [
+    "Display Name",
+    "Visningsnavn"
+  ],
+  [
+    "Account Actions",
+    "Kontohandlinger"
+  ],
+  [
+    "Display",
+    "Visning"
+  ],
+  [
+    "Theme",
+    "Tema"
+  ],
+  [
+    "System",
+    "System"
+  ],
+  [
+    "Light",
+    "Lyst"
+  ],
+  [
+    "Dark",
+    "Mørkt"
+  ],
+  [
+    "List View",
+    "Listevisning"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "Vis feltene under navnet på hvert element. Slå av dette for å få en mer kompakt liste."
+  ],
+  [
+    "Show Fields",
+    "Vis felter"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "Vis et skjult felt når du holder pekeren over det i listen over elementer i hvelvet."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "Vis skjulte felt når pekeren holdes over dem"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "Last inn nettstedsikoner automatisk for elementer med en nettadresse."
+  ],
+  [
+    "Enable Favicons",
+    "Aktiver nettstedsikoner"
+  ],
+  [
+    "Detail View",
+    "Detaljvisning"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "Vis skjulte verdier som passord og kredittkortnumre når du holder pekeren over dem."
+  ],
+  [
+    "Extension",
+    "Utvidelse"
+  ],
+  [
+    "Badge",
+    "Merke"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Når innstillingen er på, viser et merke på utvidelsesikonet hvor mange elementer som samsvarer med den aktive fanen, hvis det finnes noen. Det kan ta opptil et minutt før endringen trer i kraft."
+  ],
+  [
+    "Enable Badge",
+    "Vis merke"
+  ],
+  [
+    "Please enter your current password!",
+    "Skriv inn gjeldende passord."
+  ],
+  [
+    "Change Master Password",
+    "Endre hovedpassord"
+  ],
+  [
+    "Enter Current Password",
+    "Skriv inn gjeldende passord"
+  ],
+  [
+    "Enter current password",
+    "Skriv inn gjeldende passord"
+  ],
+  [
+    "Now choose a new master password!",
+    "Velg et nytt hovedpassord nå."
+  ],
+  [
+    "Enter New Password",
+    "Skriv inn nytt passord"
+  ],
+  [
+    "Enter new password",
+    "Skriv inn nytt passord"
+  ],
+  [
+    "Please enter a password!",
+    "Skriv inn et passord."
+  ],
+  [
+    "Please confirm your new password!",
+    "Bekreft det nye passordet ditt."
+  ],
+  [
+    "Repeat New Password",
+    "Gjenta nytt passord"
+  ],
+  [
+    "Repeat new password",
+    "Gjenta nytt passord"
+  ],
+  [
+    "Master password changed successfully.",
+    "Hovedpassordet er endret."
+  ],
+  [
+    "Master Password Changed",
+    "Hovedpassordet er endret"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Vil du deaktivere biometrisk opplåsing på denne enheten?"
+  ],
+  [
+    "Disable",
+    "Deaktiver"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Deaktiver biometrisk opplåsing"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Hvilken metode for flerfaktorautentisering vil du legge til?"
+  ],
+  [
+    "Failed to add authenticator",
+    "Kunne ikke legge til autentiseringsmetoden"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Vil du slette denne autentiseringsmetoden?"
+  ],
+  [
+    "Delete Authenticator",
+    "Slett autentiseringsmetode"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Vil du tilbakekalle denne økten?"
+  ],
+  [
+    "Revoke",
+    "Tilbakekall"
+  ],
+  [
+    "Revoke Session",
+    "Tilbakekall økt"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Vil du fjerne denne enheten fra de klarerte enhetene dine?"
+  ],
+  [
+    "Remove Trusted Device",
+    "Fjern klarert enhet"
+  ],
+  [
+    "The test was successfull!",
+    "Testen var vellykket!"
+  ],
+  [
+    "Test Authenticator",
+    "Test autentiseringsmetode"
+  ],
+  [
+    "Test failed!",
+    "Testen mislyktes!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "Testen mislyktes. Feil: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Vil du tilbakekalle biometrisk opplåsing for enheten «{0}»?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Tilbakekall biometrisk opplåsing"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Flerfaktorautentisering"
+  ],
+  [
+    "not activated",
+    "ikke aktivert"
+  ],
+  [
+    "revoked",
+    "tilbakekalt"
+  ],
+  [
+    "never",
+    "aldri"
+  ],
+  [
+    "Test",
+    "Test"
+  ],
+  [
+    "Add MFA Method",
+    "Legg til MFA-metode"
+  ],
+  [
+    "Unknown Device",
+    "Ukjent enhet"
+  ],
+  [
+    "Active Sessions",
+    "Aktive økter"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "Aktive økter viser hvilke enheter eller nettlesere som er logget inn på kontoen din. Øktene tilbakekalles ikke automatisk når du lukker eller avinstallerer Padloc, eller når du lukker nettleserfanen hvis du bruker nettappen. Derfor kan du fortsatt se aktive økter på enheter der du ikke har brukt Padloc på lenge. Hvis du er usikker på hvilken enhet en økt tilhører, kan du tilbakekalle den."
+  ],
+  [
+    "Unknown",
+    "Ukjent"
+  ],
+  [
+    "Unknown City",
+    "Ukjent by"
+  ],
+  [
+    "Unknown Country",
+    "Ukjent land"
+  ],
+  [
+    "Current Session",
+    "Gjeldende økt"
+  ],
+  [
+    "Trusted Devices",
+    "Klarerte enheter"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "Klarerte enheter er unntatt fra flerfaktorautentisering. På disse enhetene trenger du bare e-postadressen og hovedpassordet ditt for å logge inn. Fjern enheter du har mistet eller ikke kjenner igjen."
+  ],
+  [
+    "Current Device",
+    "Denne enheten"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "Du har ingen klarerte enheter ennå."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "Denne enheten støtter ikke biometrisk opplåsing."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "Aktiver biometrisk opplåsing"
+  ],
+  [
+    "Manage other devices",
+    "Administrer andre enheter"
+  ],
+  [
+    "Weak Passwords",
+    "Svake passord"
+  ],
+  [
+    "Reused Passwords",
+    "Gjenbrukte passord"
+  ],
+  [
+    "Compromised Passwords",
+    "Lekkede passord"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Elementer som snart utløper eller har utløpt"
+  ],
+  [
+    "Email Notifications",
+    "E-postvarsler"
+  ],
+  [
+    "Failed Login Attempts",
+    "Mislykkede innloggingsforsøk"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Nye innlogginger (på nye eller ikke-klarerte enheter)"
+  ],
+  [
+    "Auto Lock",
+    "Automatisk låsing"
+  ],
+  [
+    "Lock Automatically",
+    "Lås automatisk"
+  ],
+  [
+    " min",
+    " min"
+  ],
+  [
+    "After",
+    "Etter"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Skriv inn det nye navnet på taggen."
+  ],
+  [
+    "Rename Tag",
+    "Gi taggen nytt navn"
+  ],
+  [
+    "Enter tag name",
+    "Skriv inn taggnavn"
+  ],
+  [
+    "Create Tag",
+    "Opprett tagg"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Vil du slette denne taggen? Den fjernes fra alle elementer i alle hvelv."
+  ],
+  [
+    "Delete Tag",
+    "Slett tagg"
+  ],
+  [
+    "You don't have any tags yet.",
+    "Du har ingen tagger ennå."
+  ],
+  [
+    "Unlist",
+    "Skjul i listen"
+  ],
+  [
+    "Unlisted",
+    "Skjulte"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "Skjulte tagger vises fortsatt på elementene i hvelvene, men ikke i hovedmenyen eller blant forslagene."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "Du har ingen skjulte tagger."
+  ],
+  [
+    "Remove From Unlisted",
+    "Vis i listen igjen"
+  ],
+  [
+    "Tools",
+    "Verktøy"
+  ],
+  [
+    "Import / Export",
+    "Import / eksport"
+  ],
+  [
+    "Import...",
+    "Importer…"
+  ],
+  [
+    "Export...",
+    "Eksporter…"
+  ],
+  [
+    "Add Tag",
+    "Legg til tagg"
+  ],
+  [
+    "Add Tag...",
+    "Legg til tagg…"
+  ],
+  [
+    "Type tag name...",
+    "Skriv taggnavn…"
+  ],
+  [
+    "Invalid Code",
+    "Ugyldig kode"
+  ],
+  [
+    "Welcome back,",
+    "Velkommen tilbake,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "Skriv inn hovedpassordet ditt for å låse opp appen."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "Velkommen tilbake! Skriv inn hovedpassordet ditt for å låse opp appen."
+  ],
+  [
+    "Logged In As",
+    "Logget inn som"
+  ],
+  [
+    "Enter master password.",
+    "Skriv inn hovedpassord."
+  ],
+  [
+    "Unlock",
+    "Lås opp"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "For mange mislykkede forsøk på å låse opp. Du må logge inn på nytt."
+  ],
+  [
+    "Failed To Unlock",
+    "Opplåsingen mislyktes"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Feil passord. Prøv igjen."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Vil du logge ut av denne kontoen?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "Biometrisk opplåsing er utløpt. Fullfør oppsettet for å aktivere den på nytt."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Biometrisk opplåsing mislyktes"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "Biometrisk opplåsing mislyktes. Årsak: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Lagringsgrensen er overskredet."
+  ],
+  [
+    "Upload failed! Please try again!",
+    "Opplastingen mislyktes. Prøv igjen."
+  ],
+  [
+    "uploading... {0}/{1}",
+    "laster opp… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "Prøv å laste opp igjen"
+  ],
+  [
+    "Upload",
+    "Last opp"
+  ],
+  [
+    "Items",
+    "Elementer"
+  ],
+  [
+    "Access for {0}",
+    "Tilgang for {0}"
+  ],
+  [
+    "New Vault",
+    "Nytt hvelv"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Gi hvelvet et navn."
+  ],
+  [
+    "Vault name required!",
+    "Hvelvet må ha et navn."
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Gi hvelvet et annet navn."
+  ],
+  [
+    "Reserved Name!",
+    "Reservert navn"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Tildel minst ett medlem eller én gruppe til hvelvet."
+  ],
+  [
+    "Vault Access Required",
+    "Tilgang til hvelvet kreves"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "Kunne ikke lagre hvelvet"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Vil du slette hvelvet? Alle data i det går tapt. Handlingen kan ikke angres."
+  ],
+  [
+    "Delete Vault",
+    "Slett hvelv"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Hvelvet er slettet."
+  ],
+  [
+    "No vault selected.",
+    "Ingen hvelv er valgt."
+  ],
+  [
+    "Vault access",
+    "Tilgang til hvelv"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "Appen kunne ikke koble til serverne våre. Kontroller internettforbindelsen eller prøv igjen senere."
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "Du har ingen elementer med svake passord."
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "Du har ingen elementer med gjenbrukte passord."
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "Du har ingen elementer med lekkede passord."
+  ],
+  [
+    "You don't have any expired items!",
+    "Du har ingen utløpte elementer."
+  ],
+  [
+    "You don't have any insecure items!",
+    "Du har ingen usikre elementer."
+  ],
+  [
+    "Expired Items",
+    "Utløpte elementer"
+  ],
+  [
+    "Insecure",
+    "Usikker"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "Passord er svake hvis de er for korte, har liten variasjon eller inneholder vanlige ord eller uttrykk. De gir som regel ikke god nok beskyttelse mot automatiserte forsøk på å gjette dem. Bytt dem ut med sterke, tilfeldig genererte passord."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Unngå å bruke samme passord flere steder. Hvis passordet lekker ett sted, er alle kontoer med det samme passordet i fare. Vi anbefaler et sterkt, tilfeldig og unikt passord for hvert element i hvelvet."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "Passordene er funnet i en database over kjente datalekkasjer. De er ikke lenger sikre og bør endres umiddelbart."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Utløpte elementer er ikke oppdatert innen det angitte antallet dager. Oppdater dem så snart som mulig."
+  ],
+  [
+    "One-Time Password",
+    "Engangspassord"
+  ],
+  [
+    "Card Number",
+    "Kortnummer"
+  ],
+  [
+    "Card Owner",
+    "Kortholder"
+  ],
+  [
+    "Valid Until",
+    "Gyldig til"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Notater"
+  ],
+  [
+    "Other Username",
+    "Annet brukernavn"
+  ],
+  [
+    "Cardholder Name",
+    "Kortholderens navn"
+  ],
+  [
+    "Expiry Date",
+    "Utløpsdato"
+  ],
+  [
+    "Zip Code",
+    "Postnummer"
+  ],
+  [
+    "Full Name",
+    "Fullt navn"
+  ],
+  [
+    "Phone Number",
+    "Telefonnummer"
+  ],
+  [
+    "Address 1",
+    "Adresse 1"
+  ],
+  [
+    "Address 2",
+    "Adresse 2"
+  ],
+  [
+    "City",
+    "By"
+  ],
+  [
+    "Country",
+    "Land"
+  ],
+  [
+    "State",
+    "Delstat"
+  ],
+  [
+    "{0} on {1}",
+    "{0} på {1}"
+  ],
+  [
+    "{0} Device",
+    "{0}-enhet"
+  ],
+  [
+    "Authentication type not supported!",
+    "Autentiseringsmetoden støttes ikke."
+  ],
+  [
+    "Setup Canceled",
+    "Oppsettet ble avbrutt"
+  ],
+  [
+    "The request was canceled.",
+    "Forespørselen ble avbrutt."
+  ],
+  [
+    "Feature Unavailable",
+    "Funksjonen er ikke tilgjengelig"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "Kontoen din er fryst. Du har fortsatt tilgang til eksisterende data, men du kan ikke opprette eller redigere elementer i hvelvene."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "Kontoen din er suspendert, og du kan ikke lenger bruke tjenesten. Kontakt tjenestens administrator eller kundestøtte hvis du mener kontoen er suspendert ved en feil."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "Du har ikke tillatelse til å bruke tjenesten nå. Kontakt administratoren for tjenesten for å be om tilgang."
+  ],
+  [
+    "Active",
+    "Aktiv"
+  ],
+  [
+    "Account Deleted",
+    "Kontoen er slettet"
+  ],
+  [
+    "Account Frozen",
+    "Kontoen er fryst"
+  ],
+  [
+    "Account Suspended",
+    "Kontoen er suspendert"
+  ],
+  [
+    "Access Denied",
+    "Ingen tilgang"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "Økten din er utløpt. Logg inn på nytt."
+  ],
+  [
+    "Session Expired",
+    "Økten er utløpt"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Noen kontodata ble lagret med en nyere versjon av appen og kan ikke dekodes. Installer den nyeste versjonen."
+  ],
+  [
+    "Update Required",
+    "Oppdatering kreves"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Vil du forlate siden? Alle endringer går tapt."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "En ny oppdatering er klar til installasjon. Vil du installere den nå?"
+  ],
+  [
+    "Install & Reload",
+    "Installer og last inn på nytt"
+  ],
+  [
+    "Later",
+    "Senere"
+  ],
+  [
+    "Update Available",
+    "Oppdatering tilgjengelig"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc kunne ikke fullføre forespørselen. Kontroller at hvelvet kan synkroniseres, eller velg en annen leverandør."
+  ],
+  [
+    "Create New Item",
+    "Opprett nytt element"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "Passnøkkelen er lagret i {0}."
+  ],
+  [
+    "Passkey Saved",
+    "Passnøkkelen er lagret"
+  ],
+  [
+    "Open Item",
+    "Åpne element"
+  ],
+  [
+    "Save Passkey",
+    "Lagre passnøkkel"
+  ],
+  [
+    "Sign In",
+    "Logg inn"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Vil du lagre passnøkkelen i Padloc?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Vil du logge inn med en passnøkkel?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Ingen samsvarende passnøkler i Padloc."
+  ],
+  [
+    "Save to",
+    "Lagre i"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Alle med tilgang til hvelvet kan logge inn med denne passnøkkelen."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Last inn Padloc-utvidelsen på nytt og oppdater denne nettsiden for å lagre et nytt element med et selvvalgt navn."
+  ],
+  [
+    "Working…",
+    "Jobber…"
+  ],
+  [
+    "Use Another Provider",
+    "Bruk en annen leverandør"
+  ],
+  [
+    "owner",
+    "eier"
+  ],
+  [
+    "Raw Data",
+    "Rådata"
+  ],
+  [
+    "Done",
+    "Ferdig"
+  ],
+  [
+    "Accounts",
+    "Kontoer"
+  ],
+  [
+    "Logs",
+    "Logger"
+  ],
+  [
+    "lines",
+    "linjer"
+  ],
+  [
+    "Time",
+    "Tid"
+  ],
+  [
+    "Class",
+    "Klasse"
+  ],
+  [
+    "User",
+    "Bruker"
+  ],
+  [
+    "Device",
+    "Enhet"
+  ],
+  [
+    "App Version",
+    "Appversjon"
+  ],
+  [
+    "Location",
+    "Sted"
+  ],
+  [
+    "Unknown Location",
+    "Ukjent sted"
+  ],
+  [
+    "Changes",
+    "Endringer"
+  ],
+  [
+    "Object",
+    "Objekt"
+  ],
+  [
+    "Audit Logs",
+    "Revisjonslogger"
+  ],
+  [
+    "API Requests",
+    "API-forespørsler"
+  ],
+  [
+    "Display events between",
+    "Vis hendelser mellom"
+  ],
+  [
+    "and",
+    "og"
+  ],
+  [
+    "Apply",
+    "Bruk"
+  ],
+  [
+    "Filter By Email Address...",
+    "Filtrer etter e-postadresse…"
+  ],
+  [
+    "Action",
+    "Handling"
+  ],
+  [
+    "Endpoint",
+    "Endepunkt"
+  ],
+  [
+    "Response Time",
+    "Svarstid"
+  ],
+  [
+    "admin",
+    "administrator"
+  ],
+  [
+    "Request",
+    "Forespørsel"
+  ],
+  [
+    "Method",
+    "Metode"
+  ],
+  [
+    "Params",
+    "Parametere"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Du har fått tilgang til dette hvelvet. Før du kan se innholdet, må en annen person med tilgang til hvelvet logge inn på kontoen sin. Advarselen forsvinner automatisk når du har full tilgang."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Lokale endringer kunne ikke synkroniseres fordi det oppstod et problem med å hente informasjon om det Space som hvelvet tilhører. Kontakt kundestøtte hvis problemet vedvarer."
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Lokale endringer kunne ikke synkroniseres fordi det Space som hvelvet tilhører, er fryst."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "Lokale endringer kunne ikke synkroniseres fordi du ikke har skrivetilgang til hvelvet."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "Oppdater Padloc-serveren din for å synkronisere hvelv med passnøkler."
+  ],
+  [
+    "This group name is not available!",
+    "Gruppenavnet er ikke tilgjengelig."
+  ],
+  [
+    "Open",
+    "Åpne"
+  ],
+  [
+    "Date",
+    "Dato"
+  ],
+  [
+    "Month",
+    "Måned"
+  ],
+  [
+    "Credit Card Number",
+    "Kredittkortnummer"
+  ],
+  [
+    "PIN",
+    "PIN"
+  ],
+  [
+    "Plain Text",
+    "Ren tekst"
+  ],
+  [
+    "Richtext / Markdown",
+    "Formatert tekst / Markdown"
+  ],
+  [
+    "Website / App",
+    "Nettsted / app"
+  ],
+  [
+    "Computer",
+    "Datamaskin"
+  ],
+  [
+    "Credit Card",
+    "Kredittkort"
+  ],
+  [
+    "Bank Account",
+    "Bankkonto"
+  ],
+  [
+    "Account Owner",
+    "Kontohaver"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "Kortets PIN-kode"
+  ],
+  [
+    "WIFI Password",
+    "Wi-Fi-passord"
+  ],
+  [
+    "Passport",
+    "Pass"
+  ],
+  [
+    "Passport Number",
+    "Passnummer"
+  ],
+  [
+    "Birthdate",
+    "Fødselsdato"
+  ],
+  [
+    "Birthplace",
+    "Fødested"
+  ],
+  [
+    "Issued On",
+    "Utstedt"
+  ],
+  [
+    "Note",
+    "Notat"
+  ],
+  [
+    "Authenticator",
+    "Autentiseringsmetode"
+  ],
+  [
+    "Document",
+    "Dokument"
+  ],
+  [
+    "Custom",
+    "Tilpasset"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "Bekreftelse av e-postadresse (forespørsels-ID: {0})"
+  ],
+  [
+    "Verify your email",
+    "Bekreft e-postadressen din"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Skriv inn koden i Padloc for å bekrefte e-postadressen din."
+  ],
+  [
+    "Request ID",
+    "Forespørsels-ID"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Hvis du ikke har bedt om koden, kan du se bort fra denne e-posten. Del aldri koden med noen."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Du trenger bekreftelseskoden som eieren av dette Space sender separat."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} har invitert deg til «{2}», et Space i {1}"
+  ],
+  [
+    "You’re invited to a Space",
+    "Du er invitert til et Space"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} har invitert deg til {1} i Padloc."
+  ],
+  [
+    "View Invite",
+    "Vis invitasjon"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Bekreft medlemskapet ditt i «{1}», et Space i {0}"
+  ],
+  [
+    "Confirm your membership",
+    "Bekreft medlemskapet ditt"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} ber deg bekrefte medlemskapet ditt i {1}, et Space i Padloc."
+  ],
+  [
+    "Confirm Membership",
+    "Bekreft medlemskap"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} har godtatt invitasjonen din!"
+  ],
+  [
+    "Invite accepted",
+    "Invitasjon godtatt"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} har godtatt invitasjonen din til {1}."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Kontroller opplysningene i Padloc og bekreft medlemskapet for å gi personen tilgang til dette Space."
+  ],
+  [
+    "Review Membership",
+    "Se over medlemskap"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "Du er nå medlem av {0} i {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Du er nå medlem av {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Åpne Padloc for å se hvelvene som er delt med deg."
+  ],
+  [
+    "Open Padloc",
+    "Åpne Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Stedsangivelser basert på IP-adresser er omtrentlige og kan være unøyaktige."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Hvis det var deg, trenger du ikke gjøre noe."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Åpne Innstillinger → Sikkerhet i Padloc. Avslutt økter du ikke kjenner igjen, og fjern ukjente enheter fra listen over klarerte enheter."
+  ],
+  [
+    "Manage Logins",
+    "Administrer innlogginger"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Mislykket innloggingsforsøk fra {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Mislykkede innloggingsforsøk"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Noen forsøkte flere ganger å logge inn på Padloc-kontoen din fra {0}. Ingen av forsøkene lyktes."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Hvis enheten var klarert, har Padloc automatisk fjernet den fra listen over klarerte enheter."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Kjenner du ikke igjen forsøkene?"
+  ],
+  [
+    "New Login from {0}",
+    "Ny innlogging fra {0}"
+  ],
+  [
+    "New login to your account",
+    "Ny innlogging på kontoen din"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Noen har logget inn på Padloc-kontoen din fra {0}."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Kjenner du ikke igjen innloggingen?"
+  ],
+  [
+    "Then change your master password.",
+    "Endre deretter hovedpassordet ditt."
+  ],
+  [
+    "{0} in {1}",
+    "{0} i {1}"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} på et ukjent sted"
+  ],
+  [
+    "unknown location",
+    "et ukjent sted"
+  ]
+]

@@ -1,8 +1,8 @@
-You’ve joined {{ orgName }}
+{{ heading }}
 
-Open Padloc to see the vaults shared with you.
+{{ intro }}
 
-Open Padloc
+{{ action }}
 {{ openAppUrl }}
 
 Padloc · https://padloc.app
