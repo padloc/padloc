@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "OK"
+  ],
+  [
+    "Something Went Wrong",
+    "Er is iets misgegaan"
+  ],
+  [
+    "Menu",
+    "Menu"
+  ],
+  [
+    "Vaults & Items",
+    "Kluizen en items"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "Uitnodigingen"
+  ],
+  [
+    "Create Shared Space",
+    "Gedeelde Space maken"
+  ],
+  [
+    "Security Report",
+    "Beveiligingsrapport"
+  ],
+  [
+    "Settings",
+    "Instellingen"
+  ],
+  [
+    "o f f l i n e",
+    "o f f l i n e"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "De app kan momenteel geen verbinding maken met de servers van {0}. Waarschijnlijk heb je geen internetverbinding. Je kunt je kluizen nog steeds openen en items maken of bewerken. Je wijzigingen worden gesynchroniseerd zodra je weer online bent."
+  ],
+  [
+    "You're Offline",
+    "Je bent offline"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Dit apparaat ondersteunt geen biometrische ontgrendeling."
+  ],
+  [
+    "Device Not Supported",
+    "Apparaat niet ondersteund"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Wil je biometrische ontgrendeling inschakelen op dit apparaat?"
+  ],
+  [
+    "Setup",
+    "Instellen"
+  ],
+  [
+    "Cancel",
+    "Annuleren"
+  ],
+  [
+    "Biometric Unlock",
+    "Biometrische ontgrendeling"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "Biometrische verificatie mislukt. Het instellen wordt geannuleerd. Reden: {0}"
+  ],
+  [
+    "Setup Failed",
+    "Instellen mislukt"
+  ],
+  [
+    "Please enter your master password!",
+    "Voer je hoofdwachtwoord in."
+  ],
+  [
+    "Enter Master Password",
+    "Hoofdwachtwoord invoeren"
+  ],
+  [
+    "Enter master password",
+    "Voer je hoofdwachtwoord in"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Onjuist wachtwoord. Probeer het opnieuw."
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "Biometrische ontgrendeling is ingeschakeld."
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Weet je zeker dat je deze bijlage wilt verwijderen?"
+  ],
+  [
+    "Delete",
+    "Verwijderen"
+  ],
+  [
+    "Delete Attachment",
+    "Bijlage verwijderen"
+  ],
+  [
+    "Download failed!",
+    "Downloaden mislukt."
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Wil je dit bestand op je schijf opslaan? Let op! Het bestand staat dan onbeschermd op je schijf en is daar voor anderen leesbaar."
+  ],
+  [
+    "Save",
+    "Opslaan"
+  ],
+  [
+    "Save To Disk",
+    "Opslaan op schijf"
+  ],
+  [
+    "Edit Name",
+    "Naam bewerken"
+  ],
+  [
+    "Attachment Name",
+    "Naam van bijlage"
+  ],
+  [
+    "Enter attachment name",
+    "Voer de naam van de bijlage in"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Geef de bijlage een naam."
+  ],
+  [
+    "Unknown File Type",
+    "Onbekend bestandstype"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "Downloaden… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Geen voorbeeld beschikbaar."
+  ],
+  [
+    "Enter Attachment Name",
+    "Naam van bijlage invoeren"
+  ],
+  [
+    "Unnamed",
+    "Naamloos"
+  ],
+  [
+    "View",
+    "Bekijken"
+  ],
+  [
+    "Download",
+    "Downloaden"
+  ],
+  [
+    "Copied To Clipboard",
+    "Gekopieerd naar het klembord"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Kopiëren naar het klembord is mislukt. Probeer het opnieuw."
+  ],
+  [
+    "Clipboard Error",
+    "Klembordfout"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Het klembord kan niet worden gewist. Probeer het opnieuw."
+  ],
+  [
+    "More",
+    "Meer"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Voer minstens één e-mailadres in."
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Je hebt te veel e-mailadressen ingevoerd. Verwijder er een paar voordat je verdergaat."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Sommige e-mailadressen lijken ongeldig."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Er is iets misgegaan. Probeer het later opnieuw."
+  ],
+  [
+    "Invite New Members",
+    "Nieuwe leden uitnodigen"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Voer maximaal {0} e-mailadressen in van mensen die je wilt uitnodigen. Scheid de adressen met spaties of komma’s."
+  ],
+  [
+    "Enter Email Address",
+    "E-mailadres invoeren"
+  ],
+  [
+    "Submit",
+    "Verzenden"
+  ],
+  [
+    "New Vault Item",
+    "Nieuw kluisitem"
+  ],
+  [
+    "Select Vault",
+    "Kluis kiezen"
+  ],
+  [
+    "Item Type",
+    "Type item"
+  ],
+  [
+    "Create",
+    "Maken"
+  ],
+  [
+    "Current Tab",
+    "Huidig tabblad"
+  ],
+  [
+    "Username",
+    "Gebruikersnaam"
+  ],
+  [
+    "Password",
+    "Wachtwoord"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Geef de Space een naam."
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Er is iets misgegaan. Probeer het later opnieuw."
+  ],
+  [
+    "Create a Space",
+    "Een Space maken"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Deel wachtwoorden en andere items veilig met familie, vrienden of je team."
+  ],
+  [
+    "Space Name",
+    "Naam van de Space"
+  ],
+  [
+    "Enter Space Name",
+    "Voer de naam van de Space in"
+  ],
+  [
+    "Create Space",
+    "Space maken"
+  ],
+  [
+    "All Vaults",
+    "Alle kluizen"
+  ],
+  [
+    "Export Data",
+    "Gegevens exporteren"
+  ],
+  [
+    "Target Vault",
+    "Doelkluis"
+  ],
+  [
+    "Password-protected",
+    "Beveiligd met een wachtwoord"
+  ],
+  [
+    "Unencrypted",
+    "Niet versleuteld"
+  ],
+  [
+    "Format",
+    "Indeling"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "Let op! Bij export naar CSV worden je gegevens zonder versleuteling opgeslagen. Iedereen kan ze dan lezen. We raden je sterk aan om je gegevens als beveiligd, versleuteld bestand te exporteren."
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "CSV-bestanden bevatten geen passkeys. Kies een versleutelde export om er een back-up van te maken."
+  ],
+  [
+    "Export {0} Items",
+    "{0} items exporteren"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Kies een wachtwoord om deze back-up te beveiligen."
+  ],
+  [
+    "Choose Password",
+    "Wachtwoord kiezen"
+  ],
+  [
+    "Please choose a password!",
+    "Kies een wachtwoord."
+  ],
+  [
+    "Please repeat the password!",
+    "Herhaal het wachtwoord."
+  ],
+  [
+    "Password not repeated correctly!",
+    "De wachtwoorden komen niet overeen."
+  ],
+  [
+    "Expand",
+    "Uitvouwen"
+  ],
+  [
+    "Copy",
+    "Kopiëren"
+  ],
+  [
+    "Edit",
+    "Bewerken"
+  ],
+  [
+    "empty",
+    "leeg"
+  ],
+  [
+    "Enter text",
+    "Voer tekst in"
+  ],
+  [
+    "Enter Secret",
+    "Geheime sleutel invoeren"
+  ],
+  [
+    "Scan QR Code",
+    "QR-code scannen"
+  ],
+  [
+    "Enter Password",
+    "Wachtwoord invoeren"
+  ],
+  [
+    "Enter Value Here",
+    "Voer hier een waarde in"
+  ],
+  [
+    "Enter Field Name",
+    "Veldnaam invoeren"
+  ],
+  [
+    "Remove Field",
+    "Veld verwijderen"
+  ],
+  [
+    "Generate Password",
+    "Wachtwoord genereren"
+  ],
+  [
+    "Use",
+    "Gebruiken"
+  ],
+  [
+    "Discard",
+    "Verwerpen"
+  ],
+  [
+    "Password Generator",
+    "Wachtwoordgenerator"
+  ],
+  [
+    "Dash",
+    "Koppelteken"
+  ],
+  [
+    "Underscore",
+    "Laag streepje"
+  ],
+  [
+    "Slash",
+    "Schuine streep"
+  ],
+  [
+    "Space Character",
+    "Spatie"
+  ],
+  [
+    "passphrase",
+    "wachtzin"
+  ],
+  [
+    "random string",
+    "willekeurige tekenreeks"
+  ],
+  [
+    "Word Separator",
+    "Woordscheidingsteken"
+  ],
+  [
+    "Language",
+    "Taal"
+  ],
+  [
+    "words",
+    "woorden"
+  ],
+  [
+    "length",
+    "lengte"
+  ],
+  [
+    "Remove {0} from group",
+    "{0} uit de groep verwijderen"
+  ],
+  [
+    "Add {0} to group",
+    "{0} aan de groep toevoegen"
+  ],
+  [
+    "Nothing Found",
+    "Niets gevonden"
+  ],
+  [
+    "Please enter a Group name!",
+    "Geef de groep een naam."
+  ],
+  [
+    "Group name required!",
+    "Groepsnaam vereist"
+  ],
+  [
+    "Couldn’t Save Group",
+    "Groep opslaan mislukt"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "Weet je zeker dat je deze groep uit de Space wilt verwijderen?"
+  ],
+  [
+    "Remove",
+    "Verwijderen"
+  ],
+  [
+    "Remove Group",
+    "Groep verwijderen"
+  ],
+  [
+    "No group selected.",
+    "Geen groep geselecteerd."
+  ],
+  [
+    "Rename",
+    "Naam wijzigen"
+  ],
+  [
+    "Duplicate",
+    "Dupliceren"
+  ],
+  [
+    "Group access",
+    "Groepstoegang"
+  ],
+  [
+    "Restored from {0}",
+    "Hersteld vanuit {0}"
+  ],
+  [
+    "by {0}",
+    "door {0}"
+  ],
+  [
+    "You",
+    "Jij"
+  ],
+  [
+    "Unknown user",
+    "Onbekende gebruiker"
+  ],
+  [
+    "Name",
+    "Naam"
+  ],
+  [
+    "<Unnamed>",
+    "<Naamloos>"
+  ],
+  [
+    "Tags",
+    "Tags"
+  ],
+  [
+    "Restore",
+    "Herstellen"
+  ],
+  [
+    "no tags",
+    "geen tags"
+  ],
+  [
+    "Fields",
+    "Velden"
+  ],
+  [
+    "no value",
+    "geen waarde"
+  ],
+  [
+    "restore",
+    "herstellen"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Weet je zeker dat je deze versie van het item wilt herstellen?"
+  ],
+  [
+    "Restore Version",
+    "Versie herstellen"
+  ],
+  [
+    "Generates rotating codes",
+    "Genereert wisselende codes"
+  ],
+  [
+    "Ignore/skip this column",
+    "Deze kolom overslaan"
+  ],
+  [
+    "Import Data",
+    "Gegevens importeren"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Kies voor elke kolom hieronder de juiste naam en het juiste type."
+  ],
+  [
+    "First row contains field names",
+    "De eerste rij bevat veldnamen"
+  ],
+  [
+    "Name Column",
+    "Naamkolom"
+  ],
+  [
+    "Tags Column",
+    "Tagkolom"
+  ],
+  [
+    "None",
+    "Geen"
+  ],
+  [
+    "Column {0}",
+    "Kolom {0}"
+  ],
+  [
+    "Field Name",
+    "Veldnaam"
+  ],
+  [
+    "Enter field name",
+    "Voer de veldnaam in"
+  ],
+  [
+    "Field Type",
+    "Veldtype"
+  ],
+  [
+    "Import {0} Items",
+    "{0} items importeren"
+  ],
+  [
+    "This file is protected by a password.",
+    "Dit bestand is beveiligd met een wachtwoord."
+  ],
+  [
+    "Wrong Password",
+    "Onjuist wachtwoord"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "{0} items geïmporteerd."
+  ],
+  [
+    "Import Complete",
+    "Importeren voltooid"
+  ],
+  [
+    "expired",
+    "verlopen"
+  ],
+  [
+    "accepted",
+    "geaccepteerd"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "Bevestigingscode vereist"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Voer een bevestigingscode in."
+  ],
+  [
+    "Invalid Confirmation Code",
+    "Ongeldige bevestigingscode"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Onjuiste bevestigingscode. Probeer het opnieuw."
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "Uitnodiging accepteren mislukt"
+  ],
+  [
+    "Invite Accepted",
+    "Uitnodiging geaccepteerd"
+  ],
+  [
+    "Invite",
+    "Uitnodiging"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Je hebt de uitnodiging geaccepteerd. Je krijgt bericht zodra je toegang hebt."
+  ],
+  [
+    "Invite not found.",
+    "Uitnodiging niet gevonden."
+  ],
+  [
+    "Dismiss",
+    "Sluiten"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} vraagt om bevestiging van je lidmaatschap van"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} heeft je uitgenodigd voor"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Je hebt deze uitnodiging al geaccepteerd."
+  ],
+  [
+    "This invite has expired!",
+    "Deze uitnodiging is verlopen!"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Voer de bevestigingscode in die je van de eigenaar van de Space hebt gekregen."
+  ],
+  [
+    "Confirmation Code",
+    "Bevestigingscode"
+  ],
+  [
+    "Enter confirmation code",
+    "Voer de bevestigingscode in"
+  ],
+  [
+    "Accept Invite",
+    "Uitnodiging accepteren"
+  ],
+  [
+    "Not Now",
+    "Niet nu"
+  ],
+  [
+    "This invite has expired",
+    "Deze uitnodiging is verlopen"
+  ],
+  [
+    "Accepted",
+    "Geaccepteerd"
+  ],
+  [
+    "expires {0}",
+    "verloopt {0}"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Weet je zeker dat je deze uitnodiging wilt verwijderen?"
+  ],
+  [
+    "Delete Invite",
+    "Uitnodiging verwijderen"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "Uitnodiging verwijderen mislukt"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "Uitnodiging opnieuw versturen mislukt"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} is toegevoegd aan je Space!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "Uitnodiging bevestigen mislukt"
+  ],
+  [
+    "No invite selected.",
+    "Geen uitnodiging geselecteerd."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} bevestigt het lidmaatschap van"
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} heeft je uitnodiging geaccepteerd voor"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "Deze persoon heeft ook de volgende bevestigingscode nodig. Deel die apart met de ontvanger."
+  ],
+  [
+    "Resend",
+    "Opnieuw versturen"
+  ],
+  [
+    "No item selected.",
+    "Geen item geselecteerd."
+  ],
+  [
+    "Restored",
+    "Hersteld"
+  ],
+  [
+    "Created",
+    "Gemaakt"
+  ],
+  [
+    "Edited",
+    "Bewerkt"
+  ],
+  [
+    "Enter Item Name",
+    "Itemnaam invoeren"
+  ],
+  [
+    "Favorite",
+    "Favoriet"
+  ],
+  [
+    "Field",
+    "Veld"
+  ],
+  [
+    "More Options",
+    "Meer opties"
+  ],
+  [
+    "Move To Vault ...",
+    "Verplaatsen naar kluis…"
+  ],
+  [
+    "Delete Item",
+    "Item verwijderen"
+  ],
+  [
+    "tags",
+    "tags"
+  ],
+  [
+    "Add Field",
+    "Veld toevoegen"
+  ],
+  [
+    "Passkey",
+    "Passkey"
+  ],
+  [
+    "Passkeys",
+    "Passkeys"
+  ],
+  [
+    "Last used",
+    "Laatst gebruikt"
+  ],
+  [
+    "Never",
+    "Nooit"
+  ],
+  [
+    "Remove passkey",
+    "Passkey verwijderen"
+  ],
+  [
+    "Attachments",
+    "Bijlagen"
+  ],
+  [
+    "Upload Attachment",
+    "Bijlage uploaden"
+  ],
+  [
+    "Drag files here to upload",
+    "Sleep bestanden hierheen om ze te uploaden"
+  ],
+  [
+    "Expiration",
+    "Vervaldatum"
+  ],
+  [
+    "Expire",
+    "Laten verlopen"
+  ],
+  [
+    "Days",
+    "Dagen"
+  ],
+  [
+    "days after being updated.",
+    "dagen na de laatste wijziging."
+  ],
+  [
+    "Remove Expiration",
+    "Vervaldatum verwijderen"
+  ],
+  [
+    "Expires",
+    "Verloopt"
+  ],
+  [
+    "Expired",
+    "Verlopen"
+  ],
+  [
+    "Add Expiration",
+    "Vervaldatum toevoegen"
+  ],
+  [
+    "History",
+    "Geschiedenis"
+  ],
+  [
+    "Current Version",
+    "Huidige versie"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Weet je zeker dat je dit veld wilt verwijderen?"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "Deze passkey uit Padloc verwijderen? Verwijder de passkey ook uit de beveiligingsinstellingen van je account op {0} om hem in te trekken."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Dit item en alle bijbehorende passkeys verwijderen? Verwijder de passkeys ook van de websites waarop je ze hebt geregistreerd om ze in te trekken."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Weet je zeker dat je dit item wilt verwijderen?"
+  ],
+  [
+    "Delete Vault Item",
+    "Kluisitem verwijderen"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Items met bijlagen kunnen niet worden verplaatst."
+  ],
+  [
+    "Can’t Move Item",
+    "Item verplaatsen mislukt"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "Het geselecteerde bestand is te groot. Bestanden mogen maximaal 5 MB groot zijn."
+  ],
+  [
+    "File Too Large",
+    "Bestand te groot"
+  ],
+  [
+    "File uploaded successfully!",
+    "Bestand geüpload."
+  ],
+  [
+    "Invalid QR Code",
+    "Ongeldige QR-code"
+  ],
+  [
+    "New Item",
+    "Nieuw item"
+  ],
+  [
+    "copied",
+    "gekopieerd"
+  ],
+  [
+    "No Fields",
+    "Geen velden"
+  ],
+  [
+    "This item has no fields.",
+    "Dit item heeft geen velden."
+  ],
+  [
+    "Your search did not match any items.",
+    "Geen items gevonden voor je zoekopdracht."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "Deze kluis bevat nog geen items."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "Je hebt nog geen bijlagen."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "Je hebt nog geen passkeys."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "Je hebt nog geen favorieten."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Je hebt onlangs geen items gebruikt."
+  ],
+  [
+    "You don't have any items yet.",
+    "Je hebt nog geen items."
+  ],
+  [
+    "Favorites",
+    "Favorieten"
+  ],
+  [
+    "Recently Used",
+    "Recent gebruikt"
+  ],
+  [
+    "Search...",
+    "Zoeken…"
+  ],
+  [
+    "{0} items selected",
+    "{0} items geselecteerd"
+  ],
+  [
+    "Type To Search",
+    "Typ om te zoeken"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Sommige geselecteerde items staan in kluizen waarvoor je geen schrijfrechten hebt. Je kunt deze items niet verwijderen. Wil je de overige items wel verwijderen?"
+  ],
+  [
+    "Yes",
+    "Ja"
+  ],
+  [
+    "No",
+    "Nee"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "Sommige items kunnen niet worden verwijderd"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Weet je zeker dat je deze items wilt verwijderen? Dit kan niet ongedaan worden gemaakt."
+  ],
+  [
+    "Delete {0} Items",
+    "{0} items verwijderen"
+  ],
+  [
+    "Delete Items",
+    "Items verwijderen"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Sommige geselecteerde items hebben bijlagen en kunnen niet worden verplaatst. Wil je de overige items wel verplaatsen?"
+  ],
+  [
+    "Items with Attachments",
+    "Items met bijlagen"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Sommige geselecteerde items staan in kluizen waarvoor je geen schrijfrechten hebt. Je kunt deze items niet verplaatsen. Wil je de overige items wel verplaatsen?"
+  ],
+  [
+    "Read-Only Items",
+    "Items met alleen-lezenrechten"
+  ],
+  [
+    "Authentication Failed",
+    "Verificatie mislukt"
+  ],
+  [
+    "Try Again",
+    "Opnieuw proberen"
+  ],
+  [
+    "Try Another Method",
+    "Andere methode proberen"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Voer een geldig e-mailadres in."
+  ],
+  [
+    "Invalid Email Address",
+    "Ongeldig e-mailadres"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Er bestaat geen account met dit e-mailadres."
+  ],
+  [
+    "Sign Up",
+    "Registreren"
+  ],
+  [
+    "Account Not Found",
+    "Account niet gevonden"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Wil je dit apparaat toevoegen aan je vertrouwde apparaten?"
+  ],
+  [
+    "Add Trusted Device",
+    "Vertrouwd apparaat toevoegen"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "We konden je e-mailadres niet verifiëren. Begin opnieuw."
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Onjuist hoofdwachtwoord. Probeer het opnieuw."
+  ],
+  [
+    "Can't remember your master password?",
+    "Hoofdwachtwoord vergeten?"
+  ],
+  [
+    "Recover Account",
+    "Account herstellen"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "We konden je sessie niet verifiëren. Begin opnieuw."
+  ],
+  [
+    "Login Failed",
+    "Aanmelden mislukt"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "We raden een willekeurig gegenereerd wachtwoord aan dat zowel sterk als makkelijk te onthouden is."
+  ],
+  [
+    "Keep This One",
+    "Dit wachtwoord behouden"
+  ],
+  [
+    "Generate Another",
+    "Een ander genereren"
+  ],
+  [
+    "Choose My Own",
+    "Zelf kiezen"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Wil je een ander hoofdwachtwoord?"
+  ],
+  [
+    "Choose Own Master Password",
+    "Zelf een hoofdwachtwoord kiezen"
+  ],
+  [
+    "Master password",
+    "Hoofdwachtwoord"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "Het ingevoerde wachtwoord is zwak. Daardoor kunnen aanvallers de versleuteling van je gegevens makkelijker doorbreken. Kies een langer wachtwoord of combineer hoofdletters, kleine letters, speciale tekens en cijfers."
+  ],
+  [
+    "Choose Different Password",
+    "Ander wachtwoord kiezen"
+  ],
+  [
+    "Use Anyway",
+    "Toch gebruiken"
+  ],
+  [
+    "WARNING: Weak Password",
+    "Let op! Zwak wachtwoord"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "De hoofdwachtwoorden komen niet overeen. Probeer het opnieuw."
+  ],
+  [
+    "Server error.",
+    "Serverfout."
+  ],
+  [
+    "Sign-Up Failed",
+    "Registreren mislukt"
+  ],
+  [
+    "An account with this email address already exists!",
+    "Er bestaat al een account met dit e-mailadres."
+  ],
+  [
+    "Login",
+    "Aanmelden"
+  ],
+  [
+    "Change Email",
+    "E-mailadres wijzigen"
+  ],
+  [
+    "Account Exists",
+    "Account bestaat al"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Je hebt nog geen Padloc 4-account, maar we hebben een account uit een oudere versie gevonden. Wil je je account nu overzetten naar Padloc 4?"
+  ],
+  [
+    "Migrate",
+    "Overzetten"
+  ],
+  [
+    "Learn More",
+    "Meer informatie"
+  ],
+  [
+    "Migrating Account",
+    "Account wordt overgezet"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "Je account en alle bijbehorende gegevens zijn overgezet. Wil je je oude account nu verwijderen?"
+  ],
+  [
+    "Delete Legacy Account",
+    "Oud account verwijderen"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Klaar! Oudere versies van de app geven geen toegang tot je Padloc 4-account. Installeer daarom op al je apparaten de nieuwste versie. Je vindt de downloadlinks voor alle platforms op https://padloc.app/downloads/. Veel plezier met Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "Overzetten voltooid"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Helaas konden we je gegevens niet volledig overzetten."
+  ],
+  [
+    "Migration Failed",
+    "Overzetten mislukt"
+  ],
+  [
+    "Admin Portal",
+    "Beheerportaal"
+  ],
+  [
+    "has invited you to join their Space",
+    "heeft je uitgenodigd voor een Space"
+  ],
+  [
+    "Enter email address",
+    "Voer je e-mailadres in"
+  ],
+  [
+    "Email Address",
+    "E-mailadres"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Welkom! Voer je e-mailadres in om door te gaan."
+  ],
+  [
+    "Continue",
+    "Doorgaan"
+  ],
+  [
+    "Display name",
+    "Weergavenaam"
+  ],
+  [
+    "Enter display name",
+    "Voer je weergavenaam in"
+  ],
+  [
+    "Create Account",
+    "Account maken"
+  ],
+  [
+    "Master Password",
+    "Hoofdwachtwoord"
+  ],
+  [
+    "Say hello to your",
+    "Maak kennis met je"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Tik om te tonen]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Beweeg de muis erover om te tonen]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Deze willekeurige wachtzin is speciaal voor jou gegenereerd. Hij is veilig en makkelijk te onthouden."
+  ],
+  [
+    "Don't like it?",
+    "Liever een andere?"
+  ],
+  [
+    "Try Another One",
+    "Een andere proberen"
+  ],
+  [
+    "Choose Your Own",
+    "Zelf kiezen"
+  ],
+  [
+    "Change Name",
+    "Naam wijzigen"
+  ],
+  [
+    "Repeat Master Password",
+    "Hoofdwachtwoord herhalen"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "Je hoofdwachtwoord is het laatste wachtwoord dat je ooit hoeft te onthouden! Leer het uit je hoofd en deel het met niemand, ook niet met ons. We raden je aan het op papier te schrijven en op een veilige plek te bewaren, in elk geval tot je het goed kent."
+  ],
+  [
+    "Change Password",
+    "Wachtwoord wijzigen"
+  ],
+  [
+    "All set!",
+    "Alles is klaar!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "Je account is aangemaakt. Veel plezier met {0}!"
+  ],
+  [
+    "Get Started",
+    "Aan de slag"
+  ],
+  [
+    "Owner",
+    "Eigenaar"
+  ],
+  [
+    "Admin",
+    "Beheerder"
+  ],
+  [
+    "Member",
+    "Lid"
+  ],
+  [
+    "Provisioned",
+    "Ingericht"
+  ],
+  [
+    "Suspended",
+    "Geschorst"
+  ],
+  [
+    "No access",
+    "Geen toegang"
+  ],
+  [
+    "Group",
+    "Groep"
+  ],
+  [
+    "Read",
+    "Lezen"
+  ],
+  [
+    "Write",
+    "Schrijven"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Deze Space heeft nog geen groepen."
+  ],
+  [
+    "Add to group",
+    "Aan groep toevoegen"
+  ],
+  [
+    "Remove from {0}",
+    "Verwijderen uit {0}"
+  ],
+  [
+    "Add to {0}",
+    "Toevoegen aan {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Er is iets misgegaan bij het verwerken van je verzoek. Probeer het later opnieuw."
+  ],
+  [
+    "Couldn’t Save Member",
+    "Lid opslaan mislukt"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "Weet je zeker dat je dit lid uit de Space wilt verwijderen?"
+  ],
+  [
+    "Remove Member",
+    "Lid verwijderen"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "Lid verwijderen mislukt"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Weet je zeker dat je dit lid beheerder wilt maken? Beheerders kunnen kluizen, groepen en toegangsrechten beheren."
+  ],
+  [
+    "Make Admin",
+    "Beheerder maken"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "Beheerder aanstellen mislukt"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Weet je zeker dat je het eigendom van deze Space wilt overdragen aan {0}?"
+  ],
+  [
+    "Make Owner",
+    "Eigenaar maken"
+  ],
+  [
+    "Transfer Ownership",
+    "Eigendom overdragen"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Het eigendom van de Space is overgedragen."
+  ],
+  [
+    "Ownership Transferred",
+    "Eigendom overgedragen"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "Eigendom overdragen mislukt"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Weet je zeker dat je dit lid de beheerdersrol wilt ontnemen?"
+  ],
+  [
+    "Remove Admin",
+    "Beheerdersrechten intrekken"
+  ],
+  [
+    "Remove Admin Role",
+    "Beheerdersrol verwijderen"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "Beheerdersrol verwijderen mislukt"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Weet je zeker dat je dit lid wilt schorsen?"
+  ],
+  [
+    "Suspend Member",
+    "Lid schorsen"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "Lid schorsen mislukt"
+  ],
+  [
+    "No member selected.",
+    "Geen lid geselecteerd."
+  ],
+  [
+    "Suspend",
+    "Schorsen"
+  ],
+  [
+    "Unsuspend",
+    "Schorsing opheffen"
+  ],
+  [
+    "Member access",
+    "Toegang van lid"
+  ],
+  [
+    "Close",
+    "Sluiten"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "Je hebt een nieuwere versie van {0} nodig om deze kluis te synchroniseren. Werk de app bij naar de nieuwste versie."
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Deze kluis kan niet worden gesynchroniseerd omdat je er geen toegang meer toe hebt."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Deze kluis kan niet worden gesynchroniseerd omdat je momenteel geen toegang hebt tot de gegevens."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Er is een onbekende fout opgetreden bij het synchroniseren van deze kluis. Neem contact op met de klantenservice als dit probleem aanhoudt."
+  ],
+  [
+    "My Vault",
+    "Mijn kluis"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "Er zijn nog geen kluizen met je gedeeld."
+  ],
+  [
+    "Manage",
+    "Beheren"
+  ],
+  [
+    "New Space",
+    "Nieuwe Space"
+  ],
+  [
+    "Manage Tags",
+    "Tags beheren"
+  ],
+  [
+    "Support",
+    "Ondersteuning"
+  ],
+  [
+    "Lock App",
+    "App vergrendelen"
+  ],
+  [
+    "Theme:",
+    "Thema:"
+  ],
+  [
+    "Last Sync:",
+    "Laatst gesynchroniseerd:"
+  ],
+  [
+    "{0} Items",
+    "{0} items"
+  ],
+  [
+    "Move {0} To",
+    "{0} verplaatsen naar"
+  ],
+  [
+    "No target vaults available!",
+    "Geen doelkluizen beschikbaar."
+  ],
+  [
+    "Vault",
+    "Kluis"
+  ],
+  [
+    "Move Item",
+    "Item verplaatsen"
+  ],
+  [
+    "Move Items",
+    "Items verplaatsen"
+  ],
+  [
+    "Couldn’t Move Items",
+    "Items verplaatsen mislukt"
+  ],
+  [
+    "Members",
+    "Leden"
+  ],
+  [
+    "Groups",
+    "Groepen"
+  ],
+  [
+    "Vaults",
+    "Kluizen"
+  ],
+  [
+    "via",
+    "via"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "Deze Space heeft nog geen kluizen."
+  ],
+  [
+    "Access to {0}",
+    "Toegang tot {0}"
+  ],
+  [
+    "Add members",
+    "Leden toevoegen"
+  ],
+  [
+    "Search members",
+    "Leden zoeken"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Weet je zeker dat je deze Space wilt verwijderen? Alle bijbehorende kluizen en de gegevens daarin gaan verloren. Dit kan niet ongedaan worden gemaakt."
+  ],
+  [
+    "Delete Space",
+    "Space verwijderen"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Typ 'DELETE' om te bevestigen"
+  ],
+  [
+    "Space deleted successfully.",
+    "Space verwijderd."
+  ],
+  [
+    "Rename Space",
+    "Naam van Space wijzigen"
+  ],
+  [
+    "Company Name",
+    "Bedrijfsnaam"
+  ],
+  [
+    "Enter company name",
+    "Voer de bedrijfsnaam in"
+  ],
+  [
+    "Please enter a name!",
+    "Voer een naam in."
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Wil je de cryptografische sleutels van deze Space vernieuwen? Alle lidmaatschappen moeten opnieuw worden bevestigd. Er gaan geen gegevens verloren."
+  ],
+  [
+    "Confirm",
+    "Bevestigen"
+  ],
+  [
+    "Rotate Space Keys",
+    "Sleutels van Space vernieuwen"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "De cryptografische sleutels van de Space zijn vernieuwd. Alle leden hebben een verzoek ontvangen om hun lidmaatschap te bevestigen."
+  ],
+  [
+    "Space Keys Rotated",
+    "Sleutels van Space vernieuwd"
+  ],
+  [
+    "Key Rotation Failed",
+    "Sleutels vernieuwen mislukt"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Wil je adreslijstsynchronisatie via SCIM inschakelen voor deze Space? Je krijgt een unieke URL die je op je Active Directory- of LDAP-server kunt instellen om leden te synchroniseren en automatisch toe te voegen."
+  ],
+  [
+    "Enable Directory Sync",
+    "Adreslijstsynchronisatie inschakelen"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Wil je adreslijstsynchronisatie uitschakelen? Leden worden dan niet meer automatisch gesynchroniseerd en toegevoegd."
+  ],
+  [
+    "Disable Directory Sync",
+    "Adreslijstsynchronisatie uitschakelen"
+  ],
+  [
+    "Security",
+    "Beveiliging"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Cryptografische sleutels vernieuwen"
+  ],
+  [
+    "Billing",
+    "Facturering"
+  ],
+  [
+    "Manage Billing",
+    "Facturering beheren"
+  ],
+  [
+    "Change Space Name",
+    "Naam van Space wijzigen"
+  ],
+  [
+    "Directory Sync",
+    "Adreslijstsynchronisatie"
+  ],
+  [
+    "SCIM Tenant Url",
+    "SCIM-tenant-URL"
+  ],
+  [
+    "Tenant URL",
+    "Tenant-URL"
+  ],
+  [
+    "SCIM Secret Token",
+    "Geheim SCIM-token"
+  ],
+  [
+    "Secret Token",
+    "Geheim token"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "{0} uitnodigingen gemaakt."
+  ],
+  [
+    "Invites Created",
+    "Uitnodigingen gemaakt"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "Uitnodigingen die wachten op je bevestiging"
+  ],
+  [
+    "Create Group",
+    "Groep maken"
+  ],
+  [
+    "Create Vault",
+    "Kluis maken"
+  ],
+  [
+    "This Space is frozen",
+    "Deze Space is bevroren"
+  ],
+  [
+    "Review Billing",
+    "Facturering bekijken"
+  ],
+  [
+    "Frozen",
+    "Bevroren"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "Deze Space heeft nog geen uitnodigingen."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "QR-code scannen mislukt. Fout: "
+  ],
+  [
+    "QR Scan Failed",
+    "QR-scan mislukt"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "De QR-scanner kan niet worden gestopt. Sluit de app en open deze opnieuw."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "Scanner stoppen mislukt"
+  ],
+  [
+    "Public Key Fingerprint",
+    "Vingerafdruk van openbare sleutel"
+  ],
+  [
+    "Back To Login",
+    "Terug naar aanmelden"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Voer je e-mailadres en je nieuwe hoofdwachtwoord in."
+  ],
+  [
+    "New Master Password",
+    "Nieuw hoofdwachtwoord"
+  ],
+  [
+    "Enter new master password",
+    "Voer een nieuw hoofdwachtwoord in"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "Let op! Zwak wachtwoord!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "Belangrijk, lees dit zorgvuldig. {0} is zo ontworpen dat we geen toegang hebben tot de versleutelde gegevens in je kluizen, zelfs als we dat zouden willen. Dat is essentieel voor de veiligheid van je gegevens, maar heeft ook de volgende gevolgen."
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "Alle gegevens in je privékluis gaan definitief verloren en kunnen niet worden hersteld."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Je lidmaatschap van elke Space wordt tijdelijk opgeschort totdat de eigenaar het bevestigt."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Alle leden van Spaces waarvan jij eigenaar bent, worden tijdelijk geschorst totdat je hun lidmaatschap bevestigt."
+  ],
+  [
+    "Please enter a master password!",
+    "Voer een hoofdwachtwoord in."
+  ],
+  [
+    "Master Password Required",
+    "Hoofdwachtwoord vereist"
+  ],
+  [
+    "Passwords Don’t Match",
+    "Wachtwoorden komen niet overeen"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "Alle gegevens in je persoonlijke kluis **WORDEN VERWIJDERD** en kunnen niet worden hersteld!"
+  ],
+  [
+    "Delete data and recover account",
+    "Gegevens verwijderen en account herstellen"
+  ],
+  [
+    "Account recovery successful!",
+    "Account hersteld."
+  ],
+  [
+    "Account Recovery",
+    "Accountherstel"
+  ],
+  [
+    "All",
+    "Alle"
+  ],
+  [
+    "Info",
+    "Informatie"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Alle beveiligingsrapporten zijn uitgeschakeld."
+  ],
+  [
+    "Enable In Settings",
+    "Inschakelen in instellingen"
+  ],
+  [
+    "Text Mode",
+    "Tekstmodus"
+  ],
+  [
+    "Bold",
+    "Vet"
+  ],
+  [
+    "Italic",
+    "Cursief"
+  ],
+  [
+    "Strikethrough",
+    "Doorhalen"
+  ],
+  [
+    "Unordered List",
+    "Opsomming"
+  ],
+  [
+    "Ordered List",
+    "Genummerde lijst"
+  ],
+  [
+    "Blockquote",
+    "Citaatblok"
+  ],
+  [
+    "Code Block",
+    "Codeblok"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Horizontale lijn invoegen"
+  ],
+  [
+    "Enter note",
+    "Voer een notitie in"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Sleep of gebruik de pijltjestoetsen omhoog en omlaag om de volgorde te wijzigen"
+  ],
+  [
+    "Clear search",
+    "Zoekopdracht wissen"
+  ],
+  [
+    "Read-only",
+    "Alleen-lezen"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Weet je zeker dat je je e-mailadres wilt wijzigen in {0}? Voer je hoofdwachtwoord in om door te gaan."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "Let op! In alle Spaces waarvan je geen eigenaar bent, wordt je lidmaatschap opgeschort. Je verliest de toegang tot de gedeelde kluizen in die Spaces totdat de eigenaar je lidmaatschap herstelt."
+  ],
+  [
+    "Change Email Address",
+    "E-mailadres wijzigen"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "Je e-mailadres is gewijzigd."
+  ],
+  [
+    "Couldn’t Change Email",
+    "E-mailadres wijzigen mislukt"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "Weergavenaam opslaan mislukt"
+  ],
+  [
+    "Do you really want to log out?",
+    "Weet je zeker dat je je wilt afmelden?"
+  ],
+  [
+    "Log Out",
+    "Afmelden"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Voer je hoofdwachtwoord in om door te gaan."
+  ],
+  [
+    "Delete Account",
+    "Account verwijderen"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Weet je zeker dat je dit account wilt verwijderen? Alle bijbehorende kluizen en de gegevens daarin gaan verloren. Actieve abonnementen worden onmiddellijk opgezegd. Dit kan niet ongedaan worden gemaakt."
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Je bent eigenaar van de volgende Spaces. Deze worden samen met je account verwijderd."
+  ],
+  [
+    "Account",
+    "Account"
+  ],
+  [
+    "Profile",
+    "Profiel"
+  ],
+  [
+    "Email",
+    "E-mail"
+  ],
+  [
+    "Display Name",
+    "Weergavenaam"
+  ],
+  [
+    "Account Actions",
+    "Accountacties"
+  ],
+  [
+    "Display",
+    "Weergave"
+  ],
+  [
+    "Theme",
+    "Thema"
+  ],
+  [
+    "System",
+    "Systeem"
+  ],
+  [
+    "Light",
+    "Licht"
+  ],
+  [
+    "Dark",
+    "Donker"
+  ],
+  [
+    "List View",
+    "Lijstweergave"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "Toon velden onder de naam van elk item. Schakel dit uit voor een compactere lijst."
+  ],
+  [
+    "Show Fields",
+    "Velden tonen"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "Toon een afgeschermd veld als je er met de muis overheen beweegt in de lijst met kluisitems."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "Afgeschermde velden tonen bij aanwijzen"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "Laad automatisch websitepictogrammen voor items met een URL."
+  ],
+  [
+    "Enable Favicons",
+    "Websitepictogrammen inschakelen"
+  ],
+  [
+    "Detail View",
+    "Detailweergave"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "Toon afgeschermde waarden zoals wachtwoorden en creditcardnummers wanneer je er met de muis overheen beweegt."
+  ],
+  [
+    "Extension",
+    "Extensie"
+  ],
+  [
+    "Badge",
+    "Badge"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Als je deze optie inschakelt, toont het extensiepictogram een badge met het aantal overeenkomende items voor het actieve tabblad, als die er zijn. Let op! Het kan een minuut duren voordat de wijziging van kracht wordt."
+  ],
+  [
+    "Enable Badge",
+    "Badge inschakelen"
+  ],
+  [
+    "Please enter your current password!",
+    "Voer je huidige wachtwoord in."
+  ],
+  [
+    "Change Master Password",
+    "Hoofdwachtwoord wijzigen"
+  ],
+  [
+    "Enter Current Password",
+    "Huidig wachtwoord invoeren"
+  ],
+  [
+    "Enter current password",
+    "Voer je huidige wachtwoord in"
+  ],
+  [
+    "Now choose a new master password!",
+    "Kies nu een nieuw hoofdwachtwoord."
+  ],
+  [
+    "Enter New Password",
+    "Nieuw wachtwoord invoeren"
+  ],
+  [
+    "Enter new password",
+    "Voer je nieuwe wachtwoord in"
+  ],
+  [
+    "Please enter a password!",
+    "Voer een wachtwoord in."
+  ],
+  [
+    "Please confirm your new password!",
+    "Bevestig je nieuwe wachtwoord."
+  ],
+  [
+    "Repeat New Password",
+    "Nieuw wachtwoord herhalen"
+  ],
+  [
+    "Repeat new password",
+    "Herhaal je nieuwe wachtwoord"
+  ],
+  [
+    "Master password changed successfully.",
+    "Je hoofdwachtwoord is gewijzigd."
+  ],
+  [
+    "Master Password Changed",
+    "Hoofdwachtwoord gewijzigd"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Weet je zeker dat je biometrische ontgrendeling op dit apparaat wilt uitschakelen?"
+  ],
+  [
+    "Disable",
+    "Uitschakelen"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Biometrische ontgrendeling uitschakelen"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Welke methode voor multifactorauthenticatie wil je toevoegen?"
+  ],
+  [
+    "Failed to add authenticator",
+    "Authenticator toevoegen mislukt"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Weet je zeker dat je deze authenticator wilt verwijderen?"
+  ],
+  [
+    "Delete Authenticator",
+    "Authenticator verwijderen"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Weet je zeker dat je deze sessie wilt beëindigen?"
+  ],
+  [
+    "Revoke",
+    "Intrekken"
+  ],
+  [
+    "Revoke Session",
+    "Sessie beëindigen"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Weet je zeker dat je dit apparaat uit de lijst met vertrouwde apparaten wilt verwijderen?"
+  ],
+  [
+    "Remove Trusted Device",
+    "Vertrouwd apparaat verwijderen"
+  ],
+  [
+    "The test was successfull!",
+    "De test is geslaagd!"
+  ],
+  [
+    "Test Authenticator",
+    "Authenticator testen"
+  ],
+  [
+    "Test failed!",
+    "Test mislukt!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "Test mislukt! Fout: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Weet je zeker dat je biometrische ontgrendeling wilt intrekken voor het apparaat ‘{0}’?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Biometrische ontgrendeling intrekken"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Multifactorauthenticatie"
+  ],
+  [
+    "not activated",
+    "niet geactiveerd"
+  ],
+  [
+    "revoked",
+    "ingetrokken"
+  ],
+  [
+    "never",
+    "nooit"
+  ],
+  [
+    "Test",
+    "Testen"
+  ],
+  [
+    "Add MFA Method",
+    "MFA-methode toevoegen"
+  ],
+  [
+    "Unknown Device",
+    "Onbekend apparaat"
+  ],
+  [
+    "Active Sessions",
+    "Actieve sessies"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "Actieve sessies laten zien op welke apparaten en in welke browsers je bij je account bent aangemeld. Als je de Padloc-app sluit of verwijdert of het tabblad met de webapp sluit, eindigt de sessie niet automatisch. Daarom kunnen hier ook apparaten staan waarop je Padloc al een tijd niet meer hebt gebruikt. Weet je niet zeker bij welk apparaat een sessie hoort? Beëindig die sessie dan."
+  ],
+  [
+    "Unknown",
+    "Onbekend"
+  ],
+  [
+    "Unknown City",
+    "Onbekende stad"
+  ],
+  [
+    "Unknown Country",
+    "Onbekend land"
+  ],
+  [
+    "Current Session",
+    "Huidige sessie"
+  ],
+  [
+    "Trusted Devices",
+    "Vertrouwde apparaten"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "Op vertrouwde apparaten is geen multifactorauthenticatie nodig. Je kunt je er aanmelden met alleen je e-mailadres en hoofdwachtwoord. Verwijder apparaten die je bent kwijtgeraakt of niet herkent."
+  ],
+  [
+    "Current Device",
+    "Huidig apparaat"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "Je hebt nog geen vertrouwde apparaten."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "Dit apparaat ondersteunt geen biometrische ontgrendeling."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "Biometrische ontgrendeling inschakelen"
+  ],
+  [
+    "Manage other devices",
+    "Andere apparaten beheren"
+  ],
+  [
+    "Weak Passwords",
+    "Zwakke wachtwoorden"
+  ],
+  [
+    "Reused Passwords",
+    "Hergebruikte wachtwoorden"
+  ],
+  [
+    "Compromised Passwords",
+    "Gelekte wachtwoorden"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Verlopen of bijna verlopen items"
+  ],
+  [
+    "Email Notifications",
+    "E-mailmeldingen"
+  ],
+  [
+    "Failed Login Attempts",
+    "Mislukte aanmeldpogingen"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Nieuwe aanmeldingen (op nieuwe of niet-vertrouwde apparaten)"
+  ],
+  [
+    "Auto Lock",
+    "Automatische vergrendeling"
+  ],
+  [
+    "Lock Automatically",
+    "Automatisch vergrendelen"
+  ],
+  [
+    " min",
+    " min"
+  ],
+  [
+    "After",
+    "Na"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Voer de nieuwe naam van de tag in."
+  ],
+  [
+    "Rename Tag",
+    "Tag hernoemen"
+  ],
+  [
+    "Enter tag name",
+    "Voer een tagnaam in"
+  ],
+  [
+    "Create Tag",
+    "Tag maken"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Weet je zeker dat je deze tag wilt verwijderen? De tag wordt dan van alle kluisitems verwijderd."
+  ],
+  [
+    "Delete Tag",
+    "Tag verwijderen"
+  ],
+  [
+    "You don't have any tags yet.",
+    "Je hebt nog geen tags."
+  ],
+  [
+    "Unlist",
+    "Verbergen"
+  ],
+  [
+    "Unlisted",
+    "Verborgen"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "Verborgen tags staan nog steeds bij de items in je kluizen, maar verschijnen niet in het hoofdmenu of in suggesties."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "Je hebt geen verborgen tags."
+  ],
+  [
+    "Remove From Unlisted",
+    "Weer tonen"
+  ],
+  [
+    "Tools",
+    "Hulpmiddelen"
+  ],
+  [
+    "Import / Export",
+    "Importeren / Exporteren"
+  ],
+  [
+    "Import...",
+    "Importeren…"
+  ],
+  [
+    "Export...",
+    "Exporteren…"
+  ],
+  [
+    "Add Tag",
+    "Tag toevoegen"
+  ],
+  [
+    "Add Tag...",
+    "Tag toevoegen…"
+  ],
+  [
+    "Type tag name...",
+    "Typ een tagnaam…"
+  ],
+  [
+    "Invalid Code",
+    "Ongeldige code"
+  ],
+  [
+    "Welcome back,",
+    "Welkom terug,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "Voer je hoofdwachtwoord in om de app te ontgrendelen."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "Welkom terug! Voer je hoofdwachtwoord in om de app te ontgrendelen."
+  ],
+  [
+    "Logged In As",
+    "Aangemeld als"
+  ],
+  [
+    "Enter master password.",
+    "Voer je hoofdwachtwoord in."
+  ],
+  [
+    "Unlock",
+    "Ontgrendelen"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "Het ontgrendelen is te vaak mislukt. Meld je opnieuw aan."
+  ],
+  [
+    "Failed To Unlock",
+    "Ontgrendelen mislukt"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Onjuist wachtwoord. Probeer het opnieuw."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Weet je zeker dat je je wilt afmelden bij dit account?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "Biometrische ontgrendeling is verlopen. Voltooi de configuratie om deze functie opnieuw in te schakelen."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Biometrische ontgrendeling mislukt"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "Biometrische ontgrendeling mislukt. Reden: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Opslaglimiet overschreden!"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "Uploaden mislukt. Probeer het opnieuw."
+  ],
+  [
+    "uploading... {0}/{1}",
+    "bezig met uploaden… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "Opnieuw uploaden"
+  ],
+  [
+    "Upload",
+    "Uploaden"
+  ],
+  [
+    "Items",
+    "Items"
+  ],
+  [
+    "Access for {0}",
+    "Toegang voor {0}"
+  ],
+  [
+    "New Vault",
+    "Nieuwe kluis"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Voer een naam voor de kluis in."
+  ],
+  [
+    "Vault name required!",
+    "Kluisnaam vereist"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Kies een andere naam voor de kluis."
+  ],
+  [
+    "Reserved Name!",
+    "Gereserveerde naam!"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Wijs minstens één lid of groep aan deze kluis toe."
+  ],
+  [
+    "Vault Access Required",
+    "Toegang tot de kluis vereist"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "Kluis opslaan mislukt"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Weet je zeker dat je deze kluis wilt verwijderen? Alle gegevens in de kluis gaan verloren. Je kunt dit niet ongedaan maken."
+  ],
+  [
+    "Delete Vault",
+    "Kluis verwijderen"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Kluis verwijderd!"
+  ],
+  [
+    "No vault selected.",
+    "Geen kluis geselecteerd."
+  ],
+  [
+    "Vault access",
+    "Toegang tot de kluis"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "De app kan geen verbinding maken met onze servers. Controleer je internetverbinding of probeer het later opnieuw."
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "Je hebt geen items met zwakke wachtwoorden."
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "Je hebt geen items met hergebruikte wachtwoorden."
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "Je hebt geen items met gelekte wachtwoorden."
+  ],
+  [
+    "You don't have any expired items!",
+    "Je hebt geen verlopen items."
+  ],
+  [
+    "You don't have any insecure items!",
+    "Je hebt geen onveilige items."
+  ],
+  [
+    "Expired Items",
+    "Verlopen items"
+  ],
+  [
+    "Insecure",
+    "Onveilig"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "Een wachtwoord is zwak als het te kort is, weinig variatie heeft of veelgebruikte woorden of zinnen bevat. Zulke wachtwoorden zijn vaak makkelijk te raden met geautomatiseerde hulpmiddelen. Vervang ze door sterke, willekeurig gegenereerde wachtwoorden."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Gebruik hetzelfde wachtwoord niet op meerdere plaatsen. Als het ergens uitlekt, lopen alle andere accounts met dat wachtwoord ook gevaar. We raden je aan voor elk kluisitem een sterk, willekeurig en uniek wachtwoord te genereren."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "Gelekte wachtwoorden zijn wachtwoorden die voorkomen in een database met bekende datalekken. Deze wachtwoorden zijn niet meer veilig. Wijzig ze onmiddellijk."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Items zijn verlopen als ze niet binnen het ingestelde aantal dagen zijn bijgewerkt. Vernieuw de gegevens van deze items zo snel mogelijk."
+  ],
+  [
+    "One-Time Password",
+    "Eenmalig wachtwoord"
+  ],
+  [
+    "Card Number",
+    "Kaartnummer"
+  ],
+  [
+    "Card Owner",
+    "Kaarthouder"
+  ],
+  [
+    "Valid Until",
+    "Geldig tot"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Notities"
+  ],
+  [
+    "Other Username",
+    "Andere gebruikersnaam"
+  ],
+  [
+    "Cardholder Name",
+    "Naam van de kaarthouder"
+  ],
+  [
+    "Expiry Date",
+    "Vervaldatum"
+  ],
+  [
+    "Zip Code",
+    "Postcode"
+  ],
+  [
+    "Full Name",
+    "Volledige naam"
+  ],
+  [
+    "Phone Number",
+    "Telefoonnummer"
+  ],
+  [
+    "Address 1",
+    "Adresregel 1"
+  ],
+  [
+    "Address 2",
+    "Adresregel 2"
+  ],
+  [
+    "City",
+    "Plaats"
+  ],
+  [
+    "Country",
+    "Land"
+  ],
+  [
+    "State",
+    "Provincie"
+  ],
+  [
+    "{0} on {1}",
+    "{0} op {1}"
+  ],
+  [
+    "{0} Device",
+    "{0}-apparaat"
+  ],
+  [
+    "Authentication type not supported!",
+    "Dit type authenticatie wordt niet ondersteund."
+  ],
+  [
+    "Setup Canceled",
+    "Instellen geannuleerd"
+  ],
+  [
+    "The request was canceled.",
+    "Het verzoek is geannuleerd."
+  ],
+  [
+    "Feature Unavailable",
+    "Functie niet beschikbaar"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "Je account is bevroren. Je hebt nog toegang tot je gegevens, maar je kunt geen nieuwe kluisitems maken of bestaande items bewerken."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "Je account is opgeschort. Je kunt deze dienst niet meer gebruiken. Als je denkt dat dit een vergissing is, neem dan contact op met de beheerder van de dienst of met de klantenservice."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "Je hebt momenteel geen toestemming om deze dienst te gebruiken. Neem contact op met de beheerder om toegang aan te vragen."
+  ],
+  [
+    "Active",
+    "Actief"
+  ],
+  [
+    "Account Deleted",
+    "Account verwijderd"
+  ],
+  [
+    "Account Frozen",
+    "Account bevroren"
+  ],
+  [
+    "Account Suspended",
+    "Account opgeschort"
+  ],
+  [
+    "Access Denied",
+    "Toegang geweigerd"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "Je sessie is verlopen. Meld je opnieuw aan."
+  ],
+  [
+    "Session Expired",
+    "Sessie verlopen"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Sommige gegevens van je account zijn opgeslagen met een nieuwere versie van deze app en kunnen niet worden gelezen. Installeer de nieuwste versie."
+  ],
+  [
+    "Update Required",
+    "Update vereist"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Weet je zeker dat je deze pagina wilt verlaten? Je wijzigingen gaan verloren."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "Er staat een update klaar. Wil je die nu installeren?"
+  ],
+  [
+    "Install & Reload",
+    "Installeren en opnieuw laden"
+  ],
+  [
+    "Later",
+    "Later"
+  ],
+  [
+    "Update Available",
+    "Update beschikbaar"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc kon het verzoek niet voltooien. Controleer of de kluis kan synchroniseren of kies een andere aanbieder."
+  ],
+  [
+    "Create New Item",
+    "Nieuw item maken"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "Passkey opgeslagen in {0}."
+  ],
+  [
+    "Passkey Saved",
+    "Passkey opgeslagen"
+  ],
+  [
+    "Open Item",
+    "Item openen"
+  ],
+  [
+    "Save Passkey",
+    "Passkey opslaan"
+  ],
+  [
+    "Sign In",
+    "Aanmelden"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Passkey opslaan in Padloc?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Aanmelden met een passkey?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Geen overeenkomende passkeys in Padloc."
+  ],
+  [
+    "Save to",
+    "Opslaan in"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Iedereen met toegang tot deze kluis kan zich met deze passkey aanmelden."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Laad de Padloc-extensie en deze website opnieuw om een nieuw item met een eigen naam op te slaan."
+  ],
+  [
+    "Working…",
+    "Bezig…"
+  ],
+  [
+    "Use Another Provider",
+    "Andere aanbieder gebruiken"
+  ],
+  [
+    "owner",
+    "eigenaar"
+  ],
+  [
+    "Raw Data",
+    "Ruwe gegevens"
+  ],
+  [
+    "Done",
+    "Klaar"
+  ],
+  [
+    "Accounts",
+    "Accounts"
+  ],
+  [
+    "Logs",
+    "Logboeken"
+  ],
+  [
+    "lines",
+    "regels"
+  ],
+  [
+    "Time",
+    "Tijd"
+  ],
+  [
+    "Class",
+    "Klasse"
+  ],
+  [
+    "User",
+    "Gebruiker"
+  ],
+  [
+    "Device",
+    "Apparaat"
+  ],
+  [
+    "App Version",
+    "Appversie"
+  ],
+  [
+    "Location",
+    "Locatie"
+  ],
+  [
+    "Unknown Location",
+    "Onbekende locatie"
+  ],
+  [
+    "Changes",
+    "Wijzigingen"
+  ],
+  [
+    "Object",
+    "Object"
+  ],
+  [
+    "Audit Logs",
+    "Auditlogboeken"
+  ],
+  [
+    "API Requests",
+    "API-verzoeken"
+  ],
+  [
+    "Display events between",
+    "Gebeurtenissen weergeven tussen"
+  ],
+  [
+    "and",
+    "en"
+  ],
+  [
+    "Apply",
+    "Toepassen"
+  ],
+  [
+    "Filter By Email Address...",
+    "Filteren op e-mailadres…"
+  ],
+  [
+    "Action",
+    "Actie"
+  ],
+  [
+    "Endpoint",
+    "Eindpunt"
+  ],
+  [
+    "Response Time",
+    "Reactietijd"
+  ],
+  [
+    "admin",
+    "beheerder"
+  ],
+  [
+    "Request",
+    "Verzoek"
+  ],
+  [
+    "Method",
+    "Methode"
+  ],
+  [
+    "Params",
+    "Parameters"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Je hebt toegang gekregen tot deze kluis. Voordat je de inhoud kunt zien, moet iemand anders met toegang tot de kluis zich eerst aanmelden. Zodra je volledige toegang hebt, verdwijnt deze waarschuwing automatisch."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "De lokale wijzigingen konden niet worden gesynchroniseerd omdat de informatie over de Space van deze kluis niet kon worden opgehaald. Neem contact op met de klantenservice als het probleem aanhoudt."
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "De lokale wijzigingen konden niet worden gesynchroniseerd omdat de Space waartoe deze kluis behoort bevroren is."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "De lokale wijzigingen konden niet worden gesynchroniseerd omdat je geen schrijfrechten hebt voor deze kluis."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "Werk je Padloc-server bij om kluizen met passkeys te synchroniseren."
+  ],
+  [
+    "This group name is not available!",
+    "Deze groepsnaam is niet beschikbaar."
+  ],
+  [
+    "Open",
+    "Openen"
+  ],
+  [
+    "Date",
+    "Datum"
+  ],
+  [
+    "Month",
+    "Maand"
+  ],
+  [
+    "Credit Card Number",
+    "Creditcardnummer"
+  ],
+  [
+    "PIN",
+    "Pincode"
+  ],
+  [
+    "Plain Text",
+    "Platte tekst"
+  ],
+  [
+    "Richtext / Markdown",
+    "Tekst met opmaak / Markdown"
+  ],
+  [
+    "Website / App",
+    "Website / App"
+  ],
+  [
+    "Computer",
+    "Computer"
+  ],
+  [
+    "Credit Card",
+    "Creditcard"
+  ],
+  [
+    "Bank Account",
+    "Bankrekening"
+  ],
+  [
+    "Account Owner",
+    "Rekeninghouder"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "Pincode van de kaart"
+  ],
+  [
+    "WIFI Password",
+    "Wifiwachtwoord"
+  ],
+  [
+    "Passport",
+    "Paspoort"
+  ],
+  [
+    "Passport Number",
+    "Paspoortnummer"
+  ],
+  [
+    "Birthdate",
+    "Geboortedatum"
+  ],
+  [
+    "Birthplace",
+    "Geboorteplaats"
+  ],
+  [
+    "Issued On",
+    "Afgiftedatum"
+  ],
+  [
+    "Note",
+    "Notitie"
+  ],
+  [
+    "Authenticator",
+    "Authenticator"
+  ],
+  [
+    "Document",
+    "Document"
+  ],
+  [
+    "Custom",
+    "Aangepast"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "E-mailverificatie (aanvraag-ID: {0})"
+  ],
+  [
+    "Verify your email",
+    "Bevestig je e-mailadres"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Voer deze code in Padloc in om je e-mailadres te bevestigen."
+  ],
+  [
+    "Request ID",
+    "Aanvraag-ID"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Heb je deze code niet aangevraagd? Dan kun je deze e-mail negeren. Deel je code nooit met iemand anders."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Je hebt de bevestigingscode nodig die de eigenaar van de Space je apart stuurt."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} nodigt je uit voor de Space ‘{2}’ in {1}"
+  ],
+  [
+    "You’re invited to a Space",
+    "Je bent uitgenodigd voor een Space"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} nodigt je uit om in Padloc lid te worden van {1}."
+  ],
+  [
+    "View Invite",
+    "Uitnodiging bekijken"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Bevestig je lidmaatschap van de Space ‘{1}’ in {0}"
+  ],
+  [
+    "Confirm your membership",
+    "Bevestig je lidmaatschap"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} vraagt je om je lidmaatschap van de Space {1} in Padloc te bevestigen."
+  ],
+  [
+    "Confirm Membership",
+    "Lidmaatschap bevestigen"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} heeft je uitnodiging geaccepteerd!"
+  ],
+  [
+    "Invite accepted",
+    "Uitnodiging geaccepteerd"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} heeft je uitnodiging om lid te worden van {1} geaccepteerd."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Controleer de gegevens van deze persoon in Padloc en bevestig het lidmaatschap om toegang tot de Space te geven."
+  ],
+  [
+    "Review Membership",
+    "Lidmaatschap controleren"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "Je bent nu lid van {0} in {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Je bent nu lid van {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Open Padloc om de kluizen te bekijken die met je zijn gedeeld."
+  ],
+  [
+    "Open Padloc",
+    "Padloc openen"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Locaties op basis van IP-adressen zijn schattingen en kunnen afwijken van de werkelijke locatie."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Als jij dit was, hoef je niets te doen."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Open Instellingen → Beveiliging in Padloc. Beëindig alle sessies die je niet herkent en verwijder onbekende apparaten uit de lijst met vertrouwde apparaten."
+  ],
+  [
+    "Manage Logins",
+    "Aanmeldingen beheren"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Mislukte aanmeldpoging vanaf {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Mislukte aanmeldpogingen"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Iemand heeft meerdere keren geprobeerd om vanaf {0} in te loggen op je Padloc-account. Deze pogingen zijn mislukt."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Als dit apparaat werd vertrouwd, heeft Padloc het automatisch uit je lijst met vertrouwde apparaten verwijderd."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Herken je deze pogingen niet?"
+  ],
+  [
+    "New Login from {0}",
+    "Nieuwe aanmelding vanaf {0}"
+  ],
+  [
+    "New login to your account",
+    "Nieuwe aanmelding bij je account"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Iemand heeft zich vanaf {0} aangemeld bij je Padloc-account."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Herken je deze aanmelding niet?"
+  ],
+  [
+    "Then change your master password.",
+    "Wijzig daarna je hoofdwachtwoord."
+  ],
+  [
+    "{0} in {1}",
+    "{0} in {1}"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} op een onbekende locatie"
+  ],
+  [
+    "unknown location",
+    "een onbekende locatie"
+  ]
+]

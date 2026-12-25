@@ -2,6 +2,8 @@ import { strict as assert } from "assert";
 import { suite, test } from "mocha";
 import { resolve } from "path";
 import {
+    emailLanguage,
+    MessageContent,
     EmailAuthMessage,
     JoinOrgInviteMessage,
     ConfirmMembershipInviteMessage,
@@ -88,18 +90,66 @@ suite("Transactional email", () => {
             if (message.template.includes("login")) {
                 for (const part of [html, text]) {
                     assert.ok(part.includes("Anmeldungen verwalten"));
-                    assert.ok(part.includes("Standortangaben"));
+                    assert.ok(part.includes("IP-Adresse"));
                 }
             }
         });
     }
+
+    for (const [locale, language, action] of [
+        ["de-CH", "de", "Einladung ansehen"],
+        ["es-MX", "es", "Ver invitación"],
+        ["fr-CA", "fr", "Voir l’invitation"],
+        ["it-IT", "it", "Vedi invito"],
+        ["mk-MK", "mk", "Види ја поканата"],
+        ["nl-BE", "nl", "Uitnodiging bekijken"],
+        ["pl-PL", "pl", "Zobacz zaproszenie"],
+        ["pt_BR", "pt", "Ver convite"],
+        ["ru-RU", "ru", "Посмотреть приглашение"],
+        ["tr-TR", "tr", "Daveti görüntüle"],
+        ["zh-Hant-TW", "zh-Hant", "查看邀請"],
+    ]) {
+        test(`renders all user emails for ${locale} without falling back to English`, () => {
+            const examples = (lang: string) => [
+                new JoinOrgInviteMessage(invite, lang),
+                new ConfirmMembershipInviteMessage(invite, lang),
+                new JoinOrgInviteAcceptedMessage({ orgName, invitee: "Sam", confirmMemberUrl: url }, lang),
+                new JoinOrgInviteCompletedMessage({ orgName, openAppUrl: url }, lang),
+                new EmailAuthMessage({ code: "001234", requestId: "fa720c3a" }, lang),
+                new NewLoginMessage(login, lang),
+                new FailedLoginAttemptMessage(login, lang),
+            ];
+            const english = examples("en");
+            for (const [index, message] of examples(locale).entries()) {
+                const { html, text } = sender["_getMessageContent"](message);
+                assert.ok(html.includes(`lang="${language}"`));
+                assert.notEqual(message.title, english[index].title);
+                assert.doesNotMatch(html + text + message.title, /{{|\{\d+\}/);
+                const source: MessageContent = english[index].content;
+                for (const [field, value] of Object.entries(message.content)) {
+                    assert.notDeepEqual(value, source[field], `${message.template}.${field}`);
+                }
+                if (message instanceof JoinOrgInviteMessage) {
+                    assert.ok(html.includes(action) && text.includes(action));
+                    assert.ok(text.includes(orgName) && text.includes(invite.invitedBy));
+                }
+            }
+        });
+    }
+
+    test("maps Traditional Chinese tags to the Taiwan catalog only", () => {
+        for (const locale of ["zh-TW", "zh_HK", "zh-MO", "zh-Hant", "tw"])
+            assert.equal(emailLanguage(locale), "zh-Hant");
+        for (const locale of ["zh-CN", "zh-Hans", "constructor", "", undefined])
+            assert.equal(emailLanguage(locale), "en");
+    });
 
     test("keeps languages isolated and falls back to English for unsupported locales", () => {
         const previous = getDefaultLanguage();
         try {
             const data = { code: "012345", requestId: "test" };
             const german = new EmailAuthMessage(data, "DE-ch");
-            const english = new EmailAuthMessage(data, "fr-FR");
+            const english = new EmailAuthMessage(data, "ja-JP");
             setDefaultLanguage("de");
             assert.match(english.title, /Email Verification/);
             assert.match(sender["_getMessageContent"](english).html, /lang="en"/);

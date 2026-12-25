@@ -1,14 +1,40 @@
 import de from "@padloc/locale/res/translations/de.json";
-import { createTranslator } from "@padloc/locale/src/translate";
+import es from "@padloc/locale/res/translations/es.json";
+import fr from "@padloc/locale/res/translations/fr.json";
+import it from "@padloc/locale/res/translations/it.json";
+import mk from "@padloc/locale/res/translations/mk.json";
+import nl from "@padloc/locale/res/translations/nl.json";
+import pl from "@padloc/locale/res/translations/pl.json";
+import pt from "@padloc/locale/res/translations/pt.json";
+import ru from "@padloc/locale/res/translations/ru.json";
+import tr from "@padloc/locale/res/translations/tr.json";
+import tw from "@padloc/locale/res/translations/tw.json";
+import { catalogLocale, createTranslator } from "@padloc/locale/src/translate";
 import { removeTrailingSlash } from "./util";
 import { GeoIP } from "./geoip";
 
 export type MessageData = { [param: string]: string };
 
-const translators = { en: createTranslator(), de: createTranslator(de) };
+const translators = {
+    en: createTranslator(),
+    de: createTranslator(de),
+    es: createTranslator(es),
+    fr: createTranslator(fr),
+    it: createTranslator(it),
+    mk: createTranslator(mk),
+    nl: createTranslator(nl),
+    pl: createTranslator(pl),
+    pt: createTranslator(pt),
+    ru: createTranslator(ru),
+    tr: createTranslator(tr),
+    "zh-Hant": createTranslator(tw),
+};
 
-export function emailLanguage(locale?: string) {
-    return typeof locale === "string" && /^de(?:[-_]|$)/i.test(locale) ? "de" : "en";
+export function emailLanguage(locale?: string): keyof typeof translators {
+    if (typeof locale !== "string") return "en";
+    const [language] = catalogLocale(locale).split("-");
+    if (language === "tw") return "zh-Hant";
+    return Object.prototype.hasOwnProperty.call(translators, language) ? (language as keyof typeof translators) : "en";
 }
 
 export function emailTranslator(locale?: string) {

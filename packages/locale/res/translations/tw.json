@@ -5,11 +5,11 @@
   ],
   [
     "Something Went Wrong",
-    ""
+    "發生錯誤"
   ],
   [
     "Menu",
-    ""
+    "選單"
   ],
   [
     "Vaults & Items",
@@ -41,7 +41,7 @@
   ],
   [
     "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
-    "應用程式現在似乎無法連線至伺服器 {0} 。 您仍然可以編輯密碼庫中的項目，但需要在網路連線恢復時才會進行同步。"
+    "應用程式目前無法連上 {0} 伺服器，可能是因為沒有網路連線。您仍可存取密碼庫、新增或編輯項目。重新連線後才會同步變更。"
   ],
   [
     "You're Offline",
@@ -49,7 +49,7 @@
   ],
   [
     "Biometric unlock is not supported on this device.",
-    "不支援在此裝置上使用生物識別解鎖。"
+    "不支援在此裝置上使用生物辨識解鎖。"
   ],
   [
     "Device Not Supported",
@@ -57,11 +57,11 @@
   ],
   [
     "Do you want to enable biometric unlock for this device?",
-    "您是否要在此裝置上啟用生物識別解鎖？"
+    "您是否要在此裝置上啟用生物辨識解鎖？"
   ],
   [
     "Setup",
-    "設置"
+    "設定"
   ],
   [
     "Cancel",
@@ -69,15 +69,15 @@
   ],
   [
     "Biometric Unlock",
-    "生物識別解鎖"
+    "生物辨識解鎖"
   ],
   [
     "Biometric authentication failed! Canceling Setup. (Reason: {0})",
-    "生物識別失敗！ 正在取消設置 (原因: {0})"
+    "生物辨識失敗！正在取消設定（原因：{0}）"
   ],
   [
     "Setup Failed",
-    "設置失敗"
+    "設定失敗"
   ],
   [
     "Please enter your master password!",
@@ -89,7 +89,7 @@
   ],
   [
     "Enter master password",
-    ""
+    "輸入主密碼"
   ],
   [
     "Wrong password! Please try again!",
@@ -97,7 +97,7 @@
   ],
   [
     "Biometric unlock activated successfully!",
-    "生物識別解鎖啟用成功！"
+    "生物辨識解鎖啟用成功！"
   ],
   [
     "Are you sure you want to delete this attachment?",
@@ -117,15 +117,15 @@
   ],
   [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
-    "您要將此檔案保存到儲存空間嗎？ 警告：此行為會讓您的檔案失去保護並處風險當中！"
+    "要將此檔案儲存到磁碟嗎？警告：檔案儲存到磁碟後將失去保護，其他人也能讀取！"
   ],
   [
     "Save",
-    "保存"
+    "儲存"
   ],
   [
     "Save To Disk",
-    "保存到儲存空間"
+    "儲存到磁碟"
   ],
   [
     "Edit Name",
@@ -137,7 +137,7 @@
   ],
   [
     "Enter attachment name",
-    ""
+    "輸入附件名稱"
   ],
   [
     "Please enter an attachment name!",
@@ -153,7 +153,7 @@
   ],
   [
     "No preview available.",
-    "無預覽可用。"
+    "無法預覽。"
   ],
   [
     "Enter Attachment Name",
@@ -177,15 +177,15 @@
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "無法複製到剪貼簿。請再試一次。"
   ],
   [
     "Clipboard Error",
-    ""
+    "剪貼簿錯誤"
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "無法清除剪貼簿。請再試一次。"
   ],
   [
     "More",
@@ -193,19 +193,19 @@
   ],
   [
     "Please enter at least one email address!",
-    "請輸入至少一個Email地址！"
+    "請至少輸入一個電子郵件地址！"
   ],
   [
     "You have entered too many email addresses! Please delete some before submitting!",
-    "您輸入了過多Email地址！請在送出前刪除一些！"
+    "您輸入的電子郵件地址太多，請先刪除幾個再送出！"
   ],
   [
     "Some of the emails you entered appear to be invalid!",
-    "您輸入的部分Email地址是無效的！"
+    "您輸入的部分電子郵件地址似乎無效！"
   ],
   [
     "Something went wrong! Please try again later!",
-    "出錯了！ 請稍候再試！"
+    "發生錯誤，請稍後再試！"
   ],
   [
     "Invite New Members",
@@ -213,11 +213,11 @@
   ],
   [
     "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
-    "請輸入至多 {0} 個欲邀請的Email地址，並以空白或逗號 (,) 分隔！"
+    "請輸入受邀者的電子郵件地址，最多 {0} 個，並以空格或逗號分隔。"
   ],
   [
     "Enter Email Address",
-    "輸入Email地址"
+    "輸入電子郵件地址"
   ],
   [
     "Submit",
@@ -237,11 +237,11 @@
   ],
   [
     "Create",
-    "創建"
+    "建立"
   ],
   [
     "Current Tab",
-    "當前分頁"
+    "目前的分頁"
   ],
   [
     "Username",
@@ -261,7 +261,7 @@
   ],
   [
     "Something went wrong. Please try again later!",
-    "出錯了！ 請稍候再試！"
+    "發生錯誤，請稍後再試！"
   ],
   [
     "Create a Space",
@@ -309,11 +309,11 @@
   ],
   [
     "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
-    "警告：匯出為無加密的 CSV 格式表示任何人都能讀取您的資料。我們強烈建議將您的資料改而匯出為安全且加密的檔案！"
+    "警告：匯出為 CSV 格式時，資料不會加密，任何人都能讀取。強烈建議您改為匯出安全的加密檔案！"
   ],
   [
     "CSV exports omit passkeys. Choose encrypted export to back them up.",
-    ""
+    "匯出的 CSV 檔案不含通行密鑰。若要備份通行密鑰，請選擇加密匯出。"
   ],
   [
     "Export {0} Items",
@@ -341,7 +341,7 @@
   ],
   [
     "Expand",
-    "延伸"
+    "展開"
   ],
   [
     "Copy",
@@ -357,15 +357,15 @@
   ],
   [
     "Enter text",
-    ""
+    "輸入文字"
   ],
   [
     "Enter Secret",
-    "輸入秘密"
+    "輸入密鑰"
   ],
   [
     "Scan QR Code",
-    "掃描QR碼"
+    "掃描 QR 碼"
   ],
   [
     "Enter Password",
@@ -373,15 +373,15 @@
   ],
   [
     "Enter Value Here",
-    "在這裡輸入數值"
+    "在此輸入值"
   ],
   [
     "Enter Field Name",
-    "輸入表格名稱"
+    "輸入欄位名稱"
   ],
   [
     "Remove Field",
-    "刪除表格"
+    "移除欄位"
   ],
   [
     "Generate Password",
@@ -393,7 +393,7 @@
   ],
   [
     "Discard",
-    "拋棄"
+    "捨棄"
   ],
   [
     "Password Generator",
@@ -405,7 +405,7 @@
   ],
   [
     "Underscore",
-    "下橫線"
+    "底線"
   ],
   [
     "Slash",
@@ -417,7 +417,7 @@
   ],
   [
     "passphrase",
-    "密碼片語"
+    "密碼詞組"
   ],
   [
     "random string",
@@ -425,7 +425,7 @@
   ],
   [
     "Word Separator",
-    "分字符"
+    "單字分隔符號"
   ],
   [
     "Language",
@@ -441,31 +441,31 @@
   ],
   [
     "Remove {0} from group",
-    ""
+    "從群組移除 {0}"
   ],
   [
     "Add {0} to group",
-    ""
+    "將 {0} 加入群組"
   ],
   [
     "Nothing Found",
-    "沒有找到任何東西"
+    "找不到結果"
   ],
   [
     "Please enter a Group name!",
-    "請輸入一個團隊名稱！"
+    "請輸入群組名稱！"
   ],
   [
     "Group name required!",
-    "必須要有團隊名稱！"
+    "必須提供群組名稱！"
   ],
   [
     "Couldn’t Save Group",
-    ""
+    "無法儲存群組"
   ],
   [
     "Are you sure you want to remove this group from this Space?",
-    "確定要從此 Space 移除這個團隊嗎？"
+    "確定要從此 Space 移除這個群組嗎？"
   ],
   [
     "Remove",
@@ -473,23 +473,23 @@
   ],
   [
     "Remove Group",
-    "移除團隊"
+    "移除群組"
   ],
   [
     "No group selected.",
-    "沒有已選擇的團隊。"
+    "未選取群組。"
   ],
   [
     "Rename",
-    ""
+    "重新命名"
   ],
   [
     "Duplicate",
-    "重複"
+    "建立副本"
   ],
   [
     "Group access",
-    ""
+    "群組存取權"
   ],
   [
     "Restored from {0}",
@@ -501,11 +501,11 @@
   ],
   [
     "You",
-    ""
+    "您"
   ],
   [
     "Unknown user",
-    ""
+    "未知的使用者"
   ],
   [
     "Name",
@@ -529,7 +529,7 @@
   ],
   [
     "Fields",
-    "表格"
+    "欄位"
   ],
   [
     "no value",
@@ -561,19 +561,19 @@
   ],
   [
     "Choose the correct column names and types for each column below.",
-    "為下方的每一行選擇正確的行名稱與類型"
+    "請為下方每一欄選擇正確的欄位名稱與類型。"
   ],
   [
     "First row contains field names",
-    "第一列含有表格名稱"
+    "第一列包含欄位名稱"
   ],
   [
     "Name Column",
-    "名稱行"
+    "名稱欄"
   ],
   [
     "Tags Column",
-    "標籤行"
+    "標籤欄"
   ],
   [
     "None",
@@ -581,19 +581,19 @@
   ],
   [
     "Column {0}",
-    "行 {0}"
+    "第 {0} 欄"
   ],
   [
     "Field Name",
-    "表格名稱"
+    "欄位名稱"
   ],
   [
     "Enter field name",
-    ""
+    "輸入欄位名稱"
   ],
   [
     "Field Type",
-    "表格類型"
+    "欄位類型"
   ],
   [
     "Import {0} Items",
@@ -601,7 +601,7 @@
   ],
   [
     "This file is protected by a password.",
-    "此檔案收到密碼保護。"
+    "此檔案受密碼保護。"
   ],
   [
     "Wrong Password",
@@ -613,7 +613,7 @@
   ],
   [
     "Import Complete",
-    ""
+    "匯入完成"
   ],
   [
     "expired",
@@ -629,23 +629,23 @@
   ],
   [
     "Confirmation Code Required",
-    ""
+    "需要確認碼"
   ],
   [
     "Please enter a confirmation code!",
-    "請輸入驗證碼！"
+    "請輸入確認碼！"
   ],
   [
     "Invalid Confirmation Code",
-    ""
+    "確認碼無效"
   ],
   [
     "Wrong confirmation code. Please try again!",
-    "驗證碼錯誤，請重試！"
+    "確認碼錯誤，請再試一次！"
   ],
   [
     "Couldn’t Accept Invite",
-    ""
+    "無法接受邀請"
   ],
   [
     "Invite Accepted",
@@ -657,7 +657,7 @@
   ],
   [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "您已成功接受邀請。您將在在獲得權限時收到通知。"
+    "您已接受邀請。取得存取權後，您會收到通知。"
   ],
   [
     "Invite not found.",
@@ -669,11 +669,11 @@
   ],
   [
     "{0} requested to confirm your membership with",
-    "{0} 要求驗證您的成員身份"
+    "{0} 請您確認在以下 Space 的成員資格："
   ],
   [
     "{0} invited you to join",
-    "{0} 邀請加入"
+    "{0} 邀請您加入"
   ],
   [
     "You have already accepted this invite!",
@@ -689,11 +689,11 @@
   ],
   [
     "Confirmation Code",
-    "驗證碼"
+    "確認碼"
   ],
   [
     "Enter confirmation code",
-    ""
+    "輸入確認碼"
   ],
   [
     "Accept Invite",
@@ -713,7 +713,7 @@
   ],
   [
     "expires {0}",
-    "逾期 {0}"
+    "{0}到期"
   ],
   [
     "Are you sure you want to delete this invite?",
@@ -725,11 +725,11 @@
   ],
   [
     "Couldn’t Delete Invite",
-    ""
+    "無法刪除邀請"
   ],
   [
     "Couldn’t Resend Invite",
-    ""
+    "無法重新傳送邀請"
   ],
   [
     "{0} was successfully added to your Space!",
@@ -737,23 +737,23 @@
   ],
   [
     "Couldn’t Confirm Invite",
-    ""
+    "無法確認邀請"
   ],
   [
     "No invite selected.",
-    "沒有已選擇的邀請。"
+    "未選取邀請。"
   ],
   [
     "{0} confirmed their membership in",
-    ""
+    "{0} 已確認在以下 Space 的成員資格："
   ],
   [
     "{0} accepted your invite to join",
-    ""
+    "{0} 已接受您的邀請，加入"
   ],
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
-    "他們會需要以下的確認碼，因此您應該分開發送給他們："
+    "受邀者也需要以下確認碼，請另外傳送給對方："
   ],
   [
     "Resend",
@@ -761,7 +761,7 @@
   ],
   [
     "No item selected.",
-    "沒有已選擇的項目。"
+    "未選取項目。"
   ],
   [
     "Restored",
@@ -769,11 +769,11 @@
   ],
   [
     "Created",
-    "已創建"
+    "已建立"
   ],
   [
     "Edited",
-    ""
+    "已編輯"
   ],
   [
     "Enter Item Name",
@@ -785,7 +785,7 @@
   ],
   [
     "Field",
-    "表格"
+    "欄位"
   ],
   [
     "More Options",
@@ -805,15 +805,15 @@
   ],
   [
     "Add Field",
-    "新增表格"
+    "新增欄位"
   ],
   [
     "Passkey",
-    ""
+    "通行密鑰"
   ],
   [
     "Passkeys",
-    ""
+    "通行密鑰"
   ],
   [
     "Last used",
@@ -825,7 +825,7 @@
   ],
   [
     "Remove passkey",
-    ""
+    "移除通行密鑰"
   ],
   [
     "Attachments",
@@ -837,31 +837,31 @@
   ],
   [
     "Drag files here to upload",
-    ""
+    "將檔案拖曳到這裡即可上傳"
   ],
   [
     "Expiration",
-    "期限"
+    "到期日"
   ],
   [
     "Expire",
-    "到期"
+    "更新後"
   ],
   [
     "Days",
-    ""
+    "天"
   ],
   [
     "days after being updated.",
-    "天距離上次更新。"
+    "天到期。"
   ],
   [
     "Remove Expiration",
-    "移除期限"
+    "移除到期日"
   ],
   [
     "Expires",
-    "期限"
+    "到期日"
   ],
   [
     "Expired",
@@ -869,11 +869,11 @@
   ],
   [
     "Add Expiration",
-    "新增期限"
+    "新增到期日"
   ],
   [
     "History",
-    "歷史"
+    "歷程記錄"
   ],
   [
     "Current Version",
@@ -881,15 +881,15 @@
   ],
   [
     "Are you sure you want to remove this field?",
-    "您確定要刪除此表格嗎？"
+    "確定要移除此欄位嗎？"
   ],
   [
     "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
-    ""
+    "要從 Padloc 刪除此通行密鑰嗎？若要撤銷，請同時在 {0} 的帳戶安全設定中移除此通行密鑰。"
   ],
   [
     "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
-    ""
+    "要刪除此項目及其所有通行密鑰嗎？若要撤銷這些通行密鑰，請同時從註冊這些密鑰的網站移除。"
   ],
   [
     "Are you sure you want to delete this item?",
@@ -905,7 +905,7 @@
   ],
   [
     "Can’t Move Item",
-    ""
+    "無法移動項目"
   ],
   [
     "The selected file is too large! Only files of up to 5 MB are supported.",
@@ -913,7 +913,7 @@
   ],
   [
     "File Too Large",
-    ""
+    "檔案過大"
   ],
   [
     "File uploaded successfully!",
@@ -921,7 +921,7 @@
   ],
   [
     "Invalid QR Code",
-    ""
+    "QR 碼無效"
   ],
   [
     "New Item",
@@ -933,15 +933,15 @@
   ],
   [
     "No Fields",
-    "沒有表格"
+    "沒有欄位"
   ],
   [
     "This item has no fields.",
-    "此項目沒有表格"
+    "此項目沒有欄位。"
   ],
   [
     "Your search did not match any items.",
-    "找不到任何符合您搜尋條件的任何項目。"
+    "找不到符合搜尋條件的項目。"
   ],
   [
     "This vault does not have any items yet.",
@@ -953,7 +953,7 @@
   ],
   [
     "You don't have any passkeys yet.",
-    ""
+    "您目前沒有任何通行密鑰。"
   ],
   [
     "You don't have any favorites yet.",
@@ -989,7 +989,7 @@
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
-    "您沒有部分選擇項目的密碼庫寫入權限，因此無法刪除。是否繼續刪除其他項目？"
+    "您沒有部分密碼庫的寫入權限，無法刪除其中的項目。要繼續刪除其他已選取的項目嗎？"
   ],
   [
     "Yes",
@@ -1001,7 +1001,7 @@
   ],
   [
     "Some Items Can’t Be Deleted",
-    ""
+    "無法刪除部分項目"
   ],
   [
     "Are you sure you want to delete these items? This action can not be undone!",
@@ -1009,11 +1009,11 @@
   ],
   [
     "Delete {0} Items",
-    "已刪除 {0} 個項目"
+    "刪除 {0} 個項目"
   ],
   [
     "Delete Items",
-    ""
+    "刪除項目"
   ],
   [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
@@ -1021,15 +1021,15 @@
   ],
   [
     "Items with Attachments",
-    ""
+    "含附件的項目"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
-    "您沒有部分選擇項目的密碼庫寫入權限，因此無法移動。是否繼續移動其他項目？"
+    "您沒有部分密碼庫的寫入權限，無法移動其中的項目。要繼續移動其他已選取的項目嗎？"
   ],
   [
     "Read-Only Items",
-    ""
+    "唯讀項目"
   ],
   [
     "Authentication Failed",
@@ -1045,15 +1045,15 @@
   ],
   [
     "Please enter a valid email address!",
-    "請輸入有效的Email地址！"
+    "請輸入有效的電子郵件地址！"
   ],
   [
     "Invalid Email Address",
-    ""
+    "電子郵件地址無效"
   ],
   [
     "An account with this email address does not exist!",
-    "使用此Email地址的帳戶並不存在！"
+    "使用此電子郵件地址的帳戶並不存在！"
   ],
   [
     "Sign Up",
@@ -1061,7 +1061,7 @@
   ],
   [
     "Account Not Found",
-    ""
+    "找不到帳戶"
   ],
   [
     "Do you want to add this device as a trusted device?",
@@ -1073,7 +1073,7 @@
   ],
   [
     "We failed to verify your email address. Please start over!",
-    "我們無法驗證您的Email地址。請重新開始！"
+    "我們無法驗證您的電子郵件地址。請重新開始！"
   ],
   [
     "Wrong master password. Please try again!",
@@ -1093,7 +1093,7 @@
   ],
   [
     "Login Failed",
-    ""
+    "登入失敗"
   ],
   [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
@@ -1121,7 +1121,7 @@
   ],
   [
     "Master password",
-    ""
+    "主密碼"
   ],
   [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
@@ -1141,7 +1141,7 @@
   ],
   [
     "You didn't repeat your master password correctly. Try again!",
-    "您沒有正確的重複主密碼。請重試！"
+    "兩次輸入的主密碼不一致，請再試一次！"
   ],
   [
     "Server error.",
@@ -1149,11 +1149,11 @@
   ],
   [
     "Sign-Up Failed",
-    ""
+    "註冊失敗"
   ],
   [
     "An account with this email address already exists!",
-    "使用此Email的帳戶已存在！"
+    "已有帳戶使用此電子郵件地址！"
   ],
   [
     "Login",
@@ -1161,7 +1161,7 @@
   ],
   [
     "Change Email",
-    "更改Email"
+    "變更電子郵件地址"
   ],
   [
     "Account Exists",
@@ -1169,7 +1169,7 @@
   ],
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
-    "您沒有 Padloc 4 的帳戶，但在我們在舊版本找到您的帳戶。您是否要將帳號轉移至 Padloc 4 ？"
+    "您還沒有 Padloc 4 帳戶，但我們找到了您的舊版帳戶。要立即將帳戶轉移至 Padloc 4 嗎？"
   ],
   [
     "Migrate",
@@ -1185,7 +1185,7 @@
   ],
   [
     "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
-    "您的帳戶與所有相關資料皆已轉移成功！您是否要刪除帳戶？"
+    "您的帳戶與所有相關資料皆已成功轉移。要立即刪除舊帳戶嗎？"
   ],
   [
     "Delete Legacy Account",
@@ -1205,7 +1205,7 @@
   ],
   [
     "Migration Failed",
-    ""
+    "轉移失敗"
   ],
   [
     "Admin Portal",
@@ -1217,15 +1217,15 @@
   ],
   [
     "Enter email address",
-    ""
+    "輸入電子郵件地址"
   ],
   [
     "Email Address",
-    "Email地址"
+    "電子郵件地址"
   ],
   [
     "Welcome! Please enter your email address to continue.",
-    "歡迎！請輸入您的Email地址以繼續。"
+    "歡迎！請輸入您的電子郵件地址以繼續。"
   ],
   [
     "Continue",
@@ -1233,15 +1233,15 @@
   ],
   [
     "Display name",
-    ""
+    "顯示名稱"
   ],
   [
     "Enter display name",
-    ""
+    "輸入顯示名稱"
   ],
   [
     "Create Account",
-    "創建帳戶"
+    "建立帳戶"
   ],
   [
     "Master Password",
@@ -1249,19 +1249,19 @@
   ],
   [
     "Say hello to your",
-    "打聲招呼吧！這是您的"
+    "這是您的"
   ],
   [
     "[Tap To Reveal]",
-    "[點擊以揭示]"
+    "[點一下即可顯示]"
   ],
   [
     "[Hover To Reveal]",
-    "[懸浮在此以揭示]"
+    "[將游標移到此處即可顯示]"
   ],
   [
     "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
-    "此密碼片語是獨一無二的，且特意設計的即安全又好記。"
+    "這組隨機密碼詞組是專為您產生的，既安全又好記。"
   ],
   [
     "Don't like it?",
@@ -1285,7 +1285,7 @@
   ],
   [
     "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
-    "您的主密碼將會是您最後一個需要記住的密碼！請記住它並且不將它告訴任何人；甚至連我們也不行！我們建議將主密碼寫在紙條上並儲存在安全的地方；至少在您牢記之前這麼做。"
+    "主密碼是您最後一個需要記住的密碼！請牢記主密碼，切勿告訴任何人，包括我們。在您牢記之前，建議先將主密碼寫在紙上並妥善保管。"
   ],
   [
     "Change Password",
@@ -1297,11 +1297,11 @@
   ],
   [
     "Your account was created successfully. Enjoy using {0}!",
-    "您的帳戶已成功創建。歡迎使用 {0} ！"
+    "您的帳戶已成功建立。歡迎使用 {0}！"
   ],
   [
     "Get Started",
-    "入門"
+    "開始使用"
   ],
   [
     "Owner",
@@ -1313,7 +1313,7 @@
   ],
   [
     "Member",
-    ""
+    "成員"
   ],
   [
     "Provisioned",
@@ -1325,35 +1325,35 @@
   ],
   [
     "No access",
-    ""
+    "無存取權"
   ],
   [
     "Group",
-    ""
+    "群組"
   ],
   [
     "Read",
-    ""
+    "讀取"
   ],
   [
     "Write",
-    ""
+    "寫入"
   ],
   [
     "This Space does not have any groups yet.",
-    "此 Space 目前沒有任何團隊。"
+    "此 Space 目前沒有任何群組。"
   ],
   [
     "Add to group",
-    ""
+    "加入群組"
   ],
   [
     "Remove from {0}",
-    ""
+    "從 {0} 移除"
   ],
   [
     "Add to {0}",
-    ""
+    "加入 {0}"
   ],
   [
     "Something went wrong while processing your request. Please try again later!",
@@ -1361,7 +1361,7 @@
   ],
   [
     "Couldn’t Save Member",
-    ""
+    "無法儲存成員"
   ],
   [
     "Are you sure you want to remove this member from this Space?",
@@ -1373,11 +1373,11 @@
   ],
   [
     "Couldn’t Remove Member",
-    ""
+    "無法移除成員"
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
-    "您確定要讓成員成為管理員嗎？管理員可以編輯密碼庫、團隊及權限。"
+    "確定要將這位成員設為管理員嗎？管理員可以管理密碼庫、群組和權限。"
   ],
   [
     "Make Admin",
@@ -1385,7 +1385,7 @@
   ],
   [
     "Couldn’t Make Admin",
-    ""
+    "無法設為管理員"
   ],
   [
     "Are you sure you want to transfer this Space's ownership to {0}?",
@@ -1393,11 +1393,11 @@
   ],
   [
     "Make Owner",
-    "轉移所有權"
+    "設為擁有者"
   ],
   [
     "Transfer Ownership",
-    ""
+    "轉移擁有權"
   ],
   [
     "Ownership of the Space was transferred successfully!",
@@ -1405,11 +1405,11 @@
   ],
   [
     "Ownership Transferred",
-    ""
+    "已轉移擁有權"
   ],
   [
     "Ownership Transfer Failed",
-    ""
+    "轉移擁有權失敗"
   ],
   [
     "Are you sure you want to remove this member as admin?",
@@ -1421,11 +1421,11 @@
   ],
   [
     "Remove Admin Role",
-    ""
+    "移除管理員角色"
   ],
   [
     "Couldn’t Remove Admin Role",
-    ""
+    "無法移除管理員角色"
   ],
   [
     "Are you sure you want to suspend this member?",
@@ -1437,11 +1437,11 @@
   ],
   [
     "Couldn’t Suspend Member",
-    ""
+    "無法暫停成員資格"
   ],
   [
     "No member selected.",
-    "沒有已選擇的成員。"
+    "未選取成員。"
   ],
   [
     "Suspend",
@@ -1453,7 +1453,7 @@
   ],
   [
     "Member access",
-    ""
+    "成員存取權"
   ],
   [
     "Close",
@@ -1465,11 +1465,11 @@
   ],
   [
     "This vault could not be synchronized because you no longer have access to it.",
-    "因您不再有存取權限，此密碼庫無法同步"
+    "您已無權存取此密碼庫，因此無法同步。"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
-    "因您目前無法存取資料，此密碼庫當前無法同步"
+    "您目前無法存取此密碼庫的資料，因此無法同步。"
   ],
   [
     "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
@@ -1481,11 +1481,11 @@
   ],
   [
     "No vaults shared with you yet.",
-    ""
+    "目前沒有人與您共享密碼庫。"
   ],
   [
     "Manage",
-    ""
+    "管理"
   ],
   [
     "New Space",
@@ -1493,7 +1493,7 @@
   ],
   [
     "Manage Tags",
-    ""
+    "管理標籤"
   ],
   [
     "Support",
@@ -1521,7 +1521,7 @@
   ],
   [
     "No target vaults available!",
-    "沒有可用的目標！"
+    "沒有可用的目標密碼庫！"
   ],
   [
     "Vault",
@@ -1537,7 +1537,7 @@
   ],
   [
     "Couldn’t Move Items",
-    ""
+    "無法移動項目"
   ],
   [
     "Members",
@@ -1545,7 +1545,7 @@
   ],
   [
     "Groups",
-    "團隊"
+    "群組"
   ],
   [
     "Vaults",
@@ -1553,7 +1553,7 @@
   ],
   [
     "via",
-    ""
+    "透過"
   ],
   [
     "This Space does not have any vaults yet.",
@@ -1561,15 +1561,15 @@
   ],
   [
     "Access to {0}",
-    ""
+    "{0} 的存取權"
   ],
   [
     "Add members",
-    ""
+    "新增成員"
   ],
   [
     "Search members",
-    ""
+    "搜尋成員"
   ],
   [
     "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
@@ -1581,7 +1581,7 @@
   ],
   [
     "Type 'DELETE' to confirm",
-    "輸入 'DELETE' 以確認"
+    "輸入「DELETE」以確認"
   ],
   [
     "Space deleted successfully.",
@@ -1597,7 +1597,7 @@
   ],
   [
     "Enter company name",
-    ""
+    "輸入企業名稱"
   ],
   [
     "Please enter a name!",
@@ -1625,7 +1625,7 @@
   ],
   [
     "Key Rotation Failed",
-    ""
+    "金鑰輪替失敗"
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
@@ -1633,15 +1633,15 @@
   ],
   [
     "Enable Directory Sync",
-    "啟用字典"
+    "啟用目錄同步"
   ],
   [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "您是否要停用字典同步？您的成員將不再會自動同步及啟用。"
+    "要停用目錄同步嗎？系統將不再自動同步及佈建成員。"
   ],
   [
     "Disable Directory Sync",
-    ""
+    "停用目錄同步"
   ],
   [
     "Security",
@@ -1649,7 +1649,7 @@
   ],
   [
     "Rotate Cryptographic Keys",
-    "倒換密鑰"
+    "輪替加密金鑰"
   ],
   [
     "Billing",
@@ -1657,7 +1657,7 @@
   ],
   [
     "Manage Billing",
-    ""
+    "管理帳單"
   ],
   [
     "Change Space Name",
@@ -1665,43 +1665,43 @@
   ],
   [
     "Directory Sync",
-    "字典同步"
+    "目錄同步"
   ],
   [
     "SCIM Tenant Url",
-    "SCIM 用戶網址"
+    "SCIM 租用戶 URL"
   ],
   [
     "Tenant URL",
-    "用戶網址"
+    "租用戶 URL"
   ],
   [
     "SCIM Secret Token",
-    "SCIM 安全性權杖"
+    "SCIM 秘密權杖"
   ],
   [
     "Secret Token",
-    "安全性權杖"
+    "秘密權杖"
   ],
   [
     "Successfully created {0} invites!",
-    "成功創建 {0} 個邀請！"
+    "已建立 {0} 份邀請！"
   ],
   [
     "Invites Created",
-    ""
+    "已建立邀請"
   ],
   [
     "Invites awaiting your confirmation",
-    ""
+    "等待您確認的邀請"
   ],
   [
     "Create Group",
-    "創建團隊"
+    "建立群組"
   ],
   [
     "Create Vault",
-    "創建密碼庫"
+    "建立密碼庫"
   ],
   [
     "This Space is frozen",
@@ -1709,11 +1709,11 @@
   ],
   [
     "Review Billing",
-    ""
+    "檢視帳單"
   ],
   [
     "Frozen",
-    ""
+    "已凍結"
   ],
   [
     "Space",
@@ -1725,19 +1725,19 @@
   ],
   [
     "Failed to scan QR code. Error: ",
-    "QR碼掃描失敗。錯誤："
+    "無法掃描 QR 碼。錯誤： "
   ],
   [
     "QR Scan Failed",
-    ""
+    "QR 碼掃描失敗"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "無法停止 QR 碼掃描器。請關閉並重新開啟應用程式。"
   ],
   [
     "Couldn’t Stop Scanner",
-    ""
+    "無法停止掃描器"
   ],
   [
     "Public Key Fingerprint",
@@ -1749,7 +1749,7 @@
   ],
   [
     "Please enter your email address and new master password.",
-    "請輸入您的Email地址及新主密碼。"
+    "請輸入您的電子郵件地址及新主密碼。"
   ],
   [
     "New Master Password",
@@ -1757,7 +1757,7 @@
   ],
   [
     "Enter new master password",
-    ""
+    "輸入新主密碼"
   ],
   [
     "WARNING: Weak Password!",
@@ -1765,11 +1765,11 @@
   ],
   [
     "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
-    "重要，請詳讀： {0} 設計上使得我們無論如何都無法存取您密碼庫中的任何資料。這在確保資料安全的同時，也會造成以下影響："
+    "重要，請詳讀：基於 {0} 的設計，我們無論如何都無法存取您密碼庫中的加密資料。這對於保障您的資料安全至關重要，但也有以下影響："
   ],
   [
     "Any data stored in your private vault can not be recovered and will be permantently lost.",
-    "任何保存在您私人密碼庫中的資料都將無法被還原並將永久遺失。"
+    "您私人密碼庫中的所有資料都將永久遺失，且無法復原。"
   ],
   [
     "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
@@ -1785,19 +1785,19 @@
   ],
   [
     "Master Password Required",
-    ""
+    "需要主密碼"
   ],
   [
     "Passwords Don’t Match",
-    ""
+    "密碼不一致"
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "您私人密碼庫中的所有資料**都將刪除**，且無法復原！"
   ],
   [
     "Delete data and recover account",
-    ""
+    "刪除資料並復原帳戶"
   ],
   [
     "Account recovery successful!",
@@ -1809,11 +1809,11 @@
   ],
   [
     "All",
-    ""
+    "全部"
   ],
   [
     "Info",
-    ""
+    "資訊"
   ],
   [
     "All Security Reports have been disabled.",
@@ -1841,11 +1841,11 @@
   ],
   [
     "Unordered List",
-    "無序號的清單"
+    "項目符號清單"
   ],
   [
     "Ordered List",
-    "有序號的清單"
+    "編號清單"
   ],
   [
     "Blockquote",
@@ -1853,15 +1853,15 @@
   ],
   [
     "Code Block",
-    "碼塊"
+    "程式碼區塊"
   ],
   [
     "Insert Horizontal Line",
-    "插入垂直線"
+    "插入水平線"
   ],
   [
     "Enter note",
-    ""
+    "輸入備註"
   ],
   [
     "Drag to reorder or use the up and down arrow keys",
@@ -1869,7 +1869,7 @@
   ],
   [
     "Clear search",
-    ""
+    "清除搜尋"
   ],
   [
     "Read-only",
@@ -1877,7 +1877,7 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "確定要將電子郵件地址變更為 {0} 嗎？請輸入主密碼以繼續。"
   ],
   [
     "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
@@ -1885,19 +1885,19 @@
   ],
   [
     "Change Email Address",
-    ""
+    "變更電子郵件地址"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "已成功變更電子郵件地址！"
   ],
   [
     "Couldn’t Change Email",
-    ""
+    "無法變更電子郵件地址"
   ],
   [
     "Couldn’t Save Display Name",
-    ""
+    "無法儲存顯示名稱"
   ],
   [
     "Do you really want to log out?",
@@ -1917,11 +1917,11 @@
   ],
   [
     "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
-    "您是否確定要刪除此帳戶？所有相關的密碼庫與其中的資料將會消失，所有現有訂閱也將被取消。此動作無法被還原。"
+    "確定要刪除此帳戶嗎？所有相關密碼庫及其中的資料都將遺失，所有有效的訂閱也會立即取消。此操作無法復原！"
   ],
   [
     "The following Spaces are owned by you and will be deleted along with your account:",
-    "以下 Spaces 由您擁有，將隨您的帳號一併刪除："
+    "您擁有以下 Spaces，這些 Spaces 將隨您的帳戶一併刪除："
   ],
   [
     "Account",
@@ -1933,7 +1933,7 @@
   ],
   [
     "Email",
-    "Email"
+    "電子郵件"
   ],
   [
     "Display Name",
@@ -1941,7 +1941,7 @@
   ],
   [
     "Account Actions",
-    ""
+    "帳戶操作"
   ],
   [
     "Display",
@@ -1965,27 +1965,27 @@
   ],
   [
     "List View",
-    ""
+    "清單檢視"
   ],
   [
     "Show fields below each item name. Turn this off for a more compact list.",
-    ""
+    "在每個項目名稱下顯示欄位。關閉此選項可讓清單更精簡。"
   ],
   [
     "Show Fields",
-    ""
+    "顯示欄位"
   ],
   [
     "Reveal a masked field when you hover over it in the vault item list.",
-    ""
+    "將游標移到密碼庫項目清單中的隱藏欄位時，顯示欄位內容。"
   ],
   [
     "Reveal Masked Fields on Hover",
-    ""
+    "游標移到欄位時顯示隱藏內容"
   ],
   [
     "Automatically load website icons for items with a URL.",
-    ""
+    "自動為含有網址的項目載入網站圖示。"
   ],
   [
     "Enable Favicons",
@@ -1993,15 +1993,15 @@
   ],
   [
     "Detail View",
-    ""
+    "詳細資料檢視"
   ],
   [
     "Reveal masked values such as passwords and credit card numbers when you hover over them.",
-    ""
+    "將游標移到密碼、信用卡號等隱藏的值時，顯示其內容。"
   ],
   [
     "Extension",
-    "擴充"
+    "擴充功能"
   ],
   [
     "Badge",
@@ -2009,7 +2009,7 @@
   ],
   [
     "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "如果啟用此選項，擴充圖示將分頁顯示一個帶有符合項目（如有）數量的角標。提醒：設定可能需要至多一分鐘才會生效。"
+    "啟用後，若目前的分頁有相符的項目，擴充功能圖示上就會顯示項目數量。注意：設定變更可能需要一分鐘才會生效。"
   ],
   [
     "Enable Badge",
@@ -2029,7 +2029,7 @@
   ],
   [
     "Enter current password",
-    ""
+    "輸入目前的密碼"
   ],
   [
     "Now choose a new master password!",
@@ -2037,11 +2037,11 @@
   ],
   [
     "Enter New Password",
-    "輸入新的主密碼"
+    "輸入新密碼"
   ],
   [
     "Enter new password",
-    ""
+    "輸入新密碼"
   ],
   [
     "Please enter a password!",
@@ -2057,7 +2057,7 @@
   ],
   [
     "Repeat new password",
-    ""
+    "再次輸入新密碼"
   ],
   [
     "Master password changed successfully.",
@@ -2065,11 +2065,11 @@
   ],
   [
     "Master Password Changed",
-    ""
+    "已變更主密碼"
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
-    "您是否要在此裝置上停用生物識別解鎖？"
+    "您是否要在此裝置上停用生物辨識解鎖？"
   ],
   [
     "Disable",
@@ -2077,35 +2077,35 @@
   ],
   [
     "Disable Biometric Unlock",
-    "停用生物識別解鎖"
+    "停用生物辨識解鎖"
   ],
   [
     "What kind of multi-factor authenticator would you like to add?",
-    "您要新增什麼類型的多重要素驗證？"
+    "您要新增哪一種多重要素驗證方式？"
   ],
   [
     "Failed to add authenticator",
-    "驗證新增失敗"
+    "無法新增驗證器"
   ],
   [
     "Are you sure you want to delete this authenticator?",
-    "您是否要刪除此驗證？"
+    "確定要刪除此驗證器嗎？"
   ],
   [
     "Delete Authenticator",
-    "刪除驗證"
+    "刪除驗證器"
   ],
   [
     "Are you sure you want to revoke this session?",
-    "您是否要撤回此連線階段？"
+    "確定要結束此連線階段嗎？"
   ],
   [
     "Revoke",
-    "撤回"
+    "撤銷"
   ],
   [
     "Revoke Session",
-    "撤回連線階段"
+    "結束連線階段"
   ],
   [
     "Are you sure you want to remove this device from your trusted devices?",
@@ -2121,7 +2121,7 @@
   ],
   [
     "Test Authenticator",
-    "測試驗證"
+    "測試驗證器"
   ],
   [
     "Test failed!",
@@ -2133,15 +2133,15 @@
   ],
   [
     "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
-    "您是否要從裝置 \"{0}\" 撤回生物識別解鎖？"
+    "確定要撤銷裝置「{0}」的生物辨識解鎖權限嗎？"
   ],
   [
     "Revoke Biometric Unlock",
-    "撤回生物識別解鎖"
+    "撤銷生物辨識解鎖"
   ],
   [
     "Multi-Factor Authentication",
-    "多重要素驗證？"
+    "多重要素驗證"
   ],
   [
     "not activated",
@@ -2149,7 +2149,7 @@
   ],
   [
     "revoked",
-    "已撤回"
+    "已撤銷"
   ],
   [
     "never",
@@ -2169,11 +2169,11 @@
   ],
   [
     "Active Sessions",
-    "已啟用的連線階段"
+    "使用中的連線階段"
   ],
   [
     "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
-    "已啟用的連線階段顯示哪些裝置或瀏覽器已登入您的帳戶。連線階段不會在您關閉或移除 Padloc 應用程式或分頁時自動撤回，因此有些您長時間未使用的裝置仍然會顯示為已啟用的連線階段。如果您不確定該連線階段屬於哪個裝置，撤回即可。"
+    "使用中的連線階段會顯示目前登入您帳戶的裝置或瀏覽器。關閉或移除 Padloc 應用程式，或關閉網頁版的分頁，都不會自動結束連線階段。因此，即使您有一段時間沒在某些裝置上使用 Padloc，這些裝置仍可能列在這裡。若不確定連線階段屬於哪部裝置，請結束該連線階段。"
   ],
   [
     "Unknown",
@@ -2189,7 +2189,7 @@
   ],
   [
     "Current Session",
-    "當前的連線階段"
+    "目前的連線階段"
   ],
   [
     "Trusted Devices",
@@ -2197,11 +2197,11 @@
   ],
   [
     "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
-    "多重要素驗證不包含信任的裝置，因此這些裝置只需要Email及主密碼即可登入。如果您遺失或不認得這些裝置，請務必移除它們。"
+    "信任的裝置不需要多重要素驗證，只要輸入電子郵件地址和主密碼就能登入。請務必移除您已遺失或不認得的裝置。"
   ],
   [
     "Current Device",
-    "當前的裝置"
+    "目前的裝置"
   ],
   [
     "You don't have any trusted devices yet.",
@@ -2209,15 +2209,15 @@
   ],
   [
     "Biometric unlock not supported on this device.",
-    ""
+    "此裝置不支援生物辨識解鎖。"
   ],
   [
     "Enable Biometric Unlock",
-    ""
+    "啟用生物辨識解鎖"
   ],
   [
     "Manage other devices",
-    ""
+    "管理其他裝置"
   ],
   [
     "Weak Passwords",
@@ -2225,7 +2225,7 @@
   ],
   [
     "Reused Passwords",
-    "重複使用​的密碼"
+    "重複使用的密碼"
   ],
   [
     "Compromised Passwords",
@@ -2233,11 +2233,11 @@
   ],
   [
     "Expiring or Expired Items",
-    "即將或已經過期的項目"
+    "即將到期或已到期的項目"
   ],
   [
     "Email Notifications",
-    "Email 通知"
+    "電子郵件通知"
   ],
   [
     "Failed Login Attempts",
@@ -2245,7 +2245,7 @@
   ],
   [
     "New Logins (on new or untrusted devices)",
-    "新的登入（或信任的裝置）"
+    "新的登入（在新裝置或不受信任的裝置上）"
   ],
   [
     "Auto Lock",
@@ -2261,31 +2261,31 @@
   ],
   [
     "After",
-    "之後"
+    "閒置時間"
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "請輸入新的標籤名稱。"
   ],
   [
     "Rename Tag",
-    ""
+    "重新命名標籤"
   ],
   [
     "Enter tag name",
-    ""
+    "輸入標籤名稱"
   ],
   [
     "Create Tag",
-    ""
+    "建立標籤"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "確定要刪除此標籤嗎？這會從所有密碼庫項目中移除此標籤。"
   ],
   [
     "Delete Tag",
-    ""
+    "刪除標籤"
   ],
   [
     "You don't have any tags yet.",
@@ -2293,23 +2293,23 @@
   ],
   [
     "Unlist",
-    ""
+    "隱藏"
   ],
   [
     "Unlisted",
-    ""
+    "已隱藏"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "隱藏的標籤仍會顯示在密碼庫項目上，但不會出現在主選單或建議中。"
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "您沒有隱藏的標籤。"
   ],
   [
     "Remove From Unlisted",
-    ""
+    "取消隱藏"
   ],
   [
     "Tools",
@@ -2329,11 +2329,11 @@
   ],
   [
     "Add Tag",
-    ""
+    "新增標籤"
   ],
   [
     "Add Tag...",
-    ""
+    "新增標籤…"
   ],
   [
     "Type tag name...",
@@ -2345,11 +2345,11 @@
   ],
   [
     "Welcome back,",
-    ""
+    "歡迎回來，"
   ],
   [
     "Please enter your master password to unlock the app.",
-    ""
+    "請輸入主密碼以解鎖應用程式。"
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
@@ -2357,11 +2357,11 @@
   ],
   [
     "Logged In As",
-    "登入為"
+    "登入帳戶"
   ],
   [
     "Enter master password.",
-    ""
+    "請輸入主密碼。"
   ],
   [
     "Unlock",
@@ -2381,19 +2381,19 @@
   ],
   [
     "Are you sure you want to log out of this account?",
-    "您是否要從此帳戶登入？"
+    "確定要登出此帳戶嗎？"
   ],
   [
     "Biometric unlock expired. Complete setup to reeneable.",
-    "生物識別解鎖已逾期。完成設置以重新啟用。"
+    "生物辨識解鎖已到期。請完成設定以重新啟用。"
   ],
   [
     "Biometric Unlock Failed",
-    "生物識別解鎖失敗"
+    "生物辨識解鎖失敗"
   ],
   [
     "Biometric unlock failed! Reason: {0}",
-    "生物識別解鎖失敗！ (原因: {0})"
+    "生物辨識解鎖失敗！原因：{0}"
   ],
   [
     "Storage limit exceeded!",
@@ -2417,11 +2417,11 @@
   ],
   [
     "Items",
-    ""
+    "項目"
   ],
   [
     "Access for {0}",
-    ""
+    "{0} 的存取權"
   ],
   [
     "New Vault",
@@ -2445,15 +2445,15 @@
   ],
   [
     "Please assign at least one member or group to this vault!",
-    "請指派至少一個成員或團隊至此密碼庫！"
+    "請為此密碼庫指派至少一位成員或一個群組！"
   ],
   [
     "Vault Access Required",
-    ""
+    "需要密碼庫存取權"
   ],
   [
     "Couldn’t Save Vault",
-    ""
+    "無法儲存密碼庫"
   ],
   [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
@@ -2469,11 +2469,11 @@
   ],
   [
     "No vault selected.",
-    "沒有已選擇的密碼庫。"
+    "未選取密碼庫。"
   ],
   [
     "Vault access",
-    ""
+    "密碼庫存取權"
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
@@ -2509,19 +2509,19 @@
   ],
   [
     "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
-    "過短、變化過少或帶有常見單字的密碼將被視為低強度的。這些密碼通常沒有足夠的能力抵抗自動暴力破解，因此應該以一個高強度、自動產生的密碼取代。"
+    "過短、變化太少或包含常見單字或詞組的密碼會被視為低強度密碼。這些密碼通常不足以抵禦自動化的密碼猜測，建議改用隨機產生的高強度密碼。"
   ],
   [
     "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
-    "在多個地方使用相同的密碼會造成單一洩漏損害其他使用相同密碼之帳戶的安全。我們建議給每個項目使用使用一個高強度、隨機且獨一無二的密碼。"
+    "請勿在多處使用相同的密碼。只要其中一處發生資料外洩，所有使用相同密碼的帳戶都會面臨風險。建議為每個密碼庫項目隨機產生一組獨一無二的高強度密碼。"
   ],
   [
     "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
-    "已洩漏的密碼表示在資料庫中比對出相同的外洩密碼。這些密碼已經不再安全且應該被立即更改。"
+    "已洩漏的密碼是指與已知資料外洩事件資料庫比對後，確認曾外洩的密碼。這些密碼已不再安全，應立即變更。"
   ],
   [
     "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
-    "已經到達所設定期限而未有任何更新的項目，將被判定為已到期的項目。這些項目應該要儘快被輪換。"
+    "若項目在設定的天數內未更新，超過到期日後就會被視為已到期。請盡快更新這些項目的資料。"
   ],
   [
     "One-Time Password",
@@ -2553,7 +2553,7 @@
   ],
   [
     "Cardholder Name",
-    "卡片持有者名稱"
+    "持卡人姓名"
   ],
   [
     "Expiry Date",
@@ -2589,15 +2589,15 @@
   ],
   [
     "State",
-    "州"
+    "州／省"
   ],
   [
     "{0} on {1}",
-    "{0} 適用於 {1}"
+    "{1} 上的 {0}"
   ],
   [
     "{0} Device",
-    "{0} 個裝置"
+    "{0} 裝置"
   ],
   [
     "Authentication type not supported!",
@@ -2605,7 +2605,7 @@
   ],
   [
     "Setup Canceled",
-    "設置已取消"
+    "已取消設定"
   ],
   [
     "The request was canceled.",
@@ -2613,11 +2613,11 @@
   ],
   [
     "Feature Unavailable",
-    ""
+    "功能無法使用"
   ],
   [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
-    "您的帳戶已被凍結，您依然可以存取已有密碼庫，但您無法創建新的或編輯現存的密碼庫。"
+    "您的帳戶已凍結。您仍可存取現有資料，但無法新增或編輯密碼庫項目。"
   ],
   [
     "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
@@ -2653,11 +2653,11 @@
   ],
   [
     "Session Expired",
-    ""
+    "連線階段已到期"
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
+    "部分帳戶資料是以較新版的應用程式儲存的，因此無法解碼。請安裝最新版本！"
   ],
   [
     "Update Required",
@@ -2685,63 +2685,63 @@
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    ""
+    "Padloc 無法完成要求。請確認密碼庫能否同步，或選擇其他提供者。"
   ],
   [
     "Create New Item",
-    ""
+    "建立新項目"
   ],
   [
     "Saved passkey to {0}.",
-    ""
+    "通行密鑰已儲存至 {0}。"
   ],
   [
     "Passkey Saved",
-    ""
+    "已儲存通行密鑰"
   ],
   [
     "Open Item",
-    ""
+    "開啟項目"
   ],
   [
     "Save Passkey",
-    ""
+    "儲存通行密鑰"
   ],
   [
     "Sign In",
-    ""
+    "登入"
   ],
   [
     "Save passkey in Padloc?",
-    ""
+    "要將通行密鑰儲存到 Padloc 嗎？"
   ],
   [
     "Use passkey to sign in?",
-    ""
+    "要使用通行密鑰登入嗎？"
   ],
   [
     "No matching passkeys in Padloc.",
-    ""
+    "Padloc 中沒有相符的通行密鑰。"
   ],
   [
     "Save to",
-    ""
+    "儲存至"
   ],
   [
     "Anyone with access to this vault can sign in with this passkey.",
-    ""
+    "所有能存取此密碼庫的人都能使用這把通行密鑰登入。"
   ],
   [
     "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    ""
+    "請重新載入 Padloc 擴充功能並重新整理此網站，以自訂名稱儲存新項目。"
   ],
   [
     "Working…",
-    ""
+    "處理中…"
   ],
   [
     "Use Another Provider",
-    ""
+    "使用其他提供者"
   ],
   [
     "owner",
@@ -2793,11 +2793,11 @@
   ],
   [
     "Unknown Location",
-    "未知的位置"
+    "未知位置"
   ],
   [
     "Changes",
-    "改變"
+    "變更"
   ],
   [
     "Object",
@@ -2805,7 +2805,7 @@
   ],
   [
     "Audit Logs",
-    "審核記錄"
+    "稽核記錄"
   ],
   [
     "API Requests",
@@ -2813,19 +2813,19 @@
   ],
   [
     "Display events between",
-    "顯示其中的事件"
+    "顯示以下時間範圍內的事件："
   ],
   [
     "and",
-    "和"
+    "至"
   ],
   [
     "Apply",
-    "應用"
+    "套用"
   ],
   [
     "Filter By Email Address...",
-    "以 Email 地址篩選..."
+    "依電子郵件地址篩選…"
   ],
   [
     "Action",
@@ -2833,7 +2833,7 @@
   ],
   [
     "Endpoint",
-    "終點"
+    "端點"
   ],
   [
     "Response Time",
@@ -2857,7 +2857,7 @@
   ],
   [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
-    "您已獲得此密碼庫的存取權。但在您可以看見其內容之前，任何一位有存取權的用戶必須登入帳戶。一旦您有完全存取權，此警告將自動消失。"
+    "您已獲得此密碼庫的存取權，但必須先有另一位能存取此密碼庫的使用者登入，您才能看到其中的內容。取得完整存取權後，這則警告會自動消失。"
   ],
   [
     "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
@@ -2873,11 +2873,11 @@
   ],
   [
     "Update your Padloc server to sync vaults containing passkeys.",
-    ""
+    "請更新 Padloc 伺服器，才能同步含有通行密鑰的密碼庫。"
   ],
   [
     "This group name is not available!",
-    "此團隊名稱不可用！"
+    "此群組名稱無法使用！"
   ],
   [
     "Open",
@@ -2897,7 +2897,7 @@
   ],
   [
     "PIN",
-    "PIN碼"
+    "PIN 碼"
   ],
   [
     "Plain Text",
@@ -2937,11 +2937,11 @@
   ],
   [
     "Card PIN",
-    "卡片PIN碼"
+    "卡片 PIN 碼"
   ],
   [
     "WIFI Password",
-    "WIFI密碼"
+    "Wi-Fi 密碼"
   ],
   [
     "Passport",
@@ -2953,7 +2953,7 @@
   ],
   [
     "Birthdate",
-    "生日"
+    "出生日期"
   ],
   [
     "Birthplace",
@@ -2961,7 +2961,7 @@
   ],
   [
     "Issued On",
-    "發行於"
+    "核發日期"
   ],
   [
     "Note",
@@ -2981,162 +2981,162 @@
   ],
   [
     "Email Verification (Request ID: {0})",
-    ""
+    "電子郵件驗證（請求編號：{0}）"
   ],
   [
     "Verify your email",
-    ""
+    "驗證您的電子郵件地址"
   ],
   [
     "Enter this code in Padloc to verify your email address.",
-    ""
+    "請在 Padloc 中輸入此驗證碼，以驗證您的電子郵件地址。"
   ],
   [
     "Request ID",
-    ""
+    "請求編號"
   ],
   [
     "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
-    ""
+    "如果您沒有要求取得驗證碼，請忽略這封郵件。切勿將驗證碼提供給任何人。"
   ],
   [
     "You’ll need the confirmation code sent separately by the Space owner.",
-    ""
+    "您需要使用 Space 擁有者另外傳送給您的確認碼。"
   ],
   [
     "{0} invited you to join the {1} Space \"{2}\"",
-    ""
+    "{0} 邀請您加入 {1} 的 Space「{2}」"
   ],
   [
     "You’re invited to a Space",
-    ""
+    "您收到了一封 Space 邀請"
   ],
   [
     "{0} invited you to join {1} on Padloc.",
-    ""
+    "{0} 邀請您在 Padloc 加入 {1}。"
   ],
   [
     "View Invite",
-    ""
+    "查看邀請"
   ],
   [
     "Confirm your membership in the {0} Space \"{1}\"",
-    ""
+    "請確認您在 {0} 的 Space「{1}」中的成員資格"
   ],
   [
     "Confirm your membership",
-    ""
+    "確認您的成員資格"
   ],
   [
     "{0} asked you to confirm your membership in the Padloc Space {1}.",
-    ""
+    "{0} 請您確認在 Padloc 的 Space「{1}」中的成員資格。"
   ],
   [
     "Confirm Membership",
-    ""
+    "確認成員資格"
   ],
   [
     "{0} has accepted your invite!",
-    ""
+    "{0} 已接受您的邀請！"
   ],
   [
     "Invite accepted",
-    ""
+    "邀請已接受"
   ],
   [
     "{0} accepted your invite to join {1}.",
-    ""
+    "{0} 已接受您的邀請，準備加入 {1}。"
   ],
   [
     "Check their details in Padloc and confirm their membership to give them access to the Space.",
-    ""
+    "請在 Padloc 中核對對方的資料並確認其成員資格，讓對方可以存取此 Space。"
   ],
   [
     "Review Membership",
-    ""
+    "審核成員資格"
   ],
   [
     "You have successfully joined {0} on {1}!",
-    ""
+    "您已在 {1} 加入「{0}」！"
   ],
   [
     "You’ve joined {0}",
-    ""
+    "您已加入「{0}」"
   ],
   [
     "Open Padloc to see the vaults shared with you.",
-    ""
+    "開啟 Padloc 即可查看與您共享的密碼庫。"
   ],
   [
     "Open Padloc",
-    ""
+    "開啟 Padloc"
   ],
   [
     "IP-based locations are approximate and may be inaccurate.",
-    ""
+    "根據 IP 位址推估的位置僅供參考，可能不準確。"
   ],
   [
     "If this was you, no action is needed.",
-    ""
+    "如果這是您本人的操作，就不需要採取任何行動。"
   ],
   [
     "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
-    ""
+    "在 Padloc 中開啟「設定」→「安全」。結束所有您不認得的連線階段，並從信任的裝置清單中移除陌生裝置。"
   ],
   [
     "Manage Logins",
-    ""
+    "管理登入"
   ],
   [
     "Failed Login Attempt from {0}",
-    ""
+    "登入失敗 — {0}"
   ],
   [
     "Failed login attempts",
-    ""
+    "多次登入失敗"
   ],
   [
     "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
-    ""
+    "有人多次嘗試登入您的 Padloc 帳戶（{0}），但都沒有成功。"
   ],
   [
     "If this device was trusted, Padloc automatically removed it from your trusted devices.",
-    ""
+    "如果這個裝置原本是受信任的裝置，Padloc 已自動將它從信任的裝置清單中移除。"
   ],
   [
     "Don’t recognize these attempts?",
-    ""
+    "這些嘗試不是您本人所為嗎？"
   ],
   [
     "New Login from {0}",
-    ""
+    "新的登入紀錄 — {0}"
   ],
   [
     "New login to your account",
-    ""
+    "您的帳戶有新的登入紀錄"
   ],
   [
     "Someone signed in to your Padloc account from {0}.",
-    ""
+    "有人登入了您的 Padloc 帳戶（{0}）。"
   ],
   [
     "Don’t recognize this login?",
-    ""
+    "這次登入不是您本人所為嗎？"
   ],
   [
     "Then change your master password.",
-    ""
+    "接著，請變更您的主密碼。"
   ],
   [
     "{0} in {1}",
-    ""
+    "{0}（{1}）"
   ],
   [
     "{0} in unknown location",
-    ""
+    "{0}（位置不明）"
   ],
   [
     "unknown location",
-    ""
+    "位置不明"
   ]
 ]

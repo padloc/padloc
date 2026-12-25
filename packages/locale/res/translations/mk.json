@@ -1,19 +1,19 @@
 [
   [
     "OK",
-    "Во Ред"
+    "Во ред"
   ],
   [
     "Something Went Wrong",
-    ""
+    "Настана грешка"
   ],
   [
     "Menu",
-    ""
+    "Мени"
   ],
   [
     "Vaults & Items",
-    "Сефови и Ставки"
+    "Сефови и ставки"
   ],
   [
     "Spaces",
@@ -29,7 +29,7 @@
   ],
   [
     "Security Report",
-    "Безбедносен Извештај"
+    "Безбедносен извештај"
   ],
   [
     "Settings",
@@ -41,15 +41,15 @@
   ],
   [
     "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
-    "Изгледа апликацијата не може да се поврзе на {0} серверите моментално, најверојатно поради недостаток на интернет врска. Сеуште можете да пристапите на вашите сефови и дури да креирате или изменувате ставки во сефот но промените нема да се синхронизираат додека не сте повторно онлајн."
+    "Апликацијата моментално не може да се поврзе со серверите на {0}, веројатно поради прекин на интернет-врската. Сè уште можете да пристапувате до сефовите и да создавате или уредувате ставки. Промените ќе се синхронизираат кога повторно ќе бидете онлајн."
   ],
   [
     "You're Offline",
-    "Вие сте Oфлајн"
+    "Работите офлајн"
   ],
   [
     "Biometric unlock is not supported on this device.",
-    "Биометриско отклучување не е поддржано на овој уред."
+    "Овој уред не поддржува биометриско отклучување."
   ],
   [
     "Device Not Supported",
@@ -69,11 +69,11 @@
   ],
   [
     "Biometric Unlock",
-    "Биометриско Oтклучување"
+    "Биометриско отклучување"
   ],
   [
     "Biometric authentication failed! Canceling Setup. (Reason: {0})",
-    "Неуспешно биометриско отклучување! Се откажува поставување. (Причина: {0})"
+    "Биометриската проверка не успеа. Поставувањето е откажано. Причина: {0}"
   ],
   [
     "Setup Failed",
@@ -81,15 +81,15 @@
   ],
   [
     "Please enter your master password!",
-    "Ве молиме внесете ја главната лозинка!"
+    "Внесете ја главната лозинка!"
   ],
   [
     "Enter Master Password",
-    "Внеси главна лозинка"
+    "Внесете ја главната лозинка"
   ],
   [
     "Enter master password",
-    ""
+    "Внесете ја главната лозинка"
   ],
   [
     "Wrong password! Please try again!",
@@ -109,7 +109,7 @@
   ],
   [
     "Delete Attachment",
-    "Избриши Прилог"
+    "Избриши прилог"
   ],
   [
     "Download failed!",
@@ -117,7 +117,7 @@
   ],
   [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
-    "Дали сакате да ја зачувате датотеката на диск? ВНИМАНИЕ: Датотеката ќе биде откриена и незаштитена на хард дискот!"
+    "Дали сакате да ја зачувате датотеката на диск? ВНИМАНИЕ: На дискот датотеката ќе биде незаштитена и достапна за читање!"
   ],
   [
     "Save",
@@ -125,23 +125,23 @@
   ],
   [
     "Save To Disk",
-    "Зачувај на Диск"
+    "Зачувај на диск"
   ],
   [
     "Edit Name",
-    "Измени Име"
+    "Измени име"
   ],
   [
     "Attachment Name",
-    "Име на Прилог"
+    "Име на прилог"
   ],
   [
     "Enter attachment name",
-    ""
+    "Внесете име на прилогот"
   ],
   [
     "Please enter an attachment name!",
-    "Ве молиме внесете име на прилог!"
+    "Внесете име на прилогот!"
   ],
   [
     "Unknown File Type",
@@ -165,7 +165,7 @@
   ],
   [
     "View",
-    "Прегледи"
+    "Прегледај"
   ],
   [
     "Download",
@@ -173,19 +173,19 @@
   ],
   [
     "Copied To Clipboard",
-    "Копирано на посредна меморија"
+    "Копирано во таблата со исечоци"
   ],
   [
     "Unable to copy to clipboard. Please try again.",
-    ""
+    "Копирањето во таблата со исечоци не успеа. Обидете се повторно."
   ],
   [
     "Clipboard Error",
-    ""
+    "Грешка во таблата со исечоци"
   ],
   [
     "Unable to clear the clipboard. Please try again.",
-    ""
+    "Чистењето на таблата со исечоци не успеа. Обидете се повторно."
   ],
   [
     "More",
@@ -193,15 +193,15 @@
   ],
   [
     "Please enter at least one email address!",
-    "Ве молиме внесете барем една email адреса!"
+    "Внесете барем една е-адреса!"
   ],
   [
     "You have entered too many email addresses! Please delete some before submitting!",
-    "Внесовте премногу email адреси! Ве молиме избришете некои пред да поднете!"
+    "Внесовте премногу е-адреси. Избришете некои од нив пред да ги испратите."
   ],
   [
     "Some of the emails you entered appear to be invalid!",
-    "Некои од email адресите кои ги внесовте изгледаат невалидни!"
+    "Некои од внесените е-адреси изгледаат неважечки."
   ],
   [
     "Something went wrong! Please try again later!",
@@ -209,15 +209,15 @@
   ],
   [
     "Invite New Members",
-    "Покани Нови Членови"
+    "Покани нови членови"
   ],
   [
     "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
-    "Ве молиме внесете до {0} email адреси од личностите кои сакате да ги поканете, разделени со празни места или запирки!"
+    "Внесете ги е-адресите на лицата што сакате да ги поканите (најмногу {0}). Одделете ги со празни места или запирки."
   ],
   [
     "Enter Email Address",
-    "Внеси Еmail Адреса"
+    "Внесете е-адреса"
   ],
   [
     "Submit",
@@ -225,11 +225,11 @@
   ],
   [
     "New Vault Item",
-    "Нова Ставка во Сеф"
+    "Нова ставка во сеф"
   ],
   [
     "Select Vault",
-    "Избери Сеф"
+    "Избери сеф"
   ],
   [
     "Item Type",
@@ -245,7 +245,7 @@
   ],
   [
     "Username",
-    "Корисничко Име"
+    "Корисничко име"
   ],
   [
     "Password",
@@ -253,7 +253,7 @@
   ],
   [
     "URL",
-    "УРЛ"
+    "URL"
   ],
   [
     "Please enter a Space name!",
@@ -261,7 +261,7 @@
   ],
   [
     "Something went wrong. Please try again later!",
-    "Настана грешка. Ве молиме обидете се повторно"
+    "Настана грешка. Обидете се повторно подоцна!"
   ],
   [
     "Create a Space",
@@ -285,15 +285,15 @@
   ],
   [
     "All Vaults",
-    "Сите Сефови"
+    "Сите сефови"
   ],
   [
     "Export Data",
-    "Извези Податоци"
+    "Извези податоци"
   ],
   [
     "Target Vault",
-    "Целен Сеф"
+    "Целен сеф"
   ],
   [
     "Password-protected",
@@ -309,15 +309,15 @@
   ],
   [
     "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
-    "ВНИМАНИЕ: Извезување во CSV формат ќе ги зачува вашите податоци без никаква енкрипција што значи можат да бидат прочитани од било кого. Силно ви препорачуваме да ги извезите како безбедна, енкриптирана наместо тоа!"
+    "ВНИМАНИЕ: При извоз во CSV, податоците се зачувуваат без шифрирање и секој може да ги прочита. Ви препорачуваме да ги извезете во безбедна, шифрирана датотека!"
   ],
   [
     "CSV exports omit passkeys. Choose encrypted export to back them up.",
-    ""
+    "При извоз во CSV не се вклучуваат клучевите за пристап. За да направите резервна копија и од нив, изберете шифриран извоз."
   ],
   [
     "Export {0} Items",
-    "Извези {0} Ставки"
+    "Извези {0} ставки"
   ],
   [
     "Please choose a password to protect this backup with!",
@@ -325,7 +325,7 @@
   ],
   [
     "Choose Password",
-    "Избрете Лозинка"
+    "Избери лозинка"
   ],
   [
     "Please choose a password!",
@@ -357,11 +357,11 @@
   ],
   [
     "Enter text",
-    ""
+    "Внесете текст"
   ],
   [
     "Enter Secret",
-    "Внеси Тајна"
+    "Внесете таен клуч"
   ],
   [
     "Scan QR Code",
@@ -369,23 +369,23 @@
   ],
   [
     "Enter Password",
-    "Внеси Лозинка"
+    "Внеси лозинка"
   ],
   [
     "Enter Value Here",
-    "Внеси Вредност Овде"
+    "Внеси вредност овде"
   ],
   [
     "Enter Field Name",
-    "Внеси Име на Поле"
+    "Внеси име на поле"
   ],
   [
     "Remove Field",
-    "Отстрани Поле"
+    "Отстрани поле"
   ],
   [
     "Generate Password",
-    "Генерирај Лозинка"
+    "Генерирај лозинка"
   ],
   [
     "Use",
@@ -397,7 +397,7 @@
   ],
   [
     "Password Generator",
-    "Генератор на Лозинки"
+    "Генератор на лозинки"
   ],
   [
     "Dash",
@@ -405,15 +405,15 @@
   ],
   [
     "Underscore",
-    "Долна-Црта"
+    "Долна црта"
   ],
   [
     "Slash",
-    "Коса-Црта"
+    "Коса црта"
   ],
   [
     "Space Character",
-    "Празно Место"
+    "Празно место"
   ],
   [
     "passphrase",
@@ -425,7 +425,7 @@
   ],
   [
     "Word Separator",
-    "Раздвојувач на Зборови"
+    "Раздвојувач на зборови"
   ],
   [
     "Language",
@@ -441,19 +441,19 @@
   ],
   [
     "Remove {0} from group",
-    ""
+    "Отстрани го членот {0} од групата"
   ],
   [
     "Add {0} to group",
-    ""
+    "Додај го членот {0} во групата"
   ],
   [
     "Nothing Found",
-    "Нижшто Не е Пронајдено"
+    "Ништо не е пронајдено"
   ],
   [
     "Please enter a Group name!",
-    "Ве молиме внесете име на Група!"
+    "Внесете име на групата!"
   ],
   [
     "Group name required!",
@@ -461,7 +461,7 @@
   ],
   [
     "Couldn’t Save Group",
-    ""
+    "Групата не може да се зачува"
   ],
   [
     "Are you sure you want to remove this group from this Space?",
@@ -473,7 +473,7 @@
   ],
   [
     "Remove Group",
-    "Отстрани Група"
+    "Отстрани група"
   ],
   [
     "No group selected.",
@@ -481,7 +481,7 @@
   ],
   [
     "Rename",
-    ""
+    "Преименувај"
   ],
   [
     "Duplicate",
@@ -489,7 +489,7 @@
   ],
   [
     "Group access",
-    ""
+    "Пристап на групата"
   ],
   [
     "Restored from {0}",
@@ -497,15 +497,15 @@
   ],
   [
     "by {0}",
-    "од {0}"
+    "Автор: {0}"
   ],
   [
     "You",
-    ""
+    "Вие"
   ],
   [
     "Unknown user",
-    ""
+    "Непознат корисник"
   ],
   [
     "Name",
@@ -513,7 +513,7 @@
   ],
   [
     "<Unnamed>",
-    "Неименувано"
+    "<Неименувано>"
   ],
   [
     "Tags",
@@ -545,7 +545,7 @@
   ],
   [
     "Restore Version",
-    "Врати Верзија"
+    "Врати верзија"
   ],
   [
     "Generates rotating codes",
@@ -557,7 +557,7 @@
   ],
   [
     "Import Data",
-    "Увези Податоци"
+    "Увези податоци"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -569,11 +569,11 @@
   ],
   [
     "Name Column",
-    "Колона за Име"
+    "Колона за име"
   ],
   [
     "Tags Column",
-    "Колона за Ознаки"
+    "Колона за ознаки"
   ],
   [
     "None",
@@ -585,35 +585,35 @@
   ],
   [
     "Field Name",
-    "Име на Поле"
+    "Име на поле"
   ],
   [
     "Enter field name",
-    ""
+    "Внесете име на полето"
   ],
   [
     "Field Type",
-    "Тип на Поле"
+    "Тип на поле"
   ],
   [
     "Import {0} Items",
-    "Увези {0} Ставки"
+    "Увези {0} ставки"
   ],
   [
     "This file is protected by a password.",
-    "Ова датотека е заштитена со лозинка."
+    "Оваа датотека е заштитена со лозинка."
   ],
   [
     "Wrong Password",
-    "Погрешна Лозинка"
+    "Погрешна лозинка"
   ],
   [
     "Successfully imported {0} items.",
-    "Успешно увезени {0} ставки."
+    "Број на успешно увезени ставки: {0}."
   ],
   [
     "Import Complete",
-    ""
+    "Увозот е завршен"
   ],
   [
     "expired",
@@ -629,7 +629,7 @@
   ],
   [
     "Confirmation Code Required",
-    ""
+    "Потребен е код за потврда"
   ],
   [
     "Please enter a confirmation code!",
@@ -637,7 +637,7 @@
   ],
   [
     "Invalid Confirmation Code",
-    ""
+    "Неважечки код за потврда"
   ],
   [
     "Wrong confirmation code. Please try again!",
@@ -645,19 +645,19 @@
   ],
   [
     "Couldn’t Accept Invite",
-    ""
+    "Поканата не може да се прифати"
   ],
   [
     "Invite Accepted",
-    "Поканата е Прифатена"
+    "Поканата е прифатена"
   ],
   [
     "Invite",
-    "Покани"
+    "Покана"
   ],
   [
     "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Успешно ја прифативте поканата. Ќе бидете известени откако ви е даден пристап."
+    "Успешно ја прифативте поканата. Ќе добиете известување кога ќе добиете пристап."
   ],
   [
     "Invite not found.",
@@ -669,15 +669,15 @@
   ],
   [
     "{0} requested to confirm your membership with",
-    "{0} побара да се поврди вашето членство со"
+    "{0} побара да го потврдите членството во"
   ],
   [
     "{0} invited you to join",
-    "{0} ве покани да се придружите"
+    "{0} ве покани да се придружите на"
   ],
   [
     "You have already accepted this invite!",
-    "Веќе ја профативте поканата!"
+    "Веќе ја прифативте оваа покана!"
   ],
   [
     "This invite has expired!",
@@ -689,11 +689,11 @@
   ],
   [
     "Confirmation Code",
-    "Код за Потврда"
+    "Код за потврда"
   ],
   [
     "Enter confirmation code",
-    ""
+    "Внесете код за потврда"
   ],
   [
     "Accept Invite",
@@ -717,19 +717,19 @@
   ],
   [
     "Are you sure you want to delete this invite?",
-    "Дали сте сигурни дека сакате да ја избришите поканата?"
+    "Дали сте сигурни дека сакате да ја избришете поканата?"
   ],
   [
     "Delete Invite",
-    "Избриши Покана"
+    "Избриши покана"
   ],
   [
     "Couldn’t Delete Invite",
-    ""
+    "Поканата не може да се избрише"
   ],
   [
     "Couldn’t Resend Invite",
-    ""
+    "Поканата не може повторно да се испрати"
   ],
   [
     "{0} was successfully added to your Space!",
@@ -737,7 +737,7 @@
   ],
   [
     "Couldn’t Confirm Invite",
-    ""
+    "Поканата не може да се потврди"
   ],
   [
     "No invite selected.",
@@ -745,19 +745,19 @@
   ],
   [
     "{0} confirmed their membership in",
-    ""
+    "{0} го потврди членството во"
   ],
   [
     "{0} accepted your invite to join",
-    ""
+    "{0} ја прифати вашата покана за членство во"
   ],
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
-    "Исто така ќе им е потребен кодот за поврда, кој треба да го искомуницирате до нив посебно:"
+    "За потврда е потребен и следниов код. Испратете го одделно од поканата:"
   ],
   [
     "Resend",
-    "Прати Одново"
+    "Испрати повторно"
   ],
   [
     "No item selected.",
@@ -769,15 +769,15 @@
   ],
   [
     "Created",
-    ""
+    "Создадено"
   ],
   [
     "Edited",
-    ""
+    "Изменето"
   ],
   [
     "Enter Item Name",
-    "Внеси Име на Ставка"
+    "Внеси име на ставка"
   ],
   [
     "Favorite",
@@ -789,15 +789,15 @@
   ],
   [
     "More Options",
-    "Повеќе Опции"
+    "Повеќе опции"
   ],
   [
     "Move To Vault ...",
-    "Премести во Сеф ..."
+    "Премести во сеф ..."
   ],
   [
     "Delete Item",
-    "Избриши Ставка"
+    "Избриши ставка"
   ],
   [
     "tags",
@@ -805,15 +805,15 @@
   ],
   [
     "Add Field",
-    "Додади Поле"
+    "Додади поле"
   ],
   [
     "Passkey",
-    ""
+    "Клуч за пристап"
   ],
   [
     "Passkeys",
-    ""
+    "Клучеви за пристап"
   ],
   [
     "Last used",
@@ -825,7 +825,7 @@
   ],
   [
     "Remove passkey",
-    ""
+    "Отстрани клуч за пристап"
   ],
   [
     "Attachments",
@@ -833,31 +833,31 @@
   ],
   [
     "Upload Attachment",
-    "Прикачи Прилог"
+    "Прикачи прилог"
   ],
   [
     "Drag files here to upload",
-    ""
+    "Повлечете ги датотеките тука за да ги прикачите"
   ],
   [
     "Expiration",
-    "Истекување"
+    "Рок на важност"
   ],
   [
     "Expire",
-    "Истечи"
+    "Истекува по"
   ],
   [
     "Days",
-    ""
+    "Денови"
   ],
   [
     "days after being updated.",
-    "денови после ажурирање."
+    "дена по ажурирањето."
   ],
   [
     "Remove Expiration",
-    "Отстрани Истекување"
+    "Отстрани рок на важност"
   ],
   [
     "Expires",
@@ -869,7 +869,7 @@
   ],
   [
     "Add Expiration",
-    "Додади Истекување"
+    "Додај рок на важност"
   ],
   [
     "History",
@@ -877,27 +877,27 @@
   ],
   [
     "Current Version",
-    "Тековна Верзија"
+    "Тековна верзија"
   ],
   [
     "Are you sure you want to remove this field?",
-    "Дали сте сигурни дека сакате да го отстранете полето?"
+    "Дали сте сигурни дека сакате да го отстраните полето?"
   ],
   [
     "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
-    ""
+    "Да се избрише овој клуч за пристап од Padloc? За да го отповикате, отстранете го и од безбедносните поставувања на сметката на {0}."
   ],
   [
     "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
-    ""
+    "Да се избрише оваа ставка со сите нејзини клучеви за пристап? За да ги отповикате, отстранете ги и од веб-локациите на кои ги регистриравте."
   ],
   [
     "Are you sure you want to delete this item?",
-    "Дали сте сигурни дека сакате да ја избришете ставаката"
+    "Дали сте сигурни дека сакате да ја избришете ставката?"
   ],
   [
     "Delete Vault Item",
-    "Избриши Ставка од Сеф"
+    "Избриши ставка од сеф"
   ],
   [
     "Items with attachments cannot be moved!",
@@ -905,7 +905,7 @@
   ],
   [
     "Can’t Move Item",
-    ""
+    "Ставката не може да се премести"
   ],
   [
     "The selected file is too large! Only files of up to 5 MB are supported.",
@@ -913,7 +913,7 @@
   ],
   [
     "File Too Large",
-    ""
+    "Датотеката е премногу голема"
   ],
   [
     "File uploaded successfully!",
@@ -921,11 +921,11 @@
   ],
   [
     "Invalid QR Code",
-    ""
+    "Неважечки QR-код"
   ],
   [
     "New Item",
-    "Нова Ставка"
+    "Нова ставка"
   ],
   [
     "copied",
@@ -933,7 +933,7 @@
   ],
   [
     "No Fields",
-    "Нема Полиња"
+    "Нема полиња"
   ],
   [
     "This item has no fields.",
@@ -945,19 +945,19 @@
   ],
   [
     "This vault does not have any items yet.",
-    "Овој сеф сеуште не содржи ставки."
+    "Овој сеф сè уште не содржи ставки."
   ],
   [
     "You don't have any attachments yet.",
-    "Сеуште немате прилози."
+    "Сè уште немате прилози."
   ],
   [
     "You don't have any passkeys yet.",
-    ""
+    "Сè уште немате клучеви за пристап."
   ],
   [
     "You don't have any favorites yet.",
-    "Сеуште немате омилени."
+    "Сè уште немате омилени."
   ],
   [
     "You don't have any recently used items!",
@@ -965,7 +965,7 @@
   ],
   [
     "You don't have any items yet.",
-    "Сеуште немате ставки."
+    "Сè уште немате ставки."
   ],
   [
     "Favorites",
@@ -973,7 +973,7 @@
   ],
   [
     "Recently Used",
-    "Скоро Користени"
+    "Скоро користени"
   ],
   [
     "Search...",
@@ -985,11 +985,11 @@
   ],
   [
     "Type To Search",
-    "Пишувај за Пребарување"
+    "Пишувај за пребарување"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
-    "Некои ставки од избраните се од Сефови на кои немате пристап за пишување и не може да бидат избришани. Дали сакате да продолжите со бришење на останатите ставки?"
+    "Не можете да избришете некои од избраните ставки бидејќи немате право на запишување во нивните сефови. Сакате да ги избришете другите ставки?"
   ],
   [
     "Yes",
@@ -1001,7 +1001,7 @@
   ],
   [
     "Some Items Can’t Be Deleted",
-    ""
+    "Некои ставки не може да се избришат"
   ],
   [
     "Are you sure you want to delete these items? This action can not be undone!",
@@ -1009,59 +1009,59 @@
   ],
   [
     "Delete {0} Items",
-    "Избриши {0} Ставки"
+    "Избриши {0} ставки"
   ],
   [
     "Delete Items",
-    ""
+    "Избриши ставки"
   ],
   [
     "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
-    "Некои ставки од избраните имаат прилози и не можат да бидат преместени. Дали сакате да продожите со преместување на останатите ставки?"
+    "Некои од избраните ставки имаат прилози и не може да се преместат. Сакате да ги преместите другите ставки?"
   ],
   [
     "Items with Attachments",
-    ""
+    "Ставки со прилози"
   ],
   [
     "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
-    "Некои ставки од избраните се од Сефови на кои немате пристап за пишување и не можат да бидат преместени. Дали сакате да продолжите со преместување на останатите ставки?"
+    "Не можете да преместите некои од избраните ставки бидејќи немате право на запишување во нивните сефови. Сакате да ги преместите другите ставки?"
   ],
   [
     "Read-Only Items",
-    ""
+    "Ставки само за читање"
   ],
   [
     "Authentication Failed",
-    "Автентикација беше Неуспешна"
+    "Автентикацијата не успеа"
   ],
   [
     "Try Again",
-    "Обидете се Повторно"
+    "Обидете се повторно"
   ],
   [
     "Try Another Method",
-    "Обидете се со Друг Метод"
+    "Обидете се со друг метод"
   ],
   [
     "Please enter a valid email address!",
-    "Ве молиме внесете валидна email адреса!"
+    "Внесете важечка е-адреса!"
   ],
   [
     "Invalid Email Address",
-    ""
+    "Неважечка е-адреса"
   ],
   [
     "An account with this email address does not exist!",
-    "Корисничка сметка со оваа емаил адреса не постои!"
+    "Не постои сметка со оваа е-адреса!"
   ],
   [
     "Sign Up",
-    "Пријавете Се"
+    "Регистрирај се"
   ],
   [
     "Account Not Found",
-    ""
+    "Сметката не е пронајдена"
   ],
   [
     "Do you want to add this device as a trusted device?",
@@ -1069,11 +1069,11 @@
   ],
   [
     "Add Trusted Device",
-    "Додади Доверлив Уред"
+    "Додади доверлив уред"
   ],
   [
     "We failed to verify your email address. Please start over!",
-    "Не успеавме да ја верифицираме вашата емаил адреса. Ве молиме обидете се повторно!"
+    "Не успеавме да ја потврдиме вашата е-адреса. Почнете одново!"
   ],
   [
     "Wrong master password. Please try again!",
@@ -1085,7 +1085,7 @@
   ],
   [
     "Recover Account",
-    "Вратете Сметка"
+    "Врати ја сметката"
   ],
   [
     "We failed to verify your session. Please start over!",
@@ -1093,7 +1093,7 @@
   ],
   [
     "Login Failed",
-    ""
+    "Најавувањето не успеа"
   ],
   [
     "We recommend using a randomly generated password that is both strong and easy to remember.",
@@ -1101,43 +1101,43 @@
   ],
   [
     "Keep This One",
-    "Задржи Ја Оваа"
+    "Задржи Ја оваа"
   ],
   [
     "Generate Another",
-    "Генерирај Друга"
+    "Генерирај друга"
   ],
   [
     "Choose My Own",
-    "Избери Сопствена"
+    "Избери сопствена"
   ],
   [
     "Want A Different Master Password?",
-    "Сакате Друга Главна Лозинка?"
+    "Сакате друга главна лозинка?"
   ],
   [
     "Choose Own Master Password",
-    "Избери Своја Главна Лозинка"
+    "Избери своја главна лозинка"
   ],
   [
     "Master password",
-    ""
+    "Главна лозинка"
   ],
   [
     "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
-    "Лозинката која ја внесовте е слаба и го прави многу лесно за напаѓали да ја скршат енкрипцијата што ви ги штити податоците. Обидете се да користете подолга лозинка или вклучете варијација од големи, мали букви и специјални знаци, како и броеви!"
+    "Внесената лозинка е слаба, што им олеснува на напаѓачите да ја пробијат заштитата на вашите податоци. Користете подолга лозинка или комбинација од големи и мали букви, специјални знаци и цифри!"
   ],
   [
     "Choose Different Password",
-    "Избери Друга Лозинка"
+    "Избери друга лозинка"
   ],
   [
     "Use Anyway",
-    "Користи Секако"
+    "Сепак користи ја"
   ],
   [
     "WARNING: Weak Password",
-    "ВНИМАНИЕ: Слаба Лозинка"
+    "ВНИМАНИЕ: слаба лозинка"
   ],
   [
     "You didn't repeat your master password correctly. Try again!",
@@ -1149,11 +1149,11 @@
   ],
   [
     "Sign-Up Failed",
-    ""
+    "Регистрацијата не успеа"
   ],
   [
     "An account with this email address already exists!",
-    "Сметка со оваа емаил адреса веќе постои!"
+    "Веќе постои сметка со оваа е-адреса!"
   ],
   [
     "Login",
@@ -1161,55 +1161,55 @@
   ],
   [
     "Change Email",
-    "Смени Емаил"
+    "Промени е-адреса"
   ],
   [
     "Account Exists",
-    "Сметаката Постои"
+    "Сметката веќе постои"
   ],
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
-    "Сеуште немате Padloc 4 сметка но пронајдовме сметка од постара верзија. Дали би сакале да ја мигрирате вашата сметка на Padloc 4 сега?"
+    "Сè уште немате сметка во Padloc 4, но најдовме сметка од постара верзија. Сакате да ја префрлите во Padloc 4 сега?"
   ],
   [
     "Migrate",
-    "Мигрирај"
+    "Префрли"
   ],
   [
     "Learn More",
-    "Дознај Повеќе"
+    "Дознај повеќе"
   ],
   [
     "Migrating Account",
-    "Мигрирање Сметка"
+    "Пренос на сметката"
   ],
   [
     "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
-    "Вашата сметка и сите асоцирани податоци беа успешно мигрирани! Дали сакате да ја избришете старата сметка?"
+    "Сметката и сите поврзани податоци се успешно префрлени! Сакате да ја избришете старата сметка?"
   ],
   [
     "Delete Legacy Account",
-    "Избриши Стара Сметка"
+    "Избриши стара сметка"
   ],
   [
     "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
-    "Готово! Имајте на ум дека нема да можете да пристапите на вашата Padloc 4 сметка со постари верзии на апликацијата, така да осигуралте се дека ја имате најновата верзија на сите ваши уреди! (Може да најдете линкови за преземање за сите платформи на https://padloc.app/downloads/) Уживајте во Padloc 4!"
+    "Готово! Постарите верзии на апликацијата не поддржуваат пристап до вашата сметка во Padloc 4. Инсталирајте ја најновата верзија на сите ваши уреди. Врски за преземање за сите платформи ќе најдете на https://padloc.app/downloads/. Уживајте во Padloc 4!"
   ],
   [
     "Migration Complete",
-    "Миграција Комплетирана"
+    "Преносот е завршен"
   ],
   [
     "Unfortunately we could not complete migration of your data.",
-    "За жал не можевме да ја извржиме миграцијата на важите податоци."
+    "Не успеавме да ги префрлиме податоците."
   ],
   [
     "Migration Failed",
-    ""
+    "Преносот не успеа"
   ],
   [
     "Admin Portal",
-    ""
+    "Администраторски портал"
   ],
   [
     "has invited you to join their Space",
@@ -1217,15 +1217,15 @@
   ],
   [
     "Enter email address",
-    ""
+    "Внесете е-адреса"
   ],
   [
     "Email Address",
-    "Еmail Адреса"
+    "Е-адреса"
   ],
   [
     "Welcome! Please enter your email address to continue.",
-    "Добредојдовте! Внесета ја вашата емаил адреса да продолжите."
+    "Добредојдовте! Внесете ја вашата е-адреса за да продолжите."
   ],
   [
     "Continue",
@@ -1233,31 +1233,31 @@
   ],
   [
     "Display name",
-    ""
+    "Име за приказ"
   ],
   [
     "Enter display name",
-    ""
+    "Внесете име за приказ"
   ],
   [
     "Create Account",
-    "Креирај Сметка"
+    "Креирај сметка"
   ],
   [
     "Master Password",
-    "Главна Лозинка"
+    "Главна лозинка"
   ],
   [
     "Say hello to your",
-    "Запознај се со"
+    "Ова е вашата"
   ],
   [
     "[Tap To Reveal]",
-    "[Допри Да Отркриеш]"
+    "[Допрете за приказ]"
   ],
   [
     "[Hover To Reveal]",
-    "[Стави Курсор да Откриеш]"
+    "[Поставете го покажувачот за приказ]"
   ],
   [
     "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
@@ -1265,35 +1265,35 @@
   ],
   [
     "Don't like it?",
-    "Не ти се допаѓа?"
+    "Не ви се допаѓа?"
   ],
   [
     "Try Another One",
-    "Пробај Друга"
+    "Пробај друга"
   ],
   [
     "Choose Your Own",
-    "Избери Своја"
+    "Избери своја"
   ],
   [
     "Change Name",
-    "Измени Име"
+    "Измени име"
   ],
   [
     "Repeat Master Password",
-    "Повтори Главна Лозинка"
+    "Повтори главна лозинка"
   ],
   [
     "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
-    "Вашата главна лозинка е последната лозинка што ќе треба да ја запаметите! Ве молиме запаметете ја и никогаш не ја кажувате на никого - ниту на нас! Препорачуваме да ја запишете на лист хартија и да го оставите некаде безбедно, барем додека ја запаметите за сигурно."
+    "Главната лозинка е последната лозинка што ќе треба да ја запомните! Запомнете ја и никогаш не ја откривајте никому, дури ни нам! Ви препорачуваме да ја запишете на хартија и да ја чувате на безбедно место барем додека добро не ја запомните."
   ],
   [
     "Change Password",
-    "Примени Лозинка"
+    "Промени лозинка"
   ],
   [
     "All set!",
-    "Спремни Сте!"
+    "Спремни сте!"
   ],
   [
     "Your account was created successfully. Enjoy using {0}!",
@@ -1313,11 +1313,11 @@
   ],
   [
     "Member",
-    ""
+    "Член"
   ],
   [
     "Provisioned",
-    "Обезбедено"
+    "Автоматски доделено"
   ],
   [
     "Suspended",
@@ -1325,19 +1325,19 @@
   ],
   [
     "No access",
-    ""
+    "Нема пристап"
   ],
   [
     "Group",
-    ""
+    "Група"
   ],
   [
     "Read",
-    ""
+    "Читање"
   ],
   [
     "Write",
-    ""
+    "Запишување"
   ],
   [
     "This Space does not have any groups yet.",
@@ -1345,23 +1345,23 @@
   ],
   [
     "Add to group",
-    ""
+    "Додај во група"
   ],
   [
     "Remove from {0}",
-    ""
+    "Отстрани од {0}"
   ],
   [
     "Add to {0}",
-    ""
+    "Додај во {0}"
   ],
   [
     "Something went wrong while processing your request. Please try again later!",
-    "Нешто се случи додека се процесираше вашето барање. Обидете се повторно подоцна!"
+    "Настана грешка при обработката на барањето. Обидете се повторно подоцна!"
   ],
   [
     "Couldn’t Save Member",
-    ""
+    "Податоците за членот не може да се зачуваат"
   ],
   [
     "Are you sure you want to remove this member from this Space?",
@@ -1369,23 +1369,23 @@
   ],
   [
     "Remove Member",
-    "Отстрани Член"
+    "Отстрани член"
   ],
   [
     "Couldn’t Remove Member",
-    ""
+    "Членот не може да се отстрани"
   ],
   [
     "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
-    "Дали сте сигурни дека сакате да го направите овој член администратор? Администратори можат да менаџираат со сефови, групи и дозволи."
+    "Сакате да го назначите овој член за администратор? Администраторите можат да управуваат со сефови, групи и дозволи."
   ],
   [
     "Make Admin",
-    "Направи Администратор"
+    "Назначи за администратор"
   ],
   [
     "Couldn’t Make Admin",
-    ""
+    "Назначувањето за администратор не успеа"
   ],
   [
     "Are you sure you want to transfer this Space's ownership to {0}?",
@@ -1393,11 +1393,11 @@
   ],
   [
     "Make Owner",
-    "Направи Сопственик"
+    "Назначи за сопственик"
   ],
   [
     "Transfer Ownership",
-    ""
+    "Пренеси сопственост"
   ],
   [
     "Ownership of the Space was transferred successfully!",
@@ -1405,27 +1405,27 @@
   ],
   [
     "Ownership Transferred",
-    ""
+    "Сопственоста е пренесена"
   ],
   [
     "Ownership Transfer Failed",
-    ""
+    "Преносот на сопственоста не успеа"
   ],
   [
     "Are you sure you want to remove this member as admin?",
-    "дали сте сигурни дека сакате да го отстраните овој член како администратор?"
+    "Дали сакате да му ги одземете администраторските права на овој член?"
   ],
   [
     "Remove Admin",
-    "Отстрани Администатор"
+    "Одземи администраторски права"
   ],
   [
     "Remove Admin Role",
-    ""
+    "Отстрани администраторска улога"
   ],
   [
     "Couldn’t Remove Admin Role",
-    ""
+    "Администраторската улога не може да се отстрани"
   ],
   [
     "Are you sure you want to suspend this member?",
@@ -1433,15 +1433,15 @@
   ],
   [
     "Suspend Member",
-    "Суспендирај Член"
+    "Суспендирај член"
   ],
   [
     "Couldn’t Suspend Member",
-    ""
+    "Членот не може да се суспендира"
   ],
   [
     "No member selected.",
-    "Немате селектирано член."
+    "Не е избран член."
   ],
   [
     "Suspend",
@@ -1449,11 +1449,11 @@
   ],
   [
     "Unsuspend",
-    "Одсуспендирај"
+    "Укини суспензија"
   ],
   [
     "Member access",
-    ""
+    "Пристап на членот"
   ],
   [
     "Close",
@@ -1461,11 +1461,11 @@
   ],
   [
     "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
-    "Понова верзија од {0} е потребна за да се синхронизира сефот. Ве молиме ажурирајте до најновата верзија!"
+    "За синхронизација на овој сеф е потребна понова верзија на {0}. Ажурирајте ја апликацијата сега!"
   ],
   [
     "This vault could not be synchronized because you no longer have access to it.",
-    "Овој сеф не може да се синхронозира бидејќи немате веќе пристап до него."
+    "Овој сеф не може да се синхронизира бидејќи веќе немате пристап до него."
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1473,19 +1473,19 @@
   ],
   [
     "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
-    "Непозната грешка се случи додека се сингронизираше сефот. Ако проблемот продолжи ве молиме контактирајте ја корисничка поддршка."
+    "Настана непозната грешка при синхронизацијата на овој сеф. Ако проблемот продолжи, контактирајте со корисничката поддршка."
   ],
   [
     "My Vault",
-    "Мој Сеф"
+    "Мој сеф"
   ],
   [
     "No vaults shared with you yet.",
-    ""
+    "Сè уште никој не споделил сеф со вас."
   ],
   [
     "Manage",
-    ""
+    "Управувај"
   ],
   [
     "New Space",
@@ -1493,15 +1493,15 @@
   ],
   [
     "Manage Tags",
-    ""
+    "Управувај со ознаки"
   ],
   [
     "Support",
-    "ПОддршка"
+    "Поддршка"
   ],
   [
     "Lock App",
-    "Заклучи Апликација"
+    "Заклучи апликација"
   ],
   [
     "Theme:",
@@ -1509,15 +1509,15 @@
   ],
   [
     "Last Sync:",
-    "Последна Синхронизација:"
+    "Последна синхронизација:"
   ],
   [
     "{0} Items",
-    "{0} Ставки"
+    "ставки ({0})"
   ],
   [
     "Move {0} To",
-    "Премести {0} Во"
+    "Премести {0} во"
   ],
   [
     "No target vaults available!",
@@ -1529,15 +1529,15 @@
   ],
   [
     "Move Item",
-    "Премести Ставка"
+    "Премести ставка"
   ],
   [
     "Move Items",
-    "Премести Ставки"
+    "Премести ставки"
   ],
   [
     "Couldn’t Move Items",
-    ""
+    "Ставките не може да се преместат"
   ],
   [
     "Members",
@@ -1553,7 +1553,7 @@
   ],
   [
     "via",
-    ""
+    "преку"
   ],
   [
     "This Space does not have any vaults yet.",
@@ -1561,15 +1561,15 @@
   ],
   [
     "Access to {0}",
-    ""
+    "Пристап до {0}"
   ],
   [
     "Add members",
-    ""
+    "Додај членови"
   ],
   [
     "Search members",
-    ""
+    "Пребарај членови"
   ],
   [
     "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
@@ -1581,7 +1581,7 @@
   ],
   [
     "Type 'DELETE' to confirm",
-    "Напишете „ИЗБРИШИ“ за да потврдите"
+    "Внесете „DELETE“ за да потврдите"
   ],
   [
     "Space deleted successfully.",
@@ -1593,11 +1593,11 @@
   ],
   [
     "Company Name",
-    "Име на Компанија"
+    "Име на компанија"
   ],
   [
     "Enter company name",
-    ""
+    "Внесете име на компанијата"
   ],
   [
     "Please enter a name!",
@@ -1625,7 +1625,7 @@
   ],
   [
     "Key Rotation Failed",
-    ""
+    "Ротацијата на клучевите не успеа"
   ],
   [
     "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
@@ -1633,15 +1633,15 @@
   ],
   [
     "Enable Directory Sync",
-    "Вклучи Синхронизација на Директориум"
+    "Вклучи синхронизација на директориумот"
   ],
   [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Да ли сакате да исклучите Синхронизација на Директориум? Вашите членови нема повеќе да бидат автоматски синхронизирани и профилирани."
+    "Да се исклучи синхронизацијата на директориумот? Членовите веќе нема автоматски да се синхронизираат и додаваат."
   ],
   [
     "Disable Directory Sync",
-    ""
+    "Исклучи синхронизација на директориумот"
   ],
   [
     "Security",
@@ -1649,7 +1649,7 @@
   ],
   [
     "Rotate Cryptographic Keys",
-    "Ротирај Криптографски Клучеви"
+    "Ротирај криптографски клучеви"
   ],
   [
     "Billing",
@@ -1657,7 +1657,7 @@
   ],
   [
     "Manage Billing",
-    ""
+    "Управувај со плаќањата"
   ],
   [
     "Change Space Name",
@@ -1665,43 +1665,43 @@
   ],
   [
     "Directory Sync",
-    "Синхронизација на Директориум"
+    "Синхронизација на директориумот"
   ],
   [
     "SCIM Tenant Url",
-    "URL на SCIM корисник"
+    "URL на клиентот за SCIM"
   ],
   [
     "Tenant URL",
-    "URL на корисник"
+    "URL на клиентот"
   ],
   [
     "SCIM Secret Token",
-    "SCIM Таен Токен"
+    "Таен токен за SCIM"
   ],
   [
     "Secret Token",
-    "Таен Токен"
+    "Таен токен"
   ],
   [
     "Successfully created {0} invites!",
-    "Успешно направени {0} покани!"
+    "Број на создадени покани: {0}"
   ],
   [
     "Invites Created",
-    ""
+    "Поканите се создадени"
   ],
   [
     "Invites awaiting your confirmation",
-    ""
+    "Покани што чекаат ваша потврда"
   ],
   [
     "Create Group",
-    "Направи Група"
+    "Направи група"
   ],
   [
     "Create Vault",
-    "Креирај Сеф"
+    "Креирај сеф"
   ],
   [
     "This Space is frozen",
@@ -1709,11 +1709,11 @@
   ],
   [
     "Review Billing",
-    ""
+    "Прегледај ги плаќањата"
   ],
   [
     "Frozen",
-    ""
+    "Замрзнато"
   ],
   [
     "Space",
@@ -1729,47 +1729,47 @@
   ],
   [
     "QR Scan Failed",
-    ""
+    "Скенирањето на QR-кодот не успеа"
   ],
   [
     "Unable to stop the QR scanner. Please close and reopen the app.",
-    ""
+    "Скенерот за QR-кодови не може да се запре. Затворете ја апликацијата и отворете ја повторно."
   ],
   [
     "Couldn’t Stop Scanner",
-    ""
+    "Скенерот не може да се запре"
   ],
   [
     "Public Key Fingerprint",
-    "Отпечаток на Јавен Клуч"
+    "Отпечаток на Јавен клуч"
   ],
   [
     "Back To Login",
-    "Назад на Најава"
+    "Назад на најава"
   ],
   [
     "Please enter your email address and new master password.",
-    "Ве молиме внесете ја вашата емаил адреса и нова главна лозинка."
+    "Внесете ја вашата е-адреса и новата главна лозинка."
   ],
   [
     "New Master Password",
-    "Нова Главна Лозинка"
+    "Нова главна лозинка"
   ],
   [
     "Enter new master password",
-    ""
+    "Внесете нова главна лозинка"
   ],
   [
     "WARNING: Weak Password!",
-    "ВНИМАНИЕ: Слаба Лозинка!"
+    "ВНИМАНИЕ: слаба лозинка!"
   ],
   [
     "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
-    "ВАЖНО, ПРОЧИТАЈТЕ ВНИМАТЕЛНО: {0} е дизајниран на начин што оневозможува дури и ние да пристапиме до екриптираните податоци во вапите сефови дури и ако сакавме. Ова е важно за да гаранцираме безбедноста на вашите податоци, но има и овие импликации:"
+    "ВАЖНО! ПРОЧИТАЈТЕ ВНИМАТЕЛНО: {0} е направен така што не можеме да пристапиме до шифрираните податоци во ниту еден од вашите сефови, дури и да сакаме. Ова е неопходно за безбедноста на вашите податоци, но го има следново значење:"
   ],
   [
     "Any data stored in your private vault can not be recovered and will be permantently lost.",
-    "Сите податоци сместени во вашиот приватен сеф не можат да бидат вратени и би биле трајно изгубени."
+    "Сите податоци во приватниот сеф ќе бидат трајно изгубени и не може да се вратат."
   ],
   [
     "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
@@ -1785,19 +1785,19 @@
   ],
   [
     "Master Password Required",
-    ""
+    "Потребна е главна лозинка"
   ],
   [
     "Passwords Don’t Match",
-    ""
+    "Лозинките не се совпаѓаат"
   ],
   [
     "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
-    ""
+    "Сите податоци во вашиот личен сеф **ЌЕ БИДАТ ИЗБРИШАНИ** без можност за враќање!"
   ],
   [
     "Delete data and recover account",
-    ""
+    "Избриши ги податоците и врати ја сметката"
   ],
   [
     "Account recovery successful!",
@@ -1805,27 +1805,27 @@
   ],
   [
     "Account Recovery",
-    "Врати Сметка"
+    "Враќање на сметката"
   ],
   [
     "All",
-    ""
+    "Сите"
   ],
   [
     "Info",
-    ""
+    "Информации"
   ],
   [
     "All Security Reports have been disabled.",
-    "Сите Сигурносни Пријави се исклучени."
+    "Сите безбедносни извештаи се исклучени."
   ],
   [
     "Enable In Settings",
-    "Вклучи Во Опции"
+    "Вклучи во поставувањата"
   ],
   [
     "Text Mode",
-    "Текстуален Режим"
+    "Текстуален режим"
   ],
   [
     "Bold",
@@ -1841,11 +1841,11 @@
   ],
   [
     "Unordered List",
-    "Неподредена Листа"
+    "Неподредена листа"
   ],
   [
     "Ordered List",
-    "Подредена Листа"
+    "Подредена листа"
   ],
   [
     "Blockquote",
@@ -1853,15 +1853,15 @@
   ],
   [
     "Code Block",
-    "Код Блок"
+    "Блок со код"
   ],
   [
     "Insert Horizontal Line",
-    "Внеси Хоризонтална Линија"
+    "Внеси хоризонтална линија"
   ],
   [
     "Enter note",
-    ""
+    "Внесете белешка"
   ],
   [
     "Drag to reorder or use the up and down arrow keys",
@@ -1869,7 +1869,7 @@
   ],
   [
     "Clear search",
-    ""
+    "Исчисти пребарување"
   ],
   [
     "Read-only",
@@ -1877,7 +1877,7 @@
   ],
   [
     "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
-    ""
+    "Сакате да ја промените е-адресата во {0}? Внесете ја главната лозинка за да продолжите."
   ],
   [
     "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
@@ -1885,19 +1885,19 @@
   ],
   [
     "Change Email Address",
-    ""
+    "Промени е-адреса"
   ],
   [
     "Your email address has been changed successfully!",
-    ""
+    "Вашата е-адреса е успешно променета!"
   ],
   [
     "Couldn’t Change Email",
-    ""
+    "Е-адресата не може да се промени"
   ],
   [
     "Couldn’t Save Display Name",
-    ""
+    "Името за приказ не може да се зачува"
   ],
   [
     "Do you really want to log out?",
@@ -1905,7 +1905,7 @@
   ],
   [
     "Log Out",
-    "Одјави Се"
+    "Одјави се"
   ],
   [
     "Please enter your master password to proceed.",
@@ -1913,11 +1913,11 @@
   ],
   [
     "Delete Account",
-    "Избриши Сметка"
+    "Избриши сметка"
   ],
   [
     "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
-    "Дали сте сигурни дека сакате да ја избришите сметката? Сите поврзани сефови и податоци во нив ќе бидат изгубени и сите активни претплати ќе бидат веднаш откажани. Оваа акција не може да се врати!"
+    "Дали сте сигурни дека сакате да ја избришете сметката? Ќе ги изгубите сите поврзани сефови и податоците во нив, а сите активни претплати ќе се откажат веднаш. Ова дејство е неповратно!"
   ],
   [
     "The following Spaces are owned by you and will be deleted along with your account:",
@@ -1933,19 +1933,19 @@
   ],
   [
     "Email",
-    "Емаил"
+    "Е-пошта"
   ],
   [
     "Display Name",
-    "Име за Прикажување"
+    "Име за приказ"
   ],
   [
     "Account Actions",
-    ""
+    "Дејства за сметката"
   ],
   [
     "Display",
-    "Екран"
+    "Приказ"
   ],
   [
     "Theme",
@@ -1965,43 +1965,43 @@
   ],
   [
     "List View",
-    ""
+    "Приказ на списокот"
   ],
   [
     "Show fields below each item name. Turn this off for a more compact list.",
-    ""
+    "Прикажи ги полињата под името на секоја ставка. Исклучете ја опцијата за покомпактен список."
   ],
   [
     "Show Fields",
-    ""
+    "Прикажи полиња"
   ],
   [
     "Reveal a masked field when you hover over it in the vault item list.",
-    ""
+    "Прикажи ја скриената вредност кога покажувачот е над полето во списокот на ставки во сефот."
   ],
   [
     "Reveal Masked Fields on Hover",
-    ""
+    "Откриј ги полињата под покажувачот"
   ],
   [
     "Automatically load website icons for items with a URL.",
-    ""
+    "Автоматски вчитај ги иконите на веб-локациите за ставките со URL-адреса."
   ],
   [
     "Enable Favicons",
-    "Вклучи Икони"
+    "Вклучи икони на веб-локации"
   ],
   [
     "Detail View",
-    ""
+    "Детален приказ"
   ],
   [
     "Reveal masked values such as passwords and credit card numbers when you hover over them.",
-    ""
+    "Прикажи ги скриените вредности, како лозинки и броеви на кредитни картички, кога покажувачот е над нив."
   ],
   [
     "Extension",
-    "Екстензија"
+    "Проширување"
   ],
   [
     "Badge",
@@ -2009,11 +2009,11 @@
   ],
   [
     "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Ако оваа опција е вклучена, иконата на екстензијата ќе прикаже беџ со број на совпаѓања (ако има) за тековното активнен таб. ЗАБЕЛЕШКА: Промената на оваа поставка може да биде трае до минута за да стапи на сила."
+    "Кога опцијата е вклучена, на иконата на проширувањето ќе се прикаже беџ со бројот на ставки што одговараат на тековното јазиче, ако ги има. ЗАБЕЛЕШКА: Промената може да стапи во сила за најмногу една минута."
   ],
   [
     "Enable Badge",
-    "Вклучи Беџ"
+    "Вклучи беџ"
   ],
   [
     "Please enter your current password!",
@@ -2021,15 +2021,15 @@
   ],
   [
     "Change Master Password",
-    "Внеси Главна Лозинка"
+    "Промени ја главната лозинка"
   ],
   [
     "Enter Current Password",
-    "Внеси Тековна Лозинка"
+    "Внеси тековна лозинка"
   ],
   [
     "Enter current password",
-    ""
+    "Внесете ја тековната лозинка"
   ],
   [
     "Now choose a new master password!",
@@ -2037,11 +2037,11 @@
   ],
   [
     "Enter New Password",
-    "Внеси Нова Лозинка"
+    "Внеси нова лозинка"
   ],
   [
     "Enter new password",
-    ""
+    "Внесете нова лозинка"
   ],
   [
     "Please enter a password!",
@@ -2053,11 +2053,11 @@
   ],
   [
     "Repeat New Password",
-    "Повтори Нова Лозинка"
+    "Повтори нова лозинка"
   ],
   [
     "Repeat new password",
-    ""
+    "Повторете ја новата лозинка"
   ],
   [
     "Master password changed successfully.",
@@ -2065,11 +2065,11 @@
   ],
   [
     "Master Password Changed",
-    ""
+    "Главната лозинка е променета"
   ],
   [
     "Are you sure you want to disable biometric unlock for this device?",
-    "Дали сте сигурни дека сакате да исклучите биометриска автентикација на овој уред?"
+    "Сакате да го исклучите биометриското отклучување на овој уред?"
   ],
   [
     "Disable",
@@ -2077,11 +2077,11 @@
   ],
   [
     "Disable Biometric Unlock",
-    "Исклучи Биометриска Автентикација"
+    "Исклучи биометриско отклучување"
   ],
   [
     "What kind of multi-factor authenticator would you like to add?",
-    "Каков тип на мулти-фактор автентикатор би сакале да додадете?"
+    "Каков вид автентикатор за повеќефакторска автентикација сакате да додадете?"
   ],
   [
     "Failed to add authenticator",
@@ -2093,19 +2093,19 @@
   ],
   [
     "Delete Authenticator",
-    "Избриши Автентикатор"
+    "Избриши автентикатор"
   ],
   [
     "Are you sure you want to revoke this session?",
-    "Дали сте сигурни дека сакате да ја откажете ова сесија?"
+    "Дали сте сигурни дека сакате да ја прекинете оваа сесија?"
   ],
   [
     "Revoke",
-    "Откажи"
+    "Прекини"
   ],
   [
     "Revoke Session",
-    "Откажиу Сесија"
+    "Прекини сесија"
   ],
   [
     "Are you sure you want to remove this device from your trusted devices?",
@@ -2113,7 +2113,7 @@
   ],
   [
     "Remove Trusted Device",
-    "Отстрани Доверлив Уред"
+    "Отстрани доверлив уред"
   ],
   [
     "The test was successfull!",
@@ -2121,7 +2121,7 @@
   ],
   [
     "Test Authenticator",
-    "Тестирај Автентикатор"
+    "Тестирај автентикатор"
   ],
   [
     "Test failed!",
@@ -2137,15 +2137,15 @@
   ],
   [
     "Revoke Biometric Unlock",
-    "Откажи Биометриско Отклучување"
+    "Откажи биометриско отклучување"
   ],
   [
     "Multi-Factor Authentication",
-    "Мулти-Фактор Автентикатор"
+    "Повеќефакторска автентикација"
   ],
   [
     "not activated",
-    "не активирано"
+    "не е активирано"
   ],
   [
     "revoked",
@@ -2161,19 +2161,19 @@
   ],
   [
     "Add MFA Method",
-    "Додади МФА Метода"
+    "Додај метод за MFA"
   ],
   [
     "Unknown Device",
-    "Непознат Уред"
+    "Непознат уред"
   ],
   [
     "Active Sessions",
-    "Активни Сесии"
+    "Активни сесии"
   ],
   [
     "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
-    "Активни сесии покажуваат кои уреди или прелистувачи се моментално најавени на вашата сметка. Имајте на ум дека сесиите не се автоматски откажани ако се затвори или деинсталира Padloc апликацијата (или ако го затворите прозорецот доколку ја користите веб апликацијата). Затоа е можно некои уреди да се подажуваат како активни иако не се. Ако не сте сигурни на кој уред припаѓа сесијата, едноставно откажете ја."
+    "Активните сесии покажуваат од кои уреди или прелистувачи сте најавени на сметката. Сесиите не се прекинуваат автоматски кога ќе ја затворите или деинсталирате апликацијата Padloc или ќе го затворите јазичето со веб-апликацијата. Затоа може да се прикажуваат активни сесии и за уреди на кои одамна не сте го користеле Padloc. Ако не сте сигурни на кој уред му припаѓа некоја сесија, прекинете ја."
   ],
   [
     "Unknown",
@@ -2181,67 +2181,67 @@
   ],
   [
     "Unknown City",
-    "Непознат Град"
+    "Непознат град"
   ],
   [
     "Unknown Country",
-    "Непозната Држава"
+    "Непозната држава"
   ],
   [
     "Current Session",
-    "Моментална Сесија"
+    "Моментална сесија"
   ],
   [
     "Trusted Devices",
-    "Доверливи Уреди"
+    "Доверливи уреди"
   ],
   [
     "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
-    "Доверливи уреди се уреди кои се исклучени од мулти-фактор автентикација, што значи за најавување преку овие уреди, потребно е само емаил адреса и главна лозинка. Ако сте загубиле некој уред или не го препознавате, избришете го."
+    "На доверливите уреди не е потребна повеќефакторска автентикација. За најава се потребни само е-адресата и главната лозинка. Отстранете ги од списокот уредите што сте ги изгубиле или не ги препознавате."
   ],
   [
     "Current Device",
-    "Моментален Уред"
+    "Моментален уред"
   ],
   [
     "You don't have any trusted devices yet.",
-    "Сеуште немате доверливи уреди."
+    "Сè уште немате доверливи уреди."
   ],
   [
     "Biometric unlock not supported on this device.",
-    ""
+    "Овој уред не поддржува биометриско отклучување."
   ],
   [
     "Enable Biometric Unlock",
-    ""
+    "Вклучи биометриско отклучување"
   ],
   [
     "Manage other devices",
-    ""
+    "Управувај со другите уреди"
   ],
   [
     "Weak Passwords",
-    "Слаби Лозинки"
+    "Слаби лозинки"
   ],
   [
     "Reused Passwords",
-    "Ре-Искористени Лозинки"
+    "Повторно користени лозинки"
   ],
   [
     "Compromised Passwords",
-    "Загрозени Лозинки"
+    "Загрозени лозинки"
   ],
   [
     "Expiring or Expired Items",
-    "Ставки кои Истекуваат или се Истечени"
+    "Ставки со истечен рок или пред истекување"
   ],
   [
     "Email Notifications",
-    "Емаил Нотификации"
+    "Известувања по е-пошта"
   ],
   [
     "Failed Login Attempts",
-    "Неуспешни Обиди за Најава"
+    "Неуспешни обиди за најава"
   ],
   [
     "New Logins (on new or untrusted devices)",
@@ -2249,11 +2249,11 @@
   ],
   [
     "Auto Lock",
-    "Автоматско Заклучување"
+    "Автоматско заклучување"
   ],
   [
     "Lock Automatically",
-    "Заклучи Автоматски"
+    "Заклучи автоматски"
   ],
   [
     " min",
@@ -2261,55 +2261,55 @@
   ],
   [
     "After",
-    "После"
+    "По"
   ],
   [
     "Please enter the new tag name.",
-    ""
+    "Внесете ново име за ознаката."
   ],
   [
     "Rename Tag",
-    ""
+    "Преименувај ознака"
   ],
   [
     "Enter tag name",
-    ""
+    "Внесете име на ознаката"
   ],
   [
     "Create Tag",
-    ""
+    "Создај ознака"
   ],
   [
     "Are you sure you want to delete this tag? This will remove it from all vault items.",
-    ""
+    "Дали сакате да ја избришете оваа ознака? Ќе се отстрани од сите ставки во сефовите."
   ],
   [
     "Delete Tag",
-    ""
+    "Избриши ознака"
   ],
   [
     "You don't have any tags yet.",
-    "Сеуште немате ознаки."
+    "Сè уште немате ознаки."
   ],
   [
     "Unlist",
-    ""
+    "Скриј од списокот"
   ],
   [
     "Unlisted",
-    ""
+    "Скриени"
   ],
   [
     "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
-    ""
+    "Скриените ознаки сè уште се прикажуваат на ставките во сефовите, но не и во главното мени и предлозите."
   ],
   [
     "You don't have any unlisted tags.",
-    ""
+    "Немате скриени ознаки."
   ],
   [
     "Remove From Unlisted",
-    ""
+    "Прикажи во списокот"
   ],
   [
     "Tools",
@@ -2317,7 +2317,7 @@
   ],
   [
     "Import / Export",
-    "Увоз / Извоз"
+    "Увоз / извоз"
   ],
   [
     "Import...",
@@ -2329,11 +2329,11 @@
   ],
   [
     "Add Tag",
-    ""
+    "Додај ознака"
   ],
   [
     "Add Tag...",
-    ""
+    "Додај ознака..."
   ],
   [
     "Type tag name...",
@@ -2341,15 +2341,15 @@
   ],
   [
     "Invalid Code",
-    "Невалиден Код"
+    "Невалиден код"
   ],
   [
     "Welcome back,",
-    ""
+    "Добредојдовте назад,"
   ],
   [
     "Please enter your master password to unlock the app.",
-    ""
+    "Внесете ја главната лозинка за да ја отклучите апликацијата."
   ],
   [
     "Welcome back! Please enter your master password to unlock the app.",
@@ -2357,11 +2357,11 @@
   ],
   [
     "Logged In As",
-    "Најавени Како"
+    "Најавени како"
   ],
   [
     "Enter master password.",
-    ""
+    "Внесете ја главната лозинка."
   ],
   [
     "Unlock",
@@ -2373,7 +2373,7 @@
   ],
   [
     "Failed To Unlock",
-    "Неуспешно Отклучување"
+    "Неуспешно отклучување"
   ],
   [
     "Wrong password! Please try again.",
@@ -2385,15 +2385,15 @@
   ],
   [
     "Biometric unlock expired. Complete setup to reeneable.",
-    "Биометриското отклучување е истечено. Комплетирајте го поставувањето за да го реактивирате."
+    "Биометриското отклучување истече. Завршете го поставувањето за повторно да го вклучите."
   ],
   [
     "Biometric Unlock Failed",
-    "Биометриско Отклучување Неуспешно"
+    "Биометриското отклучување не успеа"
   ],
   [
     "Biometric unlock failed! Reason: {0}",
-    "Биометриско отклучување неуспешно! Причина: {0}"
+    "Биометриското отклучување не успеа! Причина: {0}"
   ],
   [
     "Storage limit exceeded!",
@@ -2405,11 +2405,11 @@
   ],
   [
     "uploading... {0}/{1}",
-    "прикачување...{0}/{1}"
+    "прикачување... {0}/{1}"
   ],
   [
     "Retry Upload",
-    "Обиди се Повторно за Прикачување"
+    "Обиди се повторно да прикачиш"
   ],
   [
     "Upload",
@@ -2417,51 +2417,51 @@
   ],
   [
     "Items",
-    ""
+    "Ставки"
   ],
   [
     "Access for {0}",
-    ""
+    "Пристап за {0}"
   ],
   [
     "New Vault",
-    "Нов Сеф"
+    "Нов сеф"
   ],
   [
     "Please enter a Vault name!",
-    "Ве молиме внесете име на Сеф!"
+    "Внесете име на сефот!"
   ],
   [
     "Vault name required!",
-    "Име на Сеф задолжително!"
+    "Името на сефот е задолжително!"
   ],
   [
     "Please enter a different Vault name!",
-    "Ве молиме внесете различно име на Сеф!"
+    "Внесете друго име на сефот!"
   ],
   [
     "Reserved Name!",
-    "Резервирано Име!"
+    "Резервирано име!"
   ],
   [
     "Please assign at least one member or group to this vault!",
-    "Ве молиме додадете барем еден член или група на овој Сеф!"
+    "Додајте барем еден член или група во овој сеф!"
   ],
   [
     "Vault Access Required",
-    ""
+    "Потребен е пристап до сефот"
   ],
   [
     "Couldn’t Save Vault",
-    ""
+    "Сефот не може да се зачува"
   ],
   [
     "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
-    "Дали сте сигурни дека сакате да го избришите Сефот? Сите податоци сместени во него ќе бидат изгубени! Акцијата не може да се врати!"
+    "Дали сакате да го избришете овој сеф? Ќе ги изгубите сите податоци во него! Ова дејство е неповратно."
   ],
   [
     "Delete Vault",
-    "Избриши Сеф"
+    "Избриши сеф"
   ],
   [
     "Vault deleted successfully!",
@@ -2473,11 +2473,11 @@
   ],
   [
     "Vault access",
-    ""
+    "Пристап до сефот"
   ],
   [
     "The app could not establish a connection with our servers, please check your internet connection or try again later!",
-    "Апликацијата не можеше да овозможи врска со нашите сервери, проверете ја вашата интернет конекција и обидете се повторно!"
+    "Апликацијата не може да се поврзе со нашите сервери. Проверете ја интернет-врската или обидете се повторно подоцна!"
   ],
   [
     "You don't have any items with weak passwords!",
@@ -2485,7 +2485,7 @@
   ],
   [
     "You don't have any items with reused passwords!",
-    "Немате ставки со ре-искористено лозинки!"
+    "Немате ставки со повторно користени лозинки!"
   ],
   [
     "You don't have any items with compromised passwords!",
@@ -2501,7 +2501,7 @@
   ],
   [
     "Expired Items",
-    "Истечени Ставки"
+    "Истечени ставки"
   ],
   [
     "Insecure",
@@ -2509,35 +2509,35 @@
   ],
   [
     "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
-    "Лозинките се сметаат слаби ако се кратки, нематт многу разновидност или содржат често користени збороби или фрази. Овие лозинки генерално не дозволуваат многу заштита против автоматизирани обиди за погодување и треба да се заменат со силни, случајно генерирани лозинки."
+    "Лозинките се слаби ако се прекратки, содржат малку различни знаци или често користени зборови или фрази. Тие обично не нудат доволна заштита од автоматизирани обиди за погодување. Заменете ги со силни, случајно генерирани лозинки."
   ],
   [
     "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
-    "Користење на истата лозинка на различни места не е препорачливо бидејќи ако е загрозена лозинката на едно место каде што се користи, ќе биде загрозена на сите други сметки кои ја користат истата. Препорачуваме да генерирате силни и уникатни лозинки за секоја ставка посебно."
+    "Не користете иста лозинка на повеќе места. Ако истече од едно место, сите сметки со таа лозинка ќе бидат загрозени. За секоја ставка во сефот генерирајте силна, случајна и единствена лозинка."
   ],
   [
     "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
-    "Загрозени лозинки се оние кои се идентификувани како лозинки кои биле откриени во некој излив на информации во минатото. Ги откриваме со споредување на вашите лозинки со бази на податоци од познати излиени лозинки. Овие лозинки повеќе не се сметаат како безбедни и треба да се сменети веднаш."
+    "Загрозените лозинки се пронајдени во база на податоци од познати случаи на протекување податоци. Тие веќе не се безбедни. Променете ги веднаш."
   ],
   [
     "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
-    "Истечени ставки се оние кои се детектирани дека се после нивниот датум на истекување, што не биле ажурирани во даден број денови. Овие ставки треба да се ротираат во најбрз можен рок."
+    "Рокот на важност на ставката истекува кога таа не е ажурирана во зададениот број денови. Обновете ги овие ставки што е можно поскоро."
   ],
   [
     "One-Time Password",
-    "Лозинка за Една Употреба"
+    "Лозинка за една употреба"
   ],
   [
     "Card Number",
-    "Број на Картичка"
+    "Број на картичка"
   ],
   [
     "Card Owner",
-    "Сопственик на Картичка"
+    "Сопственик на картичка"
   ],
   [
     "Valid Until",
-    "Валидно До"
+    "Валидно до"
   ],
   [
     "CVC",
@@ -2549,27 +2549,27 @@
   ],
   [
     "Other Username",
-    "Друго Корисничко Име"
+    "Друго корисничко име"
   ],
   [
     "Cardholder Name",
-    "Име на Сопественик на Картичка"
+    "Име на сопственикот на картичката"
   ],
   [
     "Expiry Date",
-    "Датум на Истекување"
+    "Датум на истекување"
   ],
   [
     "Zip Code",
-    "Поштенски Код"
+    "Поштенски код"
   ],
   [
     "Full Name",
-    "Цело Име"
+    "Цело име"
   ],
   [
     "Phone Number",
-    "Телефонски Број"
+    "Телефонски број"
   ],
   [
     "Address 1",
@@ -2589,7 +2589,7 @@
   ],
   [
     "State",
-    "Држава (Регион)"
+    "Сојузна држава или регион"
   ],
   [
     "{0} on {1}",
@@ -2597,7 +2597,7 @@
   ],
   [
     "{0} Device",
-    "{0} Уред"
+    "Уред со {0}"
   ],
   [
     "Authentication type not supported!",
@@ -2605,7 +2605,7 @@
   ],
   [
     "Setup Canceled",
-    "Поставување Откажано"
+    "Поставување откажано"
   ],
   [
     "The request was canceled.",
@@ -2613,11 +2613,11 @@
   ],
   [
     "Feature Unavailable",
-    ""
+    "Функцијата не е достапна"
   ],
   [
     "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
-    "СМетката ви е замрзната, што значи дека сеуште може да ги гледате постоечките податоци, но не може да креирате нови Сефови или да изменувате постоечки."
+    "Сметката ви е замрзната. Сè уште можете да пристапувате до податоците, но не можете да создавате нови ставки во сефовите или да ги уредувате постојните."
   ],
   [
     "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
@@ -2625,7 +2625,7 @@
   ],
   [
     "You don't currently have permission to use this service. Please contact the service administrator to request access.",
-    "Немате дозвола да ја користите услугата. Контактирајте го администаторот за да побарате дозвола."
+    "Немате дозвола за користење на оваа услуга. Побарајте пристап од администраторот на услугата."
   ],
   [
     "Active",
@@ -2633,19 +2633,19 @@
   ],
   [
     "Account Deleted",
-    "Сметката е Избришана"
+    "Сметката е избришана"
   ],
   [
     "Account Frozen",
-    "Сметката е Замрзната"
+    "Сметката е замрзната"
   ],
   [
     "Account Suspended",
-    "Сметката е Суспендирана"
+    "Сметката е суспендирана"
   ],
   [
     "Access Denied",
-    "Недозволен Пристап"
+    "Недозволен пристап"
   ],
   [
     "Your session has expired. Please log in again!",
@@ -2653,15 +2653,15 @@
   ],
   [
     "Session Expired",
-    ""
+    "Сесијата истече"
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
+    "Дел од податоците на вашата сметка се зачувани со понова верзија на апликацијата и не може да се декодираат. Инсталирајте ја најновата верзија!"
   ],
   [
     "Update Required",
-    "Ажурирање Задолжително"
+    "Ажурирање задолжително"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2673,7 +2673,7 @@
   ],
   [
     "Install & Reload",
-    "Инсталирај и Вчитај Одново"
+    "Инсталирај и вчитај одново"
   ],
   [
     "Later",
@@ -2681,183 +2681,183 @@
   ],
   [
     "Update Available",
-    "Достано Ажурирање"
+    "Достапно е ажурирање"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    ""
+    "Padloc не успеа да го заврши барањето. Проверете дали сефот може да се синхронизира или изберете друг давател на услуги."
   ],
   [
     "Create New Item",
-    ""
+    "Создај нова ставка"
   ],
   [
     "Saved passkey to {0}.",
-    ""
+    "Клучот за пристап е зачуван во {0}."
   ],
   [
     "Passkey Saved",
-    ""
+    "Клучот за пристап е зачуван"
   ],
   [
     "Open Item",
-    ""
+    "Отвори ставка"
   ],
   [
     "Save Passkey",
-    ""
+    "Зачувај клуч за пристап"
   ],
   [
     "Sign In",
-    ""
+    "Најави се"
   ],
   [
     "Save passkey in Padloc?",
-    ""
+    "Да се зачува клучот за пристап во Padloc?"
   ],
   [
     "Use passkey to sign in?",
-    ""
+    "Да се користи клучот за пристап за најава?"
   ],
   [
     "No matching passkeys in Padloc.",
-    ""
+    "Во Padloc нема соодветни клучеви за пристап."
   ],
   [
     "Save to",
-    ""
+    "Зачувај во"
   ],
   [
     "Anyone with access to this vault can sign in with this passkey.",
-    ""
+    "Секој што има пристап до овој сеф може да се најави со овој клуч за пристап."
   ],
   [
     "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    ""
+    "Повторно вчитајте го проширувањето Padloc и освежете ја веб-страницата за да зачувате нова ставка со име по ваш избор."
   ],
   [
     "Working…",
-    ""
+    "Обработка…"
   ],
   [
     "Use Another Provider",
-    ""
+    "Користи друг давател на услуги"
   ],
   [
     "owner",
-    ""
+    "сопственик"
   ],
   [
     "Raw Data",
-    ""
+    "Необработени податоци"
   ],
   [
     "Done",
-    ""
+    "Готово"
   ],
   [
     "Accounts",
-    ""
+    "Сметки"
   ],
   [
     "Logs",
-    ""
+    "Дневници"
   ],
   [
     "lines",
-    ""
+    "редови"
   ],
   [
     "Time",
-    ""
+    "Време"
   ],
   [
     "Class",
-    ""
+    "Класа"
   ],
   [
     "User",
-    ""
+    "Корисник"
   ],
   [
     "Device",
-    ""
+    "Уред"
   ],
   [
     "App Version",
-    ""
+    "Верзија на апликацијата"
   ],
   [
     "Location",
-    ""
+    "Локација"
   ],
   [
     "Unknown Location",
-    ""
+    "Непозната локација"
   ],
   [
     "Changes",
-    ""
+    "Промени"
   ],
   [
     "Object",
-    ""
+    "Објект"
   ],
   [
     "Audit Logs",
-    ""
+    "Дневници за ревизија"
   ],
   [
     "API Requests",
-    ""
+    "Барања до API"
   ],
   [
     "Display events between",
-    ""
+    "Прикажи настани помеѓу"
   ],
   [
     "and",
-    ""
+    "и"
   ],
   [
     "Apply",
-    ""
+    "Примени"
   ],
   [
     "Filter By Email Address...",
-    ""
+    "Филтрирај по е-адреса..."
   ],
   [
     "Action",
-    ""
+    "Дејство"
   ],
   [
     "Endpoint",
-    ""
+    "Крајна точка"
   ],
   [
     "Response Time",
-    ""
+    "Време на одговор"
   ],
   [
     "admin",
-    ""
+    "администратор"
   ],
   [
     "Request",
-    ""
+    "Барање"
   ],
   [
     "Method",
-    ""
+    "Метод"
   ],
   [
     "Params",
-    ""
+    "Параметри"
   ],
   [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
-    "Даден ви е пристап до Сефот, но пред да можете да ја видите содржината некој друг со пристап треба да се најави прв. Откако имате неограничен пристап, ова предупредување автоматски ќе исчезне."
+    "Имате пристап до овој сеф, но за да ја видите содржината, прво мора да се најави некој друг што има пристап до него. Кога ќе добиете целосен пристап, ова предупредување автоматски ќе исчезне."
   ],
   [
     "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
@@ -2873,7 +2873,7 @@
   ],
   [
     "Update your Padloc server to sync vaults containing passkeys.",
-    ""
+    "Ажурирајте го серверот на Padloc за да ги синхронизирате сефовите со клучеви за пристап."
   ],
   [
     "This group name is not available!",
@@ -2893,7 +2893,7 @@
   ],
   [
     "Credit Card Number",
-    "Број на Кредитна Картичка"
+    "Број на кредитна картичка"
   ],
   [
     "PIN",
@@ -2901,15 +2901,15 @@
   ],
   [
     "Plain Text",
-    "Обичен Текст"
+    "Обичен текст"
   ],
   [
     "Richtext / Markdown",
-    "Богат Текст / Markdown"
+    "Форматиран текст / Markdown"
   ],
   [
     "Website / App",
-    "Вебсајт / Апликација"
+    "Веб-локација / апликација"
   ],
   [
     "Computer",
@@ -2917,15 +2917,15 @@
   ],
   [
     "Credit Card",
-    "Кредитна Картичка"
+    "Кредитна картичка"
   ],
   [
     "Bank Account",
-    "Банкарска Сметка"
+    "Банкарска сметка"
   ],
   [
     "Account Owner",
-    "Сопественик на Сметка"
+    "Сопственик на сметката"
   ],
   [
     "IBAN",
@@ -2937,31 +2937,31 @@
   ],
   [
     "Card PIN",
-    "ПИН на Картичка"
+    "ПИН на картичка"
   ],
   [
     "WIFI Password",
-    "Лозинка за WIFI"
+    "Лозинка за Wi-Fi"
   ],
   [
     "Passport",
-    "Лозинка"
+    "Пасош"
   ],
   [
     "Passport Number",
-    "Број на Пасош"
+    "Број на пасош"
   ],
   [
     "Birthdate",
-    "Датум на Раѓање"
+    "Датум на раѓање"
   ],
   [
     "Birthplace",
-    "Место на Раѓање"
+    "Место на раѓање"
   ],
   [
     "Issued On",
-    "Издадено На"
+    "Издадено на"
   ],
   [
     "Note",
@@ -2981,162 +2981,162 @@
   ],
   [
     "Email Verification (Request ID: {0})",
-    ""
+    "Потврда на адресата за е-пошта (број на барањето: {0})"
   ],
   [
     "Verify your email",
-    ""
+    "Потврдете ја адресата за е-пошта"
   ],
   [
     "Enter this code in Padloc to verify your email address.",
-    ""
+    "Внесете го овој код во Padloc за да ја потврдите адресата за е-пошта."
   ],
   [
     "Request ID",
-    ""
+    "Број на барањето"
   ],
   [
     "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
-    ""
+    "Ако не го побаравте овој код, можете да ја игнорирате оваа порака. Никогаш не го споделувајте кодот со други лица."
   ],
   [
     "You’ll need the confirmation code sent separately by the Space owner.",
-    ""
+    "Ќе ви треба кодот за потврда што сопственикот на Space ќе ви го испрати одделно."
   ],
   [
     "{0} invited you to join the {1} Space \"{2}\"",
-    ""
+    "{0} ве поканува да се приклучите на Space „{2}“ во {1}"
   ],
   [
     "You’re invited to a Space",
-    ""
+    "Покана за приклучување на Space"
   ],
   [
     "{0} invited you to join {1} on Padloc.",
-    ""
+    "{0} ве поканува да се приклучите на Space {1} во Padloc."
   ],
   [
     "View Invite",
-    ""
+    "Види ја поканата"
   ],
   [
     "Confirm your membership in the {0} Space \"{1}\"",
-    ""
+    "Потврдете го членството во Space „{1}“ во {0}"
   ],
   [
     "Confirm your membership",
-    ""
+    "Потврдете го членството"
   ],
   [
     "{0} asked you to confirm your membership in the Padloc Space {1}.",
-    ""
+    "{0} побара да го потврдите членството во Space {1} во Padloc."
   ],
   [
     "Confirm Membership",
-    ""
+    "Потврди членство"
   ],
   [
     "{0} has accepted your invite!",
-    ""
+    "{0} ја прифати вашата покана!"
   ],
   [
     "Invite accepted",
-    ""
+    "Поканата е прифатена"
   ],
   [
     "{0} accepted your invite to join {1}.",
-    ""
+    "{0} ја прифати вашата покана за приклучување на Space {1}."
   ],
   [
     "Check their details in Padloc and confirm their membership to give them access to the Space.",
-    ""
+    "Проверете ги податоците за ова лице во Padloc и потврдете го членството за да му овозможите пристап до Space."
   ],
   [
     "Review Membership",
-    ""
+    "Провери го членството"
   ],
   [
     "You have successfully joined {0} on {1}!",
-    ""
+    "Успешно се приклучивте на Space „{0}“ во {1}!"
   ],
   [
     "You’ve joined {0}",
-    ""
+    "Се приклучивте на „{0}“"
   ],
   [
     "Open Padloc to see the vaults shared with you.",
-    ""
+    "Отворете го Padloc за да ги видите сефовите споделени со вас."
   ],
   [
     "Open Padloc",
-    ""
+    "Отвори Padloc"
   ],
   [
     "IP-based locations are approximate and may be inaccurate.",
-    ""
+    "Локацијата одредена според IP-адресата е приближна и може да биде неточна."
   ],
   [
     "If this was you, no action is needed.",
-    ""
+    "Ако тоа бевте вие, не треба да правите ништо."
   ],
   [
     "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
-    ""
+    "Во Padloc отворете Поставувања → Безбедност. Завршете ги сесиите што не ги препознавате и отстранете ги непознатите уреди од списокот со доверливи уреди."
   ],
   [
     "Manage Logins",
-    ""
+    "Управувај со најавите"
   ],
   [
     "Failed Login Attempt from {0}",
-    ""
+    "Неуспешен обид за најава – {0}"
   ],
   [
     "Failed login attempts",
-    ""
+    "Неуспешни обиди за најава"
   ],
   [
     "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
-    ""
+    "Некој неколкупати се обиде да се најави на вашата сметка на Padloc ({0}). Сите обиди беа неуспешни."
   ],
   [
     "If this device was trusted, Padloc automatically removed it from your trusted devices.",
-    ""
+    "Ако уредот беше доверлив, Padloc автоматски го отстрани од списокот со доверливи уреди."
   ],
   [
     "Don’t recognize these attempts?",
-    ""
+    "Не ги препознавате овие обиди?"
   ],
   [
     "New Login from {0}",
-    ""
+    "Нова најава – {0}"
   ],
   [
     "New login to your account",
-    ""
+    "Нова најава на вашата сметка"
   ],
   [
     "Someone signed in to your Padloc account from {0}.",
-    ""
+    "Некој се најави на вашата сметка на Padloc ({0})."
   ],
   [
     "Don’t recognize this login?",
-    ""
+    "Не ја препознавате оваа најава?"
   ],
   [
     "Then change your master password.",
-    ""
+    "Потоа сменете ја главната лозинка."
   ],
   [
     "{0} in {1}",
-    ""
+    "{0} во {1}"
   ],
   [
     "{0} in unknown location",
-    ""
+    "{0} на непозната локација"
   ],
   [
     "unknown location",
-    ""
+    "непозната локација"
   ]
 ]

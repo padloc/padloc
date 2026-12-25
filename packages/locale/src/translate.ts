@@ -1,4 +1,4 @@
-const loadLanguagePromises = new Map<string, Promise<void>>();
+const loadLanguagePromises = new Map<string, Promise<string>>();
 const languages = new Map<string, Map<string, string>>();
 let defaultLanguage = "en";
 
@@ -10,35 +10,36 @@ export function getDefaultLanguage() {
     return defaultLanguage;
 }
 
-export async function loadLanguage(lang: string, setDefault = true): Promise<void> {
-    lang = lang.toLowerCase();
+/** Map regional tags to Padloc's legacy Traditional Chinese catalog. */
+export function catalogLocale(locale: string) {
+    const tag = locale.toLowerCase().replace(/_/g, "-");
+    return /^zh-(hant|tw|hk|mo)(-|$)/.test(tag) ? "tw" : tag;
+}
 
-    if (loadLanguagePromises.has(lang)) {
-        return loadLanguagePromises.get(lang);
-    }
+// Cache the resolved catalog, not the caller's choice of default language.
+function loadCatalog(lang: string): Promise<string> {
+    const cached = loadLanguagePromises.get(lang);
+    if (cached) return cached;
 
     const promise = (async () => {
+        if (lang === "en") return lang;
         try {
             const { default: items } = await import(`../res/translations/${lang}.json`);
-
             languages.set(lang, new Map<string, string>(items));
-
-            if (setDefault) {
-                defaultLanguage = lang;
-            }
+            return lang;
         } catch (e) {
             const dashIndex = lang.lastIndexOf("-");
-            if (dashIndex !== -1) {
-                return loadLanguage(lang.substring(0, dashIndex));
-            } else {
-                throw e;
-            }
+            if (dashIndex === -1) throw e;
+            return loadCatalog(lang.substring(0, dashIndex));
         }
     })();
-
     loadLanguagePromises.set(lang, promise);
-
     return promise;
+}
+
+export async function loadLanguage(lang: string, setDefault = true): Promise<void> {
+    const resolved = await loadCatalog(catalogLocale(lang));
+    if (setDefault) defaultLanguage = resolved;
 }
 
 /**
