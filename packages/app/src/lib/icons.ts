@@ -209,8 +209,8 @@ export const icons: Record<string, TemplateResult> = {
     <circle cx="12" cy="12" r="1" />
     <circle cx="19" cy="12" r="1" />`,
     note: svg`<path d="M5 3h14a2 2 0 0 1 2 2v10l-6 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 21v-6h6M7 8h10M7 12h6" />`,
-    org: svg`<rect x="5" y="3" width="14" height="18" rx="1.5" />
-    <path d="M9 21v-5h6v5M9 7h1M14 7h1M9 11h1M14 11h1" />`,
+    org: svg`<circle cx="12" cy="12" r="8.625" style="stroke-width: calc(var(--icon-stroke-width, 1.75px) * 2.00000000)" />
+    <circle cx="12" cy="12" r="3.52" fill="#fa702a" stroke="none" />`,
     owner: svg`<path d="m3 6 4 4 5-7 5 7 4-4-2 14H5L3 6ZM5 16h14" />`,
     passport: svg`<rect x="4" y="2" width="16" height="20" rx="1.5" />
     <circle cx="12" cy="10" r="5" />
@@ -230,6 +230,7 @@ export const icons: Record<string, TemplateResult> = {
     refresh: svg`<path d="M20 9a8.3 8.3 0 0 0-14-4L3 8m0-5v5h5M4 15a8.3 8.3 0 0 0 14 4l3-3m0 5v-5h-5" />`,
     remove: svg`<circle cx="12" cy="12" r="9" />
     <path d="M7 12h10" />`,
+    restore: svg`<path d="M9 4 3 10l6 6M3 10h11a6.5 6.5 0 0 1 6.5 6.5V20" />`,
     reused: svg`<path
         d="m8 6 2.7-4a1.5 1.5 0 0 1 2.6 0L16 7m-4-1 4 1 1-4M19 11l2 4a1.5 1.5 0 0 1-1.3 2.2H14m3-3-3 3 3 3M9 17H4.3A1.5 1.5 0 0 1 3 14.8L6 10m1 4-1-4-4 1"
     />`,

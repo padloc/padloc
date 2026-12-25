@@ -95,7 +95,7 @@ export class OrgDialog extends Dialog<Org, void> {
         this.open = false;
         const confirmed = await confirm(
             $l(
-                "Are you sure you want to delete this organization? " +
+                "Are you sure you want to delete this Space? " +
                     "All associated vaults and the data within them will be lost! " +
                     "This action can not be undone."
             ),
@@ -103,7 +103,7 @@ export class OrgDialog extends Dialog<Org, void> {
             $l("Cancel"),
             {
                 type: "destructive",
-                title: $l("Delete Org"),
+                title: $l("Delete Space"),
                 confirmLabel: $l("Delete"),
             }
         );
@@ -141,7 +141,7 @@ export class OrgDialog extends Dialog<Org, void> {
         return html`
             <div>
                 <div class="spacer"></div>
-                <div class="big margined text-centering">${$l("Org")}</div>
+                <div class="big margined text-centering">${$l("Space")}</div>
                 <table class="small double-margined">
                     <tbody>
                         <tr>

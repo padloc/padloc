@@ -7,6 +7,7 @@ import { alert } from "../lib/dialog";
 import { checkSecurityReportDisabled } from "../lib/provisioning";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
+import { inviteActions } from "./invite-actions";
 import "./logo";
 import "./button";
 import "./drawer";
@@ -35,7 +36,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
         [page, id, subPage]: [string, string, string],
         { vault, tag, favorites, recent, attachments, passkeys, host }: { [prop: string]: string }
     ) {
-        this._expanded.clear();
+        this._expanded = new Set<string>();
         switch (page) {
             case "items":
                 if (vault) {
@@ -215,11 +216,11 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     transition: right var(--rail-transition);
                 }
 
-                .menu-item.create-org {
+                .menu-item.expanded-only {
                     transition: opacity 0.2s ease, visibility 0s;
                 }
 
-                :host(:not([expanded], .hovering)) .create-org {
+                :host(:not([expanded], .hovering)) .expanded-only {
                     opacity: 0;
                     visibility: hidden;
                     pointer-events: none;
@@ -254,6 +255,11 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 display: block;
                 padding-left: calc(2 * var(--spacing));
                 padding-right: 0.3em;
+            }
+
+            .vault-note {
+                padding: var(--spacing) calc(2 * var(--spacing));
+                padding-inline-start: calc(5 * var(--spacing));
             }
 
             pl-logo {
@@ -307,6 +313,17 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 width: var(--button-height);
             }
 
+            .invite-button {
+                margin-left: auto;
+                width: auto;
+            }
+
+            .invite-options {
+                max-width: min(60vw, 18em);
+                max-height: 50vh;
+                overflow: auto;
+            }
+
             .menu-footer-button-icon {
                 font-size: var(--menu-footer-button-icon-size);
                 color: var(--menu-footer-button-color, var(--button-color));
@@ -318,6 +335,42 @@ export class Menu extends Routing(StateMixin(LitElement)) {
             }
         `,
     ];
+
+    private _renderInvites() {
+        const invites = inviteActions();
+        if (!invites.length) return null;
+        const [first] = invites;
+        return html`
+            <pl-button
+                class="menu-footer-button invite-button"
+                title=${$l("Invites")}
+                .label=${`${$l("Invites")} (${invites.length})`}
+                ?toggled=${invites.some(({ path }) => path === this.router.path)}
+                @click=${() => {
+                    if (invites.length === 1) this._goTo(first.path);
+                }}
+            >
+                <pl-icon icon="mail"></pl-icon>
+                <span class="small bold left-half-margined">${invites.length}</span>
+            </pl-button>
+            ${invites.length > 1
+                ? html` <pl-popover hide-on-click .preferAlignment=${["top-left", "top"]}>
+                      <div class="small invite-options">
+                          ${invites.map(
+                              ({ path, label }) => html`<pl-button
+                                  class="transparent"
+                                  ?toggled=${this.router.path === path}
+                                  @click=${() => this._goTo(path)}
+                              >
+                                  <pl-icon icon="mail" class="right-margined"></pl-icon>
+                                  ${label}
+                              </pl-button>`
+                          )}
+                      </div>
+                  </pl-popover>`
+                : null}
+        `;
+    }
 
     render() {
         const mainVault = app.mainVault;
@@ -426,13 +479,14 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     ${app.orgs.map((org) => {
                         const vaults = app.vaults.filter((v) => v.org && v.org.id === org.id);
                         const isAdmin = org.isAdmin(account!);
+                        const expanded = this._expanded.has(`org_${org.id}_vaults`);
 
                         return html`
                             <div>
                                 <div
                                     class="menu-item"
                                     @click=${() => this._toggleExpanded(`org_${org.id}_vaults`)}
-                                    aria-expanded=${this._expanded.has(`org_${org.id}_vaults`)}
+                                    aria-expanded=${expanded}
                                 >
                                     <pl-icon icon="org"></pl-icon>
                                     <div class="stretch ellipsis">${org.name}</div>
@@ -446,7 +500,12 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                                     <pl-icon icon="chevron-down" class="small subtle dropdown-icon"></pl-icon>
                                 </div>
 
-                                <pl-drawer .collapsed=${!this._expanded.has(`org_${org.id}_vaults`)}>
+                                <pl-drawer .collapsed=${!expanded}>
+                                    ${!vaults.length
+                                        ? html`<div class="vault-note small subtle" aria-hidden=${!expanded}>
+                                              ${$l("No vaults shared with you yet.")}
+                                          </div>`
+                                        : null}
                                     <pl-list class="sub-list">
                                         ${vaults.map((vault) => {
                                             return html`
@@ -494,14 +553,14 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                         `;
                     })}
                     <div
-                        class="menu-item subtle create-org"
+                        class="menu-item subtle ${app.orgs.length ? "expanded-only" : ""}"
                         ?hidden=${app.getAccountFeatures().createOrg.hidden}
                         @click=${() =>
                             this.dispatchEvent(new CustomEvent("create-org", { bubbles: true, composed: true }))}
                     >
-                        <pl-icon icon="add"></pl-icon>
+                        <pl-icon icon=${app.orgs.length ? "add" : "org"}></pl-icon>
 
-                        <div class="stretch">${$l("New Organization")}</div>
+                        <div class="stretch">${app.orgs.length ? $l("New Space") : $l("Create Shared Space")}</div>
                     </div>
 
                     <div>
@@ -572,26 +631,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
                         <div class="small subtle">${count.passkeys}</div>
                     </div>
-
-                    ${app.authInfo?.invites.length
-                        ? html`
-                              ${app.authInfo.invites.map(
-                                  (invite) => html`
-                                      <div
-                                          class="menu-item"
-                                          @click=${() => this._goTo(`invite/${invite.orgId}/${invite.id}`)}
-                                          aria-selected=${this.selected === `invite/${invite.orgId}/${invite.id}`}
-                                      >
-                                          <pl-icon icon="mail"></pl-icon>
-
-                                          <div class="stretch">${invite.orgName}</div>
-
-                                          <pl-icon icon="chevron-right" class="small subtle dropdown-icon"></pl-icon>
-                                      </div>
-                                  `
-                              )}
-                          `
-                        : ""}
 
                     <div
                         class="menu-item"
@@ -687,6 +726,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                         ? until(formatDateFromNow(app.state.stats.lastSync), "")
                         : $l("Never")}
                 </pl-popover>
+                ${this._renderInvites()}
             </div>
         `;
     }

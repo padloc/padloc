@@ -1,4 +1,4 @@
-import { Org } from "../src/org";
+import { Org, OrgMember } from "../src/org";
 import { Account } from "../src/account";
 import { assertResolve } from "../src/spec/spec";
 import { assert } from "chai";
@@ -9,6 +9,17 @@ suite("Org", () => {
     const account = new Account();
     let org = new Org();
     org.name = "My Organization";
+
+    test("Resolve a history editor by account ID without matching missing or unknown IDs", () => {
+        const space = new Org();
+        const editor = new OrgMember({ accountId: "editor", email: "editor@example.test" });
+        space.members = [new OrgMember({ email: "pending@example.test" }), editor];
+
+        assert.strictEqual(space.getMember({ accountId: "editor" }), editor);
+        assert.isUndefined(space.getMember({ accountId: "former-member" }));
+        assert.isUndefined(space.getMember({ accountId: "" }));
+        assert.isUndefined(space.getMember({ email: "other@example.test", accountId: "editor" }));
+    });
 
     test("Create Org", async () => {
         await account.initialize(password);

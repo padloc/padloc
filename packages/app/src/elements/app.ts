@@ -21,7 +21,9 @@ import "./start";
 import "./org-view";
 import "./settings";
 import "./generator-view";
-import "./invite-recipient";
+import { inviteActions, inviteCountStyles } from "./invite-actions";
+import "./invite-recipient-dialog";
+import type { InviteRecipientDialog } from "./invite-recipient-dialog";
 import "./report";
 import "./support";
 import "./menu";
@@ -54,6 +56,12 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
     @dialog("pl-create-item-dialog")
     private _createItemDialog: CreateItemDialog;
+
+    @dialog("pl-invite-recipient-dialog")
+    private _inviteDialog: InviteRecipientDialog;
+
+    // Track the invite route separately so _page keeps the underlying view visible.
+    private _invitePath?: string;
 
     private _pages = [
         "start",
@@ -105,6 +113,12 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         { next, ...params }: { [prop: string]: string | undefined },
         path: string
     ) {
+        if (this._invitePath && this._invitePath !== path) {
+            // Clear the path before dismissing so _showInvite knows navigation already happened.
+            this._invitePath = undefined;
+            this._inviteDialog.dismiss();
+        }
+
         if (page === "oauth") {
             const url = new URL(window.location.toString());
             const params = url.searchParams;
@@ -147,13 +161,45 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             return;
         }
 
-        this._page = page;
+        if (page === "invite") {
+            if (this._invitePath === path) return;
+            const [, orgId, inviteId] = path.split("/");
+            if (!orgId || !inviteId) return this.redirect("items");
+
+            // For a direct link, replace the current history entry with All Vaults,
+            // then push the invite so Back closes it and Forward reopens it.
+            if (["start", "login", "signup", "recover", "unlock"].includes(this._page)) {
+                this._page = "items";
+                this.go("items", {}, true);
+                this.go(path, {});
+            }
+            this._menuOpen = false;
+            this._invitePath = path;
+            this._showInvite(path, orgId, inviteId);
+        } else {
+            this._page = page;
+        }
         const unlocked = !["start", "login", "signup", "recover", "unlock"].includes(page);
         setTimeout(() => this._wrapper.classList.toggle("active", unlocked), unlocked ? 600 : 0);
     }
 
+    private async _showInvite(path: string, orgId: string, inviteId: string) {
+        const result = await this._inviteDialog.show(app.getInvite(orgId, inviteId));
+        // Only a dialog that still owns the current route should navigate on close.
+        if (router.path !== path || this._invitePath !== path || app.state.locked) return;
+
+        if (result === "owner") {
+            this.redirect(`orgs/${orgId}/invites/${inviteId}`);
+        } else if (router.canGoBack) {
+            router.back();
+        } else {
+            this.go("items", {}, true);
+        }
+    }
+
     static styles = [
         shared,
+        inviteCountStyles,
         css`
             @keyframes fadeIn {
                 from {
@@ -404,7 +450,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 .org-options {
                     display: block;
                     max-height: 50vh;
-                    max-width: 60vw;
+                    max-width: min(80vw, 22em);
                     overflow: auto;
                 }
             }
@@ -452,10 +498,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     private _phoneNav() {
         const account = app.account;
         if (!account || app.state.locked) return html``;
-        const orgs = app.orgs.filter((org) => org.isAdmin(account));
-        const invites = app.authInfo?.invites || [];
-        const showCreate = !app.orgs.length && !app.getAccountFeatures().createOrg.hidden;
-        const showPicker = orgs.length !== 1 && (orgs.length > 1 || invites.length > 0 || showCreate);
+        const managedOrgs = app.orgs.filter((org) => org.isAdmin(account));
+        const invites = inviteActions();
+        const { status, features } = app.getAccountProvisioning();
+        const { createOrg } = features;
+        const showCreate =
+            !managedOrgs.length && status === ProvisioningStatus.Active && !createOrg.hidden && !createOrg.disabled;
+        const showPicker = managedOrgs.length > 1 || invites.length > 0 || showCreate;
         const reportCount = app.count.report;
         const current = (...pages: string[]) => (pages.includes(this._page) ? "page" : "false");
         const navigate = (path: string) => {
@@ -475,21 +524,26 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     <pl-icon icon="vaults"></pl-icon>
                 </button>
                 <button
-                    aria-label=${$l("Orgs")}
-                    ?disabled=${!orgs.length && !showPicker}
-                    aria-current=${current("orgs", "invite")}
+                    aria-label=${invites.length
+                        ? `${$l("Spaces")}, ${$l("Invites")} (${invites.length})`
+                        : $l("Spaces")}
+                    ?disabled=${!managedOrgs.length && !showPicker}
+                    aria-current=${current("orgs")}
                     aria-haspopup=${showPicker ? "menu" : "false"}
                     @click=${() => {
                         this._menuOpen = false;
-                        if (orgs.length === 1) navigate(`orgs/${orgs[0].id}/members`);
+                        if (!showPicker && managedOrgs.length === 1) navigate(`orgs/${managedOrgs[0].id}/members`);
                     }}
                 >
                     <pl-icon icon="org"></pl-icon>
+                    ${invites.length
+                        ? html`<span class="invite-count tiny bold left-half-margined">${invites.length}</span>`
+                        : null}
                 </button>
                 ${showPicker
                     ? html`<pl-popover hide-on-click .preferAlignment=${["top", "top-left"]}>
                           <pl-list class="small org-options">
-                              ${orgs.map(
+                              ${managedOrgs.map(
                                   (org) => html` <div
                                       class="popover-padded list-item center-aligning spacing horizontal layout hover click"
                                       @click=${() => navigate(`orgs/${org.id}/members`)}
@@ -498,11 +552,11 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                                   </div>`
                               )}
                               ${invites.map(
-                                  (invite) => html` <div
+                                  ({ path, label }) => html` <div
                                       class="popover-padded list-item center-aligning spacing horizontal layout hover click"
-                                      @click=${() => navigate(`invite/${invite.orgId}/${invite.id}`)}
+                                      @click=${() => navigate(path)}
                                   >
-                                      <pl-icon icon="mail"></pl-icon><span class="ellipsis">${invite.orgName}</span>
+                                      <pl-icon icon="mail"></pl-icon>${label}
                                   </div>`
                               )}
                               ${showCreate
@@ -511,7 +565,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                                             class="popover-padded list-item center-aligning spacing horizontal layout hover click"
                                             @click=${this._createOrg}
                                         >
-                                            <pl-icon icon="add"></pl-icon><span>${$l("New Organization")}</span>
+                                            <pl-icon icon="org"></pl-icon><span>${$l("Create Shared Space")}</span>
                                         </div>
                                     `
                                   : null}
@@ -589,8 +643,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                         <pl-org-view ?hidden=${this._page !== "orgs"}></pl-org-view>
 
                         <pl-items ?hidden=${this._page !== "items"}></pl-items>
-
-                        <pl-invite-recipient ?hidden=${this._page !== "invite"}></pl-invite-recipient>
 
                         <pl-generator-view ?hidden=${this._page !== "generator"}></pl-generator-view>
 
@@ -697,6 +749,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     }
 
     _androidBack() {
+        if (this._invitePath) return;
         if (!this.app.state.locked && router.canGoBack) {
             router.back();
         } else {
@@ -710,7 +763,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     }
 
     async _createOrg() {
-        const feature = app.getAccountFeatures().createOrg;
+        const provisioning = app.getAccountProvisioning();
+        const feature = provisioning.features.createOrg;
+        if (feature.hidden) return;
+        if (provisioning.status !== ProvisioningStatus.Active) {
+            displayProvisioning(provisioning);
+            return;
+        }
         if (feature.disabled) {
             alertDisabledFeature(feature);
             return;

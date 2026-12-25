@@ -228,6 +228,7 @@ export class Auth extends Serializable implements Storable {
         orgId: string;
         orgName: string;
         expires: string;
+        accepted?: boolean;
     }[] = [];
 
     @AsSerializable(PBES2Container)

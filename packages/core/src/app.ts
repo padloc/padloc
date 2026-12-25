@@ -391,6 +391,23 @@ export class App {
         return this.state.authInfo;
     }
 
+    /** Invitations that still require a response from this account. */
+    get pendingInvites() {
+        const now = Date.now();
+        return (
+            this.authInfo?.invites.filter(({ accepted, expires }) => accepted === false && Date.parse(expires) > now) ??
+            []
+        );
+    }
+
+    /** Accepted invitations that this account can confirm as the Space owner. */
+    getInvitesToConfirm(org: Org) {
+        if (!this.account || !org.isOwner(this.account) || org.isSuspended(this.account)) return [];
+        const { status, features } = this.getOrgProvisioning(org);
+        if (status !== ProvisioningStatus.Active || features.addMember.disabled) return [];
+        return org.invites.filter((invite) => invite.accepted && !invite.expired);
+    }
+
     /** Current session */
     get session() {
         return this.state.session;
@@ -1039,6 +1056,14 @@ export class App {
     async fetchAuthInfo() {
         const authInfo = await this.api.getAuthInfo();
 
+        // Older servers and existing invites may omit the acceptance status.
+        for (const summary of authInfo.invites) {
+            if (summary.accepted === undefined) {
+                const invite = await this.getInvite(summary.orgId, summary.id);
+                summary.accepted = invite?.accepted;
+            }
+        }
+
         // Update and save state
         this.setState({ authInfo });
         await this.save();
@@ -1607,7 +1632,7 @@ export class App {
                     throw new Err(
                         ErrorCode.OUTDATED_REVISION,
                         $l(
-                            `Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!`
+                            `Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!`
                         )
                     );
                 }
@@ -1629,7 +1654,7 @@ export class App {
                 if (provisioning?.status === ProvisioningStatus.Frozen) {
                     throw new Err(
                         ErrorCode.PROVISIONING_NOT_ALLOWED,
-                        $l("Syncing local changes failed because the organization this vault belongs to is frozen.")
+                        $l("Syncing local changes failed because the Space this vault belongs to is frozen.")
                     );
                 }
 
@@ -1788,6 +1813,9 @@ export class App {
     async updateItem(
         item: VaultItem,
         upd: {
+            /** The new-item editor is filling in the initial template. */
+            initialSave?: boolean;
+            restoredFrom?: Date;
             name?: string;
             fields?: Field[];
             tags?: Tag[];
@@ -1802,7 +1830,7 @@ export class App {
         sync = true
     ) {
         const { vault } = this.getItem(item.id)!;
-        const { removePasskeys, passkeyOrder, ...changes } = upd;
+        const { initialSave, restoredFrom, removePasskeys, passkeyOrder, ...changes } = upd;
         const newItem = new VaultItem({
             ...item,
             ...changes,
@@ -1814,11 +1842,14 @@ export class App {
         });
 
         if (
-            item.name !== newItem.name ||
-            JSON.stringify(item.tags) !== JSON.stringify(newItem.tags) ||
-            JSON.stringify(item.fields) !== JSON.stringify(newItem.fields)
+            (!initialSave || item.history.length > 0) &&
+            (restoredFrom ||
+                item.name !== newItem.name ||
+                JSON.stringify(item.tags) !== JSON.stringify(newItem.tags) ||
+                JSON.stringify(item.fields) !== JSON.stringify(newItem.fields))
         ) {
             newItem.history = [new ItemHistoryEntry(item), ...item.history].slice(0, ITEM_HISTORY_ENTRIES_LIMIT);
+            newItem.restoredFrom = restoredFrom;
         }
 
         vault.items.update(newItem);
@@ -2185,7 +2216,7 @@ export class App {
         }
     ): Promise<OrgMember> {
         if (!this.account || this.account.locked) {
-            throw "App needs to be logged in and unlocked to update an organization member!";
+            throw "App needs to be logged in and unlocked to update a Space member!";
         }
         await this.updateOrg(org.id, async (org) => {
             const member = org.getMember({ email, accountId })!;
@@ -2224,7 +2255,7 @@ export class App {
      */
     async removeMember(org: Org, member: OrgMember) {
         if (!this.account || this.account.locked) {
-            throw "App needs to be logged in and unlocked to remove a organization member!";
+            throw "App needs to be logged in and unlocked to remove a Space member!";
         }
         await this.updateOrg(org.id, async (org) => {
             await org.unlock(this.account as UnlockedAccount);
@@ -2237,7 +2268,7 @@ export class App {
      */
     async transferOwnership(org: Org, member: OrgMember) {
         if (!this.account || this.account.locked) {
-            throw "App needs to be logged in and unlocked to transfer an organizations ownership!";
+            throw "App needs to be logged in and unlocked to transfer ownership of a Space!";
         }
         await this.updateOrg(org.id, async (org) => {
             await org.unlock(this.account as UnlockedAccount);
@@ -2292,6 +2323,11 @@ export class App {
         const success = await invite.accept(this.account!, secret);
         if (success) {
             await this.api.acceptInvite(invite);
+            const summary = this.authInfo?.invites.find(({ id, orgId }) => id === invite.id && orgId === invite.org.id);
+            if (summary) {
+                summary.accepted = true;
+                this.publish();
+            }
         }
         return success;
     }

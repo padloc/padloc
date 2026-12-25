@@ -116,13 +116,13 @@ export class Recover extends StartForm {
                                 </li>
                                 <li>
                                     ${$l(
-                                        "All your organization memberships will be suspended temporarily until " +
-                                            "confirmed by the organization owner."
+                                        "All your Space memberships will be suspended temporarily until " +
+                                            "confirmed by the Space owner."
                                     )}
                                 </li>
                                 <li>
                                     ${$l(
-                                        "All members of organizations you own will be suspended temporarily until " +
+                                        "All members of Spaces you own will be suspended temporarily until " +
                                             "confirmed by you."
                                     )}
                                 </li>

@@ -1,13 +1,13 @@
 import { stringToBase64 } from "@padloc/core/src/encoding";
 import { until } from "lit/directives/until.js";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { formatDateFromNow } from "../lib/util";
 import { shared } from "../styles";
 import { app } from "../globals";
 import { alert, confirm } from "../lib/dialog";
 import { Routing } from "../mixins/routing";
 import { StateMixin } from "../mixins/state";
 import { Button } from "./button";
+import { renderInviteMessage, renderInviteStatus } from "./invite-templates";
 import "./icon";
 import "./scroller";
 import "./spinner";
@@ -51,18 +51,23 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
         this.orgId = orgId;
         this.inviteId = inviteId;
 
-        if (!this._org?.isOwner(this.app.account!)) {
+        const org = this._org;
+        if (!org?.isOwner(this.app.account!)) {
             this.redirect("");
             return;
         }
 
+        const invite = this._invite;
+        const account = app.account;
+        if (!invite || invite.accepted || !account || account.locked) {
+            this._secret = undefined;
+            return;
+        }
+
         this._secret = (async () => {
-            if (!this._invite || !this._org || !app.account || app.account.locked) {
-                return "";
-            }
-            await this._org.unlock(app.account as UnlockedAccount);
-            await this._invite.unlock((this._org as UnlockedOrg).invitesKey);
-            return this._invite.secret!;
+            await org.unlock(account as UnlockedAccount);
+            await invite.unlock((org as UnlockedOrg).invitesKey);
+            return invite.secret!;
         })();
     }
 
@@ -129,7 +134,7 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
         try {
             const member = await app.confirmInvite(this._invite!);
             this._confirmButton && this._confirmButton.success();
-            alert($l("{0} was successfully added to your organization!", member.name || member.email), {
+            alert($l("{0} was successfully added to your Space!", member.name || member.email), {
                 title: "Member Added",
                 type: "success",
             });
@@ -142,7 +147,8 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
     }
 
     render() {
-        if (!this._invite) {
+        const invite = this._invite;
+        if (!invite) {
             return html`
                 <div class="fullbleed centering double-padded text-centering vertical layout subtle">
                     <pl-icon icon="mail" class="enormous thin"></pl-icon>
@@ -152,21 +158,7 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
             `;
         }
 
-        const { email, expires, expired, accepted, purpose } = this._invite!;
-
-        const status = expired
-            ? { icon: "time", class: "warning", text: $l("This invite has expired") }
-            : accepted
-            ? { icon: "check", class: "highlight", text: $l("Accepted") }
-            : {
-                  icon: "time",
-                  class: "highlight",
-                  text: until(
-                      (async () => {
-                          return $l("expires {0}", await formatDateFromNow(expires));
-                      })()
-                  ),
-              };
+        const { email, expired, accepted, purpose } = invite;
 
         return html`
             <div class="fullbleed vertical layout">
@@ -179,32 +171,51 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
                         <pl-icon class="header-title" icon="mail"></pl-icon>
                         <div class="header-title ellipsis">${$l("Invite")}</div>
                     </div>
+                    ${renderInviteStatus(invite)}
                 </header>
 
                 <pl-scroller class="stretch">
-                    <div class="double-margined padded">
-                        <div class="margined text-centering">
-                            ${$l(
-                                purpose === "confirm_membership"
-                                    ? "A membership confirmation request was sent to:"
-                                    : "An invite was sent to:"
-                            )}
-                        </div>
+                    <div class="vertically-margined double-padded">
+                        ${accepted
+                            ? html`
+                                  <div class="double-margined text-centering break-words">
+                                      ${renderInviteMessage(
+                                          purpose === "confirm_membership"
+                                              ? $l("{0} confirmed their membership in")
+                                              : $l("{0} accepted your invite to join"),
+                                          invite.invitee.name,
+                                          email
+                                      )}
+                                      <div class="huge top-margined">
+                                          <pl-icon icon="org" class="inline"></pl-icon>
+                                          ${this._org!.name}
+                                      </div>
+                                  </div>
+                              `
+                            : html`
+                                  <div class="margined text-centering">
+                                      ${$l(
+                                          purpose === "confirm_membership"
+                                              ? "A membership confirmation request was sent to:"
+                                              : "An invite was sent to:"
+                                      )}
+                                  </div>
 
-                        <div class="bold large text-centering">${email}</div>
+                                  <div class="bold large text-centering">${email}</div>
 
-                        <div class="double-margined text-centering">
-                            ${$l(
-                                "They will also need the following confirmation code, which " +
-                                    "you should communicate to them separately:"
-                            )}
-                        </div>
+                                  <div class="double-margined text-centering">
+                                      ${$l(
+                                          "They will also need the following confirmation code, which " +
+                                              "you should communicate to them separately:"
+                                      )}
+                                  </div>
 
-                        <div class="giant centering margined padded layout mono">
-                            <div>${until(this._secret, html` <pl-spinner active></pl-spinner> `)}</div>
-                        </div>
+                                  <div class="giant centering margined padded layout mono">
+                                      <div>${until(this._secret, html` <pl-spinner active></pl-spinner> `)}</div>
+                                  </div>
+                              `}
 
-                        <div class="horziontal margined evenly stretching spacing horizontal layout">
+                        <div class="vertically-margined stretching spacing horizontal layout">
                             ${accepted
                                 ? html`
                                       <pl-button
@@ -231,11 +242,6 @@ export class InviteView extends Routing(StateMixin(LitElement)) {
 
                                 <div>${$l("Delete")}</div>
                             </pl-button>
-                        </div>
-
-                        <div class="small bold top-margined text-centering ${status.class}">
-                            <pl-icon icon=${status.icon} class="inline"></pl-icon>
-                            ${status.text}
                         </div>
                     </div>
                 </pl-scroller>

@@ -185,7 +185,7 @@ export class Orgs extends StateMixin(Routing(View)) {
             <div class="fullbleed vertical layout">
                 <header class="padded center-aligning spacing horizontal layout border-bottom">
                     <pl-icon icon="org"></pl-icon>
-                    <div class="ellipsis">${$l("Orgs")}</div>
+                    <div class="ellipsis">${$l("Spaces")}</div>
 
                     <div class="stretch"></div>
 

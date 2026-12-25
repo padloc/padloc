@@ -89,7 +89,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
         const org = this._org!;
         if (!org.groups.length)
             return html`<div class="double-padded subtle text-centering">
-                ${$l("This organization does not have any groups yet.")}
+                ${$l("This Space does not have any groups yet.")}
             </div>`;
         const names = new Map(org.vaults.map((v) => [v.id, v.name]));
         return membershipList(
@@ -130,7 +130,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
 
     private async _removeMember() {
         const confirmed = await confirm(
-            $l("Are you sure you want to remove this member from this organization?"),
+            $l("Are you sure you want to remove this member from this Space?"),
             $l("Remove"),
             $l("Cancel"),
             {
@@ -188,7 +188,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
     private async _makeOwner() {
         const member = this._member!;
         const confirmed = await confirm(
-            $l("Are you sure you want to transfer this organization's ownership to {0}?", member.name || member.email),
+            $l("Are you sure you want to transfer this Space's ownership to {0}?", member.name || member.email),
             $l("Make Owner"),
             $l("Cancel"),
             { title: $l("Transfer Ownership"), icon: "owner" }
@@ -200,7 +200,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                 await app.transferOwnership(this._org!, member);
                 this._saveButton.success();
                 this.requestUpdate();
-                alert($l("The organization ownership was transferred successfully!"), {
+                alert($l("Ownership of the Space was transferred successfully!"), {
                     title: $l("Ownership Transferred"),
                     type: "success",
                 });

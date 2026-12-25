@@ -3,6 +3,11 @@ import { suite, test } from "mocha";
 // Initialize the shared platform before App to avoid its storage import cycle.
 import "../src/platform";
 import { App } from "../src/app";
+import { AuthInfo } from "../src/api";
+import { Account } from "../src/account";
+import { Invite } from "../src/invite";
+import { Org, OrgMember, OrgRole } from "../src/org";
+import { OrgProvisioning, Provisioning, ProvisioningStatus } from "../src/provisioning";
 
 function deferred() {
     let resolve!: () => void;
@@ -33,6 +38,54 @@ class SyncApp extends App {
 }
 
 suite("Synchronization state", () => {
+    test("only owners can act on accepted, unexpired invitations in active Spaces", () => {
+        const app = new SyncApp();
+        const account = new Account();
+        account.email = "owner@example.test";
+        app.state.account = account;
+        const org = new Org();
+        const owner = new OrgMember({ email: account.email, role: OrgRole.Owner });
+        org.members = [owner];
+        const provisioning = new OrgProvisioning({ orgId: org.id });
+        app.state.authInfo = new AuthInfo({ provisioning: new Provisioning({ orgs: [provisioning] }) });
+        const expires = new Date(Date.now() + 60000);
+        const accepted = Object.assign(new Invite("ready@example.test"), { expires, invitee: {} });
+        org.invites = [
+            accepted,
+            Object.assign(new Invite("waiting@example.test"), { expires }),
+            Object.assign(new Invite("expired@example.test"), { expires: new Date(0), invitee: {} }),
+        ];
+
+        assert.deepEqual(app.getInvitesToConfirm(org), [accepted]);
+        owner.role = OrgRole.Admin;
+        assert.isEmpty(app.getInvitesToConfirm(org));
+        owner.role = OrgRole.Owner;
+        provisioning.status = ProvisioningStatus.Frozen;
+        assert.isEmpty(app.getInvitesToConfirm(org));
+        provisioning.status = ProvisioningStatus.Active;
+        org.invites = [];
+        assert.isEmpty(app.getInvitesToConfirm(org));
+    });
+
+    test("only unexpired invites awaiting a response appear in navigation", () => {
+        const app = new SyncApp();
+        const summary = { orgId: "org", orgName: "Example", expires: new Date(Date.now() + 60000).toISOString() };
+        const pending = { ...summary, id: "pending", accepted: false };
+        app.state.authInfo = new AuthInfo({
+            invites: [
+                { ...summary, id: "accepted", accepted: true },
+                { ...summary, id: "expired", accepted: false, expires: new Date(0).toISOString() },
+                { ...summary, id: "unknown" },
+                pending,
+            ],
+        });
+
+        assert.deepEqual(app.pendingInvites, [pending]);
+        pending.accepted = true;
+        assert.isEmpty(app.pendingInvites);
+        assert.lengthOf(app.authInfo!.invites, 4);
+    });
+
     test("lock waits for a failed synchronization to settle", async () => {
         const app = new SyncApp();
         const pending = deferred();

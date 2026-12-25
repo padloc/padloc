@@ -16,12 +16,16 @@
     "Coffres-forts & Eléments"
   ],
   [
-    "Orgs",
-    ""
+    "Spaces",
+    "Spaces"
   ],
   [
-    "New Organization",
-    "Nouvelle Organisation"
+    "Invites",
+    "Invitations"
+  ],
+  [
+    "Create Shared Space",
+    "Créer un Space partagé"
   ],
   [
     "Security Report",
@@ -252,24 +256,32 @@
     "URL"
   ],
   [
-    "Please enter an organization name!",
-    "Veuillez entrer un nom d'organisation !"
+    "Please enter a Space name!",
+    "Saisissez un nom pour le Space."
   ],
   [
     "Something went wrong. Please try again later!",
     "Quelque chose s'est mal passé. Veuillez réessayer plus tard !"
   ],
   [
-    "Create Organization",
-    "Créer une organisation"
+    "Create a Space",
+    "Créer un Space"
   ],
   [
-    "Organization Name",
-    "Nom de l'organisation"
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Partagez vos mots de passe et autres éléments en toute sécurité avec votre famille, vos amis ou votre équipe."
   ],
   [
-    "Enter organization name",
-    ""
+    "Space Name",
+    "Nom du Space"
+  ],
+  [
+    "Enter Space Name",
+    "Saisissez le nom du Space"
+  ],
+  [
+    "Create Space",
+    "Créer un Space"
   ],
   [
     "All Vaults",
@@ -400,7 +412,7 @@
     "Slash"
   ],
   [
-    "Space",
+    "Space Character",
     "Espace"
   ],
   [
@@ -452,8 +464,8 @@
     ""
   ],
   [
-    "Are you sure you want to remove this group from this organization?",
-    "Êtes-vous sûr de vouloir retirer ce groupe de cette organisation ?"
+    "Are you sure you want to remove this group from this Space?",
+    "Voulez-vous retirer ce groupe du Space ?"
   ],
   [
     "Remove",
@@ -480,8 +492,20 @@
     ""
   ],
   [
+    "Restored from {0}",
+    "Restauré à partir de la version du {0}"
+  ],
+  [
     "by {0}",
     "par {0}"
+  ],
+  [
+    "You",
+    ""
+  ],
+  [
+    "Unknown user",
+    ""
   ],
   [
     "Name",
@@ -492,20 +516,24 @@
     ""
   ],
   [
-    "Restore",
-    ""
-  ],
-  [
     "Tags",
     "Étiquettes"
   ],
   [
-    "None",
-    "Aucun"
+    "Restore",
+    ""
+  ],
+  [
+    "no tags",
+    "aucune étiquette"
   ],
   [
     "Fields",
     "Champs"
+  ],
+  [
+    "no value",
+    "aucune valeur"
   ],
   [
     "restore",
@@ -546,6 +574,10 @@
   [
     "Tags Column",
     "Colonne d'étiquettes"
+  ],
+  [
+    "None",
+    "Aucun"
   ],
   [
     "Column {0}",
@@ -596,52 +628,80 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Veuillez entrer un code de confirmation !"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Vous avez accepté l'invitation avec succès. Vous serez informé dès que l'accès vous sera accordé."
-  ],
-  [
-    "Invite Accepted",
-    "Invitation acceptée"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Code de confirmation incorrect. Veuillez réessayer !"
+    "Please enter a confirmation code!",
+    "Veuillez entrer un code de confirmation !"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Code de confirmation incorrect. Veuillez réessayer !"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
   ],
   [
-    "Are you sure you want to dismiss this invite?",
-    "Vous êtes sûr de vouloir rejeter cette invitation ?"
-  ],
-  [
-    "Dismiss",
-    "Rejeter"
-  ],
-  [
-    "Dismiss Invite",
-    "Rejeter l'invitation"
+    "Invite Accepted",
+    "Invitation acceptée"
   ],
   [
     "Invite",
     "Invitation"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Vous avez accepté l'invitation avec succès. Vous serez informé dès que l'accès vous sera accordé."
+  ],
+  [
     "Invite not found.",
     "Invitation non trouvée."
+  ],
+  [
+    "Dismiss",
+    "Rejeter"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} demande à confirmer votre adhésion à"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} vous invite à rejoindre"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Vous avez déjà accepté cette invitation !"
+  ],
+  [
+    "This invite has expired!",
+    "Cette invitation est expirée !"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Saisissez le code de confirmation fourni par le propriétaire du Space."
+  ],
+  [
+    "Confirmation Code",
+    "Code de confirmation"
+  ],
+  [
+    "Enter confirmation code",
+    ""
+  ],
+  [
+    "Accept Invite",
+    "Accepter l’invitation"
+  ],
+  [
+    "Not Now",
+    "Pas maintenant"
   ],
   [
     "This invite has expired",
@@ -654,34 +714,6 @@
   [
     "expires {0}",
     "expire {0}"
-  ],
-  [
-    "{0} requested to confirm your membership with",
-    "{0} demande à confirmer votre adhésion à"
-  ],
-  [
-    "{0} invited to join",
-    "{0} vous invite à rejoindre"
-  ],
-  [
-    "You have already accepted this invite!",
-    "Vous avez déjà accepté cette invitation !"
-  ],
-  [
-    "This invite has expired!",
-    "Cette invitation est expirée !"
-  ],
-  [
-    "Please enter the confirmation code provided to you by the organization owner!",
-    "Veuillez entrer le code de confirmation qui vous a été fourni par le propriétaire de l'organisation !"
-  ],
-  [
-    "Confirmation Code",
-    "Code de confirmation"
-  ],
-  [
-    "Enter confirmation code",
-    ""
   ],
   [
     "Are you sure you want to delete this invite?",
@@ -700,8 +732,8 @@
     ""
   ],
   [
-    "{0} was successfully added to your organization!",
-    "{0} a bien été ajouté à votre organisation !"
+    "{0} was successfully added to your Space!",
+    "{0} a rejoint votre Space !"
   ],
   [
     "Couldn’t Confirm Invite",
@@ -710,6 +742,14 @@
   [
     "No invite selected.",
     "Aucune invitation sélectionnée."
+  ],
+  [
+    "{0} confirmed their membership in",
+    ""
+  ],
+  [
+    "{0} accepted your invite to join",
+    ""
   ],
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
@@ -722,6 +762,18 @@
   [
     "No item selected.",
     "Aucun élément sélectionné."
+  ],
+  [
+    "Restored",
+    "Restauré"
+  ],
+  [
+    "Created",
+    ""
+  ],
+  [
+    "Edited",
+    ""
   ],
   [
     "Enter Item Name",
@@ -761,10 +813,6 @@
   ],
   [
     "Passkeys",
-    ""
-  ],
-  [
-    "Created",
     ""
   ],
   [
@@ -1164,8 +1212,8 @@
     ""
   ],
   [
-    "has invited you to join their organization",
-    "vous a invité à rejoindre son organisation"
+    "has invited you to join their Space",
+    "vous invite à rejoindre son Space"
   ],
   [
     "Enter email address",
@@ -1292,8 +1340,8 @@
     ""
   ],
   [
-    "This organization does not have any groups yet.",
-    "Cette organisation n'a pas encore de groupes."
+    "This Space does not have any groups yet.",
+    "Ce Space ne contient encore aucun groupe."
   ],
   [
     "Add to group",
@@ -1316,8 +1364,8 @@
     ""
   ],
   [
-    "Are you sure you want to remove this member from this organization?",
-    "Êtes-vous sûr de vouloir supprimer ce membre de cette organisation ?"
+    "Are you sure you want to remove this member from this Space?",
+    "Voulez-vous retirer ce membre du Space ?"
   ],
   [
     "Remove Member",
@@ -1340,8 +1388,8 @@
     ""
   ],
   [
-    "Are you sure you want to transfer this organization's ownership to {0}?",
-    "Etes-vous sûr de vouloir transférer la propriété de cette organisation à {0} ?"
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Voulez-vous transférer la propriété de ce Space à {0} ?"
   ],
   [
     "Make Owner",
@@ -1352,8 +1400,8 @@
     ""
   ],
   [
-    "The organization ownership was transferred successfully!",
-    "La propriété de l'organisation a été transférée avec succès !"
+    "Ownership of the Space was transferred successfully!",
+    "La propriété du Space a été transférée !"
   ],
   [
     "Ownership Transferred",
@@ -1432,8 +1480,16 @@
     "Mon coffre-fort"
   ],
   [
+    "No vaults shared with you yet.",
+    ""
+  ],
+  [
     "Manage",
     ""
+  ],
+  [
+    "New Space",
+    "Nouveau Space"
   ],
   [
     "Manage Tags",
@@ -1500,8 +1556,8 @@
     ""
   ],
   [
-    "This organization does not have any vaults yet.",
-    "Cette organisation n'a pas encore de coffre-fort."
+    "This Space does not have any vaults yet.",
+    "Ce Space ne contient encore aucun coffre-fort."
   ],
   [
     "Access to {0}",
@@ -1516,24 +1572,24 @@
     ""
   ],
   [
-    "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
-    "Êtes-vous sûr de vouloir supprimer cette organisation ? Tous les coffres-forts associés et les données qu'ils contiennent seront perdus ! Cette action ne peut pas être annulée."
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Voulez-vous supprimer ce Space ? Tous ses coffres-forts et leur contenu seront perdus. Cette action est irréversible."
   ],
   [
-    "Delete Organization",
-    "Supprimer l'organisation"
+    "Delete Space",
+    "Supprimer le Space"
   ],
   [
     "Type 'DELETE' to confirm",
     "Tapez 'DELETE' pour confirmer"
   ],
   [
-    "Organization deleted successfully.",
-    "Organisation supprimée avec succès."
+    "Space deleted successfully.",
+    "Space supprimé."
   ],
   [
-    "Rename Organization",
-    "Renommer l'organisation"
+    "Rename Space",
+    "Renommer le Space"
   ],
   [
     "Company Name",
@@ -1548,32 +1604,32 @@
     "Veuillez entrer un nom !"
   ],
   [
-    "Do you want to rotate this organization's cryptographic keys? All organization memberships will have to be reconfirmed but no data will be lost.",
-    "Voulez-vous faire une rotation des clés de chiffrement de cette organisation ? Toutes les adhésions à l'organisation devront être reconfirmées mais aucune donnée ne sera perdue."
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Voulez-vous renouveler les clés cryptographiques de ce Space ? Toutes les adhésions devront être reconfirmées. Aucune donnée ne sera perdue."
   ],
   [
     "Confirm",
     "Confirmer"
   ],
   [
-    "Rotate Organization Keys",
-    ""
+    "Rotate Space Keys",
+    "Renouveler les clés du Space"
   ],
   [
-    "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
-    "La rotation des clés de chiffrement de l'organisation a été effectuée avec succès et les demandes de confirmation d'adhésion pour tous les membres ont été envoyées."
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Les clés du Space ont été renouvelées et une demande de confirmation a été envoyée à chaque membre."
   ],
   [
-    "Organization Keys Rotated",
-    ""
+    "Space Keys Rotated",
+    "Clés du Space renouvelées"
   ],
   [
     "Key Rotation Failed",
     ""
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Voulez-vous activer la synchronisation des répertoires via SCIM pour cette organisation ? Vous recevrez une URL unique à fournir à votre Active Directory ou à votre serveur LDAP pour la synchronisation et le provisionnement des membres."
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Voulez-vous activer la synchronisation d’annuaire via SCIM pour ce Space ? Vous recevrez une URL unique à fournir à votre serveur Active Directory ou LDAP pour synchroniser et provisionner les membres."
   ],
   [
     "Enable Directory Sync",
@@ -1604,8 +1660,8 @@
     ""
   ],
   [
-    "Change Organization Name",
-    "Changer le nom de l'organisation"
+    "Change Space Name",
+    "Modifier le nom du Space"
   ],
   [
     "Directory Sync",
@@ -1636,8 +1692,8 @@
     ""
   ],
   [
-    "Invites",
-    "Invitations"
+    "Invites awaiting your confirmation",
+    ""
   ],
   [
     "Create Group",
@@ -1648,8 +1704,8 @@
     "Créer un coffre-fort"
   ],
   [
-    "This org is frozen",
-    "Cette organisation est gelée"
+    "This Space is frozen",
+    "Ce Space est gelé"
   ],
   [
     "Review Billing",
@@ -1660,12 +1716,12 @@
     ""
   ],
   [
-    "Organization",
-    ""
+    "Space",
+    "Space"
   ],
   [
-    "This organization does not have any invites yet.",
-    "Cette organisation n'a pas encore d'invitations."
+    "This Space does not have any invites yet.",
+    "Ce Space ne contient encore aucune invitation."
   ],
   [
     "Failed to scan QR code. Error: ",
@@ -1716,12 +1772,12 @@
     "Toute donnée stockée dans votre coffre-fort privé ne peut être récupérée et sera perdue de façon permanente."
   ],
   [
-    "All your organization memberships will be suspended temporarily until confirmed by the organization owner.",
-    "Toutes les adhésions à votre organisation seront temporairement suspendues jusqu'à ce qu'elles soient confirmées par le propriétaire de l'organisation."
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Vos adhésions aux Spaces seront suspendues jusqu’à confirmation par leurs propriétaires respectifs."
   ],
   [
-    "All members of organizations you own will be suspended temporarily until confirmed by you.",
-    "Tous les membres des organisations que vous possédez seront temporairement suspendus jusqu'à ce que vous les confirmiez."
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Tous les membres des Spaces dont vous êtes propriétaire seront suspendus jusqu’à votre confirmation."
   ],
   [
     "Please enter a master password!",
@@ -1824,8 +1880,8 @@
     ""
   ],
   [
-    "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    ""
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "ATTENTION : Votre adhésion aux Spaces dont vous n’êtes pas propriétaire sera suspendue. Vous perdrez l’accès à leurs coffres-forts partagés jusqu’à la levée de la suspension par chaque propriétaire."
   ],
   [
     "Change Email Address",
@@ -1864,8 +1920,8 @@
     "Êtes-vous sûr de vouloir supprimer ce compte ? Tous les coffres-forts associées et les données qu'ils contiennent seront perdues et tout abonnement actif sera immédiatement annulé. Cette action ne peut pas être annulée !"
   ],
   [
-    "The following organizations are owned by you and will be deleted along with your account:",
-    "Les organisations suivantes vous appartiennent et seront supprimées en même temps que votre compte :"
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Les Spaces suivants vous appartiennent et seront supprimés avec votre compte :"
   ],
   [
     "Account",
@@ -2784,14 +2840,6 @@
     ""
   ],
   [
-    "Delete Org",
-    ""
-  ],
-  [
-    "Org",
-    ""
-  ],
-  [
     "admin",
     ""
   ],
@@ -2812,12 +2860,12 @@
     "On vous a accordé l'accès à ce coffre-fort, mais avant que vous ne puissiez voir son contenu, une autre personne qui y a accès doit d'abord se connecter à son compte. Une fois que vous aurez un accès complet, cet avertissement disparaîtra automatiquement."
   ],
   [
-    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!",
-    "Les modifications locales de ce coffre-fort n'ont pas pu être synchronisées parce qu'il y a eu un problème de récupération des informations pour l'organisation lié à ce coffre-fort. Si ce problème persiste, veuillez contacter l'assistance clientèle !"
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Impossible de synchroniser les modifications locales, car les informations sur le Space de ce coffre-fort sont indisponibles. Si le problème persiste, contactez l’assistance."
   ],
   [
-    "Syncing local changes failed because the organization this vault belongs to is frozen.",
-    "La synchronisation des changements locaux a échoué car l'organisation à laquelle ce coffre-fort appartient est gelée."
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Impossible de synchroniser les modifications locales, car le Space de ce coffre-fort est gelé."
   ],
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",

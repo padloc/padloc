@@ -20,6 +20,7 @@ import "./vault-item";
 import "./vault-view";
 import { accessStyles, groupDetails } from "./org-access";
 import "./group-view";
+import { inviteCountStyles } from "./invite-actions";
 import "./invite-item";
 import "./invite-view";
 import "./org-settings";
@@ -135,6 +136,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
     static styles = [
         shared,
         orgTabStyles,
+        inviteCountStyles,
         accessStyles,
         css`
             .empty-state {
@@ -158,6 +160,8 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
         const frozen = status === ProvisioningStatus.Frozen;
         const section = this._section;
         const invites = section === "invites";
+        const toConfirm = this.app.getInvitesToConfirm(org).length;
+        const inviteLabel = toConfirm ? `${$l("Invites awaiting your confirmation")} (${toConfirm})` : $l("Invites");
         const tabs = [
             { id: "members", icon: "members", name: $l("Members") },
             { id: "vaults", icon: "vaults", name: $l("Vaults") },
@@ -230,11 +234,11 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                         ${frozen
                             ? html`<pl-button
                                   class="negative slim"
-                                  title=${$l("This org is frozen")}
+                                  title=${$l("This Space is frozen")}
                                   @click=${async () => {
                                       const showBilling = owner && !!this.app.getAccountProvisioning().billingPage;
                                       const choice = await alert(renderProvisioningContent(statusMessage), {
-                                          title: $l("This org is frozen"),
+                                          title: $l("This Space is frozen"),
                                           icon: "frozen",
                                           options: showBilling
                                               ? [$l("Review Billing"), $l("Dismiss")]
@@ -249,16 +253,18 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                             : owner
                             ? html`<pl-button
                                   class="transparent"
-                                  title=${$l("Invites")}
-                                  aria-label=${$l("Invites")}
+                                  title=${inviteLabel}
+                                  .label=${inviteLabel}
                                   ?toggled=${invites && !this._settings}
                                   @click=${() =>
                                       this.go(
                                           `${this._base}/${invites && !this._settings ? this._lastTab : "invites"}`
                                       )}
                               >
-                                  <pl-icon icon="mail"></pl-icon>${org.invites.length
-                                      ? html`<span class="tiny bold left-half-margined">${org.invites.length}</span>`
+                                  <pl-icon icon="mail"></pl-icon>${toConfirm
+                                      ? html`<span class="invite-count tiny bold left-half-margined"
+                                            >${toConfirm}</span
+                                        >`
                                       : nothing}</pl-button
                               >`
                             : nothing}
@@ -278,7 +284,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                     ${invites && !frozen
                         ? nothing
                         : pillGroup({
-                              label: $l("Organization"),
+                              label: $l("Space"),
                               options: tabs,
                               selected: section,
                               onSelect: (id) => this.go(`${this._base}/${id}`),
@@ -364,10 +370,10 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                                             ${filter
                                                 ? $l("Nothing Found")
                                                 : invites
-                                                ? $l("This organization does not have any invites yet.")
+                                                ? $l("This Space does not have any invites yet.")
                                                 : section === "groups"
-                                                ? $l("This organization does not have any groups yet.")
-                                                : $l("This organization does not have any vaults yet.")}
+                                                ? $l("This Space does not have any groups yet.")
+                                                : $l("This Space does not have any vaults yet.")}
                                         </div>
                                         ${canAdd && !filter
                                             ? html`<pl-button @click=${this._add}>

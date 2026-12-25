@@ -417,7 +417,7 @@ export class BasicProvisioner implements Provisioner {
         if (newOwnerProv.orgs.length) {
             throw new Err(
                 ErrorCode.PROVISIONING_NOT_ALLOWED,
-                "You cannot transfer this organization to this account because they're already owner of a different organization."
+                "You cannot transfer this Space to this account because the account already owns a different Space."
             );
         }
 
@@ -479,7 +479,7 @@ export class BasicProvisioner implements Provisioner {
             prov = new OrgProvisioning({
                 orgId,
                 owner: org?.owner,
-                orgName: org?.name || "My Org",
+                orgName: org?.name || "My Space",
             });
 
             await this.storage.save(prov);

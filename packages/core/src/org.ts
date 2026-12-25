@@ -345,8 +345,14 @@ export class Org extends SharedContainer implements Storable {
     }
 
     /** Get the [[OrgMember]] object for this [[Account]] */
-    getMember({ email }: { email: string; accountId?: AccountID } | { accountId: AccountID; email?: string }) {
-        return this.members.find((m) => m.email === email);
+    getMember({
+        email,
+        accountId,
+    }: { email: string; accountId?: AccountID } | { accountId: AccountID; email?: string }) {
+        if (email !== undefined) {
+            return this.members.find((m) => m.email === email);
+        }
+        return accountId ? this.members.find((m) => m.accountId === accountId) : undefined;
     }
 
     /** Whether the given [[Account]] is an organization member */
@@ -549,7 +555,7 @@ export class Org extends SharedContainer implements Storable {
      */
     async sign(member: OrgMember): Promise<OrgMember> {
         if (!this.privateKey) {
-            throw "Organisation needs to be unlocked first.";
+            throw "Unlock the Space first.";
         }
 
         if (!member.publicKey) {
@@ -634,7 +640,7 @@ export class Org extends SharedContainer implements Storable {
         status?: OrgMemberStatus;
     }) {
         if (!this.privateKey) {
-            throw "Organisation needs to be unlocked first.";
+            throw "Unlock the Space first.";
         }
 
         const existing = this.getMember({ email, accountId });
@@ -657,7 +663,7 @@ export class Org extends SharedContainer implements Storable {
      */
     async removeMember(member: { email: string }, reSignMembers = true) {
         if (reSignMembers && !this.privateKey) {
-            throw "Organisation needs to be unlocked first.";
+            throw "Unlock the Space first.";
         }
 
         // Remove member from all groups
@@ -687,7 +693,7 @@ export class Org extends SharedContainer implements Storable {
      */
     async makeOwner(member: { email: string }) {
         if (!this.privateKey) {
-            throw "Organisation needs to be unlocked first.";
+            throw "Unlock the Space first.";
         }
 
         // Verify members and groups with current public key

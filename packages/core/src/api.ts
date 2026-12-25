@@ -377,11 +377,7 @@ export class AuthInfo extends Serializable {
     @AsSerializable(Provisioning)
     provisioning!: Provisioning;
 
-    invites: {
-        id: string;
-        orgId: string;
-        orgName: string;
-    }[] = [];
+    invites: Auth["invites"] = [];
 }
 
 export class UpdateAuthParams extends Serializable {

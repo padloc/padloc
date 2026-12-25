@@ -16,12 +16,16 @@
     "Kasalar & Kayıtlar"
   ],
   [
-    "Orgs",
-    ""
+    "Spaces",
+    "Spaces"
   ],
   [
-    "New Organization",
-    "Yeni Organizasyon"
+    "Invites",
+    "Davetler"
+  ],
+  [
+    "Create Shared Space",
+    "Paylaşılan bir Space oluştur"
   ],
   [
     "Security Report",
@@ -252,24 +256,32 @@
     "URL"
   ],
   [
-    "Please enter an organization name!",
-    "Lütfen bir organizasyon adı girin!"
+    "Please enter a Space name!",
+    "Lütfen Space adını girin."
   ],
   [
     "Something went wrong. Please try again later!",
     "Bir şeyler ters gitti. Lütfen sonra tekrar deneyin!"
   ],
   [
-    "Create Organization",
-    "Organizasyon Oluştur"
+    "Create a Space",
+    "Space oluştur"
   ],
   [
-    "Organization Name",
-    "Organizasyon Adı"
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Parolaları ve diğer öğeleri ailenizle, arkadaşlarınızla veya ekibinizle güvenle paylaşın."
   ],
   [
-    "Enter organization name",
-    ""
+    "Space Name",
+    "Space adı"
+  ],
+  [
+    "Enter Space Name",
+    "Space adını girin"
+  ],
+  [
+    "Create Space",
+    "Space oluştur"
   ],
   [
     "All Vaults",
@@ -400,7 +412,7 @@
     "Taksim"
   ],
   [
-    "Space",
+    "Space Character",
     "Boşluk"
   ],
   [
@@ -452,8 +464,8 @@
     ""
   ],
   [
-    "Are you sure you want to remove this group from this organization?",
-    "Bu grubu bu organizasyondan silmek istediğinize emin misiniz?"
+    "Are you sure you want to remove this group from this Space?",
+    "Bu grubu bu Space’ten kaldırmak istiyor musunuz?"
   ],
   [
     "Remove",
@@ -480,8 +492,20 @@
     ""
   ],
   [
+    "Restored from {0}",
+    "{0} tarihli sürümden geri yüklendi"
+  ],
+  [
     "by {0}",
     "{0} tarafından"
+  ],
+  [
+    "You",
+    ""
+  ],
+  [
+    "Unknown user",
+    ""
   ],
   [
     "Name",
@@ -492,20 +516,24 @@
     ""
   ],
   [
-    "Restore",
-    ""
-  ],
-  [
     "Tags",
     "Etiketler"
   ],
   [
-    "None",
-    "Hiçbiri"
+    "Restore",
+    ""
+  ],
+  [
+    "no tags",
+    "etiket yok"
   ],
   [
     "Fields",
     "Alanlar"
+  ],
+  [
+    "no value",
+    "değer yok"
   ],
   [
     "restore",
@@ -546,6 +574,10 @@
   [
     "Tags Column",
     "Etiket Sütunu"
+  ],
+  [
+    "None",
+    "Hiçbiri"
   ],
   [
     "Column {0}",
@@ -596,52 +628,80 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Lütfen bir onay kodu girin!"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Daveti başarıyla kabul ettiniz. Erişim izni aldığınızda haberdar olacaksınız."
-  ],
-  [
-    "Invite Accepted",
-    "Davet Kabul Edildi"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Yanlış onay kodu. Lütfen tekrar deneyin!"
+    "Please enter a confirmation code!",
+    "Lütfen bir onay kodu girin!"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Yanlış onay kodu. Lütfen tekrar deneyin!"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
   ],
   [
-    "Are you sure you want to dismiss this invite?",
-    "Bu daveti reddetmek istediğinize emin misiniz?"
-  ],
-  [
-    "Dismiss",
-    "Reddet"
-  ],
-  [
-    "Dismiss Invite",
-    "Daveti Reddet"
+    "Invite Accepted",
+    "Davet Kabul Edildi"
   ],
   [
     "Invite",
     "Davet"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Daveti başarıyla kabul ettiniz. Erişim izni aldığınızda haberdar olacaksınız."
+  ],
+  [
     "Invite not found.",
     "Davet bulunamadı."
+  ],
+  [
+    "Dismiss",
+    "Reddet"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} üyeliğinizi onaylamayı rica etti"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} katılmaya davet etti"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Bu daveti zaten kabul ettiniz!"
+  ],
+  [
+    "This invite has expired!",
+    "Bu davetin süresi doldu!"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Space sahibinin size verdiği onay kodunu girin."
+  ],
+  [
+    "Confirmation Code",
+    "Onay Kodu"
+  ],
+  [
+    "Enter confirmation code",
+    ""
+  ],
+  [
+    "Accept Invite",
+    "Daveti kabul et"
+  ],
+  [
+    "Not Now",
+    "Şimdi değil"
   ],
   [
     "This invite has expired",
@@ -654,34 +714,6 @@
   [
     "expires {0}",
     "{0} süresi dolar"
-  ],
-  [
-    "{0} requested to confirm your membership with",
-    "{0} üyeliğinizi onaylamayı rica etti"
-  ],
-  [
-    "{0} invited to join",
-    "{0} katılmaya davet etti"
-  ],
-  [
-    "You have already accepted this invite!",
-    "Bu daveti zaten kabul ettiniz!"
-  ],
-  [
-    "This invite has expired!",
-    "Bu davetin süresi doldu!"
-  ],
-  [
-    "Please enter the confirmation code provided to you by the organization owner!",
-    "Lütfen organizasyon sahibi tarafından size verilen onay kodunu girin!"
-  ],
-  [
-    "Confirmation Code",
-    "Onay Kodu"
-  ],
-  [
-    "Enter confirmation code",
-    ""
   ],
   [
     "Are you sure you want to delete this invite?",
@@ -700,8 +732,8 @@
     ""
   ],
   [
-    "{0} was successfully added to your organization!",
-    "{0} başarıyla organizasyonuna eklendi!"
+    "{0} was successfully added to your Space!",
+    "{0} Space’e eklendi!"
   ],
   [
     "Couldn’t Confirm Invite",
@@ -710,6 +742,14 @@
   [
     "No invite selected.",
     "Davet seçilmedi"
+  ],
+  [
+    "{0} confirmed their membership in",
+    ""
+  ],
+  [
+    "{0} accepted your invite to join",
+    ""
   ],
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
@@ -722,6 +762,18 @@
   [
     "No item selected.",
     "Kayıt seçilmedi."
+  ],
+  [
+    "Restored",
+    "Geri yüklendi"
+  ],
+  [
+    "Created",
+    ""
+  ],
+  [
+    "Edited",
+    ""
   ],
   [
     "Enter Item Name",
@@ -761,10 +813,6 @@
   ],
   [
     "Passkeys",
-    ""
-  ],
-  [
-    "Created",
     ""
   ],
   [
@@ -1164,8 +1212,8 @@
     ""
   ],
   [
-    "has invited you to join their organization",
-    "sizi organizasyonuna katılmaya davet etti"
+    "has invited you to join their Space",
+    "sizi kendi Space’ine katılmaya davet etti"
   ],
   [
     "Enter email address",
@@ -1292,8 +1340,8 @@
     ""
   ],
   [
-    "This organization does not have any groups yet.",
-    "Bu organizasyon henüz bir gruba sahip değil."
+    "This Space does not have any groups yet.",
+    "Bu Space’te henüz grup yok."
   ],
   [
     "Add to group",
@@ -1316,8 +1364,8 @@
     ""
   ],
   [
-    "Are you sure you want to remove this member from this organization?",
-    "Bu üyeyi bu organizasyondan silmek istediğinize emin misiniz?"
+    "Are you sure you want to remove this member from this Space?",
+    "Bu üyeyi bu Space’ten kaldırmak istiyor musunuz?"
   ],
   [
     "Remove Member",
@@ -1340,8 +1388,8 @@
     ""
   ],
   [
-    "Are you sure you want to transfer this organization's ownership to {0}?",
-    "Bu organizasyonun sahibi {0} olacak, emin misiniz?"
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Bu Space’in sahipliğini {0} adlı kullanıcıya devretmek istiyor musunuz?"
   ],
   [
     "Make Owner",
@@ -1352,8 +1400,8 @@
     ""
   ],
   [
-    "The organization ownership was transferred successfully!",
-    "Organizasyonun sahibi başarıyla değiştirildi!"
+    "Ownership of the Space was transferred successfully!",
+    "Space sahipliği devredildi!"
   ],
   [
     "Ownership Transferred",
@@ -1432,8 +1480,16 @@
     "Kasam"
   ],
   [
+    "No vaults shared with you yet.",
+    ""
+  ],
+  [
     "Manage",
     ""
+  ],
+  [
+    "New Space",
+    "Yeni Space"
   ],
   [
     "Manage Tags",
@@ -1500,8 +1556,8 @@
     ""
   ],
   [
-    "This organization does not have any vaults yet.",
-    "Bu organizasyonda henüz kasa yok."
+    "This Space does not have any vaults yet.",
+    "Bu Space’te henüz kasa yok."
   ],
   [
     "Access to {0}",
@@ -1516,24 +1572,24 @@
     ""
   ],
   [
-    "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
-    "Bu organizasyonu silmek istediğinize emin misiniz? İlgili tüm kasalar ve içerdiği tüm veriler kaybolacak! Bu işlem geri alınamaz."
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Bu Space’i silmek istiyor musunuz? İlgili tüm kasalar ve içerdikleri veriler kaybolacak. Bu işlem geri alınamaz."
   ],
   [
-    "Delete Organization",
-    "Organizasyonu Sil"
+    "Delete Space",
+    "Space’i sil"
   ],
   [
     "Type 'DELETE' to confirm",
     "Onaylamak için 'DELETE' yazın"
   ],
   [
-    "Organization deleted successfully.",
-    "Organizasyon başarıyla silindi."
+    "Space deleted successfully.",
+    "Space silindi."
   ],
   [
-    "Rename Organization",
-    "Organizasyonun Adını Değiştir"
+    "Rename Space",
+    "Space’i yeniden adlandır"
   ],
   [
     "Company Name",
@@ -1548,32 +1604,32 @@
     "Lütfen bir ad girin!"
   ],
   [
-    "Do you want to rotate this organization's cryptographic keys? All organization memberships will have to be reconfirmed but no data will be lost.",
-    "Bu organizasyonun kriptografik anahtarlarını döndürmek istiyor musunuz? Tüm organizasyon üyeleri yeniden onaylanmalı ancak veri kaybı olmayacak."
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Bu Space’in şifreleme anahtarlarını yenilemek istiyor musunuz? Tüm üyeliklerin tekrar onaylanması gerekecek. Veri kaybı olmayacak."
   ],
   [
     "Confirm",
     "Onayla"
   ],
   [
-    "Rotate Organization Keys",
-    ""
+    "Rotate Space Keys",
+    "Space anahtarlarını yenile"
   ],
   [
-    "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
-    "Organizasyonun kriptografik anahtarları başarıyla döndürüldü ve tüm üyeler için onay istekleri gönderildi."
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Space anahtarları yenilendi ve tüm üyelere onay istekleri gönderildi."
   ],
   [
-    "Organization Keys Rotated",
-    ""
+    "Space Keys Rotated",
+    "Space anahtarları yenilendi"
   ],
   [
     "Key Rotation Failed",
     ""
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Bu organizasyon için SCIM ile Dizin Senkronizasyonu etkinleştirmek ister misiniz? Üyeleri senkronize etmek ve sağlamak amacıyla Aktif Dizin veya LDAP sunucunuz için size eşsiz bir URL verilecek."
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Bu Space için SCIM ile dizin eşitlemeyi etkinleştirmek istiyor musunuz? Üyeleri eşitlemek ve eklemek için Active Directory veya LDAP sunucunuza gireceğiniz benzersiz bir URL alacaksınız."
   ],
   [
     "Enable Directory Sync",
@@ -1604,8 +1660,8 @@
     ""
   ],
   [
-    "Change Organization Name",
-    "Organizasyon Adını Değiştir"
+    "Change Space Name",
+    "Space adını değiştir"
   ],
   [
     "Directory Sync",
@@ -1636,8 +1692,8 @@
     ""
   ],
   [
-    "Invites",
-    "Davetler"
+    "Invites awaiting your confirmation",
+    ""
   ],
   [
     "Create Group",
@@ -1648,8 +1704,8 @@
     "Kasa Oluştur"
   ],
   [
-    "This org is frozen",
-    "Bu organizasyonun dondurulmuş"
+    "This Space is frozen",
+    "Bu Space dondurulmuş"
   ],
   [
     "Review Billing",
@@ -1660,12 +1716,12 @@
     ""
   ],
   [
-    "Organization",
-    ""
+    "Space",
+    "Space"
   ],
   [
-    "This organization does not have any invites yet.",
-    "Bu organizasyonda henüz davet yok."
+    "This Space does not have any invites yet.",
+    "Bu Space’te henüz davet yok."
   ],
   [
     "Failed to scan QR code. Error: ",
@@ -1716,12 +1772,12 @@
     "Özel kasanızdaki hiçbir veri kurtarılamaz ve kalıcı olarak kaybolur."
   ],
   [
-    "All your organization memberships will be suspended temporarily until confirmed by the organization owner.",
-    "Tüm organizasyon üyelikleriniz organizasyon sahibi tarafından onaylanana kadar geçici olarak askıya alınır."
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Tüm Space üyelikleriniz ilgili Space sahibi onaylayana kadar askıya alınacak."
   ],
   [
-    "All members of organizations you own will be suspended temporarily until confirmed by you.",
-    "Sahip olduğunuz organizasyonların tüm üyeleri siz onaylayana kadar geçici olarak askıya alınır."
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Sahibi olduğunuz her Space’in tüm üyeleri siz onaylayana kadar askıya alınacak."
   ],
   [
     "Please enter a master password!",
@@ -1824,8 +1880,8 @@
     ""
   ],
   [
-    "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
-    ""
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "UYARI: Sahibi olmadığınız her Space’te üyeliğiniz askıya alınacak ve ilgili Space sahibi askıya alma işlemini kaldırana kadar paylaşılan kasalara erişemeyeceksiniz."
   ],
   [
     "Change Email Address",
@@ -1864,8 +1920,8 @@
     "Bu hesabı silmek istediğinize emin misiniz? İlgili tüm kasalar ve içerdiği tüm veriler kaybolacak ve aktif bir abonelik varsa hemen iptal edilecek. Bu işlem geri alınamaz!"
   ],
   [
-    "The following organizations are owned by you and will be deleted along with your account:",
-    "Aşağıdaki organizasyonlar size ait ve hesabınızla birlikte silinecekler:"
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Aşağıdaki Spaces size aittir ve hesabınızla birlikte silinecektir:"
   ],
   [
     "Account",
@@ -2784,14 +2840,6 @@
     ""
   ],
   [
-    "Delete Org",
-    ""
-  ],
-  [
-    "Org",
-    ""
-  ],
-  [
     "admin",
     ""
   ],
@@ -2812,12 +2860,12 @@
     ""
   ],
   [
-    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!",
-    "Bu kasada yapılan yerel değişiklikler senkronize edilemedi çünkü bu kasanın organizasyonundan veri alınırken bir sorun oluştu. Bu sorun devam ederse lütfen müşteri desteğine başvurun!"
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Bu kasanın bağlı olduğu Space hakkında bilgi alınamadığından yerel değişiklikler eşitlenemedi. Sorun devam ederse lütfen destek ekibine başvurun."
   ],
   [
-    "Syncing local changes failed because the organization this vault belongs to is frozen.",
-    "Yerel değişiklikler senkronize edilemedi çünkü bu kasanın ait olduğu organizasyon dondurulmuş."
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Bu kasanın bağlı olduğu Space dondurulduğundan yerel değişiklikler eşitlenemedi."
   ],
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",

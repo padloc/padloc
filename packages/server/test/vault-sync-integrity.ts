@@ -473,30 +473,24 @@ suite("Vault sync integrity", () => {
         assert.deepEqual(second.account!.itemLastUsed.get("item-private"), used);
     });
 
-    test("read-only members sync their own passkey usage without modifying the shared vault", async () => {
+    async function sharedVaultFixture({ readOnly }: { readOnly: boolean }) {
         const { app, remote, controller, api } = await fixture();
         const org = app.getOrg("org")!;
-        const reader = Object.assign(new Account(), { id: "reader", email: "reader@example.test", name: "Reader" });
-        await reader.initialize("reader password");
-        reader.orgs.push(org.info);
+        const member = Object.assign(new Account(), { id: "member", email: "member@example.test", name: "Member" });
+        await member.initialize("member password");
+        member.orgs.push(org.info);
         await org.addOrUpdateMember({
-            accountId: reader.id,
-            email: reader.email,
-            name: reader.name,
-            publicKey: reader.publicKey,
-            orgSignature: await reader.signOrg({ id: org.id, publicKey: org.publicKey! }),
+            accountId: member.id,
+            email: member.email,
+            name: member.name,
+            publicKey: member.publicKey,
+            orgSignature: await member.signOrg({ id: org.id, publicKey: org.publicKey! }),
         });
-        org.getMember(reader)!.vaults.push({ id: "shared", readonly: true });
-        await remote.save(reader);
+        org.getMember(member)!.vaults.push({ id: "shared", readonly: readOnly });
+        await remote.save(member);
         await remote.save(org);
         const vault = app.getVault("shared")!;
-        const key = new Passkey({ credentialId: "team-key", rpId: "example.test" });
-        vault.items.addPasskey("item-shared", key);
-        await app.saveVault(vault);
-        await app.syncVault({ id: vault.id });
-        const encrypted = await api.getVault(vault.id);
-        assert.ok(encrypted.requiresPasskeySupport);
-        const asReader = () => controller(reader.id);
+        const asMember = () => controller(member.id);
         const device = async (id: string) => {
             const client = new App({
                 send: async () => {
@@ -506,19 +500,48 @@ suite("Vault sync integrity", () => {
             client.state.id = id;
             await client.load(false);
             (client as any).api = {
-                getAccount: async () => (await asReader()).getAccount(),
-                updateAccount: async (account: Account) => (await asReader()).updateAccount(account),
-                getVault: async () => (await asReader()).getVault(vault.id),
+                getAccount: async () => (await asMember()).getAccount(),
+                updateAccount: async (account: Account) => (await asMember()).updateAccount(account),
+                getVault: async () => (await asMember()).getVault(vault.id),
+                updateVault: async (updated: Vault) => (await asMember()).updateVault(updated),
             };
             client.setState({
-                account: await remote.get(Account, reader.id),
+                account: await remote.get(Account, member.id),
                 orgs: [await remote.get(Org, org.id)],
-                authInfo: await (await asReader()).getAuthInfo(),
+                authInfo: await (await asMember()).getAuthInfo(),
             });
-            await client.unlockWithMasterKey(reader.masterKey!, false);
+            await client.unlockWithMasterKey(member.masterKey!, false);
             await client.syncVault({ id: vault.id });
             return client;
         };
+        return { app, vault, member, device, asMember, api };
+    }
+
+    test("a member restore is visible to the Space owner after sync", async () => {
+        const { app, vault, member, device } = await sharedVaultFixture({ readOnly: false });
+        const itemId = "item-shared";
+        await app.updateItem(app.getItem(itemId)!.item, { name: "Edited" });
+
+        const client = await device("writer-device");
+        const item = client.getItem(itemId)!.item;
+        const source = item.history[0];
+        await client.updateItem(item, { name: source.name, restoredFrom: source.updated });
+
+        await app.syncVault({ id: vault.id });
+        const restored = app.getItem(itemId)!.item;
+        assert.equal(restored.name, source.name);
+        assert.equal(restored.updatedBy, member.id);
+        assert.equal(restored.restoredFrom?.getTime(), source.updated.getTime());
+    });
+
+    test("read-only members sync their own passkey usage without modifying the shared vault", async () => {
+        const { app, vault, device, asMember: asReader, api } = await sharedVaultFixture({ readOnly: true });
+        const key = new Passkey({ credentialId: "team-key", rpId: "example.test" });
+        vault.items.addPasskey("item-shared", key);
+        await app.saveVault(vault);
+        await app.syncVault({ id: vault.id });
+        const encrypted = await api.getVault(vault.id);
+        assert.ok(encrypted.requiresPasskeySupport);
         const first = await device("reader-one"),
             second = await device("reader-two");
         const shared = first.getVault(vault.id)!;
@@ -545,6 +568,47 @@ suite("Vault sync integrity", () => {
     });
 
     for (const id of ["private", "shared"]) {
+        test(`the first save of a new ${id} item skips the template and later edits preserve history`, async () => {
+            const { app, remoteItem } = await fixture();
+            const item = () => app.getItem(`item-${id}`)!.item;
+            await app.updateItem(item(), {
+                initialSave: true,
+                name: "First save",
+                fields: [new Field({ type: FieldType.Username, value: "alice" })],
+                tags: ["work"],
+            });
+            assert.equal((await remoteItem(id)).history.length, 0);
+
+            await app.updateItem(item(), { name: "Second save" });
+            const saved = await remoteItem(id);
+            assert.equal(saved.history.length, 1);
+            assert.equal(saved.history[0].name, "First save");
+            assert.equal(saved.history[0].fields[0].value, "alice");
+            assert.deepEqual(saved.history[0].tags, ["work"]);
+            assert.equal(saved.history[0].updatedBy, app.account!.id);
+        });
+
+        test(`a restored ${id} version retains its source timestamp across sync and subsequent edits`, async () => {
+            const { app, remoteItem } = await fixture();
+            const item = () => app.getItem(`item-${id}`)!.item;
+            await app.updateItem(item(), { name: "Edited" });
+            const source = (await remoteItem(id)).history[0];
+            assert.equal(source.restoredFrom, undefined);
+
+            await app.updateItem(item(), { name: source.name, restoredFrom: source.updated });
+            const restored = await remoteItem(id);
+            assert.equal(restored.name, source.name);
+            assert.equal(restored.restoredFrom?.getTime(), source.updated.getTime());
+            assert.equal(restored.history[0].restoredFrom, undefined);
+
+            await app.updateItem(item(), { name: "Edited again" });
+            const edited = await remoteItem(id);
+            assert.equal(edited.restoredFrom, undefined);
+            assert.equal(edited.history[0].restoredFrom?.getTime(), source.updated.getTime());
+            assert.equal(edited.history[0].updated.getTime(), restored.updated.getTime());
+            assert.equal(edited.history[0].updatedBy, app.account!.id);
+        });
+
         test(`auditing a stale ${id} password preserves the synced rotation and history`, async () => {
             const { app, secondClient, remoteItem } = await fixture();
             const itemId = `item-${id}`;

@@ -34,7 +34,7 @@ const separators = [
     },
     {
         value: " ",
-        label: () => $l("Space") + " (   )",
+        label: () => $l("Space Character") + " (   )",
     },
 ];
 

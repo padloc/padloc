@@ -30,7 +30,7 @@ export class JoinOrgInviteMessage extends OrgInviteMessage {
     template = "join-org-invite";
 
     get title() {
-        return `${this.data.invitedBy} wants you to join the "${this.data.orgName}" org on ${process.env.PL_APP_NAME}!`;
+        return `${this.data.invitedBy} invited you to join the ${process.env.PL_APP_NAME} Space "${this.data.orgName}"`;
     }
 }
 
@@ -38,7 +38,7 @@ export class ConfirmMembershipInviteMessage extends OrgInviteMessage {
     template = "confirm-org-member-invite";
 
     get title() {
-        return `Confirm your membership for the "${this.data.orgName}" org on ${process.env.PL_APP_NAME}!`;
+        return `Confirm your membership in the ${process.env.PL_APP_NAME} Space "${this.data.orgName}"`;
     }
 }
 

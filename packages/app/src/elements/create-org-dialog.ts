@@ -36,7 +36,7 @@ export class CreateOrgDialog extends Dialog<void, Org> {
         const name = this._nameInput.value;
 
         if (!name) {
-            this._error = $l("Please enter an organization name!");
+            this._error = $l("Please enter a Space name!");
             return;
         }
 
@@ -70,20 +70,30 @@ export class CreateOrgDialog extends Dialog<void, Org> {
         this.done(org);
     }
 
-    static styles = [...Dialog.styles, css``];
+    static styles = [
+        ...Dialog.styles,
+        css`
+            .description {
+                padding: 0 calc(0.5 * var(--spacing)) calc(0.5 * var(--spacing));
+            }
+        `,
+    ];
 
     renderContent() {
         return html`
-            ${this.renderHeader($l("Create Organization"), "org")}
+            ${this.renderHeader($l("Create a Space"), "org")}
             <div class="dialog-body">
                 <pl-scroller class="stretch">
                     <div class="padded dialog-fields vertical layout">
+                        <div class="description">
+                            ${$l("Share passwords and other items securely with your family, friends, or team.")}
+                        </div>
                         <pl-input
                             id="nameInput"
                             class="item"
                             maxlength=${ORG_NAME_MAX_LENGTH}
-                            .label=${$l("Organization Name")}
-                            .placeholder=${$l("Enter organization name")}
+                            .label=${$l("Space Name")}
+                            .placeholder=${$l("Enter Space Name")}
                             .value=${(this._org && this._org.name) || ""}
                         ></pl-input>
 
@@ -92,7 +102,9 @@ export class CreateOrgDialog extends Dialog<void, Org> {
                 </pl-scroller>
             </div>
             <footer class="dialog-actions horizontal evenly stretching spacing layout">
-                <pl-button id="submitButton" class="tap primary" @click=${this._submit}>${$l("Create")}</pl-button>
+                <pl-button id="submitButton" class="tap primary" @click=${this._submit}
+                    >${$l("Create Space")}</pl-button
+                >
                 <pl-button @click=${this.dismiss}>${$l("Cancel")}</pl-button>
             </footer>
         `;
