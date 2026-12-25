@@ -10,8 +10,8 @@ and this project adheres to
 
 ### Security fixes
 
--   Fix a security issue in the Padloc server. We recommend that self-hosted
-    deployments upgrade to 4.4.1.
+-   Fix several security issues in the Padloc server. We recommend upgrading
+    self-hosted deployments to 4.4.1.
 
 ### Bug fixes
 
