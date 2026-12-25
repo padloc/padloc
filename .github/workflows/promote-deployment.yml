@@ -5,7 +5,7 @@ on:
         inputs:
             candidate_run_id:
                 type: string
-                description: Successful main-branch web candidate or portable Publish Release run
+                description: Successful web candidate from main or a protected release branch, or portable Publish Release run from main
                 required: true
             target:
                 type: choice
@@ -38,8 +38,17 @@ jobs:
                           select((.path == ".github/workflows/publish-release.yml" or
                                   .path == ".github/workflows/publish-web-candidate.yml") and
                               .event == "workflow_dispatch" and .conclusion == "success" and
-                              .head_branch == "main" and .head_repository.full_name == $repo) | .head_sha
+                              .head_repository.full_name == $repo) | .head_sha
                       ' <<<"$run")
+                  branch=$(jq -er .head_branch <<<"$run")
+                  if [[ "$branch" != main ]]; then
+                      [[ "$(jq -er .path <<<"$run")" == ".github/workflows/publish-web-candidate.yml" ]] || exit 1
+                      [[ "$branch" =~ ^chore/release-(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
+                      gh api "repos/$GITHUB_REPOSITORY/branches/${branch//\//%2F}" |
+                          jq -e --arg branch "$branch" --arg sha "$run_commit" '
+                              .name == $branch and .protected == true and .commit.sha == $sha
+                          ' >/dev/null
+                  fi
                   gh run download "$CANDIDATE_RUN_ID" --repo "$GITHUB_REPOSITORY" \
                       --name release-candidate --dir "$RUNNER_TEMP/candidate"
                   candidate="$RUNNER_TEMP/candidate/release-candidate.json"
@@ -48,12 +57,15 @@ jobs:
                   version='v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)'
                   if [[ "$(jq -er .path <<<"$run")" == ".github/workflows/publish-web-candidate.yml" ]]; then
                       attempt=$(jq -er .run_attempt <<<"$run")
-                      [[ "$tag" =~ ^${version}-web\.${CANDIDATE_RUN_ID}\.${attempt}$ ]]
+                      [[ "$tag" =~ ^${version}-web\.${CANDIDATE_RUN_ID}\.${attempt}$ ]] || exit 1
+                      if [[ "$branch" != main ]]; then
+                          [[ "$tag" == "v${branch#chore/release-}-web.$CANDIDATE_RUN_ID.$attempt" ]] || exit 1
+                      fi
                   else
-                      [[ "$tag" =~ ^${version}$ ]]
+                      [[ "$tag" =~ ^${version}$ ]] || exit 1
                   fi
-                  [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$run_commit" ]]
-                  [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" == "$sha" ]]
+                  [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$run_commit" ]] || exit 1
+                  [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" == "$sha" ]] || exit 1
                   deployment=$(jq -ce '.deployment | select(
                       (.server_image | test("^ghcr\\.io/padloc/server-enterprise@sha256:[0-9a-f]{64}$")) and
                       (.pwa_archive.digest | test("^sha256:[0-9a-f]{64}$")) and
