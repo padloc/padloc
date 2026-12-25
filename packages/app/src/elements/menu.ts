@@ -7,6 +7,7 @@ import { alert } from "../lib/dialog";
 import { checkSecurityReportDisabled } from "../lib/provisioning";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
+import { inviteActions } from "./invite-actions";
 import "./logo";
 import "./button";
 import "./drawer";
@@ -35,7 +36,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
         [page, id, subPage]: [string, string, string],
         { vault, tag, favorites, recent, attachments, passkeys, host }: { [prop: string]: string }
     ) {
-        this._expanded.clear();
+        this._expanded = new Set<string>();
         switch (page) {
             case "items":
                 if (vault) {
@@ -256,6 +257,11 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 padding-right: 0.3em;
             }
 
+            .vault-note {
+                padding: var(--spacing) calc(2 * var(--spacing));
+                padding-inline-start: calc(5 * var(--spacing));
+            }
+
             pl-logo {
                 height: var(--menu-logo-height, 2.5em);
                 width: var(--menu-logo-width, auto);
@@ -331,17 +337,17 @@ export class Menu extends Routing(StateMixin(LitElement)) {
     ];
 
     private _renderInvites() {
-        const invites = app.authInfo?.invites;
-        if (!invites?.length) return null;
+        const invites = inviteActions();
+        if (!invites.length) return null;
         const [first] = invites;
         return html`
             <pl-button
                 class="menu-footer-button invite-button"
                 title=${$l("Invites")}
                 .label=${`${$l("Invites")} (${invites.length})`}
-                ?toggled=${this.selected?.startsWith("invite/")}
+                ?toggled=${invites.some(({ path }) => path === this.router.path)}
                 @click=${() => {
-                    if (invites.length === 1) this._goTo(`invite/${first.orgId}/${first.id}`);
+                    if (invites.length === 1) this._goTo(first.path);
                 }}
             >
                 <pl-icon icon="mail"></pl-icon>
@@ -350,17 +356,16 @@ export class Menu extends Routing(StateMixin(LitElement)) {
             ${invites.length > 1
                 ? html` <pl-popover hide-on-click .preferAlignment=${["top-left", "top"]}>
                       <div class="small invite-options">
-                          ${invites.map(({ orgId, id, orgName }) => {
-                              const path = `invite/${orgId}/${id}`;
-                              return html`<pl-button
+                          ${invites.map(
+                              ({ path, label }) => html`<pl-button
                                   class="transparent"
-                                  ?toggled=${this.selected === path}
+                                  ?toggled=${this.router.path === path}
                                   @click=${() => this._goTo(path)}
                               >
-                                  <pl-icon icon="org"></pl-icon>
-                                  <span class="stretch left-margined text-left-aligning ellipsis">${orgName}</span>
-                              </pl-button>`;
-                          })}
+                                  <pl-icon icon="mail" class="right-margined"></pl-icon>
+                                  ${label}
+                              </pl-button>`
+                          )}
                       </div>
                   </pl-popover>`
                 : null}
@@ -474,13 +479,14 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     ${app.orgs.map((org) => {
                         const vaults = app.vaults.filter((v) => v.org && v.org.id === org.id);
                         const isAdmin = org.isAdmin(account!);
+                        const expanded = this._expanded.has(`org_${org.id}_vaults`);
 
                         return html`
                             <div>
                                 <div
                                     class="menu-item"
                                     @click=${() => this._toggleExpanded(`org_${org.id}_vaults`)}
-                                    aria-expanded=${this._expanded.has(`org_${org.id}_vaults`)}
+                                    aria-expanded=${expanded}
                                 >
                                     <pl-icon icon="org"></pl-icon>
                                     <div class="stretch ellipsis">${org.name}</div>
@@ -494,7 +500,12 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                                     <pl-icon icon="chevron-down" class="small subtle dropdown-icon"></pl-icon>
                                 </div>
 
-                                <pl-drawer .collapsed=${!this._expanded.has(`org_${org.id}_vaults`)}>
+                                <pl-drawer .collapsed=${!expanded}>
+                                    ${!vaults.length
+                                        ? html`<div class="vault-note small subtle" aria-hidden=${!expanded}>
+                                              ${$l("No vaults shared with you yet.")}
+                                          </div>`
+                                        : null}
                                     <pl-list class="sub-list">
                                         ${vaults.map((vault) => {
                                             return html`

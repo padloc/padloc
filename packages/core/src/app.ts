@@ -391,6 +391,23 @@ export class App {
         return this.state.authInfo;
     }
 
+    /** Invitations that still require a response from this account. */
+    get pendingInvites() {
+        const now = Date.now();
+        return (
+            this.authInfo?.invites.filter(({ accepted, expires }) => accepted === false && Date.parse(expires) > now) ??
+            []
+        );
+    }
+
+    /** Accepted invitations that this account can confirm as the Space owner. */
+    getInvitesToConfirm(org: Org) {
+        if (!this.account || !org.isOwner(this.account) || org.isSuspended(this.account)) return [];
+        const { status, features } = this.getOrgProvisioning(org);
+        if (status !== ProvisioningStatus.Active || features.addMember.disabled) return [];
+        return org.invites.filter((invite) => invite.accepted && !invite.expired);
+    }
+
     /** Current session */
     get session() {
         return this.state.session;
@@ -1038,6 +1055,14 @@ export class App {
      */
     async fetchAuthInfo() {
         const authInfo = await this.api.getAuthInfo();
+
+        // Older servers and existing invites may omit the acceptance status.
+        for (const summary of authInfo.invites) {
+            if (summary.accepted === undefined) {
+                const invite = await this.getInvite(summary.orgId, summary.id);
+                summary.accepted = invite?.accepted;
+            }
+        }
 
         // Update and save state
         this.setState({ authInfo });
@@ -2292,6 +2317,11 @@ export class App {
         const success = await invite.accept(this.account!, secret);
         if (success) {
             await this.api.acceptInvite(invite);
+            const summary = this.authInfo?.invites.find(({ id, orgId }) => id === invite.id && orgId === invite.org.id);
+            if (summary) {
+                summary.accepted = true;
+                this.publish();
+            }
         }
         return success;
     }

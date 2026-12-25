@@ -21,6 +21,7 @@ import "./start";
 import "./org-view";
 import "./settings";
 import "./generator-view";
+import { inviteActions, inviteCountStyles } from "./invite-actions";
 import "./invite-recipient-dialog";
 import type { InviteRecipientDialog } from "./invite-recipient-dialog";
 import "./report";
@@ -198,6 +199,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
     static styles = [
         shared,
+        inviteCountStyles,
         css`
             @keyframes fadeIn {
                 from {
@@ -430,16 +432,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     font-size: calc((1em + var(--font-size-large)) / 2);
                 }
 
-                .invite-count {
-                    min-width: 1.5em;
-                    padding: 0 0.35em;
-                    box-sizing: border-box;
-                    border-radius: 1em;
-                    background: var(--color-highlight);
-                    color: var(--color-background);
-                    line-height: 1.5;
-                }
-
                 .phone-nav button:disabled {
                     opacity: 0.5;
                     cursor: default;
@@ -458,7 +450,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 .org-options {
                     display: block;
                     max-height: 50vh;
-                    max-width: 60vw;
+                    max-width: min(80vw, 22em);
                     overflow: auto;
                 }
             }
@@ -507,7 +499,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         const account = app.account;
         if (!account || app.state.locked) return html``;
         const orgs = app.orgs.filter((org) => org.isAdmin(account));
-        const invites = app.authInfo?.invites || [];
+        const invites = inviteActions();
         const showCreate = !app.orgs.length && !app.getAccountFeatures().createOrg.hidden;
         const showPicker = orgs.length > 1 || invites.length > 0 || showCreate;
         const reportCount = app.count.report;
@@ -557,11 +549,11 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                                   </div>`
                               )}
                               ${invites.map(
-                                  (invite) => html` <div
+                                  ({ path, label }) => html` <div
                                       class="popover-padded list-item center-aligning spacing horizontal layout hover click"
-                                      @click=${() => navigate(`invite/${invite.orgId}/${invite.id}`)}
+                                      @click=${() => navigate(path)}
                                   >
-                                      <pl-icon icon="mail"></pl-icon><span class="ellipsis">${invite.orgName}</span>
+                                      <pl-icon icon="mail"></pl-icon>${label}
                                   </div>`
                               )}
                               ${showCreate

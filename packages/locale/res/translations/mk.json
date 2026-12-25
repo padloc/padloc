@@ -496,6 +496,14 @@
     "од {0}"
   ],
   [
+    "You",
+    ""
+  ],
+  [
+    "Unknown user",
+    ""
+  ],
+  [
     "Name",
     "Име"
   ],
@@ -656,18 +664,6 @@
     "{0} ве покани да се придружите"
   ],
   [
-    "This invite has expired",
-    "Оваа покана е истечена"
-  ],
-  [
-    "Accepted",
-    "Прифатено"
-  ],
-  [
-    "expires {0}",
-    "истекува {0}"
-  ],
-  [
     "You have already accepted this invite!",
     "Веќе ја профативте поканата!"
   ],
@@ -694,6 +690,18 @@
   [
     "Not Now",
     "Не сега"
+  ],
+  [
+    "This invite has expired",
+    "Оваа покана е истечена"
+  ],
+  [
+    "Accepted",
+    "Прифатено"
+  ],
+  [
+    "expires {0}",
+    "истекува {0}"
   ],
   [
     "Are you sure you want to delete this invite?",
@@ -724,6 +732,14 @@
     "Нема избрана покана."
   ],
   [
+    "{0} confirmed their membership in",
+    ""
+  ],
+  [
+    "{0} accepted your invite to join",
+    ""
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Исто така ќе им е потребен кодот за поврда, кој треба да го искомуницирате до нив посебно:"
   ],
@@ -734,6 +750,14 @@
   [
     "No item selected.",
     "Нема избрана ставка."
+  ],
+  [
+    "Created",
+    ""
+  ],
+  [
+    "Edited",
+    ""
   ],
   [
     "Enter Item Name",
@@ -773,10 +797,6 @@
   ],
   [
     "Passkeys",
-    ""
-  ],
-  [
-    "Created",
     ""
   ],
   [
@@ -1444,6 +1464,10 @@
     "Мој Сеф"
   ],
   [
+    "No vaults shared with you yet.",
+    ""
+  ],
+  [
     "Manage",
     ""
   ],
@@ -1649,6 +1673,10 @@
   ],
   [
     "Invites Created",
+    ""
+  ],
+  [
+    "Invites awaiting your confirmation",
     ""
   ],
   [

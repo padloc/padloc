@@ -190,7 +190,9 @@ export class Unlock extends StartForm {
                     </pl-button>
 
                     ${this._errorMessage
-                        ? html` <div class="negative inverted padded text-centering card">${this._errorMessage}</div> `
+                        ? html`<div class="negative highlighted text-centering" role="alert">
+                              ${this._errorMessage}
+                          </div>`
                         : ""}
                 </form>
 

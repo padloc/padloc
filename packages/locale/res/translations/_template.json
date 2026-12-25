@@ -496,6 +496,14 @@
     ""
   ],
   [
+    "You",
+    ""
+  ],
+  [
+    "Unknown user",
+    ""
+  ],
+  [
     "Name",
     ""
   ],
@@ -656,18 +664,6 @@
     ""
   ],
   [
-    "This invite has expired",
-    ""
-  ],
-  [
-    "Accepted",
-    ""
-  ],
-  [
-    "expires {0}",
-    ""
-  ],
-  [
     "You have already accepted this invite!",
     ""
   ],
@@ -693,6 +689,18 @@
   ],
   [
     "Not Now",
+    ""
+  ],
+  [
+    "This invite has expired",
+    ""
+  ],
+  [
+    "Accepted",
+    ""
+  ],
+  [
+    "expires {0}",
     ""
   ],
   [
@@ -724,6 +732,14 @@
     ""
   ],
   [
+    "{0} confirmed their membership in",
+    ""
+  ],
+  [
+    "{0} accepted your invite to join",
+    ""
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     ""
   ],
@@ -733,6 +749,14 @@
   ],
   [
     "No item selected.",
+    ""
+  ],
+  [
+    "Created",
+    ""
+  ],
+  [
+    "Edited",
     ""
   ],
   [
@@ -773,10 +797,6 @@
   ],
   [
     "Passkeys",
-    ""
-  ],
-  [
-    "Created",
     ""
   ],
   [
@@ -1444,6 +1464,10 @@
     ""
   ],
   [
+    "No vaults shared with you yet.",
+    ""
+  ],
+  [
     "Manage",
     ""
   ],
@@ -1649,6 +1673,10 @@
   ],
   [
     "Invites Created",
+    ""
+  ],
+  [
+    "Invites awaiting your confirmation",
     ""
   ],
   [

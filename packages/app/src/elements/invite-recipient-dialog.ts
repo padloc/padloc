@@ -1,11 +1,10 @@
-import { until } from "lit/directives/until.js";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { Invite } from "@padloc/core/src/invite";
-import { formatDateFromNow } from "../lib/util";
 import { app } from "../globals";
 import { Button } from "./button";
 import { Dialog } from "./dialog";
 import { Input } from "./input";
+import { renderInviteMessage, renderInviteStatus } from "./invite-templates";
 import "./icon";
 import "./spinner";
 import { customElement, query, state } from "lit/decorators.js";
@@ -104,6 +103,10 @@ export class InviteRecipientDialog extends Dialog<Promise<Invite | null>, "owner
                 padding: var(--spacing) calc(2 * var(--spacing)) calc(2 * var(--spacing));
             }
 
+            .accepted {
+                color: var(--color-success);
+            }
+
             #codeInput {
                 --input-font-family: var(--font-family-mono);
             }
@@ -138,13 +141,7 @@ export class InviteRecipientDialog extends Dialog<Promise<Invite | null>, "owner
             `;
         }
 
-        const { expires, expired, accepted, purpose, invitedBy } = invite;
-        const name = invitedBy?.name?.trim();
-        const [before, after] = (
-            purpose === "confirm_membership"
-                ? $l("{0} requested to confirm your membership with")
-                : $l("{0} invited you to join")
-        ).split("{0}");
+        const { expired, accepted, purpose, invitedBy } = invite;
 
         return html`
             <header class="dialog-header horizontal center-aligning spacing layout">
@@ -152,41 +149,31 @@ export class InviteRecipientDialog extends Dialog<Promise<Invite | null>, "owner
                     <pl-icon class="title-icon" icon="mail"></pl-icon>
                     <span>${$l("Invite")}</span>
                 </div>
-                <div class="small tag ${expired ? "warning" : ""}">
-                    <pl-icon icon=${accepted && !expired ? "check" : "time"} class="inline"></pl-icon>
-                    ${expired
-                        ? $l("This invite has expired")
-                        : accepted
-                        ? $l("Accepted")
-                        : until(
-                              formatDateFromNow(expires).then((date) => $l("expires {0}", date)),
-                              ""
-                          )}
-                </div>
+                ${renderInviteStatus(invite)}
             </header>
             <div class="dialog-body">
                 <div class="dialog-fields vertical layout">
                     <div class="horizontally-padded text-centering">
-                        ${before}
-                        <strong>
-                            ${invitedBy?.email ? name : name || "Someone"}
-                            ${invitedBy?.email
-                                ? html`<span class="semibold ${name ? "subtle" : ""}"
-                                      >${name ? `<${invitedBy.email}>` : invitedBy.email}</span
-                                  >`
-                                : null}
-                        </strong>
-                        ${after}
+                        ${renderInviteMessage(
+                            purpose === "confirm_membership"
+                                ? $l("{0} requested to confirm your membership with")
+                                : $l("{0} invited you to join"),
+                            invitedBy?.name,
+                            invitedBy?.email
+                        )}
                     </div>
                     <div class="huge text-centering">
                         <pl-icon icon="org" class="inline"></pl-icon>
                         <span>${invite.org.name}</span>
                     </div>
-                    ${accepted || expired
+                    ${accepted
+                        ? html`<div class="accepted text-centering" role="status">
+                              <pl-icon icon="check" class="inline" aria-hidden="true"></pl-icon>
+                              ${$l("You have already accepted this invite!")}
+                          </div>`
+                        : expired
                         ? html`<div class="padded negative highlighted text-centering box">
-                              ${accepted
-                                  ? $l("You have already accepted this invite!")
-                                  : $l("This invite has expired!")}
+                              ${$l("This invite has expired!")}
                           </div>`
                         : html`
                               <div class="horizontally-padded text-centering">

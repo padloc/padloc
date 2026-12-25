@@ -1,14 +1,26 @@
 import { translate as $l } from "@padloc/locale/src/translate";
-import { FIELD_DEFS } from "@padloc/core/src/item";
+import { AccountID } from "@padloc/core/src/account";
+import { FIELD_DEFS, VaultItem } from "@padloc/core/src/item";
 import { confirm } from "../lib/dialog";
 import { Dialog } from "./dialog";
 import { html, css } from "lit";
 import { customElement } from "lit/decorators.js";
 import { formatDateFromNow, formatDateTime } from "../lib/util";
-import { VaultItem } from "@padloc/core/src/item";
 import { Vault } from "@padloc/core/src/vault";
 import { app } from "../globals";
 import { until } from "lit/directives/until.js";
+
+export function historyByline(vault: Vault, updatedBy: AccountID) {
+    const member = vault.org && app.getOrg(vault.org.id)?.getMember({ accountId: updatedBy });
+    if (member) {
+        const name = member.name?.trim();
+        const emailSuffix = name ? ` <${member.email}>` : "";
+        const [before, after] = $l("by {0}").split("{0}");
+        return html`${before}<span class="semibold">${name || member.email}</span>${emailSuffix}${after}`;
+    }
+    const editor = updatedBy && updatedBy === app.account?.id ? $l("You") : $l("Unknown user");
+    return $l("by {0}", editor);
+}
 
 @customElement("pl-history-entry-dialog")
 export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; historyIndex: number }, boolean> {
@@ -46,9 +58,6 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
 
         const { updated, updatedBy, name } = this._historyEntry;
 
-        const org = this._vault.org && app.getOrg(this._vault.org.id);
-        const updatedByMember = updatedBy && org && org.getMember({ accountId: updatedBy });
-
         return html`
             <div class="padded vertical layout fit-vertically">
                 <div class="margined horizontal start-aligning layout">
@@ -58,16 +67,9 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
 
                         <div class="large regular">${formatDateTime(updated)}</div>
 
-                        <div class="small subtle">
+                        <div class="small subtle break-words">
                             <span class="semibold"> ${until(formatDateFromNow(updated))} </span>
-                            ${$l(
-                                "by {0}",
-                                updatedByMember
-                                    ? updatedByMember.name
-                                        ? `${updatedByMember.name} <${updatedByMember.email}>`
-                                        : updatedByMember.email
-                                    : $l("You")
-                            )}
+                            ${historyByline(this._vault, updatedBy)}
                         </div>
                     </div>
                 </div>

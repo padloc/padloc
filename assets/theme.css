@@ -73,6 +73,7 @@ body {
     --color-foreground-dark: var(--color-black-dark);
 
     --color-negative: #ff6666;
+    --color-success: #167447;
 
     --color-favorite: var(--color-negative);
 
@@ -306,6 +307,7 @@ body.theme-dark {
     --action: #81dcd3;
     --action-text: #112624;
     --color-highlight: #81dcd3;
+    --color-success: #78dba4;
     --color-highlight-dark: #98e7df;
     --color-highlight-light: #60bdb4;
     --color-highlight-bg: rgba(129, 220, 211, 0.13);

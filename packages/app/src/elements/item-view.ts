@@ -5,7 +5,16 @@ import "./item-icon";
 import "./popover";
 import { until } from "lit/directives/until.js";
 import { repeat } from "lit/directives/repeat.js";
-import { VaultItemID, Field, FieldDef, FIELD_DEFS, VaultItem, FieldType, AuditType } from "@padloc/core/src/item";
+import {
+    VaultItemID,
+    Field,
+    FieldDef,
+    FIELD_DEFS,
+    VaultItem,
+    FieldType,
+    AuditType,
+    ITEM_HISTORY_ENTRIES_LIMIT,
+} from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { AttachmentInfo } from "@padloc/core/src/attachment";
 import { parseURL } from "@padloc/core/src/otp";
@@ -35,7 +44,7 @@ import { nothing, css, html, LitElement } from "lit";
 import { checkFeatureDisabled } from "../lib/provisioning";
 import { auditVaults } from "../lib/audit";
 import { Popover } from "./popover";
-import { HistoryEntryDialog } from "./history-entry-dialog";
+import { historyByline, HistoryEntryDialog } from "./history-entry-dialog";
 
 @customElement("pl-item-view")
 export class ItemView extends Routing(StateMixin(LitElement)) {
@@ -323,6 +332,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 position: relative;
                 width: 2em;
                 margin-left: 0.6em;
+                margin-right: 0.5em;
             }
 
             .history-line::before {
@@ -336,17 +346,19 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             }
 
             .history-line pl-icon {
+                box-sizing: content-box;
+                font-size: var(--font-size-small);
                 width: 1em;
                 height: 1em;
-                text-align: center;
-                line-height: 1em;
-                border-radius: 1em;
-                display: block;
-                background: var(--color-background);
+                padding: 0.3em;
+                border: 1px solid var(--button-border-color);
+                border-radius: 50%;
+                background: var(--button-background);
+                color: var(--button-color);
                 position: absolute;
-                left: 0.5em;
-                top: 1em;
-                opacity: 0.7;
+                left: 50%;
+                top: 1.75em;
+                transform: translate(-50%, -50%);
             }
 
             .history-time {
@@ -415,6 +427,25 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
         const attachments = this._item!.attachments || [];
         const history = this._item!.history || [];
+        // A full history may have dropped the original version.
+        const original = history.length < ITEM_HISTORY_ENTRIES_LIMIT ? history[history.length - 1] ?? this._item : null;
+        const renderVersion = (version: Pick<VaultItem, "updated" | "updatedBy">, label?: string) => html`
+            <div class="history-line">
+                <pl-icon
+                    icon=${version === original ? "add" : "edit"}
+                    role="img"
+                    aria-label=${version === original ? $l("Created") : $l("Edited")}
+                ></pl-icon>
+            </div>
+            <div class="stretch history-time">
+                ${formatDateTime(version.updated)}
+                <span class="subtle">(${until(formatDateFromNow(version.updated))})</span>
+                ${vault.org
+                    ? html`<div class="subtle break-words">${historyByline(vault, version.updatedBy)}</div>`
+                    : nothing}
+                ${label ? html`<div class="uppercase semibold highlighted">${label}</div>` : nothing}
+            </div>
+        `;
         const passkeys = orderPasskeys(this._item.passkeys, this._editing ? this._passkeyOrder : undefined).filter(
             (key) => !this._editing || !this._removedPasskeys.has(key.credentialId)
         );
@@ -808,14 +839,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             </h2>
 
                             <pl-list class="border-top block">
-                                <div class="horizontal layout">
-                                    <div class="history-line"><pl-icon icon="time"></pl-icon></div>
-                                    <div class="stretch history-time">
-                                        ${formatDateTime(this._item.updated)}
-                                        <span class="subtle">(${until(formatDateFromNow(this._item.updated!))})</span>
-                                    </div>
-                                    <div class="small double-padded highlighted">${$l("Current Version")}</div>
-                                </div>
+                                <div class="horizontal layout">${renderVersion(this._item, $l("Current Version"))}</div>
 
                                 ${history.map((historyEntry, index) => {
                                     return html`
@@ -823,13 +847,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                             class="horizontal layout hover click"
                                             @click=${() => this._showHistoryEntry(index)}
                                         >
-                                            <div class="history-line"><pl-icon icon="time"></pl-icon></div>
-                                            <div class="stretch history-time">
-                                                ${formatDateTime(historyEntry.updated)}
-                                                <span class="subtle">
-                                                    (${until(formatDateFromNow(historyEntry.updated!))})
-                                                </span>
-                                            </div>
+                                            ${renderVersion(historyEntry)}
                                         </div>
                                     `;
                                 })}

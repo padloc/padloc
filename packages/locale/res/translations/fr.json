@@ -496,6 +496,14 @@
     "par {0}"
   ],
   [
+    "You",
+    ""
+  ],
+  [
+    "Unknown user",
+    ""
+  ],
+  [
     "Name",
     "Nom"
   ],
@@ -656,18 +664,6 @@
     "{0} vous invite à rejoindre"
   ],
   [
-    "This invite has expired",
-    "Cette invitation a expiré"
-  ],
-  [
-    "Accepted",
-    "Accepté"
-  ],
-  [
-    "expires {0}",
-    "expire {0}"
-  ],
-  [
     "You have already accepted this invite!",
     "Vous avez déjà accepté cette invitation !"
   ],
@@ -694,6 +690,18 @@
   [
     "Not Now",
     "Pas maintenant"
+  ],
+  [
+    "This invite has expired",
+    "Cette invitation a expiré"
+  ],
+  [
+    "Accepted",
+    "Accepté"
+  ],
+  [
+    "expires {0}",
+    "expire {0}"
   ],
   [
     "Are you sure you want to delete this invite?",
@@ -724,6 +732,14 @@
     "Aucune invitation sélectionnée."
   ],
   [
+    "{0} confirmed their membership in",
+    ""
+  ],
+  [
+    "{0} accepted your invite to join",
+    ""
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Ils auront également besoin du code de confirmation suivant, que vous devez leur communiquer séparément:"
   ],
@@ -734,6 +750,14 @@
   [
     "No item selected.",
     "Aucun élément sélectionné."
+  ],
+  [
+    "Created",
+    ""
+  ],
+  [
+    "Edited",
+    ""
   ],
   [
     "Enter Item Name",
@@ -773,10 +797,6 @@
   ],
   [
     "Passkeys",
-    ""
-  ],
-  [
-    "Created",
     ""
   ],
   [
@@ -1444,6 +1464,10 @@
     "Mon coffre-fort"
   ],
   [
+    "No vaults shared with you yet.",
+    ""
+  ],
+  [
     "Manage",
     ""
   ],
@@ -1649,6 +1673,10 @@
   ],
   [
     "Invites Created",
+    ""
+  ],
+  [
+    "Invites awaiting your confirmation",
     ""
   ],
   [

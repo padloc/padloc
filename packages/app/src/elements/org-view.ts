@@ -20,6 +20,7 @@ import "./vault-item";
 import "./vault-view";
 import { accessStyles, groupDetails } from "./org-access";
 import "./group-view";
+import { inviteCountStyles } from "./invite-actions";
 import "./invite-item";
 import "./invite-view";
 import "./org-settings";
@@ -135,6 +136,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
     static styles = [
         shared,
         orgTabStyles,
+        inviteCountStyles,
         accessStyles,
         css`
             .empty-state {
@@ -158,6 +160,8 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
         const frozen = status === ProvisioningStatus.Frozen;
         const section = this._section;
         const invites = section === "invites";
+        const toConfirm = this.app.getInvitesToConfirm(org).length;
+        const inviteLabel = toConfirm ? `${$l("Invites awaiting your confirmation")} (${toConfirm})` : $l("Invites");
         const tabs = [
             { id: "members", icon: "members", name: $l("Members") },
             { id: "vaults", icon: "vaults", name: $l("Vaults") },
@@ -249,16 +253,18 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                             : owner
                             ? html`<pl-button
                                   class="transparent"
-                                  title=${$l("Invites")}
-                                  aria-label=${$l("Invites")}
+                                  title=${inviteLabel}
+                                  .label=${inviteLabel}
                                   ?toggled=${invites && !this._settings}
                                   @click=${() =>
                                       this.go(
                                           `${this._base}/${invites && !this._settings ? this._lastTab : "invites"}`
                                       )}
                               >
-                                  <pl-icon icon="mail"></pl-icon>${org.invites.length
-                                      ? html`<span class="tiny bold left-half-margined">${org.invites.length}</span>`
+                                  <pl-icon icon="mail"></pl-icon>${toConfirm
+                                      ? html`<span class="invite-count tiny bold left-half-margined"
+                                            >${toConfirm}</span
+                                        >`
                                       : nothing}</pl-button
                               >`
                             : nothing}

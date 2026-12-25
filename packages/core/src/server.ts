@@ -1260,6 +1260,7 @@ export class Controller extends API {
                         orgId: org.id,
                         orgName: org.name,
                         expires: invite.expires.toISOString(),
+                        accepted: invite.accepted,
                     });
 
                     let path = "";
@@ -1689,7 +1690,7 @@ export class Controller extends API {
             throw new Err(ErrorCode.BAD_REQUEST);
         }
 
-        const { account } = this._requireAuth();
+        const { account, auth } = this._requireAuth();
 
         // Get existing invite object
         const org = await this.storage.get(Org, invite.org.id);
@@ -1726,6 +1727,12 @@ export class Controller extends API {
 
         // Persist changes
         await this.storage.save(org);
+
+        const summary = auth.invites.find(({ id, orgId }) => id === invite.id && orgId === org.id);
+        if (summary && !summary.accepted) {
+            summary.accepted = true;
+            await this.storage.save(auth);
+        }
 
         this.log("org.acceptInvite", {
             invite: { id: invite.id, email: invite.email, purpose: invite.purpose },

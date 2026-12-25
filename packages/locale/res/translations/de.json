@@ -496,6 +496,14 @@
     "von {0}"
   ],
   [
+    "You",
+    ""
+  ],
+  [
+    "Unknown user",
+    ""
+  ],
+  [
     "Name",
     "Name"
   ],
@@ -656,18 +664,6 @@
     "{0} zum Beitritt eingeladen"
   ],
   [
-    "This invite has expired",
-    "Diese Einladung ist abgelaufen."
-  ],
-  [
-    "Accepted",
-    "Angenommen"
-  ],
-  [
-    "expires {0}",
-    "läuft ab {0}"
-  ],
-  [
     "You have already accepted this invite!",
     "Du hast diese Einladung schon angenommen!"
   ],
@@ -694,6 +690,18 @@
   [
     "Not Now",
     "Nicht jetzt"
+  ],
+  [
+    "This invite has expired",
+    "Diese Einladung ist abgelaufen."
+  ],
+  [
+    "Accepted",
+    "Angenommen"
+  ],
+  [
+    "expires {0}",
+    "läuft ab {0}"
   ],
   [
     "Are you sure you want to delete this invite?",
@@ -724,6 +732,14 @@
     "Keine Einladung ausgewählt."
   ],
   [
+    "{0} confirmed their membership in",
+    ""
+  ],
+  [
+    "{0} accepted your invite to join",
+    ""
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Der folgende Bestätigungscode ist für die Annahme der Einladung erforderlich und sollte der Person separat mitgeteilt werden:"
   ],
@@ -734,6 +750,14 @@
   [
     "No item selected.",
     "Kein Objekt ausgewählt."
+  ],
+  [
+    "Created",
+    "Erstellt"
+  ],
+  [
+    "Edited",
+    ""
   ],
   [
     "Enter Item Name",
@@ -774,10 +798,6 @@
   [
     "Passkeys",
     ""
-  ],
-  [
-    "Created",
-    "Erstellt"
   ],
   [
     "Last used",
@@ -1444,6 +1464,10 @@
     "Mein Tresor"
   ],
   [
+    "No vaults shared with you yet.",
+    ""
+  ],
+  [
     "Manage",
     ""
   ],
@@ -1649,6 +1673,10 @@
   ],
   [
     "Invites Created",
+    ""
+  ],
+  [
+    "Invites awaiting your confirmation",
     ""
   ],
   [

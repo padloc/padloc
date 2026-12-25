@@ -345,8 +345,14 @@ export class Org extends SharedContainer implements Storable {
     }
 
     /** Get the [[OrgMember]] object for this [[Account]] */
-    getMember({ email }: { email: string; accountId?: AccountID } | { accountId: AccountID; email?: string }) {
-        return this.members.find((m) => m.email === email);
+    getMember({
+        email,
+        accountId,
+    }: { email: string; accountId?: AccountID } | { accountId: AccountID; email?: string }) {
+        if (email !== undefined) {
+            return this.members.find((m) => m.email === email);
+        }
+        return accountId ? this.members.find((m) => m.accountId === accountId) : undefined;
     }
 
     /** Whether the given [[Account]] is an organization member */
