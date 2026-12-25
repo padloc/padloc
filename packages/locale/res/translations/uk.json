@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "Гаразд"
+  ],
+  [
+    "Something Went Wrong",
+    "Щось пішло не так"
+  ],
+  [
+    "Menu",
+    "Меню"
+  ],
+  [
+    "Vaults & Items",
+    "Сховища й записи"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "Запрошення"
+  ],
+  [
+    "Create Shared Space",
+    "Створити спільний Space"
+  ],
+  [
+    "Security Report",
+    "Звіт про безпеку"
+  ],
+  [
+    "Settings",
+    "Налаштування"
+  ],
+  [
+    "o f f l i n e",
+    "о ф л а й н"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "Зараз застосунок не може з’єднатися із серверами {0}. Імовірно, немає доступу до інтернету. Ви й далі можете відкривати сховища, створювати й редагувати записи. Зміни синхронізуються після відновлення з’єднання."
+  ],
+  [
+    "You're Offline",
+    "Ви офлайн"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Цей пристрій не підтримує біометричне розблокування."
+  ],
+  [
+    "Device Not Supported",
+    "Пристрій не підтримується"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Увімкнути біометричне розблокування на цьому пристрої?"
+  ],
+  [
+    "Setup",
+    "Налаштувати"
+  ],
+  [
+    "Cancel",
+    "Скасувати"
+  ],
+  [
+    "Biometric Unlock",
+    "Біометричне розблокування"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "Біометрична перевірка не вдалася. Налаштування скасовано. Причина: {0}"
+  ],
+  [
+    "Setup Failed",
+    "Не вдалося налаштувати"
+  ],
+  [
+    "Please enter your master password!",
+    "Введіть головний пароль!"
+  ],
+  [
+    "Enter Master Password",
+    "Введіть головний пароль"
+  ],
+  [
+    "Enter master password",
+    "Введіть головний пароль"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Хибний пароль. Спробуйте ще раз!"
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "Біометричне розблокування ввімкнено!"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Справді видалити це вкладення?"
+  ],
+  [
+    "Delete",
+    "Видалити"
+  ],
+  [
+    "Delete Attachment",
+    "Видалити вкладення"
+  ],
+  [
+    "Download failed!",
+    "Не вдалося завантажити файл!"
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Зберегти файл на диск? УВАГА! На диску файл буде незахищеним і доступним для читання!"
+  ],
+  [
+    "Save",
+    "Зберегти"
+  ],
+  [
+    "Save To Disk",
+    "Зберегти на диск"
+  ],
+  [
+    "Edit Name",
+    "Змінити назву"
+  ],
+  [
+    "Attachment Name",
+    "Назва вкладення"
+  ],
+  [
+    "Enter attachment name",
+    "Введіть назву вкладення"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Введіть назву вкладення!"
+  ],
+  [
+    "Unknown File Type",
+    "Невідомий тип файлу"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "завантаження… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Попередній перегляд недоступний."
+  ],
+  [
+    "Enter Attachment Name",
+    "Введіть назву вкладення"
+  ],
+  [
+    "Unnamed",
+    "Без назви"
+  ],
+  [
+    "View",
+    "Переглянути"
+  ],
+  [
+    "Download",
+    "Завантажити"
+  ],
+  [
+    "Copied To Clipboard",
+    "Скопійовано в буфер обміну"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Не вдалося скопіювати в буфер обміну. Спробуйте ще раз."
+  ],
+  [
+    "Clipboard Error",
+    "Помилка буфера обміну"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Не вдалося очистити буфер обміну. Спробуйте ще раз."
+  ],
+  [
+    "More",
+    "Більше"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Введіть хоча б одну адресу електронної пошти!"
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Забагато адрес електронної пошти. Вилучіть частину адрес перед надсиланням."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Деякі введені адреси електронної пошти схожі на недійсні."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Щось пішло не так. Спробуйте пізніше!"
+  ],
+  [
+    "Invite New Members",
+    "Запросити нових учасників"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Введіть електронні адреси тих, кого хочете запросити (щонайбільше {0}). Розділіть адреси пробілами або комами."
+  ],
+  [
+    "Enter Email Address",
+    "Введіть електронну адресу"
+  ],
+  [
+    "Submit",
+    "Надіслати"
+  ],
+  [
+    "New Vault Item",
+    "Новий запис у сховищі"
+  ],
+  [
+    "Select Vault",
+    "Вибрати сховище"
+  ],
+  [
+    "Item Type",
+    "Тип запису"
+  ],
+  [
+    "Create",
+    "Створити"
+  ],
+  [
+    "Current Tab",
+    "Поточна вкладка"
+  ],
+  [
+    "Username",
+    "Ім’я користувача"
+  ],
+  [
+    "Password",
+    "Пароль"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Введіть назву Space!"
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Щось пішло не так. Спробуйте пізніше!"
+  ],
+  [
+    "Create a Space",
+    "Створити Space"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Безпечно діліться паролями й іншими записами з рідними, друзями або командою."
+  ],
+  [
+    "Space Name",
+    "Назва Space"
+  ],
+  [
+    "Enter Space Name",
+    "Введіть назву Space"
+  ],
+  [
+    "Create Space",
+    "Створити Space"
+  ],
+  [
+    "All Vaults",
+    "Усі сховища"
+  ],
+  [
+    "Export Data",
+    "Експортувати дані"
+  ],
+  [
+    "Target Vault",
+    "Цільове сховище"
+  ],
+  [
+    "Password-protected",
+    "Захищено паролем"
+  ],
+  [
+    "Unencrypted",
+    "Без шифрування"
+  ],
+  [
+    "Format",
+    "Формат"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "УВАГА! Експорт у CSV зберігає дані без шифрування, тож їх зможе прочитати будь-хто. Наполегливо радимо експортувати дані в захищений зашифрований файл!"
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "Експорт у CSV не включає ключі доступу. Щоб створити їхню резервну копію, виберіть експорт із шифруванням."
+  ],
+  [
+    "Export {0} Items",
+    "Експортувати записи ({0})"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Виберіть пароль для захисту резервної копії!"
+  ],
+  [
+    "Choose Password",
+    "Вибрати пароль"
+  ],
+  [
+    "Please choose a password!",
+    "Виберіть пароль!"
+  ],
+  [
+    "Please repeat the password!",
+    "Повторіть пароль!"
+  ],
+  [
+    "Password not repeated correctly!",
+    "Паролі не збігаються!"
+  ],
+  [
+    "Expand",
+    "Розгорнути"
+  ],
+  [
+    "Copy",
+    "Копіювати"
+  ],
+  [
+    "Edit",
+    "Редагувати"
+  ],
+  [
+    "empty",
+    "порожньо"
+  ],
+  [
+    "Enter text",
+    "Введіть текст"
+  ],
+  [
+    "Enter Secret",
+    "Введіть секретний ключ"
+  ],
+  [
+    "Scan QR Code",
+    "Сканувати QR-код"
+  ],
+  [
+    "Enter Password",
+    "Введіть пароль"
+  ],
+  [
+    "Enter Value Here",
+    "Введіть значення тут"
+  ],
+  [
+    "Enter Field Name",
+    "Введіть назву поля"
+  ],
+  [
+    "Remove Field",
+    "Вилучити поле"
+  ],
+  [
+    "Generate Password",
+    "Згенерувати пароль"
+  ],
+  [
+    "Use",
+    "Використати"
+  ],
+  [
+    "Discard",
+    "Відхилити"
+  ],
+  [
+    "Password Generator",
+    "Генератор паролів"
+  ],
+  [
+    "Dash",
+    "Дефіс"
+  ],
+  [
+    "Underscore",
+    "Підкреслення"
+  ],
+  [
+    "Slash",
+    "Коса риска"
+  ],
+  [
+    "Space Character",
+    "Пробіл"
+  ],
+  [
+    "passphrase",
+    "парольна фраза"
+  ],
+  [
+    "random string",
+    "випадковий рядок"
+  ],
+  [
+    "Word Separator",
+    "Роздільник слів"
+  ],
+  [
+    "Language",
+    "Мова"
+  ],
+  [
+    "words",
+    "слова"
+  ],
+  [
+    "length",
+    "довжина"
+  ],
+  [
+    "Remove {0} from group",
+    "Вилучити з групи: {0}"
+  ],
+  [
+    "Add {0} to group",
+    "Додати до групи: {0}"
+  ],
+  [
+    "Nothing Found",
+    "Нічого не знайдено"
+  ],
+  [
+    "Please enter a Group name!",
+    "Введіть назву групи!"
+  ],
+  [
+    "Group name required!",
+    "Потрібна назва групи!"
+  ],
+  [
+    "Couldn’t Save Group",
+    "Не вдалося зберегти групу"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "Справді вилучити цю групу зі Space?"
+  ],
+  [
+    "Remove",
+    "Вилучити"
+  ],
+  [
+    "Remove Group",
+    "Вилучити групу"
+  ],
+  [
+    "No group selected.",
+    "Групу не вибрано."
+  ],
+  [
+    "Rename",
+    "Перейменувати"
+  ],
+  [
+    "Duplicate",
+    "Дублювати"
+  ],
+  [
+    "Group access",
+    "Доступ групи"
+  ],
+  [
+    "Restored from {0}",
+    "Відновлено з версії від {0}"
+  ],
+  [
+    "by {0}",
+    "Автор: {0}"
+  ],
+  [
+    "You",
+    "Ви"
+  ],
+  [
+    "Unknown user",
+    "Невідомий користувач"
+  ],
+  [
+    "Name",
+    "Назва"
+  ],
+  [
+    "<Unnamed>",
+    "<Без назви>"
+  ],
+  [
+    "Tags",
+    "Теги"
+  ],
+  [
+    "Restore",
+    "Відновити"
+  ],
+  [
+    "no tags",
+    "немає тегів"
+  ],
+  [
+    "Fields",
+    "Поля"
+  ],
+  [
+    "no value",
+    "немає значення"
+  ],
+  [
+    "restore",
+    "відновити"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Справді відновити цю версію запису?"
+  ],
+  [
+    "Restore Version",
+    "Відновити версію"
+  ],
+  [
+    "Generates rotating codes",
+    "Генерує коди, що періодично змінюються"
+  ],
+  [
+    "Ignore/skip this column",
+    "Пропустити цей стовпець"
+  ],
+  [
+    "Import Data",
+    "Імпортувати дані"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Виберіть відповідну назву й тип для кожного стовпця нижче."
+  ],
+  [
+    "First row contains field names",
+    "Перший рядок містить назви полів"
+  ],
+  [
+    "Name Column",
+    "Стовпець із назвами"
+  ],
+  [
+    "Tags Column",
+    "Стовпець із тегами"
+  ],
+  [
+    "None",
+    "Немає"
+  ],
+  [
+    "Column {0}",
+    "Стовпець {0}"
+  ],
+  [
+    "Field Name",
+    "Назва поля"
+  ],
+  [
+    "Enter field name",
+    "Введіть назву поля"
+  ],
+  [
+    "Field Type",
+    "Тип поля"
+  ],
+  [
+    "Import {0} Items",
+    "Імпортувати записи ({0})"
+  ],
+  [
+    "This file is protected by a password.",
+    "Цей файл захищено паролем."
+  ],
+  [
+    "Wrong Password",
+    "Хибний пароль"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "Успішно імпортовано записів: {0}."
+  ],
+  [
+    "Import Complete",
+    "Імпорт завершено"
+  ],
+  [
+    "expired",
+    "термін дії минув"
+  ],
+  [
+    "accepted",
+    "прийнято"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "Потрібен код підтвердження"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Введіть код підтвердження!"
+  ],
+  [
+    "Invalid Confirmation Code",
+    "Недійсний код підтвердження"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Хибний код підтвердження. Спробуйте ще раз!"
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "Не вдалося прийняти запрошення"
+  ],
+  [
+    "Invite Accepted",
+    "Запрошення прийнято"
+  ],
+  [
+    "Invite",
+    "Запрошення"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Ви прийняли запрошення. Ми повідомимо, коли ви отримаєте доступ."
+  ],
+  [
+    "Invite not found.",
+    "Запрошення не знайдено."
+  ],
+  [
+    "Dismiss",
+    "Закрити"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} просить підтвердити ваше членство в"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} запрошує вас до"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Ви вже прийняли це запрошення!"
+  ],
+  [
+    "This invite has expired!",
+    "Термін дії цього запрошення минув!"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Введіть код підтвердження від власника Space!"
+  ],
+  [
+    "Confirmation Code",
+    "Код підтвердження"
+  ],
+  [
+    "Enter confirmation code",
+    "Введіть код підтвердження"
+  ],
+  [
+    "Accept Invite",
+    "Прийняти запрошення"
+  ],
+  [
+    "Not Now",
+    "Не зараз"
+  ],
+  [
+    "This invite has expired",
+    "Термін дії запрошення минув"
+  ],
+  [
+    "Accepted",
+    "Прийнято"
+  ],
+  [
+    "expires {0}",
+    "термін дії спливає {0}"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Справді видалити запрошення?"
+  ],
+  [
+    "Delete Invite",
+    "Видалити запрошення"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "Не вдалося видалити запрошення"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "Не вдалося повторно надіслати запрошення"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} тепер у вашому Space!"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "Не вдалося підтвердити запрошення"
+  ],
+  [
+    "No invite selected.",
+    "Запрошення не вибрано."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} підтверджує своє членство в"
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} приймає ваше запрошення до"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "Запрошеній особі також потрібен цей код підтвердження. Передайте його окремо від запрошення:"
+  ],
+  [
+    "Resend",
+    "Надіслати повторно"
+  ],
+  [
+    "No item selected.",
+    "Запис не вибрано."
+  ],
+  [
+    "Restored",
+    "Відновлено"
+  ],
+  [
+    "Created",
+    "Створено"
+  ],
+  [
+    "Edited",
+    "Змінено"
+  ],
+  [
+    "Enter Item Name",
+    "Введіть назву запису"
+  ],
+  [
+    "Favorite",
+    "Вибране"
+  ],
+  [
+    "Field",
+    "Поле"
+  ],
+  [
+    "More Options",
+    "Інші параметри"
+  ],
+  [
+    "Move To Vault ...",
+    "Перемістити до сховища…"
+  ],
+  [
+    "Delete Item",
+    "Видалити запис"
+  ],
+  [
+    "tags",
+    "теги"
+  ],
+  [
+    "Add Field",
+    "Додати поле"
+  ],
+  [
+    "Passkey",
+    "Ключ доступу"
+  ],
+  [
+    "Passkeys",
+    "Ключі доступу"
+  ],
+  [
+    "Last used",
+    "Останнє використання"
+  ],
+  [
+    "Never",
+    "Ніколи"
+  ],
+  [
+    "Remove passkey",
+    "Вилучити ключ доступу"
+  ],
+  [
+    "Attachments",
+    "Вкладення"
+  ],
+  [
+    "Upload Attachment",
+    "Вивантажити вкладення"
+  ],
+  [
+    "Drag files here to upload",
+    "Перетягніть файли сюди для вивантаження"
+  ],
+  [
+    "Expiration",
+    "Термін дії"
+  ],
+  [
+    "Expire",
+    "Термін дії завершиться через"
+  ],
+  [
+    "Days",
+    "Дні"
+  ],
+  [
+    "days after being updated.",
+    "днів після оновлення."
+  ],
+  [
+    "Remove Expiration",
+    "Скасувати обмеження терміну дії"
+  ],
+  [
+    "Expires",
+    "Термін дії спливає"
+  ],
+  [
+    "Expired",
+    "Термін дії минув"
+  ],
+  [
+    "Add Expiration",
+    "Установити термін дії"
+  ],
+  [
+    "History",
+    "Історія"
+  ],
+  [
+    "Current Version",
+    "Поточна версія"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Справді вилучити це поле?"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "Видалити цей ключ доступу з Padloc? Щоб відкликати його, також вилучіть його в налаштуваннях безпеки облікового запису на сайті {0}."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Видалити цей запис і всі його ключі доступу? Щоб відкликати ключі, вилучіть їх також на сайтах, де ви їх зареєстрували."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Справді видалити цей запис?"
+  ],
+  [
+    "Delete Vault Item",
+    "Видалити запис зі сховища"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Записи з вкладеннями не можна переміщати!"
+  ],
+  [
+    "Can’t Move Item",
+    "Неможливо перемістити запис"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "Вибраний файл завеликий! Підтримуються файли до 5 МБ."
+  ],
+  [
+    "File Too Large",
+    "Файл завеликий"
+  ],
+  [
+    "File uploaded successfully!",
+    "Файл вивантажено!"
+  ],
+  [
+    "Invalid QR Code",
+    "Недійсний QR-код"
+  ],
+  [
+    "New Item",
+    "Новий запис"
+  ],
+  [
+    "copied",
+    "скопійовано"
+  ],
+  [
+    "No Fields",
+    "Немає полів"
+  ],
+  [
+    "This item has no fields.",
+    "Цей запис не має полів."
+  ],
+  [
+    "Your search did not match any items.",
+    "За запитом не знайдено записів."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "У цьому сховищі ще немає записів."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "У вас ще немає вкладень."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "У вас ще немає ключів доступу."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "У вибраному ще немає записів."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Немає нещодавно використаних записів!"
+  ],
+  [
+    "You don't have any items yet.",
+    "У вас ще немає записів."
+  ],
+  [
+    "Favorites",
+    "Вибране"
+  ],
+  [
+    "Recently Used",
+    "Нещодавно використані"
+  ],
+  [
+    "Search...",
+    "Пошук…"
+  ],
+  [
+    "{0} items selected",
+    "Вибрано записів: {0}"
+  ],
+  [
+    "Type To Search",
+    "Почніть вводити для пошуку"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Деякі вибрані записи не можна видалити, бо у вас немає права запису в їхні сховища. Видалити решту записів?"
+  ],
+  [
+    "Yes",
+    "Так"
+  ],
+  [
+    "No",
+    "Ні"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "Деякі записи не можна видалити"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Справді видалити ці записи? Цю дію неможливо скасувати!"
+  ],
+  [
+    "Delete {0} Items",
+    "Видалити записи ({0})"
+  ],
+  [
+    "Delete Items",
+    "Видалити записи"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Частина вибраних записів має вкладення, тож їх не можна перемістити. Перемістити решту записів?"
+  ],
+  [
+    "Items with Attachments",
+    "Записи з вкладеннями"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Деякі вибрані записи не можна перемістити, бо у вас немає права запису в їхні сховища. Перемістити решту записів?"
+  ],
+  [
+    "Read-Only Items",
+    "Записи лише для читання"
+  ],
+  [
+    "Authentication Failed",
+    "Не вдалося пройти автентифікацію"
+  ],
+  [
+    "Try Again",
+    "Спробувати ще раз"
+  ],
+  [
+    "Try Another Method",
+    "Спробувати інший спосіб"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Введіть дійсну електронну адресу!"
+  ],
+  [
+    "Invalid Email Address",
+    "Недійсна електронна адреса"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Облікового запису із цією електронною адресою немає!"
+  ],
+  [
+    "Sign Up",
+    "Зареєструватися"
+  ],
+  [
+    "Account Not Found",
+    "Обліковий запис не знайдено"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Додати цей пристрій до довірених?"
+  ],
+  [
+    "Add Trusted Device",
+    "Додати довірений пристрій"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "Не вдалося підтвердити вашу електронну адресу. Почніть спочатку!"
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Хибний головний пароль. Спробуйте ще раз!"
+  ],
+  [
+    "Can't remember your master password?",
+    "Не пам’ятаєте головного пароля?"
+  ],
+  [
+    "Recover Account",
+    "Відновити обліковий запис"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "Не вдалося перевірити сеанс. Почніть спочатку!"
+  ],
+  [
+    "Login Failed",
+    "Не вдалося ввійти"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "Радимо використати випадково згенерований надійний пароль, який легко запам’ятати."
+  ],
+  [
+    "Keep This One",
+    "Залишити цей пароль"
+  ],
+  [
+    "Generate Another",
+    "Згенерувати інший"
+  ],
+  [
+    "Choose My Own",
+    "Вибрати власний"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Бажаєте інший головний пароль?"
+  ],
+  [
+    "Choose Own Master Password",
+    "Вибрати власний головний пароль"
+  ],
+  [
+    "Master password",
+    "Головний пароль"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "Введений пароль слабкий, тому зловмисникам легше зламати захист ваших даних. Використайте довший пароль або поєднайте великі й малі літери, спеціальні символи та цифри!"
+  ],
+  [
+    "Choose Different Password",
+    "Вибрати інший пароль"
+  ],
+  [
+    "Use Anyway",
+    "Усе одно використати"
+  ],
+  [
+    "WARNING: Weak Password",
+    "УВАГА! Слабкий пароль"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "Введені головні паролі не збігаються. Спробуйте ще раз!"
+  ],
+  [
+    "Server error.",
+    "Помилка сервера."
+  ],
+  [
+    "Sign-Up Failed",
+    "Не вдалося зареєструватися"
+  ],
+  [
+    "An account with this email address already exists!",
+    "Обліковий запис із цією адресою вже існує!"
+  ],
+  [
+    "Login",
+    "Увійти"
+  ],
+  [
+    "Change Email",
+    "Змінити електронну адресу"
+  ],
+  [
+    "Account Exists",
+    "Обліковий запис уже існує"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Ви ще не маєте облікового запису Padloc 4, але ми знайшли обліковий запис зі старішої версії. Перенести його до Padloc 4 зараз?"
+  ],
+  [
+    "Migrate",
+    "Перенести"
+  ],
+  [
+    "Learn More",
+    "Докладніше"
+  ],
+  [
+    "Migrating Account",
+    "Перенесення облікового запису"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "Ваш обліковий запис і всі пов’язані дані перенесено! Видалити старий обліковий запис?"
+  ],
+  [
+    "Delete Legacy Account",
+    "Видалити старий обліковий запис"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Готово! Старі версії застосунку не підтримують вхід до облікового запису Padloc 4. Установіть останню версію на всіх пристроях. (Посилання для всіх платформ є на сторінці https://padloc.app/downloads/). Приємного користування Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "Перенесення завершено"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Не вдалося завершити перенесення даних."
+  ],
+  [
+    "Migration Failed",
+    "Перенесення не вдалося"
+  ],
+  [
+    "Admin Portal",
+    "Портал адміністратора"
+  ],
+  [
+    "has invited you to join their Space",
+    "запрошує вас до свого Space"
+  ],
+  [
+    "Enter email address",
+    "Введіть електронну адресу"
+  ],
+  [
+    "Email Address",
+    "Електронна адреса"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Вітаємо! Введіть електронну адресу, щоб продовжити."
+  ],
+  [
+    "Continue",
+    "Продовжити"
+  ],
+  [
+    "Display name",
+    "Ім’я для показу"
+  ],
+  [
+    "Enter display name",
+    "Введіть ім’я для показу"
+  ],
+  [
+    "Create Account",
+    "Створити обліковий запис"
+  ],
+  [
+    "Master Password",
+    "Головний пароль"
+  ],
+  [
+    "Say hello to your",
+    "Ось ваш"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Торкніться, щоб показати]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Наведіть вказівник, щоб показати]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Цю випадкову парольну фразу створено спеціально для вас. Вона надійна й легко запам’ятовується."
+  ],
+  [
+    "Don't like it?",
+    "Не подобається?"
+  ],
+  [
+    "Try Another One",
+    "Спробувати інший"
+  ],
+  [
+    "Choose Your Own",
+    "Вибрати власний"
+  ],
+  [
+    "Change Name",
+    "Змінити ім’я"
+  ],
+  [
+    "Repeat Master Password",
+    "Повторіть головний пароль"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "Головний пароль — останній пароль, який вам потрібно запам’ятати. Ніколи й нікому не повідомляйте його, навіть нам! Радимо записати пароль на папері та тримати в безпечному місці, принаймні доки добре його не запам’ятаєте."
+  ],
+  [
+    "Change Password",
+    "Змінити пароль"
+  ],
+  [
+    "All set!",
+    "Готово!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "Обліковий запис створено. Приємного користування {0}!"
+  ],
+  [
+    "Get Started",
+    "Почати"
+  ],
+  [
+    "Owner",
+    "Власник"
+  ],
+  [
+    "Admin",
+    "Адміністратор"
+  ],
+  [
+    "Member",
+    "Учасник"
+  ],
+  [
+    "Provisioned",
+    "Надано автоматично"
+  ],
+  [
+    "Suspended",
+    "Призупинено"
+  ],
+  [
+    "No access",
+    "Немає доступу"
+  ],
+  [
+    "Group",
+    "Група"
+  ],
+  [
+    "Read",
+    "Читання"
+  ],
+  [
+    "Write",
+    "Запис"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "У цьому Space ще немає груп."
+  ],
+  [
+    "Add to group",
+    "Додати до групи"
+  ],
+  [
+    "Remove from {0}",
+    "Вилучити з {0}"
+  ],
+  [
+    "Add to {0}",
+    "Додати до {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Під час обробки запиту сталася помилка. Спробуйте пізніше!"
+  ],
+  [
+    "Couldn’t Save Member",
+    "Не вдалося зберегти дані учасника"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "Справді вилучити цього учасника зі Space?"
+  ],
+  [
+    "Remove Member",
+    "Вилучити учасника"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "Не вдалося вилучити учасника"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Справді призначити цього учасника адміністратором? Адміністратори можуть керувати сховищами, групами та дозволами."
+  ],
+  [
+    "Make Admin",
+    "Призначити адміністратором"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "Не вдалося призначити адміністратора"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Справді передати право власності на цей Space користувачу {0}?"
+  ],
+  [
+    "Make Owner",
+    "Призначити власником"
+  ],
+  [
+    "Transfer Ownership",
+    "Передати право власності"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Право власності на Space передано!"
+  ],
+  [
+    "Ownership Transferred",
+    "Право власності передано"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "Не вдалося передати право власності"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Справді позбавити цього учасника прав адміністратора?"
+  ],
+  [
+    "Remove Admin",
+    "Зняти права адміністратора"
+  ],
+  [
+    "Remove Admin Role",
+    "Зняти роль адміністратора"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "Не вдалося зняти роль адміністратора"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Справді призупинити членство цього учасника?"
+  ],
+  [
+    "Suspend Member",
+    "Призупинити членство"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "Не вдалося призупинити членство"
+  ],
+  [
+    "No member selected.",
+    "Учасника не вибрано."
+  ],
+  [
+    "Suspend",
+    "Призупинити"
+  ],
+  [
+    "Unsuspend",
+    "Поновити"
+  ],
+  [
+    "Member access",
+    "Доступ учасника"
+  ],
+  [
+    "Close",
+    "Закрити"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "Щоб синхронізувати це сховище, потрібна новіша версія {0}. Оновіть застосунок до останньої версії!"
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Не вдалося синхронізувати сховище, бо ви втратили доступ до нього."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Не вдалося синхронізувати сховище, бо зараз у вас немає доступу до його даних."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Під час синхронізації сховища сталася невідома помилка. Якщо проблема не зникне, зверніться до служби підтримки."
+  ],
+  [
+    "My Vault",
+    "Моє сховище"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "Вам ще не надали доступу до спільних сховищ."
+  ],
+  [
+    "Manage",
+    "Керувати"
+  ],
+  [
+    "New Space",
+    "Новий Space"
+  ],
+  [
+    "Manage Tags",
+    "Керувати тегами"
+  ],
+  [
+    "Support",
+    "Підтримка"
+  ],
+  [
+    "Lock App",
+    "Заблокувати застосунок"
+  ],
+  [
+    "Theme:",
+    "Тема:"
+  ],
+  [
+    "Last Sync:",
+    "Остання синхронізація:"
+  ],
+  [
+    "{0} Items",
+    "записи ({0})"
+  ],
+  [
+    "Move {0} To",
+    "Перемістити {0} до"
+  ],
+  [
+    "No target vaults available!",
+    "Немає доступних цільових сховищ!"
+  ],
+  [
+    "Vault",
+    "Сховище"
+  ],
+  [
+    "Move Item",
+    "Перемістити запис"
+  ],
+  [
+    "Move Items",
+    "Перемістити записи"
+  ],
+  [
+    "Couldn’t Move Items",
+    "Не вдалося перемістити записи"
+  ],
+  [
+    "Members",
+    "Учасники"
+  ],
+  [
+    "Groups",
+    "Групи"
+  ],
+  [
+    "Vaults",
+    "Сховища"
+  ],
+  [
+    "via",
+    "через"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "У цьому Space ще немає сховищ."
+  ],
+  [
+    "Access to {0}",
+    "Доступ до {0}"
+  ],
+  [
+    "Add members",
+    "Додати учасників"
+  ],
+  [
+    "Search members",
+    "Шукати учасників"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Справді видалити цей Space? Ви втратите всі пов’язані сховища й дані в них. Цю дію неможливо скасувати."
+  ],
+  [
+    "Delete Space",
+    "Видалити Space"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Введіть «DELETE» для підтвердження"
+  ],
+  [
+    "Space deleted successfully.",
+    "Space видалено."
+  ],
+  [
+    "Rename Space",
+    "Перейменувати Space"
+  ],
+  [
+    "Company Name",
+    "Назва компанії"
+  ],
+  [
+    "Enter company name",
+    "Введіть назву компанії"
+  ],
+  [
+    "Please enter a name!",
+    "Введіть назву!"
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Замінити криптографічні ключі цього Space? Усім учасникам доведеться ще раз підтвердити членство, але дані буде збережено."
+  ],
+  [
+    "Confirm",
+    "Підтвердити"
+  ],
+  [
+    "Rotate Space Keys",
+    "Замінити ключі Space"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Криптографічні ключі Space замінено. Усім учасникам надіслано запити на підтвердження членства."
+  ],
+  [
+    "Space Keys Rotated",
+    "Ключі Space замінено"
+  ],
+  [
+    "Key Rotation Failed",
+    "Не вдалося замінити ключі"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Увімкнути синхронізацію каталогу через SCIM для цього Space? Ви отримаєте унікальну URL-адресу для налаштування синхронізації та додавання учасників на сервері Active Directory або LDAP."
+  ],
+  [
+    "Enable Directory Sync",
+    "Увімкнути синхронізацію каталогу"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Вимкнути синхронізацію каталогу? Учасники більше не синхронізуватимуться й не додаватимуться автоматично."
+  ],
+  [
+    "Disable Directory Sync",
+    "Вимкнути синхронізацію каталогу"
+  ],
+  [
+    "Security",
+    "Безпека"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Замінити криптографічні ключі"
+  ],
+  [
+    "Billing",
+    "Оплата"
+  ],
+  [
+    "Manage Billing",
+    "Керувати оплатою"
+  ],
+  [
+    "Change Space Name",
+    "Змінити назву Space"
+  ],
+  [
+    "Directory Sync",
+    "Синхронізація каталогу"
+  ],
+  [
+    "SCIM Tenant Url",
+    "URL-адреса клієнта SCIM"
+  ],
+  [
+    "Tenant URL",
+    "URL-адреса клієнта"
+  ],
+  [
+    "SCIM Secret Token",
+    "Секретний токен SCIM"
+  ],
+  [
+    "Secret Token",
+    "Секретний токен"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "Створено запрошень: {0}"
+  ],
+  [
+    "Invites Created",
+    "Запрошення створено"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "Запрошення, що очікують вашого підтвердження"
+  ],
+  [
+    "Create Group",
+    "Створити групу"
+  ],
+  [
+    "Create Vault",
+    "Створити сховище"
+  ],
+  [
+    "This Space is frozen",
+    "Цей Space заморожено"
+  ],
+  [
+    "Review Billing",
+    "Перевірити оплату"
+  ],
+  [
+    "Frozen",
+    "Заморожено"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "У цьому Space ще немає запрошень."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "Не вдалося відсканувати QR-код. Помилка: "
+  ],
+  [
+    "QR Scan Failed",
+    "Не вдалося відсканувати QR-код"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "Не вдалося зупинити сканер QR-кодів. Закрийте й знову відкрийте застосунок."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "Не вдалося зупинити сканер"
+  ],
+  [
+    "Public Key Fingerprint",
+    "Відбиток відкритого ключа"
+  ],
+  [
+    "Back To Login",
+    "Назад до входу"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Введіть електронну адресу й новий головний пароль."
+  ],
+  [
+    "New Master Password",
+    "Новий головний пароль"
+  ],
+  [
+    "Enter new master password",
+    "Введіть новий головний пароль"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "УВАГА! Слабкий пароль!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "ВАЖЛИВО! УВАЖНО ПРОЧИТАЙТЕ: {0} влаштовано так, що навіть за бажання ми не можемо отримати доступ до зашифрованих даних у жодному з ваших сховищ. Це необхідно для захисту ваших даних, але має такі наслідки:"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "Усі дані в особистому сховищі буде втрачено назавжди без можливості відновлення."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Ваше членство в усіх Spaces буде тимчасово призупинено до підтвердження власниками."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Членство всіх учасників у ваших Spaces буде тимчасово призупинено до вашого підтвердження."
+  ],
+  [
+    "Please enter a master password!",
+    "Введіть головний пароль!"
+  ],
+  [
+    "Master Password Required",
+    "Потрібен головний пароль"
+  ],
+  [
+    "Passwords Don’t Match",
+    "Паролі не збігаються"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "Усі дані в особистому сховищі **БУДЕ ВИДАЛЕНО** без можливості відновлення!"
+  ],
+  [
+    "Delete data and recover account",
+    "Видалити дані й відновити обліковий запис"
+  ],
+  [
+    "Account recovery successful!",
+    "Обліковий запис відновлено!"
+  ],
+  [
+    "Account Recovery",
+    "Відновлення облікового запису"
+  ],
+  [
+    "All",
+    "Усі"
+  ],
+  [
+    "Info",
+    "Інформація"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Усі звіти про безпеку вимкнено."
+  ],
+  [
+    "Enable In Settings",
+    "Увімкнути в налаштуваннях"
+  ],
+  [
+    "Text Mode",
+    "Текстовий режим"
+  ],
+  [
+    "Bold",
+    "Жирний"
+  ],
+  [
+    "Italic",
+    "Курсив"
+  ],
+  [
+    "Strikethrough",
+    "Закреслення"
+  ],
+  [
+    "Unordered List",
+    "Маркований список"
+  ],
+  [
+    "Ordered List",
+    "Нумерований список"
+  ],
+  [
+    "Blockquote",
+    "Цитата"
+  ],
+  [
+    "Code Block",
+    "Блок коду"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Вставити горизонтальну лінію"
+  ],
+  [
+    "Enter note",
+    "Введіть нотатку"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Перетягніть або використайте стрілки вгору й униз, щоб змінити порядок"
+  ],
+  [
+    "Clear search",
+    "Очистити пошук"
+  ],
+  [
+    "Read-only",
+    "Лише для читання"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Справді змінити електронну адресу на {0}? Введіть головний пароль, щоб продовжити."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "УВАГА! Ваше членство в усіх Spaces, які вам не належать, буде призупинено. Ви втратите доступ до спільних сховищ, доки власник відповідного Space не поновить ваше членство."
+  ],
+  [
+    "Change Email Address",
+    "Змінити електронну адресу"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "Електронну адресу змінено!"
+  ],
+  [
+    "Couldn’t Change Email",
+    "Не вдалося змінити електронну адресу"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "Не вдалося зберегти ім’я для показу"
+  ],
+  [
+    "Do you really want to log out?",
+    "Справді вийти?"
+  ],
+  [
+    "Log Out",
+    "Вийти"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Введіть головний пароль, щоб продовжити."
+  ],
+  [
+    "Delete Account",
+    "Видалити обліковий запис"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Справді видалити цей обліковий запис? Ви втратите всі пов’язані з ним сховища та їхній вміст, а всі активні передплати буде негайно скасовано. Цю дію неможливо скасувати!"
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Разом з обліковим записом буде видалено такі ваші Spaces:"
+  ],
+  [
+    "Account",
+    "Обліковий запис"
+  ],
+  [
+    "Profile",
+    "Профіль"
+  ],
+  [
+    "Email",
+    "Електронна пошта"
+  ],
+  [
+    "Display Name",
+    "Ім’я для показу"
+  ],
+  [
+    "Account Actions",
+    "Дії з обліковим записом"
+  ],
+  [
+    "Display",
+    "Вигляд"
+  ],
+  [
+    "Theme",
+    "Тема"
+  ],
+  [
+    "System",
+    "Системна"
+  ],
+  [
+    "Light",
+    "Світла"
+  ],
+  [
+    "Dark",
+    "Темна"
+  ],
+  [
+    "List View",
+    "Вигляд списку"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "Показувати поля під назвою кожного запису. Вимкніть цю опцію, щоб зробити список компактнішим."
+  ],
+  [
+    "Show Fields",
+    "Показувати поля"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "Показувати вміст прихованого поля в списку записів сховища, коли наводите на нього вказівник."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "Показувати приховані поля при наведенні"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "Автоматично завантажувати піктограми сайтів для записів з URL-адресою."
+  ],
+  [
+    "Enable Favicons",
+    "Увімкнути піктограми сайтів"
+  ],
+  [
+    "Detail View",
+    "Детальний вигляд"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "Показувати приховані значення, як-от паролі й номери кредитних карток, коли наводите на них вказівник."
+  ],
+  [
+    "Extension",
+    "Розширення"
+  ],
+  [
+    "Badge",
+    "Індикатор"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Якщо ввімкнути цю опцію, на піктограмі розширення з’явиться індикатор із кількістю записів, що відповідають активній вкладці, якщо такі є. ПРИМІТКА. Зміна може набути чинності протягом хвилини."
+  ],
+  [
+    "Enable Badge",
+    "Увімкнути індикатор"
+  ],
+  [
+    "Please enter your current password!",
+    "Введіть поточний пароль!"
+  ],
+  [
+    "Change Master Password",
+    "Змінити головний пароль"
+  ],
+  [
+    "Enter Current Password",
+    "Введіть поточний пароль"
+  ],
+  [
+    "Enter current password",
+    "Введіть поточний пароль"
+  ],
+  [
+    "Now choose a new master password!",
+    "Тепер виберіть новий головний пароль!"
+  ],
+  [
+    "Enter New Password",
+    "Введіть новий пароль"
+  ],
+  [
+    "Enter new password",
+    "Введіть новий пароль"
+  ],
+  [
+    "Please enter a password!",
+    "Введіть пароль!"
+  ],
+  [
+    "Please confirm your new password!",
+    "Підтвердьте новий пароль!"
+  ],
+  [
+    "Repeat New Password",
+    "Повторіть новий пароль"
+  ],
+  [
+    "Repeat new password",
+    "Повторіть новий пароль"
+  ],
+  [
+    "Master password changed successfully.",
+    "Головний пароль успішно змінено."
+  ],
+  [
+    "Master Password Changed",
+    "Головний пароль змінено"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Справді вимкнути біометричне розблокування на цьому пристрої?"
+  ],
+  [
+    "Disable",
+    "Вимкнути"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Вимкнути біометричне розблокування"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Який тип засобу багатофакторної автентифікації ви хочете додати?"
+  ],
+  [
+    "Failed to add authenticator",
+    "Не вдалося додати засіб автентифікації"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Справді видалити цей засіб автентифікації?"
+  ],
+  [
+    "Delete Authenticator",
+    "Видалити засіб автентифікації"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Справді завершити цей сеанс?"
+  ],
+  [
+    "Revoke",
+    "Відкликати"
+  ],
+  [
+    "Revoke Session",
+    "Завершити сеанс"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Справді вилучити цей пристрій зі списку довірених?"
+  ],
+  [
+    "Remove Trusted Device",
+    "Вилучити довірений пристрій"
+  ],
+  [
+    "The test was successfull!",
+    "Перевірка пройшла успішно!"
+  ],
+  [
+    "Test Authenticator",
+    "Перевірити засіб автентифікації"
+  ],
+  [
+    "Test failed!",
+    "Перевірка не вдалася!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "Перевірка не вдалася! Помилка: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Справді скасувати біометричне розблокування для пристрою «{0}»?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Скасувати біометричне розблокування"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Багатофакторна автентифікація"
+  ],
+  [
+    "not activated",
+    "не активовано"
+  ],
+  [
+    "revoked",
+    "відкликано"
+  ],
+  [
+    "never",
+    "ніколи"
+  ],
+  [
+    "Test",
+    "Перевірити"
+  ],
+  [
+    "Add MFA Method",
+    "Додати метод MFA"
+  ],
+  [
+    "Unknown Device",
+    "Невідомий пристрій"
+  ],
+  [
+    "Active Sessions",
+    "Активні сеанси"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "Активні сеанси показують, на яких пристроях чи в яких браузерах ви зараз увійшли в обліковий запис. Якщо закрити чи видалити застосунок Padloc (або закрити вкладку браузера у вебверсії), сеанси не завершаться автоматично. Тому серед активних сеансів можуть бути пристрої, на яких ви давно не користувалися Padloc. Якщо ви не знаєте, якому пристрою належить сеанс, просто завершіть його."
+  ],
+  [
+    "Unknown",
+    "Невідомо"
+  ],
+  [
+    "Unknown City",
+    "Невідоме місто"
+  ],
+  [
+    "Unknown Country",
+    "Невідома країна"
+  ],
+  [
+    "Current Session",
+    "Поточний сеанс"
+  ],
+  [
+    "Trusted Devices",
+    "Довірені пристрої"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "На довірених пристроях багатофакторна автентифікація не потрібна, тому для входу достатньо електронної адреси й головного пароля. Якщо ви втратили якийсь із цих пристроїв або не впізнаєте його, обов’язково вилучіть його зі списку."
+  ],
+  [
+    "Current Device",
+    "Поточний пристрій"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "У вас ще немає довірених пристроїв."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "Цей пристрій не підтримує біометричне розблокування."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "Увімкнути біометричне розблокування"
+  ],
+  [
+    "Manage other devices",
+    "Керувати іншими пристроями"
+  ],
+  [
+    "Weak Passwords",
+    "Слабкі паролі"
+  ],
+  [
+    "Reused Passwords",
+    "Повторно використані паролі"
+  ],
+  [
+    "Compromised Passwords",
+    "Скомпрометовані паролі"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Записи, термін дії яких скоро спливає або вже сплив"
+  ],
+  [
+    "Email Notifications",
+    "Сповіщення електронною поштою"
+  ],
+  [
+    "Failed Login Attempts",
+    "Невдалі спроби входу"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Нові входи (з нових або недовірених пристроїв)"
+  ],
+  [
+    "Auto Lock",
+    "Автоматичне блокування"
+  ],
+  [
+    "Lock Automatically",
+    "Блокувати автоматично"
+  ],
+  [
+    " min",
+    " хв"
+  ],
+  [
+    "After",
+    "Через"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Введіть нову назву тегу."
+  ],
+  [
+    "Rename Tag",
+    "Перейменувати тег"
+  ],
+  [
+    "Enter tag name",
+    "Введіть назву тегу"
+  ],
+  [
+    "Create Tag",
+    "Створити тег"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Справді видалити цей тег? Його буде вилучено з усіх записів у сховищах."
+  ],
+  [
+    "Delete Tag",
+    "Видалити тег"
+  ],
+  [
+    "You don't have any tags yet.",
+    "У вас ще немає тегів."
+  ],
+  [
+    "Unlist",
+    "Приховати зі списку"
+  ],
+  [
+    "Unlisted",
+    "Приховані в списку"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "Приховані теги й далі відображаються в записах сховища, але не в головному меню чи підказках."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "У вас немає прихованих тегів."
+  ],
+  [
+    "Remove From Unlisted",
+    "Повернути до списку"
+  ],
+  [
+    "Tools",
+    "Інструменти"
+  ],
+  [
+    "Import / Export",
+    "Імпорт / експорт"
+  ],
+  [
+    "Import...",
+    "Імпортувати…"
+  ],
+  [
+    "Export...",
+    "Експортувати…"
+  ],
+  [
+    "Add Tag",
+    "Додати тег"
+  ],
+  [
+    "Add Tag...",
+    "Додати тег…"
+  ],
+  [
+    "Type tag name...",
+    "Введіть назву тегу…"
+  ],
+  [
+    "Invalid Code",
+    "Недійсний код"
+  ],
+  [
+    "Welcome back,",
+    "З поверненням,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "Введіть головний пароль, щоб розблокувати застосунок."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "З поверненням! Введіть головний пароль, щоб розблокувати застосунок."
+  ],
+  [
+    "Logged In As",
+    "Ви ввійшли як"
+  ],
+  [
+    "Enter master password.",
+    "Введіть головний пароль."
+  ],
+  [
+    "Unlock",
+    "Розблокувати"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "Забагато невдалих спроб розблокування. Потрібно ввійти знову."
+  ],
+  [
+    "Failed To Unlock",
+    "Не вдалося розблокувати"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Неправильний пароль! Спробуйте ще раз."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Справді вийти з цього облікового запису?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "Термін дії біометричного розблокування сплив. Завершіть налаштування, щоб увімкнути його знову."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Не вдалося розблокувати за біометричними даними"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "Не вдалося розблокувати за біометричними даними! Причина: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Перевищено ліміт сховища!"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "Не вдалося вивантажити файл! Спробуйте ще раз!"
+  ],
+  [
+    "uploading... {0}/{1}",
+    "вивантаження… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "Повторити вивантаження"
+  ],
+  [
+    "Upload",
+    "Вивантажити"
+  ],
+  [
+    "Items",
+    "Записи"
+  ],
+  [
+    "Access for {0}",
+    "Доступ для {0}"
+  ],
+  [
+    "New Vault",
+    "Нове сховище"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Введіть назву сховища!"
+  ],
+  [
+    "Vault name required!",
+    "Назва сховища обов’язкова!"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Введіть іншу назву сховища!"
+  ],
+  [
+    "Reserved Name!",
+    "Зарезервована назва!"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Призначте цьому сховищу принаймні одного учасника або групу!"
+  ],
+  [
+    "Vault Access Required",
+    "Потрібен доступ до сховища"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "Не вдалося зберегти сховище"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Справді видалити це сховище? Усі дані в ньому буде втрачено! Цю дію неможливо скасувати."
+  ],
+  [
+    "Delete Vault",
+    "Видалити сховище"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Сховище успішно видалено!"
+  ],
+  [
+    "No vault selected.",
+    "Сховище не вибрано."
+  ],
+  [
+    "Vault access",
+    "Доступ до сховища"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "Застосунку не вдалося підключитися до наших серверів. Перевірте з’єднання з інтернетом або спробуйте пізніше!"
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "У вас немає записів зі слабкими паролями!"
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "У вас немає записів із повторно використаними паролями!"
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "У вас немає записів зі скомпрометованими паролями!"
+  ],
+  [
+    "You don't have any expired items!",
+    "У вас немає записів, термін дії яких минув!"
+  ],
+  [
+    "You don't have any insecure items!",
+    "У вас немає незахищених записів!"
+  ],
+  [
+    "Expired Items",
+    "Записи, термін дії яких минув"
+  ],
+  [
+    "Insecure",
+    "Незахищені"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "Паролі вважаються слабкими, якщо вони надто короткі, складаються з одноманітних символів або містять поширені слова чи фрази. Зазвичай вони недостатньо захищають від автоматизованого підбору. Замініть їх на надійні випадково згенеровані паролі."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Наполегливо радимо не використовувати один пароль у кількох місцях. Витік даних в одному з них одразу поставить під загрозу всі інші облікові записи з таким самим паролем. Радимо генерувати надійний, випадковий та унікальний пароль для кожного запису в сховищі."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "Скомпрометовані паролі — це паролі, які виявлено під час порівняння з базою відомих витоків даних. Їх більше не можна вважати безпечними, тому їх слід негайно змінити."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Термін дії записів спливає, якщо їх не оновлювати протягом заданої кількості днів. Якнайшвидше змініть дані в таких записах."
+  ],
+  [
+    "One-Time Password",
+    "Одноразовий пароль"
+  ],
+  [
+    "Card Number",
+    "Номер картки"
+  ],
+  [
+    "Card Owner",
+    "Власник картки"
+  ],
+  [
+    "Valid Until",
+    "Дійсна до"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Нотатки"
+  ],
+  [
+    "Other Username",
+    "Інше ім’я користувача"
+  ],
+  [
+    "Cardholder Name",
+    "Ім’я власника картки"
+  ],
+  [
+    "Expiry Date",
+    "Дата завершення терміну дії"
+  ],
+  [
+    "Zip Code",
+    "Поштовий індекс"
+  ],
+  [
+    "Full Name",
+    "Повне ім’я"
+  ],
+  [
+    "Phone Number",
+    "Номер телефону"
+  ],
+  [
+    "Address 1",
+    "Адреса, рядок 1"
+  ],
+  [
+    "Address 2",
+    "Адреса, рядок 2"
+  ],
+  [
+    "City",
+    "Місто"
+  ],
+  [
+    "Country",
+    "Країна"
+  ],
+  [
+    "State",
+    "Штат / область"
+  ],
+  [
+    "{0} on {1}",
+    "{0} на {1}"
+  ],
+  [
+    "{0} Device",
+    "Пристрій {0}"
+  ],
+  [
+    "Authentication type not supported!",
+    "Цей тип автентифікації не підтримується!"
+  ],
+  [
+    "Setup Canceled",
+    "Налаштування скасовано"
+  ],
+  [
+    "The request was canceled.",
+    "Запит скасовано."
+  ],
+  [
+    "Feature Unavailable",
+    "Функція недоступна"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "Ваш обліковий запис заморожено. Ви й далі маєте доступ до наявних даних, але не можете створювати нові записи в сховищах або редагувати наявні."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "Дію вашого облікового запису призупинено, тому ви більше не можете користуватися цим сервісом. Якщо вважаєте, що це помилка, зверніться до адміністратора сервісу або служби підтримки."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "Наразі у вас немає дозволу користуватися цим сервісом. Зверніться до адміністратора сервісу, щоб отримати доступ."
+  ],
+  [
+    "Active",
+    "Активний"
+  ],
+  [
+    "Account Deleted",
+    "Обліковий запис видалено"
+  ],
+  [
+    "Account Frozen",
+    "Обліковий запис заморожено"
+  ],
+  [
+    "Account Suspended",
+    "Дію облікового запису призупинено"
+  ],
+  [
+    "Access Denied",
+    "У доступі відмовлено"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "Термін дії сеансу минув. Увійдіть знову!"
+  ],
+  [
+    "Session Expired",
+    "Термін дії сеансу минув"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Деякі дані вашого облікового запису збережено в новішій версії застосунку, тож їх неможливо декодувати. Установіть останню версію!"
+  ],
+  [
+    "Update Required",
+    "Потрібне оновлення"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Справді залишити цю сторінку? Усі зміни буде втрачено."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "Оновлення готове до встановлення! Установити зараз?"
+  ],
+  [
+    "Install & Reload",
+    "Установити й перезавантажити"
+  ],
+  [
+    "Later",
+    "Пізніше"
+  ],
+  [
+    "Update Available",
+    "Доступне оновлення"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc не вдалося виконати запит. Перевірте, чи можна синхронізувати сховище, або виберіть іншого постачальника."
+  ],
+  [
+    "Create New Item",
+    "Створити новий запис"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "Ключ доступу збережено в {0}."
+  ],
+  [
+    "Passkey Saved",
+    "Ключ доступу збережено"
+  ],
+  [
+    "Open Item",
+    "Відкрити запис"
+  ],
+  [
+    "Save Passkey",
+    "Зберегти ключ доступу"
+  ],
+  [
+    "Sign In",
+    "Увійти"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Зберегти ключ доступу в Padloc?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Увійти за допомогою ключа доступу?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "У Padloc немає відповідних ключів доступу."
+  ],
+  [
+    "Save to",
+    "Зберегти в"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Кожен, хто має доступ до цього сховища, може ввійти за допомогою цього ключа доступу."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Щоб зберегти новий запис із власною назвою, перезавантажте розширення Padloc і оновіть цю сторінку."
+  ],
+  [
+    "Working…",
+    "Обробка…"
+  ],
+  [
+    "Use Another Provider",
+    "Вибрати іншого постачальника"
+  ],
+  [
+    "owner",
+    "власник"
+  ],
+  [
+    "Raw Data",
+    "Необроблені дані"
+  ],
+  [
+    "Done",
+    "Готово"
+  ],
+  [
+    "Accounts",
+    "Облікові записи"
+  ],
+  [
+    "Logs",
+    "Журнали"
+  ],
+  [
+    "lines",
+    "рядків"
+  ],
+  [
+    "Time",
+    "Час"
+  ],
+  [
+    "Class",
+    "Клас"
+  ],
+  [
+    "User",
+    "Користувач"
+  ],
+  [
+    "Device",
+    "Пристрій"
+  ],
+  [
+    "App Version",
+    "Версія застосунку"
+  ],
+  [
+    "Location",
+    "Місцезнаходження"
+  ],
+  [
+    "Unknown Location",
+    "Невідоме місцезнаходження"
+  ],
+  [
+    "Changes",
+    "Зміни"
+  ],
+  [
+    "Object",
+    "Об’єкт"
+  ],
+  [
+    "Audit Logs",
+    "Журнали аудиту"
+  ],
+  [
+    "API Requests",
+    "Запити API"
+  ],
+  [
+    "Display events between",
+    "Показати події від"
+  ],
+  [
+    "and",
+    "до"
+  ],
+  [
+    "Apply",
+    "Застосувати"
+  ],
+  [
+    "Filter By Email Address...",
+    "Фільтрувати за електронною адресою…"
+  ],
+  [
+    "Action",
+    "Дія"
+  ],
+  [
+    "Endpoint",
+    "Кінцева точка"
+  ],
+  [
+    "Response Time",
+    "Час відповіді"
+  ],
+  [
+    "admin",
+    "адміністратор"
+  ],
+  [
+    "Request",
+    "Запит"
+  ],
+  [
+    "Method",
+    "Метод"
+  ],
+  [
+    "Params",
+    "Параметри"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Вам надано доступ до цього сховища, але побачити його вміст ви зможете лише після того, як хтось інший із доступом до нього ввійде у свій обліковий запис. Коли ви отримаєте повний доступ, це попередження зникне автоматично."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Не вдалося синхронізувати локальні зміни в сховищі через проблему з отриманням даних про Space, якому воно належить. Якщо проблема не зникне, зверніться до служби підтримки!"
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Не вдалося синхронізувати локальні зміни, оскільки Space, якому належить це сховище, заморожено."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "Не вдалося синхронізувати локальні зміни, оскільки у вас немає права запису в це сховище."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "Оновіть сервер Padloc, щоб синхронізувати сховища з ключами доступу."
+  ],
+  [
+    "This group name is not available!",
+    "Ця назва групи недоступна!"
+  ],
+  [
+    "Open",
+    "Відкрити"
+  ],
+  [
+    "Date",
+    "Дата"
+  ],
+  [
+    "Month",
+    "Місяць"
+  ],
+  [
+    "Credit Card Number",
+    "Номер кредитної картки"
+  ],
+  [
+    "PIN",
+    "PIN"
+  ],
+  [
+    "Plain Text",
+    "Звичайний текст"
+  ],
+  [
+    "Richtext / Markdown",
+    "Форматований текст / Markdown"
+  ],
+  [
+    "Website / App",
+    "Сайт / застосунок"
+  ],
+  [
+    "Computer",
+    "Комп’ютер"
+  ],
+  [
+    "Credit Card",
+    "Кредитна картка"
+  ],
+  [
+    "Bank Account",
+    "Банківський рахунок"
+  ],
+  [
+    "Account Owner",
+    "Власник рахунку"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "PIN-код картки"
+  ],
+  [
+    "WIFI Password",
+    "Пароль Wi-Fi"
+  ],
+  [
+    "Passport",
+    "Паспорт"
+  ],
+  [
+    "Passport Number",
+    "Номер паспорта"
+  ],
+  [
+    "Birthdate",
+    "Дата народження"
+  ],
+  [
+    "Birthplace",
+    "Місце народження"
+  ],
+  [
+    "Issued On",
+    "Дата видачі"
+  ],
+  [
+    "Note",
+    "Нотатка"
+  ],
+  [
+    "Authenticator",
+    "Засіб автентифікації"
+  ],
+  [
+    "Document",
+    "Документ"
+  ],
+  [
+    "Custom",
+    "Власний"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "Підтвердження електронної адреси (ID запиту: {0})"
+  ],
+  [
+    "Verify your email",
+    "Підтвердьте електронну адресу"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Введіть цей код у Padloc, щоб підтвердити електронну адресу."
+  ],
+  [
+    "Request ID",
+    "ID запиту"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Якщо ви не запитували цей код, можете проігнорувати лист. Ніколи й нікому не повідомляйте свій код."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Вам знадобиться код підтвердження, який власник Space надіслав окремо."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} запрошує вас приєднатися до Space «{2}» у {1}"
+  ],
+  [
+    "You’re invited to a Space",
+    "Вас запрошено до Space"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} запрошує вас приєднатися до {1} у Padloc."
+  ],
+  [
+    "View Invite",
+    "Переглянути запрошення"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Підтвердьте своє членство в Space «{1}» у {0}"
+  ],
+  [
+    "Confirm your membership",
+    "Підтвердьте своє членство"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} просить вас підтвердити членство в Space {1} у Padloc."
+  ],
+  [
+    "Confirm Membership",
+    "Підтвердити членство"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "Користувач {0} прийняв ваше запрошення!"
+  ],
+  [
+    "Invite accepted",
+    "Запрошення прийнято"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "Користувач {0} прийняв ваше запрошення приєднатися до {1}."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Перевірте дані нового учасника в Padloc і підтвердьте його членство, щоб надати йому доступ до Space."
+  ],
+  [
+    "Review Membership",
+    "Перевірити членство"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "Ви успішно приєдналися до {0} у {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Ви приєдналися до {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Відкрийте Padloc, щоб побачити сховища, до яких вам надали доступ."
+  ],
+  [
+    "Open Padloc",
+    "Відкрити Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Місцезнаходження, визначене за IP-адресою, є приблизним і може бути неточним."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Якщо це були ви, нічого робити не потрібно."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "У Padloc відкрийте Налаштування → Безпека. Завершіть усі незнайомі сеанси й вилучіть невідомі пристрої зі списку довірених."
+  ],
+  [
+    "Manage Logins",
+    "Керувати входами"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Невдала спроба входу: {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Невдалі спроби входу"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Хтось кілька разів намагався ввійти у ваш обліковий запис Padloc: {0}. Усі спроби були невдалими."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Якщо цей пристрій був довіреним, Padloc автоматично вилучив його зі списку довірених пристроїв."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Не впізнаєте ці спроби входу?"
+  ],
+  [
+    "New Login from {0}",
+    "Новий вхід: {0}"
+  ],
+  [
+    "New login to your account",
+    "Новий вхід у ваш обліковий запис"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Хтось увійшов у ваш обліковий запис Padloc: {0}."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Не впізнаєте цей вхід?"
+  ],
+  [
+    "Then change your master password.",
+    "Потім змініть головний пароль."
+  ],
+  [
+    "{0} in {1}",
+    "{0} (місцезнаходження: {1})"
+  ],
+  [
+    "{0} in unknown location",
+    "{0} (місцезнаходження невідоме)"
+  ],
+  [
+    "unknown location",
+    "невідоме місцезнаходження"
+  ]
+]

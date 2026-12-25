@@ -10,10 +10,13 @@ export function getDefaultLanguage() {
     return defaultLanguage;
 }
 
-/** Map regional tags to Padloc's legacy Traditional Chinese catalog. */
+/** Map Norwegian and Chinese variants to their shared app and email catalogs. */
 export function catalogLocale(locale: string) {
     const tag = locale.toLowerCase().replace(/_/g, "-");
-    return /^zh-(hant|tw|hk|mo)(-|$)/.test(tag) ? "tw" : tag;
+    const [language, variant] = tag.split("-");
+    if (language === "no") return "nb";
+    if (language === "zh") return ["hant", "tw", "hk", "mo"].includes(variant) ? "tw" : "zh";
+    return tag;
 }
 
 // Cache the resolved catalog, not the caller's choice of default language.

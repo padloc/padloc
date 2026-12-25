@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "확인"
+  ],
+  [
+    "Something Went Wrong",
+    "문제가 발생했습니다"
+  ],
+  [
+    "Menu",
+    "메뉴"
+  ],
+  [
+    "Vaults & Items",
+    "보관함 및 항목"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "초대"
+  ],
+  [
+    "Create Shared Space",
+    "공유 Space 만들기"
+  ],
+  [
+    "Security Report",
+    "보안 보고서"
+  ],
+  [
+    "Settings",
+    "설정"
+  ],
+  [
+    "o f f l i n e",
+    "오프라인"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "현재 앱에서 {0} 서버에 연결할 수 없습니다. 인터넷 연결이 끊겼을 수 있습니다. 보관함을 열고 항목을 만들거나 편집할 수는 있지만, 다시 온라인 상태가 될 때까지 변경 사항은 동기화되지 않습니다."
+  ],
+  [
+    "You're Offline",
+    "오프라인 상태입니다"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "이 기기에서는 생체 인증으로 잠금을 해제할 수 없습니다."
+  ],
+  [
+    "Device Not Supported",
+    "지원되지 않는 기기"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "이 기기에서 생체 인증 잠금 해제를 사용하시겠습니까?"
+  ],
+  [
+    "Setup",
+    "설정"
+  ],
+  [
+    "Cancel",
+    "취소"
+  ],
+  [
+    "Biometric Unlock",
+    "생체 인증 잠금 해제"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "생체 인증에 실패하여 설정을 취소합니다. (이유: {0})"
+  ],
+  [
+    "Setup Failed",
+    "설정 실패"
+  ],
+  [
+    "Please enter your master password!",
+    "마스터 비밀번호를 입력하세요."
+  ],
+  [
+    "Enter Master Password",
+    "마스터 비밀번호 입력"
+  ],
+  [
+    "Enter master password",
+    "마스터 비밀번호 입력"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "비밀번호가 올바르지 않습니다. 다시 시도하세요."
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "생체 인증 잠금 해제가 활성화되었습니다."
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "이 첨부 파일을 삭제하시겠습니까?"
+  ],
+  [
+    "Delete",
+    "삭제"
+  ],
+  [
+    "Delete Attachment",
+    "첨부 파일 삭제"
+  ],
+  [
+    "Download failed!",
+    "다운로드에 실패했습니다."
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "이 파일을 디스크에 저장하시겠습니까? 경고: 디스크에 저장된 파일은 보호되지 않으며 다른 사람이 볼 수 있습니다."
+  ],
+  [
+    "Save",
+    "저장"
+  ],
+  [
+    "Save To Disk",
+    "디스크에 저장"
+  ],
+  [
+    "Edit Name",
+    "이름 편집"
+  ],
+  [
+    "Attachment Name",
+    "첨부 파일 이름"
+  ],
+  [
+    "Enter attachment name",
+    "첨부 파일 이름 입력"
+  ],
+  [
+    "Please enter an attachment name!",
+    "첨부 파일 이름을 입력하세요."
+  ],
+  [
+    "Unknown File Type",
+    "알 수 없는 파일 형식"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "다운로드 중… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "미리 보기를 사용할 수 없습니다."
+  ],
+  [
+    "Enter Attachment Name",
+    "첨부 파일 이름 입력"
+  ],
+  [
+    "Unnamed",
+    "이름 없음"
+  ],
+  [
+    "View",
+    "보기"
+  ],
+  [
+    "Download",
+    "다운로드"
+  ],
+  [
+    "Copied To Clipboard",
+    "클립보드에 복사했습니다"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "클립보드에 복사할 수 없습니다. 다시 시도하세요."
+  ],
+  [
+    "Clipboard Error",
+    "클립보드 오류"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "클립보드를 지울 수 없습니다. 다시 시도하세요."
+  ],
+  [
+    "More",
+    "더 보기"
+  ],
+  [
+    "Please enter at least one email address!",
+    "이메일 주소를 하나 이상 입력하세요."
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "입력한 이메일 주소가 너무 많습니다. 일부를 삭제한 후 전송하세요."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "입력한 이메일 주소 중 일부가 올바르지 않은 것 같습니다."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "문제가 발생했습니다. 나중에 다시 시도하세요."
+  ],
+  [
+    "Invite New Members",
+    "새 멤버 초대"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "초대할 사람의 이메일 주소를 공백이나 쉼표로 구분하여 최대 {0}개까지 입력하세요."
+  ],
+  [
+    "Enter Email Address",
+    "이메일 주소 입력"
+  ],
+  [
+    "Submit",
+    "제출"
+  ],
+  [
+    "New Vault Item",
+    "새 보관함 항목"
+  ],
+  [
+    "Select Vault",
+    "보관함 선택"
+  ],
+  [
+    "Item Type",
+    "항목 유형"
+  ],
+  [
+    "Create",
+    "만들기"
+  ],
+  [
+    "Current Tab",
+    "현재 탭"
+  ],
+  [
+    "Username",
+    "사용자 이름"
+  ],
+  [
+    "Password",
+    "비밀번호"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Space 이름을 입력하세요."
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "문제가 발생했습니다. 나중에 다시 시도하세요."
+  ],
+  [
+    "Create a Space",
+    "Space 만들기"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "가족, 친구 또는 팀과 비밀번호 및 기타 항목을 안전하게 공유하세요."
+  ],
+  [
+    "Space Name",
+    "Space 이름"
+  ],
+  [
+    "Enter Space Name",
+    "Space 이름 입력"
+  ],
+  [
+    "Create Space",
+    "Space 만들기"
+  ],
+  [
+    "All Vaults",
+    "모든 보관함"
+  ],
+  [
+    "Export Data",
+    "데이터 내보내기"
+  ],
+  [
+    "Target Vault",
+    "대상 보관함"
+  ],
+  [
+    "Password-protected",
+    "비밀번호로 보호됨"
+  ],
+  [
+    "Unencrypted",
+    "암호화되지 않음"
+  ],
+  [
+    "Format",
+    "형식"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "경고: CSV 형식으로 내보내면 데이터가 암호화되지 않은 상태로 저장되어 누구나 읽을 수 있습니다. 대신 안전하게 암호화된 파일로 내보내는 것을 강력히 권장합니다."
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "CSV로 내보내면 패스키가 제외됩니다. 패스키를 백업하려면 암호화된 형식으로 내보내세요."
+  ],
+  [
+    "Export {0} Items",
+    "항목 {0}개 내보내기"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "이 백업을 보호할 비밀번호를 설정하세요."
+  ],
+  [
+    "Choose Password",
+    "비밀번호 설정"
+  ],
+  [
+    "Please choose a password!",
+    "비밀번호를 설정하세요."
+  ],
+  [
+    "Please repeat the password!",
+    "비밀번호를 다시 입력하세요."
+  ],
+  [
+    "Password not repeated correctly!",
+    "비밀번호가 일치하지 않습니다."
+  ],
+  [
+    "Expand",
+    "펼치기"
+  ],
+  [
+    "Copy",
+    "복사"
+  ],
+  [
+    "Edit",
+    "편집"
+  ],
+  [
+    "empty",
+    "비어 있음"
+  ],
+  [
+    "Enter text",
+    "텍스트 입력"
+  ],
+  [
+    "Enter Secret",
+    "비밀 키 입력"
+  ],
+  [
+    "Scan QR Code",
+    "QR 코드 스캔"
+  ],
+  [
+    "Enter Password",
+    "비밀번호 입력"
+  ],
+  [
+    "Enter Value Here",
+    "여기에 값 입력"
+  ],
+  [
+    "Enter Field Name",
+    "필드 이름 입력"
+  ],
+  [
+    "Remove Field",
+    "필드 삭제"
+  ],
+  [
+    "Generate Password",
+    "비밀번호 생성"
+  ],
+  [
+    "Use",
+    "사용"
+  ],
+  [
+    "Discard",
+    "버리기"
+  ],
+  [
+    "Password Generator",
+    "비밀번호 생성기"
+  ],
+  [
+    "Dash",
+    "하이픈"
+  ],
+  [
+    "Underscore",
+    "밑줄"
+  ],
+  [
+    "Slash",
+    "슬래시"
+  ],
+  [
+    "Space Character",
+    "공백 문자"
+  ],
+  [
+    "passphrase",
+    "암호 문구"
+  ],
+  [
+    "random string",
+    "무작위 문자열"
+  ],
+  [
+    "Word Separator",
+    "단어 구분 기호"
+  ],
+  [
+    "Language",
+    "언어"
+  ],
+  [
+    "words",
+    "단어 수"
+  ],
+  [
+    "length",
+    "길이"
+  ],
+  [
+    "Remove {0} from group",
+    "그룹에서 {0} 제외"
+  ],
+  [
+    "Add {0} to group",
+    "그룹에 {0} 추가"
+  ],
+  [
+    "Nothing Found",
+    "검색 결과 없음"
+  ],
+  [
+    "Please enter a Group name!",
+    "그룹 이름을 입력하세요."
+  ],
+  [
+    "Group name required!",
+    "그룹 이름은 필수입니다."
+  ],
+  [
+    "Couldn’t Save Group",
+    "그룹을 저장할 수 없습니다"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "이 Space에서 이 그룹을 제거하시겠습니까?"
+  ],
+  [
+    "Remove",
+    "제거"
+  ],
+  [
+    "Remove Group",
+    "그룹 제거"
+  ],
+  [
+    "No group selected.",
+    "선택한 그룹이 없습니다."
+  ],
+  [
+    "Rename",
+    "이름 변경"
+  ],
+  [
+    "Duplicate",
+    "복제"
+  ],
+  [
+    "Group access",
+    "그룹 접근 권한"
+  ],
+  [
+    "Restored from {0}",
+    "{0} 버전에서 복원됨"
+  ],
+  [
+    "by {0}",
+    "작업자: {0}"
+  ],
+  [
+    "You",
+    "나"
+  ],
+  [
+    "Unknown user",
+    "알 수 없는 사용자"
+  ],
+  [
+    "Name",
+    "이름"
+  ],
+  [
+    "<Unnamed>",
+    "<이름 없음>"
+  ],
+  [
+    "Tags",
+    "태그"
+  ],
+  [
+    "Restore",
+    "복원"
+  ],
+  [
+    "no tags",
+    "태그 없음"
+  ],
+  [
+    "Fields",
+    "필드"
+  ],
+  [
+    "no value",
+    "값 없음"
+  ],
+  [
+    "restore",
+    "복원"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "이 버전으로 항목을 복원하시겠습니까?"
+  ],
+  [
+    "Restore Version",
+    "버전 복원"
+  ],
+  [
+    "Generates rotating codes",
+    "주기적으로 바뀌는 코드 생성"
+  ],
+  [
+    "Ignore/skip this column",
+    "이 열 건너뛰기"
+  ],
+  [
+    "Import Data",
+    "데이터 가져오기"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "아래 각 열에 맞는 열 이름과 유형을 선택하세요."
+  ],
+  [
+    "First row contains field names",
+    "첫 번째 행에 필드 이름 포함"
+  ],
+  [
+    "Name Column",
+    "이름 열"
+  ],
+  [
+    "Tags Column",
+    "태그 열"
+  ],
+  [
+    "None",
+    "없음"
+  ],
+  [
+    "Column {0}",
+    "열 {0}"
+  ],
+  [
+    "Field Name",
+    "필드 이름"
+  ],
+  [
+    "Enter field name",
+    "필드 이름 입력"
+  ],
+  [
+    "Field Type",
+    "필드 유형"
+  ],
+  [
+    "Import {0} Items",
+    "항목 {0}개 가져오기"
+  ],
+  [
+    "This file is protected by a password.",
+    "이 파일은 비밀번호로 보호되어 있습니다."
+  ],
+  [
+    "Wrong Password",
+    "잘못된 비밀번호"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "항목 {0}개를 가져왔습니다."
+  ],
+  [
+    "Import Complete",
+    "가져오기 완료"
+  ],
+  [
+    "expired",
+    "만료됨"
+  ],
+  [
+    "accepted",
+    "수락됨"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "확인 코드 필요"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "확인 코드를 입력하세요."
+  ],
+  [
+    "Invalid Confirmation Code",
+    "잘못된 확인 코드"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "확인 코드가 올바르지 않습니다. 다시 시도하세요."
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "초대를 수락할 수 없습니다"
+  ],
+  [
+    "Invite Accepted",
+    "초대를 수락했습니다"
+  ],
+  [
+    "Invite",
+    "초대"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "초대를 수락했습니다. 접근 권한이 부여되면 알림을 받게 됩니다."
+  ],
+  [
+    "Invite not found.",
+    "초대를 찾을 수 없습니다."
+  ],
+  [
+    "Dismiss",
+    "닫기"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} 님이 다음 Space의 멤버 확인을 요청했습니다."
+  ],
+  [
+    "{0} invited you to join",
+    "{0} 님이 다음 Space에 초대했습니다."
+  ],
+  [
+    "You have already accepted this invite!",
+    "이미 수락한 초대입니다."
+  ],
+  [
+    "This invite has expired!",
+    "만료된 초대입니다."
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Space 소유자가 보낸 확인 코드를 입력하세요."
+  ],
+  [
+    "Confirmation Code",
+    "확인 코드"
+  ],
+  [
+    "Enter confirmation code",
+    "확인 코드 입력"
+  ],
+  [
+    "Accept Invite",
+    "초대 수락"
+  ],
+  [
+    "Not Now",
+    "나중에"
+  ],
+  [
+    "This invite has expired",
+    "만료된 초대입니다"
+  ],
+  [
+    "Accepted",
+    "수락됨"
+  ],
+  [
+    "expires {0}",
+    "{0} 만료"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "이 초대를 삭제하시겠습니까?"
+  ],
+  [
+    "Delete Invite",
+    "초대 삭제"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "초대를 삭제할 수 없습니다"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "초대를 다시 보낼 수 없습니다"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "내 Space에 {0} 님을 추가했습니다."
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "초대를 확인할 수 없습니다"
+  ],
+  [
+    "No invite selected.",
+    "선택한 초대가 없습니다."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} 님이 다음 Space의 멤버임을 확인했습니다."
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} 님이 다음 Space 가입 초대를 수락했습니다."
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "아래 확인 코드도 필요합니다. 초대받은 사람에게 코드를 별도로 전달하세요."
+  ],
+  [
+    "Resend",
+    "다시 보내기"
+  ],
+  [
+    "No item selected.",
+    "선택한 항목이 없습니다."
+  ],
+  [
+    "Restored",
+    "복원됨"
+  ],
+  [
+    "Created",
+    "생성됨"
+  ],
+  [
+    "Edited",
+    "편집됨"
+  ],
+  [
+    "Enter Item Name",
+    "항목 이름 입력"
+  ],
+  [
+    "Favorite",
+    "즐겨찾기"
+  ],
+  [
+    "Field",
+    "필드"
+  ],
+  [
+    "More Options",
+    "추가 옵션"
+  ],
+  [
+    "Move To Vault ...",
+    "보관함으로 이동…"
+  ],
+  [
+    "Delete Item",
+    "항목 삭제"
+  ],
+  [
+    "tags",
+    "태그"
+  ],
+  [
+    "Add Field",
+    "필드 추가"
+  ],
+  [
+    "Passkey",
+    "패스키"
+  ],
+  [
+    "Passkeys",
+    "패스키"
+  ],
+  [
+    "Last used",
+    "마지막 사용"
+  ],
+  [
+    "Never",
+    "사용한 적 없음"
+  ],
+  [
+    "Remove passkey",
+    "패스키 삭제"
+  ],
+  [
+    "Attachments",
+    "첨부 파일"
+  ],
+  [
+    "Upload Attachment",
+    "첨부 파일 업로드"
+  ],
+  [
+    "Drag files here to upload",
+    "파일을 여기로 드래그하여 업로드"
+  ],
+  [
+    "Expiration",
+    "만료일"
+  ],
+  [
+    "Expire",
+    "업데이트 후"
+  ],
+  [
+    "Days",
+    "일수"
+  ],
+  [
+    "days after being updated.",
+    "일 후 만료됩니다."
+  ],
+  [
+    "Remove Expiration",
+    "만료일 삭제"
+  ],
+  [
+    "Expires",
+    "만료일"
+  ],
+  [
+    "Expired",
+    "만료됨"
+  ],
+  [
+    "Add Expiration",
+    "만료일 추가"
+  ],
+  [
+    "History",
+    "기록"
+  ],
+  [
+    "Current Version",
+    "현재 버전"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "이 필드를 삭제하시겠습니까?"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "이 패스키를 Padloc에서 삭제하시겠습니까? 패스키를 무효화하려면 {0} 계정의 보안 설정에서도 삭제하세요."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "이 항목과 항목에 포함된 모든 패스키를 삭제하시겠습니까? 패스키를 무효화하려면 등록한 웹사이트에서도 삭제하세요."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "이 항목을 삭제하시겠습니까?"
+  ],
+  [
+    "Delete Vault Item",
+    "보관함 항목 삭제"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "첨부 파일이 있는 항목은 이동할 수 없습니다."
+  ],
+  [
+    "Can’t Move Item",
+    "항목을 이동할 수 없습니다"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "선택한 파일이 너무 큽니다. 5MB 이하의 파일만 지원됩니다."
+  ],
+  [
+    "File Too Large",
+    "파일이 너무 큽니다"
+  ],
+  [
+    "File uploaded successfully!",
+    "파일을 업로드했습니다."
+  ],
+  [
+    "Invalid QR Code",
+    "잘못된 QR 코드"
+  ],
+  [
+    "New Item",
+    "새 항목"
+  ],
+  [
+    "copied",
+    "복사됨"
+  ],
+  [
+    "No Fields",
+    "필드 없음"
+  ],
+  [
+    "This item has no fields.",
+    "이 항목에는 필드가 없습니다."
+  ],
+  [
+    "Your search did not match any items.",
+    "검색 조건과 일치하는 항목이 없습니다."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "이 보관함에는 아직 항목이 없습니다."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "아직 첨부 파일이 없습니다."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "아직 패스키가 없습니다."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "아직 즐겨찾기가 없습니다."
+  ],
+  [
+    "You don't have any recently used items!",
+    "최근에 사용한 항목이 없습니다."
+  ],
+  [
+    "You don't have any items yet.",
+    "아직 항목이 없습니다."
+  ],
+  [
+    "Favorites",
+    "즐겨찾기"
+  ],
+  [
+    "Recently Used",
+    "최근 사용"
+  ],
+  [
+    "Search...",
+    "검색…"
+  ],
+  [
+    "{0} items selected",
+    "항목 {0}개 선택됨"
+  ],
+  [
+    "Type To Search",
+    "입력하여 검색"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "선택한 항목 중 쓰기 권한이 없는 보관함에 있는 항목은 삭제할 수 없습니다. 나머지 항목을 삭제하시겠습니까?"
+  ],
+  [
+    "Yes",
+    "예"
+  ],
+  [
+    "No",
+    "아니요"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "일부 항목을 삭제할 수 없습니다"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "이 항목들을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다."
+  ],
+  [
+    "Delete {0} Items",
+    "항목 {0}개 삭제"
+  ],
+  [
+    "Delete Items",
+    "항목 삭제"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "선택한 항목 중 첨부 파일이 있는 항목은 이동할 수 없습니다. 나머지 항목을 이동하시겠습니까?"
+  ],
+  [
+    "Items with Attachments",
+    "첨부 파일이 있는 항목"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "선택한 항목 중 쓰기 권한이 없는 보관함에 있는 항목은 이동할 수 없습니다. 나머지 항목을 이동하시겠습니까?"
+  ],
+  [
+    "Read-Only Items",
+    "읽기 전용 항목"
+  ],
+  [
+    "Authentication Failed",
+    "인증 실패"
+  ],
+  [
+    "Try Again",
+    "다시 시도"
+  ],
+  [
+    "Try Another Method",
+    "다른 방법 시도"
+  ],
+  [
+    "Please enter a valid email address!",
+    "올바른 이메일 주소를 입력하세요."
+  ],
+  [
+    "Invalid Email Address",
+    "잘못된 이메일 주소"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "이 이메일 주소로 등록된 계정이 없습니다."
+  ],
+  [
+    "Sign Up",
+    "회원 가입"
+  ],
+  [
+    "Account Not Found",
+    "계정을 찾을 수 없습니다"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "이 기기를 신뢰할 수 있는 기기로 추가하시겠습니까?"
+  ],
+  [
+    "Add Trusted Device",
+    "신뢰할 수 있는 기기 추가"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "이메일 주소를 확인할 수 없습니다. 처음부터 다시 시작하세요."
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "마스터 비밀번호가 올바르지 않습니다. 다시 시도하세요."
+  ],
+  [
+    "Can't remember your master password?",
+    "마스터 비밀번호를 잊으셨나요?"
+  ],
+  [
+    "Recover Account",
+    "계정 복구"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "세션을 확인할 수 없습니다. 처음부터 다시 시작하세요."
+  ],
+  [
+    "Login Failed",
+    "로그인 실패"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "안전하면서도 기억하기 쉬운 무작위 비밀번호를 사용하는 것이 좋습니다."
+  ],
+  [
+    "Keep This One",
+    "이 비밀번호 사용"
+  ],
+  [
+    "Generate Another",
+    "다른 비밀번호 생성"
+  ],
+  [
+    "Choose My Own",
+    "직접 설정"
+  ],
+  [
+    "Want A Different Master Password?",
+    "다른 마스터 비밀번호를 사용하시겠습니까?"
+  ],
+  [
+    "Choose Own Master Password",
+    "마스터 비밀번호 직접 설정"
+  ],
+  [
+    "Master password",
+    "마스터 비밀번호"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "입력한 비밀번호는 취약하여 공격자가 데이터 암호화를 더 쉽게 해제할 수 있습니다. 더 긴 비밀번호를 사용하거나 대문자, 소문자, 특수 문자, 숫자를 섞어 사용하세요."
+  ],
+  [
+    "Choose Different Password",
+    "다른 비밀번호 선택"
+  ],
+  [
+    "Use Anyway",
+    "그래도 사용"
+  ],
+  [
+    "WARNING: Weak Password",
+    "경고: 취약한 비밀번호"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "마스터 비밀번호가 일치하지 않습니다. 다시 시도하세요."
+  ],
+  [
+    "Server error.",
+    "서버 오류가 발생했습니다."
+  ],
+  [
+    "Sign-Up Failed",
+    "회원 가입 실패"
+  ],
+  [
+    "An account with this email address already exists!",
+    "이 이메일 주소로 등록된 계정이 이미 있습니다."
+  ],
+  [
+    "Login",
+    "로그인"
+  ],
+  [
+    "Change Email",
+    "이메일 주소 변경"
+  ],
+  [
+    "Account Exists",
+    "이미 계정이 있습니다"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Padloc 4 계정은 아직 없지만 이전 버전의 계정을 찾았습니다. 지금 계정을 Padloc 4로 이전하시겠습니까?"
+  ],
+  [
+    "Migrate",
+    "이전"
+  ],
+  [
+    "Learn More",
+    "자세히 알아보기"
+  ],
+  [
+    "Migrating Account",
+    "계정 이전 중"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "계정과 모든 관련 데이터를 이전했습니다. 이전 계정을 지금 삭제하시겠습니까?"
+  ],
+  [
+    "Delete Legacy Account",
+    "이전 계정 삭제"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "완료되었습니다! 이전 버전 앱에서는 Padloc 4 계정에 접근할 수 없으므로 모든 기기에 최신 버전을 설치하세요. 각 플랫폼의 다운로드 링크는 https://padloc.app/downloads/ 에서 확인할 수 있습니다. Padloc 4를 즐겨 보세요!"
+  ],
+  [
+    "Migration Complete",
+    "이전 완료"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "데이터 이전을 완료하지 못했습니다."
+  ],
+  [
+    "Migration Failed",
+    "이전 실패"
+  ],
+  [
+    "Admin Portal",
+    "관리자 포털"
+  ],
+  [
+    "has invited you to join their Space",
+    "님이 Space에 초대했습니다"
+  ],
+  [
+    "Enter email address",
+    "이메일 주소 입력"
+  ],
+  [
+    "Email Address",
+    "이메일 주소"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "환영합니다! 계속하려면 이메일 주소를 입력하세요."
+  ],
+  [
+    "Continue",
+    "계속"
+  ],
+  [
+    "Display name",
+    "표시 이름"
+  ],
+  [
+    "Enter display name",
+    "표시 이름 입력"
+  ],
+  [
+    "Create Account",
+    "계정 만들기"
+  ],
+  [
+    "Master Password",
+    "마스터 비밀번호"
+  ],
+  [
+    "Say hello to your",
+    "새로 사용할"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[탭하여 표시]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[마우스를 올려 표시]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "이 암호 문구는 안전하면서도 기억하기 쉽도록 회원님을 위해 무작위로 생성되었습니다."
+  ],
+  [
+    "Don't like it?",
+    "마음에 들지 않으세요?"
+  ],
+  [
+    "Try Another One",
+    "다른 문구 시도"
+  ],
+  [
+    "Choose Your Own",
+    "직접 설정"
+  ],
+  [
+    "Change Name",
+    "이름 변경"
+  ],
+  [
+    "Repeat Master Password",
+    "마스터 비밀번호 다시 입력"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "이제 마스터 비밀번호 하나만 기억하면 됩니다! 꼭 기억하고 저희를 포함해 누구에게도 알려 주지 마세요. 완전히 외울 때까지는 종이에 적어 안전한 곳에 보관하는 것이 좋습니다."
+  ],
+  [
+    "Change Password",
+    "비밀번호 변경"
+  ],
+  [
+    "All set!",
+    "준비가 끝났습니다!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "계정을 만들었습니다. 이제 {0} 서비스를 이용해 보세요!"
+  ],
+  [
+    "Get Started",
+    "시작하기"
+  ],
+  [
+    "Owner",
+    "소유자"
+  ],
+  [
+    "Admin",
+    "관리자"
+  ],
+  [
+    "Member",
+    "멤버"
+  ],
+  [
+    "Provisioned",
+    "프로비저닝됨"
+  ],
+  [
+    "Suspended",
+    "일시 중지됨"
+  ],
+  [
+    "No access",
+    "접근 권한 없음"
+  ],
+  [
+    "Group",
+    "그룹"
+  ],
+  [
+    "Read",
+    "읽기"
+  ],
+  [
+    "Write",
+    "쓰기"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "이 Space에는 아직 그룹이 없습니다."
+  ],
+  [
+    "Add to group",
+    "그룹에 추가"
+  ],
+  [
+    "Remove from {0}",
+    "{0}에서 제거"
+  ],
+  [
+    "Add to {0}",
+    "{0}에 추가"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "요청을 처리하는 중에 문제가 발생했습니다. 나중에 다시 시도하세요."
+  ],
+  [
+    "Couldn’t Save Member",
+    "멤버를 저장할 수 없습니다"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "이 Space에서 이 멤버를 제거하시겠습니까?"
+  ],
+  [
+    "Remove Member",
+    "멤버 제거"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "멤버를 제거할 수 없습니다"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "이 멤버를 관리자로 지정하시겠습니까? 관리자는 보관함, 그룹 및 권한을 관리할 수 있습니다."
+  ],
+  [
+    "Make Admin",
+    "관리자로 지정"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "관리자로 지정할 수 없습니다"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "이 Space의 소유권을 {0} 님에게 이전하시겠습니까?"
+  ],
+  [
+    "Make Owner",
+    "소유자로 지정"
+  ],
+  [
+    "Transfer Ownership",
+    "소유권 이전"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Space 소유권을 이전했습니다."
+  ],
+  [
+    "Ownership Transferred",
+    "소유권 이전 완료"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "소유권 이전 실패"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "이 멤버의 관리자 권한을 해제하시겠습니까?"
+  ],
+  [
+    "Remove Admin",
+    "관리자 권한 해제"
+  ],
+  [
+    "Remove Admin Role",
+    "관리자 역할 제거"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "관리자 역할을 제거할 수 없습니다"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "이 멤버의 이용을 일시 중지하시겠습니까?"
+  ],
+  [
+    "Suspend Member",
+    "멤버 이용 중지"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "멤버 이용을 중지할 수 없습니다"
+  ],
+  [
+    "No member selected.",
+    "선택한 멤버가 없습니다."
+  ],
+  [
+    "Suspend",
+    "이용 중지"
+  ],
+  [
+    "Unsuspend",
+    "이용 재개"
+  ],
+  [
+    "Member access",
+    "멤버 접근 권한"
+  ],
+  [
+    "Close",
+    "닫기"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "이 보관함을 동기화하려면 더 새로운 버전의 {0} 앱이 필요합니다. 지금 최신 버전으로 업데이트하세요."
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "이 보관함에 대한 접근 권한이 없어져 동기화할 수 없습니다."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "현재 이 보관함의 데이터에 접근할 수 없어 동기화할 수 없습니다."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "이 보관함을 동기화하는 중 알 수 없는 오류가 발생했습니다. 문제가 지속되면 고객 지원팀에 문의하세요."
+  ],
+  [
+    "My Vault",
+    "내 보관함"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "아직 공유받은 보관함이 없습니다."
+  ],
+  [
+    "Manage",
+    "관리"
+  ],
+  [
+    "New Space",
+    "새 Space"
+  ],
+  [
+    "Manage Tags",
+    "태그 관리"
+  ],
+  [
+    "Support",
+    "지원"
+  ],
+  [
+    "Lock App",
+    "앱 잠금"
+  ],
+  [
+    "Theme:",
+    "테마:"
+  ],
+  [
+    "Last Sync:",
+    "마지막 동기화:"
+  ],
+  [
+    "{0} Items",
+    "항목 {0}개"
+  ],
+  [
+    "Move {0} To",
+    "{0} 이동 위치"
+  ],
+  [
+    "No target vaults available!",
+    "이동할 수 있는 대상 보관함이 없습니다."
+  ],
+  [
+    "Vault",
+    "보관함"
+  ],
+  [
+    "Move Item",
+    "항목 이동"
+  ],
+  [
+    "Move Items",
+    "항목 이동"
+  ],
+  [
+    "Couldn’t Move Items",
+    "항목을 이동할 수 없습니다"
+  ],
+  [
+    "Members",
+    "멤버"
+  ],
+  [
+    "Groups",
+    "그룹"
+  ],
+  [
+    "Vaults",
+    "보관함"
+  ],
+  [
+    "via",
+    "경유:"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "이 Space에는 아직 보관함이 없습니다."
+  ],
+  [
+    "Access to {0}",
+    "{0} 접근 권한"
+  ],
+  [
+    "Add members",
+    "멤버 추가"
+  ],
+  [
+    "Search members",
+    "멤버 검색"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "이 Space를 삭제하시겠습니까? 관련된 모든 보관함과 그 안의 데이터가 사라집니다. 이 작업은 취소할 수 없습니다."
+  ],
+  [
+    "Delete Space",
+    "Space 삭제"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "확인하려면 'DELETE'를 입력하세요"
+  ],
+  [
+    "Space deleted successfully.",
+    "Space를 삭제했습니다."
+  ],
+  [
+    "Rename Space",
+    "Space 이름 변경"
+  ],
+  [
+    "Company Name",
+    "회사 이름"
+  ],
+  [
+    "Enter company name",
+    "회사 이름 입력"
+  ],
+  [
+    "Please enter a name!",
+    "이름을 입력하세요."
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "이 Space의 암호화 키를 교체하시겠습니까? 모든 멤버의 자격을 다시 확인해야 하지만 데이터는 손실되지 않습니다."
+  ],
+  [
+    "Confirm",
+    "확인"
+  ],
+  [
+    "Rotate Space Keys",
+    "Space 키 교체"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Space의 암호화 키를 교체하고 모든 멤버에게 멤버 자격 확인 요청을 보냈습니다."
+  ],
+  [
+    "Space Keys Rotated",
+    "Space 키 교체 완료"
+  ],
+  [
+    "Key Rotation Failed",
+    "키 교체 실패"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "이 Space에서 SCIM을 통한 디렉터리 동기화를 사용하시겠습니까? 멤버 동기화 및 프로비저닝을 위해 Active Directory 또는 LDAP 서버에 입력할 고유 URL이 제공됩니다."
+  ],
+  [
+    "Enable Directory Sync",
+    "디렉터리 동기화 활성화"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "디렉터리 동기화를 사용 중지하시겠습니까? 멤버 자동 동기화 및 프로비저닝이 중지됩니다."
+  ],
+  [
+    "Disable Directory Sync",
+    "디렉터리 동기화 비활성화"
+  ],
+  [
+    "Security",
+    "보안"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "암호화 키 교체"
+  ],
+  [
+    "Billing",
+    "결제"
+  ],
+  [
+    "Manage Billing",
+    "결제 관리"
+  ],
+  [
+    "Change Space Name",
+    "Space 이름 변경"
+  ],
+  [
+    "Directory Sync",
+    "디렉터리 동기화"
+  ],
+  [
+    "SCIM Tenant Url",
+    "SCIM 테넌트 URL"
+  ],
+  [
+    "Tenant URL",
+    "테넌트 URL"
+  ],
+  [
+    "SCIM Secret Token",
+    "SCIM 비밀 토큰"
+  ],
+  [
+    "Secret Token",
+    "비밀 토큰"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "초대 {0}개를 만들었습니다."
+  ],
+  [
+    "Invites Created",
+    "초대 생성 완료"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "확인이 필요한 초대"
+  ],
+  [
+    "Create Group",
+    "그룹 만들기"
+  ],
+  [
+    "Create Vault",
+    "보관함 만들기"
+  ],
+  [
+    "This Space is frozen",
+    "이 Space는 동결되었습니다"
+  ],
+  [
+    "Review Billing",
+    "결제 내역 확인"
+  ],
+  [
+    "Frozen",
+    "동결됨"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "이 Space에는 아직 초대가 없습니다."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "QR 코드 스캔에 실패했습니다. 오류: "
+  ],
+  [
+    "QR Scan Failed",
+    "QR 코드 스캔 실패"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "QR 코드 스캐너를 중지할 수 없습니다. 앱을 닫았다가 다시 여세요."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "스캐너를 중지할 수 없습니다"
+  ],
+  [
+    "Public Key Fingerprint",
+    "공개 키 지문"
+  ],
+  [
+    "Back To Login",
+    "로그인 화면으로 돌아가기"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "이메일 주소와 새 마스터 비밀번호를 입력하세요."
+  ],
+  [
+    "New Master Password",
+    "새 마스터 비밀번호"
+  ],
+  [
+    "Enter new master password",
+    "새 마스터 비밀번호 입력"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "경고: 취약한 비밀번호입니다!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "중요: 주의 깊게 읽어 주세요. {0} 서비스는 보관함에 암호화된 데이터에 저희도 접근할 수 없도록 설계되었습니다. 이는 데이터 보안을 위해 꼭 필요하지만 다음과 같은 제약이 있습니다."
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "개인 보관함의 모든 데이터가 영구적으로 사라지며 복구할 수 없습니다."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "가입한 모든 Space에서 각 소유자가 확인할 때까지 멤버 자격이 일시 중지됩니다."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "소유한 모든 Spaces에서 직접 멤버 자격을 확인할 때까지 모든 멤버의 이용이 일시 중지됩니다."
+  ],
+  [
+    "Please enter a master password!",
+    "마스터 비밀번호를 입력하세요."
+  ],
+  [
+    "Master Password Required",
+    "마스터 비밀번호 필요"
+  ],
+  [
+    "Passwords Don’t Match",
+    "비밀번호 불일치"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "개인 보관함의 모든 데이터가 **삭제되며** 복구할 수 없습니다!"
+  ],
+  [
+    "Delete data and recover account",
+    "데이터 삭제 후 계정 복구"
+  ],
+  [
+    "Account recovery successful!",
+    "계정을 복구했습니다."
+  ],
+  [
+    "Account Recovery",
+    "계정 복구"
+  ],
+  [
+    "All",
+    "전체"
+  ],
+  [
+    "Info",
+    "정보"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "모든 보안 보고서가 비활성화되어 있습니다."
+  ],
+  [
+    "Enable In Settings",
+    "설정에서 활성화"
+  ],
+  [
+    "Text Mode",
+    "텍스트 모드"
+  ],
+  [
+    "Bold",
+    "굵게"
+  ],
+  [
+    "Italic",
+    "기울임꼴"
+  ],
+  [
+    "Strikethrough",
+    "취소선"
+  ],
+  [
+    "Unordered List",
+    "글머리 기호 목록"
+  ],
+  [
+    "Ordered List",
+    "번호 매기기 목록"
+  ],
+  [
+    "Blockquote",
+    "인용문"
+  ],
+  [
+    "Code Block",
+    "코드 블록"
+  ],
+  [
+    "Insert Horizontal Line",
+    "가로줄 삽입"
+  ],
+  [
+    "Enter note",
+    "메모 입력"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "드래그하거나 위아래 방향키로 순서 변경"
+  ],
+  [
+    "Clear search",
+    "검색어 지우기"
+  ],
+  [
+    "Read-only",
+    "읽기 전용"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "이메일 주소를 {0}(으)로 변경하시겠습니까? 계속하려면 마스터 비밀번호를 입력하세요."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "경고: 본인이 소유하지 않은 모든 Spaces에서 멤버 자격이 일시 중지됩니다. 각 Space 소유자가 중지를 해제할 때까지 해당 Space의 공유 보관함에 접근할 수 없습니다."
+  ],
+  [
+    "Change Email Address",
+    "이메일 주소 변경"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "이메일 주소를 변경했습니다."
+  ],
+  [
+    "Couldn’t Change Email",
+    "이메일 주소를 변경할 수 없습니다"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "표시 이름을 저장할 수 없습니다"
+  ],
+  [
+    "Do you really want to log out?",
+    "로그아웃하시겠습니까?"
+  ],
+  [
+    "Log Out",
+    "로그아웃"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "계속하려면 마스터 비밀번호를 입력하세요."
+  ],
+  [
+    "Delete Account",
+    "계정 삭제"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "이 계정을 삭제하시겠습니까? 관련된 모든 보관함과 그 안의 데이터가 사라지며 이용 중인 모든 구독이 즉시 취소됩니다. 이 작업은 취소할 수 없습니다."
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "소유하고 있는 다음 Spaces도 계정과 함께 삭제됩니다."
+  ],
+  [
+    "Account",
+    "계정"
+  ],
+  [
+    "Profile",
+    "프로필"
+  ],
+  [
+    "Email",
+    "이메일"
+  ],
+  [
+    "Display Name",
+    "표시 이름"
+  ],
+  [
+    "Account Actions",
+    "계정 작업"
+  ],
+  [
+    "Display",
+    "화면"
+  ],
+  [
+    "Theme",
+    "테마"
+  ],
+  [
+    "System",
+    "시스템 설정"
+  ],
+  [
+    "Light",
+    "라이트"
+  ],
+  [
+    "Dark",
+    "다크"
+  ],
+  [
+    "List View",
+    "목록 보기"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "각 항목 이름 아래에 필드를 표시합니다. 끄면 목록이 더 간결해집니다."
+  ],
+  [
+    "Show Fields",
+    "필드 표시"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "보관함 항목 목록에서 가려진 필드에 마우스를 올리면 내용이 표시됩니다."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "마우스를 올리면 가려진 필드 표시"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "URL이 있는 항목의 웹사이트 아이콘을 자동으로 불러옵니다."
+  ],
+  [
+    "Enable Favicons",
+    "파비콘 사용"
+  ],
+  [
+    "Detail View",
+    "상세 보기"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "비밀번호나 신용카드 번호 등 가려진 값에 마우스를 올리면 내용이 표시됩니다."
+  ],
+  [
+    "Extension",
+    "확장 프로그램"
+  ],
+  [
+    "Badge",
+    "배지"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "이 옵션을 켜면 현재 탭과 일치하는 항목이 있을 때 확장 프로그램 아이콘에 해당 항목 수가 배지로 표시됩니다. 설정이 적용되기까지 최대 1분이 걸릴 수 있습니다."
+  ],
+  [
+    "Enable Badge",
+    "배지 사용"
+  ],
+  [
+    "Please enter your current password!",
+    "현재 비밀번호를 입력하세요."
+  ],
+  [
+    "Change Master Password",
+    "마스터 비밀번호 변경"
+  ],
+  [
+    "Enter Current Password",
+    "현재 비밀번호 입력"
+  ],
+  [
+    "Enter current password",
+    "현재 비밀번호 입력"
+  ],
+  [
+    "Now choose a new master password!",
+    "새 마스터 비밀번호를 설정하세요."
+  ],
+  [
+    "Enter New Password",
+    "새 비밀번호 입력"
+  ],
+  [
+    "Enter new password",
+    "새 비밀번호 입력"
+  ],
+  [
+    "Please enter a password!",
+    "비밀번호를 입력하세요."
+  ],
+  [
+    "Please confirm your new password!",
+    "새 비밀번호를 확인하기 위해 다시 입력하세요."
+  ],
+  [
+    "Repeat New Password",
+    "새 비밀번호 다시 입력"
+  ],
+  [
+    "Repeat new password",
+    "새 비밀번호 다시 입력"
+  ],
+  [
+    "Master password changed successfully.",
+    "마스터 비밀번호를 변경했습니다."
+  ],
+  [
+    "Master Password Changed",
+    "마스터 비밀번호 변경 완료"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "이 기기에서 생체 인증 잠금 해제를 사용 중지하시겠습니까?"
+  ],
+  [
+    "Disable",
+    "사용 중지"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "생체 인증 잠금 해제 사용 중지"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "어떤 유형의 다중 인증 수단을 추가하시겠습니까?"
+  ],
+  [
+    "Failed to add authenticator",
+    "인증 수단을 추가할 수 없습니다"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "이 인증 수단을 삭제하시겠습니까?"
+  ],
+  [
+    "Delete Authenticator",
+    "인증 수단 삭제"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "이 세션을 종료하시겠습니까?"
+  ],
+  [
+    "Revoke",
+    "취소"
+  ],
+  [
+    "Revoke Session",
+    "세션 종료"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "신뢰할 수 있는 기기 목록에서 이 기기를 제거하시겠습니까?"
+  ],
+  [
+    "Remove Trusted Device",
+    "신뢰할 수 있는 기기 제거"
+  ],
+  [
+    "The test was successfull!",
+    "테스트에 성공했습니다."
+  ],
+  [
+    "Test Authenticator",
+    "인증 수단 테스트"
+  ],
+  [
+    "Test failed!",
+    "테스트에 실패했습니다."
+  ],
+  [
+    "Test failed! Error: {0}",
+    "테스트에 실패했습니다. 오류: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "‘{0}’ 기기의 생체 인증 잠금 해제 권한을 취소하시겠습니까?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "생체 인증 잠금 해제 권한 취소"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "다중 인증"
+  ],
+  [
+    "not activated",
+    "활성화되지 않음"
+  ],
+  [
+    "revoked",
+    "취소됨"
+  ],
+  [
+    "never",
+    "사용한 적 없음"
+  ],
+  [
+    "Test",
+    "테스트"
+  ],
+  [
+    "Add MFA Method",
+    "다중 인증 수단 추가"
+  ],
+  [
+    "Unknown Device",
+    "알 수 없는 기기"
+  ],
+  [
+    "Active Sessions",
+    "활성 세션"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "활성 세션에는 현재 계정에 로그인한 기기와 브라우저가 표시됩니다. Padloc 앱을 닫거나 삭제하거나 웹 앱이 열린 탭을 닫아도 세션은 자동으로 종료되지 않습니다. 따라서 한동안 Padloc을 사용하지 않은 기기도 활성 세션에 표시될 수 있습니다. 어느 기기의 세션인지 모르겠다면 해당 세션을 종료하세요."
+  ],
+  [
+    "Unknown",
+    "알 수 없음"
+  ],
+  [
+    "Unknown City",
+    "알 수 없는 도시"
+  ],
+  [
+    "Unknown Country",
+    "알 수 없는 국가"
+  ],
+  [
+    "Current Session",
+    "현재 세션"
+  ],
+  [
+    "Trusted Devices",
+    "신뢰할 수 있는 기기"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "신뢰할 수 있는 기기에서는 다중 인증이 필요하지 않아 이메일 주소와 마스터 비밀번호만으로 로그인할 수 있습니다. 분실했거나 모르는 기기는 목록에서 반드시 제거하세요."
+  ],
+  [
+    "Current Device",
+    "현재 기기"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "아직 신뢰할 수 있는 기기가 없습니다."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "이 기기에서는 생체 인증으로 잠금을 해제할 수 없습니다."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "생체 인증 잠금 해제 활성화"
+  ],
+  [
+    "Manage other devices",
+    "다른 기기 관리"
+  ],
+  [
+    "Weak Passwords",
+    "취약한 비밀번호"
+  ],
+  [
+    "Reused Passwords",
+    "재사용된 비밀번호"
+  ],
+  [
+    "Compromised Passwords",
+    "유출된 비밀번호"
+  ],
+  [
+    "Expiring or Expired Items",
+    "곧 만료되거나 이미 만료된 항목"
+  ],
+  [
+    "Email Notifications",
+    "이메일 알림"
+  ],
+  [
+    "Failed Login Attempts",
+    "로그인 실패"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "새 로그인(새 기기 또는 신뢰할 수 없는 기기)"
+  ],
+  [
+    "Auto Lock",
+    "자동 잠금"
+  ],
+  [
+    "Lock Automatically",
+    "자동으로 잠그기"
+  ],
+  [
+    " min",
+    "분"
+  ],
+  [
+    "After",
+    "잠금 대기 시간"
+  ],
+  [
+    "Please enter the new tag name.",
+    "새 태그 이름을 입력하세요."
+  ],
+  [
+    "Rename Tag",
+    "태그 이름 변경"
+  ],
+  [
+    "Enter tag name",
+    "태그 이름 입력"
+  ],
+  [
+    "Create Tag",
+    "태그 만들기"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "이 태그를 삭제하시겠습니까? 모든 보관함 항목에서 이 태그가 제거됩니다."
+  ],
+  [
+    "Delete Tag",
+    "태그 삭제"
+  ],
+  [
+    "You don't have any tags yet.",
+    "아직 태그가 없습니다."
+  ],
+  [
+    "Unlist",
+    "목록에서 숨기기"
+  ],
+  [
+    "Unlisted",
+    "숨김"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "숨긴 태그는 보관함 항목에 계속 표시되지만 기본 메뉴나 추천 목록에는 표시되지 않습니다."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "숨긴 태그가 없습니다."
+  ],
+  [
+    "Remove From Unlisted",
+    "목록에 다시 표시"
+  ],
+  [
+    "Tools",
+    "도구"
+  ],
+  [
+    "Import / Export",
+    "가져오기 / 내보내기"
+  ],
+  [
+    "Import...",
+    "가져오기…"
+  ],
+  [
+    "Export...",
+    "내보내기…"
+  ],
+  [
+    "Add Tag",
+    "태그 추가"
+  ],
+  [
+    "Add Tag...",
+    "태그 추가…"
+  ],
+  [
+    "Type tag name...",
+    "태그 이름 입력…"
+  ],
+  [
+    "Invalid Code",
+    "잘못된 코드"
+  ],
+  [
+    "Welcome back,",
+    "다시 오신 것을 환영합니다,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "앱 잠금을 해제하려면 마스터 비밀번호를 입력하세요."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "다시 오신 것을 환영합니다! 앱 잠금을 해제하려면 마스터 비밀번호를 입력하세요."
+  ],
+  [
+    "Logged In As",
+    "로그인 계정"
+  ],
+  [
+    "Enter master password.",
+    "마스터 비밀번호를 입력하세요."
+  ],
+  [
+    "Unlock",
+    "잠금 해제"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "잠금 해제 실패 횟수를 초과했습니다. 다시 로그인하세요."
+  ],
+  [
+    "Failed To Unlock",
+    "잠금 해제 실패"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "비밀번호가 올바르지 않습니다. 다시 시도하세요."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "이 계정에서 로그아웃하시겠습니까?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "생체 인증 잠금 해제가 만료되었습니다. 다시 활성화하려면 설정을 완료하세요."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "생체 인증 잠금 해제 실패"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "생체 인증 잠금 해제에 실패했습니다. 이유: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "저장 공간 한도를 초과했습니다."
+  ],
+  [
+    "Upload failed! Please try again!",
+    "업로드에 실패했습니다. 다시 시도하세요."
+  ],
+  [
+    "uploading... {0}/{1}",
+    "업로드 중… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "업로드 다시 시도"
+  ],
+  [
+    "Upload",
+    "업로드"
+  ],
+  [
+    "Items",
+    "항목"
+  ],
+  [
+    "Access for {0}",
+    "{0}의 접근 권한"
+  ],
+  [
+    "New Vault",
+    "새 보관함"
+  ],
+  [
+    "Please enter a Vault name!",
+    "보관함 이름을 입력하세요."
+  ],
+  [
+    "Vault name required!",
+    "보관함 이름은 필수입니다."
+  ],
+  [
+    "Please enter a different Vault name!",
+    "다른 보관함 이름을 입력하세요."
+  ],
+  [
+    "Reserved Name!",
+    "예약된 이름입니다"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "이 보관함에 멤버나 그룹을 하나 이상 지정하세요."
+  ],
+  [
+    "Vault Access Required",
+    "보관함 접근 권한 필요"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "보관함을 저장할 수 없습니다"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "이 보관함을 삭제하시겠습니까? 보관함에 저장된 모든 데이터가 사라집니다. 이 작업은 취소할 수 없습니다."
+  ],
+  [
+    "Delete Vault",
+    "보관함 삭제"
+  ],
+  [
+    "Vault deleted successfully!",
+    "보관함을 삭제했습니다."
+  ],
+  [
+    "No vault selected.",
+    "선택한 보관함이 없습니다."
+  ],
+  [
+    "Vault access",
+    "보관함 접근 권한"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "서버에 연결할 수 없습니다. 인터넷 연결을 확인하거나 나중에 다시 시도하세요."
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "취약한 비밀번호를 사용하는 항목이 없습니다."
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "비밀번호를 재사용하는 항목이 없습니다."
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "유출된 비밀번호를 사용하는 항목이 없습니다."
+  ],
+  [
+    "You don't have any expired items!",
+    "만료된 항목이 없습니다."
+  ],
+  [
+    "You don't have any insecure items!",
+    "안전하지 않은 항목이 없습니다."
+  ],
+  [
+    "Expired Items",
+    "만료된 항목"
+  ],
+  [
+    "Insecure",
+    "안전하지 않음"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "비밀번호가 너무 짧거나 문자 구성이 단조롭거나 흔히 쓰는 단어나 문구를 포함하면 취약한 것으로 간주됩니다. 이러한 비밀번호는 자동화된 비밀번호 추측 시도를 막기에 충분하지 않으므로 무작위로 생성한 강력한 비밀번호로 변경하세요."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "여러 곳에서 같은 비밀번호를 사용하면 한 곳에서만 정보가 유출되어도 같은 비밀번호를 사용하는 모든 계정이 위험해집니다. 보관함 항목마다 서로 다른 강력한 비밀번호를 무작위로 생성하는 것이 좋습니다."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "알려진 정보 유출 사고 데이터베이스와 대조해 과거에 유출된 것으로 확인된 비밀번호입니다. 더 이상 안전하지 않으므로 즉시 변경하세요."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "설정한 일수 이내에 업데이트하지 않아 만료일이 지난 항목입니다. 해당 항목의 정보를 최대한 빨리 갱신하세요."
+  ],
+  [
+    "One-Time Password",
+    "일회용 비밀번호"
+  ],
+  [
+    "Card Number",
+    "카드 번호"
+  ],
+  [
+    "Card Owner",
+    "카드 명의자"
+  ],
+  [
+    "Valid Until",
+    "유효 기한"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "메모"
+  ],
+  [
+    "Other Username",
+    "다른 사용자 이름"
+  ],
+  [
+    "Cardholder Name",
+    "카드 명의자 이름"
+  ],
+  [
+    "Expiry Date",
+    "만료일"
+  ],
+  [
+    "Zip Code",
+    "우편번호"
+  ],
+  [
+    "Full Name",
+    "성명"
+  ],
+  [
+    "Phone Number",
+    "전화번호"
+  ],
+  [
+    "Address 1",
+    "주소 1"
+  ],
+  [
+    "Address 2",
+    "주소 2"
+  ],
+  [
+    "City",
+    "도시"
+  ],
+  [
+    "Country",
+    "국가"
+  ],
+  [
+    "State",
+    "시·도"
+  ],
+  [
+    "{0} on {1}",
+    "{1}의 {0}"
+  ],
+  [
+    "{0} Device",
+    "{0} 기기"
+  ],
+  [
+    "Authentication type not supported!",
+    "지원되지 않는 인증 유형입니다."
+  ],
+  [
+    "Setup Canceled",
+    "설정이 취소되었습니다"
+  ],
+  [
+    "The request was canceled.",
+    "요청이 취소되었습니다."
+  ],
+  [
+    "Feature Unavailable",
+    "사용할 수 없는 기능입니다"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "계정이 동결되었습니다. 기존 데이터에 접근할 수 있지만 보관함에 새 항목을 만들거나 기존 항목을 편집할 수 없습니다."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "계정이 일시 중지되어 이 서비스를 이용할 수 없습니다. 계정이 잘못 중지되었다고 생각되면 서비스 관리자 또는 고객 지원팀에 문의하세요."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "현재 이 서비스를 이용할 권한이 없습니다. 서비스 관리자에게 접근 권한을 요청하세요."
+  ],
+  [
+    "Active",
+    "활성"
+  ],
+  [
+    "Account Deleted",
+    "계정 삭제됨"
+  ],
+  [
+    "Account Frozen",
+    "계정 동결됨"
+  ],
+  [
+    "Account Suspended",
+    "계정 일시 중지됨"
+  ],
+  [
+    "Access Denied",
+    "접근 거부됨"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "세션이 만료되었습니다. 다시 로그인하세요."
+  ],
+  [
+    "Session Expired",
+    "세션 만료"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "계정 데이터 일부가 더 새로운 버전의 앱에서 저장되어 해석할 수 없습니다. 최신 버전을 설치하세요."
+  ],
+  [
+    "Update Required",
+    "업데이트 필요"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "이 페이지에서 나가시겠습니까? 변경 사항이 사라집니다."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "업데이트를 설치할 준비가 되었습니다. 지금 설치하시겠습니까?"
+  ],
+  [
+    "Install & Reload",
+    "설치 후 새로고침"
+  ],
+  [
+    "Later",
+    "나중에"
+  ],
+  [
+    "Update Available",
+    "업데이트가 있습니다"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc에서 요청을 완료할 수 없습니다. 보관함을 동기화할 수 있는지 확인하거나 다른 제공업체를 선택하세요."
+  ],
+  [
+    "Create New Item",
+    "새 항목 만들기"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "{0}에 패스키를 저장했습니다."
+  ],
+  [
+    "Passkey Saved",
+    "패스키 저장 완료"
+  ],
+  [
+    "Open Item",
+    "항목 열기"
+  ],
+  [
+    "Save Passkey",
+    "패스키 저장"
+  ],
+  [
+    "Sign In",
+    "로그인"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Padloc에 패스키를 저장하시겠습니까?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "패스키로 로그인하시겠습니까?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Padloc에 일치하는 패스키가 없습니다."
+  ],
+  [
+    "Save to",
+    "저장 위치"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "이 보관함에 접근할 수 있는 사람은 누구나 이 패스키로 로그인할 수 있습니다."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "새 항목에 원하는 이름을 지정해 저장하려면 Padloc 확장 프로그램을 다시 로드하고 이 웹사이트를 새로고침하세요."
+  ],
+  [
+    "Working…",
+    "처리 중…"
+  ],
+  [
+    "Use Another Provider",
+    "다른 제공업체 사용"
+  ],
+  [
+    "owner",
+    "소유자"
+  ],
+  [
+    "Raw Data",
+    "원시 데이터"
+  ],
+  [
+    "Done",
+    "완료"
+  ],
+  [
+    "Accounts",
+    "계정"
+  ],
+  [
+    "Logs",
+    "로그"
+  ],
+  [
+    "lines",
+    "줄"
+  ],
+  [
+    "Time",
+    "시간"
+  ],
+  [
+    "Class",
+    "클래스"
+  ],
+  [
+    "User",
+    "사용자"
+  ],
+  [
+    "Device",
+    "기기"
+  ],
+  [
+    "App Version",
+    "앱 버전"
+  ],
+  [
+    "Location",
+    "위치"
+  ],
+  [
+    "Unknown Location",
+    "알 수 없는 위치"
+  ],
+  [
+    "Changes",
+    "변경 사항"
+  ],
+  [
+    "Object",
+    "객체"
+  ],
+  [
+    "Audit Logs",
+    "감사 로그"
+  ],
+  [
+    "API Requests",
+    "API 요청"
+  ],
+  [
+    "Display events between",
+    "이벤트 표시 기간:"
+  ],
+  [
+    "and",
+    "~"
+  ],
+  [
+    "Apply",
+    "적용"
+  ],
+  [
+    "Filter By Email Address...",
+    "이메일 주소로 필터링…"
+  ],
+  [
+    "Action",
+    "작업"
+  ],
+  [
+    "Endpoint",
+    "엔드포인트"
+  ],
+  [
+    "Response Time",
+    "응답 시간"
+  ],
+  [
+    "admin",
+    "관리자"
+  ],
+  [
+    "Request",
+    "요청"
+  ],
+  [
+    "Method",
+    "메서드"
+  ],
+  [
+    "Params",
+    "매개변수"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "이 보관함에 대한 접근 권한이 부여되었습니다. 내용을 보려면 접근 권한이 있는 다른 사용자가 먼저 로그인해야 합니다. 전체 접근 권한이 적용되면 이 경고는 자동으로 사라집니다."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "이 보관함이 속한 Space의 정보를 가져오는 중 문제가 발생하여 로컬 변경 사항을 동기화할 수 없습니다. 문제가 지속되면 고객 지원팀에 문의하세요."
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "이 보관함이 속한 Space가 동결되어 로컬 변경 사항을 동기화할 수 없습니다."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "이 보관함에 대한 쓰기 권한이 없어 로컬 변경 사항을 동기화할 수 없습니다."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "패스키가 포함된 보관함을 동기화하려면 Padloc 서버를 업데이트하세요."
+  ],
+  [
+    "This group name is not available!",
+    "이 그룹 이름은 사용할 수 없습니다."
+  ],
+  [
+    "Open",
+    "열기"
+  ],
+  [
+    "Date",
+    "날짜"
+  ],
+  [
+    "Month",
+    "월"
+  ],
+  [
+    "Credit Card Number",
+    "신용카드 번호"
+  ],
+  [
+    "PIN",
+    "PIN"
+  ],
+  [
+    "Plain Text",
+    "일반 텍스트"
+  ],
+  [
+    "Richtext / Markdown",
+    "서식 있는 텍스트 / Markdown"
+  ],
+  [
+    "Website / App",
+    "웹사이트 / 앱"
+  ],
+  [
+    "Computer",
+    "컴퓨터"
+  ],
+  [
+    "Credit Card",
+    "신용카드"
+  ],
+  [
+    "Bank Account",
+    "은행 계좌"
+  ],
+  [
+    "Account Owner",
+    "예금주"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "카드 PIN"
+  ],
+  [
+    "WIFI Password",
+    "Wi-Fi 비밀번호"
+  ],
+  [
+    "Passport",
+    "여권"
+  ],
+  [
+    "Passport Number",
+    "여권 번호"
+  ],
+  [
+    "Birthdate",
+    "생년월일"
+  ],
+  [
+    "Birthplace",
+    "출생지"
+  ],
+  [
+    "Issued On",
+    "발급일"
+  ],
+  [
+    "Note",
+    "메모"
+  ],
+  [
+    "Authenticator",
+    "인증 수단"
+  ],
+  [
+    "Document",
+    "문서"
+  ],
+  [
+    "Custom",
+    "사용자 지정"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "이메일 주소 확인(요청 ID: {0})"
+  ],
+  [
+    "Verify your email",
+    "이메일 주소를 확인해 주세요"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "이메일 주소를 확인하려면 Padloc에 아래 코드를 입력하세요."
+  ],
+  [
+    "Request ID",
+    "요청 ID"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "이 코드를 요청하지 않으셨다면 이 이메일은 무시하셔도 됩니다. 코드는 절대 다른 사람에게 알려 주지 마세요."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Space 소유자가 별도로 보내는 확인 코드가 필요합니다."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} 님이 {1}의 Space ‘{2}’에 초대했습니다"
+  ],
+  [
+    "You’re invited to a Space",
+    "Space에 초대받았습니다"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} 님이 Padloc의 Space ‘{1}’에 초대했습니다."
+  ],
+  [
+    "View Invite",
+    "초대 보기"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "{0}의 Space ‘{1}’ 멤버 자격을 확인해 주세요"
+  ],
+  [
+    "Confirm your membership",
+    "멤버 자격을 확인해 주세요"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} 님이 Padloc의 Space ‘{1}’ 멤버 자격 확인을 요청했습니다."
+  ],
+  [
+    "Confirm Membership",
+    "멤버 자격 확인"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} 님이 초대를 수락했습니다!"
+  ],
+  [
+    "Invite accepted",
+    "초대가 수락되었습니다"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} 님이 ‘{1}’ 가입 초대를 수락했습니다."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Padloc에서 해당 멤버의 정보를 검토한 후 멤버 자격을 승인하면 Space 접근 권한이 부여됩니다."
+  ],
+  [
+    "Review Membership",
+    "멤버 정보 검토"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "{1}에서 ‘{0}’에 가입했습니다!"
+  ],
+  [
+    "You’ve joined {0}",
+    "‘{0}’에 가입했습니다"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Padloc을 열어 공유받은 보관함을 확인하세요."
+  ],
+  [
+    "Open Padloc",
+    "Padloc 열기"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "IP 주소를 기반으로 추정한 위치는 실제 위치와 다를 수 있습니다."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "본인이 직접 하셨다면 별도의 조치가 필요하지 않습니다."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Padloc에서 설정 → 보안을 여세요. 모르는 세션을 모두 종료하고 신뢰할 수 있는 기기 목록에서 낯선 기기를 제거하세요."
+  ],
+  [
+    "Manage Logins",
+    "로그인 관리"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "{0}에서 로그인 실패"
+  ],
+  [
+    "Failed login attempts",
+    "여러 차례 로그인 실패"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "누군가 {0}에서 회원님의 Padloc 계정에 여러 번 로그인을 시도했으나 모두 실패했습니다."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "해당 기기가 신뢰할 수 있는 기기로 등록되어 있었다면 Padloc이 목록에서 자동으로 제거했습니다."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "본인이 시도한 것이 아닌가요?"
+  ],
+  [
+    "New Login from {0}",
+    "{0}에서 새 로그인"
+  ],
+  [
+    "New login to your account",
+    "계정에 새 로그인이 감지되었습니다"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "누군가 {0}에서 회원님의 Padloc 계정에 로그인했습니다."
+  ],
+  [
+    "Don’t recognize this login?",
+    "본인이 로그인한 것이 아닌가요?"
+  ],
+  [
+    "Then change your master password.",
+    "그런 다음 마스터 비밀번호를 변경하세요."
+  ],
+  [
+    "{0} in {1}",
+    "{1}의 {0}"
+  ],
+  [
+    "{0} in unknown location",
+    "위치를 알 수 없는 {0}"
+  ],
+  [
+    "unknown location",
+    "알 수 없는 위치"
+  ]
+]

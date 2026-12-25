@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "確認"
+  ],
+  [
+    "Something Went Wrong",
+    "エラーが発生しました"
+  ],
+  [
+    "Menu",
+    "メニュー"
+  ],
+  [
+    "Vaults & Items",
+    "保管庫とアイテム"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "招待"
+  ],
+  [
+    "Create Shared Space",
+    "共有 Space を作成"
+  ],
+  [
+    "Security Report",
+    "セキュリティレポート"
+  ],
+  [
+    "Settings",
+    "設定"
+  ],
+  [
+    "o f f l i n e",
+    "オフライン"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "現在、{0} のサーバーに接続できません。インターネットに接続されていない可能性があります。引き続き保管庫にアクセスしてアイテムを作成・編集できますが、オンラインに戻るまで変更は同期されません。"
+  ],
+  [
+    "You're Offline",
+    "オフラインです"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "このデバイスでは生体認証によるロック解除はサポートされていません。"
+  ],
+  [
+    "Device Not Supported",
+    "サポートされていないデバイス"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "このデバイスで生体認証によるロック解除を有効にしますか？"
+  ],
+  [
+    "Setup",
+    "設定する"
+  ],
+  [
+    "Cancel",
+    "キャンセル"
+  ],
+  [
+    "Biometric Unlock",
+    "生体認証でロック解除"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "生体認証に失敗しました。設定をキャンセルします。（理由：{0}）"
+  ],
+  [
+    "Setup Failed",
+    "設定に失敗しました"
+  ],
+  [
+    "Please enter your master password!",
+    "マスターパスワードを入力してください。"
+  ],
+  [
+    "Enter Master Password",
+    "マスターパスワードを入力"
+  ],
+  [
+    "Enter master password",
+    "マスターパスワードを入力"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "パスワードが違います。もう一度お試しください。"
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "生体認証によるロック解除を有効にしました。"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "この添付ファイルを削除してもよろしいですか？"
+  ],
+  [
+    "Delete",
+    "削除"
+  ],
+  [
+    "Delete Attachment",
+    "添付ファイルを削除"
+  ],
+  [
+    "Download failed!",
+    "ダウンロードに失敗しました。"
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "このファイルをディスクに保存しますか？警告：保存したファイルは保護されず、他の人に読まれるおそれがあります。"
+  ],
+  [
+    "Save",
+    "保存"
+  ],
+  [
+    "Save To Disk",
+    "ディスクに保存"
+  ],
+  [
+    "Edit Name",
+    "名前を編集"
+  ],
+  [
+    "Attachment Name",
+    "添付ファイル名"
+  ],
+  [
+    "Enter attachment name",
+    "添付ファイル名を入力"
+  ],
+  [
+    "Please enter an attachment name!",
+    "添付ファイル名を入力してください。"
+  ],
+  [
+    "Unknown File Type",
+    "不明なファイル形式"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "ダウンロード中… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "プレビューは利用できません。"
+  ],
+  [
+    "Enter Attachment Name",
+    "添付ファイル名を入力"
+  ],
+  [
+    "Unnamed",
+    "名前なし"
+  ],
+  [
+    "View",
+    "表示"
+  ],
+  [
+    "Download",
+    "ダウンロード"
+  ],
+  [
+    "Copied To Clipboard",
+    "クリップボードにコピーしました"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "クリップボードにコピーできませんでした。もう一度お試しください。"
+  ],
+  [
+    "Clipboard Error",
+    "クリップボードのエラー"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "クリップボードを消去できませんでした。もう一度お試しください。"
+  ],
+  [
+    "More",
+    "その他"
+  ],
+  [
+    "Please enter at least one email address!",
+    "メールアドレスを1件以上入力してください。"
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "メールアドレスが多すぎます。いくつか削除してから送信してください。"
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "入力したメールアドレスの一部が無効なようです。"
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "エラーが発生しました。しばらくしてからもう一度お試しください。"
+  ],
+  [
+    "Invite New Members",
+    "新しいメンバーを招待"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "招待する人のメールアドレスをスペースまたはカンマで区切って入力してください（最大{0}件）。"
+  ],
+  [
+    "Enter Email Address",
+    "メールアドレスを入力"
+  ],
+  [
+    "Submit",
+    "送信"
+  ],
+  [
+    "New Vault Item",
+    "保管庫の新規アイテム"
+  ],
+  [
+    "Select Vault",
+    "保管庫を選択"
+  ],
+  [
+    "Item Type",
+    "アイテムの種類"
+  ],
+  [
+    "Create",
+    "作成"
+  ],
+  [
+    "Current Tab",
+    "現在のタブ"
+  ],
+  [
+    "Username",
+    "ユーザー名"
+  ],
+  [
+    "Password",
+    "パスワード"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Space の名前を入力してください。"
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "エラーが発生しました。しばらくしてからもう一度お試しください。"
+  ],
+  [
+    "Create a Space",
+    "Space を作成"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "家族や友人、チームとパスワードなどのアイテムを安全に共有できます。"
+  ],
+  [
+    "Space Name",
+    "Space の名前"
+  ],
+  [
+    "Enter Space Name",
+    "Space の名前を入力"
+  ],
+  [
+    "Create Space",
+    "Space を作成"
+  ],
+  [
+    "All Vaults",
+    "すべての保管庫"
+  ],
+  [
+    "Export Data",
+    "データをエクスポート"
+  ],
+  [
+    "Target Vault",
+    "エクスポートする保管庫"
+  ],
+  [
+    "Password-protected",
+    "パスワード保護あり"
+  ],
+  [
+    "Unencrypted",
+    "暗号化なし"
+  ],
+  [
+    "Format",
+    "形式"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "警告：CSV 形式でエクスポートすると、データは暗号化されずに保存されるため、誰でも読むことができます。代わりに安全な暗号化ファイルとしてエクスポートすることを強くおすすめします。"
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "CSV にはパスキーが含まれません。パスキーもバックアップするには、暗号化してエクスポートしてください。"
+  ],
+  [
+    "Export {0} Items",
+    "{0}件のアイテムをエクスポート"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "このバックアップを保護するパスワードを設定してください。"
+  ],
+  [
+    "Choose Password",
+    "パスワードを設定"
+  ],
+  [
+    "Please choose a password!",
+    "パスワードを設定してください。"
+  ],
+  [
+    "Please repeat the password!",
+    "パスワードをもう一度入力してください。"
+  ],
+  [
+    "Password not repeated correctly!",
+    "パスワードが一致しません。"
+  ],
+  [
+    "Expand",
+    "展開"
+  ],
+  [
+    "Copy",
+    "コピー"
+  ],
+  [
+    "Edit",
+    "編集"
+  ],
+  [
+    "empty",
+    "空欄"
+  ],
+  [
+    "Enter text",
+    "テキストを入力"
+  ],
+  [
+    "Enter Secret",
+    "秘密鍵を入力"
+  ],
+  [
+    "Scan QR Code",
+    "QR コードをスキャン"
+  ],
+  [
+    "Enter Password",
+    "パスワードを入力"
+  ],
+  [
+    "Enter Value Here",
+    "ここに値を入力"
+  ],
+  [
+    "Enter Field Name",
+    "フィールド名を入力"
+  ],
+  [
+    "Remove Field",
+    "フィールドを削除"
+  ],
+  [
+    "Generate Password",
+    "パスワードを生成"
+  ],
+  [
+    "Use",
+    "使用"
+  ],
+  [
+    "Discard",
+    "破棄"
+  ],
+  [
+    "Password Generator",
+    "パスワード生成ツール"
+  ],
+  [
+    "Dash",
+    "ハイフン"
+  ],
+  [
+    "Underscore",
+    "アンダースコア"
+  ],
+  [
+    "Slash",
+    "スラッシュ"
+  ],
+  [
+    "Space Character",
+    "スペース"
+  ],
+  [
+    "passphrase",
+    "パスフレーズ"
+  ],
+  [
+    "random string",
+    "ランダムな文字列"
+  ],
+  [
+    "Word Separator",
+    "単語の区切り文字"
+  ],
+  [
+    "Language",
+    "言語"
+  ],
+  [
+    "words",
+    "単語数"
+  ],
+  [
+    "length",
+    "長さ"
+  ],
+  [
+    "Remove {0} from group",
+    "{0} をグループから削除"
+  ],
+  [
+    "Add {0} to group",
+    "{0} をグループに追加"
+  ],
+  [
+    "Nothing Found",
+    "該当するものがありません"
+  ],
+  [
+    "Please enter a Group name!",
+    "グループ名を入力してください。"
+  ],
+  [
+    "Group name required!",
+    "グループ名は必須です。"
+  ],
+  [
+    "Couldn’t Save Group",
+    "グループを保存できませんでした"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "このグループをこの Space から削除してもよろしいですか？"
+  ],
+  [
+    "Remove",
+    "削除"
+  ],
+  [
+    "Remove Group",
+    "グループを削除"
+  ],
+  [
+    "No group selected.",
+    "グループが選択されていません。"
+  ],
+  [
+    "Rename",
+    "名前を変更"
+  ],
+  [
+    "Duplicate",
+    "複製"
+  ],
+  [
+    "Group access",
+    "グループのアクセス権"
+  ],
+  [
+    "Restored from {0}",
+    "{0} のバージョンから復元"
+  ],
+  [
+    "by {0}",
+    "操作したユーザー：{0}"
+  ],
+  [
+    "You",
+    "あなた"
+  ],
+  [
+    "Unknown user",
+    "不明なユーザー"
+  ],
+  [
+    "Name",
+    "名前"
+  ],
+  [
+    "<Unnamed>",
+    "<名前なし>"
+  ],
+  [
+    "Tags",
+    "タグ"
+  ],
+  [
+    "Restore",
+    "復元"
+  ],
+  [
+    "no tags",
+    "タグなし"
+  ],
+  [
+    "Fields",
+    "フィールド"
+  ],
+  [
+    "no value",
+    "値なし"
+  ],
+  [
+    "restore",
+    "復元"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "アイテムをこのバージョンに戻してもよろしいですか？"
+  ],
+  [
+    "Restore Version",
+    "このバージョンを復元"
+  ],
+  [
+    "Generates rotating codes",
+    "一定間隔で変わるコードを生成します"
+  ],
+  [
+    "Ignore/skip this column",
+    "この列をスキップ"
+  ],
+  [
+    "Import Data",
+    "データをインポート"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "以下の各列に適切な列名と種類を指定してください。"
+  ],
+  [
+    "First row contains field names",
+    "最初の行にフィールド名が含まれる"
+  ],
+  [
+    "Name Column",
+    "名前の列"
+  ],
+  [
+    "Tags Column",
+    "タグの列"
+  ],
+  [
+    "None",
+    "なし"
+  ],
+  [
+    "Column {0}",
+    "列 {0}"
+  ],
+  [
+    "Field Name",
+    "フィールド名"
+  ],
+  [
+    "Enter field name",
+    "フィールド名を入力"
+  ],
+  [
+    "Field Type",
+    "フィールドの種類"
+  ],
+  [
+    "Import {0} Items",
+    "{0}件のアイテムをインポート"
+  ],
+  [
+    "This file is protected by a password.",
+    "このファイルはパスワードで保護されています。"
+  ],
+  [
+    "Wrong Password",
+    "パスワードが違います"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "{0}件のアイテムをインポートしました。"
+  ],
+  [
+    "Import Complete",
+    "インポート完了"
+  ],
+  [
+    "expired",
+    "期限切れ"
+  ],
+  [
+    "accepted",
+    "承諾済み"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "確認コードが必要です"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "確認コードを入力してください。"
+  ],
+  [
+    "Invalid Confirmation Code",
+    "無効な確認コード"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "確認コードが違います。もう一度お試しください。"
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "招待を承諾できませんでした"
+  ],
+  [
+    "Invite Accepted",
+    "招待を承諾しました"
+  ],
+  [
+    "Invite",
+    "招待"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "招待を承諾しました。アクセス権が付与されると通知が届きます。"
+  ],
+  [
+    "Invite not found.",
+    "招待が見つかりません。"
+  ],
+  [
+    "Dismiss",
+    "閉じる"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} さんからメンバーであることの確認を求められています："
+  ],
+  [
+    "{0} invited you to join",
+    "{0} さんから招待が届きました："
+  ],
+  [
+    "You have already accepted this invite!",
+    "この招待はすでに承諾しています。"
+  ],
+  [
+    "This invite has expired!",
+    "この招待は期限切れです。"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Space のオーナーから受け取った確認コードを入力してください。"
+  ],
+  [
+    "Confirmation Code",
+    "確認コード"
+  ],
+  [
+    "Enter confirmation code",
+    "確認コードを入力"
+  ],
+  [
+    "Accept Invite",
+    "招待を承諾"
+  ],
+  [
+    "Not Now",
+    "今はしない"
+  ],
+  [
+    "This invite has expired",
+    "この招待は期限切れです"
+  ],
+  [
+    "Accepted",
+    "承諾済み"
+  ],
+  [
+    "expires {0}",
+    "{0}に期限切れ"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "この招待を削除してもよろしいですか？"
+  ],
+  [
+    "Delete Invite",
+    "招待を削除"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "招待を削除できませんでした"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "招待を再送信できませんでした"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} さんをあなたの Space に追加しました。"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "招待を確認できませんでした"
+  ],
+  [
+    "No invite selected.",
+    "招待が選択されていません。"
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} さんが次の Space のメンバーであることを確認しました："
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} さんが次の Space への招待を承諾しました："
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "次の確認コードも必要です。招待した相手に別途お知らせください。"
+  ],
+  [
+    "Resend",
+    "再送信"
+  ],
+  [
+    "No item selected.",
+    "アイテムが選択されていません。"
+  ],
+  [
+    "Restored",
+    "復元済み"
+  ],
+  [
+    "Created",
+    "作成済み"
+  ],
+  [
+    "Edited",
+    "編集済み"
+  ],
+  [
+    "Enter Item Name",
+    "アイテム名を入力"
+  ],
+  [
+    "Favorite",
+    "お気に入り"
+  ],
+  [
+    "Field",
+    "フィールド"
+  ],
+  [
+    "More Options",
+    "その他のオプション"
+  ],
+  [
+    "Move To Vault ...",
+    "保管庫に移動…"
+  ],
+  [
+    "Delete Item",
+    "アイテムを削除"
+  ],
+  [
+    "tags",
+    "タグ"
+  ],
+  [
+    "Add Field",
+    "フィールドを追加"
+  ],
+  [
+    "Passkey",
+    "パスキー"
+  ],
+  [
+    "Passkeys",
+    "パスキー"
+  ],
+  [
+    "Last used",
+    "最終使用日時"
+  ],
+  [
+    "Never",
+    "未使用"
+  ],
+  [
+    "Remove passkey",
+    "パスキーを削除"
+  ],
+  [
+    "Attachments",
+    "添付ファイル"
+  ],
+  [
+    "Upload Attachment",
+    "添付ファイルをアップロード"
+  ],
+  [
+    "Drag files here to upload",
+    "ファイルをここにドラッグしてアップロード"
+  ],
+  [
+    "Expiration",
+    "有効期限"
+  ],
+  [
+    "Expire",
+    "更新から"
+  ],
+  [
+    "Days",
+    "日数"
+  ],
+  [
+    "days after being updated.",
+    "日後に期限切れにする"
+  ],
+  [
+    "Remove Expiration",
+    "有効期限を削除"
+  ],
+  [
+    "Expires",
+    "有効期限"
+  ],
+  [
+    "Expired",
+    "期限切れ"
+  ],
+  [
+    "Add Expiration",
+    "有効期限を追加"
+  ],
+  [
+    "History",
+    "履歴"
+  ],
+  [
+    "Current Version",
+    "現在のバージョン"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "このフィールドを削除してもよろしいですか？"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "このパスキーを Padloc から削除しますか？無効にするには、{0} のアカウントのセキュリティ設定からも削除してください。"
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "このアイテムと関連するすべてのパスキーを削除しますか？パスキーを無効にするには、登録したウェブサイトからも削除してください。"
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "このアイテムを削除してもよろしいですか？"
+  ],
+  [
+    "Delete Vault Item",
+    "保管庫のアイテムを削除"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "添付ファイルがあるアイテムは移動できません。"
+  ],
+  [
+    "Can’t Move Item",
+    "アイテムを移動できません"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "選択したファイルが大きすぎます。5 MB 以下のファイルのみ対応しています。"
+  ],
+  [
+    "File Too Large",
+    "ファイルが大きすぎます"
+  ],
+  [
+    "File uploaded successfully!",
+    "ファイルをアップロードしました。"
+  ],
+  [
+    "Invalid QR Code",
+    "無効な QR コード"
+  ],
+  [
+    "New Item",
+    "新規アイテム"
+  ],
+  [
+    "copied",
+    "コピーしました"
+  ],
+  [
+    "No Fields",
+    "フィールドなし"
+  ],
+  [
+    "This item has no fields.",
+    "このアイテムにはフィールドがありません。"
+  ],
+  [
+    "Your search did not match any items.",
+    "検索条件に一致するアイテムはありません。"
+  ],
+  [
+    "This vault does not have any items yet.",
+    "この保管庫にはまだアイテムがありません。"
+  ],
+  [
+    "You don't have any attachments yet.",
+    "添付ファイルはまだありません。"
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "パスキーはまだありません。"
+  ],
+  [
+    "You don't have any favorites yet.",
+    "お気に入りはまだありません。"
+  ],
+  [
+    "You don't have any recently used items!",
+    "最近使用したアイテムはありません。"
+  ],
+  [
+    "You don't have any items yet.",
+    "アイテムはまだありません。"
+  ],
+  [
+    "Favorites",
+    "お気に入り"
+  ],
+  [
+    "Recently Used",
+    "最近使用したアイテム"
+  ],
+  [
+    "Search...",
+    "検索…"
+  ],
+  [
+    "{0} items selected",
+    "{0}件のアイテムを選択中"
+  ],
+  [
+    "Type To Search",
+    "入力して検索"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "選択したアイテムの一部は、書き込み権限のない保管庫にあるため削除できません。残りのアイテムを削除しますか？"
+  ],
+  [
+    "Yes",
+    "はい"
+  ],
+  [
+    "No",
+    "いいえ"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "一部のアイテムを削除できません"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "これらのアイテムを削除してもよろしいですか？この操作は取り消せません。"
+  ],
+  [
+    "Delete {0} Items",
+    "{0}件のアイテムを削除"
+  ],
+  [
+    "Delete Items",
+    "アイテムを削除"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "選択したアイテムの一部には添付ファイルがあるため移動できません。残りのアイテムを移動しますか？"
+  ],
+  [
+    "Items with Attachments",
+    "添付ファイルがあるアイテム"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "選択したアイテムの一部は、書き込み権限のない保管庫にあるため移動できません。残りのアイテムを移動しますか？"
+  ],
+  [
+    "Read-Only Items",
+    "読み取り専用のアイテム"
+  ],
+  [
+    "Authentication Failed",
+    "認証に失敗しました"
+  ],
+  [
+    "Try Again",
+    "再試行"
+  ],
+  [
+    "Try Another Method",
+    "別の方法を試す"
+  ],
+  [
+    "Please enter a valid email address!",
+    "有効なメールアドレスを入力してください。"
+  ],
+  [
+    "Invalid Email Address",
+    "無効なメールアドレス"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "このメールアドレスのアカウントは存在しません。"
+  ],
+  [
+    "Sign Up",
+    "新規登録"
+  ],
+  [
+    "Account Not Found",
+    "アカウントが見つかりません"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "このデバイスを信頼済みデバイスに追加しますか？"
+  ],
+  [
+    "Add Trusted Device",
+    "信頼済みデバイスを追加"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "メールアドレスを確認できませんでした。最初からやり直してください。"
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "マスターパスワードが違います。もう一度お試しください。"
+  ],
+  [
+    "Can't remember your master password?",
+    "マスターパスワードをお忘れですか？"
+  ],
+  [
+    "Recover Account",
+    "アカウントを復旧"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "セッションを確認できませんでした。最初からやり直してください。"
+  ],
+  [
+    "Login Failed",
+    "ログインに失敗しました"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "安全で覚えやすい、ランダムに生成されたパスワードの使用をおすすめします。"
+  ],
+  [
+    "Keep This One",
+    "このパスワードを使用"
+  ],
+  [
+    "Generate Another",
+    "別のパスワードを生成"
+  ],
+  [
+    "Choose My Own",
+    "自分で決める"
+  ],
+  [
+    "Want A Different Master Password?",
+    "別のマスターパスワードにしますか？"
+  ],
+  [
+    "Choose Own Master Password",
+    "マスターパスワードを自分で決める"
+  ],
+  [
+    "Master password",
+    "マスターパスワード"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "入力したパスワードは弱いため、データを保護する暗号が破られやすくなります。より長いパスワードにするか、英大文字・小文字・記号・数字を組み合わせてください。"
+  ],
+  [
+    "Choose Different Password",
+    "別のパスワードを選択"
+  ],
+  [
+    "Use Anyway",
+    "このまま使用"
+  ],
+  [
+    "WARNING: Weak Password",
+    "警告：弱いパスワード"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "マスターパスワードが一致しません。もう一度お試しください。"
+  ],
+  [
+    "Server error.",
+    "サーバーエラーが発生しました。"
+  ],
+  [
+    "Sign-Up Failed",
+    "登録に失敗しました"
+  ],
+  [
+    "An account with this email address already exists!",
+    "このメールアドレスのアカウントはすでに存在します。"
+  ],
+  [
+    "Login",
+    "ログイン"
+  ],
+  [
+    "Change Email",
+    "メールアドレスを変更"
+  ],
+  [
+    "Account Exists",
+    "アカウントはすでに存在します"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Padloc 4 のアカウントはまだありませんが、旧バージョンのアカウントが見つかりました。今すぐ Padloc 4 に移行しますか？"
+  ],
+  [
+    "Migrate",
+    "移行"
+  ],
+  [
+    "Learn More",
+    "詳細を見る"
+  ],
+  [
+    "Migrating Account",
+    "アカウントを移行中"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "アカウントと関連データをすべて移行しました。古いアカウントを今すぐ削除しますか？"
+  ],
+  [
+    "Delete Legacy Account",
+    "古いアカウントを削除"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "完了しました！旧バージョンのアプリからは Padloc 4 のアカウントにアクセスできません。すべてのデバイスに最新版をインストールしてください。各プラットフォームのダウンロード先は https://padloc.app/downloads/ にあります。Padloc 4 をぜひご活用ください！"
+  ],
+  [
+    "Migration Complete",
+    "移行完了"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "データの移行を完了できませんでした。"
+  ],
+  [
+    "Migration Failed",
+    "移行に失敗しました"
+  ],
+  [
+    "Admin Portal",
+    "管理者ポータル"
+  ],
+  [
+    "has invited you to join their Space",
+    "さんから Space に招待されました"
+  ],
+  [
+    "Enter email address",
+    "メールアドレスを入力"
+  ],
+  [
+    "Email Address",
+    "メールアドレス"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "ようこそ！続行するにはメールアドレスを入力してください。"
+  ],
+  [
+    "Continue",
+    "続行"
+  ],
+  [
+    "Display name",
+    "表示名"
+  ],
+  [
+    "Enter display name",
+    "表示名を入力"
+  ],
+  [
+    "Create Account",
+    "アカウントを作成"
+  ],
+  [
+    "Master Password",
+    "マスターパスワード"
+  ],
+  [
+    "Say hello to your",
+    "こちらがあなたの"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[タップして表示]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[カーソルを合わせて表示]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "このパスフレーズは、安全で覚えやすいように、あなた専用にランダムに生成されました。"
+  ],
+  [
+    "Don't like it?",
+    "別のものにしますか？"
+  ],
+  [
+    "Try Another One",
+    "別の候補を試す"
+  ],
+  [
+    "Choose Your Own",
+    "自分で決める"
+  ],
+  [
+    "Change Name",
+    "名前を変更"
+  ],
+  [
+    "Repeat Master Password",
+    "マスターパスワードを再入力"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "これから覚えておく必要があるのはマスターパスワードだけです。必ず覚えて、私たちを含め誰にも教えないでください。確実に覚えるまでは、紙に書いて安全な場所に保管することをおすすめします。"
+  ],
+  [
+    "Change Password",
+    "パスワードを変更"
+  ],
+  [
+    "All set!",
+    "準備ができました！"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "アカウントを作成しました。{0} をぜひご活用ください！"
+  ],
+  [
+    "Get Started",
+    "使い始める"
+  ],
+  [
+    "Owner",
+    "オーナー"
+  ],
+  [
+    "Admin",
+    "管理者"
+  ],
+  [
+    "Member",
+    "メンバー"
+  ],
+  [
+    "Provisioned",
+    "プロビジョニング済み"
+  ],
+  [
+    "Suspended",
+    "利用停止中"
+  ],
+  [
+    "No access",
+    "アクセス権なし"
+  ],
+  [
+    "Group",
+    "グループ"
+  ],
+  [
+    "Read",
+    "読み取り"
+  ],
+  [
+    "Write",
+    "書き込み"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "この Space にはまだグループがありません。"
+  ],
+  [
+    "Add to group",
+    "グループに追加"
+  ],
+  [
+    "Remove from {0}",
+    "{0} から削除"
+  ],
+  [
+    "Add to {0}",
+    "{0} に追加"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "リクエストの処理中にエラーが発生しました。しばらくしてからもう一度お試しください。"
+  ],
+  [
+    "Couldn’t Save Member",
+    "メンバーを保存できませんでした"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "このメンバーをこの Space から削除してもよろしいですか？"
+  ],
+  [
+    "Remove Member",
+    "メンバーを削除"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "メンバーを削除できませんでした"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "このメンバーを管理者にしてもよろしいですか？管理者は保管庫、グループ、権限を管理できます。"
+  ],
+  [
+    "Make Admin",
+    "管理者に設定"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "管理者に設定できませんでした"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "この Space の所有権を {0} さんに譲渡してもよろしいですか？"
+  ],
+  [
+    "Make Owner",
+    "オーナーに設定"
+  ],
+  [
+    "Transfer Ownership",
+    "所有権を譲渡"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Space の所有権を譲渡しました。"
+  ],
+  [
+    "Ownership Transferred",
+    "所有権を譲渡しました"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "所有権の譲渡に失敗しました"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "このメンバーの管理者権限を取り消してもよろしいですか？"
+  ],
+  [
+    "Remove Admin",
+    "管理者権限を取り消す"
+  ],
+  [
+    "Remove Admin Role",
+    "管理者ロールを削除"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "管理者ロールを削除できませんでした"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "このメンバーの利用を一時停止してもよろしいですか？"
+  ],
+  [
+    "Suspend Member",
+    "メンバーの利用を停止"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "メンバーの利用を停止できませんでした"
+  ],
+  [
+    "No member selected.",
+    "メンバーが選択されていません。"
+  ],
+  [
+    "Suspend",
+    "利用を停止"
+  ],
+  [
+    "Unsuspend",
+    "利用を再開"
+  ],
+  [
+    "Member access",
+    "メンバーのアクセス権"
+  ],
+  [
+    "Close",
+    "閉じる"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "この保管庫を同期するには、より新しいバージョンの {0} が必要です。今すぐ最新版に更新してください。"
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "この保管庫へのアクセス権がなくなったため、同期できませんでした。"
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "現在この保管庫のデータにアクセスできないため、同期できませんでした。"
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "保管庫の同期中に不明なエラーが発生しました。問題が解決しない場合は、カスタマーサポートにお問い合わせください。"
+  ],
+  [
+    "My Vault",
+    "自分の保管庫"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "共有された保管庫はまだありません。"
+  ],
+  [
+    "Manage",
+    "管理"
+  ],
+  [
+    "New Space",
+    "新しい Space"
+  ],
+  [
+    "Manage Tags",
+    "タグを管理"
+  ],
+  [
+    "Support",
+    "サポート"
+  ],
+  [
+    "Lock App",
+    "アプリをロック"
+  ],
+  [
+    "Theme:",
+    "テーマ："
+  ],
+  [
+    "Last Sync:",
+    "最終同期："
+  ],
+  [
+    "{0} Items",
+    "{0}件のアイテム"
+  ],
+  [
+    "Move {0} To",
+    "{0} の移動先"
+  ],
+  [
+    "No target vaults available!",
+    "移動先に指定できる保管庫がありません。"
+  ],
+  [
+    "Vault",
+    "保管庫"
+  ],
+  [
+    "Move Item",
+    "アイテムを移動"
+  ],
+  [
+    "Move Items",
+    "アイテムを移動"
+  ],
+  [
+    "Couldn’t Move Items",
+    "アイテムを移動できませんでした"
+  ],
+  [
+    "Members",
+    "メンバー"
+  ],
+  [
+    "Groups",
+    "グループ"
+  ],
+  [
+    "Vaults",
+    "保管庫"
+  ],
+  [
+    "via",
+    "経由："
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "この Space にはまだ保管庫がありません。"
+  ],
+  [
+    "Access to {0}",
+    "{0} へのアクセス権"
+  ],
+  [
+    "Add members",
+    "メンバーを追加"
+  ],
+  [
+    "Search members",
+    "メンバーを検索"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "この Space を削除してもよろしいですか？関連するすべての保管庫とその中のデータが失われます。この操作は取り消せません。"
+  ],
+  [
+    "Delete Space",
+    "Space を削除"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "確認のため「DELETE」と入力してください"
+  ],
+  [
+    "Space deleted successfully.",
+    "Space を削除しました。"
+  ],
+  [
+    "Rename Space",
+    "Space の名前を変更"
+  ],
+  [
+    "Company Name",
+    "会社名"
+  ],
+  [
+    "Enter company name",
+    "会社名を入力"
+  ],
+  [
+    "Please enter a name!",
+    "名前を入力してください。"
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "この Space の暗号鍵を更新しますか？メンバー全員の再確認が必要になりますが、データは失われません。"
+  ],
+  [
+    "Confirm",
+    "確認"
+  ],
+  [
+    "Rotate Space Keys",
+    "Space の鍵を更新"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Space の暗号鍵を更新し、すべてのメンバーにメンバー資格の確認を依頼しました。"
+  ],
+  [
+    "Space Keys Rotated",
+    "Space の鍵を更新しました"
+  ],
+  [
+    "Key Rotation Failed",
+    "鍵の更新に失敗しました"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "この Space で SCIM によるディレクトリ同期を有効にしますか？メンバーの同期とプロビジョニングに使用する専用 URL が発行されます。Active Directory または LDAP サーバーに設定してください。"
+  ],
+  [
+    "Enable Directory Sync",
+    "ディレクトリ同期を有効にする"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "ディレクトリ同期を無効にしますか？メンバーの自動同期とプロビジョニングが停止します。"
+  ],
+  [
+    "Disable Directory Sync",
+    "ディレクトリ同期を無効にする"
+  ],
+  [
+    "Security",
+    "セキュリティ"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "暗号鍵を更新"
+  ],
+  [
+    "Billing",
+    "請求"
+  ],
+  [
+    "Manage Billing",
+    "請求を管理"
+  ],
+  [
+    "Change Space Name",
+    "Space の名前を変更"
+  ],
+  [
+    "Directory Sync",
+    "ディレクトリ同期"
+  ],
+  [
+    "SCIM Tenant Url",
+    "SCIM テナント URL"
+  ],
+  [
+    "Tenant URL",
+    "テナント URL"
+  ],
+  [
+    "SCIM Secret Token",
+    "SCIM シークレットトークン"
+  ],
+  [
+    "Secret Token",
+    "シークレットトークン"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "招待を{0}件作成しました。"
+  ],
+  [
+    "Invites Created",
+    "招待を作成しました"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "確認待ちの招待"
+  ],
+  [
+    "Create Group",
+    "グループを作成"
+  ],
+  [
+    "Create Vault",
+    "保管庫を作成"
+  ],
+  [
+    "This Space is frozen",
+    "この Space は凍結されています"
+  ],
+  [
+    "Review Billing",
+    "請求を確認"
+  ],
+  [
+    "Frozen",
+    "凍結中"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "この Space にはまだ招待がありません。"
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "QR コードをスキャンできませんでした。エラー："
+  ],
+  [
+    "QR Scan Failed",
+    "QR コードのスキャンに失敗しました"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "QR コードスキャナーを停止できませんでした。アプリを閉じてからもう一度開いてください。"
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "スキャナーを停止できませんでした"
+  ],
+  [
+    "Public Key Fingerprint",
+    "公開鍵のフィンガープリント"
+  ],
+  [
+    "Back To Login",
+    "ログイン画面に戻る"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "メールアドレスと新しいマスターパスワードを入力してください。"
+  ],
+  [
+    "New Master Password",
+    "新しいマスターパスワード"
+  ],
+  [
+    "Enter new master password",
+    "新しいマスターパスワードを入力"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "警告：弱いパスワードです！"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "重要：必ずお読みください。{0} は、どの保管庫の暗号化データにも私たちがアクセスできないように設計されています。これはデータの安全を守るために不可欠ですが、次の点にご注意ください。"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "個人用保管庫のすべてのデータは永久に失われ、復元できません。"
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "参加しているすべての Space で、各オーナーの確認が完了するまでメンバー資格が一時停止されます。"
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "所有するすべての Spaces で、あなたの確認が完了するまで全メンバーの利用が一時停止されます。"
+  ],
+  [
+    "Please enter a master password!",
+    "マスターパスワードを入力してください。"
+  ],
+  [
+    "Master Password Required",
+    "マスターパスワードが必要です"
+  ],
+  [
+    "Passwords Don’t Match",
+    "パスワードが一致しません"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "個人用保管庫のデータは**すべて削除され**、復元できません！"
+  ],
+  [
+    "Delete data and recover account",
+    "データを削除してアカウントを復旧"
+  ],
+  [
+    "Account recovery successful!",
+    "アカウントを復旧しました。"
+  ],
+  [
+    "Account Recovery",
+    "アカウントの復旧"
+  ],
+  [
+    "All",
+    "すべて"
+  ],
+  [
+    "Info",
+    "情報"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "すべてのセキュリティレポートが無効になっています。"
+  ],
+  [
+    "Enable In Settings",
+    "設定で有効にする"
+  ],
+  [
+    "Text Mode",
+    "テキストモード"
+  ],
+  [
+    "Bold",
+    "太字"
+  ],
+  [
+    "Italic",
+    "斜体"
+  ],
+  [
+    "Strikethrough",
+    "取り消し線"
+  ],
+  [
+    "Unordered List",
+    "箇条書き"
+  ],
+  [
+    "Ordered List",
+    "番号付きリスト"
+  ],
+  [
+    "Blockquote",
+    "引用"
+  ],
+  [
+    "Code Block",
+    "コードブロック"
+  ],
+  [
+    "Insert Horizontal Line",
+    "水平線を挿入"
+  ],
+  [
+    "Enter note",
+    "メモを入力"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "ドラッグするか、上下の矢印キーを使って並べ替えます"
+  ],
+  [
+    "Clear search",
+    "検索をクリア"
+  ],
+  [
+    "Read-only",
+    "読み取り専用"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "メールアドレスを {0} に変更してもよろしいですか？続行するにはマスターパスワードを入力してください。"
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "警告：自分がオーナーではないすべての Spaces で利用が停止されます。各 Space のオーナーが利用停止を解除するまで、その Space の共有保管庫にはアクセスできません。"
+  ],
+  [
+    "Change Email Address",
+    "メールアドレスを変更"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "メールアドレスを変更しました。"
+  ],
+  [
+    "Couldn’t Change Email",
+    "メールアドレスを変更できませんでした"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "表示名を保存できませんでした"
+  ],
+  [
+    "Do you really want to log out?",
+    "ログアウトしてもよろしいですか？"
+  ],
+  [
+    "Log Out",
+    "ログアウト"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "続行するにはマスターパスワードを入力してください。"
+  ],
+  [
+    "Delete Account",
+    "アカウントを削除"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "このアカウントを削除してもよろしいですか？関連するすべての保管庫とその中のデータが失われ、有効なサブスクリプションは直ちに解約されます。この操作は取り消せません。"
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "あなたが所有する以下の Spaces もアカウントと一緒に削除されます。"
+  ],
+  [
+    "Account",
+    "アカウント"
+  ],
+  [
+    "Profile",
+    "プロフィール"
+  ],
+  [
+    "Email",
+    "メールアドレス"
+  ],
+  [
+    "Display Name",
+    "表示名"
+  ],
+  [
+    "Account Actions",
+    "アカウントの操作"
+  ],
+  [
+    "Display",
+    "表示"
+  ],
+  [
+    "Theme",
+    "テーマ"
+  ],
+  [
+    "System",
+    "システム設定に従う"
+  ],
+  [
+    "Light",
+    "ライト"
+  ],
+  [
+    "Dark",
+    "ダーク"
+  ],
+  [
+    "List View",
+    "一覧表示"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "各アイテム名の下にフィールドを表示します。オフにすると一覧がコンパクトになります。"
+  ],
+  [
+    "Show Fields",
+    "フィールドを表示"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "保管庫のアイテム一覧で、非表示のフィールドにカーソルを合わせると内容が表示されます。"
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "カーソルを合わせて非表示のフィールドを表示"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "URL を含むアイテムのウェブサイトアイコンを自動的に読み込みます。"
+  ],
+  [
+    "Enable Favicons",
+    "ファビコンを有効にする"
+  ],
+  [
+    "Detail View",
+    "詳細表示"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "パスワードやクレジットカード番号など、非表示の値にカーソルを合わせると内容が表示されます。"
+  ],
+  [
+    "Extension",
+    "拡張機能"
+  ],
+  [
+    "Badge",
+    "バッジ"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "有効にすると、現在のタブに一致するアイテムがある場合、拡張機能のアイコンに件数がバッジで表示されます。設定の反映には最大1分かかることがあります。"
+  ],
+  [
+    "Enable Badge",
+    "バッジを有効にする"
+  ],
+  [
+    "Please enter your current password!",
+    "現在のパスワードを入力してください。"
+  ],
+  [
+    "Change Master Password",
+    "マスターパスワードを変更"
+  ],
+  [
+    "Enter Current Password",
+    "現在のパスワードを入力"
+  ],
+  [
+    "Enter current password",
+    "現在のパスワードを入力"
+  ],
+  [
+    "Now choose a new master password!",
+    "新しいマスターパスワードを設定してください。"
+  ],
+  [
+    "Enter New Password",
+    "新しいパスワードを入力"
+  ],
+  [
+    "Enter new password",
+    "新しいパスワードを入力"
+  ],
+  [
+    "Please enter a password!",
+    "パスワードを入力してください。"
+  ],
+  [
+    "Please confirm your new password!",
+    "確認のため新しいパスワードをもう一度入力してください。"
+  ],
+  [
+    "Repeat New Password",
+    "新しいパスワードを再入力"
+  ],
+  [
+    "Repeat new password",
+    "新しいパスワードを再入力"
+  ],
+  [
+    "Master password changed successfully.",
+    "マスターパスワードを変更しました。"
+  ],
+  [
+    "Master Password Changed",
+    "マスターパスワードを変更しました"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "このデバイスで生体認証によるロック解除を無効にしてもよろしいですか？"
+  ],
+  [
+    "Disable",
+    "無効にする"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "生体認証によるロック解除を無効にする"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "どの種類の多要素認証を追加しますか？"
+  ],
+  [
+    "Failed to add authenticator",
+    "認証手段を追加できませんでした"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "この認証手段を削除してもよろしいですか？"
+  ],
+  [
+    "Delete Authenticator",
+    "認証手段を削除"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "このセッションを終了してもよろしいですか？"
+  ],
+  [
+    "Revoke",
+    "取り消す"
+  ],
+  [
+    "Revoke Session",
+    "セッションを終了"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "このデバイスを信頼済みデバイスの一覧から削除してもよろしいですか？"
+  ],
+  [
+    "Remove Trusted Device",
+    "信頼済みデバイスを削除"
+  ],
+  [
+    "The test was successfull!",
+    "テストに成功しました。"
+  ],
+  [
+    "Test Authenticator",
+    "認証手段をテスト"
+  ],
+  [
+    "Test failed!",
+    "テストに失敗しました。"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "テストに失敗しました。エラー：{0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "デバイス「{0}」の生体認証によるロック解除を取り消してもよろしいですか？"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "生体認証によるロック解除を取り消す"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "多要素認証"
+  ],
+  [
+    "not activated",
+    "未設定"
+  ],
+  [
+    "revoked",
+    "取り消し済み"
+  ],
+  [
+    "never",
+    "未使用"
+  ],
+  [
+    "Test",
+    "テスト"
+  ],
+  [
+    "Add MFA Method",
+    "多要素認証の方法を追加"
+  ],
+  [
+    "Unknown Device",
+    "不明なデバイス"
+  ],
+  [
+    "Active Sessions",
+    "有効なセッション"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "有効なセッションには、現在アカウントにログインしているデバイスやブラウザが表示されます。Padloc アプリを閉じたりアンインストールしたりしても、ウェブ版のタブを閉じても、セッションは自動的には終了しません。しばらく Padloc を使っていないデバイスも表示されることがあります。どのデバイスのセッションか分からない場合は、そのセッションを終了してください。"
+  ],
+  [
+    "Unknown",
+    "不明"
+  ],
+  [
+    "Unknown City",
+    "不明な都市"
+  ],
+  [
+    "Unknown Country",
+    "不明な国"
+  ],
+  [
+    "Current Session",
+    "現在のセッション"
+  ],
+  [
+    "Trusted Devices",
+    "信頼済みデバイス"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "信頼済みデバイスでは多要素認証が不要で、メールアドレスとマスターパスワードだけでログインできます。紛失したデバイスや心当たりのないデバイスは、必ず一覧から削除してください。"
+  ],
+  [
+    "Current Device",
+    "現在のデバイス"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "信頼済みデバイスはまだありません。"
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "このデバイスでは生体認証によるロック解除はサポートされていません。"
+  ],
+  [
+    "Enable Biometric Unlock",
+    "生体認証によるロック解除を有効にする"
+  ],
+  [
+    "Manage other devices",
+    "他のデバイスを管理"
+  ],
+  [
+    "Weak Passwords",
+    "弱いパスワード"
+  ],
+  [
+    "Reused Passwords",
+    "使い回しているパスワード"
+  ],
+  [
+    "Compromised Passwords",
+    "漏えいしたパスワード"
+  ],
+  [
+    "Expiring or Expired Items",
+    "期限が近い、または期限切れのアイテム"
+  ],
+  [
+    "Email Notifications",
+    "メール通知"
+  ],
+  [
+    "Failed Login Attempts",
+    "ログイン失敗"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "新規ログイン（新しいデバイスまたは信頼済みでないデバイス）"
+  ],
+  [
+    "Auto Lock",
+    "自動ロック"
+  ],
+  [
+    "Lock Automatically",
+    "自動的にロック"
+  ],
+  [
+    " min",
+    "分"
+  ],
+  [
+    "After",
+    "ロックまでの時間"
+  ],
+  [
+    "Please enter the new tag name.",
+    "新しいタグ名を入力してください。"
+  ],
+  [
+    "Rename Tag",
+    "タグ名を変更"
+  ],
+  [
+    "Enter tag name",
+    "タグ名を入力"
+  ],
+  [
+    "Create Tag",
+    "タグを作成"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "このタグを削除してもよろしいですか？すべての保管庫のアイテムから削除されます。"
+  ],
+  [
+    "Delete Tag",
+    "タグを削除"
+  ],
+  [
+    "You don't have any tags yet.",
+    "タグはまだありません。"
+  ],
+  [
+    "Unlist",
+    "一覧から隠す"
+  ],
+  [
+    "Unlisted",
+    "非表示"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "非表示のタグは保管庫のアイテムには表示されますが、メインメニューや候補には表示されません。"
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "非表示のタグはありません。"
+  ],
+  [
+    "Remove From Unlisted",
+    "一覧に再表示"
+  ],
+  [
+    "Tools",
+    "ツール"
+  ],
+  [
+    "Import / Export",
+    "インポート / エクスポート"
+  ],
+  [
+    "Import...",
+    "インポート…"
+  ],
+  [
+    "Export...",
+    "エクスポート…"
+  ],
+  [
+    "Add Tag",
+    "タグを追加"
+  ],
+  [
+    "Add Tag...",
+    "タグを追加…"
+  ],
+  [
+    "Type tag name...",
+    "タグ名を入力…"
+  ],
+  [
+    "Invalid Code",
+    "無効なコード"
+  ],
+  [
+    "Welcome back,",
+    "おかえりなさい、"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "アプリのロックを解除するにはマスターパスワードを入力してください。"
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "おかえりなさい！アプリのロックを解除するにはマスターパスワードを入力してください。"
+  ],
+  [
+    "Logged In As",
+    "ログイン中のアカウント"
+  ],
+  [
+    "Enter master password.",
+    "マスターパスワードを入力してください。"
+  ],
+  [
+    "Unlock",
+    "ロック解除"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "ロック解除の失敗回数が上限に達しました。もう一度ログインしてください。"
+  ],
+  [
+    "Failed To Unlock",
+    "ロックを解除できませんでした"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "パスワードが違います。もう一度お試しください。"
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "このアカウントからログアウトしてもよろしいですか？"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "生体認証によるロック解除の有効期限が切れました。もう一度設定を完了して有効にしてください。"
+  ],
+  [
+    "Biometric Unlock Failed",
+    "生体認証によるロック解除に失敗しました"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "生体認証によるロック解除に失敗しました。理由：{0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "ストレージの上限を超えました。"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "アップロードに失敗しました。もう一度お試しください。"
+  ],
+  [
+    "uploading... {0}/{1}",
+    "アップロード中… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "再アップロード"
+  ],
+  [
+    "Upload",
+    "アップロード"
+  ],
+  [
+    "Items",
+    "アイテム"
+  ],
+  [
+    "Access for {0}",
+    "{0} のアクセス権"
+  ],
+  [
+    "New Vault",
+    "新しい保管庫"
+  ],
+  [
+    "Please enter a Vault name!",
+    "保管庫名を入力してください。"
+  ],
+  [
+    "Vault name required!",
+    "保管庫名は必須です。"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "別の保管庫名を入力してください。"
+  ],
+  [
+    "Reserved Name!",
+    "予約済みの名前です"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "この保管庫にメンバーまたはグループを1つ以上割り当ててください。"
+  ],
+  [
+    "Vault Access Required",
+    "保管庫へのアクセス権が必要です"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "保管庫を保存できませんでした"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "この保管庫を削除してもよろしいですか？保管庫内のすべてのデータが失われます。この操作は取り消せません。"
+  ],
+  [
+    "Delete Vault",
+    "保管庫を削除"
+  ],
+  [
+    "Vault deleted successfully!",
+    "保管庫を削除しました。"
+  ],
+  [
+    "No vault selected.",
+    "保管庫が選択されていません。"
+  ],
+  [
+    "Vault access",
+    "保管庫へのアクセス権"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "サーバーに接続できませんでした。インターネット接続を確認するか、しばらくしてからもう一度お試しください。"
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "弱いパスワードを使用しているアイテムはありません。"
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "パスワードを使い回しているアイテムはありません。"
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "漏えいしたパスワードを使用しているアイテムはありません。"
+  ],
+  [
+    "You don't have any expired items!",
+    "期限切れのアイテムはありません。"
+  ],
+  [
+    "You don't have any insecure items!",
+    "安全性に問題のあるアイテムはありません。"
+  ],
+  [
+    "Expired Items",
+    "期限切れのアイテム"
+  ],
+  [
+    "Insecure",
+    "安全性に問題あり"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "短すぎるパスワードや、文字の種類が少ないもの、よく使われる単語や語句を含むものは、弱いパスワードと見なされます。自動的にパスワードを推測する攻撃に対して十分な防御力がないため、ランダムに生成した強力なパスワードに変更してください。"
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "同じパスワードを複数の場所で使い回すと、1か所で情報が漏えいしただけで、同じパスワードを使うすべてのアカウントが危険にさらされます。保管庫のアイテムごとに異なる強力なパスワードをランダムに生成することをおすすめします。"
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "漏えいしたパスワードとは、既知の情報漏えいのデータベースとの照合により、過去に流出したことが確認されたパスワードです。すでに安全ではないため、すぐに変更してください。"
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "設定した日数が経過しても更新されなかったアイテムは期限切れとなります。これらのアイテムの情報はできるだけ早く更新してください。"
+  ],
+  [
+    "One-Time Password",
+    "ワンタイムパスワード"
+  ],
+  [
+    "Card Number",
+    "カード番号"
+  ],
+  [
+    "Card Owner",
+    "カード名義人"
+  ],
+  [
+    "Valid Until",
+    "有効期限"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "メモ"
+  ],
+  [
+    "Other Username",
+    "その他のユーザー名"
+  ],
+  [
+    "Cardholder Name",
+    "カード名義人の氏名"
+  ],
+  [
+    "Expiry Date",
+    "有効期限"
+  ],
+  [
+    "Zip Code",
+    "郵便番号"
+  ],
+  [
+    "Full Name",
+    "氏名"
+  ],
+  [
+    "Phone Number",
+    "電話番号"
+  ],
+  [
+    "Address 1",
+    "住所1"
+  ],
+  [
+    "Address 2",
+    "住所2"
+  ],
+  [
+    "City",
+    "市区町村"
+  ],
+  [
+    "Country",
+    "国"
+  ],
+  [
+    "State",
+    "都道府県・州"
+  ],
+  [
+    "{0} on {1}",
+    "{1} の {0}"
+  ],
+  [
+    "{0} Device",
+    "{0} デバイス"
+  ],
+  [
+    "Authentication type not supported!",
+    "この認証方式には対応していません。"
+  ],
+  [
+    "Setup Canceled",
+    "設定をキャンセルしました"
+  ],
+  [
+    "The request was canceled.",
+    "リクエストがキャンセルされました。"
+  ],
+  [
+    "Feature Unavailable",
+    "利用できない機能です"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "アカウントは凍結されています。既存のデータにはアクセスできますが、保管庫のアイテムを新たに作成したり編集したりすることはできません。"
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "アカウントが停止されているため、このサービスは利用できません。誤って停止されたと思われる場合は、サービス管理者またはカスタマーサポートにお問い合わせください。"
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "現在、このサービスを利用する権限がありません。サービス管理者にアクセス権をリクエストしてください。"
+  ],
+  [
+    "Active",
+    "有効"
+  ],
+  [
+    "Account Deleted",
+    "アカウント削除済み"
+  ],
+  [
+    "Account Frozen",
+    "アカウント凍結中"
+  ],
+  [
+    "Account Suspended",
+    "アカウント停止中"
+  ],
+  [
+    "Access Denied",
+    "アクセスが拒否されました"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "セッションの有効期限が切れました。もう一度ログインしてください。"
+  ],
+  [
+    "Session Expired",
+    "セッションの有効期限切れ"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "アカウントの一部のデータは、より新しいバージョンのアプリで保存されているため読み込めません。最新版をインストールしてください。"
+  ],
+  [
+    "Update Required",
+    "更新が必要です"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "このページを離れてもよろしいですか？変更内容は失われます。"
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "アップデートの準備ができました。今すぐインストールしますか？"
+  ],
+  [
+    "Install & Reload",
+    "インストールして再読み込み"
+  ],
+  [
+    "Later",
+    "後で"
+  ],
+  [
+    "Update Available",
+    "アップデートがあります"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc でリクエストを完了できませんでした。保管庫を同期できるか確認するか、別のプロバイダーを選択してください。"
+  ],
+  [
+    "Create New Item",
+    "新規アイテムを作成"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "パスキーを {0} に保存しました。"
+  ],
+  [
+    "Passkey Saved",
+    "パスキーを保存しました"
+  ],
+  [
+    "Open Item",
+    "アイテムを開く"
+  ],
+  [
+    "Save Passkey",
+    "パスキーを保存"
+  ],
+  [
+    "Sign In",
+    "ログイン"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "パスキーを Padloc に保存しますか？"
+  ],
+  [
+    "Use passkey to sign in?",
+    "パスキーでログインしますか？"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "一致するパスキーが Padloc にありません。"
+  ],
+  [
+    "Save to",
+    "保存先"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "この保管庫にアクセスできる人は全員、このパスキーでログインできます。"
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "新しいアイテムに任意の名前を付けて保存するには、Padloc 拡張機能とこのウェブサイトを再読み込みしてください。"
+  ],
+  [
+    "Working…",
+    "処理中…"
+  ],
+  [
+    "Use Another Provider",
+    "別のプロバイダーを使用"
+  ],
+  [
+    "owner",
+    "オーナー"
+  ],
+  [
+    "Raw Data",
+    "生データ"
+  ],
+  [
+    "Done",
+    "完了"
+  ],
+  [
+    "Accounts",
+    "アカウント"
+  ],
+  [
+    "Logs",
+    "ログ"
+  ],
+  [
+    "lines",
+    "行"
+  ],
+  [
+    "Time",
+    "時刻"
+  ],
+  [
+    "Class",
+    "クラス"
+  ],
+  [
+    "User",
+    "ユーザー"
+  ],
+  [
+    "Device",
+    "デバイス"
+  ],
+  [
+    "App Version",
+    "アプリのバージョン"
+  ],
+  [
+    "Location",
+    "場所"
+  ],
+  [
+    "Unknown Location",
+    "不明な場所"
+  ],
+  [
+    "Changes",
+    "変更内容"
+  ],
+  [
+    "Object",
+    "オブジェクト"
+  ],
+  [
+    "Audit Logs",
+    "監査ログ"
+  ],
+  [
+    "API Requests",
+    "API リクエスト"
+  ],
+  [
+    "Display events between",
+    "イベントの表示期間："
+  ],
+  [
+    "and",
+    "～"
+  ],
+  [
+    "Apply",
+    "適用"
+  ],
+  [
+    "Filter By Email Address...",
+    "メールアドレスで絞り込み…"
+  ],
+  [
+    "Action",
+    "操作"
+  ],
+  [
+    "Endpoint",
+    "エンドポイント"
+  ],
+  [
+    "Response Time",
+    "応答時間"
+  ],
+  [
+    "admin",
+    "管理者"
+  ],
+  [
+    "Request",
+    "リクエスト"
+  ],
+  [
+    "Method",
+    "メソッド"
+  ],
+  [
+    "Params",
+    "パラメーター"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "この保管庫へのアクセス権が付与されました。内容を表示するには、すでにアクセス権を持つ別のユーザーが先にログインする必要があります。すべての内容にアクセスできるようになると、この警告は自動的に消えます。"
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "保管庫が属する Space の情報を取得できなかったため、ローカルの変更を同期できませんでした。問題が解決しない場合は、カスタマーサポートにお問い合わせください。"
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "保管庫が属する Space が凍結されているため、ローカルの変更を同期できませんでした。"
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "この保管庫への書き込み権限がないため、ローカルの変更を同期できませんでした。"
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "パスキーを含む保管庫を同期するには、Padloc サーバーを更新してください。"
+  ],
+  [
+    "This group name is not available!",
+    "このグループ名は使用できません。"
+  ],
+  [
+    "Open",
+    "開く"
+  ],
+  [
+    "Date",
+    "日付"
+  ],
+  [
+    "Month",
+    "月"
+  ],
+  [
+    "Credit Card Number",
+    "クレジットカード番号"
+  ],
+  [
+    "PIN",
+    "暗証番号"
+  ],
+  [
+    "Plain Text",
+    "プレーンテキスト"
+  ],
+  [
+    "Richtext / Markdown",
+    "リッチテキスト / Markdown"
+  ],
+  [
+    "Website / App",
+    "ウェブサイト / アプリ"
+  ],
+  [
+    "Computer",
+    "コンピューター"
+  ],
+  [
+    "Credit Card",
+    "クレジットカード"
+  ],
+  [
+    "Bank Account",
+    "銀行口座"
+  ],
+  [
+    "Account Owner",
+    "口座名義人"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "カードの暗証番号"
+  ],
+  [
+    "WIFI Password",
+    "Wi-Fi パスワード"
+  ],
+  [
+    "Passport",
+    "パスポート"
+  ],
+  [
+    "Passport Number",
+    "パスポート番号"
+  ],
+  [
+    "Birthdate",
+    "生年月日"
+  ],
+  [
+    "Birthplace",
+    "出生地"
+  ],
+  [
+    "Issued On",
+    "発行日"
+  ],
+  [
+    "Note",
+    "メモ"
+  ],
+  [
+    "Authenticator",
+    "認証手段"
+  ],
+  [
+    "Document",
+    "書類"
+  ],
+  [
+    "Custom",
+    "カスタム"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "メールアドレスの確認（リクエスト ID：{0}）"
+  ],
+  [
+    "Verify your email",
+    "メールアドレスを確認してください"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "メールアドレスを確認するには、次のコードを Padloc に入力してください。"
+  ],
+  [
+    "Request ID",
+    "リクエスト ID"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "このコードをリクエストした覚えがない場合は、このメールを無視してください。コードは絶対に他の人に教えないでください。"
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Space のオーナーから別途送られる確認コードが必要です。"
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} さんから {1} の Space「{2}」に招待されました"
+  ],
+  [
+    "You’re invited to a Space",
+    "Space への招待が届きました"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} さんから Padloc の Space「{1}」に招待されました。"
+  ],
+  [
+    "View Invite",
+    "招待を見る"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "{0} の Space「{1}」のメンバーであることを確認してください"
+  ],
+  [
+    "Confirm your membership",
+    "メンバーであることを確認してください"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} さんから Padloc の Space「{1}」のメンバーであることを確認するよう依頼が届きました。"
+  ],
+  [
+    "Confirm Membership",
+    "メンバー資格を確認"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} さんが招待を承諾しました！"
+  ],
+  [
+    "Invite accepted",
+    "招待が承諾されました"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} さんが「{1}」への招待を承諾しました。"
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Padloc で相手の情報を確認し、メンバーとして承認すると、Space へのアクセス権が付与されます。"
+  ],
+  [
+    "Review Membership",
+    "メンバー情報を確認"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "{1} で「{0}」に参加しました！"
+  ],
+  [
+    "You’ve joined {0}",
+    "「{0}」に参加しました"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Padloc を開いて、共有された保管庫を確認してください。"
+  ],
+  [
+    "Open Padloc",
+    "Padloc を開く"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "IP アドレスに基づく位置情報は推定であり、実際の場所と異なる場合があります。"
+  ],
+  [
+    "If this was you, no action is needed.",
+    "ご自身の操作であれば、対応は不要です。"
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Padloc で「設定」→「セキュリティ」を開いてください。心当たりのないセッションをすべて終了し、見覚えのないデバイスを信頼済みデバイスの一覧から削除してください。"
+  ],
+  [
+    "Manage Logins",
+    "ログインを管理"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "{0} からのログイン失敗"
+  ],
+  [
+    "Failed login attempts",
+    "複数回のログイン失敗"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "{0} からあなたの Padloc アカウントへのログインが複数回試みられましたが、いずれも失敗しました。"
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "このデバイスが信頼済みだった場合、Padloc は信頼済みデバイスの一覧から自動的に削除しました。"
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "心当たりがありませんか？"
+  ],
+  [
+    "New Login from {0}",
+    "{0} からの新しいログイン"
+  ],
+  [
+    "New login to your account",
+    "アカウントへの新しいログイン"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "{0} からあなたの Padloc アカウントにログインがありました。"
+  ],
+  [
+    "Don’t recognize this login?",
+    "このログインに心当たりがありませんか？"
+  ],
+  [
+    "Then change your master password.",
+    "その後、マスターパスワードを変更してください。"
+  ],
+  [
+    "{0} in {1}",
+    "{1} の {0}"
+  ],
+  [
+    "{0} in unknown location",
+    "場所不明の {0}"
+  ],
+  [
+    "unknown location",
+    "不明な場所"
+  ]
+]

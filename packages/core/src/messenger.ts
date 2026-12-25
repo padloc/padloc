@@ -1,14 +1,24 @@
+import cs from "@padloc/locale/res/translations/cs.json";
+import da from "@padloc/locale/res/translations/da.json";
 import de from "@padloc/locale/res/translations/de.json";
+import el from "@padloc/locale/res/translations/el.json";
 import es from "@padloc/locale/res/translations/es.json";
+import fi from "@padloc/locale/res/translations/fi.json";
 import fr from "@padloc/locale/res/translations/fr.json";
 import it from "@padloc/locale/res/translations/it.json";
+import ja from "@padloc/locale/res/translations/ja.json";
+import ko from "@padloc/locale/res/translations/ko.json";
 import mk from "@padloc/locale/res/translations/mk.json";
+import nb from "@padloc/locale/res/translations/nb.json";
 import nl from "@padloc/locale/res/translations/nl.json";
 import pl from "@padloc/locale/res/translations/pl.json";
 import pt from "@padloc/locale/res/translations/pt.json";
 import ru from "@padloc/locale/res/translations/ru.json";
+import sv from "@padloc/locale/res/translations/sv.json";
 import tr from "@padloc/locale/res/translations/tr.json";
 import tw from "@padloc/locale/res/translations/tw.json";
+import uk from "@padloc/locale/res/translations/uk.json";
+import zh from "@padloc/locale/res/translations/zh.json";
 import { catalogLocale, createTranslator } from "@padloc/locale/src/translate";
 import { removeTrailingSlash } from "./util";
 import { GeoIP } from "./geoip";
@@ -17,22 +27,33 @@ export type MessageData = { [param: string]: string };
 
 const translators = {
     en: createTranslator(),
+    cs: createTranslator(cs),
+    da: createTranslator(da),
     de: createTranslator(de),
+    el: createTranslator(el),
     es: createTranslator(es),
+    fi: createTranslator(fi),
     fr: createTranslator(fr),
     it: createTranslator(it),
+    ja: createTranslator(ja),
+    ko: createTranslator(ko),
     mk: createTranslator(mk),
+    nb: createTranslator(nb),
     nl: createTranslator(nl),
     pl: createTranslator(pl),
     pt: createTranslator(pt),
     ru: createTranslator(ru),
+    sv: createTranslator(sv),
     tr: createTranslator(tr),
+    uk: createTranslator(uk),
+    "zh-Hans": createTranslator(zh),
     "zh-Hant": createTranslator(tw),
 };
 
 export function emailLanguage(locale?: string): keyof typeof translators {
     if (typeof locale !== "string") return "en";
     const [language] = catalogLocale(locale).split("-");
+    if (language === "zh") return "zh-Hans";
     if (language === "tw") return "zh-Hant";
     return Object.prototype.hasOwnProperty.call(translators, language) ? (language as keyof typeof translators) : "en";
 }

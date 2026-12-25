@@ -19,13 +19,18 @@ suite("App translations", () => {
         });
     }
 
-    test("loads regional Dutch, Portuguese and Traditional Chinese catalogs", async () => {
+    test("loads regional catalogs and switches between cached languages", async () => {
         const previous = getDefaultLanguage();
         try {
             for (const [locale, settings] of [
                 ["nl-NL", "Instellingen"],
                 ["pt-PT", "Definições"],
                 ["zh-TW", "設定"],
+                ["zh-CN", "设置"],
+                ["zh-Hant", "設定"],
+                ["zh_Hans_SG", "设置"],
+                ["no-NO", "Innstillinger"],
+                ["nb-NO", "Innstillinger"],
                 ["pt-PT", "Definições"],
                 ["en-US", "Settings"],
             ]) {

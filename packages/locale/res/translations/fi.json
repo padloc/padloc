@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "OK"
+  ],
+  [
+    "Something Went Wrong",
+    "Jokin meni pieleen"
+  ],
+  [
+    "Menu",
+    "Valikko"
+  ],
+  [
+    "Vaults & Items",
+    "Holvit ja tietueet"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "Kutsut"
+  ],
+  [
+    "Create Shared Space",
+    "Luo jaettu Space"
+  ],
+  [
+    "Security Report",
+    "Tietoturvaraportti"
+  ],
+  [
+    "Settings",
+    "Asetukset"
+  ],
+  [
+    "o f f l i n e",
+    "e i  y h t e y t t ä"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "Sovellus ei juuri nyt saa yhteyttä palvelun {0} palvelimiin. Syynä on todennäköisesti verkkoyhteyden puuttuminen. Voit silti käyttää holvejasi ja luoda tai muokata tietueita. Muutokset synkronoidaan, kun verkkoyhteys palautuu."
+  ],
+  [
+    "You're Offline",
+    "Ei verkkoyhteyttä"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "Tämä laite ei tue biometristä lukituksen avausta."
+  ],
+  [
+    "Device Not Supported",
+    "Laitetta ei tueta"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "Haluatko ottaa biometrisen lukituksen avauksen käyttöön tällä laitteella?"
+  ],
+  [
+    "Setup",
+    "Ota käyttöön"
+  ],
+  [
+    "Cancel",
+    "Peruuta"
+  ],
+  [
+    "Biometric Unlock",
+    "Biometrinen lukituksen avaus"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "Biometrinen tunnistautuminen epäonnistui. Käyttöönotto keskeytetään. Syy: {0}"
+  ],
+  [
+    "Setup Failed",
+    "Käyttöönotto epäonnistui"
+  ],
+  [
+    "Please enter your master password!",
+    "Anna pääsalasanasi."
+  ],
+  [
+    "Enter Master Password",
+    "Anna pääsalasana"
+  ],
+  [
+    "Enter master password",
+    "Anna pääsalasana"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "Väärä salasana. Yritä uudelleen."
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "Biometrinen lukituksen avaus on nyt käytössä."
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "Haluatko varmasti poistaa tämän liitteen?"
+  ],
+  [
+    "Delete",
+    "Poista"
+  ],
+  [
+    "Delete Attachment",
+    "Poista liite"
+  ],
+  [
+    "Download failed!",
+    "Lataus epäonnistui."
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "Haluatko tallentaa tämän tiedoston levylle? VAROITUS: Tiedosto tallennetaan levylle suojaamattomana."
+  ],
+  [
+    "Save",
+    "Tallenna"
+  ],
+  [
+    "Save To Disk",
+    "Tallenna levylle"
+  ],
+  [
+    "Edit Name",
+    "Muokkaa nimeä"
+  ],
+  [
+    "Attachment Name",
+    "Liitteen nimi"
+  ],
+  [
+    "Enter attachment name",
+    "Anna liitteen nimi"
+  ],
+  [
+    "Please enter an attachment name!",
+    "Anna liitteelle nimi."
+  ],
+  [
+    "Unknown File Type",
+    "Tuntematon tiedostotyyppi"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "Ladataan… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "Esikatselu ei ole käytettävissä."
+  ],
+  [
+    "Enter Attachment Name",
+    "Anna liitteen nimi"
+  ],
+  [
+    "Unnamed",
+    "Nimetön"
+  ],
+  [
+    "View",
+    "Näytä"
+  ],
+  [
+    "Download",
+    "Lataa"
+  ],
+  [
+    "Copied To Clipboard",
+    "Kopioitu leikepöydälle"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "Kopiointi leikepöydälle epäonnistui. Yritä uudelleen."
+  ],
+  [
+    "Clipboard Error",
+    "Leikepöytävirhe"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "Leikepöydän tyhjennys epäonnistui. Yritä uudelleen."
+  ],
+  [
+    "More",
+    "Lisää"
+  ],
+  [
+    "Please enter at least one email address!",
+    "Anna vähintään yksi sähköpostiosoite."
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "Annoit liian monta sähköpostiosoitetta. Poista osa osoitteista ennen lähettämistä."
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "Osa antamistasi sähköpostiosoitteista vaikuttaa virheellisiltä."
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "Jokin meni pieleen. Yritä myöhemmin uudelleen."
+  ],
+  [
+    "Invite New Members",
+    "Kutsu uusia jäseniä"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "Anna kutsuttavien sähköpostiosoitteet välilyönnein tai pilkuin eroteltuina. Voit antaa enintään {0} osoitetta."
+  ],
+  [
+    "Enter Email Address",
+    "Anna sähköpostiosoite"
+  ],
+  [
+    "Submit",
+    "Lähetä"
+  ],
+  [
+    "New Vault Item",
+    "Uusi holvin tietue"
+  ],
+  [
+    "Select Vault",
+    "Valitse holvi"
+  ],
+  [
+    "Item Type",
+    "Tietueen tyyppi"
+  ],
+  [
+    "Create",
+    "Luo"
+  ],
+  [
+    "Current Tab",
+    "Nykyinen välilehti"
+  ],
+  [
+    "Username",
+    "Käyttäjätunnus"
+  ],
+  [
+    "Password",
+    "Salasana"
+  ],
+  [
+    "URL",
+    "URL"
+  ],
+  [
+    "Please enter a Space name!",
+    "Anna Spacelle nimi."
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "Jokin meni pieleen. Yritä myöhemmin uudelleen."
+  ],
+  [
+    "Create a Space",
+    "Luo Space"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "Jaa salasanoja ja muita tietueita turvallisesti perheesi, ystäviesi tai tiimisi kanssa."
+  ],
+  [
+    "Space Name",
+    "Spacen nimi"
+  ],
+  [
+    "Enter Space Name",
+    "Anna Spacen nimi"
+  ],
+  [
+    "Create Space",
+    "Luo Space"
+  ],
+  [
+    "All Vaults",
+    "Kaikki holvit"
+  ],
+  [
+    "Export Data",
+    "Vie tiedot"
+  ],
+  [
+    "Target Vault",
+    "Kohdeholvi"
+  ],
+  [
+    "Password-protected",
+    "Salasanasuojattu"
+  ],
+  [
+    "Unencrypted",
+    "Salaamaton"
+  ],
+  [
+    "Format",
+    "Muoto"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "VAROITUS: CSV-muodossa tiedot tallennetaan salaamattomina, joten kuka tahansa voi lukea ne. Suosittelemme vahvasti tietojen viemistä suojattuun, salattuun tiedostoon."
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "CSV-vienti ei sisällä pääsyavaimia. Varmuuskopioi ne valitsemalla salattu vienti."
+  ],
+  [
+    "Export {0} Items",
+    "Vie {0} tietuetta"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "Valitse salasana tämän varmuuskopion suojaamiseen."
+  ],
+  [
+    "Choose Password",
+    "Valitse salasana"
+  ],
+  [
+    "Please choose a password!",
+    "Valitse salasana."
+  ],
+  [
+    "Please repeat the password!",
+    "Anna salasana uudelleen."
+  ],
+  [
+    "Password not repeated correctly!",
+    "Salasanat eivät täsmää."
+  ],
+  [
+    "Expand",
+    "Laajenna"
+  ],
+  [
+    "Copy",
+    "Kopioi"
+  ],
+  [
+    "Edit",
+    "Muokkaa"
+  ],
+  [
+    "empty",
+    "tyhjä"
+  ],
+  [
+    "Enter text",
+    "Kirjoita tekstiä"
+  ],
+  [
+    "Enter Secret",
+    "Anna salainen avain"
+  ],
+  [
+    "Scan QR Code",
+    "Skannaa QR-koodi"
+  ],
+  [
+    "Enter Password",
+    "Anna salasana"
+  ],
+  [
+    "Enter Value Here",
+    "Anna arvo tähän"
+  ],
+  [
+    "Enter Field Name",
+    "Anna kentän nimi"
+  ],
+  [
+    "Remove Field",
+    "Poista kenttä"
+  ],
+  [
+    "Generate Password",
+    "Luo salasana"
+  ],
+  [
+    "Use",
+    "Käytä"
+  ],
+  [
+    "Discard",
+    "Hylkää"
+  ],
+  [
+    "Password Generator",
+    "Salasanageneraattori"
+  ],
+  [
+    "Dash",
+    "Yhdysmerkki"
+  ],
+  [
+    "Underscore",
+    "Alaviiva"
+  ],
+  [
+    "Slash",
+    "Vinoviiva"
+  ],
+  [
+    "Space Character",
+    "Välilyönti"
+  ],
+  [
+    "passphrase",
+    "tunnuslause"
+  ],
+  [
+    "random string",
+    "satunnainen merkkijono"
+  ],
+  [
+    "Word Separator",
+    "Sanojen erotin"
+  ],
+  [
+    "Language",
+    "Kieli"
+  ],
+  [
+    "words",
+    "sanaa"
+  ],
+  [
+    "length",
+    "pituus"
+  ],
+  [
+    "Remove {0} from group",
+    "Poista {0} ryhmästä"
+  ],
+  [
+    "Add {0} to group",
+    "Lisää {0} ryhmään"
+  ],
+  [
+    "Nothing Found",
+    "Mitään ei löytynyt"
+  ],
+  [
+    "Please enter a Group name!",
+    "Anna ryhmälle nimi."
+  ],
+  [
+    "Group name required!",
+    "Ryhmän nimi on pakollinen."
+  ],
+  [
+    "Couldn’t Save Group",
+    "Ryhmän tallennus epäonnistui"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "Haluatko varmasti poistaa tämän ryhmän tästä Spacesta?"
+  ],
+  [
+    "Remove",
+    "Poista"
+  ],
+  [
+    "Remove Group",
+    "Poista ryhmä"
+  ],
+  [
+    "No group selected.",
+    "Ryhmää ei ole valittu."
+  ],
+  [
+    "Rename",
+    "Nimeä uudelleen"
+  ],
+  [
+    "Duplicate",
+    "Monista"
+  ],
+  [
+    "Group access",
+    "Ryhmän käyttöoikeudet"
+  ],
+  [
+    "Restored from {0}",
+    "Palautettu versiosta {0}"
+  ],
+  [
+    "by {0}",
+    "tekijä: {0}"
+  ],
+  [
+    "You",
+    "Sinä"
+  ],
+  [
+    "Unknown user",
+    "Tuntematon käyttäjä"
+  ],
+  [
+    "Name",
+    "Nimi"
+  ],
+  [
+    "<Unnamed>",
+    "<Nimetön>"
+  ],
+  [
+    "Tags",
+    "Tunnisteet"
+  ],
+  [
+    "Restore",
+    "Palauta"
+  ],
+  [
+    "no tags",
+    "ei tunnisteita"
+  ],
+  [
+    "Fields",
+    "Kentät"
+  ],
+  [
+    "no value",
+    "ei arvoa"
+  ],
+  [
+    "restore",
+    "palauta"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "Haluatko varmasti palauttaa tietueen tähän versioon?"
+  ],
+  [
+    "Restore Version",
+    "Palauta versio"
+  ],
+  [
+    "Generates rotating codes",
+    "Luo vaihtuvia koodeja"
+  ],
+  [
+    "Ignore/skip this column",
+    "Ohita tämä sarake"
+  ],
+  [
+    "Import Data",
+    "Tuo tiedot"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "Valitse alla jokaiselle sarakkeelle oikea nimi ja tyyppi."
+  ],
+  [
+    "First row contains field names",
+    "Ensimmäinen rivi sisältää kenttien nimet"
+  ],
+  [
+    "Name Column",
+    "Nimisarake"
+  ],
+  [
+    "Tags Column",
+    "Tunnistesarake"
+  ],
+  [
+    "None",
+    "Ei mitään"
+  ],
+  [
+    "Column {0}",
+    "Sarake {0}"
+  ],
+  [
+    "Field Name",
+    "Kentän nimi"
+  ],
+  [
+    "Enter field name",
+    "Anna kentän nimi"
+  ],
+  [
+    "Field Type",
+    "Kentän tyyppi"
+  ],
+  [
+    "Import {0} Items",
+    "Tuo {0} tietuetta"
+  ],
+  [
+    "This file is protected by a password.",
+    "Tämä tiedosto on suojattu salasanalla."
+  ],
+  [
+    "Wrong Password",
+    "Väärä salasana"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "Tuotiin {0} tietuetta."
+  ],
+  [
+    "Import Complete",
+    "Tuonti valmis"
+  ],
+  [
+    "expired",
+    "vanhentunut"
+  ],
+  [
+    "accepted",
+    "hyväksytty"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "Vahvistuskoodi tarvitaan"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "Anna vahvistuskoodi."
+  ],
+  [
+    "Invalid Confirmation Code",
+    "Virheellinen vahvistuskoodi"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "Väärä vahvistuskoodi. Yritä uudelleen."
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "Kutsun hyväksyminen epäonnistui"
+  ],
+  [
+    "Invite Accepted",
+    "Kutsu hyväksytty"
+  ],
+  [
+    "Invite",
+    "Kutsu"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Hyväksyit kutsun. Saat ilmoituksen, kun sinulle on myönnetty käyttöoikeus."
+  ],
+  [
+    "Invite not found.",
+    "Kutsua ei löytynyt."
+  ],
+  [
+    "Dismiss",
+    "Sulje"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} pyysi sinua vahvistamaan jäsenyytesi Spacessa"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} kutsui sinut liittymään Spaceen"
+  ],
+  [
+    "You have already accepted this invite!",
+    "Olet jo hyväksynyt tämän kutsun."
+  ],
+  [
+    "This invite has expired!",
+    "Tämä kutsu on vanhentunut."
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "Anna Spacen omistajalta saamasi vahvistuskoodi."
+  ],
+  [
+    "Confirmation Code",
+    "Vahvistuskoodi"
+  ],
+  [
+    "Enter confirmation code",
+    "Anna vahvistuskoodi"
+  ],
+  [
+    "Accept Invite",
+    "Hyväksy kutsu"
+  ],
+  [
+    "Not Now",
+    "Ei nyt"
+  ],
+  [
+    "This invite has expired",
+    "Tämä kutsu on vanhentunut"
+  ],
+  [
+    "Accepted",
+    "Hyväksytty"
+  ],
+  [
+    "expires {0}",
+    "vanhenee {0}"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "Haluatko varmasti poistaa tämän kutsun?"
+  ],
+  [
+    "Delete Invite",
+    "Poista kutsu"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "Kutsun poistaminen epäonnistui"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "Kutsun lähettäminen uudelleen epäonnistui"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} lisättiin Spaceesi."
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "Kutsun vahvistaminen epäonnistui"
+  ],
+  [
+    "No invite selected.",
+    "Kutsua ei ole valittu."
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} vahvisti jäsenyytensä Spacessa"
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} hyväksyi kutsusi liittyä Spaceen"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "Kutsuttu tarvitsee myös seuraavan vahvistuskoodin. Toimita se hänelle erikseen:"
+  ],
+  [
+    "Resend",
+    "Lähetä uudelleen"
+  ],
+  [
+    "No item selected.",
+    "Tietuetta ei ole valittu."
+  ],
+  [
+    "Restored",
+    "Palautettu"
+  ],
+  [
+    "Created",
+    "Luotu"
+  ],
+  [
+    "Edited",
+    "Muokattu"
+  ],
+  [
+    "Enter Item Name",
+    "Anna tietueen nimi"
+  ],
+  [
+    "Favorite",
+    "Suosikki"
+  ],
+  [
+    "Field",
+    "Kenttä"
+  ],
+  [
+    "More Options",
+    "Lisää vaihtoehtoja"
+  ],
+  [
+    "Move To Vault ...",
+    "Siirrä holviin…"
+  ],
+  [
+    "Delete Item",
+    "Poista tietue"
+  ],
+  [
+    "tags",
+    "tunnisteet"
+  ],
+  [
+    "Add Field",
+    "Lisää kenttä"
+  ],
+  [
+    "Passkey",
+    "Pääsyavain"
+  ],
+  [
+    "Passkeys",
+    "Pääsyavaimet"
+  ],
+  [
+    "Last used",
+    "Käytetty viimeksi"
+  ],
+  [
+    "Never",
+    "Ei koskaan"
+  ],
+  [
+    "Remove passkey",
+    "Poista pääsyavain"
+  ],
+  [
+    "Attachments",
+    "Liitteet"
+  ],
+  [
+    "Upload Attachment",
+    "Lähetä liite"
+  ],
+  [
+    "Drag files here to upload",
+    "Lähetä tiedostoja vetämällä ne tähän"
+  ],
+  [
+    "Expiration",
+    "Vanheneminen"
+  ],
+  [
+    "Expire",
+    "Vanhenee"
+  ],
+  [
+    "Days",
+    "Päivää"
+  ],
+  [
+    "days after being updated.",
+    "päivän kuluttua päivityksestä."
+  ],
+  [
+    "Remove Expiration",
+    "Poista vanheneminen"
+  ],
+  [
+    "Expires",
+    "Vanhenee"
+  ],
+  [
+    "Expired",
+    "Vanhentunut"
+  ],
+  [
+    "Add Expiration",
+    "Määritä vanhenemisaika"
+  ],
+  [
+    "History",
+    "Historia"
+  ],
+  [
+    "Current Version",
+    "Nykyinen versio"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "Haluatko varmasti poistaa tämän kentän?"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "Poistetaanko tämä pääsyavain Padlocista? Jos haluat mitätöidä sen, poista se myös tilisi suojausasetuksista sivustolla {0}."
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "Poistetaanko tämä tietue ja kaikki sen pääsyavaimet? Jos haluat mitätöidä avaimet, poista ne myös sivustoilta, joilla rekisteröit ne."
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "Haluatko varmasti poistaa tämän tietueen?"
+  ],
+  [
+    "Delete Vault Item",
+    "Poista holvin tietue"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "Liitteitä sisältäviä tietueita ei voi siirtää."
+  ],
+  [
+    "Can’t Move Item",
+    "Tietuetta ei voi siirtää"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "Valittu tiedosto on liian suuri. Tiedoston enimmäiskoko on 5 Mt."
+  ],
+  [
+    "File Too Large",
+    "Tiedosto on liian suuri"
+  ],
+  [
+    "File uploaded successfully!",
+    "Tiedosto lähetetty."
+  ],
+  [
+    "Invalid QR Code",
+    "Virheellinen QR-koodi"
+  ],
+  [
+    "New Item",
+    "Uusi tietue"
+  ],
+  [
+    "copied",
+    "kopioitu"
+  ],
+  [
+    "No Fields",
+    "Ei kenttiä"
+  ],
+  [
+    "This item has no fields.",
+    "Tässä tietueessa ei ole kenttiä."
+  ],
+  [
+    "Your search did not match any items.",
+    "Hakua vastaavia tietueita ei löytynyt."
+  ],
+  [
+    "This vault does not have any items yet.",
+    "Tässä holvissa ei ole vielä tietueita."
+  ],
+  [
+    "You don't have any attachments yet.",
+    "Sinulla ei ole vielä liitteitä."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "Sinulla ei ole vielä pääsyavaimia."
+  ],
+  [
+    "You don't have any favorites yet.",
+    "Sinulla ei ole vielä suosikkeja."
+  ],
+  [
+    "You don't have any recently used items!",
+    "Sinulla ei ole viime aikoina käytettyjä tietueita."
+  ],
+  [
+    "You don't have any items yet.",
+    "Sinulla ei ole vielä tietueita."
+  ],
+  [
+    "Favorites",
+    "Suosikit"
+  ],
+  [
+    "Recently Used",
+    "Viimeksi käytetyt"
+  ],
+  [
+    "Search...",
+    "Hae…"
+  ],
+  [
+    "{0} items selected",
+    "Valittuna {0} tietuetta"
+  ],
+  [
+    "Type To Search",
+    "Aloita haku kirjoittamalla"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "Osa valituista tietueista on holveissa, joihin sinulla ei ole kirjoitusoikeutta. Niitä ei voi poistaa. Haluatko poistaa muut tietueet?"
+  ],
+  [
+    "Yes",
+    "Kyllä"
+  ],
+  [
+    "No",
+    "Ei"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "Joitakin tietueita ei voi poistaa"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "Haluatko varmasti poistaa nämä tietueet? Tätä toimintoa ei voi kumota."
+  ],
+  [
+    "Delete {0} Items",
+    "Poista {0} tietuetta"
+  ],
+  [
+    "Delete Items",
+    "Poista tietueet"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "Osassa valituista tietueista on liitteitä, joten niitä ei voi siirtää. Haluatko siirtää muut tietueet?"
+  ],
+  [
+    "Items with Attachments",
+    "Liitteitä sisältävät tietueet"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "Osa valituista tietueista on holveissa, joihin sinulla ei ole kirjoitusoikeutta. Niitä ei voi siirtää. Haluatko siirtää muut tietueet?"
+  ],
+  [
+    "Read-Only Items",
+    "Vain luku -tilassa olevat tietueet"
+  ],
+  [
+    "Authentication Failed",
+    "Tunnistautuminen epäonnistui"
+  ],
+  [
+    "Try Again",
+    "Yritä uudelleen"
+  ],
+  [
+    "Try Another Method",
+    "Kokeile toista tapaa"
+  ],
+  [
+    "Please enter a valid email address!",
+    "Anna kelvollinen sähköpostiosoite."
+  ],
+  [
+    "Invalid Email Address",
+    "Virheellinen sähköpostiosoite"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "Tällä sähköpostiosoitteella ei ole tiliä."
+  ],
+  [
+    "Sign Up",
+    "Rekisteröidy"
+  ],
+  [
+    "Account Not Found",
+    "Tiliä ei löytynyt"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "Haluatko lisätä tämän laitteen luotettuihin laitteisiin?"
+  ],
+  [
+    "Add Trusted Device",
+    "Lisää luotettu laite"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "Sähköpostiosoitettasi ei voitu vahvistaa. Aloita alusta."
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "Väärä pääsalasana. Yritä uudelleen."
+  ],
+  [
+    "Can't remember your master password?",
+    "Unohditko pääsalasanasi?"
+  ],
+  [
+    "Recover Account",
+    "Palauta tili"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "Istuntoasi ei voitu vahvistaa. Aloita alusta."
+  ],
+  [
+    "Login Failed",
+    "Kirjautuminen epäonnistui"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "Suosittelemme satunnaisesti luotua salasanaa, joka on sekä vahva että helppo muistaa."
+  ],
+  [
+    "Keep This One",
+    "Käytä tätä"
+  ],
+  [
+    "Generate Another",
+    "Luo uusi"
+  ],
+  [
+    "Choose My Own",
+    "Valitse oma"
+  ],
+  [
+    "Want A Different Master Password?",
+    "Haluatko toisen pääsalasanan?"
+  ],
+  [
+    "Choose Own Master Password",
+    "Valitse oma pääsalasana"
+  ],
+  [
+    "Master password",
+    "Pääsalasana"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "Antamasi salasana on heikko, joten hyökkääjien on helpompi murtaa tietojasi suojaava salaus. Käytä pidempää salasanaa tai yhdistele isoja ja pieniä kirjaimia, erikoismerkkejä ja numeroita."
+  ],
+  [
+    "Choose Different Password",
+    "Valitse toinen salasana"
+  ],
+  [
+    "Use Anyway",
+    "Käytä silti"
+  ],
+  [
+    "WARNING: Weak Password",
+    "VAROITUS: Heikko salasana"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "Pääsalasanat eivät täsmää. Yritä uudelleen."
+  ],
+  [
+    "Server error.",
+    "Palvelinvirhe."
+  ],
+  [
+    "Sign-Up Failed",
+    "Rekisteröityminen epäonnistui"
+  ],
+  [
+    "An account with this email address already exists!",
+    "Tällä sähköpostiosoitteella on jo tili."
+  ],
+  [
+    "Login",
+    "Kirjaudu sisään"
+  ],
+  [
+    "Change Email",
+    "Vaihda sähköpostiosoite"
+  ],
+  [
+    "Account Exists",
+    "Tili on jo olemassa"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "Sinulla ei vielä ole Padloc 4 -tiliä, mutta löysimme aiempaan versioon luodun tilin. Haluatko siirtää tilisi nyt Padloc 4:ään?"
+  ],
+  [
+    "Migrate",
+    "Siirrä"
+  ],
+  [
+    "Learn More",
+    "Lue lisää"
+  ],
+  [
+    "Migrating Account",
+    "Siirretään tiliä"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "Tilisi ja kaikki siihen liittyvät tiedot on siirretty. Haluatko poistaa vanhan tilisi nyt?"
+  ],
+  [
+    "Delete Legacy Account",
+    "Poista vanha tili"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "Valmista! Et voi käyttää Padloc 4 -tiliäsi sovelluksen vanhemmilla versioilla, joten varmista, että kaikissa laitteissasi on uusin versio. Löydät kaikkien alustojen latauslinkit osoitteesta https://padloc.app/downloads/. Mukavia hetkiä Padloc 4:n parissa!"
+  ],
+  [
+    "Migration Complete",
+    "Siirto valmis"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "Tietojesi siirtoa ei valitettavasti voitu suorittaa loppuun."
+  ],
+  [
+    "Migration Failed",
+    "Siirto epäonnistui"
+  ],
+  [
+    "Admin Portal",
+    "Ylläpitoportaali"
+  ],
+  [
+    "has invited you to join their Space",
+    "kutsui sinut liittymään Spaceensa"
+  ],
+  [
+    "Enter email address",
+    "Anna sähköpostiosoite"
+  ],
+  [
+    "Email Address",
+    "Sähköpostiosoite"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "Tervetuloa! Jatka antamalla sähköpostiosoitteesi."
+  ],
+  [
+    "Continue",
+    "Jatka"
+  ],
+  [
+    "Display name",
+    "Näyttönimi"
+  ],
+  [
+    "Enter display name",
+    "Anna näyttönimi"
+  ],
+  [
+    "Create Account",
+    "Luo tili"
+  ],
+  [
+    "Master Password",
+    "Pääsalasana"
+  ],
+  [
+    "Say hello to your",
+    "Tässä on uusi"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[Näytä napauttamalla]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[Näytä viemällä osoitin päälle]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "Tämä satunnainen tunnuslause on luotu juuri sinulle. Se on suunniteltu turvalliseksi ja helpoksi muistaa."
+  ],
+  [
+    "Don't like it?",
+    "Eikö tämä miellytä?"
+  ],
+  [
+    "Try Another One",
+    "Kokeile toista"
+  ],
+  [
+    "Choose Your Own",
+    "Valitse oma"
+  ],
+  [
+    "Change Name",
+    "Vaihda nimi"
+  ],
+  [
+    "Repeat Master Password",
+    "Anna pääsalasana uudelleen"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "Pääsalasanasi on viimeinen salasana, joka sinun tarvitsee muistaa. Opettele se ulkoa äläkä kerro sitä kenellekään, edes meille! Suosittelemme kirjoittamaan sen paperille ja säilyttämään paperin turvallisessa paikassa ainakin siihen asti, kunnes muistat salasanan varmasti."
+  ],
+  [
+    "Change Password",
+    "Vaihda salasana"
+  ],
+  [
+    "All set!",
+    "Kaikki valmista!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "Tilisi on luotu. Tervetuloa käyttämään palvelua {0}!"
+  ],
+  [
+    "Get Started",
+    "Aloita"
+  ],
+  [
+    "Owner",
+    "Omistaja"
+  ],
+  [
+    "Admin",
+    "Ylläpitäjä"
+  ],
+  [
+    "Member",
+    "Jäsen"
+  ],
+  [
+    "Provisioned",
+    "Valmisteltu"
+  ],
+  [
+    "Suspended",
+    "Käyttö keskeytetty"
+  ],
+  [
+    "No access",
+    "Ei käyttöoikeutta"
+  ],
+  [
+    "Group",
+    "Ryhmä"
+  ],
+  [
+    "Read",
+    "Luku"
+  ],
+  [
+    "Write",
+    "Kirjoitus"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Tässä Spacessa ei ole vielä ryhmiä."
+  ],
+  [
+    "Add to group",
+    "Lisää ryhmään"
+  ],
+  [
+    "Remove from {0}",
+    "Poista ryhmästä {0}"
+  ],
+  [
+    "Add to {0}",
+    "Lisää ryhmään {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "Pyynnön käsittelyssä tapahtui virhe. Yritä myöhemmin uudelleen."
+  ],
+  [
+    "Couldn’t Save Member",
+    "Jäsenen tallennus epäonnistui"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "Haluatko varmasti poistaa tämän jäsenen tästä Spacesta?"
+  ],
+  [
+    "Remove Member",
+    "Poista jäsen"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "Jäsenen poistaminen epäonnistui"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "Haluatko varmasti tehdä tästä jäsenestä ylläpitäjän? Ylläpitäjät voivat hallita holveja, ryhmiä ja käyttöoikeuksia."
+  ],
+  [
+    "Make Admin",
+    "Tee ylläpitäjäksi"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "Ylläpitäjän nimeäminen epäonnistui"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "Haluatko varmasti siirtää tämän Spacen omistajuuden käyttäjälle {0}?"
+  ],
+  [
+    "Make Owner",
+    "Tee omistajaksi"
+  ],
+  [
+    "Transfer Ownership",
+    "Siirrä omistajuus"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Spacen omistajuus on siirretty."
+  ],
+  [
+    "Ownership Transferred",
+    "Omistajuus siirretty"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "Omistajuuden siirto epäonnistui"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "Haluatko varmasti poistaa tältä jäseneltä ylläpitäjän oikeudet?"
+  ],
+  [
+    "Remove Admin",
+    "Poista ylläpitäjän oikeudet"
+  ],
+  [
+    "Remove Admin Role",
+    "Poista ylläpitäjän rooli"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "Ylläpitäjän roolin poistaminen epäonnistui"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "Haluatko varmasti keskeyttää tämän jäsenen käyttöoikeuden?"
+  ],
+  [
+    "Suspend Member",
+    "Keskeytä jäsenen käyttöoikeus"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "Jäsenen käyttöoikeuden keskeytys epäonnistui"
+  ],
+  [
+    "No member selected.",
+    "Jäsentä ei ole valittu."
+  ],
+  [
+    "Suspend",
+    "Keskeytä"
+  ],
+  [
+    "Unsuspend",
+    "Palauta käyttöoikeus"
+  ],
+  [
+    "Member access",
+    "Jäsenen käyttöoikeudet"
+  ],
+  [
+    "Close",
+    "Sulje"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "Tämän holvin synkronointiin tarvitaan sovelluksen {0} uudempi versio. Päivitä uusimpaan versioon nyt."
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "Holvia ei voitu synkronoida, koska sinulla ei enää ole sen käyttöoikeutta."
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "Holvia ei voitu synkronoida, koska sinulla ei tällä hetkellä ole pääsyä sen tietoihin."
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "Holvin synkronoinnissa tapahtui tuntematon virhe. Jos ongelma jatkuu, ota yhteyttä asiakastukeen."
+  ],
+  [
+    "My Vault",
+    "Oma holvi"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "Kanssasi ei ole vielä jaettu holveja."
+  ],
+  [
+    "Manage",
+    "Hallitse"
+  ],
+  [
+    "New Space",
+    "Uusi Space"
+  ],
+  [
+    "Manage Tags",
+    "Hallitse tunnisteita"
+  ],
+  [
+    "Support",
+    "Tuki"
+  ],
+  [
+    "Lock App",
+    "Lukitse sovellus"
+  ],
+  [
+    "Theme:",
+    "Teema:"
+  ],
+  [
+    "Last Sync:",
+    "Viimeisin synkronointi:"
+  ],
+  [
+    "{0} Items",
+    "{0} tietuetta"
+  ],
+  [
+    "Move {0} To",
+    "Siirrä {0} kohteeseen"
+  ],
+  [
+    "No target vaults available!",
+    "Kohdeholveja ei ole käytettävissä."
+  ],
+  [
+    "Vault",
+    "Holvi"
+  ],
+  [
+    "Move Item",
+    "Siirrä tietue"
+  ],
+  [
+    "Move Items",
+    "Siirrä tietueet"
+  ],
+  [
+    "Couldn’t Move Items",
+    "Tietueiden siirto epäonnistui"
+  ],
+  [
+    "Members",
+    "Jäsenet"
+  ],
+  [
+    "Groups",
+    "Ryhmät"
+  ],
+  [
+    "Vaults",
+    "Holvit"
+  ],
+  [
+    "via",
+    "ryhmän kautta:"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "Tässä Spacessa ei ole vielä holveja."
+  ],
+  [
+    "Access to {0}",
+    "Kohteen {0} käyttöoikeudet"
+  ],
+  [
+    "Add members",
+    "Lisää jäseniä"
+  ],
+  [
+    "Search members",
+    "Hae jäseniä"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "Haluatko varmasti poistaa tämän Spacen? Kaikki siihen kuuluvat holvit ja niiden sisältämät tiedot menetetään. Tätä toimintoa ei voi kumota."
+  ],
+  [
+    "Delete Space",
+    "Poista Space"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "Vahvista kirjoittamalla 'DELETE'"
+  ],
+  [
+    "Space deleted successfully.",
+    "Space on poistettu."
+  ],
+  [
+    "Rename Space",
+    "Nimeä Space uudelleen"
+  ],
+  [
+    "Company Name",
+    "Yrityksen nimi"
+  ],
+  [
+    "Enter company name",
+    "Anna yrityksen nimi"
+  ],
+  [
+    "Please enter a name!",
+    "Anna nimi."
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "Haluatko vaihtaa tämän Spacen salausavaimet? Kaikki jäsenyydet on vahvistettava uudelleen, mutta tietoja ei menetetä."
+  ],
+  [
+    "Confirm",
+    "Vahvista"
+  ],
+  [
+    "Rotate Space Keys",
+    "Vaihda Spacen avaimet"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "Spacen salausavaimet on vaihdettu ja vahvistuspyynnöt on lähetetty kaikille jäsenille."
+  ],
+  [
+    "Space Keys Rotated",
+    "Spacen avaimet vaihdettu"
+  ],
+  [
+    "Key Rotation Failed",
+    "Avainten vaihto epäonnistui"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Haluatko ottaa SCIM-hakemistosynkronoinnin käyttöön tässä Spacessa? Saat yksilöllisen URL-osoitteen, jonka voit syöttää Active Directory- tai LDAP-palvelimelle jäsenten synkronointia ja käyttäjätilien luontia varten."
+  ],
+  [
+    "Enable Directory Sync",
+    "Ota hakemistosynkronointi käyttöön"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Haluatko poistaa hakemistosynkronoinnin käytöstä? Jäseniä ei enää synkronoida eikä käyttäjätilejä luoda automaattisesti."
+  ],
+  [
+    "Disable Directory Sync",
+    "Poista hakemistosynkronointi käytöstä"
+  ],
+  [
+    "Security",
+    "Tietoturva"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "Vaihda salausavaimet"
+  ],
+  [
+    "Billing",
+    "Laskutus"
+  ],
+  [
+    "Manage Billing",
+    "Hallitse laskutusta"
+  ],
+  [
+    "Change Space Name",
+    "Vaihda Spacen nimi"
+  ],
+  [
+    "Directory Sync",
+    "Hakemistosynkronointi"
+  ],
+  [
+    "SCIM Tenant Url",
+    "SCIM-vuokraajan URL-osoite"
+  ],
+  [
+    "Tenant URL",
+    "Vuokraajan URL-osoite"
+  ],
+  [
+    "SCIM Secret Token",
+    "Salainen SCIM-tunnus"
+  ],
+  [
+    "Secret Token",
+    "Salainen tunnus"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "Luotiin {0} kutsua."
+  ],
+  [
+    "Invites Created",
+    "Kutsut luotu"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "Vahvistustasi odottavat kutsut"
+  ],
+  [
+    "Create Group",
+    "Luo ryhmä"
+  ],
+  [
+    "Create Vault",
+    "Luo holvi"
+  ],
+  [
+    "This Space is frozen",
+    "Tämä Space on jäädytetty"
+  ],
+  [
+    "Review Billing",
+    "Tarkista laskutus"
+  ],
+  [
+    "Frozen",
+    "Jäädytetty"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "Tässä Spacessa ei ole vielä kutsuja."
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "QR-koodin skannaus epäonnistui. Virhe: "
+  ],
+  [
+    "QR Scan Failed",
+    "QR-koodin skannaus epäonnistui"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "QR-lukijaa ei voitu pysäyttää. Sulje sovellus ja avaa se uudelleen."
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "Lukijan pysäyttäminen epäonnistui"
+  ],
+  [
+    "Public Key Fingerprint",
+    "Julkisen avaimen sormenjälki"
+  ],
+  [
+    "Back To Login",
+    "Takaisin kirjautumiseen"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "Anna sähköpostiosoitteesi ja uusi pääsalasanasi."
+  ],
+  [
+    "New Master Password",
+    "Uusi pääsalasana"
+  ],
+  [
+    "Enter new master password",
+    "Anna uusi pääsalasana"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "VAROITUS: Heikko salasana!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "TÄRKEÄÄ, LUE HUOLELLISESTI: {0} on suunniteltu niin, ettemme voi halutessammekaan lukea holveihisi tallennettuja salattuja tietoja. Tämä on tietojesi suojaamisen kannalta välttämätöntä, mutta se tarkoittaa myös seuraavaa:"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "Kaikki yksityiseen holviisi tallennetut tiedot menetetään pysyvästi, eikä niitä voi palauttaa."
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "Kaikki Space-jäsenyytesi keskeytetään, kunnes kunkin Spacen omistaja vahvistaa jäsenyytesi."
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "Omistamiesi Space-tilojen kaikkien jäsenten käyttöoikeudet keskeytetään, kunnes vahvistat jäsenyydet."
+  ],
+  [
+    "Please enter a master password!",
+    "Anna pääsalasana."
+  ],
+  [
+    "Master Password Required",
+    "Pääsalasana vaaditaan"
+  ],
+  [
+    "Passwords Don’t Match",
+    "Salasanat eivät täsmää"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "Kaikki henkilökohtaisen holvisi tiedot **POISTETAAN**, eikä niitä voi palauttaa!"
+  ],
+  [
+    "Delete data and recover account",
+    "Poista tiedot ja palauta tili"
+  ],
+  [
+    "Account recovery successful!",
+    "Tili on palautettu."
+  ],
+  [
+    "Account Recovery",
+    "Tilin palautus"
+  ],
+  [
+    "All",
+    "Kaikki"
+  ],
+  [
+    "Info",
+    "Tiedot"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "Kaikki tietoturvaraportit on poistettu käytöstä."
+  ],
+  [
+    "Enable In Settings",
+    "Ota käyttöön asetuksissa"
+  ],
+  [
+    "Text Mode",
+    "Tekstitila"
+  ],
+  [
+    "Bold",
+    "Lihavointi"
+  ],
+  [
+    "Italic",
+    "Kursivointi"
+  ],
+  [
+    "Strikethrough",
+    "Yliviivaus"
+  ],
+  [
+    "Unordered List",
+    "Numeroimaton luettelo"
+  ],
+  [
+    "Ordered List",
+    "Numeroitu luettelo"
+  ],
+  [
+    "Blockquote",
+    "Lainaus"
+  ],
+  [
+    "Code Block",
+    "Koodilohko"
+  ],
+  [
+    "Insert Horizontal Line",
+    "Lisää vaakaviiva"
+  ],
+  [
+    "Enter note",
+    "Kirjoita muistiinpano"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "Muuta järjestystä vetämällä tai käyttämällä ylä- ja alanuolinäppäimiä"
+  ],
+  [
+    "Clear search",
+    "Tyhjennä haku"
+  ],
+  [
+    "Read-only",
+    "Vain luku"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "Haluatko varmasti vaihtaa sähköpostiosoitteeksesi {0}? Jatka antamalla pääsalasanasi."
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "VAROITUS: Jäsenyytesi keskeytetään kaikissa Space-tiloissa, joita et omista. Menetät pääsyn niiden jaettuihin holveihin, kunnes kunkin Spacen omistaja palauttaa käyttöoikeutesi."
+  ],
+  [
+    "Change Email Address",
+    "Vaihda sähköpostiosoite"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "Sähköpostiosoitteesi on vaihdettu."
+  ],
+  [
+    "Couldn’t Change Email",
+    "Sähköpostiosoitteen vaihto epäonnistui"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "Näyttönimen tallennus epäonnistui"
+  ],
+  [
+    "Do you really want to log out?",
+    "Haluatko varmasti kirjautua ulos?"
+  ],
+  [
+    "Log Out",
+    "Kirjaudu ulos"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "Jatka antamalla pääsalasanasi."
+  ],
+  [
+    "Delete Account",
+    "Poista tili"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "Haluatko varmasti poistaa tämän tilin? Kaikki siihen kuuluvat holvit ja niiden sisältämät tiedot menetetään ja kaikki voimassa olevat tilaukset perutaan heti. Tätä toimintoa ei voi kumota."
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "Omistat seuraavat Space-tilat, jotka poistetaan tilisi mukana:"
+  ],
+  [
+    "Account",
+    "Tili"
+  ],
+  [
+    "Profile",
+    "Profiili"
+  ],
+  [
+    "Email",
+    "Sähköposti"
+  ],
+  [
+    "Display Name",
+    "Näyttönimi"
+  ],
+  [
+    "Account Actions",
+    "Tilin toiminnot"
+  ],
+  [
+    "Display",
+    "Näyttö"
+  ],
+  [
+    "Theme",
+    "Teema"
+  ],
+  [
+    "System",
+    "Järjestelmä"
+  ],
+  [
+    "Light",
+    "Vaalea"
+  ],
+  [
+    "Dark",
+    "Tumma"
+  ],
+  [
+    "List View",
+    "Luettelonäkymä"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "Näytä kentät tietueiden nimien alla. Poista asetus käytöstä, jos haluat tiiviimmän luettelon."
+  ],
+  [
+    "Show Fields",
+    "Näytä kentät"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "Näytä piilotettu kenttä, kun viet osoittimen sen päälle holvin tietueluettelossa."
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "Näytä piilotetut kentät osoittamalla"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "Lataa verkkosivustojen kuvakkeet automaattisesti tietueille, joilla on URL-osoite."
+  ],
+  [
+    "Enable Favicons",
+    "Käytä sivustokuvakkeita"
+  ],
+  [
+    "Detail View",
+    "Tietonäkymä"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "Näytä piilotetut arvot, kuten salasanat ja luottokorttinumerot, kun viet osoittimen niiden päälle."
+  ],
+  [
+    "Extension",
+    "Laajennus"
+  ],
+  [
+    "Badge",
+    "Numeromerkki"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "Kun asetus on käytössä, laajennuksen kuvakkeessa näkyy nykyistä välilehteä vastaavien tietueiden määrä, jos niitä on. HUOMAA: Asetuksen muutoksen voimaantulo voi kestää minuutin."
+  ],
+  [
+    "Enable Badge",
+    "Näytä numeromerkki"
+  ],
+  [
+    "Please enter your current password!",
+    "Anna nykyinen salasanasi."
+  ],
+  [
+    "Change Master Password",
+    "Vaihda pääsalasana"
+  ],
+  [
+    "Enter Current Password",
+    "Anna nykyinen salasana"
+  ],
+  [
+    "Enter current password",
+    "Anna nykyinen salasana"
+  ],
+  [
+    "Now choose a new master password!",
+    "Valitse nyt uusi pääsalasana."
+  ],
+  [
+    "Enter New Password",
+    "Anna uusi salasana"
+  ],
+  [
+    "Enter new password",
+    "Anna uusi salasana"
+  ],
+  [
+    "Please enter a password!",
+    "Anna salasana."
+  ],
+  [
+    "Please confirm your new password!",
+    "Vahvista uusi salasanasi."
+  ],
+  [
+    "Repeat New Password",
+    "Anna uusi salasana uudelleen"
+  ],
+  [
+    "Repeat new password",
+    "Anna uusi salasana uudelleen"
+  ],
+  [
+    "Master password changed successfully.",
+    "Pääsalasanasi on vaihdettu."
+  ],
+  [
+    "Master Password Changed",
+    "Pääsalasana vaihdettu"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "Haluatko varmasti poistaa biometrisen lukituksen avauksen käytöstä tällä laitteella?"
+  ],
+  [
+    "Disable",
+    "Poista käytöstä"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "Poista biometrinen lukituksen avaus käytöstä"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "Minkä todennustavan haluat lisätä monivaiheiseen tunnistautumiseen?"
+  ],
+  [
+    "Failed to add authenticator",
+    "Todennustavan lisääminen epäonnistui"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "Haluatko varmasti poistaa tämän todennustavan?"
+  ],
+  [
+    "Delete Authenticator",
+    "Poista todennustapa"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "Haluatko varmasti lopettaa tämän istunnon?"
+  ],
+  [
+    "Revoke",
+    "Lopeta"
+  ],
+  [
+    "Revoke Session",
+    "Lopeta istunto"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "Haluatko varmasti poistaa tämän laitteen luotetuista laitteistasi?"
+  ],
+  [
+    "Remove Trusted Device",
+    "Poista luotettu laite"
+  ],
+  [
+    "The test was successfull!",
+    "Testi onnistui."
+  ],
+  [
+    "Test Authenticator",
+    "Testaa todennustapaa"
+  ],
+  [
+    "Test failed!",
+    "Testi epäonnistui."
+  ],
+  [
+    "Test failed! Error: {0}",
+    "Testi epäonnistui. Virhe: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "Haluatko varmasti poistaa biometrisen lukituksen avauksen käytöstä laitteella ”{0}”?"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "Poista biometrinen lukituksen avaus käytöstä"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "Monivaiheinen tunnistautuminen"
+  ],
+  [
+    "not activated",
+    "ei käytössä"
+  ],
+  [
+    "revoked",
+    "peruttu"
+  ],
+  [
+    "never",
+    "ei koskaan"
+  ],
+  [
+    "Test",
+    "Testaa"
+  ],
+  [
+    "Add MFA Method",
+    "Lisää todennustapa"
+  ],
+  [
+    "Unknown Device",
+    "Tuntematon laite"
+  ],
+  [
+    "Active Sessions",
+    "Aktiiviset istunnot"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "Aktiiviset istunnot näyttävät, millä laitteilla tai selaimilla tilillesi on kirjauduttu. Istunnot eivät pääty automaattisesti, kun suljet Padlocin, poistat sovelluksen tai suljet verkkosovelluksen välilehden. Siksi luettelossa voi näkyä myös laitteita, joilla et ole käyttänyt Padlocia vähään aikaan. Jos et tiedä, mihin laitteeseen istunto kuuluu, voit lopettaa sen."
+  ],
+  [
+    "Unknown",
+    "Tuntematon"
+  ],
+  [
+    "Unknown City",
+    "Tuntematon kaupunki"
+  ],
+  [
+    "Unknown Country",
+    "Tuntematon maa"
+  ],
+  [
+    "Current Session",
+    "Nykyinen istunto"
+  ],
+  [
+    "Trusted Devices",
+    "Luotetut laitteet"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "Luotetuilla laitteilla ei tarvita monivaiheista tunnistautumista. Niillä kirjautumiseen riittävät sähköpostiosoitteesi ja pääsalasanasi. Poista luettelosta kaikki laitteet, jotka olet kadottanut tai joita et tunnista."
+  ],
+  [
+    "Current Device",
+    "Nykyinen laite"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "Sinulla ei ole vielä luotettuja laitteita."
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "Tämä laite ei tue biometristä lukituksen avausta."
+  ],
+  [
+    "Enable Biometric Unlock",
+    "Ota biometrinen lukituksen avaus käyttöön"
+  ],
+  [
+    "Manage other devices",
+    "Hallitse muita laitteita"
+  ],
+  [
+    "Weak Passwords",
+    "Heikot salasanat"
+  ],
+  [
+    "Reused Passwords",
+    "Useassa paikassa käytetyt salasanat"
+  ],
+  [
+    "Compromised Passwords",
+    "Vuotaneet salasanat"
+  ],
+  [
+    "Expiring or Expired Items",
+    "Vanhenevat tai vanhentuneet tietueet"
+  ],
+  [
+    "Email Notifications",
+    "Sähköposti-ilmoitukset"
+  ],
+  [
+    "Failed Login Attempts",
+    "Epäonnistuneet kirjautumisyritykset"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "Uudet kirjautumiset uusilla tai muilla kuin luotetuilla laitteilla"
+  ],
+  [
+    "Auto Lock",
+    "Automaattinen lukitus"
+  ],
+  [
+    "Lock Automatically",
+    "Lukitse automaattisesti"
+  ],
+  [
+    " min",
+    " min"
+  ],
+  [
+    "After",
+    "Viive"
+  ],
+  [
+    "Please enter the new tag name.",
+    "Anna tunnisteelle uusi nimi."
+  ],
+  [
+    "Rename Tag",
+    "Nimeä tunniste uudelleen"
+  ],
+  [
+    "Enter tag name",
+    "Anna tunnisteen nimi"
+  ],
+  [
+    "Create Tag",
+    "Luo tunniste"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "Haluatko varmasti poistaa tämän tunnisteen? Se poistetaan kaikkien holvien tietueista."
+  ],
+  [
+    "Delete Tag",
+    "Poista tunniste"
+  ],
+  [
+    "You don't have any tags yet.",
+    "Sinulla ei ole vielä tunnisteita."
+  ],
+  [
+    "Unlist",
+    "Piilota luettelosta"
+  ],
+  [
+    "Unlisted",
+    "Piilotetut"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "Piilotetut tunnisteet näkyvät yhä holvien tietueissa, mutta eivät päävalikossa tai ehdotuksissa."
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "Sinulla ei ole piilotettuja tunnisteita."
+  ],
+  [
+    "Remove From Unlisted",
+    "Näytä taas luettelossa"
+  ],
+  [
+    "Tools",
+    "Työkalut"
+  ],
+  [
+    "Import / Export",
+    "Tuonti ja vienti"
+  ],
+  [
+    "Import...",
+    "Tuo…"
+  ],
+  [
+    "Export...",
+    "Vie…"
+  ],
+  [
+    "Add Tag",
+    "Lisää tunniste"
+  ],
+  [
+    "Add Tag...",
+    "Lisää tunniste…"
+  ],
+  [
+    "Type tag name...",
+    "Kirjoita tunnisteen nimi…"
+  ],
+  [
+    "Invalid Code",
+    "Virheellinen koodi"
+  ],
+  [
+    "Welcome back,",
+    "Tervetuloa takaisin,"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "Avaa sovelluksen lukitus antamalla pääsalasanasi."
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "Tervetuloa takaisin! Avaa sovelluksen lukitus antamalla pääsalasanasi."
+  ],
+  [
+    "Logged In As",
+    "Kirjautuneena käyttäjänä"
+  ],
+  [
+    "Enter master password.",
+    "Anna pääsalasana."
+  ],
+  [
+    "Unlock",
+    "Avaa lukitus"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "Lukituksen avaaminen epäonnistui liian monta kertaa. Kirjaudu uudelleen sisään."
+  ],
+  [
+    "Failed To Unlock",
+    "Lukituksen avaaminen epäonnistui"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "Väärä salasana. Yritä uudelleen."
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "Haluatko varmasti kirjautua ulos tältä tililtä?"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "Biometrinen lukituksen avaus on vanhentunut. Määritä se uudelleen, jotta voit taas käyttää sitä."
+  ],
+  [
+    "Biometric Unlock Failed",
+    "Biometrinen lukituksen avaus epäonnistui"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "Biometrinen lukituksen avaus epäonnistui. Syy: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "Tallennustila ylittyi."
+  ],
+  [
+    "Upload failed! Please try again!",
+    "Lähetys epäonnistui. Yritä uudelleen."
+  ],
+  [
+    "uploading... {0}/{1}",
+    "Lähetetään… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "Yritä lähettää uudelleen"
+  ],
+  [
+    "Upload",
+    "Lähetä"
+  ],
+  [
+    "Items",
+    "Tietueet"
+  ],
+  [
+    "Access for {0}",
+    "Käyttäjän {0} käyttöoikeudet"
+  ],
+  [
+    "New Vault",
+    "Uusi holvi"
+  ],
+  [
+    "Please enter a Vault name!",
+    "Anna holville nimi."
+  ],
+  [
+    "Vault name required!",
+    "Holvin nimi on pakollinen."
+  ],
+  [
+    "Please enter a different Vault name!",
+    "Anna holville toinen nimi."
+  ],
+  [
+    "Reserved Name!",
+    "Nimi on varattu"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "Anna vähintään yhdelle jäsenelle tai ryhmälle käyttöoikeus tähän holviin."
+  ],
+  [
+    "Vault Access Required",
+    "Holville on määritettävä käyttöoikeudet"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "Holvin tallennus epäonnistui"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "Haluatko varmasti poistaa tämän holvin? Kaikki siihen tallennetut tiedot menetetään. Tätä toimintoa ei voi kumota."
+  ],
+  [
+    "Delete Vault",
+    "Poista holvi"
+  ],
+  [
+    "Vault deleted successfully!",
+    "Holvi on poistettu."
+  ],
+  [
+    "No vault selected.",
+    "Holvia ei ole valittu."
+  ],
+  [
+    "Vault access",
+    "Holvin käyttöoikeudet"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "Sovellus ei saanut yhteyttä palvelimiimme. Tarkista verkkoyhteytesi tai yritä myöhemmin uudelleen."
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "Yhdessäkään tietueessa ei ole heikkoa salasanaa."
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "Yhdessäkään tietueessa ei ole muualla käytettyä salasanaa."
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "Yhdessäkään tietueessa ei ole vuotanutta salasanaa."
+  ],
+  [
+    "You don't have any expired items!",
+    "Sinulla ei ole vanhentuneita tietueita."
+  ],
+  [
+    "You don't have any insecure items!",
+    "Sinulla ei ole turvattomia tietueita."
+  ],
+  [
+    "Expired Items",
+    "Vanhentuneet tietueet"
+  ],
+  [
+    "Insecure",
+    "Turvaton"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "Salasana on heikko, jos se on liian lyhyt, siinä on vain vähän vaihtelua tai se sisältää yleisiä sanoja tai ilmauksia. Tällaiset salasanat eivät yleensä suojaa riittävästi automaattisilta arvausyrityksiltä. Korvaa ne vahvoilla, satunnaisesti luoduilla salasanoilla."
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "Saman salasanan käyttöä useassa paikassa kannattaa välttää. Jos salasana vuotaa yhdestä palvelusta, kaikki samaa salasanaa käyttävät tilit vaarantuvat. Suosittelemme luomaan jokaiselle holvin tietueelle oman vahvan, satunnaisen salasanan."
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "Vuotaneet salasanat on tunnistettu vertaamalla niitä tunnettujen tietovuotojen tietokantaan. Nämä salasanat eivät ole enää turvallisia. Vaihda ne heti."
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "Vanhentuneiden tietueiden voimassaoloaika on päättynyt, koska niitä ei ole päivitetty määritetyn ajan kuluessa. Uusi nämä tiedot mahdollisimman pian."
+  ],
+  [
+    "One-Time Password",
+    "Kertakäyttösalasana"
+  ],
+  [
+    "Card Number",
+    "Kortin numero"
+  ],
+  [
+    "Card Owner",
+    "Kortinhaltija"
+  ],
+  [
+    "Valid Until",
+    "Voimassa asti"
+  ],
+  [
+    "CVC",
+    "CVC"
+  ],
+  [
+    "Notes",
+    "Muistiinpanot"
+  ],
+  [
+    "Other Username",
+    "Muu käyttäjätunnus"
+  ],
+  [
+    "Cardholder Name",
+    "Kortinhaltijan nimi"
+  ],
+  [
+    "Expiry Date",
+    "Viimeinen voimassaolopäivä"
+  ],
+  [
+    "Zip Code",
+    "Postinumero"
+  ],
+  [
+    "Full Name",
+    "Koko nimi"
+  ],
+  [
+    "Phone Number",
+    "Puhelinnumero"
+  ],
+  [
+    "Address 1",
+    "Osoiterivi 1"
+  ],
+  [
+    "Address 2",
+    "Osoiterivi 2"
+  ],
+  [
+    "City",
+    "Kaupunki"
+  ],
+  [
+    "Country",
+    "Maa"
+  ],
+  [
+    "State",
+    "Osavaltio"
+  ],
+  [
+    "{0} on {1}",
+    "{0} ({1})"
+  ],
+  [
+    "{0} Device",
+    "{0}-laite"
+  ],
+  [
+    "Authentication type not supported!",
+    "Todennustapaa ei tueta."
+  ],
+  [
+    "Setup Canceled",
+    "Käyttöönotto peruttu"
+  ],
+  [
+    "The request was canceled.",
+    "Pyyntö peruttiin."
+  ],
+  [
+    "Feature Unavailable",
+    "Toiminto ei ole käytettävissä"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "Tilisi on jäädytetty. Voit edelleen käyttää aiempia tietojasi, mutta et voi luoda uusia holvin tietueita tai muokata nykyisiä."
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "Tilisi käyttö on keskeytetty, joten et voi enää käyttää tätä palvelua. Jos uskot, että kyseessä on virhe, ota yhteyttä palvelun ylläpitäjään tai asiakastukeen."
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "Sinulla ei tällä hetkellä ole oikeutta käyttää tätä palvelua. Pyydä käyttöoikeutta palvelun ylläpitäjältä."
+  ],
+  [
+    "Active",
+    "Aktiivinen"
+  ],
+  [
+    "Account Deleted",
+    "Tili poistettu"
+  ],
+  [
+    "Account Frozen",
+    "Tili jäädytetty"
+  ],
+  [
+    "Account Suspended",
+    "Tilin käyttö keskeytetty"
+  ],
+  [
+    "Access Denied",
+    "Pääsy evätty"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "Istuntosi on vanhentunut. Kirjaudu uudelleen sisään."
+  ],
+  [
+    "Session Expired",
+    "Istunto vanhentunut"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "Osa tilisi tiedoista on tallennettu sovelluksen uudemmalla versiolla, eikä niitä voi lukea. Asenna uusin versio."
+  ],
+  [
+    "Update Required",
+    "Päivitys vaaditaan"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "Haluatko varmasti poistua tältä sivulta? Kaikki muutokset menetetään."
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "Uusi päivitys on valmis asennettavaksi. Haluatko asentaa sen nyt?"
+  ],
+  [
+    "Install & Reload",
+    "Asenna ja lataa uudelleen"
+  ],
+  [
+    "Later",
+    "Myöhemmin"
+  ],
+  [
+    "Update Available",
+    "Päivitys saatavilla"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc ei voinut suorittaa pyyntöä loppuun. Tarkista, että holvin voi synkronoida, tai valitse toinen palveluntarjoaja."
+  ],
+  [
+    "Create New Item",
+    "Luo uusi tietue"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "Pääsyavain tallennettiin kohteeseen {0}."
+  ],
+  [
+    "Passkey Saved",
+    "Pääsyavain tallennettu"
+  ],
+  [
+    "Open Item",
+    "Avaa tietue"
+  ],
+  [
+    "Save Passkey",
+    "Tallenna pääsyavain"
+  ],
+  [
+    "Sign In",
+    "Kirjaudu sisään"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Tallennetaanko pääsyavain Padlociin?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Kirjaudutaanko sisään pääsyavaimella?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Padlocissa ei ole vastaavia pääsyavaimia."
+  ],
+  [
+    "Save to",
+    "Tallennuskohde"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Kuka tahansa, jolla on pääsy tähän holviin, voi kirjautua sisään tällä pääsyavaimella."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Jos haluat tallentaa uuden tietueen valitsemallasi nimellä, lataa Padloc-laajennus uudelleen ja päivitä tämä sivu."
+  ],
+  [
+    "Working…",
+    "Käsitellään…"
+  ],
+  [
+    "Use Another Provider",
+    "Käytä toista palveluntarjoajaa"
+  ],
+  [
+    "owner",
+    "omistaja"
+  ],
+  [
+    "Raw Data",
+    "Raakatiedot"
+  ],
+  [
+    "Done",
+    "Valmis"
+  ],
+  [
+    "Accounts",
+    "Tilit"
+  ],
+  [
+    "Logs",
+    "Lokit"
+  ],
+  [
+    "lines",
+    "riviä"
+  ],
+  [
+    "Time",
+    "Aika"
+  ],
+  [
+    "Class",
+    "Luokka"
+  ],
+  [
+    "User",
+    "Käyttäjä"
+  ],
+  [
+    "Device",
+    "Laite"
+  ],
+  [
+    "App Version",
+    "Sovellusversio"
+  ],
+  [
+    "Location",
+    "Sijainti"
+  ],
+  [
+    "Unknown Location",
+    "Tuntematon sijainti"
+  ],
+  [
+    "Changes",
+    "Muutokset"
+  ],
+  [
+    "Object",
+    "Objekti"
+  ],
+  [
+    "Audit Logs",
+    "Tapahtumalokit"
+  ],
+  [
+    "API Requests",
+    "API-pyynnöt"
+  ],
+  [
+    "Display events between",
+    "Näytä tapahtumat aikaväliltä"
+  ],
+  [
+    "and",
+    "–"
+  ],
+  [
+    "Apply",
+    "Käytä"
+  ],
+  [
+    "Filter By Email Address...",
+    "Suodata sähköpostiosoitteen mukaan…"
+  ],
+  [
+    "Action",
+    "Toiminto"
+  ],
+  [
+    "Endpoint",
+    "Päätepiste"
+  ],
+  [
+    "Response Time",
+    "Vasteaika"
+  ],
+  [
+    "admin",
+    "ylläpitäjä"
+  ],
+  [
+    "Request",
+    "Pyyntö"
+  ],
+  [
+    "Method",
+    "Menetelmä"
+  ],
+  [
+    "Params",
+    "Parametrit"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "Sinulle on myönnetty pääsy tähän holviin. Ennen kuin näet sen sisällön, jonkun muun holvin käyttäjän on kirjauduttava tililleen. Tämä ilmoitus poistuu automaattisesti, kun pääset käyttämään holvia."
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "Holvin paikallisia muutoksia ei voitu synkronoida, koska sen Spacen tietojen hakeminen epäonnistui. Jos ongelma jatkuu, ota yhteyttä asiakastukeen."
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "Paikallisten muutosten synkronointi epäonnistui, koska Space, johon tämä holvi kuuluu, on jäädytetty."
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "Paikallisten muutosten synkronointi epäonnistui, koska sinulla ei ole kirjoitusoikeutta tähän holviin."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "Päivitä Padloc-palvelimesi, jotta voit synkronoida pääsyavaimia sisältäviä holveja."
+  ],
+  [
+    "This group name is not available!",
+    "Ryhmän nimi ei ole käytettävissä."
+  ],
+  [
+    "Open",
+    "Avaa"
+  ],
+  [
+    "Date",
+    "Päivämäärä"
+  ],
+  [
+    "Month",
+    "Kuukausi"
+  ],
+  [
+    "Credit Card Number",
+    "Luottokortin numero"
+  ],
+  [
+    "PIN",
+    "PIN-koodi"
+  ],
+  [
+    "Plain Text",
+    "Pelkkä teksti"
+  ],
+  [
+    "Richtext / Markdown",
+    "Muotoiltu teksti / Markdown"
+  ],
+  [
+    "Website / App",
+    "Verkkosivusto / sovellus"
+  ],
+  [
+    "Computer",
+    "Tietokone"
+  ],
+  [
+    "Credit Card",
+    "Luottokortti"
+  ],
+  [
+    "Bank Account",
+    "Pankkitili"
+  ],
+  [
+    "Account Owner",
+    "Tilinhaltija"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "Kortin PIN-koodi"
+  ],
+  [
+    "WIFI Password",
+    "Wi-Fi-salasana"
+  ],
+  [
+    "Passport",
+    "Passi"
+  ],
+  [
+    "Passport Number",
+    "Passin numero"
+  ],
+  [
+    "Birthdate",
+    "Syntymäaika"
+  ],
+  [
+    "Birthplace",
+    "Syntymäpaikka"
+  ],
+  [
+    "Issued On",
+    "Myöntämispäivä"
+  ],
+  [
+    "Note",
+    "Muistiinpano"
+  ],
+  [
+    "Authenticator",
+    "Todennussovellus"
+  ],
+  [
+    "Document",
+    "Asiakirja"
+  ],
+  [
+    "Custom",
+    "Mukautettu"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "Sähköpostiosoitteen vahvistus (pyynnön tunnus: {0})"
+  ],
+  [
+    "Verify your email",
+    "Vahvista sähköpostiosoitteesi"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "Vahvista sähköpostiosoitteesi syöttämällä tämä koodi Padlociin."
+  ],
+  [
+    "Request ID",
+    "Pyynnön tunnus"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "Jos et pyytänyt tätä koodia, voit jättää viestin huomiotta. Älä koskaan jaa koodiasi kenellekään."
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "Tarvitset Spacen omistajan erikseen lähettämän vahvistuskoodin."
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} kutsui sinut liittymään palvelun {1} Spaceen ”{2}”"
+  ],
+  [
+    "You’re invited to a Space",
+    "Sait kutsun Spaceen"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} kutsui sinut liittymään Spaceen {1} Padlocissa."
+  ],
+  [
+    "View Invite",
+    "Näytä kutsu"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "Vahvista jäsenyytesi palvelun {0} Spacessa ”{1}”"
+  ],
+  [
+    "Confirm your membership",
+    "Vahvista jäsenyytesi"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} pyysi sinua vahvistamaan jäsenyytesi Padlocin Spacessa {1}."
+  ],
+  [
+    "Confirm Membership",
+    "Vahvista jäsenyys"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} hyväksyi kutsusi!"
+  ],
+  [
+    "Invite accepted",
+    "Kutsu hyväksytty"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} hyväksyi kutsusi liittyä Spaceen {1}."
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "Tarkista jäsenen tiedot Padlocissa ja vahvista jäsenyys, jotta hän pääsee käyttämään Spacea."
+  ],
+  [
+    "Review Membership",
+    "Tarkista jäsenyys"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "Olet liittynyt Spaceen {0} palvelussa {1}!"
+  ],
+  [
+    "You’ve joined {0}",
+    "Liityit Spaceen {0}"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "Avaa Padloc, niin näet kanssasi jaetut holvit."
+  ],
+  [
+    "Open Padloc",
+    "Avaa Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "IP-osoitteeseen perustuvat sijainnit ovat suuntaa antavia ja voivat olla virheellisiä."
+  ],
+  [
+    "If this was you, no action is needed.",
+    "Jos kyse oli omasta kirjautumisestasi, sinun ei tarvitse tehdä mitään."
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "Avaa Padlocissa Asetukset → Tietoturva. Lopeta istunnot, joita et tunnista, ja poista tuntemattomat laitteet luotetuista laitteista."
+  ],
+  [
+    "Manage Logins",
+    "Hallitse kirjautumisia"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "Epäonnistunut kirjautumisyritys – {0}"
+  ],
+  [
+    "Failed login attempts",
+    "Epäonnistuneet kirjautumisyritykset"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "Padloc-tilillesi yritettiin kirjautua useita kertoja ({0}). Yritykset epäonnistuivat."
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "Jos laite oli luotettu, Padloc poisti sen automaattisesti luotetuista laitteistasi."
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "Etkö tunnista näitä yrityksiä?"
+  ],
+  [
+    "New Login from {0}",
+    "Uusi kirjautuminen – {0}"
+  ],
+  [
+    "New login to your account",
+    "Uusi kirjautuminen tilillesi"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "Joku kirjautui Padloc-tilillesi ({0})."
+  ],
+  [
+    "Don’t recognize this login?",
+    "Etkö tunnista tätä kirjautumista?"
+  ],
+  [
+    "Then change your master password.",
+    "Vaihda sitten pääsalasanasi."
+  ],
+  [
+    "{0} in {1}",
+    "{0}, sijainti: {1}"
+  ],
+  [
+    "{0} in unknown location",
+    "{0}, sijainti tuntematon"
+  ],
+  [
+    "unknown location",
+    "tuntematon sijainti"
+  ]
+]

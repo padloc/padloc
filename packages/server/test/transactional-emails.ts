@@ -97,16 +97,26 @@ suite("Transactional email", () => {
     }
 
     for (const [locale, language, action] of [
+        ["cs-CZ", "cs", "Zobrazit pozvánku"],
+        ["da-DK", "da", "Vis invitation"],
         ["de-CH", "de", "Einladung ansehen"],
+        ["el-GR", "el", "Προβολή πρόσκλησης"],
         ["es-MX", "es", "Ver invitación"],
+        ["fi-FI", "fi", "Näytä kutsu"],
         ["fr-CA", "fr", "Voir l’invitation"],
         ["it-IT", "it", "Vedi invito"],
+        ["ja-JP", "ja", "招待を見る"],
+        ["ko-KR", "ko", "초대 보기"],
         ["mk-MK", "mk", "Види ја поканата"],
+        ["nb-NO", "nb", "Vis invitasjon"],
         ["nl-BE", "nl", "Uitnodiging bekijken"],
         ["pl-PL", "pl", "Zobacz zaproszenie"],
         ["pt_BR", "pt", "Ver convite"],
         ["ru-RU", "ru", "Посмотреть приглашение"],
+        ["sv-SE", "sv", "Visa inbjudan"],
         ["tr-TR", "tr", "Daveti görüntüle"],
+        ["uk-UA", "uk", "Переглянути запрошення"],
+        ["zh-CN", "zh-Hans", "查看邀请"],
         ["zh-Hant-TW", "zh-Hant", "查看邀請"],
     ]) {
         test(`renders all user emails for ${locale} without falling back to English`, () => {
@@ -137,11 +147,13 @@ suite("Transactional email", () => {
         });
     }
 
-    test("maps Traditional Chinese tags to the Taiwan catalog only", () => {
-        for (const locale of ["zh-TW", "zh_HK", "zh-MO", "zh-Hant", "tw"])
+    test("resolves Chinese scripts and Norwegian Bokmål aliases", () => {
+        for (const locale of ["zh-TW", "zh_HK", "zh-MO", "zh-Hant", "zh-Hant-CN", "tw"])
             assert.equal(emailLanguage(locale), "zh-Hant");
-        for (const locale of ["zh-CN", "zh-Hans", "constructor", "", undefined])
-            assert.equal(emailLanguage(locale), "en");
+        for (const locale of ["zh", "zh-CN", "zh_SG", "zh-Hans", "zh-Hans-TW"])
+            assert.equal(emailLanguage(locale), "zh-Hans");
+        for (const locale of ["no", "no-NO", "nb"]) assert.equal(emailLanguage(locale), "nb");
+        for (const locale of ["nn-NO", "constructor", "", undefined]) assert.equal(emailLanguage(locale), "en");
     });
 
     test("keeps languages isolated and falls back to English for unsupported locales", () => {
@@ -149,7 +161,7 @@ suite("Transactional email", () => {
         try {
             const data = { code: "012345", requestId: "test" };
             const german = new EmailAuthMessage(data, "DE-ch");
-            const english = new EmailAuthMessage(data, "ja-JP");
+            const english = new EmailAuthMessage(data, "ar-EG");
             setDefaultLanguage("de");
             assert.match(english.title, /Email Verification/);
             assert.match(sender["_getMessageContent"](english).html, /lang="en"/);

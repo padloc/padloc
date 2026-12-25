@@ -1,0 +1,3142 @@
+[
+  [
+    "OK",
+    "确定"
+  ],
+  [
+    "Something Went Wrong",
+    "发生错误"
+  ],
+  [
+    "Menu",
+    "菜单"
+  ],
+  [
+    "Vaults & Items",
+    "密码库与项目"
+  ],
+  [
+    "Spaces",
+    "Spaces"
+  ],
+  [
+    "Invites",
+    "邀请"
+  ],
+  [
+    "Create Shared Space",
+    "创建共享 Space"
+  ],
+  [
+    "Security Report",
+    "安全报告"
+  ],
+  [
+    "Settings",
+    "设置"
+  ],
+  [
+    "o f f l i n e",
+    "离 线"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "应用暂时无法连接到 {0} 服务器，可能是因为网络连接已断开。您仍然可以访问密码库、创建或编辑项目。重新联网后，所做的更改才会同步。"
+  ],
+  [
+    "You're Offline",
+    "您已离线"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "此设备不支持生物识别解锁。"
+  ],
+  [
+    "Device Not Supported",
+    "不支持的设备"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "您是否要在此设备上启用生物识别解锁？"
+  ],
+  [
+    "Setup",
+    "设置"
+  ],
+  [
+    "Cancel",
+    "取消"
+  ],
+  [
+    "Biometric Unlock",
+    "生物识别解锁"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "生物识别验证失败！正在取消设置（原因：{0}）"
+  ],
+  [
+    "Setup Failed",
+    "设置失败"
+  ],
+  [
+    "Please enter your master password!",
+    "请输入主密码！"
+  ],
+  [
+    "Enter Master Password",
+    "输入主密码"
+  ],
+  [
+    "Enter master password",
+    "输入主密码"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "密码错误！请重试！"
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "生物识别解锁启用成功！"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "您确定要删除此附件吗？"
+  ],
+  [
+    "Delete",
+    "删除"
+  ],
+  [
+    "Delete Attachment",
+    "删除附件"
+  ],
+  [
+    "Download failed!",
+    "下载失败！"
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "要将此文件保存到磁盘吗？警告：保存到磁盘后，文件将不再受到保护，其他人也能读取！"
+  ],
+  [
+    "Save",
+    "保存"
+  ],
+  [
+    "Save To Disk",
+    "保存到磁盘"
+  ],
+  [
+    "Edit Name",
+    "编辑名称"
+  ],
+  [
+    "Attachment Name",
+    "附件名称"
+  ],
+  [
+    "Enter attachment name",
+    "输入附件名称"
+  ],
+  [
+    "Please enter an attachment name!",
+    "请输入附件名称！"
+  ],
+  [
+    "Unknown File Type",
+    "未知的文件类型"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "正在下载… {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "无法预览。"
+  ],
+  [
+    "Enter Attachment Name",
+    "输入附件名称"
+  ],
+  [
+    "Unnamed",
+    "未命名"
+  ],
+  [
+    "View",
+    "查看"
+  ],
+  [
+    "Download",
+    "下载"
+  ],
+  [
+    "Copied To Clipboard",
+    "已复制到剪贴板"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "无法复制到剪贴板。请重试。"
+  ],
+  [
+    "Clipboard Error",
+    "剪贴板错误"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "无法清除剪贴板。请重试。"
+  ],
+  [
+    "More",
+    "更多"
+  ],
+  [
+    "Please enter at least one email address!",
+    "请至少输入一个邮箱地址！"
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "您输入的邮箱地址太多，请先删除几个再提交！"
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "您输入的部分邮箱地址似乎无效！"
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "发生错误，请稍后再试！"
+  ],
+  [
+    "Invite New Members",
+    "邀请新成员"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "请输入受邀者的邮箱地址，最多可输入 {0} 个，多个地址请用空格或逗号分隔。"
+  ],
+  [
+    "Enter Email Address",
+    "输入邮箱地址"
+  ],
+  [
+    "Submit",
+    "提交"
+  ],
+  [
+    "New Vault Item",
+    "新建密码库项目"
+  ],
+  [
+    "Select Vault",
+    "选择密码库"
+  ],
+  [
+    "Item Type",
+    "项目类型"
+  ],
+  [
+    "Create",
+    "创建"
+  ],
+  [
+    "Current Tab",
+    "当前标签页"
+  ],
+  [
+    "Username",
+    "用户名"
+  ],
+  [
+    "Password",
+    "密码"
+  ],
+  [
+    "URL",
+    "网址"
+  ],
+  [
+    "Please enter a Space name!",
+    "请输入 Space 名称。"
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "发生错误，请稍后再试！"
+  ],
+  [
+    "Create a Space",
+    "创建 Space"
+  ],
+  [
+    "Share passwords and other items securely with your family, friends, or team.",
+    "与家人、朋友或团队安全地共享密码和其他项目。"
+  ],
+  [
+    "Space Name",
+    "Space 名称"
+  ],
+  [
+    "Enter Space Name",
+    "输入 Space 名称"
+  ],
+  [
+    "Create Space",
+    "创建 Space"
+  ],
+  [
+    "All Vaults",
+    "全部密码库"
+  ],
+  [
+    "Export Data",
+    "导出数据"
+  ],
+  [
+    "Target Vault",
+    "目标密码库"
+  ],
+  [
+    "Password-protected",
+    "受密码保护"
+  ],
+  [
+    "Unencrypted",
+    "未加密"
+  ],
+  [
+    "Format",
+    "格式"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "警告：导出为 CSV 格式时，数据不会加密，任何人都能读取。强烈建议您改为导出安全的加密文件！"
+  ],
+  [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    "导出的 CSV 文件不含通行密钥。若要备份通行密钥，请选择加密导出。"
+  ],
+  [
+    "Export {0} Items",
+    "导出 {0} 个项目"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "请输入一个密码以保护此备份！"
+  ],
+  [
+    "Choose Password",
+    "选择密码"
+  ],
+  [
+    "Please choose a password!",
+    "请选择一个密码！"
+  ],
+  [
+    "Please repeat the password!",
+    "请再次输入密码！"
+  ],
+  [
+    "Password not repeated correctly!",
+    "两次输入的密码不一致！"
+  ],
+  [
+    "Expand",
+    "展开"
+  ],
+  [
+    "Copy",
+    "复制"
+  ],
+  [
+    "Edit",
+    "编辑"
+  ],
+  [
+    "empty",
+    "空"
+  ],
+  [
+    "Enter text",
+    "输入文本"
+  ],
+  [
+    "Enter Secret",
+    "输入密钥"
+  ],
+  [
+    "Scan QR Code",
+    "扫描二维码"
+  ],
+  [
+    "Enter Password",
+    "输入密码"
+  ],
+  [
+    "Enter Value Here",
+    "在此输入值"
+  ],
+  [
+    "Enter Field Name",
+    "输入字段名称"
+  ],
+  [
+    "Remove Field",
+    "移除字段"
+  ],
+  [
+    "Generate Password",
+    "生成密码"
+  ],
+  [
+    "Use",
+    "使用"
+  ],
+  [
+    "Discard",
+    "舍弃"
+  ],
+  [
+    "Password Generator",
+    "密码生成器"
+  ],
+  [
+    "Dash",
+    "连字符"
+  ],
+  [
+    "Underscore",
+    "下划线"
+  ],
+  [
+    "Slash",
+    "斜杠"
+  ],
+  [
+    "Space Character",
+    "空格"
+  ],
+  [
+    "passphrase",
+    "密码短语"
+  ],
+  [
+    "random string",
+    "随机字符串"
+  ],
+  [
+    "Word Separator",
+    "单词分隔符"
+  ],
+  [
+    "Language",
+    "语言"
+  ],
+  [
+    "words",
+    "单词"
+  ],
+  [
+    "length",
+    "长度"
+  ],
+  [
+    "Remove {0} from group",
+    "从群组移除 {0}"
+  ],
+  [
+    "Add {0} to group",
+    "将 {0} 加入群组"
+  ],
+  [
+    "Nothing Found",
+    "未找到结果"
+  ],
+  [
+    "Please enter a Group name!",
+    "请输入群组名称！"
+  ],
+  [
+    "Group name required!",
+    "必须提供群组名称！"
+  ],
+  [
+    "Couldn’t Save Group",
+    "无法保存群组"
+  ],
+  [
+    "Are you sure you want to remove this group from this Space?",
+    "确定要从此 Space 移除这个群组吗？"
+  ],
+  [
+    "Remove",
+    "移除"
+  ],
+  [
+    "Remove Group",
+    "移除群组"
+  ],
+  [
+    "No group selected.",
+    "未选择群组。"
+  ],
+  [
+    "Rename",
+    "重命名"
+  ],
+  [
+    "Duplicate",
+    "创建副本"
+  ],
+  [
+    "Group access",
+    "群组访问权限"
+  ],
+  [
+    "Restored from {0}",
+    "已从 {0} 的版本还原"
+  ],
+  [
+    "by {0}",
+    "由 {0}"
+  ],
+  [
+    "You",
+    "您"
+  ],
+  [
+    "Unknown user",
+    "未知的用户"
+  ],
+  [
+    "Name",
+    "名称"
+  ],
+  [
+    "<Unnamed>",
+    "<未命名>"
+  ],
+  [
+    "Tags",
+    "标签"
+  ],
+  [
+    "Restore",
+    "还原"
+  ],
+  [
+    "no tags",
+    "无标签"
+  ],
+  [
+    "Fields",
+    "字段"
+  ],
+  [
+    "no value",
+    "无值"
+  ],
+  [
+    "restore",
+    "还原"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "您是否确定要将项目还原到此版本？"
+  ],
+  [
+    "Restore Version",
+    "还原版本"
+  ],
+  [
+    "Generates rotating codes",
+    "生成定期更新的验证码"
+  ],
+  [
+    "Ignore/skip this column",
+    "忽略此列"
+  ],
+  [
+    "Import Data",
+    "导入数据"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "请为下方每一列选择正确的列名和字段类型。"
+  ],
+  [
+    "First row contains field names",
+    "第一行包含字段名称"
+  ],
+  [
+    "Name Column",
+    "名称列"
+  ],
+  [
+    "Tags Column",
+    "标签列"
+  ],
+  [
+    "None",
+    "无"
+  ],
+  [
+    "Column {0}",
+    "第 {0} 列"
+  ],
+  [
+    "Field Name",
+    "字段名称"
+  ],
+  [
+    "Enter field name",
+    "输入字段名称"
+  ],
+  [
+    "Field Type",
+    "字段类型"
+  ],
+  [
+    "Import {0} Items",
+    "导入 {0} 个项目"
+  ],
+  [
+    "This file is protected by a password.",
+    "此文件受密码保护。"
+  ],
+  [
+    "Wrong Password",
+    "密码错误"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "成功导入 {0} 个项目"
+  ],
+  [
+    "Import Complete",
+    "导入完成"
+  ],
+  [
+    "expired",
+    "已过期"
+  ],
+  [
+    "accepted",
+    "已接受"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Confirmation Code Required",
+    "需要确认码"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "请输入确认码！"
+  ],
+  [
+    "Invalid Confirmation Code",
+    "确认码无效"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "确认码错误，请重试！"
+  ],
+  [
+    "Couldn’t Accept Invite",
+    "无法接受邀请"
+  ],
+  [
+    "Invite Accepted",
+    "邀请已接受"
+  ],
+  [
+    "Invite",
+    "邀请"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "您已接受邀请。获得访问权限后，您会收到通知。"
+  ],
+  [
+    "Invite not found.",
+    "找不到邀请。"
+  ],
+  [
+    "Dismiss",
+    "忽略"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} 请您确认在以下 Space 的成员资格："
+  ],
+  [
+    "{0} invited you to join",
+    "{0} 邀请您加入"
+  ],
+  [
+    "You have already accepted this invite!",
+    "您已接受此邀请！"
+  ],
+  [
+    "This invite has expired!",
+    "此邀请已过期！"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the Space owner!",
+    "请输入 Space 所有者提供的确认码。"
+  ],
+  [
+    "Confirmation Code",
+    "确认码"
+  ],
+  [
+    "Enter confirmation code",
+    "输入确认码"
+  ],
+  [
+    "Accept Invite",
+    "接受邀请"
+  ],
+  [
+    "Not Now",
+    "暂不接受"
+  ],
+  [
+    "This invite has expired",
+    "此邀请已过期"
+  ],
+  [
+    "Accepted",
+    "已接受"
+  ],
+  [
+    "expires {0}",
+    "{0}到期"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "您确定要删除此邀请吗？"
+  ],
+  [
+    "Delete Invite",
+    "删除邀请"
+  ],
+  [
+    "Couldn’t Delete Invite",
+    "无法删除邀请"
+  ],
+  [
+    "Couldn’t Resend Invite",
+    "无法重新发送邀请"
+  ],
+  [
+    "{0} was successfully added to your Space!",
+    "{0} 已成功加入您的 Space！"
+  ],
+  [
+    "Couldn’t Confirm Invite",
+    "无法确认邀请"
+  ],
+  [
+    "No invite selected.",
+    "未选择邀请。"
+  ],
+  [
+    "{0} confirmed their membership in",
+    "{0} 已确认在以下 Space 的成员资格："
+  ],
+  [
+    "{0} accepted your invite to join",
+    "{0} 已接受您的邀请，加入"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "受邀者还需要以下确认码，请单独发送给对方："
+  ],
+  [
+    "Resend",
+    "重新发送"
+  ],
+  [
+    "No item selected.",
+    "未选择项目。"
+  ],
+  [
+    "Restored",
+    "已还原"
+  ],
+  [
+    "Created",
+    "已创建"
+  ],
+  [
+    "Edited",
+    "已编辑"
+  ],
+  [
+    "Enter Item Name",
+    "输入项目名称"
+  ],
+  [
+    "Favorite",
+    "收藏"
+  ],
+  [
+    "Field",
+    "字段"
+  ],
+  [
+    "More Options",
+    "更多选项"
+  ],
+  [
+    "Move To Vault ...",
+    "移动到密码库..."
+  ],
+  [
+    "Delete Item",
+    "删除项目"
+  ],
+  [
+    "tags",
+    "标签"
+  ],
+  [
+    "Add Field",
+    "添加字段"
+  ],
+  [
+    "Passkey",
+    "通行密钥"
+  ],
+  [
+    "Passkeys",
+    "通行密钥"
+  ],
+  [
+    "Last used",
+    "上次使用"
+  ],
+  [
+    "Never",
+    "从未"
+  ],
+  [
+    "Remove passkey",
+    "移除通行密钥"
+  ],
+  [
+    "Attachments",
+    "附件"
+  ],
+  [
+    "Upload Attachment",
+    "上传附件"
+  ],
+  [
+    "Drag files here to upload",
+    "将文件拖到此处即可上传"
+  ],
+  [
+    "Expiration",
+    "到期日"
+  ],
+  [
+    "Expire",
+    "更新后"
+  ],
+  [
+    "Days",
+    "天"
+  ],
+  [
+    "days after being updated.",
+    "天到期。"
+  ],
+  [
+    "Remove Expiration",
+    "移除到期日"
+  ],
+  [
+    "Expires",
+    "到期日"
+  ],
+  [
+    "Expired",
+    "已到期"
+  ],
+  [
+    "Add Expiration",
+    "设置到期日"
+  ],
+  [
+    "History",
+    "历史记录"
+  ],
+  [
+    "Current Version",
+    "当前版本"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "确定要移除此字段吗？"
+  ],
+  [
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    "要从 Padloc 删除此通行密钥吗？若要撤销，请同时在 {0} 的账户安全设置中移除此通行密钥。"
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    "要删除此项目及其所有通行密钥吗？若要撤销这些通行密钥，请同时从注册这些密钥的网站移除。"
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "您确定要删除此项目吗？"
+  ],
+  [
+    "Delete Vault Item",
+    "删除密码库项目"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "无法移动带有附件的项目！"
+  ],
+  [
+    "Can’t Move Item",
+    "无法移动项目"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "所选文件过大！仅支持不超过 5 MB 的文件。"
+  ],
+  [
+    "File Too Large",
+    "文件过大"
+  ],
+  [
+    "File uploaded successfully!",
+    "文件上传成功"
+  ],
+  [
+    "Invalid QR Code",
+    "二维码无效"
+  ],
+  [
+    "New Item",
+    "新项目"
+  ],
+  [
+    "copied",
+    "已复制"
+  ],
+  [
+    "No Fields",
+    "没有字段"
+  ],
+  [
+    "This item has no fields.",
+    "此项目没有字段。"
+  ],
+  [
+    "Your search did not match any items.",
+    "找不到符合搜索条件的项目。"
+  ],
+  [
+    "This vault does not have any items yet.",
+    "此密码库当前没有任何项目。"
+  ],
+  [
+    "You don't have any attachments yet.",
+    "您当前没有任何附件。"
+  ],
+  [
+    "You don't have any passkeys yet.",
+    "您当前没有任何通行密钥。"
+  ],
+  [
+    "You don't have any favorites yet.",
+    "您还没有收藏任何项目。"
+  ],
+  [
+    "You don't have any recently used items!",
+    "您最近没有使用过任何项目。"
+  ],
+  [
+    "You don't have any items yet.",
+    "您当前没有任何项目。"
+  ],
+  [
+    "Favorites",
+    "收藏"
+  ],
+  [
+    "Recently Used",
+    "近期使用"
+  ],
+  [
+    "Search...",
+    "搜索..."
+  ],
+  [
+    "{0} items selected",
+    "已选择 {0} 个项目"
+  ],
+  [
+    "Type To Search",
+    "输入以搜索"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "您没有部分密码库的写入权限，无法删除其中的项目。要继续删除其他已选择的项目吗？"
+  ],
+  [
+    "Yes",
+    "是"
+  ],
+  [
+    "No",
+    "否"
+  ],
+  [
+    "Some Items Can’t Be Deleted",
+    "无法删除部分项目"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "确定要删除这些项目吗？此操作无法撤销！"
+  ],
+  [
+    "Delete {0} Items",
+    "删除 {0} 个项目"
+  ],
+  [
+    "Delete Items",
+    "删除项目"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "部分所选项目含有附件，无法移动。是否继续移动其他项目？"
+  ],
+  [
+    "Items with Attachments",
+    "含附件的项目"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "您没有部分密码库的写入权限，无法移动其中的项目。要继续移动其他已选择的项目吗？"
+  ],
+  [
+    "Read-Only Items",
+    "只读项目"
+  ],
+  [
+    "Authentication Failed",
+    "验证失败"
+  ],
+  [
+    "Try Again",
+    "重试"
+  ],
+  [
+    "Try Another Method",
+    "尝试其他方法"
+  ],
+  [
+    "Please enter a valid email address!",
+    "请输入有效的邮箱地址！"
+  ],
+  [
+    "Invalid Email Address",
+    "邮箱地址无效"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "此邮箱地址尚未注册！"
+  ],
+  [
+    "Sign Up",
+    "注册"
+  ],
+  [
+    "Account Not Found",
+    "找不到账户"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "要将此设备添加到受信任的设备列表吗？"
+  ],
+  [
+    "Add Trusted Device",
+    "添加受信任的设备"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "我们无法验证您的邮箱地址。请重新开始！"
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "主密码错误，请重试！"
+  ],
+  [
+    "Can't remember your master password?",
+    "记不住主密码？"
+  ],
+  [
+    "Recover Account",
+    "恢复账户"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "我们无法验证您的会话。请重新开始！"
+  ],
+  [
+    "Login Failed",
+    "登录失败"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "建议使用随机生成的密码，既安全又好记。"
+  ],
+  [
+    "Keep This One",
+    "使用此密码"
+  ],
+  [
+    "Generate Another",
+    "重新生成"
+  ],
+  [
+    "Choose My Own",
+    "自行设置"
+  ],
+  [
+    "Want A Different Master Password?",
+    "想换一个主密码？"
+  ],
+  [
+    "Choose Own Master Password",
+    "自行设置主密码"
+  ],
+  [
+    "Master password",
+    "主密码"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "您输入的密码强度不足，攻击者更容易破解用于保护您数据的加密机制。请尝试使用更长的密码，或组合使用大小写字母、特殊字符和数字！"
+  ],
+  [
+    "Choose Different Password",
+    "选择不同的密码"
+  ],
+  [
+    "Use Anyway",
+    "仍然使用"
+  ],
+  [
+    "WARNING: Weak Password",
+    "警告：弱密码"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "两次输入的主密码不一致，请重试！"
+  ],
+  [
+    "Server error.",
+    "服务器错误。"
+  ],
+  [
+    "Sign-Up Failed",
+    "注册失败"
+  ],
+  [
+    "An account with this email address already exists!",
+    "已有账户使用此邮箱地址！"
+  ],
+  [
+    "Login",
+    "登录"
+  ],
+  [
+    "Change Email",
+    "更改邮箱地址"
+  ],
+  [
+    "Account Exists",
+    "账户已存在"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "您还没有 Padloc 4 账户，但我们找到了您的旧版账户。要立即将账户迁移到 Padloc 4 吗？"
+  ],
+  [
+    "Migrate",
+    "迁移"
+  ],
+  [
+    "Learn More",
+    "了解更多"
+  ],
+  [
+    "Migrating Account",
+    "正在迁移账户"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "您的账户和所有相关数据已成功迁移。要立即删除旧账户吗？"
+  ],
+  [
+    "Delete Legacy Account",
+    "删除旧版账户"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "迁移已完成！旧版应用无法访问您的 Padloc 4 账户，请务必在所有设备上安装最新版本。各平台的下载链接见 https://padloc.app/downloads/ 。祝您使用 Padloc 4 愉快！"
+  ],
+  [
+    "Migration Complete",
+    "迁移完成"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "很抱歉，无法完成数据迁移。"
+  ],
+  [
+    "Migration Failed",
+    "迁移失败"
+  ],
+  [
+    "Admin Portal",
+    "管理员入口"
+  ],
+  [
+    "has invited you to join their Space",
+    "邀请您加入其 Space"
+  ],
+  [
+    "Enter email address",
+    "输入邮箱地址"
+  ],
+  [
+    "Email Address",
+    "邮箱地址"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "欢迎！请输入您的邮箱地址以继续。"
+  ],
+  [
+    "Continue",
+    "继续"
+  ],
+  [
+    "Display name",
+    "显示名称"
+  ],
+  [
+    "Enter display name",
+    "输入显示名称"
+  ],
+  [
+    "Create Account",
+    "创建账户"
+  ],
+  [
+    "Master Password",
+    "主密码"
+  ],
+  [
+    "Say hello to your",
+    "这是您的"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[轻点以显示]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[悬停以显示]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "这是专为您随机生成的密码短语，既安全又好记。"
+  ],
+  [
+    "Don't like it?",
+    "不喜欢吗？"
+  ],
+  [
+    "Try Another One",
+    "试试另一个"
+  ],
+  [
+    "Choose Your Own",
+    "自行设置"
+  ],
+  [
+    "Change Name",
+    "更改名称"
+  ],
+  [
+    "Repeat Master Password",
+    "再次输入主密码"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "主密码是您最后一个需要记住的密码！请牢记主密码，切勿告诉任何人，包括我们。在您牢记之前，建议先将主密码写在纸上并妥善保管。"
+  ],
+  [
+    "Change Password",
+    "更改密码"
+  ],
+  [
+    "All set!",
+    "大功告成！"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "您的账户已成功创建。欢迎使用 {0}！"
+  ],
+  [
+    "Get Started",
+    "开始使用"
+  ],
+  [
+    "Owner",
+    "所有者"
+  ],
+  [
+    "Admin",
+    "管理员"
+  ],
+  [
+    "Member",
+    "成员"
+  ],
+  [
+    "Provisioned",
+    "已开通"
+  ],
+  [
+    "Suspended",
+    "已暂停"
+  ],
+  [
+    "No access",
+    "无访问权限"
+  ],
+  [
+    "Group",
+    "群组"
+  ],
+  [
+    "Read",
+    "读取"
+  ],
+  [
+    "Write",
+    "写入"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "此 Space 当前没有任何群组。"
+  ],
+  [
+    "Add to group",
+    "加入群组"
+  ],
+  [
+    "Remove from {0}",
+    "从 {0} 移除"
+  ],
+  [
+    "Add to {0}",
+    "加入 {0}"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "处理您的请求时出错。请稍后重试！"
+  ],
+  [
+    "Couldn’t Save Member",
+    "无法保存成员"
+  ],
+  [
+    "Are you sure you want to remove this member from this Space?",
+    "确定要从此 Space 移除这位成员吗？"
+  ],
+  [
+    "Remove Member",
+    "移除成员"
+  ],
+  [
+    "Couldn’t Remove Member",
+    "无法移除成员"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "确定要将这位成员设为管理员吗？管理员可以管理密码库、群组和权限。"
+  ],
+  [
+    "Make Admin",
+    "设为管理员"
+  ],
+  [
+    "Couldn’t Make Admin",
+    "无法设为管理员"
+  ],
+  [
+    "Are you sure you want to transfer this Space's ownership to {0}?",
+    "确定要将此 Space 的所有权转移给 {0} 吗？"
+  ],
+  [
+    "Make Owner",
+    "设为所有者"
+  ],
+  [
+    "Transfer Ownership",
+    "转移所有权"
+  ],
+  [
+    "Ownership of the Space was transferred successfully!",
+    "Space 所有权已成功转移！"
+  ],
+  [
+    "Ownership Transferred",
+    "已转移所有权"
+  ],
+  [
+    "Ownership Transfer Failed",
+    "转移所有权失败"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "您确定要移除此成员的管理员权限吗？"
+  ],
+  [
+    "Remove Admin",
+    "移除管理员权限"
+  ],
+  [
+    "Remove Admin Role",
+    "移除管理员角色"
+  ],
+  [
+    "Couldn’t Remove Admin Role",
+    "无法移除管理员角色"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "确定要暂停此成员的访问权限吗？"
+  ],
+  [
+    "Suspend Member",
+    "暂停成员资格"
+  ],
+  [
+    "Couldn’t Suspend Member",
+    "无法暂停成员资格"
+  ],
+  [
+    "No member selected.",
+    "未选择成员。"
+  ],
+  [
+    "Suspend",
+    "暂停"
+  ],
+  [
+    "Unsuspend",
+    "恢复成员资格"
+  ],
+  [
+    "Member access",
+    "成员访问权限"
+  ],
+  [
+    "Close",
+    "关闭"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "请将 {0} 更新到最新版本，才能同步此密码库！"
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "您已无权访问此密码库，因此无法同步。"
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "您当前无法访问此密码库的数据，因此无法同步。"
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "同步此密码库时发生未知错误。如果问题仍然存在，请联系客服。"
+  ],
+  [
+    "My Vault",
+    "我的密码库"
+  ],
+  [
+    "No vaults shared with you yet.",
+    "当前没有人与您共享密码库。"
+  ],
+  [
+    "Manage",
+    "管理"
+  ],
+  [
+    "New Space",
+    "添加 Space"
+  ],
+  [
+    "Manage Tags",
+    "管理标签"
+  ],
+  [
+    "Support",
+    "支持"
+  ],
+  [
+    "Lock App",
+    "锁定应用"
+  ],
+  [
+    "Theme:",
+    "主题："
+  ],
+  [
+    "Last Sync:",
+    "上次同步："
+  ],
+  [
+    "{0} Items",
+    "{0} 个项目"
+  ],
+  [
+    "Move {0} To",
+    "移动 {0} 到"
+  ],
+  [
+    "No target vaults available!",
+    "没有可用的目标密码库！"
+  ],
+  [
+    "Vault",
+    "密码库"
+  ],
+  [
+    "Move Item",
+    "移动项目"
+  ],
+  [
+    "Move Items",
+    "移动项目"
+  ],
+  [
+    "Couldn’t Move Items",
+    "无法移动项目"
+  ],
+  [
+    "Members",
+    "成员"
+  ],
+  [
+    "Groups",
+    "群组"
+  ],
+  [
+    "Vaults",
+    "密码库"
+  ],
+  [
+    "via",
+    "通过"
+  ],
+  [
+    "This Space does not have any vaults yet.",
+    "此 Space 当前没有任何密码库。"
+  ],
+  [
+    "Access to {0}",
+    "{0} 的访问权限"
+  ],
+  [
+    "Add members",
+    "添加成员"
+  ],
+  [
+    "Search members",
+    "搜索成员"
+  ],
+  [
+    "Are you sure you want to delete this Space? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "确定要删除此 Space 吗？所有相关密码库及其中的数据都将丢失。此操作无法撤销。"
+  ],
+  [
+    "Delete Space",
+    "删除 Space"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "输入“DELETE”以确认"
+  ],
+  [
+    "Space deleted successfully.",
+    "已删除 Space。"
+  ],
+  [
+    "Rename Space",
+    "重命名 Space"
+  ],
+  [
+    "Company Name",
+    "企业名称"
+  ],
+  [
+    "Enter company name",
+    "输入企业名称"
+  ],
+  [
+    "Please enter a name!",
+    "请输入名称！"
+  ],
+  [
+    "Do you want to rotate this Space's cryptographic keys? All Space memberships will have to be reconfirmed but no data will be lost.",
+    "要轮换此 Space 的加密密钥吗？所有成员都需重新确认资格，但不会丢失任何数据。"
+  ],
+  [
+    "Confirm",
+    "确认"
+  ],
+  [
+    "Rotate Space Keys",
+    "轮换 Space 密钥"
+  ],
+  [
+    "The Space's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "已轮换 Space 的加密密钥，并已向所有成员发送确认请求。"
+  ],
+  [
+    "Space Keys Rotated",
+    "已轮换 Space 密钥"
+  ],
+  [
+    "Key Rotation Failed",
+    "密钥轮换失败"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "要为此 Space 启用 SCIM 目录同步吗？您将获得一个专属网址，可将其配置到 Active Directory 或 LDAP 服务器，用于同步成员和预配账户。"
+  ],
+  [
+    "Enable Directory Sync",
+    "启用目录同步"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "要停用目录同步吗？系统将不再自动同步成员和预配账户。"
+  ],
+  [
+    "Disable Directory Sync",
+    "停用目录同步"
+  ],
+  [
+    "Security",
+    "安全"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "轮换加密密钥"
+  ],
+  [
+    "Billing",
+    "账单"
+  ],
+  [
+    "Manage Billing",
+    "管理账单"
+  ],
+  [
+    "Change Space Name",
+    "更改 Space 名称"
+  ],
+  [
+    "Directory Sync",
+    "目录同步"
+  ],
+  [
+    "SCIM Tenant Url",
+    "SCIM 租户 URL"
+  ],
+  [
+    "Tenant URL",
+    "租户 URL"
+  ],
+  [
+    "SCIM Secret Token",
+    "SCIM 私密令牌"
+  ],
+  [
+    "Secret Token",
+    "私密令牌"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "已创建 {0} 份邀请！"
+  ],
+  [
+    "Invites Created",
+    "已创建邀请"
+  ],
+  [
+    "Invites awaiting your confirmation",
+    "等待您确认的邀请"
+  ],
+  [
+    "Create Group",
+    "创建群组"
+  ],
+  [
+    "Create Vault",
+    "创建密码库"
+  ],
+  [
+    "This Space is frozen",
+    "此 Space 已冻结"
+  ],
+  [
+    "Review Billing",
+    "查看账单"
+  ],
+  [
+    "Frozen",
+    "已冻结"
+  ],
+  [
+    "Space",
+    "Space"
+  ],
+  [
+    "This Space does not have any invites yet.",
+    "此 Space 当前没有任何邀请。"
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "无法扫描二维码。错误： "
+  ],
+  [
+    "QR Scan Failed",
+    "二维码扫描失败"
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "无法停止扫描二维码。请关闭并重新打开应用。"
+  ],
+  [
+    "Couldn’t Stop Scanner",
+    "无法停止扫描器"
+  ],
+  [
+    "Public Key Fingerprint",
+    "公钥指纹"
+  ],
+  [
+    "Back To Login",
+    "返回登录"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "请输入您的邮箱地址及新主密码。"
+  ],
+  [
+    "New Master Password",
+    "新主密码"
+  ],
+  [
+    "Enter new master password",
+    "输入新主密码"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "警告：弱密码！"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "重要提示，请仔细阅读：由于 {0} 的设计，我们无法访问您任何一个密码库中的加密数据。这对保障您的数据安全至关重要，但也意味着："
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "您私人密码库中的所有数据都将永久丢失，且无法恢复。"
+  ],
+  [
+    "All your Space memberships will be suspended temporarily until confirmed by the Space owner.",
+    "您在所有 Space 中的成员资格将暂时停用，直到相应的 Space 所有者重新确认您的成员资格。"
+  ],
+  [
+    "All members of Spaces you own will be suspended temporarily until confirmed by you.",
+    "您拥有的所有 Space 中的成员资格将暂时停用，直到您重新确认每位成员的资格。"
+  ],
+  [
+    "Please enter a master password!",
+    "请输入一个主密码！"
+  ],
+  [
+    "Master Password Required",
+    "需要主密码"
+  ],
+  [
+    "Passwords Don’t Match",
+    "密码不一致"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "您个人密码库中的所有数据**都将被删除**，且无法恢复！"
+  ],
+  [
+    "Delete data and recover account",
+    "删除数据并恢复账户"
+  ],
+  [
+    "Account recovery successful!",
+    "账户恢复成功！"
+  ],
+  [
+    "Account Recovery",
+    "账户恢复"
+  ],
+  [
+    "All",
+    "全部"
+  ],
+  [
+    "Info",
+    "信息"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "已停用所有安全报告。"
+  ],
+  [
+    "Enable In Settings",
+    "在设置中启用"
+  ],
+  [
+    "Text Mode",
+    "文本模式"
+  ],
+  [
+    "Bold",
+    "粗体"
+  ],
+  [
+    "Italic",
+    "斜体"
+  ],
+  [
+    "Strikethrough",
+    "删除线"
+  ],
+  [
+    "Unordered List",
+    "无序列表"
+  ],
+  [
+    "Ordered List",
+    "有序列表"
+  ],
+  [
+    "Blockquote",
+    "引用"
+  ],
+  [
+    "Code Block",
+    "代码块"
+  ],
+  [
+    "Insert Horizontal Line",
+    "插入水平线"
+  ],
+  [
+    "Enter note",
+    "输入备注"
+  ],
+  [
+    "Drag to reorder or use the up and down arrow keys",
+    "拖动或使用上下方向键调整顺序"
+  ],
+  [
+    "Clear search",
+    "清除搜索"
+  ],
+  [
+    "Read-only",
+    "只读"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "确定要将邮箱地址更改为 {0} 吗？请输入主密码以继续。"
+  ],
+  [
+    "WARNING: You'll be suspended from any Spaces you're not an owner of and will lose access to any shared vaults of that Space until the Space owner unsuspends you.",
+    "警告：您在所有非本人拥有的 Space 中的成员资格将被暂停。在相应的 Space 所有者恢复您的成员资格前，您将无法访问其中的共享密码库。"
+  ],
+  [
+    "Change Email Address",
+    "更改邮箱地址"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "已成功更改邮箱地址！"
+  ],
+  [
+    "Couldn’t Change Email",
+    "无法更改邮箱地址"
+  ],
+  [
+    "Couldn’t Save Display Name",
+    "无法保存显示名称"
+  ],
+  [
+    "Do you really want to log out?",
+    "您是否确定要退出登录？"
+  ],
+  [
+    "Log Out",
+    "退出登录"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "输入您的主密码以继续。"
+  ],
+  [
+    "Delete Account",
+    "删除账户"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "确定要删除此账户吗？所有相关密码库及其中的数据都将丢失，所有有效订阅将立即取消。此操作无法撤销！"
+  ],
+  [
+    "The following Spaces are owned by you and will be deleted along with your account:",
+    "以下 Space 归您所有，将随您的账户一并删除："
+  ],
+  [
+    "Account",
+    "账户"
+  ],
+  [
+    "Profile",
+    "个人资料"
+  ],
+  [
+    "Email",
+    "电子邮件"
+  ],
+  [
+    "Display Name",
+    "显示名称"
+  ],
+  [
+    "Account Actions",
+    "账户操作"
+  ],
+  [
+    "Display",
+    "显示"
+  ],
+  [
+    "Theme",
+    "主题"
+  ],
+  [
+    "System",
+    "跟随系统"
+  ],
+  [
+    "Light",
+    "浅色"
+  ],
+  [
+    "Dark",
+    "深色"
+  ],
+  [
+    "List View",
+    "列表视图"
+  ],
+  [
+    "Show fields below each item name. Turn this off for a more compact list.",
+    "在每个项目名称下显示字段。关闭此选项可让列表更精简。"
+  ],
+  [
+    "Show Fields",
+    "显示字段"
+  ],
+  [
+    "Reveal a masked field when you hover over it in the vault item list.",
+    "在密码库项目列表中，将鼠标悬停在隐藏字段上时显示其内容。"
+  ],
+  [
+    "Reveal Masked Fields on Hover",
+    "悬停时显示隐藏字段"
+  ],
+  [
+    "Automatically load website icons for items with a URL.",
+    "自动为含有网址的项目加载网站图标。"
+  ],
+  [
+    "Enable Favicons",
+    "启用网站图标"
+  ],
+  [
+    "Detail View",
+    "详情视图"
+  ],
+  [
+    "Reveal masked values such as passwords and credit card numbers when you hover over them.",
+    "将鼠标悬停在密码、信用卡号等隐藏值上时显示其内容。"
+  ],
+  [
+    "Extension",
+    "扩展"
+  ],
+  [
+    "Badge",
+    "角标"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "启用后，如果有与当前标签页匹配的项目，扩展图标上会显示匹配的项目数量。注意：此设置最多可能需要一分钟才能生效。"
+  ],
+  [
+    "Enable Badge",
+    "启用角标"
+  ],
+  [
+    "Please enter your current password!",
+    "请输入您当前的密码！"
+  ],
+  [
+    "Change Master Password",
+    "更改主密码"
+  ],
+  [
+    "Enter Current Password",
+    "输入当前的密码"
+  ],
+  [
+    "Enter current password",
+    "输入当前的密码"
+  ],
+  [
+    "Now choose a new master password!",
+    "现在请选择一个新的主密码！"
+  ],
+  [
+    "Enter New Password",
+    "输入新密码"
+  ],
+  [
+    "Enter new password",
+    "输入新密码"
+  ],
+  [
+    "Please enter a password!",
+    "请输入一个密码！"
+  ],
+  [
+    "Please confirm your new password!",
+    "请确认您的新密码！"
+  ],
+  [
+    "Repeat New Password",
+    "再次输入新密码"
+  ],
+  [
+    "Repeat new password",
+    "再次输入新密码"
+  ],
+  [
+    "Master password changed successfully.",
+    "已成功更改主密码。"
+  ],
+  [
+    "Master Password Changed",
+    "已更改主密码"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "您是否要在此设备上停用生物识别解锁？"
+  ],
+  [
+    "Disable",
+    "停用"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "停用生物识别解锁"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "您想添加哪种多因素身份验证方式？"
+  ],
+  [
+    "Failed to add authenticator",
+    "无法添加验证器"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "确定要删除此验证器吗？"
+  ],
+  [
+    "Delete Authenticator",
+    "删除验证器"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "确定要结束此会话吗？"
+  ],
+  [
+    "Revoke",
+    "撤销"
+  ],
+  [
+    "Revoke Session",
+    "结束会话"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "确定要从受信任的设备列表中移除此设备吗？"
+  ],
+  [
+    "Remove Trusted Device",
+    "移除受信任的设备"
+  ],
+  [
+    "The test was successfull!",
+    "测试成功！"
+  ],
+  [
+    "Test Authenticator",
+    "测试验证器"
+  ],
+  [
+    "Test failed!",
+    "测试失败！"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "测试失败！错误： {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "确定要撤销设备“{0}”的生物识别解锁权限吗？"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "撤销生物识别解锁"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "多因素身份验证"
+  ],
+  [
+    "not activated",
+    "未启用"
+  ],
+  [
+    "revoked",
+    "已撤销"
+  ],
+  [
+    "never",
+    "永不"
+  ],
+  [
+    "Test",
+    "测试"
+  ],
+  [
+    "Add MFA Method",
+    "添加多因素身份验证方式"
+  ],
+  [
+    "Unknown Device",
+    "未知设备"
+  ],
+  [
+    "Active Sessions",
+    "活动会话"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "活动会话会列出当前已登录您账户的设备或浏览器。关闭或卸载 Padloc 应用，或关闭网页版的浏览器标签页，都不会自动结束会话。因此，即使您有一段时间没在某些设备上使用 Padloc，这些设备仍可能出现在列表中。如果不确定某个会话属于哪台设备，请结束该会话。"
+  ],
+  [
+    "Unknown",
+    "未知"
+  ],
+  [
+    "Unknown City",
+    "未知城市"
+  ],
+  [
+    "Unknown Country",
+    "未知国家"
+  ],
+  [
+    "Current Session",
+    "当前的会话"
+  ],
+  [
+    "Trusted Devices",
+    "受信任的设备"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "受信任的设备无需多因素身份验证，只需输入邮箱地址和主密码即可登录。请务必移除您已丢失或不认识的设备。"
+  ],
+  [
+    "Current Device",
+    "当前的设备"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "您当前没有任何受信任的设备。"
+  ],
+  [
+    "Biometric unlock not supported on this device.",
+    "此设备不支持生物识别解锁。"
+  ],
+  [
+    "Enable Biometric Unlock",
+    "启用生物识别解锁"
+  ],
+  [
+    "Manage other devices",
+    "管理其他设备"
+  ],
+  [
+    "Weak Passwords",
+    "弱密码"
+  ],
+  [
+    "Reused Passwords",
+    "重复使用的密码"
+  ],
+  [
+    "Compromised Passwords",
+    "已泄露的密码"
+  ],
+  [
+    "Expiring or Expired Items",
+    "即将到期或已到期的项目"
+  ],
+  [
+    "Email Notifications",
+    "邮件通知"
+  ],
+  [
+    "Failed Login Attempts",
+    "登录失败记录"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "新登录（来自新设备或不受信任的设备）"
+  ],
+  [
+    "Auto Lock",
+    "自动锁定"
+  ],
+  [
+    "Lock Automatically",
+    "自动锁定"
+  ],
+  [
+    " min",
+    " 分钟"
+  ],
+  [
+    "After",
+    "闲置时间"
+  ],
+  [
+    "Please enter the new tag name.",
+    "请输入新的标签名称。"
+  ],
+  [
+    "Rename Tag",
+    "重命名标签"
+  ],
+  [
+    "Enter tag name",
+    "输入标签名称"
+  ],
+  [
+    "Create Tag",
+    "创建标签"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "确定要删除此标签吗？这会从所有密码库项目中移除此标签。"
+  ],
+  [
+    "Delete Tag",
+    "删除标签"
+  ],
+  [
+    "You don't have any tags yet.",
+    "您当前没有任何标签。"
+  ],
+  [
+    "Unlist",
+    "隐藏"
+  ],
+  [
+    "Unlisted",
+    "已隐藏"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "隐藏的标签仍会显示在密码库项目上，但不会出现在主菜单或建议中。"
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "您没有隐藏的标签。"
+  ],
+  [
+    "Remove From Unlisted",
+    "取消隐藏"
+  ],
+  [
+    "Tools",
+    "工具"
+  ],
+  [
+    "Import / Export",
+    "导入 / 导出"
+  ],
+  [
+    "Import...",
+    "导入..."
+  ],
+  [
+    "Export...",
+    "导出..."
+  ],
+  [
+    "Add Tag",
+    "添加标签"
+  ],
+  [
+    "Add Tag...",
+    "添加标签…"
+  ],
+  [
+    "Type tag name...",
+    "输入标签名称..."
+  ],
+  [
+    "Invalid Code",
+    "验证码无效"
+  ],
+  [
+    "Welcome back,",
+    "欢迎回来，"
+  ],
+  [
+    "Please enter your master password to unlock the app.",
+    "请输入主密码以解锁应用。"
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "欢迎回来！请输入您的主密码以解锁应用。"
+  ],
+  [
+    "Logged In As",
+    "登录账户"
+  ],
+  [
+    "Enter master password.",
+    "请输入主密码。"
+  ],
+  [
+    "Unlock",
+    "解锁"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "解锁失败次数过多。您需要重新登录。"
+  ],
+  [
+    "Failed To Unlock",
+    "解锁失败"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "密码错误！请重试。"
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "确定要退出此账户吗？"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "生物识别解锁已过期。请重新设置以启用此功能。"
+  ],
+  [
+    "Biometric Unlock Failed",
+    "生物识别解锁失败"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "生物识别解锁失败！原因：{0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "已超出存储空间上限！"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "上传失败！请重试！"
+  ],
+  [
+    "uploading... {0}/{1}",
+    "正在上传… {0}/{1}"
+  ],
+  [
+    "Retry Upload",
+    "重新上传"
+  ],
+  [
+    "Upload",
+    "上传"
+  ],
+  [
+    "Items",
+    "项目"
+  ],
+  [
+    "Access for {0}",
+    "{0} 的访问权限"
+  ],
+  [
+    "New Vault",
+    "新密码库"
+  ],
+  [
+    "Please enter a Vault name!",
+    "请输入密码库名称！"
+  ],
+  [
+    "Vault name required!",
+    "必须要有密码库名称！"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "请输入一个不同的密码库名称！"
+  ],
+  [
+    "Reserved Name!",
+    "已保留的名称！"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "请为此密码库指派至少一位成员或一个群组！"
+  ],
+  [
+    "Vault Access Required",
+    "需要密码库访问权限"
+  ],
+  [
+    "Couldn’t Save Vault",
+    "无法保存密码库"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "确定要删除此密码库吗？其中的所有数据都将丢失！此操作无法撤销。"
+  ],
+  [
+    "Delete Vault",
+    "删除密码库"
+  ],
+  [
+    "Vault deleted successfully!",
+    "密码库已成功删除！"
+  ],
+  [
+    "No vault selected.",
+    "未选择密码库。"
+  ],
+  [
+    "Vault access",
+    "密码库访问权限"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "应用无法连接到服务器。请检查网络连接或稍后重试！"
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "您没有任何项目含有弱密码！"
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "您没有任何项目含有重复使用的密码！"
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "您没有任何项目含有已泄露密码！"
+  ],
+  [
+    "You don't have any expired items!",
+    "您没有任何已到期的项目！"
+  ],
+  [
+    "You don't have any insecure items!",
+    "您没有任何不安全的项目！"
+  ],
+  [
+    "Expired Items",
+    "已到期项目"
+  ],
+  [
+    "Insecure",
+    "不安全"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "过短、变化太少或包含常见单词或短语的密码会被视为弱密码。这些密码通常不足以抵御自动化的密码猜测攻击，建议改用随机生成的强密码。"
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "请勿在多处使用相同的密码。只要其中一处发生数据泄露，所有使用相同密码的账户都会面临风险。建议为每个密码库项目随机生成一个独一无二的强密码。"
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "通过与已知数据泄露事件数据库比对，发现这些密码曾经泄露。它们已不再安全，请立即更改。"
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "若项目在设置的天数内未更新，超过到期日后就会被视为已到期。请尽快更新这些项目的数据。"
+  ],
+  [
+    "One-Time Password",
+    "一次性密码"
+  ],
+  [
+    "Card Number",
+    "卡号"
+  ],
+  [
+    "Card Owner",
+    "持卡人"
+  ],
+  [
+    "Valid Until",
+    "有效期"
+  ],
+  [
+    "CVC",
+    "安全码"
+  ],
+  [
+    "Notes",
+    "笔记"
+  ],
+  [
+    "Other Username",
+    "其他用户名"
+  ],
+  [
+    "Cardholder Name",
+    "持卡人姓名"
+  ],
+  [
+    "Expiry Date",
+    "到期日"
+  ],
+  [
+    "Zip Code",
+    "邮政编码"
+  ],
+  [
+    "Full Name",
+    "全名"
+  ],
+  [
+    "Phone Number",
+    "电话号码"
+  ],
+  [
+    "Address 1",
+    "地址 1"
+  ],
+  [
+    "Address 2",
+    "地址 2"
+  ],
+  [
+    "City",
+    "城市"
+  ],
+  [
+    "Country",
+    "国家"
+  ],
+  [
+    "State",
+    "州／省"
+  ],
+  [
+    "{0} on {1}",
+    "{1} 上的 {0}"
+  ],
+  [
+    "{0} Device",
+    "{0} 设备"
+  ],
+  [
+    "Authentication type not supported!",
+    "不支持的验证类型！"
+  ],
+  [
+    "Setup Canceled",
+    "已取消设置"
+  ],
+  [
+    "The request was canceled.",
+    "请求已取消。"
+  ],
+  [
+    "Feature Unavailable",
+    "功能无法使用"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "您的账户已冻结。您仍可访问现有数据，但无法添加或编辑密码库项目。"
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "您的账户已被暂停，无法继续使用此服务。如果您认为这是误操作，请联系服务管理员或客服。"
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "您当前无权使用此服务。请联系服务管理员申请访问权限。"
+  ],
+  [
+    "Active",
+    "启用"
+  ],
+  [
+    "Account Deleted",
+    "账户已删除"
+  ],
+  [
+    "Account Frozen",
+    "账户已冻结"
+  ],
+  [
+    "Account Suspended",
+    "账户已暂停"
+  ],
+  [
+    "Access Denied",
+    "访问被拒绝"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "您的会话已过期。请重新登录！"
+  ],
+  [
+    "Session Expired",
+    "会话已过期"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "部分账户数据是以较新版的应用保存的，因此无法解码。请安装最新版本！"
+  ],
+  [
+    "Update Required",
+    "需要更新"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "您是否要离开此页面？将会丢失所有更改。"
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "有新版本可供安装！要立即安装吗？"
+  ],
+  [
+    "Install & Reload",
+    "安装并重新加载"
+  ],
+  [
+    "Later",
+    "稍后"
+  ],
+  [
+    "Update Available",
+    "有更新可用"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc 无法完成请求。请检查密码库能否同步，或选择其他提供商。"
+  ],
+  [
+    "Create New Item",
+    "创建新项目"
+  ],
+  [
+    "Saved passkey to {0}.",
+    "通行密钥已保存至 {0}。"
+  ],
+  [
+    "Passkey Saved",
+    "已保存通行密钥"
+  ],
+  [
+    "Open Item",
+    "打开项目"
+  ],
+  [
+    "Save Passkey",
+    "保存通行密钥"
+  ],
+  [
+    "Sign In",
+    "登录"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "要将通行密钥保存到 Padloc 吗？"
+  ],
+  [
+    "Use passkey to sign in?",
+    "要使用通行密钥登录吗？"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Padloc 中没有相符的通行密钥。"
+  ],
+  [
+    "Save to",
+    "保存至"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "所有能访问此密码库的人都能使用这把通行密钥登录。"
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "请重新加载 Padloc 扩展并刷新此网站，即可使用自定义名称保存新项目。"
+  ],
+  [
+    "Working…",
+    "处理中…"
+  ],
+  [
+    "Use Another Provider",
+    "使用其他提供商"
+  ],
+  [
+    "owner",
+    "所有者"
+  ],
+  [
+    "Raw Data",
+    "原始数据"
+  ],
+  [
+    "Done",
+    "完成"
+  ],
+  [
+    "Accounts",
+    "账户"
+  ],
+  [
+    "Logs",
+    "日志"
+  ],
+  [
+    "lines",
+    "行"
+  ],
+  [
+    "Time",
+    "时间"
+  ],
+  [
+    "Class",
+    "类型"
+  ],
+  [
+    "User",
+    "用户"
+  ],
+  [
+    "Device",
+    "设备"
+  ],
+  [
+    "App Version",
+    "应用版本"
+  ],
+  [
+    "Location",
+    "位置"
+  ],
+  [
+    "Unknown Location",
+    "未知位置"
+  ],
+  [
+    "Changes",
+    "更改"
+  ],
+  [
+    "Object",
+    "对象"
+  ],
+  [
+    "Audit Logs",
+    "审计日志"
+  ],
+  [
+    "API Requests",
+    "API 请求"
+  ],
+  [
+    "Display events between",
+    "显示以下时间范围内的事件："
+  ],
+  [
+    "and",
+    "至"
+  ],
+  [
+    "Apply",
+    "应用"
+  ],
+  [
+    "Filter By Email Address...",
+    "按邮箱地址筛选…"
+  ],
+  [
+    "Action",
+    "操作"
+  ],
+  [
+    "Endpoint",
+    "端点"
+  ],
+  [
+    "Response Time",
+    "响应时间"
+  ],
+  [
+    "admin",
+    "管理员"
+  ],
+  [
+    "Request",
+    "请求"
+  ],
+  [
+    "Method",
+    "方法"
+  ],
+  [
+    "Params",
+    "参数"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "您已获得此密码库的访问权限，但需要另一位有权访问此密码库的用户先登录，您才能看到其中的内容。获得完整访问权限后，此警告将自动消失。"
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!",
+    "获取此密码库所属 Space 的信息时出错，无法同步本地更改。如果问题仍然存在，请联系客服。"
+  ],
+  [
+    "Syncing local changes failed because the Space this vault belongs to is frozen.",
+    "无法同步本地更改，因为此密码库所属的 Space 已冻结。"
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "您没有此密码库的写入权限，因此无法同步本地更改。"
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    "请更新 Padloc 服务器，才能同步含有通行密钥的密码库。"
+  ],
+  [
+    "This group name is not available!",
+    "此群组名称无法使用！"
+  ],
+  [
+    "Open",
+    "打开"
+  ],
+  [
+    "Date",
+    "日期"
+  ],
+  [
+    "Month",
+    "月份"
+  ],
+  [
+    "Credit Card Number",
+    "信用卡卡号"
+  ],
+  [
+    "PIN",
+    "PIN 码"
+  ],
+  [
+    "Plain Text",
+    "纯文本"
+  ],
+  [
+    "Richtext / Markdown",
+    "富文本 / Markdown"
+  ],
+  [
+    "Website / App",
+    "网站 / 应用"
+  ],
+  [
+    "Computer",
+    "电脑"
+  ],
+  [
+    "Credit Card",
+    "信用卡"
+  ],
+  [
+    "Bank Account",
+    "银行账户"
+  ],
+  [
+    "Account Owner",
+    "账户持有人"
+  ],
+  [
+    "IBAN",
+    "国际银行账号（IBAN）"
+  ],
+  [
+    "BIC",
+    "银行识别码（BIC）"
+  ],
+  [
+    "Card PIN",
+    "卡片 PIN 码"
+  ],
+  [
+    "WIFI Password",
+    "Wi-Fi 密码"
+  ],
+  [
+    "Passport",
+    "护照"
+  ],
+  [
+    "Passport Number",
+    "护照号码"
+  ],
+  [
+    "Birthdate",
+    "出生日期"
+  ],
+  [
+    "Birthplace",
+    "出生地"
+  ],
+  [
+    "Issued On",
+    "签发日期"
+  ],
+  [
+    "Note",
+    "笔记"
+  ],
+  [
+    "Authenticator",
+    "验证器"
+  ],
+  [
+    "Document",
+    "文档"
+  ],
+  [
+    "Custom",
+    "自定义"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    "邮箱验证（请求编号：{0}）"
+  ],
+  [
+    "Verify your email",
+    "验证您的邮箱地址"
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    "请在 Padloc 中输入此验证码，以验证您的邮箱地址。"
+  ],
+  [
+    "Request ID",
+    "请求编号"
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    "如果您没有申请此验证码，可以忽略这封邮件。切勿将验证码告诉任何人。"
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    "您需要使用 Space 所有者单独发送给您的确认码。"
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    "{0} 邀请您加入 {1} 的 Space“{2}”"
+  ],
+  [
+    "You’re invited to a Space",
+    "您收到了加入 Space 的邀请"
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} 邀请您在 Padloc 中加入 {1}。"
+  ],
+  [
+    "View Invite",
+    "查看邀请"
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    "请确认您在 {0} 的 Space“{1}”中的成员资格"
+  ],
+  [
+    "Confirm your membership",
+    "确认您的成员资格"
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    "{0} 请您确认在 Padloc 的 Space“{1}”中的成员资格。"
+  ],
+  [
+    "Confirm Membership",
+    "确认成员资格"
+  ],
+  [
+    "{0} has accepted your invite!",
+    "{0} 已接受您的邀请！"
+  ],
+  [
+    "Invite accepted",
+    "邀请已接受"
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    "{0} 已接受您的邀请，准备加入 {1}。"
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    "请在 Padloc 中核对对方的信息并确认其成员资格，以便对方访问此 Space。"
+  ],
+  [
+    "Review Membership",
+    "审核成员资格"
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    "您已在 {1} 中加入“{0}”！"
+  ],
+  [
+    "You’ve joined {0}",
+    "您已加入“{0}”"
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    "打开 Padloc 即可查看与您共享的密码库。"
+  ],
+  [
+    "Open Padloc",
+    "打开 Padloc"
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    "根据 IP 地址估算的位置仅供参考，可能不准确。"
+  ],
+  [
+    "If this was you, no action is needed.",
+    "如果是您本人操作，则无需采取任何措施。"
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    "打开 Padloc 中的“设置”→“安全”。结束所有您不熟悉的会话，并从受信任的设备列表中移除陌生设备。"
+  ],
+  [
+    "Manage Logins",
+    "管理登录"
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    "登录失败 — {0}"
+  ],
+  [
+    "Failed login attempts",
+    "多次登录失败"
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    "有人多次尝试登录您的 Padloc 账户（{0}），但都没有成功。"
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    "如果此设备原本受信任，Padloc 已自动将其从受信任的设备列表中移除。"
+  ],
+  [
+    "Don’t recognize these attempts?",
+    "这些登录尝试不是您本人所为？"
+  ],
+  [
+    "New Login from {0}",
+    "新登录记录 — {0}"
+  ],
+  [
+    "New login to your account",
+    "您的账户有新的登录记录"
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    "有人登录了您的 Padloc 账户（{0}）。"
+  ],
+  [
+    "Don’t recognize this login?",
+    "不是您本人登录的？"
+  ],
+  [
+    "Then change your master password.",
+    "然后更改您的主密码。"
+  ],
+  [
+    "{0} in {1}",
+    "{0}（{1}）"
+  ],
+  [
+    "{0} in unknown location",
+    "{0}（位置未知）"
+  ],
+  [
+    "unknown location",
+    "位置未知"
+  ]
+]
