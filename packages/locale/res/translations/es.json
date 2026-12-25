@@ -608,19 +608,15 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "¡Por favor, introduce un código de confirmación!"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Has aceptado la invitación correctamente. Serás notificado/a una vez que se te haya concedido acceso."
+    "Please enter a confirmation code!",
+    "¡Por favor, introduce un código de confirmación!"
   ],
   [
-    "Invite Accepted",
+    "Invalid Confirmation Code",
     ""
   ],
   [
@@ -628,11 +624,11 @@
     "Código de confirmación incorrecto. ¡Por favor, intentalo de nuevo!"
   ],
   [
-    "Invalid Confirmation Code",
+    "Couldn’t Accept Invite",
     ""
   ],
   [
-    "Couldn’t Accept Invite",
+    "Invite Accepted",
     ""
   ],
   [
@@ -640,7 +636,23 @@
     ""
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Has aceptado la invitación correctamente. Serás notificado/a una vez que se te haya concedido acceso."
+  ],
+  [
     "Invite not found.",
+    ""
+  ],
+  [
+    "Dismiss",
+    ""
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    ""
+  ],
+  [
+    "{0} invited you to join",
     ""
   ],
   [
@@ -656,23 +668,11 @@
     "expira {0}"
   ],
   [
-    "{0} requested to confirm your membership with",
-    ""
-  ],
-  [
-    "{0} invited you to join",
-    ""
-  ],
-  [
     "You have already accepted this invite!",
     ""
   ],
   [
     "This invite has expired!",
-    ""
-  ],
-  [
-    "Dismiss",
     ""
   ],
   [

@@ -608,40 +608,52 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "請輸入驗證碼！"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "您已成功接受邀請。您將在在獲得權限時收到通知。"
-  ],
-  [
-    "Invite Accepted",
-    "邀請已接受"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "驗證碼錯誤，請重試！"
+    "Please enter a confirmation code!",
+    "請輸入驗證碼！"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "驗證碼錯誤，請重試！"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
+  ],
+  [
+    "Invite Accepted",
+    "邀請已接受"
   ],
   [
     "Invite",
     "邀請"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "您已成功接受邀請。您將在在獲得權限時收到通知。"
+  ],
+  [
     "Invite not found.",
     "找不到邀請。"
+  ],
+  [
+    "Dismiss",
+    "忽略"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} 要求驗證您的成員身份"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} 邀請加入"
   ],
   [
     "This invite has expired",
@@ -656,24 +668,12 @@
     "逾期 {0}"
   ],
   [
-    "{0} requested to confirm your membership with",
-    "{0} 要求驗證您的成員身份"
-  ],
-  [
-    "{0} invited you to join",
-    "{0} 邀請加入"
-  ],
-  [
     "You have already accepted this invite!",
     "您已接受此邀請！"
   ],
   [
     "This invite has expired!",
     "此邀請已逾期！"
-  ],
-  [
-    "Dismiss",
-    "忽略"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",

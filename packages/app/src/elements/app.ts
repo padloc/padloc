@@ -21,7 +21,8 @@ import "./start";
 import "./org-view";
 import "./settings";
 import "./generator-view";
-import "./invite-recipient";
+import "./invite-recipient-dialog";
+import type { InviteRecipientDialog } from "./invite-recipient-dialog";
 import "./report";
 import "./support";
 import "./menu";
@@ -54,6 +55,12 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
     @dialog("pl-create-item-dialog")
     private _createItemDialog: CreateItemDialog;
+
+    @dialog("pl-invite-recipient-dialog")
+    private _inviteDialog: InviteRecipientDialog;
+
+    // Track the invite route separately so _page keeps the underlying view visible.
+    private _invitePath?: string;
 
     private _pages = [
         "start",
@@ -105,6 +112,12 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         { next, ...params }: { [prop: string]: string | undefined },
         path: string
     ) {
+        if (this._invitePath && this._invitePath !== path) {
+            // Clear the path before dismissing so _showInvite knows navigation already happened.
+            this._invitePath = undefined;
+            this._inviteDialog.dismiss();
+        }
+
         if (page === "oauth") {
             const url = new URL(window.location.toString());
             const params = url.searchParams;
@@ -147,9 +160,40 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             return;
         }
 
-        this._page = page;
+        if (page === "invite") {
+            if (this._invitePath === path) return;
+            const [, orgId, inviteId] = path.split("/");
+            if (!orgId || !inviteId) return this.redirect("items");
+
+            // For a direct link, replace the current history entry with All Vaults,
+            // then push the invite so Back closes it and Forward reopens it.
+            if (["start", "login", "signup", "recover", "unlock"].includes(this._page)) {
+                this._page = "items";
+                this.go("items", {}, true);
+                this.go(path, {});
+            }
+            this._menuOpen = false;
+            this._invitePath = path;
+            this._showInvite(path, orgId, inviteId);
+        } else {
+            this._page = page;
+        }
         const unlocked = !["start", "login", "signup", "recover", "unlock"].includes(page);
         setTimeout(() => this._wrapper.classList.toggle("active", unlocked), unlocked ? 600 : 0);
+    }
+
+    private async _showInvite(path: string, orgId: string, inviteId: string) {
+        const result = await this._inviteDialog.show(app.getInvite(orgId, inviteId));
+        // Only a dialog that still owns the current route should navigate on close.
+        if (router.path !== path || this._invitePath !== path || app.state.locked) return;
+
+        if (result === "owner") {
+            this.redirect(`orgs/${orgId}/invites/${inviteId}`);
+        } else if (router.canGoBack) {
+            router.back();
+        } else {
+            this.go("items", {}, true);
+        }
     }
 
     static styles = [
@@ -489,7 +533,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                         ? `${$l("Spaces")}, ${$l("Invites")} (${invites.length})`
                         : $l("Spaces")}
                     ?disabled=${!orgs.length && !showPicker}
-                    aria-current=${current("orgs", "invite")}
+                    aria-current=${current("orgs")}
                     aria-haspopup=${showPicker ? "menu" : "false"}
                     @click=${() => {
                         this._menuOpen = false;
@@ -605,8 +649,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
                         <pl-items ?hidden=${this._page !== "items"}></pl-items>
 
-                        <pl-invite-recipient ?hidden=${this._page !== "invite"}></pl-invite-recipient>
-
                         <pl-generator-view ?hidden=${this._page !== "generator"}></pl-generator-view>
 
                         <pl-report ?hidden=${this._page !== "report"}></pl-report>
@@ -712,6 +754,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     }
 
     _androidBack() {
+        if (this._invitePath) return;
         if (!this.app.state.locked && router.canGoBack) {
             router.back();
         } else {

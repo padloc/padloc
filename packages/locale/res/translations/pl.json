@@ -608,40 +608,52 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Proszę wpisać kod potwierdzający"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Pomyślnie zaakceptowałeś zaproszenie. Zostaniesz powiadomiony, gdy otrzymasz dostęp."
-  ],
-  [
-    "Invite Accepted",
-    "Zaproszenie przyjęte"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Błędny kod. Proszę spróbuj ponownie!"
+    "Please enter a confirmation code!",
+    "Proszę wpisać kod potwierdzający"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Błędny kod. Proszę spróbuj ponownie!"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
+  ],
+  [
+    "Invite Accepted",
+    "Zaproszenie przyjęte"
   ],
   [
     "Invite",
     "Zaproszenie"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Pomyślnie zaakceptowałeś zaproszenie. Zostaniesz powiadomiony, gdy otrzymasz dostęp."
+  ],
+  [
     "Invite not found.",
     "Nie znaleziono zaproszenia."
+  ],
+  [
+    "Dismiss",
+    "Odrzuć"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} poproszono o potwierdzenie członkostwa"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} zaproszono do dołączenia"
   ],
   [
     "This invite has expired",
@@ -656,24 +668,12 @@
     "wygasa {0}"
   ],
   [
-    "{0} requested to confirm your membership with",
-    "{0} poproszono o potwierdzenie członkostwa"
-  ],
-  [
-    "{0} invited you to join",
-    "{0} zaproszono do dołączenia"
-  ],
-  [
     "You have already accepted this invite!",
     "Przyjąłeś już to zaproszenie!"
   ],
   [
     "This invite has expired!",
     "To zaproszenie wygasło!"
-  ],
-  [
-    "Dismiss",
-    "Odrzuć"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",

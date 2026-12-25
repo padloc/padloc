@@ -608,23 +608,11 @@
     ""
   ],
   [
-    "Please enter a confirmation code!",
-    ""
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    ""
-  ],
-  [
-    "Invite Accepted",
-    ""
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
+    "Please enter a confirmation code!",
     ""
   ],
   [
@@ -632,7 +620,15 @@
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    ""
+  ],
+  [
     "Couldn’t Accept Invite",
+    ""
+  ],
+  [
+    "Invite Accepted",
     ""
   ],
   [
@@ -640,7 +636,23 @@
     ""
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    ""
+  ],
+  [
     "Invite not found.",
+    ""
+  ],
+  [
+    "Dismiss",
+    ""
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    ""
+  ],
+  [
+    "{0} invited you to join",
     ""
   ],
   [
@@ -656,23 +668,11 @@
     ""
   ],
   [
-    "{0} requested to confirm your membership with",
-    ""
-  ],
-  [
-    "{0} invited you to join",
-    ""
-  ],
-  [
     "You have already accepted this invite!",
     ""
   ],
   [
     "This invite has expired!",
-    ""
-  ],
-  [
-    "Dismiss",
     ""
   ],
   [

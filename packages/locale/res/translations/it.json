@@ -608,40 +608,52 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Inserisci un codice di conferma!"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Hai accettato con successo l'invito. Verrai notificato una volta che ti sarà stato concesso l'accesso."
-  ],
-  [
-    "Invite Accepted",
-    "Invito Accettato"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Codice di conferma errato. Riprova!"
+    "Please enter a confirmation code!",
+    "Inserisci un codice di conferma!"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Codice di conferma errato. Riprova!"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
+  ],
+  [
+    "Invite Accepted",
+    "Invito Accettato"
   ],
   [
     "Invite",
     "Invita"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Hai accettato con successo l'invito. Verrai notificato una volta che ti sarà stato concesso l'accesso."
+  ],
+  [
     "Invite not found.",
     "Invito non trovato."
+  ],
+  [
+    "Dismiss",
+    "Ignora"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} ha richiesto di confermare la tua adesione a"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} ti ha invitato ad unirti"
   ],
   [
     "This invite has expired",
@@ -656,24 +668,12 @@
     "scade {0}"
   ],
   [
-    "{0} requested to confirm your membership with",
-    "{0} ha richiesto di confermare la tua adesione a"
-  ],
-  [
-    "{0} invited you to join",
-    "{0} ti ha invitato ad unirti"
-  ],
-  [
     "You have already accepted this invite!",
     "Hai già accettato questo invito!"
   ],
   [
     "This invite has expired!",
     "Questo invito è scaduto!"
-  ],
-  [
-    "Dismiss",
-    "Ignora"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",

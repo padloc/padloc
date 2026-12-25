@@ -608,40 +608,52 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Veuillez entrer un code de confirmation !"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Vous avez accepté l'invitation avec succès. Vous serez informé dès que l'accès vous sera accordé."
-  ],
-  [
-    "Invite Accepted",
-    "Invitation acceptée"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Code de confirmation incorrect. Veuillez réessayer !"
+    "Please enter a confirmation code!",
+    "Veuillez entrer un code de confirmation !"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Code de confirmation incorrect. Veuillez réessayer !"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
+  ],
+  [
+    "Invite Accepted",
+    "Invitation acceptée"
   ],
   [
     "Invite",
     "Invitation"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Vous avez accepté l'invitation avec succès. Vous serez informé dès que l'accès vous sera accordé."
+  ],
+  [
     "Invite not found.",
     "Invitation non trouvée."
+  ],
+  [
+    "Dismiss",
+    "Rejeter"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} demande à confirmer votre adhésion à"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} vous invite à rejoindre"
   ],
   [
     "This invite has expired",
@@ -656,24 +668,12 @@
     "expire {0}"
   ],
   [
-    "{0} requested to confirm your membership with",
-    "{0} demande à confirmer votre adhésion à"
-  ],
-  [
-    "{0} invited you to join",
-    "{0} vous invite à rejoindre"
-  ],
-  [
     "You have already accepted this invite!",
     "Vous avez déjà accepté cette invitation !"
   ],
   [
     "This invite has expired!",
     "Cette invitation est expirée !"
-  ],
-  [
-    "Dismiss",
-    "Rejeter"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",

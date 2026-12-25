@@ -608,40 +608,52 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Ве молиме внесете код за потврда!"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Успешно ја прифативте поканата. Ќе бидете известени откако ви е даден пристап."
-  ],
-  [
-    "Invite Accepted",
-    "Поканата е Прифатена"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Погрешен код за потврда. Обидете се повторно!"
+    "Please enter a confirmation code!",
+    "Ве молиме внесете код за потврда!"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Погрешен код за потврда. Обидете се повторно!"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
+  ],
+  [
+    "Invite Accepted",
+    "Поканата е Прифатена"
   ],
   [
     "Invite",
     "Покани"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Успешно ја прифативте поканата. Ќе бидете известени откако ви е даден пристап."
+  ],
+  [
     "Invite not found.",
     "Поканата не е пронајдена"
+  ],
+  [
+    "Dismiss",
+    "Отфрли"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} побара да се поврди вашето членство со"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} ве покани да се придружите"
   ],
   [
     "This invite has expired",
@@ -656,24 +668,12 @@
     "истекува {0}"
   ],
   [
-    "{0} requested to confirm your membership with",
-    "{0} побара да се поврди вашето членство со"
-  ],
-  [
-    "{0} invited you to join",
-    "{0} ве покани да се придружите"
-  ],
-  [
     "You have already accepted this invite!",
     "Веќе ја профативте поканата!"
   ],
   [
     "This invite has expired!",
     "Оваа покана е истечена!"
-  ],
-  [
-    "Dismiss",
-    "Отфрли"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",

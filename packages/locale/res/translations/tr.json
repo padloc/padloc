@@ -608,40 +608,52 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Lütfen bir onay kodu girin!"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Daveti başarıyla kabul ettiniz. Erişim izni aldığınızda haberdar olacaksınız."
-  ],
-  [
-    "Invite Accepted",
-    "Davet Kabul Edildi"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Yanlış onay kodu. Lütfen tekrar deneyin!"
+    "Please enter a confirmation code!",
+    "Lütfen bir onay kodu girin!"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Yanlış onay kodu. Lütfen tekrar deneyin!"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
+  ],
+  [
+    "Invite Accepted",
+    "Davet Kabul Edildi"
   ],
   [
     "Invite",
     "Davet"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Daveti başarıyla kabul ettiniz. Erişim izni aldığınızda haberdar olacaksınız."
+  ],
+  [
     "Invite not found.",
     "Davet bulunamadı."
+  ],
+  [
+    "Dismiss",
+    "Reddet"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} üyeliğinizi onaylamayı rica etti"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} katılmaya davet etti"
   ],
   [
     "This invite has expired",
@@ -656,24 +668,12 @@
     "{0} süresi dolar"
   ],
   [
-    "{0} requested to confirm your membership with",
-    "{0} üyeliğinizi onaylamayı rica etti"
-  ],
-  [
-    "{0} invited you to join",
-    "{0} katılmaya davet etti"
-  ],
-  [
     "You have already accepted this invite!",
     "Bu daveti zaten kabul ettiniz!"
   ],
   [
     "This invite has expired!",
     "Bu davetin süresi doldu!"
-  ],
-  [
-    "Dismiss",
-    "Reddet"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",

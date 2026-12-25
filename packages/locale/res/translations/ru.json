@@ -608,40 +608,52 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Введите код подтверждения!"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Вы успешно подтвердили приглашение. Вы будете уведомлены, как только получите доступ."
-  ],
-  [
-    "Invite Accepted",
-    "Приглашение принято"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Неверный код подтверждения. Попробуйте снова!"
+    "Please enter a confirmation code!",
+    "Введите код подтверждения!"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Неверный код подтверждения. Попробуйте снова!"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
+  ],
+  [
+    "Invite Accepted",
+    "Приглашение принято"
   ],
   [
     "Invite",
     "Пригласить"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Вы успешно подтвердили приглашение. Вы будете уведомлены, как только получите доступ."
+  ],
+  [
     "Invite not found.",
     "Приглашение не найдено"
+  ],
+  [
+    "Dismiss",
+    "Отклонить"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} запросил подтвердить ваше членство в"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} пригласил присоединиться"
   ],
   [
     "This invite has expired",
@@ -656,24 +668,12 @@
     "истекает {0}"
   ],
   [
-    "{0} requested to confirm your membership with",
-    "{0} запросил подтвердить ваше членство в"
-  ],
-  [
-    "{0} invited you to join",
-    "{0} пригласил присоединиться"
-  ],
-  [
     "You have already accepted this invite!",
     "Вы уже приняли это приглашение!"
   ],
   [
     "This invite has expired!",
     "Это приглашение истекло!"
-  ],
-  [
-    "Dismiss",
-    "Отклонить"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",

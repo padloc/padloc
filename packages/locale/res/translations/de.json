@@ -608,40 +608,52 @@
     "{0}"
   ],
   [
-    "Please enter a confirmation code!",
-    "Bitten gib den Bestätigungscode ein!"
-  ],
-  [
     "Confirmation Code Required",
     ""
   ],
   [
-    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
-    "Du hast die Einladung erfolgreich angenommen und wirst benachrichtigt, sobald deine Mitgliedschaft bestätigt ist."
-  ],
-  [
-    "Invite Accepted",
-    "Einladung Angenommen"
-  ],
-  [
-    "Wrong confirmation code. Please try again!",
-    "Falscher Bestätigungscode. Bitte versuche es noch einmal!"
+    "Please enter a confirmation code!",
+    "Bitten gib den Bestätigungscode ein!"
   ],
   [
     "Invalid Confirmation Code",
     ""
   ],
   [
+    "Wrong confirmation code. Please try again!",
+    "Falscher Bestätigungscode. Bitte versuche es noch einmal!"
+  ],
+  [
     "Couldn’t Accept Invite",
     ""
+  ],
+  [
+    "Invite Accepted",
+    "Einladung Angenommen"
   ],
   [
     "Invite",
     "Einladung"
   ],
   [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "Du hast die Einladung erfolgreich angenommen und wirst benachrichtigt, sobald deine Mitgliedschaft bestätigt ist."
+  ],
+  [
     "Invite not found.",
     "Einladung Nicht Gefunden."
+  ],
+  [
+    "Dismiss",
+    "Ablehnen"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "{0} angefragt zur Bestätigung deiner Mitgliedschaft mit"
+  ],
+  [
+    "{0} invited you to join",
+    "{0} zum Beitritt eingeladen"
   ],
   [
     "This invite has expired",
@@ -656,24 +668,12 @@
     "läuft ab {0}"
   ],
   [
-    "{0} requested to confirm your membership with",
-    "{0} angefragt zur Bestätigung deiner Mitgliedschaft mit"
-  ],
-  [
-    "{0} invited you to join",
-    "{0} zum Beitritt eingeladen"
-  ],
-  [
     "You have already accepted this invite!",
     "Du hast diese Einladung schon angenommen!"
   ],
   [
     "This invite has expired!",
     "Diese Einladung ist abgelaufen!"
-  ],
-  [
-    "Dismiss",
-    "Ablehnen"
   ],
   [
     "Please enter the confirmation code provided to you by the Space owner!",
