@@ -1,9 +1,12 @@
-Hi there!
+Verify your email
 
-Your email verification code is:
+Enter this code in Padloc to verify your email address.
 
 {{ code }}
 
-Have a great day!
+Request ID {{ requestId }}
 
-This email was sent to you by Padloc (https://padloc.app). If you have any questions, please don't hesitate to contact us at support@padloc.app!
+If you didn’t request this code, you can ignore this email. Never share your code with anyone.
+
+Padloc · https://padloc.app
+support@padloc.app

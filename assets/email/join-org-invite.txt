@@ -1,9 +1,11 @@
-Hi there!
+You’re invited to a Space
 
-You have been invited by {{ invitedBy }} to join their Padloc Space {{ orgName }}!
+{{ invitedBy }} invited you to join {{ orgName }} on Padloc.
 
-Join {{ orgName }}: {{ acceptInviteUrl }}
+You’ll need the confirmation code sent separately by the Space owner.
 
-Have a great day!
+View Invite
+{{ acceptInviteUrl }}
 
-This email was sent to you by Padloc (https://padloc.app). If you have any questions, please don't hesitate to contact us at support@padloc.app!
+Padloc · https://padloc.app
+support@padloc.app

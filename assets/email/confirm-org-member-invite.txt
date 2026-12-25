@@ -1,9 +1,11 @@
-Hi there!
+Confirm your membership
 
-You have been asked by {{ invitedBy }} to confirm your membership in the Padloc Space {{ orgName }}.
+{{ invitedBy }} asked you to confirm your membership in the Padloc Space {{ orgName }}.
 
-Confirm Membership: {{ acceptInviteUrl }}
+You’ll need the confirmation code sent separately by the Space owner.
 
-Have a great day!
+Confirm Membership
+{{ acceptInviteUrl }}
 
-This email was sent to you by Padloc (https://padloc.app). If you have any questions, please don't hesitate to contact us at support@padloc.app!
+Padloc · https://padloc.app
+support@padloc.app

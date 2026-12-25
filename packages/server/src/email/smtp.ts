@@ -40,6 +40,7 @@ export class SMTPSender implements Messenger {
     private _transporter: Transporter;
     private _healthTransporter: Transporter;
 
+    private _headers: { filename: string; content: Buffer; cid: string }[] = [];
     private _templates = new Map<string, string>();
 
     constructor(private config: SMTPConfig) {
@@ -77,35 +78,65 @@ export class SMTPSender implements Messenger {
         const files = readdirSync(templateDir);
 
         for (const fileName of files) {
-            this._templates.set(fileName, readFileSync(resolve(templateDir, fileName), "utf-8"));
+            const path = resolve(templateDir, fileName);
+            if (fileName === "header.jpg" || fileName === "header-dark.jpg") {
+                this._headers.push({
+                    filename: fileName,
+                    content: readFileSync(path),
+                    cid: fileName.replace(".jpg", "@padloc.app"),
+                });
+            } else if (fileName.endsWith(".html") || fileName.endsWith(".txt")) {
+                this._templates.set(fileName, readFileSync(path, "utf-8"));
+            }
         }
     }
 
     private _getMessageContent<T extends MessageData>(message: Message<T>) {
-        let html = this._templates.get(`${message.template}.html`);
-        let text = this._templates.get(`${message.template}.txt`);
+        const html = this._templates.get(`${message.template}.html`);
+        const text = this._templates.get(`${message.template}.txt`);
 
         if (!html || !text) {
             throw new Err(ErrorCode.SERVER_ERROR, `Template not found: ${message.template}`);
         }
 
-        for (const [name, value] of Object.entries({ title: message.title, ...message.data })) {
-            html = html.replace(new RegExp(`{{ ?${name} ?}}`, "gi"), dompurify.sanitize(value));
-            text = text.replace(new RegExp(`{{ ?${name} ?}}`, "gi"), value);
-        }
+        // Custom template directories can still supply standalone documents.
+        const layout = this._templates.get("layout.html");
+        const document = layout ? layout.replace("{{ content }}", () => html) : html;
+        const values = new Map(
+            Object.entries({ title: message.title, ...message.data }).map(
+                ([name, value]) => [name.toLowerCase(), value] as const
+            )
+        );
+        const render = (source: string, isHtml: boolean) =>
+            source.replace(/{{\s*(\w+)\s*}}/g, (token, key: string) => {
+                const name = key.toLowerCase();
+                const value = values.get(name);
+                if (value === undefined) return token;
+                if (!isHtml) return value;
+                if (name === "geoipattributionhtml") return dompurify.sanitize(value);
+                return value
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            });
 
-        return { html, text };
+        return {
+            html: render(document, true),
+            text: render(text, false),
+            attachments: this._headers.filter(({ cid }) => document.includes(`cid:${cid}`)),
+        };
     }
 
     async send<T extends MessageData>(email: string, message: Message<T>) {
-        const { html, text } = this._getMessageContent(message);
+        const content = this._getMessageContent(message);
 
         let opts = {
             from: this.config.from || this.config.user,
             to: email,
             subject: message.title,
-            text,
-            html,
+            ...content,
         };
 
         await this._transporter.sendMail(opts);

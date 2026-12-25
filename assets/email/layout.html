@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="supported-color-schemes" content="light dark" />
+        <title>{{ title }}</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+                supported-color-schemes: light dark;
+            }
+            /* Cover the broken-image icon where the client supports generated content on failed images. */
+            .header-light::before,
+            .header-dark::before {
+                content: attr(alt);
+                position: absolute;
+                inset: 0;
+                background-color: inherit;
+                border-radius: inherit;
+                text-indent: 40px;
+            }
+            @media (prefers-color-scheme: dark) {
+                body,
+                .canvas,
+                pre {
+                    background-color: #151820 !important;
+                }
+                .card {
+                    background-color: #232730 !important;
+                }
+                .header-light {
+                    display: none !important;
+                }
+                .header-dark {
+                    display: block !important;
+                    max-height: none !important;
+                }
+                .inner {
+                    color: #dce1ea !important;
+                }
+                h1 {
+                    color: #f3f1ec !important;
+                }
+                .secondary {
+                    color: #b7bdc8 !important;
+                }
+                .secondary a {
+                    color: #81dcd3 !important;
+                }
+                .action {
+                    background-color: #81dcd3 !important;
+                }
+                .action a {
+                    color: #112624 !important;
+                }
+                .code {
+                    background-color: #2f3f45 !important;
+                    color: #98e7df !important;
+                }
+            }
+            @media only screen and (max-width: 520px) {
+                .header-light,
+                .header-dark {
+                    text-indent: 6px !important;
+                    font-size: 28px !important;
+                    line-height: 68px !important;
+                }
+                .header-light::before,
+                .header-dark::before {
+                    text-indent: 22px;
+                }
+                .outer {
+                    padding: 12px 8px !important;
+                }
+                .inner {
+                    padding: 16px 22px 28px !important;
+                }
+                h1 {
+                    font-size: 24px !important;
+                    line-height: 30px !important;
+                }
+            }
+        </style>
+    </head>
+    <body style="margin: 0; padding: 0; background-color: #f3f6f6">
+        <table class="canvas" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f3f6f6">
+            <tr>
+                <td class="outer" align="center" style="padding: 40px 12px">
+                    <!--[if mso]><table role="presentation" width="560"><tr><td><![endif]-->
+                    <table
+                        role="presentation"
+                        width="100%"
+                        cellpadding="0"
+                        cellspacing="0"
+                        class="card"
+                        bgcolor="#ffffff"
+                        style="max-width: 560px; table-layout: fixed; border-radius: 20px"
+                    >
+                        <tr>
+                            <td>
+                                <img
+                                    class="header-light"
+                                    width="560"
+                                    src="cid:header@padloc.app"
+                                    alt="Padloc"
+                                    style="
+                                        display: block;
+                                        width: 100%;
+                                        height: auto;
+                                        border-radius: 20px 20px 0 0;
+                                        position: relative;
+                                        background-color: #ffffff;
+                                        text-indent: 24px;
+                                        font: bold 32px/96px 'Helvetica Neue', Arial, sans-serif;
+                                        color: #292d34;
+                                    "
+                                />
+                                <!--[if !mso]><!-->
+                                <img
+                                    class="header-dark"
+                                    width="560"
+                                    src="cid:header-dark@padloc.app"
+                                    alt="Padloc"
+                                    style="
+                                        display: none;
+                                        max-height: 0;
+                                        mso-hide: all;
+                                        width: 100%;
+                                        height: auto;
+                                        border-radius: 20px 20px 0 0;
+                                        position: relative;
+                                        background-color: #232730;
+                                        text-indent: 24px;
+                                        font: bold 32px/96px 'Helvetica Neue', Arial, sans-serif;
+                                        color: #f3f1ec;
+                                    "
+                                />
+                                <!--<![endif]-->
+                            </td>
+                        </tr>
+                        <tr>
+                            <td
+                                class="inner"
+                                align="left"
+                                style="
+                                    padding: 12px 40px 40px;
+                                    font: 16px/25px 'Helvetica Neue', Arial, sans-serif;
+                                    color: #414853;
+                                    word-wrap: break-word;
+                                    overflow-wrap: anywhere;
+                                "
+                            >
+                                {{ content }}
+                            </td>
+                        </tr>
+                    </table>
+                    <!--[if mso]></td></tr></table><![endif]-->
+                    <p class="secondary" style="margin: 22px 0 0; font: 13px/21px Arial, sans-serif; color: #60656d">
+                        <a href="https://padloc.app" style="color: #60656d">padloc.app</a> &nbsp; &middot; &nbsp;
+                        <a href="mailto:support@padloc.app" style="color: #60656d">support@padloc.app</a>
+                    </p>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>
