@@ -41,21 +41,21 @@ suite("Recipient email language", () => {
         await auth.init();
         auth.account = account.id;
         auth.accountStatus = AccountStatus.Active;
-        auth.emailLanguage = "en";
+        auth.locale = "en-GB";
         await storage.save(account);
         await storage.save(auth);
     });
     afterEach(() => setPlatform(previous));
 
-    test("verification follows the requesting device without changing the owner’s language", async () => {
+    test("verification follows the requesting device without changing the owner’s locale", async () => {
         const api = server.makeController({ id: "verify", device: new DeviceInfo({ locale: "de-DE" }) });
         const response = await api.startAuthRequest(new StartAuthRequestParams({ email }));
         assert.equal(messenger.lastMessage(email)?.language, "de");
         assert.equal(response.data.subject, messenger.lastMessage(email)?.title);
-        assert.equal((await storage.get(Auth, auth.id)).emailLanguage, "en");
+        assert.equal((await storage.get(Auth, auth.id)).locale, "en-GB");
     });
 
-    test("remembers a signed-in device's language across requests", async () => {
+    test("preserves the full locale of a signed-in device across requests", async () => {
         const device = new DeviceInfo({ locale: "de-CH" });
         const session = Object.assign(new Session(), {
             id: "session",
@@ -69,11 +69,11 @@ suite("Recipient email language", () => {
         const req = Object.assign(new Request(), { device, method: "getAccount", params: [] });
         await session.authenticate(req);
         await api.authenticate(req, api.context);
-        assert.equal((await storage.get(Auth, auth.id)).emailLanguage, "de");
+        assert.equal((await storage.get(Auth, auth.id)).locale, "de-CH");
     });
 
     test("login alerts use the owner's language even when the requesting device differs", async () => {
-        auth.emailLanguage = "de";
+        auth.locale = "de-CH";
         const api = server.makeController({
             id: "login",
             device: new DeviceInfo({ locale: "en", description: "Safari" }),
@@ -103,7 +103,7 @@ suite("Recipient email language", () => {
         const recipient = new Auth("member@example.test");
         await recipient.init();
         recipient.accountStatus = AccountStatus.Active;
-        recipient.emailLanguage = "en";
+        recipient.locale = "fr-CA";
         await storage.save(recipient);
         for (const address of [recipient.email, "new@example.test"]) {
             org.invites.push(
@@ -115,7 +115,7 @@ suite("Recipient email language", () => {
             );
         }
         await api.updateOrg(org);
-        assert.equal(messenger.lastMessage(recipient.email)?.language, "en");
+        assert.equal(messenger.lastMessage(recipient.email)?.language, "fr");
         assert.equal(messenger.lastMessage("new@example.test")?.language, "de");
     });
 });

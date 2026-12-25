@@ -48,7 +48,6 @@ import { Vault, VaultID } from "./vault";
 import { Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
 import { Invite } from "./invite";
 import {
-    emailLanguage,
     emailTranslator,
     ConfirmMembershipInviteMessage,
     PlainMessage,
@@ -227,7 +226,7 @@ export class Controller extends API {
         session.lastUsed = new Date();
         session.device = ctx.device;
         if (!session.asAdmin && ctx.device?.locale) {
-            auth.emailLanguage = emailLanguage(ctx.device.locale);
+            auth.locale = ctx.device.locale;
         }
         session.lastLocation = req.location;
         session.updated = new Date();
@@ -615,11 +614,11 @@ export class Controller extends API {
         auth: Auth,
         Notification: typeof NewLoginMessage | typeof FailedLoginAttemptMessage
     ) {
-        const { email, emailLanguage } = auth;
-        const location = this._buildLocationAndDeviceString(this.context.location, this.context.device, emailLanguage);
+        const { email, locale } = auth;
+        const location = this._buildLocationAndDeviceString(this.context.location, this.context.device, locale);
         const message = new Notification(
             { location, clientUrl: this.config.clientUrl, geoipAttribution: this.server.geoip?.attribution },
-            emailLanguage
+            locale
         );
         await this.messenger.send(email, message);
     }
@@ -708,9 +707,9 @@ export class Controller extends API {
                 this._sendLoginNotification(auth, NewLoginMessage).catch(() => {});
             }
         }
-        // Notify the owner in their previous language before adopting the new device's language.
+        // Use the owner's saved locale for the alert before adopting the new device's locale.
         if (!session.asAdmin && this.context.device?.locale) {
-            auth.emailLanguage = emailLanguage(this.context.device.locale);
+            auth.locale = this.context.device.locale;
         }
         await this.storage.save(auth);
 
@@ -774,7 +773,7 @@ export class Controller extends API {
         auth.verifier = verifier;
         auth.keyParams = keyParams;
         auth.accountStatus = AccountStatus.Active;
-        auth.emailLanguage = emailLanguage(this.context.device?.locale);
+        auth.locale = this.context.device?.locale;
 
         // Add device to trusted devices
         if (this.context.device && !auth.trustedDevices.some(({ id }) => id === this.context.device!.id)) {
@@ -1347,7 +1346,7 @@ export class Controller extends API {
                                         this.config.clientUrl
                                     )}${path}?${params.toString()}`,
                                 },
-                                auth.emailLanguage || this.context.device?.locale
+                                auth.locale || this.context.device?.locale
                             )
                         );
                     } catch (e) {}
@@ -1417,7 +1416,7 @@ export class Controller extends API {
                                 orgName: org.name,
                                 openAppUrl: `${removeTrailingSlash(this.config.clientUrl)}/org/${org.id}`,
                             },
-                            await this._recipientLanguage(member.email)
+                            await this._recipientLocale(member.email)
                         )
                     );
                 } catch (e) {}
@@ -1759,7 +1758,7 @@ export class Controller extends API {
                                 invite.id
                             }`,
                         },
-                        await this._recipientLanguage(invite.invitedBy.email)
+                        await this._recipientLocale(invite.invitedBy.email)
                     )
                 );
             } catch (e) {}
@@ -2160,11 +2159,11 @@ export class Controller extends API {
         return authenticator;
     }
 
-    // Reading another recipient's language must not run auth maintenance or prevent delivery.
-    private async _recipientLanguage(email: string) {
+    // Reading another recipient's locale must not run auth maintenance or prevent delivery.
+    private async _recipientLocale(email: string) {
         try {
             const auth = await this.storage.get(Auth, await getIdFromEmail(email));
-            return auth.emailLanguage;
+            return auth.locale;
         } catch {
             return undefined;
         }

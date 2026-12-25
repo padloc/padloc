@@ -21,7 +21,7 @@ export class EmailAuthServer implements AuthServer {
                     email,
                     new EmailAuthMessage(
                         { code: authenticator.state.activationCode, requestId },
-                        authenticator.device?.locale || auth.emailLanguage
+                        authenticator.device?.locale || auth.locale
                     )
                 );
                 return { email, requestId, sentAt };
