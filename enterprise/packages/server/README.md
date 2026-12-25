@@ -51,6 +51,22 @@ services and rejects enterprise-only settings with an explanatory error. Switch
 existing deployments using those settings to the enterprise entry point. OAuth
 authentication does not replace vault decryption or unlock behavior.
 
+## Directory provisioning
+
+When upgrading to 4.4.1 with `PL_PROVISIONING_BACKEND=directory`, set
+`PL_PROVISIONING_DIRECTORY_TRUSTED_ORG_IDS` before restarting the server. Use a
+comma-separated list of organization IDs. Each ID is the last path segment of
+the organization's SCIM tenant URL.
+
+Only list organizations whose SCIM administrators may manage **all accounts on
+this server**, including suspending users and removing provisioning records for
+accounts and their organizations. Other organizations can still synchronize
+their own members and groups.
+
+If the list is empty or unset, SCIM events leave existing account provisioning
+unchanged. New accounts remain unprovisioned and subsequent directory
+suspensions and deletions no longer revoke server access.
+
 ## Logging
 
 Create an HTTP log source in Better Stack, then configure the loggers:
