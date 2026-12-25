@@ -492,6 +492,10 @@
     ""
   ],
   [
+    "Restored from {0}",
+    "Przywrócono z wersji z {0}"
+  ],
+  [
     "by {0}",
     "przez {0}"
   ],
@@ -512,20 +516,24 @@
     "<Bez nazwy>"
   ],
   [
-    "Restore",
-    "Przywróć"
-  ],
-  [
     "Tags",
     "Znaczniki"
   ],
   [
-    "None",
-    "Brak"
+    "Restore",
+    "Przywróć"
+  ],
+  [
+    "no tags",
+    "brak znaczników"
   ],
   [
     "Fields",
     "Pola"
+  ],
+  [
+    "no value",
+    "brak wartości"
   ],
   [
     "restore",
@@ -566,6 +574,10 @@
   [
     "Tags Column",
     "Kolumna znaczników"
+  ],
+  [
+    "None",
+    "Brak"
   ],
   [
     "Column {0}",
@@ -750,6 +762,10 @@
   [
     "No item selected.",
     "Nie wybrano żadnego elementu."
+  ],
+  [
+    "Restored",
+    "Przywrócone"
   ],
   [
     "Created",

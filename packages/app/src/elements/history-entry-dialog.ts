@@ -1,6 +1,6 @@
 import { translate as $l } from "@padloc/locale/src/translate";
 import { AccountID } from "@padloc/core/src/account";
-import { FIELD_DEFS, VaultItem } from "@padloc/core/src/item";
+import { Field, FIELD_DEFS, VaultItem } from "@padloc/core/src/item";
 import { confirm } from "../lib/dialog";
 import { Dialog } from "./dialog";
 import { html, css } from "lit";
@@ -9,6 +9,10 @@ import { formatDateFromNow, formatDateTime } from "../lib/util";
 import { Vault } from "@padloc/core/src/vault";
 import { app } from "../globals";
 import { until } from "lit/directives/until.js";
+
+export function historyRestoreLabel(restoredFrom: Date) {
+    return $l("Restored from {0}", formatDateTime(restoredFrom));
+}
 
 export function historyByline(vault: Vault, updatedBy: AccountID) {
     const member = vault.org && app.getOrg(vault.org.id)?.getMember({ accountId: updatedBy });
@@ -41,12 +45,42 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
                 --pl-dialog-max-width: 30em;
             }
 
+            .metadata {
+                display: grid;
+                grid-template-columns: max-content minmax(0, 1fr);
+            }
+
+            .metadata > * {
+                align-content: center;
+                padding-block: var(--spacing);
+                border-bottom: 1px solid var(--border-color);
+                overflow-wrap: anywhere;
+            }
+
+            .section-header {
+                padding-inline: calc(2 * var(--spacing));
+            }
+
+            .tags {
+                gap: var(--spacing);
+            }
+
+            .tags .tag {
+                box-sizing: border-box;
+                max-width: 100%;
+                white-space: normal;
+            }
+
             .fields .list-item {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr);
+                column-gap: 0.25em;
                 padding: 0.8em 1.3em;
+                overflow-wrap: anywhere;
             }
 
             .field-value {
-                margin-left: 1em;
+                grid-column: 2;
             }
         `,
     ];
@@ -56,12 +90,12 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
             return html``;
         }
 
-        const { updated, updatedBy, name } = this._historyEntry;
+        const { updated, updatedBy, name, restoredFrom } = this._historyEntry;
 
         return html`
             <div class="padded vertical layout fit-vertically">
                 <div class="margined horizontal start-aligning layout">
-                    <pl-icon icon="history" style="font-size: 2em;"></pl-icon>
+                    <pl-icon icon=${restoredFrom ? "restore" : "history"} style="font-size: 2em;"></pl-icon>
                     <div class="stretch left-margined">
                         <div class="small highlighted">${this._vault.label} / ${this._item.name}</div>
 
@@ -71,24 +105,35 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
                             <span class="semibold"> ${until(formatDateFromNow(updated))} </span>
                             ${historyByline(this._vault, updatedBy)}
                         </div>
+                        ${restoredFrom
+                            ? html`<div class="small subtle">${historyRestoreLabel(restoredFrom)}</div>`
+                            : null}
                     </div>
                 </div>
 
                 <pl-scroller class="stretch">
-                    <div class="top-padded spacing vertical layout">
-                        <div class="horizontal layout border-bottom center-aligning">
-                            <h2 class="subtle horizontally-double-margined bottom-margined animated section-header">
-                                <pl-icon icon="text" class="inline small light"></pl-icon>
-                                ${$l("Name")}
+                    <div class="spacing vertical layout">
+                        <div class="metadata">
+                            <h2 class="section-header">
+                                <span class="subtle">
+                                    <pl-icon icon="text" class="inline small light"></pl-icon>
+                                    ${$l("Name")}
+                                </span>
                             </h2>
-                            <div class="bottom-margined">
+                            <div>
                                 ${name !== this._item.name
                                     ? html`<s class="strikethrough">${this._item.name || $l("<Unnamed>")}</s> ${name}`
                                     : name || $l("<Unnamed>")}
                             </div>
+                            <h2 class="section-header">
+                                <span class="subtle">
+                                    <pl-icon icon="tags" class="inline small light"></pl-icon>
+                                    ${$l("Tags")}
+                                </span>
+                            </h2>
+                            <div>${this._renderTags()}</div>
                         </div>
-
-                        ${this._renderTags()} ${this._renderFields()}
+                        ${this._renderFields()}
                     </div>
                 </pl-scroller>
 
@@ -114,99 +159,65 @@ export class HistoryEntryDialog extends Dialog<{ item: VaultItem; vault: Vault; 
         const unchanged = this._historyEntry.tags.filter((tag) => this._item.tags.includes(tag));
 
         return html`
-            <div class="horizontal layout border-bottom start-aligning">
-                <h2 class="subtle horizontally-double-margined bottom-margined animated section-header">
-                    <pl-icon icon="tags" class="inline small light"></pl-icon>
-                    ${$l("Tags")}
-                </h2>
-                <div class="bottom-margined tiny wrapping spacing horizontal layout stretch">
-                    ${!added.length && !removed.length && !unchanged.length
-                        ? `<${$l("None")}>`
-                        : html`
-                              ${unchanged.map(
-                                  (tag) =>
-                                      html` <div class="tag"><pl-icon icon="tag" class="inline"></pl-icon> ${tag}</div>`
-                              )}
-                              ${added.map(
-                                  (tag) =>
-                                      html`
-                                          <div class="tag">
-                                              <s><pl-icon icon="tag" class="inline"></pl-icon> ${tag}</s>
-                                          </div>
-                                      `
-                              )}
-                              ${removed.map(
-                                  (tag) =>
-                                      html` <div class="tag highlighted">
-                                          <pl-icon icon="tag" class="inline"></pl-icon> ${tag}
-                                      </div>`
-                              )}
-                          `}
-                </div>
+            <div class="tags tiny wrapping horizontal center-aligning layout">
+                ${!this._item.tags.length && removed.length ? html`<s class="subtle">[${$l("no tags")}]</s>` : null}
+                ${unchanged.map(
+                    (tag) => html`<div class="tag"><pl-icon icon="tag" class="inline"></pl-icon> ${tag}</div>`
+                )}
+                ${added.map(
+                    (tag) => html`
+                        <div class="tag">
+                            <s><pl-icon icon="tag" class="inline"></pl-icon> ${tag}</s>
+                        </div>
+                    `
+                )}
+                ${removed.map(
+                    (tag) => html`<div class="tag highlighted">
+                        <pl-icon icon="tag" class="inline"></pl-icon> ${tag}
+                    </div>`
+                )}
+                ${!this._historyEntry.tags.length ? html`<span class="subtle">[${$l("no tags")}]</span>` : null}
             </div>
         `;
     }
 
     private _renderFields() {
+        const current = this._item.fields;
+        const previous = this._historyEntry.fields;
         return html`
             <div class="fields">
-                <h2 class="subtle horizontally-double-margined bottom-margined animated section-header">
+                <h2 class="subtle bottom-margined animated section-header">
                     <pl-icon icon="field" class="inline small light"></pl-icon>
                     ${$l("Fields")}
                 </h2>
                 <pl-list class="border-top block">
-                    ${this._item.fields.map((field, index) => {
-                        const historyField = this._historyEntry.fields[index];
-                        const fieldDef = FIELD_DEFS[field.type] || FIELD_DEFS.text;
-                        const historyFieldDef = (historyField && FIELD_DEFS[historyField.type]) || FIELD_DEFS.text;
-                        return html`
-                            <div class="list-item">
-                                <div class="highlighted small bottom-margined">
-                                    ${!historyField || field.name !== historyField.name
-                                        ? html`
-                                              <s class="right-padded">
-                                                  <pl-icon icon=${fieldDef.icon} class="inline"></pl-icon>
-                                                  ${field.name}
-                                              </s>
-                                          `
-                                        : ""}
-                                    ${historyField
-                                        ? html`
-                                              <span>
-                                                  <pl-icon icon=${historyFieldDef.icon} class="inline"></pl-icon>
-                                                  ${historyField.name}
-                                              </span>
-                                          `
-                                        : ""}
-                                </div>
-                                <div class="field-value">
-                                    ${!historyField || field.value !== historyField.value
-                                        ? html` <s class="right-padded"> ${field.value} </s> `
-                                        : ""}
-                                    ${historyField ? html` <span> ${historyField.value} </span> ` : ""}
-                                </div>
-                            </div>
-                        `;
-                    })}
-                    ${this._historyEntry.fields.slice(this._item.fields.length).map((historyField) => {
-                        const historyFieldDef = FIELD_DEFS[historyField.type];
-                        return html`
-                            <div class="bold list-item">
-                                <div class="highlighted small bottom-margined">
-                                    <span>
-                                        <pl-icon icon=${historyFieldDef.icon} class="inline"></pl-icon>
-                                        ${historyField.name} (${$l("restore")})
-                                    </span>
-                                </div>
-                                <div class="field-value">
-                                    ${historyField.value
-                                        ? html`<span>${historyField.value}</span> `
-                                        : html`<span class="subtle">[${$l("empty")}]</span>`}
-                                </div>
-                            </div>
-                        `;
-                    })}
+                    ${current.map((field, index) => this._renderField(field, previous[index]))}
+                    ${previous.slice(current.length).map((field) => this._renderField(undefined, field))}
                 </pl-list>
+            </div>
+        `;
+    }
+
+    private _renderField(current?: Field, previous?: Field) {
+        const value = (field: Field) => field.value || html`<span class="subtle">[${$l("no value")}]</span>`;
+        const icon = (field: Field) => (FIELD_DEFS[field.type] || FIELD_DEFS.text).icon;
+        const renamed = current && previous && current.name !== previous.name;
+        return html`
+            <div class="list-item ${current ? "" : "bold"}">
+                <div class="highlighted small">
+                    <pl-icon icon=${icon(current || previous!)} class="inline"></pl-icon>
+                </div>
+                <div class="highlighted small bottom-margined">
+                    ${current && (!previous || renamed) ? html`<s class="right-padded">${current.name}</s>` : null}
+                    ${renamed ? html`<pl-icon icon=${icon(previous)} class="inline"></pl-icon>` : null}
+                    ${previous?.name} ${!current ? `(${$l("restore")})` : null}
+                </div>
+                <div class="field-value">
+                    ${current && (!previous || current.value !== previous.value)
+                        ? html`<s class="right-padded">${value(current)}</s>`
+                        : null}
+                    ${previous ? value(previous) : null}
+                </div>
             </div>
         `;
     }

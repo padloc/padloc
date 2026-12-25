@@ -492,6 +492,10 @@
     ""
   ],
   [
+    "Restored from {0}",
+    "Wiederhergestellt aus der Version vom {0}"
+  ],
+  [
     "by {0}",
     "von {0}"
   ],
@@ -512,20 +516,24 @@
     "<Unbenannt>"
   ],
   [
-    "Restore",
-    "Wiederherstellen"
-  ],
-  [
     "Tags",
     "Tags"
   ],
   [
-    "None",
-    "Nicht"
+    "Restore",
+    "Wiederherstellen"
+  ],
+  [
+    "no tags",
+    "keine Tags"
   ],
   [
     "Fields",
     "Felder"
+  ],
+  [
+    "no value",
+    "kein Wert"
   ],
   [
     "restore",
@@ -566,6 +574,10 @@
   [
     "Tags Column",
     "Markierungsspalte"
+  ],
+  [
+    "None",
+    "Nicht"
   ],
   [
     "Column {0}",
@@ -750,6 +762,10 @@
   [
     "No item selected.",
     "Kein Objekt ausgewählt."
+  ],
+  [
+    "Restored",
+    "Wiederhergestellt"
   ],
   [
     "Created",

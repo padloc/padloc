@@ -492,6 +492,10 @@
     ""
   ],
   [
+    "Restored from {0}",
+    "{0} tarihli sürümden geri yüklendi"
+  ],
+  [
     "by {0}",
     "{0} tarafından"
   ],
@@ -512,20 +516,24 @@
     ""
   ],
   [
-    "Restore",
-    ""
-  ],
-  [
     "Tags",
     "Etiketler"
   ],
   [
-    "None",
-    "Hiçbiri"
+    "Restore",
+    ""
+  ],
+  [
+    "no tags",
+    "etiket yok"
   ],
   [
     "Fields",
     "Alanlar"
+  ],
+  [
+    "no value",
+    "değer yok"
   ],
   [
     "restore",
@@ -566,6 +574,10 @@
   [
     "Tags Column",
     "Etiket Sütunu"
+  ],
+  [
+    "None",
+    "Hiçbiri"
   ],
   [
     "Column {0}",
@@ -750,6 +762,10 @@
   [
     "No item selected.",
     "Kayıt seçilmedi."
+  ],
+  [
+    "Restored",
+    "Geri yüklendi"
   ],
   [
     "Created",

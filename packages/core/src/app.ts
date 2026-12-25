@@ -1815,6 +1815,7 @@ export class App {
         upd: {
             /** The new-item editor is filling in the initial template. */
             initialSave?: boolean;
+            restoredFrom?: Date;
             name?: string;
             fields?: Field[];
             tags?: Tag[];
@@ -1829,7 +1830,7 @@ export class App {
         sync = true
     ) {
         const { vault } = this.getItem(item.id)!;
-        const { initialSave, removePasskeys, passkeyOrder, ...changes } = upd;
+        const { initialSave, restoredFrom, removePasskeys, passkeyOrder, ...changes } = upd;
         const newItem = new VaultItem({
             ...item,
             ...changes,
@@ -1842,11 +1843,13 @@ export class App {
 
         if (
             (!initialSave || item.history.length > 0) &&
-            (item.name !== newItem.name ||
+            (restoredFrom ||
+                item.name !== newItem.name ||
                 JSON.stringify(item.tags) !== JSON.stringify(newItem.tags) ||
                 JSON.stringify(item.fields) !== JSON.stringify(newItem.fields))
         ) {
             newItem.history = [new ItemHistoryEntry(item), ...item.history].slice(0, ITEM_HISTORY_ENTRIES_LIMIT);
+            newItem.restoredFrom = restoredFrom;
         }
 
         vault.items.update(newItem);

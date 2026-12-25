@@ -230,6 +230,7 @@ export const icons: Record<string, TemplateResult> = {
     refresh: svg`<path d="M20 9a8.3 8.3 0 0 0-14-4L3 8m0-5v5h5M4 15a8.3 8.3 0 0 0 14 4l3-3m0 5v-5h-5" />`,
     remove: svg`<circle cx="12" cy="12" r="9" />
     <path d="M7 12h10" />`,
+    restore: svg`<path d="M9 4 3 10l6 6M3 10h11a6.5 6.5 0 0 1 6.5 6.5V20" />`,
     reused: svg`<path
         d="m8 6 2.7-4a1.5 1.5 0 0 1 2.6 0L16 7m-4-1 4 1 1-4M19 11l2 4a1.5 1.5 0 0 1-1.3 2.2H14m3-3-3 3 3 3M9 17H4.3A1.5 1.5 0 0 1 3 14.8L6 10m1 4-1-4-4 1"
     />`,

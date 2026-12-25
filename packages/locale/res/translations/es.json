@@ -492,6 +492,10 @@
     ""
   ],
   [
+    "Restored from {0}",
+    "Restaurado a partir de la versión del {0}"
+  ],
+  [
     "by {0}",
     "por {0}"
   ],
@@ -512,20 +516,24 @@
     ""
   ],
   [
-    "Restore",
-    ""
-  ],
-  [
     "Tags",
     "Etiquetas"
   ],
   [
-    "None",
+    "Restore",
     ""
+  ],
+  [
+    "no tags",
+    "sin etiquetas"
   ],
   [
     "Fields",
     ""
+  ],
+  [
+    "no value",
+    "sin valor"
   ],
   [
     "restore",
@@ -565,6 +573,10 @@
   ],
   [
     "Tags Column",
+    ""
+  ],
+  [
+    "None",
     ""
   ],
   [
@@ -750,6 +762,10 @@
   [
     "No item selected.",
     ""
+  ],
+  [
+    "Restored",
+    "Restaurado"
   ],
   [
     "Created",

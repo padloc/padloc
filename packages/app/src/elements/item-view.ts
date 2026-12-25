@@ -44,7 +44,7 @@ import { nothing, css, html, LitElement } from "lit";
 import { checkFeatureDisabled } from "../lib/provisioning";
 import { auditVaults } from "../lib/audit";
 import { Popover } from "./popover";
-import { historyByline, HistoryEntryDialog } from "./history-entry-dialog";
+import { historyByline, HistoryEntryDialog, historyRestoreLabel } from "./history-entry-dialog";
 
 @customElement("pl-item-view")
 export class ItemView extends Routing(StateMixin(LitElement)) {
@@ -391,15 +391,18 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             return;
         }
 
+        // Keep the version shown in the dialog even if a sync shifts the history indices.
+        const item = this._item!;
+        const historyEntry = item.history[historyIndex];
         const shouldRestore = await this._historyEntryDialog.show({
-            item: this._item!,
+            item,
             vault: this._vault!,
             historyIndex,
         });
-        const historyEntry = this._item!.history[historyIndex];
 
-        if (shouldRestore) {
-            app.updateItem(this._item!, {
+        if (shouldRestore && this._item?.id === item.id) {
+            app.updateItem(this._item, {
+                restoredFrom: historyEntry.updated,
                 name: historyEntry.name,
                 fields: historyEntry.fields,
                 tags: historyEntry.tags,
@@ -429,12 +432,19 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         const history = this._item!.history || [];
         // A full history may have dropped the original version.
         const original = history.length < ITEM_HISTORY_ENTRIES_LIMIT ? history[history.length - 1] ?? this._item : null;
-        const renderVersion = (version: Pick<VaultItem, "updated" | "updatedBy">, label?: string) => html`
+        const renderVersion = (
+            version: Pick<VaultItem, "updated" | "updatedBy" | "restoredFrom">,
+            label?: string
+        ) => html`
             <div class="history-line">
                 <pl-icon
-                    icon=${version === original ? "add" : "edit"}
+                    icon=${version.restoredFrom ? "restore" : version === original ? "add" : "edit"}
                     role="img"
-                    aria-label=${version === original ? $l("Created") : $l("Edited")}
+                    aria-label=${version.restoredFrom
+                        ? $l("Restored")
+                        : version === original
+                        ? $l("Created")
+                        : $l("Edited")}
                 ></pl-icon>
             </div>
             <div class="stretch history-time">
@@ -442,6 +452,9 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 <span class="subtle">(${until(formatDateFromNow(version.updated))})</span>
                 ${vault.org
                     ? html`<div class="subtle break-words">${historyByline(vault, version.updatedBy)}</div>`
+                    : nothing}
+                ${version.restoredFrom
+                    ? html`<div class="subtle">${historyRestoreLabel(version.restoredFrom)}</div>`
                     : nothing}
                 ${label ? html`<div class="uppercase semibold highlighted">${label}</div>` : nothing}
             </div>

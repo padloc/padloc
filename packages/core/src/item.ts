@@ -296,6 +296,7 @@ export class ItemHistoryEntry extends Serializable {
             this.fields = item.fields;
             this.updated = item.updated;
             this.updatedBy = item.updatedBy;
+            this.restoredFrom = item.restoredFrom;
         }
     }
 
@@ -303,7 +304,11 @@ export class ItemHistoryEntry extends Serializable {
 
     updatedBy: AccountID = "";
 
+    @AsDate()
     updated: Date = new Date();
+
+    @AsDate()
+    restoredFrom?: Date = undefined;
 
     name: string = "";
 
@@ -347,6 +352,10 @@ export class VaultItem extends Serializable {
 
     /** [[Account]] the item was last updated by */
     updatedBy: AccountID = "";
+
+    /** Timestamp of the source version when this version was restored. */
+    @AsDate()
+    restoredFrom?: Date = undefined;
 
     /**
      * @DEPRECATED
