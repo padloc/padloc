@@ -1,3 +1,5 @@
+import { orderPasskeys, Passkey } from "@padloc/core/src/passkey";
+import { rowActions, rowActionStyles } from "./row-actions";
 import { vaultLabel } from "./vault-label";
 import "./item-icon";
 import "./popover";
@@ -18,7 +20,7 @@ import "./icon";
 import { Input } from "./input";
 import { TagsInput } from "./tags-input";
 import { MoveItemsDialog } from "./move-items-dialog";
-import { FieldElement } from "./field";
+import { FieldElement, fieldHeaderStyles } from "./field";
 import "./field";
 import { GeneratorDialog } from "./generator-dialog";
 import { AttachmentDialog } from "./attachment-dialog";
@@ -75,6 +77,12 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
     @state()
     private _fields: Field[] = [];
+
+    @state()
+    private _passkeyOrder?: string[];
+
+    @state()
+    private _removedPasskeys = new Set<string>();
 
     @state()
     private _expiresAfter?: number;
@@ -205,14 +213,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             : checkFeatureDisabled(app.getAccountFeatures().notesField);
     }
 
-    private _moveField(index: number, target: "up" | "down" | number) {
-        const field = this._fields[index];
-        this._fields.splice(index, 1);
-        const targetIndex = target === "up" ? index - 1 : target === "down" ? index + 1 : target;
-        this._fields.splice(targetIndex, 0, field);
-        this.requestUpdate();
-    }
-
     private async _copyToClipboard(item: VaultItem, field: Field) {
         setClipboard(await field.transform(), `${item.name} / ${field.name}`);
     }
@@ -242,6 +242,8 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
     static styles = [
         shared,
+        fieldHeaderStyles,
+        rowActionStyles,
         css`
             :host {
                 display: block;
@@ -271,6 +273,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 box-shadow: none;
             }
 
+            .passkey-row + .passkey-row,
             .fields pl-field.list-item:not(:first-child),
             .attachments pl-attachment.list-item:not(:first-child) {
                 --divider-start: calc(var(--spacing) + 1.5em);
@@ -298,6 +301,17 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
             .section-header {
                 margin: 0 calc(2 * var(--spacing)) var(--spacing) 1.2em;
+            }
+
+            .reordering {
+                position: relative;
+                z-index: 2;
+                background: var(--color-background);
+                box-shadow: 0 3px 12px #0002;
+            }
+            .passkey-details {
+                margin: 0 0.4em 0.4em 1.5em;
+                overflow-wrap: anywhere;
             }
 
             .field-selector {
@@ -401,6 +415,9 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
         const attachments = this._item!.attachments || [];
         const history = this._item!.history || [];
+        const passkeys = orderPasskeys(this._item.passkeys, this._editing ? this._passkeyOrder : undefined).filter(
+            (key) => !this._editing || !this._removedPasskeys.has(key.credentialId)
+        );
         const isFavorite = app.account!.favorites.has(this.itemId);
 
         const isExpired = this._isExpired();
@@ -565,12 +582,16 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                             <pl-list class="border-top block">
                                 ${repeat(
                                     this._fields,
-                                    (field) => `${this.itemId}_${field.name}_${field.type}`,
+                                    (field) => field,
                                     (field: Field, index: number) => html`
                                         <pl-field
                                             class="padded list-item"
-                                            .canMoveUp=${!!index}
-                                            .canMoveDown=${index < this._fields.length - 1}
+                                            data-reorder
+                                            .moveRow=${this._fields.length > 1
+                                                ? (to: number) => {
+                                                      this._fields = moveRow(this._fields, index, to);
+                                                  }
+                                                : undefined}
                                             .field=${field}
                                             .editing=${this._editing}
                                             .auditResults=${this._item?.auditResults.filter(
@@ -582,8 +603,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                             @get-totp-qr=${() => this._getTotpQR(index)}
                                             @dragstart=${(e: DragEvent) => this._dragstart(e, index)}
                                             @drop=${(e: DragEvent) => this._drop(e)}
-                                            @moveup=${() => this._moveField(index, "up")}
-                                            @movedown=${() => this._moveField(index, "down")}
                                             @edit=${() => this.edit("editField", index)}
                                         >
                                         </pl-field>
@@ -598,6 +617,80 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                 </pl-button>
                             </div>
                         </div>
+
+                        ${passkeys.length
+                            ? html`
+                                  <div class="vertically-margined">
+                                      <h2 class="section-title section-header">
+                                          <pl-icon icon="passkey" class="inline small light"></pl-icon>
+                                          ${passkeys.length === 1 ? $l("Passkey") : $l("Passkeys")}
+                                      </h2>
+                                      ${repeat(
+                                          passkeys,
+                                          (passkey) => passkey.credentialId,
+                                          (passkey, index) => {
+                                              const lastUsed = app.account?.passkeyLastUsed.get(passkey.credentialId);
+                                              return html`
+                                                  <div
+                                                      data-reorder
+                                                      class="passkey-row border-top padded horizontal layout"
+                                                  >
+                                                      <div class="half-margined stretch collapse">
+                                                          <div class="field-header">
+                                                              <pl-input
+                                                                  class="transparent tiny name-input"
+                                                                  readonly
+                                                                  dir="ltr"
+                                                                  .value=${passkey.rpId}
+                                                                  title=${passkey.rpId}
+                                                              >
+                                                                  <div class="spacer" slot="before"></div>
+                                                                  <pl-icon icon="web" slot="before"></pl-icon>
+                                                              </pl-input>
+                                                          </div>
+                                                          <div class="passkey-details vertical half-spacing layout">
+                                                              <bdi>${passkey.userName}</bdi>
+                                                              <div class="small subtle">
+                                                                  ${$l("Created")}:
+                                                                  <strong title=${formatDateTime(passkey.created)}
+                                                                      >${until(
+                                                                          formatDateFromNow(passkey.created)
+                                                                      )}</strong
+                                                                  >
+                                                              </div>
+                                                              <div class="small subtle">
+                                                                  ${$l("Last used")}:
+                                                                  <strong
+                                                                      title=${lastUsed ? formatDateTime(lastUsed) : ""}
+                                                                      >${lastUsed
+                                                                          ? until(formatDateFromNow(lastUsed))
+                                                                          : $l("Never")}</strong
+                                                                  >
+                                                              </div>
+                                                          </div>
+                                                      </div>
+                                                      ${this._editing
+                                                          ? rowActions(
+                                                                $l("Remove passkey"),
+                                                                () => this._removePasskey(passkey),
+                                                                passkeys.length > 1
+                                                                    ? (to: number) => {
+                                                                          this._passkeyOrder = moveRow(
+                                                                              passkeys,
+                                                                              index,
+                                                                              to
+                                                                          ).map((key) => key.credentialId);
+                                                                      }
+                                                                    : undefined
+                                                            )
+                                                          : ""}
+                                                  </div>
+                                              `;
+                                          }
+                                      )}
+                                  </div>
+                              `
+                            : ""}
 
                         <div class="attachments">
                             <h2 class="section-title section-header">
@@ -795,6 +888,8 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
         app.updateItem(this._item!, {
             name: this._nameInput.value,
+            passkeyOrder: this._passkeyOrder,
+            removePasskeys: this._removedPasskeys,
             fields: [...this._fieldInputs].map((fieldEl: FieldElement) => fieldEl.field),
             tags: this._tagsInput.tags,
             auditResults: [],
@@ -806,6 +901,8 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     }
 
     private async _itemChanged() {
+        this._passkeyOrder = undefined;
+        this._removedPasskeys = new Set();
         if (!this._nameInput) {
             await this.updateComplete;
         }
@@ -833,8 +930,29 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
     }
 
+    private async _removePasskey({ credentialId: id, rpId }: Passkey) {
+        if (
+            await confirm(
+                $l(
+                    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+                    rpId
+                ),
+                $l("Remove"),
+                $l("Cancel"),
+                { title: $l("Remove passkey"), type: "destructive" }
+            )
+        ) {
+            this._removedPasskeys = new Set([...this._removedPasskeys, id]);
+        }
+    }
+
     private async _deleteItem() {
-        const confirmed = await confirm($l("Are you sure you want to delete this item?"), $l("Delete"), $l("Cancel"), {
+        const message = this._item?.passkeys.length
+            ? $l(
+                  "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them."
+              )
+            : $l("Are you sure you want to delete this item?");
+        const confirmed = await confirm(message, $l("Delete"), $l("Cancel"), {
             title: $l("Delete Vault Item"),
             type: "destructive",
         });
@@ -1011,4 +1129,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             })
         );
     }
+}
+
+function moveRow<T>(items: T[], from: number, to: number) {
+    const result = items.slice();
+    result.splice(to, 0, ...result.splice(from, 1));
+    return result;
 }

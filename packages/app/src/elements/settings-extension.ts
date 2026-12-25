@@ -43,8 +43,8 @@ export class SettingsExtension extends StateMixin(LitElement) {
                     </div>
                 </header>
 
-                <pl-scroller class="stretch">
-                    <section class="margined">
+                <pl-scroller class="stretch settings-content">
+                    <section class="vertically-margined">
                         <h2 class="padded semibold horizontal center-aligning layout">
                             <div class="uppercase stretch section-title">${$l("Badge")}</div>
                             <pl-icon icon="info-round" class="subtle"></pl-icon>

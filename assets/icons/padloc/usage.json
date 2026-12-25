@@ -96,6 +96,7 @@
     "org": "packages/app/src/elements/report.ts",
     "owner": "packages/app/src/elements/member-item.ts",
     "passport": "packages/core/src/item.ts",
+    "passkey": "packages/app/src/elements/item-view.ts",
     "password": "packages/app/src/elements/password-input.ts",
     "phone": "packages/core/src/item.ts",
     "qrcode": "packages/app/src/elements/field.ts",

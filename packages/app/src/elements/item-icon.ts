@@ -1,13 +1,20 @@
 import "./icon";
 import { FieldType, VaultItem } from "@padloc/core/src/item";
 import { LitElement, html, css } from "lit";
-import { customElement, state } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { app } from "../globals";
 
 @customElement("pl-item-icon")
 export class ItemIcon extends LitElement {
     @state()
     item: VaultItem;
+
+    // Native selectedcontent clones attributes but not JavaScript properties.
+    @property()
+    icon?: string;
+
+    @property()
+    favicon?: string;
 
     @state()
     private _icon: string;
@@ -31,6 +38,7 @@ export class ItemIcon extends LitElement {
     ];
 
     async updated(changes: Map<string, unknown>) {
+        if (changes.has("favicon")) this._favIcon = this.favicon;
         if (!changes.has("item")) {
             return;
         }
@@ -76,7 +84,7 @@ export class ItemIcon extends LitElement {
         return html`
             ${this._favIcon
                 ? html` <img .src=${this._favIcon} @error=${() => (this._favIcon = undefined)} /> `
-                : html` <pl-icon .icon=${this._icon}></pl-icon> `}
+                : html` <pl-icon .icon=${this.icon || this._icon}></pl-icon> `}
         `;
     }
 }

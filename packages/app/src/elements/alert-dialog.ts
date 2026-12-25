@@ -58,6 +58,10 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
                 --pl-dialog-max-width: 20em;
             }
 
+            .dialog-body .horizontally-margined:has(pl-provisioning-content) {
+                margin-inline: 0;
+            }
+
             :host([hide-icon]) .info-icon {
                 display: none;
             }

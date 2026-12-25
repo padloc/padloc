@@ -56,8 +56,8 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                     </div>
                 </header>
 
-                <pl-scroller class="stretch">
-                    <section class="margined">
+                <pl-scroller class="stretch settings-content">
+                    <section class="vertically-margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Theme")}</h2>
                         ${pillGroup<Settings["theme"]>({
                             label: $l("Theme"),
@@ -71,7 +71,7 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                         })}
                     </section>
 
-                    <section class="margined">
+                    <section class="vertically-margined">
                         <h2 class="padded uppercase semibold section-title">${$l("List View")}</h2>
                         <div class="small subtle padded">
                             ${$l("Show fields below each item name. Turn this off for a more compact list.")}
@@ -102,7 +102,7 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                         ></pl-toggle-button>
                     </section>
 
-                    <section class="margined">
+                    <section class="vertically-margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Detail View")}</h2>
                         <div class="small subtle padded">
                             ${$l(

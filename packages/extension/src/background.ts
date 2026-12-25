@@ -1,3 +1,4 @@
+import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
 import browser, { Menus, Runtime } from "webextension-polyfill";
 import { setPlatform } from "@padloc/core/src/platform";
@@ -9,6 +10,7 @@ import { FetchSender } from "./fetch";
 import { isMessage, Message, messageTab } from "./message";
 import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "./unlock-state";
 import { ExtensionSessionStorage } from "./storage";
+import { PasskeyProvider } from "./passkeys/provider";
 
 setPlatform(new BackgroundPlatform());
 
@@ -16,10 +18,18 @@ class ExtensionBackground {
     app = new App(new FetchSender(process.env.PL_SERVER_URL!));
     private _unlockStateStore = new UnlockStateStore(new ExtensionSessionStorage(), browser.alarms);
     private _biometricHandoff = new BiometricHandoff(browser, uuid);
+    private _passkeys = new PasskeyProvider(
+        browser,
+        this.app,
+        (fn) => this._run(fn),
+        async () => (await this._restoreUnlockState())?.unlockId
+    );
+    private _darkIcon = false;
     private _queue: Promise<unknown> = Promise.resolve();
     private _ready: Promise<void>;
 
     constructor() {
+        browser.runtime.onConnect.addListener((port) => this._passkeys.connect(port));
         // Register listeners synchronously on every worker start. Every handler
         // waits for initialization and runs serially to avoid lock/unlock races.
         browser.runtime.onMessage.addListener((msg: unknown, sender: Runtime.MessageSender) => {
@@ -63,6 +73,10 @@ class ExtensionBackground {
             }
         });
         this._ready = this._initialize();
+        void watchIconTheme((dark) => {
+            this._darkIcon = dark;
+            void this._run(() => this._updateIcon()).catch(() => this._reportError());
+        }).catch(() => this._reportError());
         this._refresh();
     }
 
@@ -101,12 +115,12 @@ class ExtensionBackground {
         const unlockState = await this._unlockStateStore.read();
         if (!unlockState) {
             if (!this.app.state.locked) {
-                await this._lock();
+                await this._lock(false);
             }
             return null;
         }
         if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-            await this._lock();
+            await this._lock(false);
             return null;
         }
         try {
@@ -117,23 +131,37 @@ class ExtensionBackground {
             }
             // Crypto/storage operations can outlast the deadline too.
             if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-                await this._lock();
+                await this._lock(false);
                 return null;
             }
         } catch (e) {
-            await this._lock();
+            await this._lock(false);
             return null;
         }
         await this._unlockStateStore.schedule(unlockState);
         return unlockState;
     }
 
-    private async _lock() {
+    private async _lock(includeLockedRequests = true) {
+        this._passkeys.cancelAll(includeLockedRequests);
         await this._biometricHandoff.cancel();
         await this._unlockStateStore.clear();
         await this.app.lock();
         await browser.runtime.sendMessage({ type: "unlockStateCleared" }).catch(() => {});
         await this._update();
+    }
+
+    private async _rememberUnlock(accountId: string, masterKey: string) {
+        const unlockState = new UnlockState({
+            unlockId: await uuid(),
+            accountId,
+            masterKey,
+            lastActivity: Date.now(),
+            expiresAt: null,
+        });
+        if (!(await this._touch(unlockState))) return;
+        await this._update();
+        return unlockState.unlockId;
     }
 
     private async _touch(unlockState: UnlockState) {
@@ -184,18 +212,8 @@ class ExtensionBackground {
                     return null;
                 }
                 await this.app.unlockWithMasterKey(base64ToBytes(msg.masterKey), false);
-                const unlockState = new UnlockState({
-                    unlockId: await uuid(),
-                    accountId: msg.accountId,
-                    masterKey: msg.masterKey,
-                    lastActivity: Date.now(),
-                    expiresAt: null,
-                });
-                if (!(await this._touch(unlockState))) {
-                    return null;
-                }
-                await this._update();
-                return { id: unlockState.unlockId };
+                const id = await this._rememberUnlock(msg.accountId, msg.masterKey);
+                return id ? { id } : null;
             }
             case "requestMasterKey": {
                 const unlockState = await this._restoreUnlockState();
@@ -253,7 +271,8 @@ class ExtensionBackground {
         }
         const [, id, ind] = match;
         const item = this.app.getItem(id);
-        const field = item?.item.fields[parseInt(ind, 10)];
+        if (!item) return;
+        const field = item.item.fields[parseInt(ind, 10)];
         if (!field) {
             return;
         }
@@ -261,6 +280,7 @@ class ExtensionBackground {
         // TOTP calculation can be asynchronous: check expiry again before fill.
         if (await this._restoreUnlockState()) {
             await messageTab({ type: "fillActive", value });
+            await this.app.updateLastUsed(item.item);
         }
     }
 
@@ -269,12 +289,16 @@ class ExtensionBackground {
         return tab?.url ? this.app.state.index.matchUrl(tab.url) : 0;
     }
 
+    private _updateIcon() {
+        return browser.action.setIcon(toolbarIcon(!!this.app.account, this._darkIcon));
+    }
+
     private async _update() {
         const count = await this._getCountForTab();
         await browser.action.setBadgeText({ text: count && this.app.settings.extensionBadge ? count.toString() : "" });
         // Safari controls the badge color; tolerate hosts without the color API.
         await browser.action.setBadgeBackgroundColor?.({ color: "#ff6666" });
-        await browser.action.setIcon({ path: this.app.account ? "icon.png" : "icon-grayscale.png" });
+        await this._updateIcon();
         await browser.action.setTitle({ title: this.app.account ? process.env.PL_APP_NAME || "" : "Please Log In" });
         await browser.contextMenus.removeAll();
         if (!count || !this.app.state.loggedIn) {

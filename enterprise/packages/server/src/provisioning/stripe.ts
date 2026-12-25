@@ -1,3 +1,4 @@
+import { legacyPlanStyles, stripeStyles } from "./stripe-styles";
 import Stripe from "stripe";
 import { Storage } from "@padloc/core/src/storage";
 import { readBody } from "@padloc/server/src/transport/http";
@@ -65,10 +66,30 @@ enum Tier {
 enum PortalAction {
     UpdateSubscription = "update_subscription",
     CancelSubscription = "cancel_subscription",
+    ManageSubscription = "manage_subscription",
+    ManageSeats = "manage_seats",
     ReactivateSubscription = "reactivate_subscription",
     UpdateBillingInfo = "update_billing_info",
     AddPaymentMethod = "add_payment_method",
+    ViewInvoices = "view_invoices",
+    ViewPaymentMethods = "view_payment_methods",
 }
+
+type BillingInterval = "month" | "year";
+const billingPageVersion = 51;
+const cardBrands = new Map([
+    ["amex", "American Express"],
+    ["cartes_bancaires", "Cartes Bancaires"],
+    ["diners", "Diners Club"],
+    ["discover", "Discover"],
+    ["eftpos_au", "eftpos"],
+    ["jcb", "JCB"],
+    ["link", "Link"],
+    ["mastercard", "Mastercard"],
+    ["unionpay", "UnionPay"],
+    ["visa", "Visa"],
+]);
+const organizationTiers = [Tier.Family, Tier.Team, Tier.Business];
 
 // Noop tag used for syntax highlighting
 const html = (strings: TemplateStringsArray, ...keys: any[]): string => {
@@ -85,98 +106,71 @@ export class StripeProvisioner extends BasicProvisioner {
         [Tier.Free]: {
             order: 0,
             name: "Free",
-            description: "For your basic password management needs.",
+            icon: "user",
+            description: "Simple and straightforward password management and secure data storage.",
             minSeats: undefined,
             maxSeats: undefined,
-            features: ["Unlimited vault items", "Unlimited devices"],
-            disabledFeatures: [
-                "Multi-Factor authentication",
-                "Shared vaults",
-                "Encrypted file storage",
-                "Security Report",
-                "Built-in Authenticator / One-Time Passwords",
-                "Rich text notes with markdown support",
-                "Restore vault items from history",
+            features: [
+                "Unlimited storage",
+                "Unlimited devices",
+                "Passkey support",
+                "Full end-to-end encryption",
+                "Sync automatically between devices.",
             ],
         },
         [Tier.Premium]: {
             order: 1,
             name: "Premium",
-            description: "Advanced multi-factor authentication, encrypted file storage and more!",
+            icon: "favorite",
+            description: "End-to-end encrypted file storage, rich notes and more.",
             minSeats: undefined,
             maxSeats: undefined,
             features: [
-                "Unlimited Vault Items",
-                "Unlimited Devices",
-                "Multi-Factor Authentication",
-                "Up to 1GB encrypted file storage",
-                "Security Report",
-                "Built-in Authenticator / One-Time Passwords",
-                "Rich text notes with markdown support",
-                "Restore vault items from history",
+                "Everything in Free",
+                "Multi-factor authentication",
+                "1 GB encrypted file storage",
+                "Security report",
+                "Built-in authenticator",
+                "Rich text notes with Markdown",
             ],
-            disabledFeatures: ["Shared Vaults"],
         },
         [Tier.Family]: {
             order: 2,
             name: "Family",
-            description: "Easy and straightforward password management and file storage for the entire familiy.",
+            icon: "members",
+            description: "Securely share secrets with family and friends.",
             minSeats: 5,
             maxSeats: 10,
-            features: [
-                "Unlimited Vault Items",
-                "Unlimited Devices",
-                "Multi-Factor Authentication",
-                "Up to 1GB encrypted file storage",
-                "Security Report",
-                "Built-in Authenticator / One-Time Passwords",
-                "Rich text notes with markdown support",
-                "Restore vault items from history",
-                "Share data between up to 5 users",
-                "Up to 5 Shared Vaults",
-            ],
-            disabledFeatures: [],
+            features: ["Everything in Premium", "Up to 5 shared vaults", "1 GB encrypted file storage"],
         },
         [Tier.Team]: {
             order: 3,
             name: "Team",
-            description: "Powerful collaborative password management for your team.",
+            icon: "group",
+            description: "Powerful collaborative password management and shared data storage.",
             minSeats: 2,
             maxSeats: 50,
             features: [
-                "Unlimited Vault Items",
-                "Unlimited Devices",
-                "Multi-Factor Authentication",
-                "Up to 5GB encrypted file storage",
-                "Security Report",
-                "Built-in Authenticator / One-Time Passwords",
-                "Rich text notes with markdown support",
-                "Restore vault items from history",
-                "Up to 20 Shared Vaults",
-                "Up to 10 groups for easier permission management",
+                "All Premium features",
+                "5 GB encrypted file storage",
+                "Up to 20 shared vaults",
+                "Up to 10 groups",
             ],
-            disabledFeatures: [],
         },
         [Tier.Business]: {
             order: 4,
             name: "Business",
-            description: "Best-in-class online protection for your business.",
+            icon: "org",
+            description: "Automatic provisioning and advanced features for growing organisations.",
             minSeats: 10,
             maxSeats: 200,
             features: [
-                "Unlimited Vault Items",
-                "Unlimited Devices",
-                "Multi-Factor Authentication",
-                "Up to 20GB encrypted file storage",
-                "Security Report",
-                "Built-in Authenticator / One-Time Passwords",
-                "Rich text notes with markdown support",
-                "Restore vault items from history",
-                "Unlimited Vaults",
-                "Unlimited Groups",
-                "Directory Sync / Automatic Provisioning",
+                "All Team features",
+                "20 GB encrypted file storage",
+                "Up to 50 shared vaults",
+                "Up to 20 groups",
+                "Directory sync and automatic provisioning",
             ],
-            disabledFeatures: [],
         },
     };
 
@@ -250,13 +244,17 @@ export class StripeProvisioner extends BasicProvisioner {
         if (
             provisioning.account.accountId &&
             (!provisioning.account.metaData?.customer ||
-                !provisioning.account.metaData?.lastSync ||
+                provisioning.account.metaData.billingPageVersion !== billingPageVersion ||
+                !provisioning.account.metaData.lastSync ||
                 provisioning.account.metaData.lastSync < Date.now() - this.config.forceSyncAfter * 1000)
         ) {
             await this._syncBilling(provisioning);
         }
 
         provisioning = await super.getProvisioning(opts);
+
+        // Ownership can change between billing syncs, including when a frozen org is deleted.
+        provisioning.account.features.createOrg.hidden = provisioning.account.orgs.length > 0;
 
         // If there's a "premium feature" disabled, try to get an org's features instead
         for (const orgProvisioning of provisioning.orgs) {
@@ -360,11 +358,20 @@ export class StripeProvisioner extends BasicProvisioner {
             tier: Tier.Free,
             product: null,
         };
+        const tierInfo = this._tiers[prod.tier];
+        const seatPriceId =
+            subscription &&
+            !subscription.cancel_at_period_end &&
+            subscription.items.data.length === 1 &&
+            (tierInfo.maxSeats ?? 1) > 1
+                ? item?.price.id
+                : undefined;
         return {
             ...prod,
+            seatPriceId,
             subscription,
             item,
-            tierInfo: this._tiers[prod.tier],
+            tierInfo,
             price: item?.price,
         };
     }
@@ -374,6 +381,12 @@ export class StripeProvisioner extends BasicProvisioner {
         for await (const price of this._stripe.prices.list({ active: true, expand: ["data.product"] })) {
             const product = price.product as Stripe.Product;
             const tier = product.metadata.tier as Tier | undefined;
+            if (
+                !price.recurring ||
+                price.recurring.interval_count !== 1 ||
+                !["month", "year"].includes(price.recurring.interval)
+            )
+                continue;
             if (!tier) {
                 continue;
             }
@@ -442,37 +455,21 @@ export class StripeProvisioner extends BasicProvisioner {
     private async _getUpgradeMessage(
         account: AccountProvisioning,
         tiers: Tier[],
-        title = "Upgrade Required",
-        message = "Your current plan does not support this feature. Please upgrade to continue!",
+        featureName: string,
         allowUpdate = true,
         highlightFeature?: string
     ): Promise<RichContent> {
         return {
+            styles: stripeStyles,
             type: "html",
             content: html`
-                <div style="max-width: ${Math.max(15 * tiers.length, 30)}em">
-                    <h1 class="text-centering">${title}</h1>
-                    <div class="margined text-centering">${message}</div>
-                    ${!allowUpdate
-                        ? html`
-                              <div class="small negative highlighted padded margined box">
-                                  You don't have the permissions to make changes to this subscription. Please ask the
-                                  organization's owner to make any necessary changes.
-                              </div>
-                          `
-                        : ""}
-                    <div style="overflow-x: auto; margin: 0 -1em;">
-                        <div
-                            class="grid"
-                            style="grid-template-columns: repeat(${tiers.length}, minmax(13em, 1fr)); padding: 0 1em;"
-                        >
-                            ${(
-                                await Promise.all(
-                                    tiers.map((tier) => this._renderTier(tier, account, allowUpdate, highlightFeature))
-                                )
-                            ).join("")}
-                        </div>
-                    </div>
+                <div class="plan-picker">
+                    <p>
+                        <strong>${featureName}</strong> is not available in your current plan. Please choose a
+                        compatible plan to enable this feature.
+                    </p>
+                    ${allowUpdate ? "" : html`<p class="small">Only the organization owner can change plans.</p>`}
+                    ${await this._renderPlans(tiers, account, allowUpdate, highlightFeature)}
                 </div>
             `,
         };
@@ -486,8 +483,7 @@ export class StripeProvisioner extends BasicProvisioner {
             features.manageAuthenticators.message = await this._getUpgradeMessage(
                 account,
                 [Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
-                undefined,
-                undefined,
+                "Multi-factor authentication",
                 true,
                 "Multi-Factor Authentication"
             );
@@ -495,8 +491,7 @@ export class StripeProvisioner extends BasicProvisioner {
             features.attachments.message = await this._getUpgradeMessage(
                 account,
                 [Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
-                undefined,
-                undefined,
+                "File storage",
                 true,
                 "File Storage"
             );
@@ -504,8 +499,7 @@ export class StripeProvisioner extends BasicProvisioner {
             features.totpField.message = await this._getUpgradeMessage(
                 account,
                 [Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
-                undefined,
-                undefined,
+                "Built-in authenticator",
                 true,
                 "Authenticator"
             );
@@ -513,17 +507,15 @@ export class StripeProvisioner extends BasicProvisioner {
             features.notesField.message = await this._getUpgradeMessage(
                 account,
                 [Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
-                undefined,
-                undefined,
+                "Rich text editing",
                 true,
-                "Rich text notes with markdown support"
+                "Rich text notes with Markdown"
             );
             features.securityReport.disabled = true;
             features.securityReport.message = await this._getUpgradeMessage(
                 account,
                 [Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
-                undefined,
-                undefined,
+                "Security Report",
                 true,
                 "Security Report"
             );
@@ -531,21 +523,19 @@ export class StripeProvisioner extends BasicProvisioner {
             features.itemHistory.message = await this._getUpgradeMessage(
                 account,
                 [Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
-                undefined,
-                undefined,
+                "Item history",
                 true,
-                "History"
+                "Item history"
             );
         }
 
-        if (![Tier.Premium, Tier.Family, Tier.Team, Tier.Business].includes(tier)) {
+        if (!organizationTiers.includes(tier)) {
             features.createOrg.disabled = true;
-            features.createOrg.message = await this._getUpgradeMessage(account, [
-                Tier.Premium,
-                Tier.Family,
-                Tier.Team,
-                Tier.Business,
-            ]);
+            features.createOrg.message = await this._getUpgradeMessage(
+                account,
+                organizationTiers,
+                "Creating an organization"
+            );
         }
 
         return features;
@@ -602,16 +592,14 @@ export class StripeProvisioner extends BasicProvisioner {
                 features.directorySync.message = await this._getUpgradeMessage(
                     account,
                     [Tier.Business],
-                    "Upgrade Required",
-                    "Directory sync is not available for this plan. Please ugrade to the Business plan to continue!",
+                    "Directory sync",
                     false,
                     "Directory Sync"
                 );
                 features.directorySync.messageOwner = await this._getUpgradeMessage(
                     account,
                     [Tier.Business],
-                    "Upgrade Required",
-                    "Directory sync is not available for this plan. Please ugrade to the Business plan to continue!",
+                    "Directory sync",
                     true,
                     "Directory Sync"
                 );
@@ -624,15 +612,13 @@ export class StripeProvisioner extends BasicProvisioner {
                 features.addMember.message = await this._getUpgradeMessage(
                     account,
                     [Tier.Team, Tier.Business],
-                    "Upgrade Required",
-                    "You have reached the maximum number of organization members for this plan. Please upgrade to the next tier to add more!",
+                    "Adding more organization members",
                     false
                 );
                 features.addMember.messageOwner = await this._getUpgradeMessage(
                     account,
                     [Tier.Team, Tier.Business],
-                    "Upgrade Required",
-                    "You have reached the maximum number of organization members for this plan. Please upgrade to the next tier to add more!",
+                    "Adding more organization members",
                     true
                 );
             } else if (quota.members !== -1 && org?.members.length >= quota.members) {
@@ -663,16 +649,14 @@ export class StripeProvisioner extends BasicProvisioner {
                 features.addGroup.message = await this._getUpgradeMessage(
                     account,
                     [Tier.Team, Tier.Business],
-                    "Upgrade Required",
-                    "You have reached the maximum number of groups for this plan. Please upgrade to the next tier to add more!",
+                    "Adding more groups",
                     false,
                     "Groups"
                 );
                 features.addGroup.messageOwner = await this._getUpgradeMessage(
                     account,
                     [Tier.Team, Tier.Business],
-                    "Upgrade Required",
-                    "You have reached the maximum number of groups for this plan. Please upgrade to the next tier to add more!",
+                    "Adding more groups",
                     true,
                     "Groups"
                 );
@@ -682,16 +666,14 @@ export class StripeProvisioner extends BasicProvisioner {
                 features.addVault.message = await this._getUpgradeMessage(
                     account,
                     [Tier.Family, Tier.Team, Tier.Business],
-                    "Upgrade Required",
-                    "You have reached the maximum number of vaults for this plan. Please upgrade to the next tier to add more!",
+                    "Adding more vaults",
                     false,
                     "Vaults"
                 );
                 features.addVault.messageOwner = await this._getUpgradeMessage(
                     account,
                     [Tier.Family, Tier.Team, Tier.Business],
-                    "Upgrade Required",
-                    "You have reached the maximum number of vaults for this plan. Please upgrade to the next tier to add more!",
+                    "Adding more vaults",
                     true,
                     "Vaults"
                 );
@@ -731,36 +713,40 @@ export class StripeProvisioner extends BasicProvisioner {
             features: await this._getOrgFeatures(account, tier, quota, org),
         });
 
-        switch (subscription?.status || "canceled") {
-            case "canceled":
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because the subscription was canceled! Please renew the subscription to unfreeze it!";
-                break;
-            case "unpaid":
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because there was a problem with the last payment. Please review your billing info and update your payment method if necessary!";
-                break;
-            default:
-                provisioning.status = ProvisioningStatus.Active;
+        let reason: string;
+        let resolution: string;
+        if (!organizationTiers.includes(tier)) {
+            reason = `The ${this._tiers[tier].name} plan doesn't support sharing data through organizations.`;
+            resolution =
+                subscription?.status === "unpaid"
+                    ? "Pay the outstanding invoice, then switch to Family, Team, or Business to unfreeze the organization."
+                    : "Switch to Family, Team, or Business to unfreeze the organization.";
+        } else if (!subscription || subscription.status === "canceled") {
+            reason = "The organization's subscription has ended.";
+            resolution = "Renew the subscription to unfreeze the organization.";
+        } else if (subscription.status === "unpaid") {
+            reason = "The last subscription payment failed.";
+            resolution = "Review the billing details and pay the outstanding invoice to unfreeze the organization.";
+        } else if (org && org.members.length > quota.members) {
+            reason = "This organization has more members than seats.";
+            resolution = "Add seats or remove members to bring the organization within its seat limit.";
+        } else if (org && org.groups.length > quota.groups) {
+            reason = "This organization exceeds the plan's group limit.";
+            resolution = "Switch to a plan that supports more groups or remove groups to stay within the limit.";
+        } else if (org && org.vaults.length > quota.vaults) {
+            reason = "This organization exceeds the plan's vault limit.";
+            resolution = "Switch to a plan that supports more vaults or remove vaults to stay within the limit.";
+        } else {
+            provisioning.status = ProvisioningStatus.Active;
+            return provisioning;
         }
 
-        if (org && provisioning.status === ProvisioningStatus.Active) {
-            if (org.members.length > provisioning.quota.members) {
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because it's number of members exceeds the number of seats in your current subscription. To unfreeze this organization, please either purchase additional seats or remove members until the number of members matches the number of seats.";
-            } else if (org.groups.length > provisioning.quota.groups) {
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because it's number of groups exceeds the maximum number of groups allowed in your current plan. To unfreeze this organization, please either upgrade to a higher tier or remove groups until the number of groups matches your quota";
-            } else if (org.vaults.length > provisioning.quota.vaults) {
-                provisioning.status = ProvisioningStatus.Frozen;
-                provisioning.statusMessage =
-                    "This organization has been frozen because it's number of vaults exceeds the maximum number of vaults allowed in your current plan. To unfreeze this organization, please either upgrade to a higher tier or remove vaults until the number of vaults matches your quota";
-            }
-        }
+        provisioning.status = ProvisioningStatus.Frozen;
+        provisioning.statusMessage = [
+            reason,
+            "While the organization is frozen, shared vaults are read-only. Members can still view items they have access to, but they can't add, edit, or delete items.",
+            resolution,
+        ].join("\n\n");
 
         return provisioning;
     }
@@ -791,9 +777,6 @@ export class StripeProvisioner extends BasicProvisioner {
                 account.actionUrl = "";
         }
 
-        account.quota = this._getAccountQuota(tier);
-        account.features = await this._getAccountFeatures(tier, account);
-
         if (!account.metaData) {
             account.metaData = {};
         }
@@ -805,34 +788,42 @@ export class StripeProvisioner extends BasicProvisioner {
             account.metaData.firstTrialStarted = Date.now();
         }
 
+        // Both selectors read the current plan from account.metaData.customer.
+        account.quota = this._getAccountQuota(tier);
+        account.features = await this._getAccountFeatures(tier, account);
         account.billingPage = await this._renderBillingPage(account, paymentMethods, latestInvoice);
 
         const existingOrg = orgs.find((o) => o.owner.email === account.email);
 
-        if (existingOrg || [Tier.Family, Tier.Team, Tier.Business].includes(tier)) {
+        if (existingOrg || organizationTiers.includes(tier)) {
             const org = await this._getOrgProvisioning(account, customer, existingOrg);
             await this.storage.save(org);
             account.orgs = [org.id];
-            // Org will be auto-created, so hide create org button now
-            account.features.createOrg.hidden = true;
         }
 
+        account.metaData.billingPageVersion = billingPageVersion;
         account.metaData.lastSync = Date.now();
 
         await this.storage.save(account);
     }
 
-    private async _getStripeUrl(customer: Stripe.Customer, action?: PortalAction, tier?: Tier) {
-        const { subscription } = this._getSubscriptionInfo(customer);
+    private async _getStripeUrl(
+        customer: Stripe.Customer,
+        action?: PortalAction,
+        tier?: Tier,
+        interval?: BillingInterval
+    ) {
+        const { subscription, seatPriceId } = this._getSubscriptionInfo(customer);
 
-        if (
-            action &&
-            [PortalAction.UpdateSubscription, PortalAction.CancelSubscription].includes(action) &&
-            !subscription
-        ) {
-            tier = tier || Tier.Premium;
+        // A stale cancellation link must never start checkout.
+        if (action === PortalAction.CancelSubscription && (!subscription || subscription.cancel_at_period_end)) {
+            return null;
+        }
+        if (action === PortalAction.UpdateSubscription && !subscription) {
+            if (!tier) return null;
             const tierInfo = this._tiers[tier];
-            const price = this._getProduct(tier)?.priceMonthly;
+            const product = this._getProduct(tier);
+            const price = interval === "year" ? product?.priceAnnual : product?.priceMonthly;
 
             if (!price) {
                 return null;
@@ -876,7 +867,7 @@ export class StripeProvisioner extends BasicProvisioner {
             return session.url;
         }
 
-        const flowData = this._getPortalFlow(action, tier, subscription);
+        const flowData = this._getPortalFlow(action, tier, subscription, interval);
         // Stripe 8 forwards flow_data even though its session types predate portal flows.
         const params = {
             customer: customer.id,
@@ -885,6 +876,33 @@ export class StripeProvisioner extends BasicProvisioner {
         };
         try {
             const session = await this._stripe.billingPortal.sessions.create(params);
+            let path: string | undefined;
+            if (action === PortalAction.ViewInvoices) {
+                path = "/invoices";
+            } else if (action === PortalAction.ViewPaymentMethods) {
+                path = "/wallet";
+            } else if (
+                subscription?.id &&
+                (action === PortalAction.ReactivateSubscription ||
+                    action === PortalAction.ManageSubscription ||
+                    action === PortalAction.ManageSeats)
+            ) {
+                path = `/subscriptions/${encodeURIComponent(subscription.id)}`;
+            }
+            if (path) {
+                // These portal paths are undocumented. Keep the portal
+                // homepage as the fallback if the session URL format changes.
+                const url = new URL(session.url);
+                if (url.pathname === "/p/session" && url.searchParams.has("secret")) {
+                    if (action === PortalAction.ManageSeats && seatPriceId) {
+                        // Keep the subscription's exact price, including its billing interval.
+                        path += "/update/confirm";
+                        url.searchParams.set("plan", seatPriceId);
+                    }
+                    url.pathname += path;
+                    return url.href;
+                }
+            }
             return session.url;
         } catch (error) {
             if (
@@ -907,7 +925,12 @@ export class StripeProvisioner extends BasicProvisioner {
         }
     }
 
-    private _getPortalFlow(action?: PortalAction, tier?: Tier, subscription?: Stripe.Subscription | null) {
+    private _getPortalFlow(
+        action?: PortalAction,
+        tier?: Tier,
+        subscription?: Stripe.Subscription | null,
+        interval?: BillingInterval
+    ) {
         switch (action) {
             case PortalAction.UpdateBillingInfo:
                 return { type: "customer_update" } as const;
@@ -933,7 +956,7 @@ export class StripeProvisioner extends BasicProvisioner {
                 const [item] = subscription.items.data;
                 const product = tier && this._getProduct(tier);
                 const price =
-                    item?.price.recurring?.interval === "month"
+                    (interval ?? item?.price.recurring?.interval) === "month"
                         ? product && product.priceMonthly
                         : product && product.priceAnnual;
                 if (subscription.items.data.length === 1 && item && price && price.id !== item.price.id) {
@@ -941,7 +964,8 @@ export class StripeProvisioner extends BasicProvisioner {
                         type: "subscription_update_confirm",
                         subscription_update_confirm: {
                             subscription: subscription.id,
-                            items: [{ id: item.id, price: price.id }],
+                            // Stripe requires an explicit single seat when switching from a multi-seat plan to Premium.
+                            items: [{ id: item.id, price: price.id, ...(tier === Tier.Premium && { quantity: 1 }) }],
                         },
                     } as const;
                 }
@@ -960,6 +984,7 @@ export class StripeProvisioner extends BasicProvisioner {
             httpRes.writeHead(401);
             httpRes.write("Invalid or expired url!");
             httpRes.end();
+            return;
         }
 
         const email = params.get("email");
@@ -982,7 +1007,13 @@ export class StripeProvisioner extends BasicProvisioner {
 
         const customer = await this._getCustomer(provisioning.account);
 
-        const url = await this._getStripeUrl(customer, action, tier);
+        const interval = params.get("interval");
+        const url = await this._getStripeUrl(
+            customer,
+            action,
+            tier,
+            interval === "month" || interval === "year" ? interval : undefined
+        );
 
         if (!url) {
             httpRes.statusCode = 400;
@@ -1027,7 +1058,12 @@ export class StripeProvisioner extends BasicProvisioner {
         );
     }
 
-    private async _getPortalUrl(prov: AccountProvisioning, action?: PortalAction, tier?: Tier) {
+    private async _getPortalUrl(
+        prov: AccountProvisioning,
+        action?: PortalAction,
+        tier?: Tier,
+        interval?: BillingInterval
+    ) {
         const url = new URL(`${this.config.url}/portal`);
 
         url.searchParams.set("email", prov.email!);
@@ -1040,137 +1076,169 @@ export class StripeProvisioner extends BasicProvisioner {
             url.searchParams.set("tier", tier);
         }
 
+        if (interval) url.searchParams.set("interval", interval);
         await this._signPortalParams(url.searchParams);
 
         return url.toString();
     }
 
-    private async _renderTier(tier: Tier, account: AccountProvisioning, allowUpdate = true, highlightFeature?: string) {
-        const cus = await this._getCustomer(account);
-        const prod = this._getProduct(tier)!;
-        if (!prod) {
-            return "";
-        }
-        const { priceMonthly, priceAnnual } = prod;
-        const { subscription, item, price, tier: currentTier } = this._getSubscriptionInfo(cus);
-        const isCurrent = currentTier === tier;
-        const perSeat = [Tier.Team, Tier.Business].includes(tier);
-        const info = this._tiers[tier];
-        const hf = highlightFeature?.toLowerCase();
+    private async _renderPlans(
+        tiers: Tier[],
+        account: AccountProvisioning,
+        allowUpdate = true,
+        highlightFeature?: string
+    ) {
+        const requested = highlightFeature?.toLowerCase();
+        const matches = (feature: string) => !!requested && feature.toLowerCase().includes(requested);
 
-        let monthlyQuote = priceMonthly?.unit_amount || 0;
-        let annualQuote = priceAnnual?.unit_amount || 0;
-        if (tier === Tier.Family) {
-            monthlyQuote *= 5;
-            annualQuote *= 5;
-        }
-
-        const res = html`
-            <div class="vertical layout">
-                <div class="padded">
-                    <div class="horizontal start-aligning layout uppercase semibold">
-                        <div class="stretch section-title">${info.name}</div>
-                        ${isCurrent ? html`<div class="micro tag highlighted">Current Plan</div>` : ""}
-                    </div>
-                    <div class="small top-half-margined" style="line-height: 1.1em">
-                        ${priceMonthly && (!price || price.recurring?.interval === "month")
-                            ? html`
-                                  <span class="highlighted nowrap uppercase">
-                                      <span class="bold large">$${(monthlyQuote / 100).toFixed(2)}</span>
-                                      ${perSeat ? "/ seat " : ""} / month
-                                  </span>
-                              `
-                            : ""}
-                        ${priceAnnual && (!price || price.recurring?.interval === "year")
-                            ? html`
-                                  ${priceMonthly ? html`<span class="small">or </span>` : ""}
-                                  <span class="highlighted nowrap uppercase">
-                                      <span class="bold large">$${(annualQuote / 100).toFixed(2)}</span>
-                                      ${perSeat ? "/ seat " : ""} / year
-                                  </span>
-                              `
-                            : ""}
-                    </div>
-                    <div class="tiny subtle top-margined">${info.description}</div>
-                </div>
-                <div class="box vertical layout stretch">
-                    <div class="small stretch vertical layout">
-                        ${info.features
-                            .map(
-                                (feature) =>
-                                    html`
-                                        <div
-                                            class="padded list-item horizontal spacing start-aligning layout ${hf &&
-                                            feature.toLowerCase().includes(hf)
-                                                ? "highlighted bold"
-                                                : ""}"
-                                        >
-                                            <pl-icon icon="check"></pl-icon>
-                                            <div class="stretch">${feature}</div>
-                                        </div>
-                                    `
-                            )
-                            .join("")}
-                        ${info.disabledFeatures
-                            .map(
-                                (feature) =>
-                                    html`
-                                        <div
-                                            class="padded list-item horizontal spacing start-aligning layout ${hf &&
-                                            feature.toLowerCase().includes(hf)
-                                                ? "highlighted bold"
-                                                : ""}"
-                                        >
-                                            <pl-icon icon="cancel"></pl-icon>
-                                            <div class="stretch"><s>${feature}</s></div>
-                                        </div>
-                                    `
-                            )
-                            .join("")}
-                        <div class="list-item stretch"></div>
-                        ${(isCurrent && tier === Tier.Free) || !allowUpdate
-                            ? ""
-                            : isCurrent
-                            ? html`
-                                  <div class="padded">
-                                      ${item?.quantity && item.quantity > 1
-                                          ? html`
-                                                <div class="text-centering padded bottom-margined">
-                                                    <strong>Current seats:</strong> ${item.quantity}
-                                                </div>
-                                            `
-                                          : ""}
-                                      <a
-                                          href="${await this._getPortalUrl(
-                                              account,
-                                              PortalAction.UpdateSubscription,
-                                              tier
-                                          )}"
-                                      >
-                                          <button class="text-centering fill-horizontally">Update</button>
-                                      </a>
-                                  </div>
-                              `
-                            : html`
-                                  <div class="padded">
-                                      <a
-                                          href="${await this._getPortalUrl(
-                                              account,
-                                              PortalAction.UpdateSubscription,
-                                              tier
-                                          )}"
-                                      >
-                                          <button class="primary text-centering fill-horizontally">
-                                              ${subscription ? "Switch" : "Try Now"}
-                                          </button>
-                                      </a>
-                                  </div>
-                              `}
-                    </div>
-                </div>
-            </div>
-        `;
-        return res;
+        const { subscription, price, tier: currentTier } = this._getSubscriptionInfo(await this._getCustomer(account));
+        const intervals = (["month", "year"] as const).filter((interval) =>
+            tiers.some((tier) => {
+                const product = this._getProduct(tier);
+                return tier !== Tier.Free && (interval === "year" ? product?.priceAnnual : product?.priceMonthly);
+            })
+        );
+        const selected = price?.recurring?.interval === "year" && intervals.includes("year") ? "year" : intervals[0];
+        const tabs =
+            intervals.length > 1
+                ? html`
+                      <div class="billing-tabs" role="radiogroup" aria-label="Billing frequency">
+                          ${intervals
+                              .map(
+                                  (interval) => html`
+                                      <label>
+                                          <input
+                                              type="radio"
+                                              name="billing-interval"
+                                              value="${interval}"
+                                              ${selected === interval ? "checked" : ""}
+                                          />
+                                          <span>${interval === "month" ? "Monthly" : "Annual"}</span>
+                                      </label>
+                                  `
+                              )
+                              .join("")}
+                      </div>
+                  `
+                : "";
+        const rows = await Promise.all(
+            tiers.map(async (tier) => {
+                const product = this._getProduct(tier);
+                if (!product) return "";
+                const info = this._tiers[tier];
+                // Higher tiers summarize inherited features in a single line.
+                const highlighted =
+                    info.features.find(matches) ?? this._tiers[Tier.Premium].features.find(matches) ?? highlightFeature;
+                const features =
+                    highlighted && !info.features.includes(highlighted)
+                        ? [highlighted, ...info.features]
+                        : info.features;
+                const current = tier === currentTier;
+                const perSeat = tier === Tier.Team || tier === Tier.Business;
+                const quantity = tier === Tier.Family ? info.minSeats || 5 : 1;
+                const options = await Promise.all(
+                    intervals.map(async (interval) => {
+                        const annual = interval === "year";
+                        const quote = annual ? product.priceAnnual : product.priceMonthly;
+                        const samePlan = current && (tier === Tier.Free || price?.recurring?.interval === interval);
+                        const action = samePlan
+                            ? "Manage Subscription"
+                            : tier === Tier.Free
+                            ? "Switch to Free"
+                            : current
+                            ? `Switch to ${annual ? "annual" : "monthly"} billing`
+                            : subscription
+                            ? `Switch to ${info.name}`
+                            : "Try for 30 days";
+                        const available = tier === Tier.Free || !!quote;
+                        const canChange = allowUpdate && available && !(current && tier === Tier.Free);
+                        const cost =
+                            tier === Tier.Free
+                                ? "Free"
+                                : !quote
+                                ? "Unavailable"
+                                : quote.unit_amount == null
+                                ? "See Stripe"
+                                : new Intl.NumberFormat("en-US", {
+                                      style: "currency",
+                                      currency: quote.currency,
+                                  }).format((quote.unit_amount * quantity) / 100);
+                        return {
+                            label: samePlan
+                                ? html`<span class="billing-${interval} tiny tag highlighted semibold"
+                                      >Current plan</span
+                                  >`
+                                : "",
+                            price: html`<span class="billing-${interval}">
+                                <strong class="large">${cost}</strong>
+                                ${quote && tier !== Tier.Free
+                                    ? html`<span class="small subtle plan-line"
+                                          >${perSeat ? "per user<wbr>/" : "per "}${interval}</span
+                                      >`
+                                    : ""}
+                            </span>`,
+                            link: canChange
+                                ? html`<a
+                                      class="plan-action plain semibold click hover billing-${interval}"
+                                      href="${samePlan
+                                          ? await this._getPortalUrl(account, PortalAction.ManageSubscription)
+                                          : await this._getPortalUrl(
+                                                account,
+                                                PortalAction.UpdateSubscription,
+                                                tier,
+                                                interval
+                                            )}"
+                                      >${action}</a
+                                  >`
+                                : "",
+                        };
+                    })
+                );
+                return html`
+                    <details class="plan-row" data-tier="${tier}" name="plans">
+                        <summary class="horizontal start-aligning spacing layout">
+                            <pl-icon class="large highlighted" icon="${info.icon}"></pl-icon>
+                            <span class="vertical half-spacing stretch collapse layout">
+                                <span class="plan-heading">
+                                    <strong class="large">${info.name}</strong>
+                                    ${options.map((o) => o.label).join("")}
+                                </span>
+                                <span class="small subtle">${info.description}</span>
+                            </span>
+                            <span class="plan-price">${options.map((o) => o.price).join("")}</span>
+                            <pl-icon class="small subtle plan-chevron" icon="chevron-down"></pl-icon>
+                        </summary>
+                        <div class="plan-body">
+                            <ul class="plain small vertical spacing layout">
+                                ${features
+                                    .map(
+                                        (feature) => html`
+                                            <li
+                                                class="horizontal spacing start-aligning layout ${feature ===
+                                                highlighted
+                                                    ? "highlighted bold"
+                                                    : ""}"
+                                            >
+                                                <pl-icon class="highlighted" icon="check" aria-hidden="true"></pl-icon>
+                                                <span class="stretch">${feature}</span>
+                                            </li>
+                                        `
+                                    )
+                                    .join("")}
+                            </ul>
+                            ${options.map((o) => o.link).join("")}
+                        </div>
+                    </details>
+                `;
+            })
+        );
+        return html`<div class="plan-list">
+            <style>
+                ${legacyPlanStyles}
+            </style>
+            ${tabs}
+            <div class="box">${rows.join("")}</div>
+        </div>`;
     }
 
     private async _renderSubscription(
@@ -1179,7 +1247,7 @@ export class StripeProvisioner extends BasicProvisioner {
         latestInvoice: Stripe.Invoice | null
     ) {
         const customer = await this._getCustomer(account);
-        const { tier, tierInfo, subscription, item } = this._getSubscriptionInfo(customer);
+        const { tierInfo, subscription, item, seatPriceId } = this._getSubscriptionInfo(customer);
         const paymentMethod =
             subscription && paymentMethods.find((pm) => pm.id === subscription.default_payment_method);
         const country = customer.address?.country || paymentMethod?.card?.country || undefined;
@@ -1189,13 +1257,86 @@ export class StripeProvisioner extends BasicProvisioner {
         const status = subscription?.status || "active";
         const paymentError = (latestInvoice?.payment_intent as Stripe.PaymentIntent)?.last_payment_error;
 
+        const invoiceDetails = latestInvoice
+            ? html`
+                  <div class="padded ${paymentError ? "negative highlighted" : ""}">
+                      ${latestInvoice.lines.data
+                          .map(
+                              (line) => html`
+                                  <div class="spacing horizontal layout">
+                                      <div class="stretch">${line.description}</div>
+                                      <div class="bold">
+                                          ${new Intl.NumberFormat(country, {
+                                              style: "currency",
+                                              currency: line.currency,
+                                          }).format(line.amount / 100)}
+                                      </div>
+                                  </div>
+                              `
+                          )
+                          .join("")}
+                      <div class="horizontal center-aligning top-margined layout">
+                          <div
+                              class="stretch small semibold horizontal center-aligning half-spacing layout invoice-action"
+                          >
+                              ${latestInvoice.hosted_invoice_url
+                                  ? html`<span>View Invoice</span
+                                        ><pl-icon icon="arrow-right" aria-hidden="true"></pl-icon>`
+                                  : ""}
+                          </div>
+                          ${latestInvoice.lines.data.length > 1
+                              ? html`
+                                    <div class="bold">
+                                        ${new Intl.NumberFormat(country, {
+                                            style: "currency",
+                                            currency: latestInvoice.currency,
+                                        }).format(latestInvoice.total / 100)}
+                                    </div>
+                                `
+                              : ""}
+                      </div>
+                      ${paymentError
+                          ? html`
+                                <div class="top-margined bold">
+                                    <pl-icon icon="error" class="inline"></pl-icon>
+                                    ${paymentError.message || "There was a problem with your payment method."}
+                                </div>
+                            `
+                          : ""}
+                  </div>
+              `
+            : "";
+
+        const cardLabel = (last4: string) => html`
+            using
+            <strong class="left-half-margined nowrap"
+                ><pl-icon icon="credit" class="inline"></pl-icon> •••• ${last4}</strong
+            >
+        `;
+
         return html`
             <div class="vertical layout">
                 <div class="padded">
-                    <div class="horizontal start-aligning layout uppercase semibold">
-                        <div class="stretch section-title">${tierInfo.name}</div>
-                        <div class="tiny tag ${["active", "trialing"].includes(status) ? "highlighted" : "warning"}">
-                            ${status}
+                    <div class="horizontal center-aligning wrapping spacing layout">
+                        <div class="stretch large semibold">${tierInfo.name}</div>
+                        <div class="horizontal center-aligning spacing layout">
+                            ${item?.quantity && item.quantity > 1
+                                ? html`
+                                      <div
+                                          class="small tag uppercase semibold nowrap horizontal center-aligning spacing layout"
+                                      >
+                                          <pl-icon icon="members" class="inline" aria-hidden="true"></pl-icon>
+                                          <span>${item.quantity} seats</span>
+                                      </div>
+                                  `
+                                : ""}
+                            <div
+                                class="small tag uppercase semibold ${["active", "trialing"].includes(status)
+                                    ? "highlighted"
+                                    : "warning"}"
+                            >
+                                ${status}
+                            </div>
                         </div>
                     </div>
                     ${subscription
@@ -1209,95 +1350,63 @@ export class StripeProvisioner extends BasicProvisioner {
                                       ? html`<pl-icon icon="error" class="inline"></pl-icon>
                                             Payment failed
                                             ${paymentError.payment_method?.card
-                                                ? html`
-                                                      using <pl-icon icon="credit" class="inline"></pl-icon> ••••
-                                                      ${paymentError.payment_method.card.last4}
-                                                  `
+                                                ? cardLabel(paymentError.payment_method.card.last4)
                                                 : ""} `
                                       : subscription.cancel_at_period_end
                                       ? html` Cancels on ${periodEnd} `
                                       : html`
                                             Renews on ${periodEnd}
-                                            ${paymentMethod?.card
-                                                ? html`
-                                                      using <pl-icon icon="credit" class="inline"></pl-icon> ••••
-                                                      ${paymentMethod.card.last4}
-                                                  `
-                                                : ""}
+                                            ${paymentMethod?.card ? cardLabel(paymentMethod.card.last4) : ""}
                                         `}
                               </div>
                           `
                         : ""}
                 </div>
-                <div class="box vertical layout stretch">
-                    <div class="small">
-                        ${tierInfo.features
-                            .map(
-                                (feature) => html`
-                                    <div class="padded list-item start-aligning spacing horizontal layout">
-                                        <pl-icon icon="check"></pl-icon>
-                                        <div class="stretch">${feature}</div>
-                                    </div>
-                                `
-                            )
-                            .join("")}
-                        ${tierInfo.disabledFeatures
-                            .map(
-                                (feature) => html`
-                                    <div class="padded list-item start-aligning spacing horizontal layout">
-                                        <pl-icon icon="cancel"></pl-icon>
-                                        <div class="stretch"><s>${feature}</s></div>
-                                    </div>
-                                `
-                            )
-                            .join("")}
-                        <div class="padded list-item spacing vertical layout">
-                            ${subscription
-                                ? html`
-                                      ${item?.quantity && item.quantity > 1
-                                          ? html`
-                                                <div class="text-centering padded bottom-margined">
-                                                    <strong>Current seats:</strong>
-                                                    ${item.quantity}
-                                                </div>
-                                            `
-                                          : ""}
-                                      ${subscription.cancel_at_period_end
-                                          ? html`
-                                                <a
-                                                    href="${await this._getPortalUrl(
-                                                        account,
-                                                        PortalAction.ReactivateSubscription
-                                                    )}"
-                                                >
-                                                    <button class="primary text-centering fill-horizontally">
-                                                        Reactive
-                                                    </button>
-                                                </a>
-                                            `
-                                          : html`
-                                                <a
-                                                    href="${await this._getPortalUrl(
-                                                        account,
-                                                        PortalAction.UpdateSubscription,
-                                                        tier
-                                                    )}"
-                                                >
-                                                    <button class="text-centering fill-horizontally">Update</button>
-                                                </a>
-                                                <a href="#billing-plans">
-                                                    <button class="primary text-centering fill-horizontally">
-                                                        Switch Plan
-                                                    </button>
-                                                </a>
-                                            `}
-                                  `
-                                : html`
-                                      <a href="#billing-plans">
-                                          <button class="primary text-centering fill-horizontally">Upgrade</button>
-                                      </a>
-                                  `}
-                        </div>
+                <div class="vertical layout stretch">
+                    <div class="vertically-padded spacing vertical layout">
+                        ${subscription?.cancel_at_period_end
+                            ? html`
+                                  <a href="${await this._getPortalUrl(account, PortalAction.ReactivateSubscription)}">
+                                      <button class="click hover primary text-centering fill-horizontally">
+                                          Reactivate
+                                      </button>
+                                  </a>
+                              `
+                            : html`
+                                  ${seatPriceId
+                                      ? html`
+                                            <a href="${await this._getPortalUrl(account, PortalAction.ManageSeats)}">
+                                                <button class="click hover text-centering fill-horizontally">
+                                                    Manage Seats
+                                                </button>
+                                            </a>
+                                        `
+                                      : ""}
+                                  <details class="change-plan" data-dialog>
+                                      <summary class="click hover text-centering semibold">
+                                          ${subscription ? "Switch Plan" : "Upgrade"}
+                                          <pl-icon icon="chevron-down" aria-hidden="true"></pl-icon>
+                                      </summary>
+                                      ${await this._renderPlans(
+                                          [Tier.Free, Tier.Premium, Tier.Family, Tier.Team, Tier.Business],
+                                          account
+                                      )}
+                                  </details>
+                                  ${subscription
+                                      ? html`
+                                            <a
+                                                href="${await this._getPortalUrl(
+                                                    account,
+                                                    PortalAction.CancelSubscription
+                                                )}"
+                                            >
+                                                <button class="click hover negative text-centering fill-horizontally">
+                                                    Cancel Subscription
+                                                </button>
+                                            </a>
+                                        `
+                                      : ""}
+                              `}
                     </div>
                 </div>
             </div>
@@ -1305,9 +1414,11 @@ export class StripeProvisioner extends BasicProvisioner {
                 ? html`
                       <div class="vertical layout">
                           <div class="padded">
-                              <div class="horizontal start-aligning layout uppercase semibold">
-                                  <div class="stretch section-title">Latest Invoice</div>
-                                  <div class="tiny tag ${paymentError ? "negative" : ""} highlighted">
+                              <div class="horizontal center-aligning layout">
+                                  <div class="stretch large semibold">Latest Invoice</div>
+                                  <div
+                                      class="small tag uppercase semibold ${paymentError ? "negative" : ""} highlighted"
+                                  >
                                       ${paymentError ? "failed payment" : latestInvoice.status}
                                   </div>
                               </div>
@@ -1315,58 +1426,18 @@ export class StripeProvisioner extends BasicProvisioner {
                                   ${new Date(latestInvoice.created * 1000).toLocaleDateString(country)}
                               </div>
                           </div>
-                          <div class="box vertical layout stretch">
+                          <div class="vertical layout stretch">
                               <div>
-                                  <a
-                                      href="${latestInvoice.hosted_invoice_url!}"
-                                      class="${paymentError ? "negative highlighted" : ""}"
-                                  >
-                                      <div class="small double-padded list-item">
-                                          ${latestInvoice.lines.data
-                                              .map(
-                                                  (line) => html`
-                                                      <div class="spacing horizontal layout">
-                                                          <div class="stretch">${line.description}</div>
-                                                          <div class="bold">
-                                                              ${new Intl.NumberFormat(country, {
-                                                                  style: "currency",
-                                                                  currency: line.currency,
-                                                              }).format(line.amount / 100)}
-                                                          </div>
-                                                      </div>
-                                                  `
-                                              )
-                                              .join("")}
-                                          ${latestInvoice.lines.data.length > 1
-                                              ? html`
-                                                    <div class="horizontal top-margined layout">
-                                                        <div class="stretch"></div>
-                                                        <div
-                                                            class="bold padded"
-                                                            style="margin-right: -0.5em; border-top: solid 1px;"
-                                                        >
-                                                            ${new Intl.NumberFormat(country, {
-                                                                style: "currency",
-                                                                currency: latestInvoice.currency,
-                                                            }).format(latestInvoice.total / 100)}
-                                                        </div>
-                                                    </div>
-                                                `
-                                              : ""}
-                                          ${paymentError
-                                              ? html`
-                                                    <div class="top-margined bold">
-                                                        <pl-icon icon="error" class="inline"></pl-icon>
-                                                        ${paymentError.message ||
-                                                        "There was a problem with your payment method."}
-                                                    </div>
-                                                `
-                                              : ""}
-                                      </div>
-                                  </a>
-                                  <div class="small padded list-item spacing vertical layout">
-                                      <a href="${await this._getPortalUrl(account)}">
-                                          <button class="text-centering fill-horizontally">All Invoices</button>
+                                  ${latestInvoice.hosted_invoice_url
+                                      ? html`<a href="${latestInvoice.hosted_invoice_url}" class="invoice-link plain"
+                                            >${invoiceDetails}</a
+                                        >`
+                                      : invoiceDetails}
+                                  <div class="vertically-padded spacing vertical layout">
+                                      <a href="${await this._getPortalUrl(account, PortalAction.ViewInvoices)}">
+                                          <button class="click hover text-centering fill-horizontally">
+                                              All Invoices
+                                          </button>
                                       </a>
                                   </div>
                               </div>
@@ -1387,15 +1458,14 @@ export class StripeProvisioner extends BasicProvisioner {
         const paymentError = paymentIntent?.last_payment_error;
         return html`
             <div class="vertical layout">
-                <div class="padded uppercase semibold section-title">Billing Address</div>
-                <div class="box vertical layout stretch">
-                    <div class="small vertical layout">
-                        <div class="list-item padded">
-                            <div class="small highlighted">Email</div>
+                <div class="vertical layout stretch">
+                    <div class="vertical layout">
+                        <div class="padded">
+                            <div class="tiny input-label">Email</div>
                             <div>${customer.email}</div>
                         </div>
-                        <div class="list-item padded">
-                            <div class="small highlighted">Address</div>
+                        <div class="padded">
+                            <div class="tiny input-label">Address</div>
                             ${customer.name ? html`<div>${customer.name}</div>` : ""}
                             ${customer.address?.line1 ? html`<div>${customer.address?.line1}</div>` : ""}
                             ${customer.address?.line2 ? html`<div>${customer.address?.line2}</div>` : ""}
@@ -1405,15 +1475,15 @@ export class StripeProvisioner extends BasicProvisioner {
                         </div>
                         ${customer.tax_ids?.data[0]
                             ? html`
-                                  <div class="list-item padded">
-                                      <div class="small highlighted">Tax ID</div>
+                                  <div class="padded">
+                                      <div class="tiny input-label">Tax ID</div>
                                       <div>${customer.tax_ids.data[0].value}</div>
                                   </div>
                               `
                             : ""}
-                        <div class="padded list-item">
+                        <div class="vertically-padded">
                             <a href="${await this._getPortalUrl(account, PortalAction.UpdateBillingInfo)}">
-                                <button class="text-centering fill-horizontally">Update</button>
+                                <button class="click hover text-centering fill-horizontally">Update</button>
                             </a>
                         </div>
                     </div>
@@ -1421,24 +1491,27 @@ export class StripeProvisioner extends BasicProvisioner {
             </div>
 
             <div class="vertical layout">
-                <div class="padded uppercase semibold section-title">Payment Methods</div>
-                <div class="box vertical layout stretch">
-                    <div class="small vertical layout">
+                <h2 class="padded uppercase semibold section-title">Payment Methods</h2>
+                <div class="vertical layout stretch">
+                    <div class="vertical layout">
                         ${paymentMethods
                             .map(({ id, card }) => {
                                 return html`
                                     ${card
                                         ? html`
-                                              <div class="double-padded list-item">
+                                              <div class="padded">
                                                   <div class="center-aligning spacing horizontal layout">
                                                       <pl-icon icon="credit"></pl-icon>
-                                                      <div class="stretch">•••• ${card.last4}</div>
-                                                      <div class="subtle">
+                                                      <div class="stretch">
+                                                          ${cardBrands.get(card.brand) || ""}
+                                                          <span class="nowrap">•••• ${card.last4}</span>
+                                                      </div>
+                                                      <div class="small subtle nowrap">
                                                           Expires ${card.exp_month} / ${card.exp_year}
                                                       </div>
                                                   </div>
                                                   ${paymentError && paymentError.payment_method?.id === id
-                                                      ? html`<div class="negative highlighted top-margined">
+                                                      ? html`<div class="small negative highlighted top-margined">
                                                             <pl-icon icon="error" class="inline"></pl-icon>
                                                             ${paymentError.message ||
                                                             "There was a problem with your payment method."}
@@ -1450,16 +1523,18 @@ export class StripeProvisioner extends BasicProvisioner {
                                 `;
                             })
                             .join("")}
-                        <div class="padded list-item stretch">
+                        <div class="vertically-padded stretch">
                             ${paymentMethods.length
                                 ? html`
-                                      <a href="${await this._getPortalUrl(account)}">
-                                          <button class="text-centering fill-horizontally">Update</button>
+                                      <a href="${await this._getPortalUrl(account, PortalAction.ViewPaymentMethods)}">
+                                          <button class="click hover text-centering fill-horizontally">Update</button>
                                       </a>
                                   `
                                 : html`
                                       <a href="${await this._getPortalUrl(account, PortalAction.AddPaymentMethod)}">
-                                          <button class="text-centering fill-horizontally">Add Payment Method</button>
+                                          <button class="click hover text-centering fill-horizontally">
+                                              Add Payment Method
+                                          </button>
                                       </a>
                                   `}
                         </div>
@@ -1475,33 +1550,23 @@ export class StripeProvisioner extends BasicProvisioner {
         latestInvoice: Stripe.Invoice | null
     ): Promise<RichContent> {
         return {
+            styles: stripeStyles,
             type: "html",
             content: html`
                 <div>
-                    <h2 class="padded">Subscription</h2>
+                    <h2 class="padded uppercase semibold section-title">Subscription</h2>
 
-                    <div class="grid" style="--grid-column-width: 15em; align-items: start;">
+                    <div class="vertical spacing layout">
                         ${await this._renderSubscription(account, paymentMethods, latestInvoice)}
                     </div>
                 </div>
 
                 <div>
-                    <h2 class="padded">Billing Info</h2>
+                    <h2 class="padded uppercase semibold section-title">Billing Info</h2>
 
-                    <div class="grid" style="--grid-column-width: 15em; align-items: start;">
+                    <div class="vertical spacing layout">
                         ${await this._renderCustomerInfo(account, paymentMethods, latestInvoice)}
                     </div>
-                </div>
-
-                <h2 class="padded" id="billing-plans">Plans</h2>
-                <div class="grid" style="--grid-column-width: 13em">
-                    ${(
-                        await Promise.all(
-                            [Tier.Free, Tier.Premium, Tier.Family, Tier.Team, Tier.Business]
-                                // .filter((t) => this._tiers[t].order >= this._tiers[tier].order)
-                                .map((tier) => this._renderTier(tier, account))
-                        )
-                    ).join("\n")}
                 </div>
             `,
         };

@@ -248,6 +248,15 @@ export const misc = css`
         display: none;
     }
 
+    .settings-content {
+        --scroller-inner-padding: 0 var(--spacing);
+    }
+
+    .settings-content > * {
+        max-width: 35em;
+        margin-inline: auto;
+    }
+
     .settings-title {
         padding: var(--button-padding-skinny, 0.3em);
         border: var(--button-border-width, 1px) solid transparent;

@@ -215,6 +215,10 @@ export const icons: Record<string, TemplateResult> = {
     passport: svg`<rect x="4" y="2" width="16" height="20" rx="1.5" />
     <circle cx="12" cy="10" r="5" />
     <path d="M7 10h10M12 5c-3 3-3 7 0 10 3-3 3-7 0-10ZM9 19h6" />`,
+    passkey: svg`<circle cx="8" cy="7" r="4" />
+    <path d="M2 20v-1a6 6 0 0 1 10-4.5" />
+    <circle cx="18" cy="11" r="3.5" />
+    <path d="M18 14.5V22m0-4h3m-3 3h2" />`,
     password: svg`<path d="M12 3v18M4 7l16 10M4 17 20 7" />`,
     phone: svg`<path d="m4 3 4-1 3 6-3 2a13 13 0 0 0 6 6l2-3 6 3-1 4c-1 4-10 0-14-4S0 4 4 3Z" />`,
     qrcode: svg`<rect x="3" y="3" width="6" height="6" rx="1.5" />

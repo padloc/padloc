@@ -838,6 +838,7 @@ export class Controller extends API {
         }
 
         return new AuthInfo({
+            serverCapabilities: ["passkeys"],
             trustedDevices: auth.trustedDevices,
             authenticators: auth.authenticators,
             mfaOrder: auth.mfaOrder,
@@ -1471,8 +1472,17 @@ export class Controller extends API {
         return vault;
     }
 
-    async updateVault({ id, keyParams, encryptionParams, accessors, encryptedData, revision }: Vault) {
+    async updateVault({
+        id,
+        keyParams,
+        encryptionParams,
+        accessors,
+        encryptedData,
+        revision,
+        requiresPasskeySupport,
+    }: Vault) {
         const { account, provisioning } = this._requireAuth();
+        const supportsPasskeys = requiresPasskeySupport === true;
 
         const vault = await this.storage.get(Vault, id);
         const org = vault.org && (await this.storage.get(Org, vault.org.id));
@@ -1502,6 +1512,13 @@ export class Controller extends API {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
         }
 
+        if (vault.requiresPasskeySupport && !supportsPasskeys) {
+            throw new Err(
+                ErrorCode.UNSUPPORTED_VERSION,
+                "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes."
+            );
+        }
+
         if (prov.status === ProvisioningStatus.Frozen) {
             throw new Err(
                 ErrorCode.PROVISIONING_NOT_ALLOWED,
@@ -1520,7 +1537,13 @@ export class Controller extends API {
         }
 
         // Update vault properties
-        Object.assign(vault, { keyParams, encryptionParams, accessors, encryptedData });
+        Object.assign(vault, {
+            keyParams,
+            encryptionParams,
+            accessors,
+            encryptedData,
+            requiresPasskeySupport: supportsPasskeys,
+        });
 
         // update revision
         vault.revision = await uuid();

@@ -56,11 +56,6 @@ export class Settings extends StateMixin(Routing(View)) {
     static styles = [
         ...View.styles,
         css`
-            .wrapper {
-                max-width: 30em;
-                margin: 0 auto;
-            }
-
             nav {
                 padding-inline: var(--spacing);
             }
@@ -133,19 +128,6 @@ export class Settings extends StateMixin(Routing(View)) {
                                 <div
                                     role="link"
                                     class="menu-item horizontal layout"
-                                    aria-selected=${this._page === "billing"}
-                                    @click=${() => this.go("settings/billing")}
-                                    ?hidden=${!app.getAccountProvisioning().billingPage}
-                                >
-                                    <pl-icon icon="billing"></pl-icon>
-                                    <div class="stretch ellipsis">${$l("Billing")}</div>
-                                    ${app.getAccountProvisioning().status !== ProvisioningStatus.Active
-                                        ? html` <pl-icon icon="warning" class="negative highlighted"></pl-icon> `
-                                        : ""}
-                                </div>
-                                <div
-                                    role="link"
-                                    class="menu-item horizontal layout"
                                     aria-selected=${this._page === "extension"}
                                     @click=${() => this.go("settings/extension")}
                                     ?hidden=${!this._isWebExtension}
@@ -161,6 +143,19 @@ export class Settings extends StateMixin(Routing(View)) {
                                 >
                                     <pl-icon icon="user"></pl-icon>
                                     <div class="stretch ellipsis">${$l("Account")}</div>
+                                </div>
+                                <div
+                                    role="link"
+                                    class="menu-item horizontal layout"
+                                    aria-selected=${this._page === "billing"}
+                                    @click=${() => this.go("settings/billing")}
+                                    ?hidden=${!app.getAccountProvisioning().billingPage}
+                                >
+                                    <pl-icon icon="billing"></pl-icon>
+                                    <div class="stretch ellipsis">${$l("Billing")}</div>
+                                    ${app.getAccountProvisioning().status !== ProvisioningStatus.Active
+                                        ? html` <pl-icon icon="warning" class="negative highlighted"></pl-icon> `
+                                        : ""}
                                 </div>
                             </pl-list>
                         </nav>

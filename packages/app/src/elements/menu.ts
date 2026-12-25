@@ -4,6 +4,7 @@ import { Vault } from "@padloc/core/src/vault";
 import { app } from "../globals";
 import { shared } from "../styles";
 import { alert } from "../lib/dialog";
+import { checkSecurityReportDisabled } from "../lib/provisioning";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
 import "./logo";
@@ -32,7 +33,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
     async handleRoute(
         [page, id, subPage]: [string, string, string],
-        { vault, tag, favorites, recent, attachments, host }: { [prop: string]: string }
+        { vault, tag, favorites, recent, attachments, passkeys, host }: { [prop: string]: string }
     ) {
         this._expanded.clear();
         switch (page) {
@@ -52,6 +53,8 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     this.selected = "recent";
                 } else if (attachments) {
                     this.selected = "attachments";
+                } else if (passkeys) {
+                    this.selected = "passkeys";
                 } else if (host) {
                     this.selected = "host";
                 } else {
@@ -558,6 +561,18 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                         <div class="small subtle">${count.attachments}</div>
                     </div>
 
+                    <div
+                        class="menu-item"
+                        @click=${() => this._goTo("items", { passkeys: true })}
+                        aria-selected=${this.selected === "passkeys"}
+                    >
+                        <pl-icon icon="passkey"></pl-icon>
+
+                        <div class="stretch">${$l("Passkeys")}</div>
+
+                        <div class="small subtle">${count.passkeys}</div>
+                    </div>
+
                     ${app.authInfo?.invites.length
                         ? html`
                               ${app.authInfo.invites.map(
@@ -580,7 +595,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
                     <div
                         class="menu-item"
-                        @click=${() => this._goTo("report")}
+                        @click=${() => !checkSecurityReportDisabled() && this._goTo("report")}
                         aria-selected=${this.selected === "report"}
                         ?hidden=${app.getAccountFeatures().securityReport.hidden}
                     >

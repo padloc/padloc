@@ -9,6 +9,8 @@ import { debounce } from "@padloc/core/src/util";
 import { bytesToBase64, base64ToBytes } from "@padloc/core/src/encoding";
 import { Storable } from "@padloc/core/src/storage";
 import { VaultItem } from "@padloc/core/src/item";
+import { approvalPopupParam } from "./passkeys/protocol";
+import type { PasskeyApprovalDialog } from "./passkeys/dialog";
 // import { messageTab } from "./message";
 
 const notifyStateChanged = debounce(() => {
@@ -30,6 +32,7 @@ class RouterState extends Storable {
 }
 
 export class ExtensionApp extends App {
+    private _passkeyApproval?: PasskeyApprovalDialog;
     private _isLocked = true;
     private _isLoggedIn = false;
     private _unlockId?: string;
@@ -38,6 +41,10 @@ export class ExtensionApp extends App {
     private _handoffToken = new URLSearchParams(window.location.search).get("handoff");
     private _handoffLoaded = false;
     private _handoffRunning = false;
+
+    private get _passkeyApprovalToken() {
+        return new URLSearchParams(window.location.search).get(approvalPopupParam);
+    }
     private _handoffStarting = false;
     private _lastMatchingItems: string[] = [];
 
@@ -245,6 +252,36 @@ export class ExtensionApp extends App {
     }
 
     async load() {
+        const passkeyApprovalToken = this._passkeyApprovalToken;
+        if (passkeyApprovalToken) {
+            // Read the snapshot without starting a second popup sync. If
+            // needed, the existing unlock screen takes over before approval.
+            const { PasskeyApprovalDialog } = await import("./passkeys/dialog");
+            await this.app.load(false);
+            const spinner = document.querySelector<HTMLElement>(".spinner");
+            if (spinner) spinner.style.display = "none";
+            this.classList.add("loaded");
+            const approval = (this._passkeyApproval = new PasskeyApprovalDialog());
+            this.appendChild(approval);
+            approval.connect(
+                passkeyApprovalToken,
+                () => this.router.go("unlock", undefined, true),
+                (id) => void this._openSavedPasskey(id)
+            );
+            return;
+        }
+        await this._loadPopup();
+    }
+
+    private async _openSavedPasskey(id: string) {
+        this._passkeyApproval?.remove();
+        this._passkeyApproval = undefined;
+        history.replaceState(history.state, "", browser.runtime.getURL("popup.html") + location.hash);
+        // Load the worker's saved snapshot before opening the item.
+        await this._loadPopup(id);
+    }
+
+    private async _loadPopup(savedPasskeyId?: string) {
         await super.load();
 
         if (this.app.state.locked) {
@@ -270,7 +307,10 @@ export class ExtensionApp extends App {
         const routerState = await this._getRouterState();
         this._lastMatchingItems = routerState.lastMatchingItems;
 
-        if (this._showMatchingItems(routerState.path, routerState.params)) {
+        if (savedPasskeyId) {
+            this.router.go(`items/${encodeURIComponent(savedPasskeyId)}`, {}, true);
+            await this._saveRouterState();
+        } else if (this._showMatchingItems(routerState.path, routerState.params)) {
             // Already navigated
         } else if (!this.app.state.locked && routerState.path === "unlock") {
             // A helper can finish authentication without going through the
@@ -313,6 +353,18 @@ export class ExtensionApp extends App {
     }
 
     async stateChanged() {
+        if (this._passkeyApprovalToken) {
+            this.requestUpdate();
+            const { locked, loggedIn } = this.app.state;
+            if (this._passkeyApproval?.waitingForUnlock && this._isLocked && !locked) {
+                this._isLocked = false;
+                void this._unlocked();
+            }
+            this._isLocked = locked;
+            if (this._isLoggedIn && !loggedIn) this._loggedOut();
+            this._isLoggedIn = loggedIn;
+            return;
+        }
         super.stateChanged();
         notifyStateChanged();
         if (this._isLocked !== this.app.state.locked) {
@@ -333,11 +385,18 @@ export class ExtensionApp extends App {
         const epoch = this._unlockEpoch;
         const accountId = this.state.account.id;
         const masterKey = bytesToBase64(this.state.account.masterKey);
+        const passkeyApproval = this._passkeyApproval?.waitingForUnlock ? this._passkeyApproval : undefined;
         this._wrapper.classList.toggle("active", true);
         try {
             await this.app.save();
             if (epoch !== this._unlockEpoch || this.app.state.locked) {
                 return;
+            }
+            if (passkeyApproval) {
+                // Drain the unlock screen's sync before the worker takes over.
+                // Only the background remains unlocked for passkey approval.
+                await this.app.lock();
+                if (epoch !== this._unlockEpoch) return;
             }
             const unlockState = (await browser.runtime.sendMessage({
                 type: "unlocked",
@@ -347,6 +406,7 @@ export class ExtensionApp extends App {
             })) as UnlockResponse | null;
             if (epoch === this._unlockEpoch && unlockState) {
                 this._unlockId = unlockState.id;
+                passkeyApproval?.resume(unlockState.id);
                 if (this._handoffToken) {
                     // Completion closes this very page. Its message channel
                     // may disappear before a reply; that is not an unlock failure.

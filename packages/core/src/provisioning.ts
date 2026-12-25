@@ -38,6 +38,8 @@ export class AccountQuota extends Serializable {
 }
 
 export type RichContent = {
+    /** Optional presentation for sandboxed provisioning HTML only. */
+    styles?: string;
     type: "plain" | "markdown" | "html";
     content: string;
 };

@@ -300,6 +300,10 @@
     ""
   ],
   [
+    "CSV exports omit passkeys. Choose encrypted export to back them up.",
+    ""
+  ],
+  [
     "Export {0} Items",
     "{0} Ögeyi Dışa Aktar"
   ],
@@ -362,6 +366,10 @@
   [
     "Enter Field Name",
     "Alan Adı Gir"
+  ],
+  [
+    "Remove Field",
+    "Alanı Sil"
   ],
   [
     "Generate Password",
@@ -748,6 +756,30 @@
     "Alan Ekle"
   ],
   [
+    "Passkey",
+    ""
+  ],
+  [
+    "Passkeys",
+    ""
+  ],
+  [
+    "Created",
+    ""
+  ],
+  [
+    "Last used",
+    "Son kullanım"
+  ],
+  [
+    "Never",
+    "Asla"
+  ],
+  [
+    "Remove passkey",
+    ""
+  ],
+  [
     "Attachments",
     "Eklentiler"
   ],
@@ -804,8 +836,12 @@
     "Bu alanı silmek istediğinize emin misiniz?"
   ],
   [
-    "Remove Field",
-    "Alanı Sil"
+    "Delete this passkey from Padloc? To revoke it, also remove it from your account’s security settings on {0}.",
+    ""
+  ],
+  [
+    "Delete this item and all its passkeys? To revoke them, also remove them from the websites where you registered them.",
+    ""
   ],
   [
     "Are you sure you want to delete this item?",
@@ -866,6 +902,10 @@
   [
     "You don't have any attachments yet.",
     "Henüz bir eklentiniz yok."
+  ],
+  [
+    "You don't have any passkeys yet.",
+    ""
   ],
   [
     "You don't have any favorites yet.",
@@ -1416,10 +1456,6 @@
     "Son Senk:"
   ],
   [
-    "Never",
-    "Asla"
-  ],
-  [
     "{0} Items",
     "{0} Kayıt"
   ],
@@ -1560,6 +1596,14 @@
     "Kriptografik Anahtarları Döndür"
   ],
   [
+    "Billing",
+    "Faturalandırma"
+  ],
+  [
+    "Manage Billing",
+    ""
+  ],
+  [
     "Change Organization Name",
     "Organizasyon Adını Değiştir"
   ],
@@ -1604,15 +1648,19 @@
     "Kasa Oluştur"
   ],
   [
-    "Organization",
-    ""
-  ],
-  [
     "This org is frozen",
     "Bu organizasyonun dondurulmuş"
   ],
   [
     "Review Billing",
+    ""
+  ],
+  [
+    "Frozen",
+    ""
+  ],
+  [
+    "Organization",
     ""
   ],
   [
@@ -1760,6 +1808,10 @@
     ""
   ],
   [
+    "Drag to reorder or use the up and down arrow keys",
+    "Sıralamak için sürükleyin veya yukarı ve aşağı ok tuşlarını kullanın"
+  ],
+  [
     "Clear search",
     ""
   ],
@@ -1834,10 +1886,6 @@
   [
     "Account Actions",
     ""
-  ],
-  [
-    "Billing",
-    "Faturalandırma"
   ],
   [
     "Display",
@@ -2580,7 +2628,63 @@
     "Güncelleme Mevcut"
   ],
   [
-    "Created",
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    ""
+  ],
+  [
+    "Create New Item",
+    ""
+  ],
+  [
+    "Saved passkey to {0}.",
+    ""
+  ],
+  [
+    "Passkey Saved",
+    ""
+  ],
+  [
+    "Open Item",
+    ""
+  ],
+  [
+    "Save Passkey",
+    ""
+  ],
+  [
+    "Sign In",
+    ""
+  ],
+  [
+    "Save passkey in Padloc?",
+    ""
+  ],
+  [
+    "Use passkey to sign in?",
+    ""
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    ""
+  ],
+  [
+    "Save to",
+    ""
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    ""
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    ""
+  ],
+  [
+    "Working…",
+    ""
+  ],
+  [
+    "Use Another Provider",
     ""
   ],
   [
@@ -2718,6 +2822,10 @@
   [
     "Syncing local changes failed because you don't have write permissions for this vault.",
     "Yerel değişiklikler senkronize edilemedi çünkü bu kasaya yazma izniniz yok."
+  ],
+  [
+    "Update your Padloc server to sync vaults containing passkeys.",
+    ""
   ],
   [
     "This group name is not available!",

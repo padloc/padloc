@@ -7,9 +7,10 @@ import {
     RichContent,
 } from "@padloc/core/src/provisioning";
 import { $l } from "@padloc/locale/src/translate";
-import { html } from "lit";
+
 import { alert } from "./dialog";
-import "../elements/rich-content";
+import { app } from "../globals";
+import { renderProvisioningContent } from "../elements/provisioning-content";
 import { openExternalUrl } from "@padloc/core/src/platform";
 
 export function checkFeatureDisabled(feature: Feature): boolean;
@@ -21,7 +22,26 @@ export function checkFeatureDisabled(feature: Feature | OrgFeature, isOwner?: bo
     return feature.disabled;
 }
 
-async function alertMessage(message: string | RichContent, action?: { label: string; url: string }, title?: string) {
+// The combined report is available if any visible organization provides access.
+export function checkSecurityReportDisabled() {
+    const personal = app.getAccountFeatures().securityReport;
+    if (
+        !personal.disabled ||
+        app.orgs.some((org) => {
+            const feature = app.getOrgFeatures(org).securityReport;
+            return !feature.hidden && !feature.disabled;
+        })
+    )
+        return false;
+
+    return checkFeatureDisabled(personal);
+}
+
+export async function alertMessage(
+    message: string | RichContent,
+    action?: { label: string; url: string },
+    title?: string
+) {
     if (typeof message === "string") {
         message = {
             type: "plain",
@@ -29,19 +49,16 @@ async function alertMessage(message: string | RichContent, action?: { label: str
         } as RichContent;
     }
 
-    const choice = await alert(
-        html`<pl-rich-content .content=${message.content} .type=${message.type}></pl-rich-content>`,
-        {
-            icon: "info-round",
-            width: "auto",
-            maxWidth: message?.type === "html" ? "100%" : "",
-            options: action ? [action.label!, $l("Dismiss")] : [$l("Dismiss")],
-            type: !action ? "choice" : "info",
-            title,
-            hideOnDocumentVisibilityChange: true,
-            zIndex: 20,
-        }
-    );
+    const choice = await alert(renderProvisioningContent(message), {
+        icon: title ? "info-round" : null,
+        width: message.styles ? "32rem" : "auto",
+        maxWidth: message?.type === "html" ? "100%" : "",
+        options: action ? [action.label!, $l("Dismiss")] : [$l("Dismiss")],
+        type: !action ? "choice" : "info",
+        title,
+        hideOnDocumentVisibilityChange: true,
+        zIndex: 20,
+    });
     if (action && choice === 0) {
         openExternalUrl(action.url);
     }
@@ -55,7 +72,7 @@ export async function alertDisabledFeature(feature: Feature | OrgFeature, isOwne
     alertMessage(
         message || "",
         feature.actionLabel && feature.actionUrl ? { label: feature.actionLabel, url: feature.actionUrl } : undefined,
-        $l("Feature Unavailable")
+        message?.styles ? undefined : $l("Feature Unavailable")
     );
 }
 
