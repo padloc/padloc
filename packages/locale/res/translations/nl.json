@@ -116,6 +116,10 @@
     "Downloaden mislukt."
   ],
   [
+    "Need to download attachment first!",
+    "Download eerst de bijlage."
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Wil je dit bestand op je schijf opslaan? Let op! Het bestand staat dan onbeschermd op je schijf en is daar voor anderen leesbaar."
   ],
@@ -188,8 +192,8 @@
     "Het klembord kan niet worden gewist. Probeer het opnieuw."
   ],
   [
-    "More",
-    "Meer"
+    "More colors",
+    "Meer kleuren"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Space maken"
   ],
   [
-    "All Vaults",
-    "Alle kluizen"
-  ],
-  [
     "Export Data",
     "Gegevens exporteren"
+  ],
+  [
+    "All Vaults",
+    "Alle kluizen"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "Wachtwoord kiezen"
   ],
   [
+    "Enter Password",
+    "Wachtwoord invoeren"
+  ],
+  [
     "Please choose a password!",
     "Kies een wachtwoord."
   ],
   [
     "Please repeat the password!",
     "Herhaal het wachtwoord."
+  ],
+  [
+    "Repeat Password",
+    "Wachtwoord herhalen"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "QR-code scannen"
-  ],
-  [
-    "Enter Password",
-    "Wachtwoord invoeren"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "lengte"
   ],
   [
+    "Regenerate",
+    "Opnieuw genereren"
+  ],
+  [
     "Remove {0} from group",
     "{0} uit de groep verwijderen"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "Geen groep geselecteerd."
+  ],
+  [
+    "Enter Group Name",
+    "Voer de groepsnaam in"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "Niet nu"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} nodigt je uit om in Padloc lid te worden van {1}."
+  ],
+  [
+    "Hi there!",
+    "Hallo!"
+  ],
+  [
+    "Someone",
+    "Iemand"
+  ],
+  [
     "This invite has expired",
     "Deze uitnodiging is verlopen"
   ],
@@ -736,6 +764,10 @@
     "{0} is toegevoegd aan je Space!"
   ],
   [
+    "Member Added",
+    "Lid toegevoegd"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "Uitnodiging bevestigen mislukt"
   ],
@@ -752,8 +784,24 @@
     "{0} heeft je uitnodiging geaccepteerd voor"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Er is een verzoek om het lidmaatschap te bevestigen verzonden naar:"
+  ],
+  [
+    "An invite was sent to:",
+    "Er is een uitnodiging verzonden naar:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Deze persoon heeft ook de volgende bevestigingscode nodig. Deel die apart met de ontvanger."
+  ],
+  [
+    "Confirm",
+    "Bevestigen"
+  ],
+  [
+    "Add Member",
+    "Lid toevoegen"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "Veld"
+  ],
+  [
+    "Attachment",
+    "Bijlage"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "Bestand geüpload."
+  ],
+  [
+    "Upload Complete",
+    "Upload voltooid"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Ongeldige code. Probeer het opnieuw."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "De hoofdwachtwoorden komen niet overeen. Probeer het opnieuw."
   ],
   [
+    "Incorrect Master Password",
+    "Onjuist hoofdwachtwoord"
+  ],
+  [
     "Server error.",
     "Serverfout."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Je hebt nog geen Padloc 4-account, maar we hebben een account uit een oudere versie gevonden. Wil je je account nu overzetten naar Padloc 4?"
+  ],
+  [
+    "Account Migration",
+    "Accountmigratie"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "Beheerportaal"
   ],
   [
-    "has invited you to join their Space",
-    "heeft je uitgenodigd voor een Space"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Voordat je de uitnodiging kunt accepteren, moeten we **een account voor je maken**. Dit duurt maar even."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "Om de uitnodiging te accepteren, moet je je eerst **aanmelden**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Let op:** deze uitnodiging is bedoeld voor **{0}**, maar je hebt **{1}** ingevoerd."
+  ],
+  [
+    "Switch to {0}",
+    "Overschakelen naar {0}"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "Doorgaan"
   ],
   [
+    "Hi there,",
+    "Hallo,"
+  ],
+  [
+    "Stranger",
+    "bezoeker"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Laten we je nieuwe {0}-account instellen. Dit duurt maar even."
+  ],
+  [
     "Display name",
     "Weergavenaam"
   ],
   [
     "Enter display name",
     "Voer je weergavenaam in"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Ik heb de [gebruiksvoorwaarden] gelezen en ga ermee akkoord"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "Een andere proberen"
+  ],
+  [
+    "or",
+    "of"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "Je hebt een nieuwere versie van {0} nodig om deze kluis te synchroniseren. Werk de app bij naar de nieuwste versie."
   ],
   [
+    "Update Required",
+    "Update vereist"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Deze kluis kan niet worden gesynchroniseerd omdat je er geen toegang meer toe hebt."
+  ],
+  [
+    "Sync Failed",
+    "Synchronisatie mislukt"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "App vergrendelen"
   ],
   [
+    "Lock",
+    "Vergrendelen"
+  ],
+  [
     "Theme:",
     "Thema:"
+  ],
+  [
+    "Theme",
+    "Thema"
+  ],
+  [
+    "Sync",
+    "Synchroniseren"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "Wil je de cryptografische sleutels van deze Space vernieuwen? Alle lidmaatschappen moeten opnieuw worden bevestigd. Er gaan geen gegevens verloren."
   ],
   [
-    "Confirm",
-    "Bevestigen"
-  ],
-  [
     "Rotate Space Keys",
     "Sleutels van Space vernieuwen"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "Facturering beheren"
+  ],
+  [
+    "More",
+    "Meer"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "Deze Space heeft nog geen uitnodigingen."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "QR-code scannen mislukt. Fout: "
+    "Account information",
+    "Accountgegevens"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "Kan de QR-code niet scannen. Fout: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "Weet je zeker dat je dit account wilt verwijderen? Alle bijbehorende kluizen en de gegevens daarin gaan verloren. Actieve abonnementen worden onmiddellijk opgezegd. Dit kan niet ongedaan worden gemaakt."
   ],
   [
+    "WARNING:",
+    "WAARSCHUWING:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "Je bent eigenaar van de volgende Spaces. Deze worden samen met je account verwijderd."
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "Weergave"
-  ],
-  [
-    "Theme",
-    "Thema"
-  ],
-  [
-    "System",
-    "Systeem"
-  ],
-  [
-    "Light",
-    "Licht"
-  ],
-  [
-    "Dark",
-    "Donker"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "Biometrische ontgrendeling uitschakelen"
   ],
   [
+    "Hardware Key",
+    "Hardwarebeveiligingssleutel"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan enz."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy enz."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Welke methode voor multifactorauthenticatie wil je toevoegen?"
+  ],
+  [
+    "Add MFA Method",
+    "MFA-methode toevoegen"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "Weet je zeker dat je biometrische ontgrendeling wilt intrekken voor het apparaat ‘{0}’?"
   ],
   [
+    "Unknown Device",
+    "Onbekend apparaat"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Biometrische ontgrendeling intrekken"
   ],
@@ -2152,20 +2288,16 @@
     "ingetrokken"
   ],
   [
+    "Last Used: {0}",
+    "Laatst gebruikt: {0}"
+  ],
+  [
     "never",
     "nooit"
   ],
   [
     "Test",
     "Testen"
-  ],
-  [
-    "Add MFA Method",
-    "MFA-methode toevoegen"
-  ],
-  [
-    "Unknown Device",
-    "Onbekend apparaat"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "Huidige sessie"
+  ],
+  [
+    "Last Active: {0}",
+    "Laatst actief: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Laatst bekende locatie: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "Ongeldige code"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Om de uitnodiging te accepteren, moet je eerst **de app ontgrendelen**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Let op:** deze uitnodiging is bedoeld voor **{0}**, maar je bent aangemeld als **{1}**."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "Om de uitnodiging te accepteren, moet je je eerst [afmelden] bij het huidige account."
+  ],
+  [
     "Welcome back,",
     "Welkom terug,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "Aangemeld als"
+  ],
+  [
+    "Forgot Password",
+    "Wachtwoord vergeten"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "Geen kluis geselecteerd."
   ],
   [
+    "Enter Vault Name",
+    "Voer de kluisnaam in"
+  ],
+  [
     "Vault access",
     "Toegang tot de kluis"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Locaties op basis van IP-adressen zijn schattingen en kunnen afwijken van de werkelijke locatie."
+  ],
+  [
+    "Encrypted Container",
+    "Versleutelde container"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Kan het .csv-bestand niet verwerken."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Geen rijen gevonden in het .csv-bestand."
+  ],
+  [
     "Notes",
     "Notities"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "Kan het .1pux-bestand niet verwerken."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Kan het .json-bestand van Bitwarden niet verwerken."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "Toegang geweigerd"
   ],
   [
+    "Light",
+    "Licht"
+  ],
+  [
+    "Dark",
+    "Donker"
+  ],
+  [
+    "System",
+    "Systeem"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "Je sessie is verlopen. Meld je opnieuw aan."
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Sommige gegevens van je account zijn opgeslagen met een nieuwere versie van deze app en kunnen niet worden gelezen. Installeer de nieuwste versie."
-  ],
-  [
-    "Update Required",
-    "Update vereist"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "Update beschikbaar"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Kan de authenticator niet activeren. De activeringscode is onjuist."
+  ],
+  [
+    "Incorrect verification code.",
+    "Onjuiste verificatiecode."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Kan de authenticator niet activeren. De handtekening is ongeldig."
+  ],
+  [
+    "Invalid signature.",
+    "Ongeldige handtekening."
+  ],
+  [
+    "Incorrect verification code!",
+    "Onjuiste verificatiecode."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Verificatieverzoek geweigerd. Wacht tot de volgende code beschikbaar is."
+  ],
+  [
+    "Website",
+    "Website"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "Andere aanbieder gebruiken"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "Er is een probleem met dit verzoek. Probeer het opnieuw."
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Het e-mailadres van de authenticator komt niet overeen."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Kan het verificatietoken niet ophalen."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Dit type verificatie kan alleen worden ingesteld voor actieve accounts."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "De gebruikers-ID van de authenticator ontbreekt."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Kan de authenticator niet activeren. De registratieopties ontbreken."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Kan de authenticator niet activeren. De registratieopties konden niet worden geverifieerd."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "De registratie van de authenticator is niet voltooid."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Kan het verificatieverzoek niet voltooien."
+  ],
+  [
     "owner",
     "eigenaar"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "regels"
+  ],
+  [
+    "Log Event",
+    "Logboekgebeurtenis"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "Parameters"
   ],
   [
+    "Account is not a member.",
+    "Dit account is geen lid."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Kan de openbare sleutel van {0} niet verifiëren."
+  ],
+  [
+    "No remembered master key available!",
+    "Er is geen opgeslagen hoofdsleutel beschikbaar."
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "Wijs minstens één lid of groep toe."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Je hebt toegang gekregen tot deze kluis. Voordat je de inhoud kunt zien, moet iemand anders met toegang tot de kluis zich eerst aanmelden. Zodra je volledige toegang hebt, verdwijnt deze waarschuwing automatisch."
   ],
@@ -2876,8 +3152,32 @@
     "Werk je Padloc-server bij om kluizen met passkeys te synchroniseren."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "De waarde van 'minMemberUpdated' mag niet afnemen."
+  ],
+  [
     "This group name is not available!",
     "Deze groepsnaam is niet beschikbaar."
+  ],
+  [
+    "A group with this name already exists!",
+    "Er bestaat al een groep met deze naam."
+  ],
+  [
+    "Group not found!",
+    "Groep niet gevonden."
+  ],
+  [
+    "Another group with this name already exists!",
+    "Er bestaat al een andere groep met deze naam."
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Kan de gegevens van de genodigde niet verifiëren."
+  ],
+  [
+    "Failed to send email to {0}",
+    "Kan geen e-mail verzenden naar {0}."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Je bent uitgenodigd voor een Space"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} nodigt je uit om in Padloc lid te worden van {1}."
-  ],
-  [
     "View Invite",
     "Uitnodiging bekijken"
   ],
@@ -3072,10 +3368,6 @@
     "Padloc openen"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "Locaties op basis van IP-adressen zijn schattingen en kunnen afwijken van de werkelijke locatie."
-  ],
-  [
     "If this was you, no action is needed.",
     "Als jij dit was, hoef je niets te doen."
   ],
@@ -3128,6 +3420,62 @@
     "Wijzig daarna je hoofdwachtwoord."
   ],
   [
+    "No signed public key provided!",
+    "Er is geen ondertekende openbare sleutel opgegeven."
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "Je kunt deze Space niet overdragen aan dit account omdat het al eigenaar is van een andere Space."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Kan de handtekening van het verzoek niet verifiëren."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Het verzoek is geweigerd omdat het tijdstempel te oud is. Controleer of de klok op je apparaat goed staat en probeer het opnieuw."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Kan de registratie van de authenticator niet voltooien."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Er bestaat geen authenticator met deze ID."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Geen geschikte authenticator gevonden."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Kan het verificatieverzoek niet voltooien."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Je hebt het maximale aantal pogingen overschreden."
+  ],
+  [
+    "Failed to start auth request.",
+    "Kan het verificatieverzoek niet starten."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Het type verificatieverzoek komt niet overeen met het type authenticator."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Er is geen vertrouwd apparaat met deze ID gevonden."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Deze functie is alleen beschikbaar voor servicebeheerders."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Er bestaat geen account met dit e-mailadres."
+  ],
+  [
     "{0} in {1}",
     "{0} in {1}"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "een onbekende locatie"
+  ],
+  [
+    "No srp session with the given id found!",
+    "Geen SRP-sessie gevonden met de opgegeven ID."
+  ],
+  [
+    "This account already exists!",
+    "Dit account bestaat al."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Je mag je e-mailadres niet wijzigen."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Er bestaat al een account met dit e-mailadres."
+  ],
+  [
+    "There is no account with this email address!",
+    "Er bestaat geen account met dit e-mailadres."
+  ],
+  [
+    "Please provide a Space name!",
+    "Voer een naam voor de Space in."
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "Je mag momenteel geen Space maken."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "Kan de inrichtingsgegevens voor deze Space niet vinden."
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Alleen beheerders kunnen Spaces wijzigen."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "De waarde van `minMemberUpdated` moet gelijk zijn aan of groter zijn dan de vorige waarde."
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Alleen eigenaren van een Space kunnen leden toevoegen of verwijderen, rollen wijzigen of uitnodigingen maken."
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Een Space mag geen dubbele leden hebben en moet precies één eigenaar hebben."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "Je hebt het maximale aantal leden voor deze Space bereikt."
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "Je hebt het maximale aantal groepen voor deze Space bereikt."
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Je kunt geen kluizen toevoegen door een Space bij te werken."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Voor adreslijstsynchronisatie is de Enterprise-server vereist."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "Deze kluis kan niet worden gesynchroniseerd omdat je lidmaatschap van de bijbehorende Space is opgeschort."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Geen inrichtingsgegevens gevonden voor deze kluis."
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "Deze kluis bevat passkeys waarvoor een nieuwere versie van Padloc nodig is. Werk Padloc op dit apparaat bij om je wijzigingen te synchroniseren."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "Je kunt een kluis niet wijzigen zolang de bijbehorende Space bevroren is."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Je kunt je kluis niet wijzigen zolang je account bevroren is."
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "Gedeelde kluizen moeten bij een Space horen."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "Je hebt het maximale aantal kluizen voor deze Space bereikt."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Alleen de ontvanger kan de uitnodiging accepteren."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "Je hebt de opslaglimiet voor bestanden in deze Space bereikt."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Je hebt de opslaglimiet voor bestanden in dit account bereikt."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Deze Padloc-installatie ondersteunt deze functie niet."
+  ],
+  [
+    "No legacy account found.",
+    "Geen oud account gevonden."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "Je kunt geen kluis bijwerken die bij een andere Space of een ander account hoort."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Geen geschikte authenticator gevonden."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Je hebt geen toestemming om deze actie uit te voeren."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Je hebt geen toestemming om deze functie te gebruiken."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Je huidige sessie is hier niet geldig."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Deze server ondersteunt dit type multifactorauthenticatie niet."
+  ],
+  [
+    "Failed to verify auth token",
+    "Kan het verificatietoken niet verifiëren."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Er is iets misgegaan bij het verwerken van je verzoek. Ons team is op de hoogte en zal het probleem zo snel mogelijk oplossen."
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biometrische ontgrendeling is niet beschikbaar. Schakel deze eerst in via Instellingen > Beveiliging."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Kan de biometrische ontgrendeling niet starten."
+  ],
+  [
+    "Please Log In",
+    "Meld je aan"
+  ],
+  [
+    "Matching items: {0}",
+    "Gevonden items: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Gevonden items: {0} (ontgrendel om ze te bekijken)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Het wijzigen van e-mailadressen van gebruikers wordt momenteel niet ondersteund."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "Kan dit bestand niet delen. Probeer het opnieuw. Bestanden mogen niet groter zijn dan 64 MB."
+  ],
+  [
+    "Couldn’t Share File",
+    "Delen van bestand mislukt"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Padloc kon de lokale gegevens van de vorige app niet veilig herstellen. Je oorspronkelijke gegevens zijn bewaard. Probeer het opnieuw of neem contact op met de ondersteuning als het probleem aanhoudt."
+  ],
+  [
+    "Retry",
+    "Opnieuw proberen"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Padloc {0} is beschikbaar. Wil je deze versie downloaden en installeren?"
+  ],
+  [
+    "Update",
+    "Bijwerken"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "De update is geïnstalleerd. Wil je Padloc opnieuw starten om deze te gebruiken?"
+  ],
+  [
+    "Restart",
+    "Opnieuw starten"
+  ],
+  [
+    "Restart Padloc",
+    "Padloc opnieuw starten"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "Kan de update niet installeren. Probeer het later opnieuw."
+  ],
+  [
+    "Update Failed",
+    "Update mislukt"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Kan deze link niet openen. Controleer het adres en probeer het opnieuw."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Openen van link mislukt"
+  ],
+  [
+    "A QR scan is already running.",
+    "Er wordt al een QR-code gescand."
+  ],
+  [
+    "Scan cancelled.",
+    "Scan geannuleerd."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "Geen toegang tot de camera. Geef in de instellingen toegang tot de camera om QR-codes te scannen."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "De scanner heeft een ongeldige QR-code geretourneerd."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "De camerascanner is niet beschikbaar op dit apparaat."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Voer de zescijferige verificatiecode in die naar {0} is verzonden."
+  ],
+  [
+    "Sent:",
+    "Verzonden:"
+  ],
+  [
+    "Subject:",
+    "Onderwerp:"
+  ],
+  [
+    "Email Authentication",
+    "E-mailverificatie"
+  ],
+  [
+    "Enter Verification Code",
+    "Voer de verificatiecode in"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Voer de zescijferige verificatiecode in."
+  ],
+  [
+    "Redirecting you to",
+    "Je wordt doorgestuurd naar"
+  ],
+  [
+    "Continue to Sign In",
+    "Doorgaan met aanmelden"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Kan het verificatievenster niet openen."
+  ],
+  [
+    "The authentication process was canceled.",
+    "De verificatie is geannuleerd."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Scan de volgende QR-code met je authenticator-app en voer vervolgens de weergegeven code in om te bevestigen."
+  ],
+  [
+    "Secret:",
+    "Geheime sleutel:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Voer de code van je authenticator-app in om door te gaan."
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP-verificatie"
   ]
 ]

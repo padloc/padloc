@@ -116,6 +116,10 @@
     "Не вдалося завантажити файл!"
   ],
   [
+    "Need to download attachment first!",
+    "Спочатку завантажте вкладення!"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Зберегти файл на диск? УВАГА! На диску файл буде незахищеним і доступним для читання!"
   ],
@@ -188,8 +192,8 @@
     "Не вдалося очистити буфер обміну. Спробуйте ще раз."
   ],
   [
-    "More",
-    "Більше"
+    "More colors",
+    "Більше кольорів"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Створити Space"
   ],
   [
-    "All Vaults",
-    "Усі сховища"
-  ],
-  [
     "Export Data",
     "Експортувати дані"
+  ],
+  [
+    "All Vaults",
+    "Усі сховища"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "Вибрати пароль"
   ],
   [
+    "Enter Password",
+    "Введіть пароль"
+  ],
+  [
     "Please choose a password!",
     "Виберіть пароль!"
   ],
   [
     "Please repeat the password!",
     "Повторіть пароль!"
+  ],
+  [
+    "Repeat Password",
+    "Повторіть пароль"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "Сканувати QR-код"
-  ],
-  [
-    "Enter Password",
-    "Введіть пароль"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "довжина"
   ],
   [
+    "Regenerate",
+    "Згенерувати знову"
+  ],
+  [
     "Remove {0} from group",
     "Вилучити з групи: {0}"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "Групу не вибрано."
+  ],
+  [
+    "Enter Group Name",
+    "Введіть назву групи"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "Не зараз"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} запрошує вас приєднатися до {1} у Padloc."
+  ],
+  [
+    "Hi there!",
+    "Вітаємо!"
+  ],
+  [
+    "Someone",
+    "Хтось"
+  ],
+  [
     "This invite has expired",
     "Термін дії запрошення минув"
   ],
@@ -736,6 +764,10 @@
     "{0} тепер у вашому Space!"
   ],
   [
+    "Member Added",
+    "Учасника додано"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "Не вдалося підтвердити запрошення"
   ],
@@ -752,8 +784,24 @@
     "{0} приймає ваше запрошення до"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Запит на підтвердження членства надіслано на адресу:"
+  ],
+  [
+    "An invite was sent to:",
+    "Запрошення надіслано на адресу:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Запрошеній особі також потрібен цей код підтвердження. Передайте його окремо від запрошення:"
+  ],
+  [
+    "Confirm",
+    "Підтвердити"
+  ],
+  [
+    "Add Member",
+    "Додати учасника"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "Поле"
+  ],
+  [
+    "Attachment",
+    "Вкладення"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "Файл вивантажено!"
+  ],
+  [
+    "Upload Complete",
+    "Вивантаження завершено"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Недійсний код! Спробуйте ще раз."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "Введені головні паролі не збігаються. Спробуйте ще раз!"
   ],
   [
+    "Incorrect Master Password",
+    "Неправильний головний пароль"
+  ],
+  [
     "Server error.",
     "Помилка сервера."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Ви ще не маєте облікового запису Padloc 4, але ми знайшли обліковий запис зі старішої версії. Перенести його до Padloc 4 зараз?"
+  ],
+  [
+    "Account Migration",
+    "Перенесення облікового запису"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "Портал адміністратора"
   ],
   [
-    "has invited you to join their Space",
-    "запрошує вас до свого Space"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Щоб ви могли прийняти запрошення, спочатку нам потрібно **створити для вас обліковий запис**. Це займе лише кілька секунд."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "Щоб прийняти запрошення, спочатку **увійдіть**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Увага:** запрошення призначено для **{0}**, але ви ввели **{1}**."
+  ],
+  [
+    "Switch to {0}",
+    "Перейти до {0}"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "Продовжити"
   ],
   [
+    "Hi there,",
+    "Вітаємо,"
+  ],
+  [
+    "Stranger",
+    "гостю"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Налаштуймо ваш новий обліковий запис у {0}! Це займе зовсім небагато часу."
+  ],
+  [
     "Display name",
     "Ім’я для показу"
   ],
   [
     "Enter display name",
     "Введіть ім’я для показу"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Я прочитав(-ла) [Умови надання послуг] і погоджуюся з ними"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "Спробувати інший"
+  ],
+  [
+    "or",
+    "або"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "Щоб синхронізувати це сховище, потрібна новіша версія {0}. Оновіть застосунок до останньої версії!"
   ],
   [
+    "Update Required",
+    "Потрібне оновлення"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Не вдалося синхронізувати сховище, бо ви втратили доступ до нього."
+  ],
+  [
+    "Sync Failed",
+    "Не вдалося синхронізувати"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "Заблокувати застосунок"
   ],
   [
+    "Lock",
+    "Заблокувати"
+  ],
+  [
     "Theme:",
     "Тема:"
+  ],
+  [
+    "Theme",
+    "Тема"
+  ],
+  [
+    "Sync",
+    "Синхронізувати"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "Замінити криптографічні ключі цього Space? Усім учасникам доведеться ще раз підтвердити членство, але дані буде збережено."
   ],
   [
-    "Confirm",
-    "Підтвердити"
-  ],
-  [
     "Rotate Space Keys",
     "Замінити ключі Space"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "Керувати оплатою"
+  ],
+  [
+    "More",
+    "Більше"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "У цьому Space ще немає запрошень."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "Не вдалося відсканувати QR-код. Помилка: "
+    "Account information",
+    "Відомості про обліковий запис"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "Не вдалося відсканувати QR-код. Помилка: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "Справді видалити цей обліковий запис? Ви втратите всі пов’язані з ним сховища та їхній вміст, а всі активні передплати буде негайно скасовано. Цю дію неможливо скасувати!"
   ],
   [
+    "WARNING:",
+    "УВАГА:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "Разом з обліковим записом буде видалено такі ваші Spaces:"
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "Вигляд"
-  ],
-  [
-    "Theme",
-    "Тема"
-  ],
-  [
-    "System",
-    "Системна"
-  ],
-  [
-    "Light",
-    "Світла"
-  ],
-  [
-    "Dark",
-    "Темна"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "Вимкнути біометричне розблокування"
   ],
   [
+    "Hardware Key",
+    "Апаратний ключ"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan тощо"
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy тощо"
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Який тип засобу багатофакторної автентифікації ви хочете додати?"
+  ],
+  [
+    "Add MFA Method",
+    "Додати метод MFA"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "Справді скасувати біометричне розблокування для пристрою «{0}»?"
   ],
   [
+    "Unknown Device",
+    "Невідомий пристрій"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Скасувати біометричне розблокування"
   ],
@@ -2152,20 +2288,16 @@
     "відкликано"
   ],
   [
+    "Last Used: {0}",
+    "Останнє використання: {0}"
+  ],
+  [
     "never",
     "ніколи"
   ],
   [
     "Test",
     "Перевірити"
-  ],
-  [
-    "Add MFA Method",
-    "Додати метод MFA"
-  ],
-  [
-    "Unknown Device",
-    "Невідомий пристрій"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "Поточний сеанс"
+  ],
+  [
+    "Last Active: {0}",
+    "Остання активність: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Останнє відоме місцезнаходження: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "Недійсний код"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Щоб прийняти запрошення, спочатку **розблокуйте застосунок**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Увага:** запрошення призначено для **{0}**, але ви ввійшли як **{1}**."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "Щоб прийняти запрошення, спочатку [вийдіть] із поточного облікового запису."
+  ],
+  [
     "Welcome back,",
     "З поверненням,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "Ви ввійшли як"
+  ],
+  [
+    "Forgot Password",
+    "Забули пароль?"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "Сховище не вибрано."
   ],
   [
+    "Enter Vault Name",
+    "Введіть назву сховища"
+  ],
+  [
     "Vault access",
     "Доступ до сховища"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Місцезнаходження, визначене за IP-адресою, є приблизним і може бути неточним."
+  ],
+  [
+    "Encrypted Container",
+    "Зашифрований контейнер"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Не вдалося обробити файл .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "У файлі .csv не знайдено жодного рядка."
+  ],
+  [
     "Notes",
     "Нотатки"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "Не вдалося обробити файл .1pux."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Не вдалося обробити файл .json із Bitwarden."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "У доступі відмовлено"
   ],
   [
+    "Light",
+    "Світла"
+  ],
+  [
+    "Dark",
+    "Темна"
+  ],
+  [
+    "System",
+    "Системна"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "Термін дії сеансу минув. Увійдіть знову!"
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Деякі дані вашого облікового запису збережено в новішій версії застосунку, тож їх неможливо декодувати. Установіть останню версію!"
-  ],
-  [
-    "Update Required",
-    "Потрібне оновлення"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "Доступне оновлення"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Не вдалося активувати засіб автентифікації. Неправильний код активації!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Неправильний код перевірки."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Не вдалося активувати засіб автентифікації. Недійсний підпис!"
+  ],
+  [
+    "Invalid signature.",
+    "Недійсний підпис."
+  ],
+  [
+    "Incorrect verification code!",
+    "Неправильний код перевірки!"
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Запит на автентифікацію відхилено. Дочекайтеся наступного коду!"
+  ],
+  [
+    "Website",
+    "Сайт"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "Вибрати іншого постачальника"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "Під час обробки запиту щось пішло не так. Спробуйте ще раз!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Електронна адреса, яку повернув засіб автентифікації, не збігається з очікуваною."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Не вдалося отримати токен автентифікації."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Цей тип автентифікації можна запустити лише для активних облікових записів."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Відсутній ідентифікатор користувача засобу автентифікації."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Не вдалося активувати засіб автентифікації. Не вказано параметри реєстрації."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Не вдалося активувати засіб автентифікації через помилку перевірки параметрів реєстрації."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Реєстрацію засобу автентифікації не завершено."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Не вдалося завершити обробку запиту на автентифікацію."
+  ],
+  [
     "owner",
     "власник"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "рядків"
+  ],
+  [
+    "Log Event",
+    "Подія в журналі"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "Параметри"
   ],
   [
+    "Account is not a member.",
+    "Цей обліковий запис не належить учаснику."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Не вдалося перевірити відкритий ключ для {0}!"
+  ],
+  [
+    "No remembered master key available!",
+    "Немає збереженого головного ключа!"
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "Потрібно призначити принаймні одного учасника або одну групу!"
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Вам надано доступ до цього сховища, але побачити його вміст ви зможете лише після того, як хтось інший із доступом до нього ввійде у свій обліковий запис. Коли ви отримаєте повний доступ, це попередження зникне автоматично."
   ],
@@ -2876,8 +3152,32 @@
     "Оновіть сервер Padloc, щоб синхронізувати сховища з ключами доступу."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "Значення властивості 'minMemberUpdated' не можна зменшувати!"
+  ],
+  [
     "This group name is not available!",
     "Ця назва групи недоступна!"
+  ],
+  [
+    "A group with this name already exists!",
+    "Група з такою назвою вже існує!"
+  ],
+  [
+    "Group not found!",
+    "Групу не знайдено!"
+  ],
+  [
+    "Another group with this name already exists!",
+    "Інша група вже має таку назву!"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Не вдалося перевірити дані запрошеної особи!"
+  ],
+  [
+    "Failed to send email to {0}",
+    "Не вдалося надіслати лист на адресу {0}."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Вас запрошено до Space"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} запрошує вас приєднатися до {1} у Padloc."
-  ],
-  [
     "View Invite",
     "Переглянути запрошення"
   ],
@@ -3072,10 +3368,6 @@
     "Відкрити Padloc"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "Місцезнаходження, визначене за IP-адресою, є приблизним і може бути неточним."
-  ],
-  [
     "If this was you, no action is needed.",
     "Якщо це були ви, нічого робити не потрібно."
   ],
@@ -3128,6 +3420,62 @@
     "Потім змініть головний пароль."
   ],
   [
+    "No signed public key provided!",
+    "Не надано підписаного відкритого ключа!"
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "Не можна передати цей Space цьому обліковому запису, оскільки він уже володіє іншим Space."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Не вдалося перевірити підпис запиту!"
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Запит відхилено, оскільки його позначка часу застаріла. Перевірте, чи правильно встановлено час на пристрої, і спробуйте ще раз!"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Не вдалося завершити реєстрацію засобу автентифікації."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Засобу автентифікації з таким ідентифікатором не існує!"
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Не знайдено відповідного засобу автентифікації!"
+  ],
+  [
+    "Failed to complete auth request.",
+    "Не вдалося завершити обробку запиту на автентифікацію."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Перевищено допустиму кількість спроб!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Не вдалося розпочати обробку запиту на автентифікацію."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Тип запиту на автентифікацію не відповідає типу засобу автентифікації!"
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Не знайдено довіреного пристрою з таким ідентифікатором!"
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Ця функція доступна лише адміністраторам сервісу."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Облікового запису з такою електронною адресою не існує!"
+  ],
+  [
     "{0} in {1}",
     "{0} (місцезнаходження: {1})"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "невідоме місцезнаходження"
+  ],
+  [
+    "No srp session with the given id found!",
+    "Не знайдено сеансу SRP із указаним ідентифікатором!"
+  ],
+  [
+    "This account already exists!",
+    "Цей обліковий запис уже існує!"
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "У вас немає дозволу змінювати свою електронну адресу."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Обліковий запис із цією електронною адресою вже існує!"
+  ],
+  [
+    "There is no account with this email address!",
+    "Облікового запису з такою електронною адресою не існує!"
+  ],
+  [
+    "Please provide a Space name!",
+    "Введіть назву Space!"
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "Зараз у вас немає дозволу створювати Space."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "Не знайдено налаштувань надання ресурсів для цього Space!"
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Лише адміністратори можуть вносити зміни до Spaces!"
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Значення властивості `minMemberUpdated` не може бути меншим за попереднє!"
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Лише власники Space можуть додавати й вилучати учасників, змінювати ролі та створювати запрошення!"
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Учасники Space не можуть повторюватися. Space повинен мати рівно одного власника."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "Досягнуто максимальної кількості учасників у цьому Space!"
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "Досягнуто максимальної кількості груп у цьому Space!"
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Під час оновлення Space не можна додавати сховища."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Для синхронізації каталогу потрібен сервер Enterprise."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "Неможливо синхронізувати це сховище, оскільки ваше членство у відповідному Space призупинено."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Не знайдено налаштувань надання ресурсів для цього сховища!"
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "Це сховище містить ключі доступу, для яких потрібна новіша версія Padloc. Щоб синхронізувати зміни, оновіть Padloc на цьому пристрої."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "Ви не можете змінювати сховище, поки відповідний Space заморожено!"
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Ви не можете змінювати сховище, поки ваш обліковий запис заморожено!"
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "Спільні сховища мають належати до Space."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "Досягнуто максимальної кількості сховищ у цьому Space!"
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Прийняти запрошення може лише його одержувач."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "Вичерпано обсяг пам’яті для файлів у цьому Space!"
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Вичерпано обсяг пам’яті для файлів у цьому обліковому записі!"
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Цей екземпляр Padloc не підтримує такої функції!"
+  ],
+  [
+    "No legacy account found.",
+    "Облікового запису з попередньої версії не знайдено."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "Не можна оновити сховище, яке належить іншому Space або обліковому запису."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Не знайдено відповідного засобу автентифікації!"
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Ви не маєте необхідних дозволів для виконання цієї дії!"
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Ви не маєте необхідних дозволів для використання цієї функції!"
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Ваш поточний сеанс недійсний у цьому контексті!"
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Цей сервер не підтримує цього типу багатофакторної автентифікації!"
+  ],
+  [
+    "Failed to verify auth token",
+    "Не вдалося перевірити токен автентифікації."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Під час обробки вашого запиту сталася помилка. Наша команда вже отримала повідомлення й вирішить проблему якнайшвидше!"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Біометричне розблокування недоступне. Спочатку ввімкніть його в розділі Налаштування > Безпека."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Не вдалося розпочати біометричне розблокування."
+  ],
+  [
+    "Please Log In",
+    "Увійдіть"
+  ],
+  [
+    "Matching items: {0}",
+    "Відповідні записи: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Відповідні записи: {0} (розблокуйте застосунок для перегляду)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Зміна електронних адрес користувачів наразі не підтримується."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "Не вдалося поділитися файлом. Спробуйте ще раз. Розмір файлу не має перевищувати 64 МБ."
+  ],
+  [
+    "Couldn’t Share File",
+    "Не вдалося поділитися файлом"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Padloc не вдалося безпечно відновити локальні дані з попереднього застосунку. Ваші початкові дані збережено. Спробуйте ще раз. Якщо проблема не зникне, зверніться до служби підтримки."
+  ],
+  [
+    "Retry",
+    "Спробувати ще раз"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Доступна версія Padloc {0}. Завантажити й установити її?"
+  ],
+  [
+    "Update",
+    "Оновити"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "Оновлення встановлено. Перезапустити Padloc, щоб застосувати його?"
+  ],
+  [
+    "Restart",
+    "Перезапустити"
+  ],
+  [
+    "Restart Padloc",
+    "Перезапустити Padloc"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "Не вдалося встановити оновлення. Спробуйте пізніше."
+  ],
+  [
+    "Update Failed",
+    "Не вдалося оновити"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Не вдалося відкрити посилання. Перевірте адресу й спробуйте ще раз."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Не вдалося відкрити посилання"
+  ],
+  [
+    "A QR scan is already running.",
+    "Сканування QR-коду вже триває."
+  ],
+  [
+    "Scan cancelled.",
+    "Сканування скасовано."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "Доступ до камери заборонено. Щоб сканувати QR-коди, дозвольте доступ до камери в налаштуваннях."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "Сканер повернув недійсний результат сканування QR-коду."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "Сканування за допомогою камери недоступне на цьому пристрої."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Введіть шестизначний код перевірки, надісланий на адресу {0}!"
+  ],
+  [
+    "Sent:",
+    "Надіслано:"
+  ],
+  [
+    "Subject:",
+    "Тема:"
+  ],
+  [
+    "Email Authentication",
+    "Автентифікація електронною поштою"
+  ],
+  [
+    "Enter Verification Code",
+    "Введіть код перевірки"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Введіть шестизначний код перевірки!"
+  ],
+  [
+    "Redirecting you to",
+    "Переспрямування на"
+  ],
+  [
+    "Continue to Sign In",
+    "Перейти до входу"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Не вдалося відкрити вікно автентифікації!"
+  ],
+  [
+    "The authentication process was canceled.",
+    "Автентифікацію скасовано."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Відскануйте цей QR-код у застосунку для автентифікації, а потім введіть показаний код для підтвердження."
+  ],
+  [
+    "Secret:",
+    "Секретний ключ:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Щоб продовжити, введіть код, показаний у застосунку для автентифікації."
+  ],
+  [
+    "TOTP Authentication",
+    "Автентифікація за допомогою TOTP"
   ]
 ]

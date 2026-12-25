@@ -116,6 +116,10 @@
     "다운로드에 실패했습니다."
   ],
   [
+    "Need to download attachment first!",
+    "먼저 첨부 파일을 다운로드하세요."
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "이 파일을 디스크에 저장하시겠습니까? 경고: 디스크에 저장된 파일은 보호되지 않으며 다른 사람이 볼 수 있습니다."
   ],
@@ -188,8 +192,8 @@
     "클립보드를 지울 수 없습니다. 다시 시도하세요."
   ],
   [
-    "More",
-    "더 보기"
+    "More colors",
+    "색상 더 보기"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Space 만들기"
   ],
   [
-    "All Vaults",
-    "모든 보관함"
-  ],
-  [
     "Export Data",
     "데이터 내보내기"
+  ],
+  [
+    "All Vaults",
+    "모든 보관함"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "비밀번호 설정"
   ],
   [
+    "Enter Password",
+    "비밀번호 입력"
+  ],
+  [
     "Please choose a password!",
     "비밀번호를 설정하세요."
   ],
   [
     "Please repeat the password!",
     "비밀번호를 다시 입력하세요."
+  ],
+  [
+    "Repeat Password",
+    "비밀번호 다시 입력"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "QR 코드 스캔"
-  ],
-  [
-    "Enter Password",
-    "비밀번호 입력"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "길이"
   ],
   [
+    "Regenerate",
+    "다시 생성"
+  ],
+  [
     "Remove {0} from group",
     "그룹에서 {0} 제외"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "선택한 그룹이 없습니다."
+  ],
+  [
+    "Enter Group Name",
+    "그룹 이름 입력"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "나중에"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} 님이 Padloc의 Space ‘{1}’에 초대했습니다."
+  ],
+  [
+    "Hi there!",
+    "안녕하세요!"
+  ],
+  [
+    "Someone",
+    "알 수 없는 사용자"
+  ],
+  [
     "This invite has expired",
     "만료된 초대입니다"
   ],
@@ -736,6 +764,10 @@
     "내 Space에 {0} 님을 추가했습니다."
   ],
   [
+    "Member Added",
+    "멤버 추가 완료"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "초대를 확인할 수 없습니다"
   ],
@@ -752,8 +784,24 @@
     "{0} 님이 다음 Space 가입 초대를 수락했습니다."
   ],
   [
+    "A membership confirmation request was sent to:",
+    "다음 주소로 멤버 자격 확인 요청을 보냈습니다."
+  ],
+  [
+    "An invite was sent to:",
+    "다음 주소로 초대를 보냈습니다."
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "아래 확인 코드도 필요합니다. 초대받은 사람에게 코드를 별도로 전달하세요."
+  ],
+  [
+    "Confirm",
+    "확인"
+  ],
+  [
+    "Add Member",
+    "멤버 추가"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "필드"
+  ],
+  [
+    "Attachment",
+    "첨부 파일"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "파일을 업로드했습니다."
+  ],
+  [
+    "Upload Complete",
+    "업로드 완료"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "잘못된 코드입니다. 다시 시도하세요."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "마스터 비밀번호가 일치하지 않습니다. 다시 시도하세요."
   ],
   [
+    "Incorrect Master Password",
+    "마스터 비밀번호가 올바르지 않습니다"
+  ],
+  [
     "Server error.",
     "서버 오류가 발생했습니다."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Padloc 4 계정은 아직 없지만 이전 버전의 계정을 찾았습니다. 지금 계정을 Padloc 4로 이전하시겠습니까?"
+  ],
+  [
+    "Account Migration",
+    "계정 이전"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "관리자 포털"
   ],
   [
-    "has invited you to join their Space",
-    "님이 Space에 초대했습니다"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "초대를 수락하려면 먼저 **계정을 만들어야 합니다**. 잠깐이면 됩니다."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "초대를 수락하려면 먼저 **로그인**하세요."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**경고:** 이 초대는 **{0}** 주소로 발송되었지만 입력하신 주소는 **{1}**입니다."
+  ],
+  [
+    "Switch to {0}",
+    "{0} 계정으로 전환"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "계속"
   ],
   [
+    "Hi there,",
+    "안녕하세요,"
+  ],
+  [
+    "Stranger",
+    "게스트"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "새 {0} 계정을 설정해 보세요! 잠깐이면 됩니다."
+  ],
+  [
     "Display name",
     "표시 이름"
   ],
   [
     "Enter display name",
     "표시 이름 입력"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "[서비스 약관]을 읽었으며 이에 동의합니다"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "다른 문구 시도"
+  ],
+  [
+    "or",
+    "또는"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "이 보관함을 동기화하려면 더 새로운 버전의 {0} 앱이 필요합니다. 지금 최신 버전으로 업데이트하세요."
   ],
   [
+    "Update Required",
+    "업데이트 필요"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "이 보관함에 대한 접근 권한이 없어져 동기화할 수 없습니다."
+  ],
+  [
+    "Sync Failed",
+    "동기화 실패"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "앱 잠금"
   ],
   [
+    "Lock",
+    "잠금"
+  ],
+  [
     "Theme:",
     "테마:"
+  ],
+  [
+    "Theme",
+    "테마"
+  ],
+  [
+    "Sync",
+    "동기화"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "이 Space의 암호화 키를 교체하시겠습니까? 모든 멤버의 자격을 다시 확인해야 하지만 데이터는 손실되지 않습니다."
   ],
   [
-    "Confirm",
-    "확인"
-  ],
-  [
     "Rotate Space Keys",
     "Space 키 교체"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "결제 관리"
+  ],
+  [
+    "More",
+    "더 보기"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "이 Space에는 아직 초대가 없습니다."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "QR 코드 스캔에 실패했습니다. 오류: "
+    "Account information",
+    "계정 정보"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "QR 코드를 스캔하지 못했습니다. 오류: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "이 계정을 삭제하시겠습니까? 관련된 모든 보관함과 그 안의 데이터가 사라지며 이용 중인 모든 구독이 즉시 취소됩니다. 이 작업은 취소할 수 없습니다."
   ],
   [
+    "WARNING:",
+    "경고:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "소유하고 있는 다음 Spaces도 계정과 함께 삭제됩니다."
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "화면"
-  ],
-  [
-    "Theme",
-    "테마"
-  ],
-  [
-    "System",
-    "시스템 설정"
-  ],
-  [
-    "Light",
-    "라이트"
-  ],
-  [
-    "Dark",
-    "다크"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "생체 인증 잠금 해제 사용 중지"
   ],
   [
+    "Hardware Key",
+    "하드웨어 키"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan 등"
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy 등"
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "어떤 유형의 다중 인증 수단을 추가하시겠습니까?"
+  ],
+  [
+    "Add MFA Method",
+    "다중 인증 수단 추가"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "‘{0}’ 기기의 생체 인증 잠금 해제 권한을 취소하시겠습니까?"
   ],
   [
+    "Unknown Device",
+    "알 수 없는 기기"
+  ],
+  [
     "Revoke Biometric Unlock",
     "생체 인증 잠금 해제 권한 취소"
   ],
@@ -2152,20 +2288,16 @@
     "취소됨"
   ],
   [
+    "Last Used: {0}",
+    "마지막 사용: {0}"
+  ],
+  [
     "never",
     "사용한 적 없음"
   ],
   [
     "Test",
     "테스트"
-  ],
-  [
-    "Add MFA Method",
-    "다중 인증 수단 추가"
-  ],
-  [
-    "Unknown Device",
-    "알 수 없는 기기"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "현재 세션"
+  ],
+  [
+    "Last Active: {0}",
+    "마지막 활동: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "마지막으로 확인된 위치: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "잘못된 코드"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "초대를 수락하려면 먼저 **앱 잠금을 해제**하세요."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**경고:** 이 초대는 **{0}** 주소로 발송되었지만 현재 **{1}** 계정으로 로그인한 상태입니다."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "초대를 수락하려면 먼저 현재 계정에서 [로그아웃]하세요."
+  ],
+  [
     "Welcome back,",
     "다시 오신 것을 환영합니다,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "로그인 계정"
+  ],
+  [
+    "Forgot Password",
+    "비밀번호를 잊으셨나요?"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "선택한 보관함이 없습니다."
   ],
   [
+    "Enter Vault Name",
+    "보관함 이름 입력"
+  ],
+  [
     "Vault access",
     "보관함 접근 권한"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "IP 주소를 기반으로 추정한 위치는 실제 위치와 다를 수 있습니다."
+  ],
+  [
+    "Encrypted Container",
+    "암호화된 컨테이너"
+  ],
+  [
+    "Failed to parse .csv file.",
+    ".csv 파일을 분석하지 못했습니다."
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv 파일에 데이터 행이 없습니다."
+  ],
+  [
     "Notes",
     "메모"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    ".1pux 파일을 분석하지 못했습니다."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Bitwarden .json 파일을 분석하지 못했습니다."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "접근 거부됨"
   ],
   [
+    "Light",
+    "라이트"
+  ],
+  [
+    "Dark",
+    "다크"
+  ],
+  [
+    "System",
+    "시스템 설정"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "세션이 만료되었습니다. 다시 로그인하세요."
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "계정 데이터 일부가 더 새로운 버전의 앱에서 저장되어 해석할 수 없습니다. 최신 버전을 설치하세요."
-  ],
-  [
-    "Update Required",
-    "업데이트 필요"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "업데이트가 있습니다"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "인증 수단을 활성화하지 못했습니다. 활성화 코드가 올바르지 않습니다."
+  ],
+  [
+    "Incorrect verification code.",
+    "인증 코드가 올바르지 않습니다."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "인증 수단을 활성화하지 못했습니다. 서명이 유효하지 않습니다."
+  ],
+  [
+    "Invalid signature.",
+    "서명이 유효하지 않습니다."
+  ],
+  [
+    "Incorrect verification code!",
+    "인증 코드가 올바르지 않습니다."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "인증 요청이 거부되었습니다. 다음 코드가 표시될 때까지 기다려 주세요."
+  ],
+  [
+    "Website",
+    "웹사이트"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "다른 제공업체 사용"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "요청에 문제가 발생했습니다. 다시 시도하세요."
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "인증 수단에서 반환한 이메일 주소가 일치하지 않습니다."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "인증 토큰을 가져오지 못했습니다."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "활성 계정에서만 이 인증 유형을 설정할 수 있습니다."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "인증 수단의 사용자 핸들이 없습니다."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "인증 수단을 활성화하지 못했습니다. 등록 옵션이 제공되지 않았습니다."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "인증 수단을 활성화하지 못했습니다. 등록 옵션을 확인하지 못했습니다."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "인증 수단 등록이 완료되지 않았습니다."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "인증 요청을 완료하지 못했습니다."
+  ],
+  [
     "owner",
     "소유자"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "줄"
+  ],
+  [
+    "Log Event",
+    "로그 이벤트"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "매개변수"
   ],
   [
+    "Account is not a member.",
+    "이 계정은 멤버가 아닙니다."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "{0}의 공개 키를 확인하지 못했습니다."
+  ],
+  [
+    "No remembered master key available!",
+    "저장된 마스터 키가 없습니다."
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "멤버 또는 그룹을 하나 이상 지정해야 합니다."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "이 보관함에 대한 접근 권한이 부여되었습니다. 내용을 보려면 접근 권한이 있는 다른 사용자가 먼저 로그인해야 합니다. 전체 접근 권한이 적용되면 이 경고는 자동으로 사라집니다."
   ],
@@ -2876,8 +3152,32 @@
     "패스키가 포함된 보관함을 동기화하려면 Padloc 서버를 업데이트하세요."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "'minMemberUpdated' 속성값을 줄일 수 없습니다."
+  ],
+  [
     "This group name is not available!",
     "이 그룹 이름은 사용할 수 없습니다."
+  ],
+  [
+    "A group with this name already exists!",
+    "이 이름의 그룹이 이미 있습니다."
+  ],
+  [
+    "Group not found!",
+    "그룹을 찾을 수 없습니다."
+  ],
+  [
+    "Another group with this name already exists!",
+    "다른 그룹에서 이미 이 이름을 사용하고 있습니다."
+  ],
+  [
+    "Failed to verify invitee information!",
+    "초대받은 사용자의 정보를 확인하지 못했습니다."
+  ],
+  [
+    "Failed to send email to {0}",
+    "{0} 주소로 이메일을 보내지 못했습니다."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Space에 초대받았습니다"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} 님이 Padloc의 Space ‘{1}’에 초대했습니다."
-  ],
-  [
     "View Invite",
     "초대 보기"
   ],
@@ -3072,10 +3368,6 @@
     "Padloc 열기"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "IP 주소를 기반으로 추정한 위치는 실제 위치와 다를 수 있습니다."
-  ],
-  [
     "If this was you, no action is needed.",
     "본인이 직접 하셨다면 별도의 조치가 필요하지 않습니다."
   ],
@@ -3128,6 +3420,62 @@
     "그런 다음 마스터 비밀번호를 변경하세요."
   ],
   [
+    "No signed public key provided!",
+    "서명된 공개 키가 제공되지 않았습니다."
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "이 계정은 이미 다른 Space를 소유하고 있어 이 Space의 소유권을 이전할 수 없습니다."
+  ],
+  [
+    "Failed to verify request signature!",
+    "요청 서명을 확인하지 못했습니다."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "타임스탬프가 너무 오래되어 요청이 거부되었습니다. 기기의 시간이 올바르게 설정되어 있는지 확인한 후 다시 시도하세요."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "인증 수단 등록을 완료하지 못했습니다."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "이 ID에 해당하는 인증 수단이 없습니다."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "적합한 인증 수단을 찾을 수 없습니다."
+  ],
+  [
+    "Failed to complete auth request.",
+    "인증 요청을 완료하지 못했습니다."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "허용된 시도 횟수를 초과했습니다."
+  ],
+  [
+    "Failed to start auth request.",
+    "인증 요청을 시작하지 못했습니다."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "인증 요청 유형과 인증 수단 유형이 일치하지 않습니다."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "신뢰할 수 있는 기기 목록에서 이 ID에 해당하는 기기를 찾을 수 없습니다."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "서비스 관리자만 이 기능을 사용할 수 있습니다."
+  ],
+  [
+    "An account with this email does not exist!",
+    "이 이메일 주소로 등록된 계정이 없습니다."
+  ],
+  [
     "{0} in {1}",
     "{1}의 {0}"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "알 수 없는 위치"
+  ],
+  [
+    "No srp session with the given id found!",
+    "지정한 ID에 해당하는 SRP 세션을 찾을 수 없습니다."
+  ],
+  [
+    "This account already exists!",
+    "이미 존재하는 계정입니다."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "이메일 주소를 변경할 권한이 없습니다."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "이 이메일 주소로 등록된 계정이 이미 있습니다."
+  ],
+  [
+    "There is no account with this email address!",
+    "이 이메일 주소로 등록된 계정이 없습니다."
+  ],
+  [
+    "Please provide a Space name!",
+    "Space 이름을 입력하세요."
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "현재 Space를 만들 권한이 없습니다."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "이 Space의 프로비저닝 정보를 찾을 수 없습니다."
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "관리자만 Space를 변경할 수 있습니다."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "`minMemberUpdated` 속성값은 이전 값보다 크거나 같아야 합니다."
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Space 소유자만 멤버를 추가하거나 삭제하고 역할을 변경하거나 초대를 만들 수 있습니다."
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Space에 같은 멤버를 중복으로 등록할 수 없으며 소유자는 반드시 한 명이어야 합니다."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "이 Space의 최대 멤버 수에 도달했습니다."
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "이 Space의 최대 그룹 수에 도달했습니다."
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Space 업데이트를 통해 보관함을 추가할 수 없습니다."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "디렉터리 동기화에는 엔터프라이즈 서버가 필요합니다."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "이 보관함이 속한 Space에서 회원님의 멤버 자격이 일시 중지되어 보관함을 동기화할 수 없습니다."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "이 보관함의 프로비저닝 정보를 찾을 수 없습니다."
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "이 보관함에는 더 최신 버전의 Padloc이 필요한 패스키가 있습니다. 변경 사항을 동기화하려면 이 기기에서 Padloc을 업데이트하세요."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "보관함이 속한 Space가 동결된 동안에는 보관함을 업데이트할 수 없습니다."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "계정이 동결된 동안에는 보관함을 업데이트할 수 없습니다."
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "공유 보관함은 Space에 연결해야 합니다."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "이 Space의 최대 보관함 수에 도달했습니다."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "초대를 받은 사람만 초대를 수락할 수 있습니다."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "이 Space의 파일 저장 공간 한도에 도달했습니다."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "이 계정의 파일 저장 공간 한도에 도달했습니다."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "이 Padloc 인스턴스는 이 기능을 지원하지 않습니다."
+  ],
+  [
+    "No legacy account found.",
+    "이전 버전의 계정을 찾을 수 없습니다."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "다른 Space 또는 계정에 속한 보관함은 업데이트할 수 없습니다."
+  ],
+  [
+    "No suitable authenticator found!",
+    "적합한 인증 수단을 찾을 수 없습니다."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "이 작업을 수행할 권한이 없습니다."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "이 기능을 사용할 권한이 없습니다."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "현재 세션은 이 상황에서 유효하지 않습니다."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "이 서버는 이 다중 인증 방식을 지원하지 않습니다."
+  ],
+  [
+    "Failed to verify auth token",
+    "인증 토큰을 확인하지 못했습니다."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "요청을 처리하는 중에 문제가 발생했습니다. 담당 팀에 알렸으며 최대한 빨리 문제를 해결하겠습니다."
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "생체 인증 잠금 해제를 사용할 수 없습니다. 먼저 설정 > 보안에서 활성화하세요."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "생체 인증 잠금 해제를 시작하지 못했습니다."
+  ],
+  [
+    "Please Log In",
+    "로그인하세요"
+  ],
+  [
+    "Matching items: {0}",
+    "일치하는 항목: {0}개"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "일치하는 항목: {0}개(보려면 잠금 해제)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "현재 사용자 이메일 주소 변경은 지원되지 않습니다."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "이 파일을 공유하지 못했습니다. 파일 크기가 64 MB 이하인지 확인한 후 다시 시도하세요."
+  ],
+  [
+    "Couldn’t Share File",
+    "파일 공유 실패"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Padloc에서 이전 앱의 로컬 데이터를 안전하게 복원하지 못했습니다. 원본 데이터는 그대로 보존되어 있습니다. 다시 시도해 보시고 문제가 계속되면 지원팀에 문의하세요."
+  ],
+  [
+    "Retry",
+    "다시 시도"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Padloc {0} 버전을 사용할 수 있습니다. 다운로드하여 설치하시겠습니까?"
+  ],
+  [
+    "Update",
+    "업데이트"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "업데이트를 설치했습니다. 새 버전을 사용하려면 Padloc을 다시 시작해야 합니다. 지금 다시 시작하시겠습니까?"
+  ],
+  [
+    "Restart",
+    "다시 시작"
+  ],
+  [
+    "Restart Padloc",
+    "Padloc 다시 시작"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "업데이트를 설치하지 못했습니다. 나중에 다시 시도하세요."
+  ],
+  [
+    "Update Failed",
+    "업데이트 실패"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "이 링크를 열지 못했습니다. 주소를 확인한 후 다시 시도하세요."
+  ],
+  [
+    "Couldn’t Open Link",
+    "링크 열기 실패"
+  ],
+  [
+    "A QR scan is already running.",
+    "이미 QR 코드를 스캔하고 있습니다."
+  ],
+  [
+    "Scan cancelled.",
+    "스캔이 취소되었습니다."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "카메라 접근이 거부되었습니다. QR 코드를 스캔하려면 설정에서 카메라 접근을 허용하세요."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "QR 코드 스캔 결과가 유효하지 않습니다."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "이 기기에서는 카메라로 스캔할 수 없습니다."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "{0} 주소로 전송된 여섯 자리 인증 코드를 입력하세요."
+  ],
+  [
+    "Sent:",
+    "보낸 시간:"
+  ],
+  [
+    "Subject:",
+    "제목:"
+  ],
+  [
+    "Email Authentication",
+    "이메일 인증"
+  ],
+  [
+    "Enter Verification Code",
+    "인증 코드 입력"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "6자리 인증 코드를 입력하세요."
+  ],
+  [
+    "Redirecting you to",
+    "다음 주소로 이동 중입니다:"
+  ],
+  [
+    "Continue to Sign In",
+    "로그인 계속하기"
+  ],
+  [
+    "Failed to open authentication window!",
+    "인증 창을 열지 못했습니다."
+  ],
+  [
+    "The authentication process was canceled.",
+    "인증이 취소되었습니다."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "인증 앱으로 아래 QR 코드를 스캔한 다음 표시된 코드를 입력하여 확인하세요."
+  ],
+  [
+    "Secret:",
+    "비밀 키:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "계속하려면 인증 앱에 표시된 코드를 입력하세요."
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP 인증"
   ]
 ]

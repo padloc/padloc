@@ -116,6 +116,10 @@
     "A transferência falhou."
   ],
   [
+    "Need to download attachment first!",
+    "Descarregue primeiro o anexo."
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Pretende guardar este ficheiro no disco? Atenção! O ficheiro ficará desprotegido no disco e poderá ser lido por outras pessoas."
   ],
@@ -188,8 +192,8 @@
     "Não foi possível limpar a área de transferência. Tente novamente."
   ],
   [
-    "More",
-    "Mais"
+    "More colors",
+    "Mais cores"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Criar Space"
   ],
   [
-    "All Vaults",
-    "Todos os cofres"
-  ],
-  [
     "Export Data",
     "Exportar dados"
+  ],
+  [
+    "All Vaults",
+    "Todos os cofres"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "Escolher palavra-passe"
   ],
   [
+    "Enter Password",
+    "Introduzir palavra-passe"
+  ],
+  [
     "Please choose a password!",
     "Escolha uma palavra-passe."
   ],
   [
     "Please repeat the password!",
     "Repita a palavra-passe."
+  ],
+  [
+    "Repeat Password",
+    "Repetir palavra-passe"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "Ler código QR"
-  ],
-  [
-    "Enter Password",
-    "Introduzir palavra-passe"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "comprimento"
   ],
   [
+    "Regenerate",
+    "Gerar novamente"
+  ],
+  [
     "Remove {0} from group",
     "Remover {0} do grupo"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "Nenhum grupo selecionado."
+  ],
+  [
+    "Enter Group Name",
+    "Introduza o nome do grupo"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "Agora não"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} enviou-lhe um convite para se juntar a {1} no Padloc."
+  ],
+  [
+    "Hi there!",
+    "Olá!"
+  ],
+  [
+    "Someone",
+    "Alguém"
+  ],
+  [
     "This invite has expired",
     "Este convite expirou"
   ],
@@ -736,6 +764,10 @@
     "{0} faz agora parte do seu Space!"
   ],
   [
+    "Member Added",
+    "Membro adicionado"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "Não foi possível confirmar o convite"
   ],
@@ -752,8 +784,24 @@
     "{0} aceitou o seu convite para se juntar a"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Foi enviado um pedido de confirmação de adesão para:"
+  ],
+  [
+    "An invite was sent to:",
+    "Foi enviado um convite para:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Esta pessoa também precisa do código de confirmação abaixo. Envie-o em separado."
+  ],
+  [
+    "Confirm",
+    "Confirmar"
+  ],
+  [
+    "Add Member",
+    "Adicionar membro"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "Campo"
+  ],
+  [
+    "Attachment",
+    "Anexo"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "Ficheiro carregado com sucesso."
+  ],
+  [
+    "Upload Complete",
+    "Carregamento concluído"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Código inválido. Tente novamente."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "As palavras-passe principais não coincidem. Tente novamente."
   ],
   [
+    "Incorrect Master Password",
+    "Palavra-passe principal incorreta"
+  ],
+  [
     "Server error.",
     "Erro do servidor."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Ainda não tem uma conta do Padloc 4, mas encontrámos uma conta de uma versão anterior. Pretende migrar a sua conta para o Padloc 4 agora?"
+  ],
+  [
+    "Account Migration",
+    "Migração da conta"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "Portal de administração"
   ],
   [
-    "has invited you to join their Space",
-    "enviou-lhe um convite para se juntar ao seu Space"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Antes de poder aceitar o convite, precisamos de **criar uma conta** para si. Demora apenas alguns instantes."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "Para aceitar o convite, tem de **iniciar sessão** primeiro."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Atenção:** este convite destina-se a **{0}**, mas introduziu **{1}**."
+  ],
+  [
+    "Switch to {0}",
+    "Mudar para {0}"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "Continuar"
   ],
   [
+    "Hi there,",
+    "Olá,"
+  ],
+  [
+    "Stranger",
+    "visitante"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Vamos configurar a sua nova conta de {0}! Demora apenas alguns instantes."
+  ],
+  [
     "Display name",
     "Nome a apresentar"
   ],
   [
     "Enter display name",
     "Introduza o nome a apresentar"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Li e aceito os [Termos de Serviço]"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "Experimentar outra"
+  ],
+  [
+    "or",
+    "ou"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "Precisa de uma versão mais recente de {0} para sincronizar este cofre. Atualize para a versão mais recente."
   ],
   [
+    "Update Required",
+    "Atualização necessária"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Não foi possível sincronizar este cofre porque já não tem acesso ao mesmo."
+  ],
+  [
+    "Sync Failed",
+    "Falha na sincronização"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "Bloquear aplicação"
   ],
   [
+    "Lock",
+    "Bloquear"
+  ],
+  [
     "Theme:",
     "Tema:"
+  ],
+  [
+    "Theme",
+    "Tema"
+  ],
+  [
+    "Sync",
+    "Sincronizar"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "Pretende renovar as chaves criptográficas deste Space? Será necessário voltar a confirmar a participação de todos os membros, mas não se perderão dados."
   ],
   [
-    "Confirm",
-    "Confirmar"
-  ],
-  [
     "Rotate Space Keys",
     "Renovar chaves do Space"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "Gerir faturação"
+  ],
+  [
+    "More",
+    "Mais"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "Este Space ainda não tem convites."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "Não foi possível ler o código QR. Erro: "
+    "Account information",
+    "Informações da conta"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "Não foi possível ler o código QR. Erro: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "Tem a certeza de que pretende eliminar esta conta? Todos os cofres associados e os respetivos dados serão perdidos e as subscrições ativas serão canceladas de imediato. Esta ação é irreversível."
   ],
   [
+    "WARNING:",
+    "AVISO:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "É proprietário dos seguintes Spaces, que serão eliminados com a sua conta."
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "Apresentação"
-  ],
-  [
-    "Theme",
-    "Tema"
-  ],
-  [
-    "System",
-    "Sistema"
-  ],
-  [
-    "Light",
-    "Claro"
-  ],
-  [
-    "Dark",
-    "Escuro"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "Desativar desbloqueio biométrico"
   ],
   [
+    "Hardware Key",
+    "Chave de segurança física"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan, etc."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy, etc."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Que método de autenticação multifator pretende adicionar?"
+  ],
+  [
+    "Add MFA Method",
+    "Adicionar método de MFA"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "Tem a certeza de que pretende revogar o desbloqueio biométrico do dispositivo «{0}»?"
   ],
   [
+    "Unknown Device",
+    "Dispositivo desconhecido"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Revogar desbloqueio biométrico"
   ],
@@ -2152,20 +2288,16 @@
     "revogado"
   ],
   [
+    "Last Used: {0}",
+    "Última utilização: {0}"
+  ],
+  [
     "never",
     "nunca"
   ],
   [
     "Test",
     "Testar"
-  ],
-  [
-    "Add MFA Method",
-    "Adicionar método de MFA"
-  ],
-  [
-    "Unknown Device",
-    "Dispositivo desconhecido"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "Sessão atual"
+  ],
+  [
+    "Last Active: {0}",
+    "Última atividade: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Última localização conhecida: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "Código inválido"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Para aceitar o convite, tem de **desbloquear a aplicação** primeiro."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Atenção:** este convite destina-se a **{0}**, mas tem sessão iniciada como **{1}**."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "Para aceitar o convite, tem de [terminar sessão] na conta atual primeiro."
+  ],
+  [
     "Welcome back,",
     "Olá de novo,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "Sessão iniciada como"
+  ],
+  [
+    "Forgot Password",
+    "Esqueceu-se da palavra-passe?"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "Nenhum cofre selecionado."
   ],
   [
+    "Enter Vault Name",
+    "Introduza o nome do cofre"
+  ],
+  [
     "Vault access",
     "Acesso ao cofre"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "A localização estimada com base no endereço IP é aproximada e pode estar incorreta."
+  ],
+  [
+    "Encrypted Container",
+    "Contentor encriptado"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Não foi possível processar o ficheiro .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Não foram encontradas linhas no ficheiro .csv."
+  ],
+  [
     "Notes",
     "Notas"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "Não foi possível processar o ficheiro .1pux."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Não foi possível processar o ficheiro .json do Bitwarden."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "Acesso negado"
   ],
   [
+    "Light",
+    "Claro"
+  ],
+  [
+    "Dark",
+    "Escuro"
+  ],
+  [
+    "System",
+    "Sistema"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "A sua sessão expirou. Inicie sessão novamente."
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Alguns dados da sua conta foram guardados com uma versão mais recente da aplicação e não podem ser descodificados. Instale a versão mais recente."
-  ],
-  [
-    "Update Required",
-    "Atualização necessária"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "Atualização disponível"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Não foi possível ativar o autenticador. O código de ativação está incorreto."
+  ],
+  [
+    "Incorrect verification code.",
+    "Código de verificação incorreto."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Não foi possível ativar o autenticador. A assinatura é inválida."
+  ],
+  [
+    "Invalid signature.",
+    "Assinatura inválida."
+  ],
+  [
+    "Incorrect verification code!",
+    "Código de verificação incorreto."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Pedido de autenticação recusado. Aguarde pelo próximo código."
+  ],
+  [
+    "Website",
+    "Site"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "Usar outro fornecedor"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "Ocorreu um problema com este pedido. Tente novamente."
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "O endereço de e-mail devolvido pelo autenticador não corresponde ao esperado."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Não foi possível obter o token de autenticação."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Só é possível configurar este tipo de autenticação para contas ativas."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Falta o identificador de utilizador do autenticador."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Não foi possível ativar o autenticador. Faltam as opções de registo."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Não foi possível ativar o autenticador. Não foi possível verificar as opções de registo."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "O registo do autenticador está incompleto."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Não foi possível concluir o pedido de autenticação."
+  ],
+  [
     "owner",
     "proprietário"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "linhas"
+  ],
+  [
+    "Log Event",
+    "Evento do registo"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "Parâmetros"
   ],
   [
+    "Account is not a member.",
+    "A conta não é membro."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Não foi possível verificar a chave pública de {0}."
+  ],
+  [
+    "No remembered master key available!",
+    "Não há nenhuma chave principal guardada."
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "Atribua pelo menos um membro ou grupo."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Foi-lhe concedido acesso a este cofre. Para ver o conteúdo, é necessário que outra pessoa com acesso ao cofre inicie sessão na respetiva conta. Este aviso desaparece automaticamente assim que tiver acesso total."
   ],
@@ -2876,8 +3152,32 @@
     "Atualize o servidor Padloc para sincronizar cofres que contêm chaves de acesso."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "O valor de 'minMemberUpdated' não pode diminuir."
+  ],
+  [
     "This group name is not available!",
     "Este nome de grupo não está disponível."
+  ],
+  [
+    "A group with this name already exists!",
+    "Já existe um grupo com este nome."
+  ],
+  [
+    "Group not found!",
+    "Grupo não encontrado."
+  ],
+  [
+    "Another group with this name already exists!",
+    "Já existe outro grupo com este nome."
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Não foi possível verificar os dados da pessoa convidada."
+  ],
+  [
+    "Failed to send email to {0}",
+    "Não foi possível enviar o e-mail para {0}."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Recebeu um convite para um Space"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} enviou-lhe um convite para se juntar a {1} no Padloc."
-  ],
-  [
     "View Invite",
     "Ver convite"
   ],
@@ -3072,10 +3368,6 @@
     "Abrir o Padloc"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "A localização estimada com base no endereço IP é aproximada e pode estar incorreta."
-  ],
-  [
     "If this was you, no action is needed.",
     "Se foi você, não precisa de fazer nada."
   ],
@@ -3128,6 +3420,62 @@
     "Em seguida, altere a sua palavra-passe principal."
   ],
   [
+    "No signed public key provided!",
+    "Não foi fornecida uma chave pública assinada."
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "Não pode transferir este Space para esta conta porque já é proprietária de outro Space."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Não foi possível verificar a assinatura do pedido."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "O pedido foi recusado porque a data e hora do pedido são demasiado antigas. Verifique o relógio do dispositivo e tente novamente."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Não foi possível concluir o registo do autenticador."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Não existe nenhum autenticador com este ID."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Não foi encontrado um autenticador adequado."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Não foi possível concluir o pedido de autenticação."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Excedeu o número de tentativas permitido."
+  ],
+  [
+    "Failed to start auth request.",
+    "Não foi possível iniciar o pedido de autenticação."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "O tipo de pedido de autenticação não corresponde ao tipo de autenticador."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Não foi encontrado nenhum dispositivo de confiança com este ID."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Esta funcionalidade só está disponível para administradores do serviço."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Não existe nenhuma conta com este endereço de e-mail."
+  ],
+  [
     "{0} in {1}",
     "{0} em {1}"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "localização desconhecida"
+  ],
+  [
+    "No srp session with the given id found!",
+    "Não foi encontrada nenhuma sessão SRP com o ID indicado."
+  ],
+  [
+    "This account already exists!",
+    "Esta conta já existe."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Não tem permissão para alterar o seu endereço de e-mail."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Já existe uma conta com este endereço de e-mail."
+  ],
+  [
+    "There is no account with this email address!",
+    "Não existe nenhuma conta com este endereço de e-mail."
+  ],
+  [
+    "Please provide a Space name!",
+    "Introduza um nome para o Space."
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "De momento, não tem permissão para criar um Space."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "Não foi encontrada a configuração de aprovisionamento deste Space."
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Só os administradores podem alterar Spaces."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "O valor de `minMemberUpdated` tem de ser igual ou superior ao anterior."
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Só os proprietários de um Space podem adicionar ou remover membros, alterar funções ou criar convites."
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Um Space não pode ter membros duplicados e tem de ter exatamente um proprietário."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "Atingiu o número máximo de membros deste Space."
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "Atingiu o número máximo de grupos deste Space."
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Não é possível adicionar cofres ao atualizar um Space."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "A sincronização de diretórios requer o servidor Enterprise."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "Não é possível sincronizar este cofre porque a sua participação no respetivo Space está suspensa."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Não foi encontrada a configuração de aprovisionamento deste cofre."
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "Este cofre contém chaves de acesso que requerem uma versão mais recente do Padloc. Atualize o Padloc neste dispositivo para sincronizar as alterações."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "Não pode alterar um cofre enquanto o respetivo Space estiver congelado."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Não pode alterar o seu cofre enquanto a conta estiver congelada."
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "Os cofres partilhados têm de estar associados a um Space."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "Atingiu o número máximo de cofres deste Space."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Só o destinatário pode aceitar o convite."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "Atingiu o limite de armazenamento de ficheiros deste Space."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Atingiu o limite de armazenamento de ficheiros desta conta."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Esta instância do Padloc não suporta esta funcionalidade."
+  ],
+  [
+    "No legacy account found.",
+    "Não foi encontrada nenhuma conta antiga."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "Não é possível atualizar um cofre que pertence a outro Space ou a outra conta."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Não foi encontrado um autenticador adequado."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Não tem as permissões necessárias para realizar esta ação."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Não tem as permissões necessárias para utilizar esta funcionalidade."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "A sua sessão atual não é válida neste contexto."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Este servidor não suporta este tipo de autenticação multifator."
+  ],
+  [
+    "Failed to verify auth token",
+    "Não foi possível verificar o token de autenticação."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Ocorreu um erro ao processar o seu pedido. A nossa equipa foi notificada e resolverá o problema assim que possível."
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "O desbloqueio biométrico não está disponível. Ative-o primeiro em Definições > Segurança."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Não foi possível iniciar o desbloqueio biométrico."
+  ],
+  [
+    "Please Log In",
+    "Inicie sessão"
+  ],
+  [
+    "Matching items: {0}",
+    "Itens correspondentes: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Itens correspondentes: {0} (desbloqueie para ver)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "De momento, não é possível alterar os endereços de e-mail dos utilizadores."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "Não foi possível partilhar este ficheiro. Tente novamente. Os ficheiros não podem exceder 64 MB."
+  ],
+  [
+    "Couldn’t Share File",
+    "Falha ao partilhar o ficheiro"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "O Padloc não conseguiu restaurar em segurança os dados locais da aplicação anterior. Os dados originais foram preservados. Tente novamente ou contacte o suporte se o problema persistir."
+  ],
+  [
+    "Retry",
+    "Tentar novamente"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "O Padloc {0} está disponível. Quer descarregar e instalar esta versão?"
+  ],
+  [
+    "Update",
+    "Atualizar"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "A atualização foi instalada. Quer reiniciar o Padloc para a utilizar?"
+  ],
+  [
+    "Restart",
+    "Reiniciar"
+  ],
+  [
+    "Restart Padloc",
+    "Reiniciar o Padloc"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "Não foi possível instalar a atualização. Tente novamente mais tarde."
+  ],
+  [
+    "Update Failed",
+    "Falha na atualização"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Não foi possível abrir esta ligação. Verifique o endereço e tente novamente."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Falha ao abrir a ligação"
+  ],
+  [
+    "A QR scan is already running.",
+    "Já está a decorrer uma leitura de código QR."
+  ],
+  [
+    "Scan cancelled.",
+    "Leitura cancelada."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "O acesso à câmara foi recusado. Ative-o nas Definições para ler códigos QR."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "O leitor devolveu um resultado de código QR inválido."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "A leitura com a câmara não está disponível neste dispositivo."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Introduza o código de verificação de seis dígitos enviado para {0}."
+  ],
+  [
+    "Sent:",
+    "Enviado:"
+  ],
+  [
+    "Subject:",
+    "Assunto:"
+  ],
+  [
+    "Email Authentication",
+    "Autenticação por e-mail"
+  ],
+  [
+    "Enter Verification Code",
+    "Introduza o código de verificação"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Introduza o código de verificação de seis dígitos."
+  ],
+  [
+    "Redirecting you to",
+    "A redirecionar para"
+  ],
+  [
+    "Continue to Sign In",
+    "Continuar para iniciar sessão"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Não foi possível abrir a janela de autenticação."
+  ],
+  [
+    "The authentication process was canceled.",
+    "A autenticação foi cancelada."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Leia o código QR abaixo com a aplicação de autenticação e introduza o código apresentado para confirmar."
+  ],
+  [
+    "Secret:",
+    "Chave secreta:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Introduza o código apresentado na aplicação de autenticação para continuar."
+  ],
+  [
+    "TOTP Authentication",
+    "Autenticação TOTP"
   ]
 ]

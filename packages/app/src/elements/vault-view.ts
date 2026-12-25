@@ -393,7 +393,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                         <pl-icon class="left-margined right-half-margined" icon="vault"></pl-icon>
                         <pl-input
                             class="transparent skinny stretch collapse"
-                            placeholder="Enter Vault Name"
+                            .placeholder=${$l("Enter Vault Name")}
                             id="nameInput"
                             @change=${() => this.requestUpdate()}
                             >${vault.name}</pl-input

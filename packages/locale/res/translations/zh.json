@@ -116,6 +116,10 @@
     "下载失败！"
   ],
   [
+    "Need to download attachment first!",
+    "请先下载附件！"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "要将此文件保存到磁盘吗？警告：保存到磁盘后，文件将不再受到保护，其他人也能读取！"
   ],
@@ -188,8 +192,8 @@
     "无法清除剪贴板。请重试。"
   ],
   [
-    "More",
-    "更多"
+    "More colors",
+    "更多颜色"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "创建 Space"
   ],
   [
-    "All Vaults",
-    "全部密码库"
-  ],
-  [
     "Export Data",
     "导出数据"
+  ],
+  [
+    "All Vaults",
+    "全部密码库"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "选择密码"
   ],
   [
+    "Enter Password",
+    "输入密码"
+  ],
+  [
     "Please choose a password!",
     "请选择一个密码！"
   ],
   [
     "Please repeat the password!",
     "请再次输入密码！"
+  ],
+  [
+    "Repeat Password",
+    "再次输入密码"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "扫描二维码"
-  ],
-  [
-    "Enter Password",
-    "输入密码"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "长度"
   ],
   [
+    "Regenerate",
+    "重新生成"
+  ],
+  [
     "Remove {0} from group",
     "从群组移除 {0}"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "未选择群组。"
+  ],
+  [
+    "Enter Group Name",
+    "输入群组名称"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "暂不接受"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} 邀请您在 Padloc 中加入 {1}。"
+  ],
+  [
+    "Hi there!",
+    "您好！"
+  ],
+  [
+    "Someone",
+    "某位用户"
+  ],
+  [
     "This invite has expired",
     "此邀请已过期"
   ],
@@ -736,6 +764,10 @@
     "{0} 已成功加入您的 Space！"
   ],
   [
+    "Member Added",
+    "已添加成员"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "无法确认邀请"
   ],
@@ -752,8 +784,24 @@
     "{0} 已接受您的邀请，加入"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "已向以下地址发送成员资格确认请求："
+  ],
+  [
+    "An invite was sent to:",
+    "已向以下地址发送邀请："
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "受邀者还需要以下确认码，请单独发送给对方："
+  ],
+  [
+    "Confirm",
+    "确认"
+  ],
+  [
+    "Add Member",
+    "添加成员"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "字段"
+  ],
+  [
+    "Attachment",
+    "附件"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "文件上传成功"
+  ],
+  [
+    "Upload Complete",
+    "上传完成"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "验证码无效，请重试！"
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "两次输入的主密码不一致，请重试！"
   ],
   [
+    "Incorrect Master Password",
+    "主密码错误"
+  ],
+  [
     "Server error.",
     "服务器错误。"
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "您还没有 Padloc 4 账户，但我们找到了您的旧版账户。要立即将账户迁移到 Padloc 4 吗？"
+  ],
+  [
+    "Account Migration",
+    "账户迁移"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "管理员入口"
   ],
   [
-    "has invited you to join their Space",
-    "邀请您加入其 Space"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "接受邀请前，我们需要先为您**创建账户**。这只需片刻。"
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "请先**登录**再接受邀请。"
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**警告：**此邀请是发给 **{0}** 的，但您输入的是 **{1}**。"
+  ],
+  [
+    "Switch to {0}",
+    "切换到 {0}"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "继续"
   ],
   [
+    "Hi there,",
+    "您好，"
+  ],
+  [
+    "Stranger",
+    "访客"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "让我们来设置您的新 {0} 账户吧！只需片刻。"
+  ],
+  [
     "Display name",
     "显示名称"
   ],
   [
     "Enter display name",
     "输入显示名称"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "我已阅读并同意[服务条款]"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "试试另一个"
+  ],
+  [
+    "or",
+    "或"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "请将 {0} 更新到最新版本，才能同步此密码库！"
   ],
   [
+    "Update Required",
+    "需要更新"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "您已无权访问此密码库，因此无法同步。"
+  ],
+  [
+    "Sync Failed",
+    "同步失败"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "锁定应用"
   ],
   [
+    "Lock",
+    "锁定"
+  ],
+  [
     "Theme:",
     "主题："
+  ],
+  [
+    "Theme",
+    "主题"
+  ],
+  [
+    "Sync",
+    "同步"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "要轮换此 Space 的加密密钥吗？所有成员都需重新确认资格，但不会丢失任何数据。"
   ],
   [
-    "Confirm",
-    "确认"
-  ],
-  [
     "Rotate Space Keys",
     "轮换 Space 密钥"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "管理账单"
+  ],
+  [
+    "More",
+    "更多"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "此 Space 当前没有任何邀请。"
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "无法扫描二维码。错误： "
+    "Account information",
+    "账户信息"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "无法扫描二维码。错误：{0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "确定要删除此账户吗？所有相关密码库及其中的数据都将丢失，所有有效订阅将立即取消。此操作无法撤销！"
   ],
   [
+    "WARNING:",
+    "警告："
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "以下 Space 归您所有，将随您的账户一并删除："
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "显示"
-  ],
-  [
-    "Theme",
-    "主题"
-  ],
-  [
-    "System",
-    "跟随系统"
-  ],
-  [
-    "Light",
-    "浅色"
-  ],
-  [
-    "Dark",
-    "深色"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "停用生物识别解锁"
   ],
   [
+    "Hardware Key",
+    "硬件安全密钥"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey、Google Titan 等"
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator、Authy 等"
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "您想添加哪种多因素身份验证方式？"
+  ],
+  [
+    "Add MFA Method",
+    "添加多因素身份验证方式"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "确定要撤销设备“{0}”的生物识别解锁权限吗？"
   ],
   [
+    "Unknown Device",
+    "未知设备"
+  ],
+  [
     "Revoke Biometric Unlock",
     "撤销生物识别解锁"
   ],
@@ -2152,20 +2288,16 @@
     "已撤销"
   ],
   [
+    "Last Used: {0}",
+    "上次使用：{0}"
+  ],
+  [
     "never",
     "永不"
   ],
   [
     "Test",
     "测试"
-  ],
-  [
-    "Add MFA Method",
-    "添加多因素身份验证方式"
-  ],
-  [
-    "Unknown Device",
-    "未知设备"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "当前的会话"
+  ],
+  [
+    "Last Active: {0}",
+    "上次活动：{0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "上次已知位置：{0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "验证码无效"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "请先**解锁应用**再接受邀请。"
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**警告：**此邀请是发给 **{0}** 的，但您当前登录的是 **{1}**。"
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "要接受邀请，请先[退出登录]当前账户。"
+  ],
+  [
     "Welcome back,",
     "欢迎回来，"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "登录账户"
+  ],
+  [
+    "Forgot Password",
+    "忘记密码？"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "未选择密码库。"
   ],
   [
+    "Enter Vault Name",
+    "输入密码库名称"
+  ],
+  [
     "Vault access",
     "密码库访问权限"
   ],
@@ -2544,8 +2704,32 @@
     "安全码"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "根据 IP 地址估算的位置仅供参考，可能不准确。"
+  ],
+  [
+    "Encrypted Container",
+    "加密容器"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "无法解析 .csv 文件。"
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv 文件中没有数据行。"
+  ],
+  [
     "Notes",
     "笔记"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "无法解析 .1pux 文件。"
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "无法解析 Bitwarden 的 .json 文件。"
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "访问被拒绝"
   ],
   [
+    "Light",
+    "浅色"
+  ],
+  [
+    "Dark",
+    "深色"
+  ],
+  [
+    "System",
+    "跟随系统"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "您的会话已过期。请重新登录！"
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "部分账户数据是以较新版的应用保存的，因此无法解码。请安装最新版本！"
-  ],
-  [
-    "Update Required",
-    "需要更新"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "有更新可用"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "无法启用验证器。激活码错误！"
+  ],
+  [
+    "Incorrect verification code.",
+    "验证码错误。"
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "无法启用验证器。签名无效！"
+  ],
+  [
+    "Invalid signature.",
+    "签名无效。"
+  ],
+  [
+    "Incorrect verification code!",
+    "验证码错误！"
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "身份验证请求被拒绝。请等下一个验证码生成后再试！"
+  ],
+  [
+    "Website",
+    "网站"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "使用其他提供商"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "此请求出现问题，请重试！"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "验证器返回的邮箱地址不匹配。"
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "无法获取身份验证令牌。"
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "只有处于活动状态的账户才能初始化此身份验证方式。"
+  ],
+  [
+    "Missing authenticator user handle.",
+    "缺少验证器的用户句柄。"
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "无法启用验证器。未提供注册选项。"
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "无法启用验证器。注册选项验证失败。"
+  ],
+  [
+    "Authenticator not fully registered.",
+    "验证器尚未完成注册。"
+  ],
+  [
+    "Failed to complete authentication request.",
+    "无法完成身份验证请求。"
+  ],
+  [
     "owner",
     "所有者"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "行"
+  ],
+  [
+    "Log Event",
+    "日志事件"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "参数"
   ],
   [
+    "Account is not a member.",
+    "此账户不是成员。"
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "无法验证 {0} 的公钥！"
+  ],
+  [
+    "No remembered master key available!",
+    "没有已保存的主密钥！"
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "请至少指定一名成员或一个群组！"
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "您已获得此密码库的访问权限，但需要另一位有权访问此密码库的用户先登录，您才能看到其中的内容。获得完整访问权限后，此警告将自动消失。"
   ],
@@ -2876,8 +3152,32 @@
     "请更新 Padloc 服务器，才能同步含有通行密钥的密码库。"
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "不能减小 'minMemberUpdated' 属性的值！"
+  ],
+  [
     "This group name is not available!",
     "此群组名称无法使用！"
+  ],
+  [
+    "A group with this name already exists!",
+    "已存在同名群组！"
+  ],
+  [
+    "Group not found!",
+    "找不到群组！"
+  ],
+  [
+    "Another group with this name already exists!",
+    "其他群组已使用此名称！"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "无法验证受邀者的信息！"
+  ],
+  [
+    "Failed to send email to {0}",
+    "无法向 {0} 发送邮件"
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "您收到了加入 Space 的邀请"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} 邀请您在 Padloc 中加入 {1}。"
-  ],
-  [
     "View Invite",
     "查看邀请"
   ],
@@ -3072,10 +3368,6 @@
     "打开 Padloc"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "根据 IP 地址估算的位置仅供参考，可能不准确。"
-  ],
-  [
     "If this was you, no action is needed.",
     "如果是您本人操作，则无需采取任何措施。"
   ],
@@ -3128,6 +3420,62 @@
     "然后更改您的主密码。"
   ],
   [
+    "No signed public key provided!",
+    "未提供已签名的公钥！"
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "此账户已拥有另一个 Space，因此无法将此 Space 转让给该账户。"
+  ],
+  [
+    "Failed to verify request signature!",
+    "无法验证请求签名！"
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "请求的时间戳过旧，因此被拒绝。请确认设备时间设置正确，然后重试！"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "无法完成验证器注册。"
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "不存在使用此 ID 的验证器！"
+  ],
+  [
+    "No appropriate authenticator found!",
+    "未找到合适的验证器！"
+  ],
+  [
+    "Failed to complete auth request.",
+    "无法完成身份验证请求。"
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "已超过允许的尝试次数！"
+  ],
+  [
+    "Failed to start auth request.",
+    "无法发起身份验证请求。"
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "身份验证请求类型与验证器类型不匹配！"
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "在受信任的设备中找不到此 ID！"
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "只有服务管理员才能使用此功能。"
+  ],
+  [
+    "An account with this email does not exist!",
+    "此邮箱地址尚未注册！"
+  ],
+  [
     "{0} in {1}",
     "{0}（{1}）"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "位置未知"
+  ],
+  [
+    "No srp session with the given id found!",
+    "未找到指定 ID 的 SRP 会话！"
+  ],
+  [
+    "This account already exists!",
+    "此账户已存在！"
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "您无权更改邮箱地址。"
+  ],
+  [
+    "There already exists an account with this email address!",
+    "此邮箱地址已注册！"
+  ],
+  [
+    "There is no account with this email address!",
+    "没有使用此邮箱地址的账户！"
+  ],
+  [
+    "Please provide a Space name!",
+    "请输入 Space 名称。"
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "您目前无权创建 Space。"
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "找不到此 Space 的预配信息！"
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "只有管理员才能修改 Space！"
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "`minMemberUpdated` 属性的值必须大于或等于上一次的值！"
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "只有 Space 所有者才能添加或移除成员、更改角色或创建邀请！"
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "同一 Space 中的成员不能重复，且必须有且仅有一名所有者。"
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "此 Space 的成员数已达上限！"
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "此 Space 的群组数已达上限！"
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "无法通过更新 Space 来添加密码库。"
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "目录同步需要企业版服务器。"
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "您在此密码库所属 Space 中的成员资格已暂停，因此无法同步此密码库。"
+  ],
+  [
+    "No provisioning found for this vault!",
+    "找不到此密码库的预配信息！"
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "此密码库包含需要更高版本 Padloc 才能使用的通行密钥。请更新此设备上的 Padloc 以同步更改。"
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "密码库所属的 Space 已冻结，您暂时无法更新该密码库！"
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "账户已冻结，您暂时无法更新密码库！"
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "共享密码库必须关联到一个 Space。"
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "此 Space 的密码库数量已达上限！"
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "只有受邀者本人才能接受邀请。"
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "此 Space 的文件存储空间已达上限！"
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "此账户的文件存储空间已达上限！"
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "此 Padloc 实例不支持此功能！"
+  ],
+  [
+    "No legacy account found.",
+    "找不到旧版账户。"
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "无法更新属于其他 Space 或账户的密码库。"
+  ],
+  [
+    "No suitable authenticator found!",
+    "未找到合适的验证器！"
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "您没有执行此操作所需的权限！"
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "您没有使用此功能所需的权限！"
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "当前会话在此情况下无效！"
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "此服务器不支持这种多因素身份验证方式！"
+  ],
+  [
+    "Failed to verify auth token",
+    "无法验证身份验证令牌"
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "处理您的请求时出现问题。我们已通知相关团队，将尽快解决此问题！"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "无法使用生物识别解锁。请先在“设置”→“安全”中启用此功能。"
+  ],
+  [
+    "Could not start biometric unlock.",
+    "无法启动生物识别解锁。"
+  ],
+  [
+    "Please Log In",
+    "请登录"
+  ],
+  [
+    "Matching items: {0}",
+    "匹配项目：{0} 个"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "匹配项目：{0} 个（解锁后查看）"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "目前不支持更改用户的邮箱地址"
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "无法共享此文件。请确认文件大小不超过 64 MB，然后重试。"
+  ],
+  [
+    "Couldn’t Share File",
+    "无法共享文件"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Padloc 无法安全地恢复旧版应用的本地数据。您的原始数据已保留。请重试，如果问题仍然存在，请联系支持团队。"
+  ],
+  [
+    "Retry",
+    "重试"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Padloc {0} 已推出。要下载并安装吗？"
+  ],
+  [
+    "Update",
+    "更新"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "更新已安装。要重启 Padloc 以使用新版本吗？"
+  ],
+  [
+    "Restart",
+    "重启"
+  ],
+  [
+    "Restart Padloc",
+    "重启 Padloc"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "无法安装更新，请稍后重试。"
+  ],
+  [
+    "Update Failed",
+    "更新失败"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "无法打开此链接。请检查地址后重试。"
+  ],
+  [
+    "Couldn’t Open Link",
+    "无法打开链接"
+  ],
+  [
+    "A QR scan is already running.",
+    "正在扫描二维码。"
+  ],
+  [
+    "Scan cancelled.",
+    "已取消扫描。"
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "相机访问权限已被拒绝。要扫描二维码，请在设置中允许访问相机。"
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "二维码扫描结果无效。"
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "此设备无法使用相机扫描。"
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "请输入发送到 {0} 的六位验证码！"
+  ],
+  [
+    "Sent:",
+    "发送时间："
+  ],
+  [
+    "Subject:",
+    "主题："
+  ],
+  [
+    "Email Authentication",
+    "邮箱验证"
+  ],
+  [
+    "Enter Verification Code",
+    "输入验证码"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "请输入 6 位验证码！"
+  ],
+  [
+    "Redirecting you to",
+    "正在跳转至"
+  ],
+  [
+    "Continue to Sign In",
+    "继续登录"
+  ],
+  [
+    "Failed to open authentication window!",
+    "无法打开身份验证窗口！"
+  ],
+  [
+    "The authentication process was canceled.",
+    "已取消身份验证。"
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "请用身份验证器应用扫描下方二维码，然后输入显示的验证码进行确认！"
+  ],
+  [
+    "Secret:",
+    "密钥："
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "请输入身份验证器应用中显示的验证码以继续！"
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP 验证"
   ]
 ]

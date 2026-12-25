@@ -14,9 +14,9 @@ export async function openExternalLink(value: string): Promise<void> {
 export function launchExternalLink(value: string): void {
     void openExternalLink(value).catch(async () => {
         const { alert } = await import("@padloc/app/src/lib/dialog");
-        const { translate } = await import("@padloc/locale/src/translate");
-        await alert(translate("Unable to open this link. Please check the address and try again."), {
-            title: translate("Couldn’t Open Link"),
+        const { translate: $l } = await import("@padloc/locale/src/translate");
+        await alert($l("Unable to open this link. Please check the address and try again."), {
+            title: $l("Couldn’t Open Link"),
             type: "warning",
         });
     });

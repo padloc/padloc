@@ -116,6 +116,10 @@
     "Nedladdningen misslyckades."
   ],
   [
+    "Need to download attachment first!",
+    "Ladda ner bilagan först."
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Vill du spara filen på hårddisken? VARNING: Filen kommer då att ligga oskyddad på hårddisken."
   ],
@@ -188,8 +192,8 @@
     "Det gick inte att tömma urklipp. Försök igen."
   ],
   [
-    "More",
-    "Mer"
+    "More colors",
+    "Fler färger"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Skapa Space"
   ],
   [
-    "All Vaults",
-    "Alla valv"
-  ],
-  [
     "Export Data",
     "Exportera data"
+  ],
+  [
+    "All Vaults",
+    "Alla valv"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "Välj lösenord"
   ],
   [
+    "Enter Password",
+    "Ange lösenord"
+  ],
+  [
     "Please choose a password!",
     "Välj ett lösenord."
   ],
   [
     "Please repeat the password!",
     "Upprepa lösenordet."
+  ],
+  [
+    "Repeat Password",
+    "Upprepa lösenordet"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "Skanna QR-kod"
-  ],
-  [
-    "Enter Password",
-    "Ange lösenord"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "längd"
   ],
   [
+    "Regenerate",
+    "Generera på nytt"
+  ],
+  [
     "Remove {0} from group",
     "Ta bort {0} från gruppen"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "Ingen grupp vald."
+  ],
+  [
+    "Enter Group Name",
+    "Ange gruppnamn"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "Inte nu"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} har bjudit in dig till {1} i Padloc."
+  ],
+  [
+    "Hi there!",
+    "Hej!"
+  ],
+  [
+    "Someone",
+    "Någon"
+  ],
+  [
     "This invite has expired",
     "Inbjudan har gått ut"
   ],
@@ -736,6 +764,10 @@
     "{0} har lagts till i ditt Space!"
   ],
   [
+    "Member Added",
+    "Medlem tillagd"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "Det gick inte att bekräfta inbjudan"
   ],
@@ -752,8 +784,24 @@
     "{0} har accepterat din inbjudan till"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "En begäran om att bekräfta medlemskapet skickades till:"
+  ],
+  [
+    "An invite was sent to:",
+    "En inbjudan skickades till:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Personen behöver också följande bekräftelsekod. Skicka den separat:"
+  ],
+  [
+    "Confirm",
+    "Bekräfta"
+  ],
+  [
+    "Add Member",
+    "Lägg till medlem"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "Fält"
+  ],
+  [
+    "Attachment",
+    "Bilaga"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "Filen har laddats upp."
+  ],
+  [
+    "Upload Complete",
+    "Uppladdningen är klar"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Ogiltig kod. Försök igen."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "Huvudlösenorden matchar inte. Försök igen."
   ],
   [
+    "Incorrect Master Password",
+    "Fel huvudlösenord"
+  ],
+  [
     "Server error.",
     "Serverfel."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Du har inget Padloc 4-konto än, men vi hittade ett konto från en äldre version. Vill du flytta kontot till Padloc 4 nu?"
+  ],
+  [
+    "Account Migration",
+    "Flytt av konto"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "Administratörsportal"
   ],
   [
-    "has invited you to join their Space",
-    "har bjudit in dig till sitt Space"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Innan du kan acceptera inbjudan behöver vi **skapa ett konto** åt dig. Det tar bara en liten stund."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "Du måste **logga in** innan du kan acceptera inbjudan."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Varning:** Inbjudan är avsedd för **{0}**, men du har angett **{1}**."
+  ],
+  [
+    "Switch to {0}",
+    "Byt till {0}"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "Fortsätt"
   ],
   [
+    "Hi there,",
+    "Hej,"
+  ],
+  [
+    "Stranger",
+    "gäst"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Nu skapar vi ditt nya {0}-konto! (Det tar bara en liten stund.)"
+  ],
+  [
     "Display name",
     "Visningsnamn"
   ],
   [
     "Enter display name",
     "Ange visningsnamn"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Jag har läst och godkänner [användarvillkoren]"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "Prova en annan"
+  ],
+  [
+    "or",
+    "eller"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "En nyare version av {0} krävs för att synkronisera valvet. Uppdatera till den senaste versionen nu."
   ],
   [
+    "Update Required",
+    "Uppdatering krävs"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Valvet kunde inte synkroniseras eftersom du inte längre har åtkomst till det."
+  ],
+  [
+    "Sync Failed",
+    "Synkroniseringen misslyckades"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "Lås appen"
   ],
   [
+    "Lock",
+    "Lås"
+  ],
+  [
     "Theme:",
     "Tema:"
+  ],
+  [
+    "Theme",
+    "Tema"
+  ],
+  [
+    "Sync",
+    "Synkronisera"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "Vill du byta ut krypteringsnycklarna för detta Space? Alla medlemskap måste bekräftas på nytt, men inga data går förlorade."
   ],
   [
-    "Confirm",
-    "Bekräfta"
-  ],
-  [
     "Rotate Space Keys",
     "Byt nycklar för Space"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "Hantera fakturering"
+  ],
+  [
+    "More",
+    "Mer"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "Det finns inga inbjudningar i detta Space än."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "Det gick inte att skanna QR-koden. Fel: "
+    "Account information",
+    "Kontoinformation"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "Det gick inte att skanna QR-koden. Fel: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "Vill du ta bort kontot? Alla tillhörande valv och deras innehåll går förlorade och alla aktiva prenumerationer avslutas omedelbart. Det går inte att ångra."
   ],
   [
+    "WARNING:",
+    "VARNING:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "Du äger följande Spaces som tas bort tillsammans med kontot:"
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "Visning"
-  ],
-  [
-    "Theme",
-    "Tema"
-  ],
-  [
-    "System",
-    "System"
-  ],
-  [
-    "Light",
-    "Ljust"
-  ],
-  [
-    "Dark",
-    "Mörkt"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "Inaktivera biometrisk upplåsning"
   ],
   [
+    "Hardware Key",
+    "Fysisk säkerhetsnyckel"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan m.fl."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy m.fl."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Vilken metod för flerfaktorsautentisering vill du lägga till?"
+  ],
+  [
+    "Add MFA Method",
+    "Lägg till MFA-metod"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "Vill du återkalla biometrisk upplåsning för enheten ”{0}”?"
   ],
   [
+    "Unknown Device",
+    "Okänd enhet"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Återkalla biometrisk upplåsning"
   ],
@@ -2152,20 +2288,16 @@
     "återkallad"
   ],
   [
+    "Last Used: {0}",
+    "Senast använd: {0}"
+  ],
+  [
     "never",
     "aldrig"
   ],
   [
     "Test",
     "Testa"
-  ],
-  [
-    "Add MFA Method",
-    "Lägg till MFA-metod"
-  ],
-  [
-    "Unknown Device",
-    "Okänd enhet"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "Aktuell session"
+  ],
+  [
+    "Last Active: {0}",
+    "Senast aktiv: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Senast kända plats: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "Ogiltig kod"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Du måste **låsa upp appen** innan du kan acceptera inbjudan."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Varning:** Inbjudan är avsedd för **{0}**, men du är inloggad som **{1}**."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "För att acceptera inbjudan måste du först [logga ut] från det aktuella kontot."
+  ],
+  [
     "Welcome back,",
     "Välkommen tillbaka,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "Inloggad som"
+  ],
+  [
+    "Forgot Password",
+    "Glömt lösenordet?"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "Inget valv valt."
   ],
   [
+    "Enter Vault Name",
+    "Ange valvets namn"
+  ],
+  [
     "Vault access",
     "Åtkomst till valv"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Platser baserade på IP-adresser är ungefärliga och kan vara felaktiga."
+  ],
+  [
+    "Encrypted Container",
+    "Krypterad behållare"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Det gick inte att läsa CSV-filen."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Inga rader hittades i CSV-filen."
+  ],
+  [
     "Notes",
     "Anteckningar"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "Det gick inte att läsa .1pux-filen."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Det gick inte att läsa JSON-filen från Bitwarden."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "Åtkomst nekad"
   ],
   [
+    "Light",
+    "Ljust"
+  ],
+  [
+    "Dark",
+    "Mörkt"
+  ],
+  [
+    "System",
+    "System"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "Din session har gått ut. Logga in igen."
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Vissa kontodata sparades med en nyare version av appen och kan inte avkodas. Installera den senaste versionen."
-  ],
-  [
-    "Update Required",
-    "Uppdatering krävs"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "Uppdatering tillgänglig"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Det gick inte att aktivera autentiseringsmetoden. Fel aktiveringskod."
+  ],
+  [
+    "Incorrect verification code.",
+    "Fel verifieringskod."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Det gick inte att aktivera autentiseringsmetoden. Ogiltig signatur."
+  ],
+  [
+    "Invalid signature.",
+    "Ogiltig signatur."
+  ],
+  [
+    "Incorrect verification code!",
+    "Fel verifieringskod."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Begäran om autentisering avvisades. Vänta till nästa tidsintervall."
+  ],
+  [
+    "Website",
+    "Webbplats"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "Använd en annan leverantör"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "Något gick fel med begäran. Försök igen."
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "E-postadressen som autentiseringsmetoden returnerade stämmer inte."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Det gick inte att hämta autentiseringstoken."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Den här autentiseringsmetoden kan bara konfigureras för aktiva konton."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Användar-ID för autentiseringsmetoden saknas."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Det gick inte att aktivera autentiseringsmetoden. Registreringsalternativ saknas."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Det gick inte att aktivera autentiseringsmetoden. Registreringsalternativen kunde inte verifieras."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Autentiseringsmetoden är inte fullständigt registrerad."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Det gick inte att slutföra autentiseringsbegäran."
+  ],
+  [
     "owner",
     "ägare"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "rader"
+  ],
+  [
+    "Log Event",
+    "Logghändelse"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "Parametrar"
   ],
   [
+    "Account is not a member.",
+    "Kontot är inte medlem."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Det gick inte att verifiera den offentliga nyckeln för {0}."
+  ],
+  [
+    "No remembered master key available!",
+    "Det finns ingen sparad huvudnyckel."
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "Du måste tilldela minst en medlem eller grupp."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Du har fått åtkomst till det här valvet. Innan du kan se innehållet måste någon annan med åtkomst logga in på sitt konto. Varningen försvinner automatiskt när du har full åtkomst."
   ],
@@ -2876,8 +3152,32 @@
     "Uppdatera din Padloc-server för att synkronisera valv med passnycklar."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "Värdet på 'minMemberUpdated' får inte minska."
+  ],
+  [
     "This group name is not available!",
     "Gruppnamnet är inte tillgängligt."
+  ],
+  [
+    "A group with this name already exists!",
+    "Det finns redan en grupp med det namnet."
+  ],
+  [
+    "Group not found!",
+    "Gruppen hittades inte."
+  ],
+  [
+    "Another group with this name already exists!",
+    "Det finns redan en annan grupp med det namnet."
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Det gick inte att verifiera den inbjudna personens uppgifter."
+  ],
+  [
+    "Failed to send email to {0}",
+    "Det gick inte att skicka e-post till {0}."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Du är inbjuden till ett Space"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} har bjudit in dig till {1} i Padloc."
-  ],
-  [
     "View Invite",
     "Visa inbjudan"
   ],
@@ -3072,10 +3368,6 @@
     "Öppna Padloc"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "Platser baserade på IP-adresser är ungefärliga och kan vara felaktiga."
-  ],
-  [
     "If this was you, no action is needed.",
     "Om det var du behöver du inte göra något."
   ],
@@ -3128,6 +3420,62 @@
     "Ändra sedan ditt huvudlösenord."
   ],
   [
+    "No signed public key provided!",
+    "Ingen signerad offentlig nyckel angavs."
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "Du kan inte överföra detta Space till kontot eftersom kontot redan äger ett annat Space."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Det gick inte att verifiera begärans signatur."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Begäran avvisades eftersom tidsstämpeln är för gammal. Kontrollera att klockan på enheten går rätt och försök igen."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Det gick inte att slutföra registreringen av autentiseringsmetoden."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Det finns ingen autentiseringsmetod med detta ID."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Ingen lämplig autentiseringsmetod hittades."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Det gick inte att slutföra autentiseringsbegäran."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Du har överskridit det högsta tillåtna antalet försök."
+  ],
+  [
+    "Failed to start auth request.",
+    "Det gick inte att starta autentiseringsbegäran."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Typen av autentiseringsbegäran stämmer inte överens med autentiseringsmetoden."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Ingen betrodd enhet med detta ID hittades."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Den här funktionen är bara tillgänglig för tjänstens administratörer."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Det finns inget konto med den här e-postadressen."
+  ],
+  [
     "{0} in {1}",
     "{0} i {1}"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "en okänd plats"
+  ],
+  [
+    "No srp session with the given id found!",
+    "Ingen SRP-session med detta ID hittades."
+  ],
+  [
+    "This account already exists!",
+    "Kontot finns redan."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Du har inte behörighet att ändra din e-postadress."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Det finns redan ett konto med den här e-postadressen."
+  ],
+  [
+    "There is no account with this email address!",
+    "Det finns inget konto med den här e-postadressen."
+  ],
+  [
+    "Please provide a Space name!",
+    "Ange ett namn på ditt Space."
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "Du får inte skapa ett Space just nu."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "Det gick inte att hitta etableringsinställningarna för detta Space."
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Endast administratörer får ändra Spaces."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Värdet på `minMemberUpdated` måste vara minst lika stort som det föregående värdet."
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Bara ägaren till ett Space kan lägga till eller ta bort medlemmar, ändra roller eller skapa inbjudningar."
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Varje medlem får bara förekomma en gång i ett Space, och varje Space måste ha exakt en ägare."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "Du har nått det högsta antalet medlemmar för detta Space."
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "Du har nått det högsta antalet grupper för detta Space."
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Det går inte att lägga till valv genom att uppdatera ett Space."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Katalogsynkronisering kräver Enterprise-servern."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "Valvet kan inte synkroniseras eftersom du är avstängd från det Space som valvet tillhör."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Inga etableringsinställningar hittades för valvet."
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "Valvet innehåller passnycklar som kräver en nyare version av Padloc. Uppdatera Padloc på den här enheten för att synkronisera dina ändringar."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "Du kan inte ändra ett valv så länge det Space som valvet tillhör är fryst."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Du kan inte ändra ditt valv så länge ditt konto är fryst."
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "Delade valv måste tillhöra ett Space."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "Du har nått det högsta antalet valv för detta Space."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Endast mottagaren kan acceptera inbjudan."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "Du har nått gränsen för fillagring i detta Space."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Du har nått kontots gräns för fillagring."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Den här Padloc-instansen stöder inte funktionen."
+  ],
+  [
+    "No legacy account found.",
+    "Inget konto från en äldre version hittades."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "Du kan inte uppdatera ett valv som tillhör ett annat Space eller konto."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Ingen lämplig autentiseringsmetod hittades."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Du har inte behörighet att utföra den här åtgärden."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Du har inte behörighet att använda den här funktionen."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Din nuvarande session är inte giltig i det här sammanhanget."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Servern stöder inte den här typen av flerfaktorsautentisering."
+  ],
+  [
+    "Failed to verify auth token",
+    "Det gick inte att verifiera autentiseringstoken."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Något gick fel när vi behandlade din begäran. Vårt team har fått ett meddelande och åtgärdar problemet så snart som möjligt."
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biometrisk upplåsning är inte tillgänglig. Aktivera den först under Inställningar > Säkerhet."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Det gick inte att starta biometrisk upplåsning."
+  ],
+  [
+    "Please Log In",
+    "Logga in"
+  ],
+  [
+    "Matching items: {0}",
+    "Matchande poster: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Matchande poster: {0} (lås upp för att visa dem)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Det går för närvarande inte att ändra användarnas e-postadresser."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "Det gick inte att dela filen. Försök igen. Filer får vara högst 64 MB."
+  ],
+  [
+    "Couldn’t Share File",
+    "Det gick inte att dela filen"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Padloc kunde inte återställa lokala data från den tidigare appen på ett säkert sätt. Dina ursprungliga data finns kvar. Försök igen eller kontakta supporten om problemet kvarstår."
+  ],
+  [
+    "Retry",
+    "Försök igen"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Padloc {0} är tillgängligt. Vill du ladda ner och installera uppdateringen?"
+  ],
+  [
+    "Update",
+    "Uppdatera"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "Uppdateringen är installerad. Vill du starta om Padloc för att börja använda den?"
+  ],
+  [
+    "Restart",
+    "Starta om"
+  ],
+  [
+    "Restart Padloc",
+    "Starta om Padloc"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "Det gick inte att installera uppdateringen. Försök igen senare."
+  ],
+  [
+    "Update Failed",
+    "Uppdateringen misslyckades"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Det gick inte att öppna länken. Kontrollera adressen och försök igen."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Det gick inte att öppna länken"
+  ],
+  [
+    "A QR scan is already running.",
+    "En QR-skanning pågår redan."
+  ],
+  [
+    "Scan cancelled.",
+    "Skanningen avbröts."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "Åtkomst till kameran nekades. Ge appen åtkomst till kameran i Inställningar för att skanna QR-koder."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "QR-läsaren gav ett ogiltigt resultat."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "Det går inte att skanna med kameran på den här enheten."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Ange den sexsiffriga verifieringskoden som skickades till {0}."
+  ],
+  [
+    "Sent:",
+    "Skickat:"
+  ],
+  [
+    "Subject:",
+    "Ämne:"
+  ],
+  [
+    "Email Authentication",
+    "Autentisering via e-post"
+  ],
+  [
+    "Enter Verification Code",
+    "Ange verifieringskod"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Ange den sexsiffriga verifieringskoden."
+  ],
+  [
+    "Redirecting you to",
+    "Du omdirigeras till"
+  ],
+  [
+    "Continue to Sign In",
+    "Fortsätt till inloggningen"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Det gick inte att öppna autentiseringsfönstret."
+  ],
+  [
+    "The authentication process was canceled.",
+    "Autentiseringen avbröts."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Skanna QR-koden med din autentiseringsapp och ange sedan koden som visas för att bekräfta."
+  ],
+  [
+    "Secret:",
+    "Hemlig nyckel:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Ange koden som visas i autentiseringsappen för att fortsätta."
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP-autentisering"
   ]
 ]

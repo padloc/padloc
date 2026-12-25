@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
 import browser, { Menus, Runtime } from "webextension-polyfill";
@@ -299,7 +300,9 @@ class ExtensionBackground {
         // Safari controls the badge color; tolerate hosts without the color API.
         await browser.action.setBadgeBackgroundColor?.({ color: "#ff6666" });
         await this._updateIcon();
-        await browser.action.setTitle({ title: this.app.account ? process.env.PL_APP_NAME || "" : "Please Log In" });
+        await browser.action.setTitle({
+            title: this.app.account ? process.env.PL_APP_NAME || "" : $l("Please Log In"),
+        });
         await browser.contextMenus.removeAll();
         if (!count || !this.app.state.loggedIn) {
             return;
@@ -308,7 +311,9 @@ class ExtensionBackground {
             const canOpenPopup = typeof browser.action.openPopup === "function";
             await browser.contextMenus.create({
                 id: "openPopup",
-                title: `${count > 1 ? `${count} items` : "1 item"} found${canOpenPopup ? "" : " (unlock to view)"}`,
+                title: canOpenPopup
+                    ? $l("Matching items: {0}", String(count))
+                    : $l("Matching items: {0} (unlock to view)", String(count)),
                 enabled: canOpenPopup,
                 contexts: ["editable"],
             });

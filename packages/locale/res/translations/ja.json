@@ -116,6 +116,10 @@
     "ダウンロードに失敗しました。"
   ],
   [
+    "Need to download attachment first!",
+    "先に添付ファイルをダウンロードしてください。"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "このファイルをディスクに保存しますか？警告：保存したファイルは保護されず、他の人に読まれるおそれがあります。"
   ],
@@ -188,8 +192,8 @@
     "クリップボードを消去できませんでした。もう一度お試しください。"
   ],
   [
-    "More",
-    "その他"
+    "More colors",
+    "その他の色"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Space を作成"
   ],
   [
-    "All Vaults",
-    "すべての保管庫"
-  ],
-  [
     "Export Data",
     "データをエクスポート"
+  ],
+  [
+    "All Vaults",
+    "すべての保管庫"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "パスワードを設定"
   ],
   [
+    "Enter Password",
+    "パスワードを入力"
+  ],
+  [
     "Please choose a password!",
     "パスワードを設定してください。"
   ],
   [
     "Please repeat the password!",
     "パスワードをもう一度入力してください。"
+  ],
+  [
+    "Repeat Password",
+    "パスワードを再入力"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "QR コードをスキャン"
-  ],
-  [
-    "Enter Password",
-    "パスワードを入力"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "長さ"
   ],
   [
+    "Regenerate",
+    "再生成"
+  ],
+  [
     "Remove {0} from group",
     "{0} をグループから削除"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "グループが選択されていません。"
+  ],
+  [
+    "Enter Group Name",
+    "グループ名を入力"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "今はしない"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} さんから Padloc の Space「{1}」に招待されました。"
+  ],
+  [
+    "Hi there!",
+    "こんにちは！"
+  ],
+  [
+    "Someone",
+    "不明なユーザー"
+  ],
+  [
     "This invite has expired",
     "この招待は期限切れです"
   ],
@@ -736,6 +764,10 @@
     "{0} さんをあなたの Space に追加しました。"
   ],
   [
+    "Member Added",
+    "メンバーを追加しました"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "招待を確認できませんでした"
   ],
@@ -752,8 +784,24 @@
     "{0} さんが次の Space への招待を承諾しました："
   ],
   [
+    "A membership confirmation request was sent to:",
+    "次のアドレスにメンバー資格の確認依頼を送信しました："
+  ],
+  [
+    "An invite was sent to:",
+    "次のアドレスに招待を送信しました："
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "次の確認コードも必要です。招待した相手に別途お知らせください。"
+  ],
+  [
+    "Confirm",
+    "確認"
+  ],
+  [
+    "Add Member",
+    "メンバーを追加"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "フィールド"
+  ],
+  [
+    "Attachment",
+    "添付ファイル"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "ファイルをアップロードしました。"
+  ],
+  [
+    "Upload Complete",
+    "アップロード完了"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "コードが無効です。もう一度お試しください。"
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "マスターパスワードが一致しません。もう一度お試しください。"
   ],
   [
+    "Incorrect Master Password",
+    "マスターパスワードが違います"
+  ],
+  [
     "Server error.",
     "サーバーエラーが発生しました。"
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Padloc 4 のアカウントはまだありませんが、旧バージョンのアカウントが見つかりました。今すぐ Padloc 4 に移行しますか？"
+  ],
+  [
+    "Account Migration",
+    "アカウントの移行"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "管理者ポータル"
   ],
   [
-    "has invited you to join their Space",
-    "さんから Space に招待されました"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "招待を承諾するには、まず**アカウントを作成**する必要があります。すぐに完了します。"
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "招待を承諾するには、まず**ログイン**してください。"
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**警告：**この招待は **{0}** 宛てですが、入力されたアドレスは **{1}** です。"
+  ],
+  [
+    "Switch to {0}",
+    "{0} に切り替える"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "続行"
   ],
   [
+    "Hi there,",
+    "こんにちは、"
+  ],
+  [
+    "Stranger",
+    "ゲスト"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "新しい {0} アカウントを設定しましょう。すぐに完了します。"
+  ],
+  [
     "Display name",
     "表示名"
   ],
   [
     "Enter display name",
     "表示名を入力"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "[利用規約]を読み、同意します"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "別の候補を試す"
+  ],
+  [
+    "or",
+    "または"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "この保管庫を同期するには、より新しいバージョンの {0} が必要です。今すぐ最新版に更新してください。"
   ],
   [
+    "Update Required",
+    "更新が必要です"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "この保管庫へのアクセス権がなくなったため、同期できませんでした。"
+  ],
+  [
+    "Sync Failed",
+    "同期に失敗しました"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "アプリをロック"
   ],
   [
+    "Lock",
+    "ロック"
+  ],
+  [
     "Theme:",
     "テーマ："
+  ],
+  [
+    "Theme",
+    "テーマ"
+  ],
+  [
+    "Sync",
+    "同期"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "この Space の暗号鍵を更新しますか？メンバー全員の再確認が必要になりますが、データは失われません。"
   ],
   [
-    "Confirm",
-    "確認"
-  ],
-  [
     "Rotate Space Keys",
     "Space の鍵を更新"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "請求を管理"
+  ],
+  [
+    "More",
+    "その他"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "この Space にはまだ招待がありません。"
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "QR コードをスキャンできませんでした。エラー："
+    "Account information",
+    "アカウント情報"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "QR コードをスキャンできませんでした。エラー：{0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "このアカウントを削除してもよろしいですか？関連するすべての保管庫とその中のデータが失われ、有効なサブスクリプションは直ちに解約されます。この操作は取り消せません。"
   ],
   [
+    "WARNING:",
+    "警告："
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "あなたが所有する以下の Spaces もアカウントと一緒に削除されます。"
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "表示"
-  ],
-  [
-    "Theme",
-    "テーマ"
-  ],
-  [
-    "System",
-    "システム設定に従う"
-  ],
-  [
-    "Light",
-    "ライト"
-  ],
-  [
-    "Dark",
-    "ダーク"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "生体認証によるロック解除を無効にする"
   ],
   [
+    "Hardware Key",
+    "ハードウェアキー"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey、Google Titan など"
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator、Authy など"
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "どの種類の多要素認証を追加しますか？"
+  ],
+  [
+    "Add MFA Method",
+    "多要素認証の方法を追加"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "デバイス「{0}」の生体認証によるロック解除を取り消してもよろしいですか？"
   ],
   [
+    "Unknown Device",
+    "不明なデバイス"
+  ],
+  [
     "Revoke Biometric Unlock",
     "生体認証によるロック解除を取り消す"
   ],
@@ -2152,20 +2288,16 @@
     "取り消し済み"
   ],
   [
+    "Last Used: {0}",
+    "最終使用日時：{0}"
+  ],
+  [
     "never",
     "未使用"
   ],
   [
     "Test",
     "テスト"
-  ],
-  [
-    "Add MFA Method",
-    "多要素認証の方法を追加"
-  ],
-  [
-    "Unknown Device",
-    "不明なデバイス"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "現在のセッション"
+  ],
+  [
+    "Last Active: {0}",
+    "最終アクティブ日時：{0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "最後に確認された場所：{0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "無効なコード"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "招待を承諾するには、まず**アプリのロックを解除**してください。"
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**警告：**この招待は **{0}** 宛てですが、現在は **{1}** でログインしています。"
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "招待を承諾するには、まず現在のアカウントから[ログアウト]してください。"
+  ],
+  [
     "Welcome back,",
     "おかえりなさい、"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "ログイン中のアカウント"
+  ],
+  [
+    "Forgot Password",
+    "パスワードをお忘れですか？"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "保管庫が選択されていません。"
   ],
   [
+    "Enter Vault Name",
+    "保管庫名を入力"
+  ],
+  [
     "Vault access",
     "保管庫へのアクセス権"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "IP アドレスに基づく位置情報は推定であり、実際の場所と異なる場合があります。"
+  ],
+  [
+    "Encrypted Container",
+    "暗号化コンテナ"
+  ],
+  [
+    "Failed to parse .csv file.",
+    ".csv ファイルを解析できませんでした。"
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv ファイルにデータ行がありません。"
+  ],
+  [
     "Notes",
     "メモ"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    ".1pux ファイルを解析できませんでした。"
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Bitwarden の .json ファイルを解析できませんでした。"
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "アクセスが拒否されました"
   ],
   [
+    "Light",
+    "ライト"
+  ],
+  [
+    "Dark",
+    "ダーク"
+  ],
+  [
+    "System",
+    "システム設定に従う"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "セッションの有効期限が切れました。もう一度ログインしてください。"
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "アカウントの一部のデータは、より新しいバージョンのアプリで保存されているため読み込めません。最新版をインストールしてください。"
-  ],
-  [
-    "Update Required",
-    "更新が必要です"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "アップデートがあります"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "認証手段を有効にできませんでした。有効化コードが違います。"
+  ],
+  [
+    "Incorrect verification code.",
+    "認証コードが違います。"
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "認証手段を有効にできませんでした。署名が無効です。"
+  ],
+  [
+    "Invalid signature.",
+    "署名が無効です。"
+  ],
+  [
+    "Incorrect verification code!",
+    "認証コードが違います。"
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "認証リクエストが拒否されました。次のコードが表示されるまでお待ちください。"
+  ],
+  [
+    "Website",
+    "ウェブサイト"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "別のプロバイダーを使用"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "このリクエストに問題がありました。もう一度お試しください。"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "認証手段から返されたメールアドレスが一致しません。"
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "認証トークンを取得できませんでした。"
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "この認証方式を設定できるのは有効なアカウントのみです。"
+  ],
+  [
+    "Missing authenticator user handle.",
+    "認証手段のユーザーハンドルがありません。"
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "認証手段を有効にできませんでした。登録オプションが指定されていません。"
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "認証手段を有効にできませんでした。登録オプションを検証できませんでした。"
+  ],
+  [
+    "Authenticator not fully registered.",
+    "認証手段の登録が完了していません。"
+  ],
+  [
+    "Failed to complete authentication request.",
+    "認証リクエストを完了できませんでした。"
+  ],
+  [
     "owner",
     "オーナー"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "行"
+  ],
+  [
+    "Log Event",
+    "ログイベント"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "パラメーター"
   ],
   [
+    "Account is not a member.",
+    "このアカウントはメンバーではありません。"
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "{0} の公開鍵を検証できませんでした。"
+  ],
+  [
+    "No remembered master key available!",
+    "保存されたマスターキーがありません。"
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "メンバーまたはグループを一つ以上割り当ててください。"
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "この保管庫へのアクセス権が付与されました。内容を表示するには、すでにアクセス権を持つ別のユーザーが先にログインする必要があります。すべての内容にアクセスできるようになると、この警告は自動的に消えます。"
   ],
@@ -2876,8 +3152,32 @@
     "パスキーを含む保管庫を同期するには、Padloc サーバーを更新してください。"
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "'minMemberUpdated' プロパティの値を小さくすることはできません。"
+  ],
+  [
     "This group name is not available!",
     "このグループ名は使用できません。"
+  ],
+  [
+    "A group with this name already exists!",
+    "同じ名前のグループがすでに存在します。"
+  ],
+  [
+    "Group not found!",
+    "グループが見つかりません。"
+  ],
+  [
+    "Another group with this name already exists!",
+    "この名前は別のグループですでに使われています。"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "招待されたユーザーの情報を検証できませんでした。"
+  ],
+  [
+    "Failed to send email to {0}",
+    "{0} にメールを送信できませんでした。"
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Space への招待が届きました"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} さんから Padloc の Space「{1}」に招待されました。"
-  ],
-  [
     "View Invite",
     "招待を見る"
   ],
@@ -3072,10 +3368,6 @@
     "Padloc を開く"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "IP アドレスに基づく位置情報は推定であり、実際の場所と異なる場合があります。"
-  ],
-  [
     "If this was you, no action is needed.",
     "ご自身の操作であれば、対応は不要です。"
   ],
@@ -3128,6 +3420,62 @@
     "その後、マスターパスワードを変更してください。"
   ],
   [
+    "No signed public key provided!",
+    "署名済みの公開鍵が指定されていません。"
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "このアカウントはすでに別の Space を所有しているため、この Space の所有権を移管できません。"
+  ],
+  [
+    "Failed to verify request signature!",
+    "リクエストの署名を検証できませんでした。"
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "タイムスタンプが古すぎるため、リクエストが拒否されました。デバイスの時刻が正しいことを確認し、もう一度お試しください。"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "認証手段の登録を完了できませんでした。"
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "この ID の認証手段は存在しません。"
+  ],
+  [
+    "No appropriate authenticator found!",
+    "適切な認証手段が見つかりません。"
+  ],
+  [
+    "Failed to complete auth request.",
+    "認証リクエストを完了できませんでした。"
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "試行回数の上限を超えました。"
+  ],
+  [
+    "Failed to start auth request.",
+    "認証リクエストを開始できませんでした。"
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "認証リクエストの種類と認証手段の種類が一致しません。"
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "この ID の信頼済みデバイスが見つかりません。"
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "この機能はサービス管理者のみが利用できます。"
+  ],
+  [
+    "An account with this email does not exist!",
+    "このメールアドレスのアカウントは存在しません。"
+  ],
+  [
     "{0} in {1}",
     "{1} の {0}"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "不明な場所"
+  ],
+  [
+    "No srp session with the given id found!",
+    "指定された ID の SRP セッションが見つかりません。"
+  ],
+  [
+    "This account already exists!",
+    "このアカウントはすでに存在します。"
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "メールアドレスを変更する権限がありません。"
+  ],
+  [
+    "There already exists an account with this email address!",
+    "このメールアドレスはすでに登録されています。"
+  ],
+  [
+    "There is no account with this email address!",
+    "このメールアドレスで登録されたアカウントはありません。"
+  ],
+  [
+    "Please provide a Space name!",
+    "Space の名前を入力してください。"
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "現在、Space を作成する権限がありません。"
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "この Space のプロビジョニング情報が見つかりません。"
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Space を変更できるのは管理者のみです。"
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "`minMemberUpdated` プロパティの値は、以前の値以上である必要があります。"
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "メンバーの追加や削除、役割の変更、招待の作成ができるのは Space のオーナーのみです。"
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Space に同じメンバーを複数回登録することはできません。オーナーは必ず一人にしてください。"
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "この Space のメンバー数が上限に達しました。"
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "この Space のグループ数が上限に達しました。"
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Space の更新では保管庫を追加できません。"
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "ディレクトリ同期にはエンタープライズ版のサーバーが必要です。"
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "この保管庫が属する Space の利用が停止されているため、保管庫を同期できません。"
+  ],
+  [
+    "No provisioning found for this vault!",
+    "保管庫のプロビジョニング情報が見つかりません。"
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "この保管庫には、新しいバージョンの Padloc が必要なパスキーが含まれています。変更を同期するには、このデバイスの Padloc をアップデートしてください。"
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "保管庫が属する Space が凍結されている間は、保管庫を更新できません。"
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "アカウントが凍結されている間は、保管庫を更新できません。"
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "共有保管庫は Space に関連付ける必要があります。"
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "この Space の保管庫数が上限に達しました。"
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "招待を承諾できるのは、招待を受け取った本人のみです。"
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "この Space のファイル保存容量が上限に達しました。"
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "このアカウントのファイル保存容量が上限に達しました。"
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "この Padloc インスタンスでは、この機能を利用できません。"
+  ],
+  [
+    "No legacy account found.",
+    "旧バージョンのアカウントが見つかりません。"
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "別の Space またはアカウントに属する保管庫は更新できません。"
+  ],
+  [
+    "No suitable authenticator found!",
+    "適切な認証手段が見つかりません。"
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "この操作に必要な権限がありません。"
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "この機能の利用に必要な権限がありません。"
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "現在のセッションはこの状況では無効です。"
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "このサーバーはこの多要素認証方式には対応していません。"
+  ],
+  [
+    "Failed to verify auth token",
+    "認証トークンを検証できませんでした。"
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "リクエストの処理中に問題が発生しました。担当チームにはすでに通知されており、できる限り早く解決に取り組みます。"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "生体認証によるロック解除は利用できません。先に「設定」→「セキュリティ」で有効にしてください。"
+  ],
+  [
+    "Could not start biometric unlock.",
+    "生体認証によるロック解除を開始できませんでした。"
+  ],
+  [
+    "Please Log In",
+    "ログインしてください"
+  ],
+  [
+    "Matching items: {0}",
+    "一致するアイテム：{0} 件"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "一致するアイテム：{0} 件（表示するにはロックを解除）"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "現在、ユーザーのメールアドレスの変更には対応していません。"
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "このファイルを共有できませんでした。ファイルサイズが 64 MB 以下であることを確認し、もう一度お試しください。"
+  ],
+  [
+    "Couldn’t Share File",
+    "ファイルを共有できませんでした"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Padloc は以前のアプリのローカルデータを安全に復元できませんでした。元のデータは保持されています。もう一度お試しください。問題が続く場合はサポートにお問い合わせください。"
+  ],
+  [
+    "Retry",
+    "再試行"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Padloc {0} が利用可能です。ダウンロードしてインストールしますか？"
+  ],
+  [
+    "Update",
+    "アップデート"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "アップデートをインストールしました。再起動して新しいバージョンの Padloc を使用しますか？"
+  ],
+  [
+    "Restart",
+    "再起動"
+  ],
+  [
+    "Restart Padloc",
+    "Padloc を再起動"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "アップデートをインストールできませんでした。しばらくしてからもう一度お試しください。"
+  ],
+  [
+    "Update Failed",
+    "アップデートに失敗しました"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "このリンクを開けませんでした。アドレスを確認し、もう一度お試しください。"
+  ],
+  [
+    "Couldn’t Open Link",
+    "リンクを開けませんでした"
+  ],
+  [
+    "A QR scan is already running.",
+    "QR コードのスキャンがすでに進行中です。"
+  ],
+  [
+    "Scan cancelled.",
+    "スキャンをキャンセルしました。"
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "カメラへのアクセスが許可されていません。QR コードをスキャンするには、設定でカメラへのアクセスを許可してください。"
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "QR コードの読み取り結果が無効です。"
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "このデバイスではカメラでスキャンできません。"
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "{0} に送信された六桁の認証コードを入力してください。"
+  ],
+  [
+    "Sent:",
+    "送信日時："
+  ],
+  [
+    "Subject:",
+    "件名："
+  ],
+  [
+    "Email Authentication",
+    "メール認証"
+  ],
+  [
+    "Enter Verification Code",
+    "認証コードを入力"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "6 桁の認証コードを入力してください。"
+  ],
+  [
+    "Redirecting you to",
+    "リダイレクト先："
+  ],
+  [
+    "Continue to Sign In",
+    "ログインに進む"
+  ],
+  [
+    "Failed to open authentication window!",
+    "認証ウィンドウを開けませんでした。"
+  ],
+  [
+    "The authentication process was canceled.",
+    "認証がキャンセルされました。"
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "認証アプリで以下の QR コードをスキャンし、表示されたコードを入力して確認してください。"
+  ],
+  [
+    "Secret:",
+    "秘密鍵："
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "続行するには、認証アプリに表示されたコードを入力してください。"
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP 認証"
   ]
 ]

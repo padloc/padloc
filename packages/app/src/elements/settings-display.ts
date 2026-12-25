@@ -7,6 +7,7 @@ import { router } from "../globals";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { customElement, query } from "lit/decorators.js";
 import { shared } from "../styles";
+import { formatTheme } from "../lib/util";
 import { Settings } from "@padloc/core/src/app";
 import { ToggleButton } from "./toggle-button";
 import "./icon";
@@ -62,9 +63,9 @@ export class SettingsDisplay extends StateMixin(LitElement) {
                         ${pillGroup<Settings["theme"]>({
                             label: $l("Theme"),
                             options: [
-                                { id: "auto", name: $l("System"), icon: "theme-auto" },
-                                { id: "light", name: $l("Light"), icon: "theme-light" },
-                                { id: "dark", name: $l("Dark"), icon: "theme-dark" },
+                                { id: "auto", name: formatTheme("auto"), icon: "theme-auto" },
+                                { id: "light", name: formatTheme("light"), icon: "theme-light" },
+                                { id: "dark", name: formatTheme("dark"), icon: "theme-dark" },
                             ],
                             selected: this.state.settings.theme,
                             onSelect: (theme) => this.app.setSettings({ theme }),

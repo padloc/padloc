@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { stringToBytes, Serializable, concatBytes, AsSerializable, AsBytes, AsDate, Exclude } from "./encoding";
 import { RSAPrivateKey, RSAPublicKey, AESKey, RSAKeyParams, AESKeyParams, RSASigningParams } from "./crypto";
 import { getCryptoProvider as getProvider } from "./platform";
@@ -585,7 +586,7 @@ export class Org extends SharedContainer implements Storable {
      */
     async verify(member: OrgMember): Promise<void> {
         if (!member.signature || !member.publicKey || !this.publicKey) {
-            throw new Err(ErrorCode.VERIFICATION_ERROR, "No signed public key provided!");
+            throw new Err(ErrorCode.VERIFICATION_ERROR, $l("No signed public key provided!"));
         }
 
         const verified =
@@ -607,7 +608,7 @@ export class Org extends SharedContainer implements Storable {
             ));
 
         if (!verified) {
-            throw new Err(ErrorCode.VERIFICATION_ERROR, `Failed to verify public key of ${member.name}!`);
+            throw new Err(ErrorCode.VERIFICATION_ERROR, $l("Failed to verify public key of {0}!", member.name));
         }
     }
 

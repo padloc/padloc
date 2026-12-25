@@ -61,6 +61,11 @@ export enum ErrorCode {
     AUTHENTICATION_TRIES_EXCEEDED = "email_verification_tries_exceeded",
 }
 
+/** Mark a message for extraction. Keep the English key on the wire until the client translates it. */
+export function serverMessage(message: string) {
+    return message;
+}
+
 export interface ErrorOptions {
     report?: boolean;
     display?: boolean;

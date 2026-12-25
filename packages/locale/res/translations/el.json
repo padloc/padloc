@@ -116,6 +116,10 @@
     "Η λήψη απέτυχε!"
   ],
   [
+    "Need to download attachment first!",
+    "Πρέπει πρώτα να κάνετε λήψη του συνημμένου!"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Να αποθηκευτεί το αρχείο στον δίσκο; ΠΡΟΣΟΧΗ! Το αρχείο θα μείνει εκτεθειμένο και απροστάτευτο στον δίσκο σας!"
   ],
@@ -188,8 +192,8 @@
     "Η εκκαθάριση του προχείρου απέτυχε. Δοκιμάστε ξανά."
   ],
   [
-    "More",
-    "Περισσότερα"
+    "More colors",
+    "Περισσότερα χρώματα"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Δημιουργία Space"
   ],
   [
-    "All Vaults",
-    "Όλα τα θησαυροφυλάκια"
-  ],
-  [
     "Export Data",
     "Εξαγωγή δεδομένων"
+  ],
+  [
+    "All Vaults",
+    "Όλα τα θησαυροφυλάκια"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "Επιλογή κωδικού πρόσβασης"
   ],
   [
+    "Enter Password",
+    "Εισαγάγετε κωδικό πρόσβασης"
+  ],
+  [
     "Please choose a password!",
     "Επιλέξτε κωδικό πρόσβασης!"
   ],
   [
     "Please repeat the password!",
     "Επαναλάβετε τον κωδικό πρόσβασης!"
+  ],
+  [
+    "Repeat Password",
+    "Επαναλάβετε τον κωδικό πρόσβασης"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "Σάρωση κωδικού QR"
-  ],
-  [
-    "Enter Password",
-    "Εισαγάγετε κωδικό πρόσβασης"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "μήκος"
   ],
   [
+    "Regenerate",
+    "Εκ νέου δημιουργία"
+  ],
+  [
     "Remove {0} from group",
     "Αφαίρεση από την ομάδα: {0}"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "Δεν επιλέχθηκε ομάδα."
+  ],
+  [
+    "Enter Group Name",
+    "Εισαγάγετε όνομα ομάδας"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "Όχι τώρα"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "Έχετε πρόσκληση από {0} για συμμετοχή στο {1} στο Padloc."
+  ],
+  [
+    "Hi there!",
+    "Γεια σας!"
+  ],
+  [
+    "Someone",
+    "Κάποιος"
+  ],
+  [
     "This invite has expired",
     "Η πρόσκληση έχει λήξει"
   ],
@@ -736,6 +764,10 @@
     "Νέο μέλος στο Space σας: {0}!"
   ],
   [
+    "Member Added",
+    "Το μέλος προστέθηκε"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "Αδυναμία επιβεβαίωσης πρόσκλησης"
   ],
@@ -752,8 +784,24 @@
     "Το μέλος {0} αποδέχτηκε την πρόσκλησή σας για συμμετοχή στο"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Στάλθηκε αίτημα επιβεβαίωσης συμμετοχής στη διεύθυνση:"
+  ],
+  [
+    "An invite was sent to:",
+    "Στάλθηκε πρόσκληση στη διεύθυνση:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Θα χρειαστεί επίσης ο ακόλουθος κωδικός επιβεβαίωσης. Στείλτε τον χωριστά από την πρόσκληση:"
+  ],
+  [
+    "Confirm",
+    "Επιβεβαίωση"
+  ],
+  [
+    "Add Member",
+    "Προσθήκη μέλους"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "Πεδίο"
+  ],
+  [
+    "Attachment",
+    "Συνημμένο"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "Το αρχείο μεταφορτώθηκε!"
+  ],
+  [
+    "Upload Complete",
+    "Η μεταφόρτωση ολοκληρώθηκε"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Μη έγκυρος κωδικός! Δοκιμάστε ξανά."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "Οι κύριοι κωδικοί δεν ταιριάζουν. Δοκιμάστε ξανά!"
   ],
   [
+    "Incorrect Master Password",
+    "Λανθασμένος κύριος κωδικός πρόσβασης"
+  ],
+  [
     "Server error.",
     "Σφάλμα διακομιστή."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Δεν έχετε ακόμη λογαριασμό Padloc 4, αλλά βρήκαμε λογαριασμό από παλαιότερη έκδοση. Θέλετε να τον μεταφέρετε τώρα στο Padloc 4;"
+  ],
+  [
+    "Account Migration",
+    "Μεταφορά λογαριασμού"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "Πύλη διαχειριστή"
   ],
   [
-    "has invited you to join their Space",
-    "σας προσκαλεί στο δικό του Space"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Για να αποδεχτείτε την πρόσκληση, πρέπει πρώτα να **δημιουργήσουμε έναν λογαριασμό** για εσάς. Θα χρειαστούν μόνο λίγα λεπτά."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "Για να αποδεχτείτε την πρόσκληση, πρέπει πρώτα να **συνδεθείτε**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Προσοχή:** Η πρόσκληση προορίζεται για τη διεύθυνση **{0}**, αλλά εισαγάγατε τη διεύθυνση **{1}**."
+  ],
+  [
+    "Switch to {0}",
+    "Μετάβαση σε {0}"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "Συνέχεια"
   ],
   [
+    "Hi there,",
+    "Γεια σας,"
+  ],
+  [
+    "Stranger",
+    "επισκέπτη"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Ας ρυθμίσουμε τον νέο σας λογαριασμό στο {0}! Θα χρειαστούν μόνο λίγα λεπτά."
+  ],
+  [
     "Display name",
     "Εμφανιζόμενο όνομα"
   ],
   [
     "Enter display name",
     "Εισαγάγετε εμφανιζόμενο όνομα"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Έχω διαβάσει και αποδέχομαι τους [Όρους χρήσης]"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "Δοκιμάστε άλλον"
+  ],
+  [
+    "or",
+    "ή"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "Για τον συγχρονισμό αυτού του θησαυροφυλακίου απαιτείται νεότερη έκδοση του {0}. Ενημερώστε την εφαρμογή στην τελευταία έκδοση!"
   ],
   [
+    "Update Required",
+    "Απαιτείται ενημέρωση"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Ο συγχρονισμός απέτυχε επειδή δεν έχετε πλέον πρόσβαση στο θησαυροφυλάκιο."
+  ],
+  [
+    "Sync Failed",
+    "Αποτυχία συγχρονισμού"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "Κλείδωμα εφαρμογής"
   ],
   [
+    "Lock",
+    "Κλείδωμα"
+  ],
+  [
     "Theme:",
     "Θέμα:"
+  ],
+  [
+    "Theme",
+    "Θέμα"
+  ],
+  [
+    "Sync",
+    "Συγχρονισμός"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "Να αντικατασταθούν τα κρυπτογραφικά κλειδιά αυτού του Space; Θα χρειαστεί νέα επιβεβαίωση της συμμετοχής όλων των μελών, αλλά δεν θα χαθούν δεδομένα."
   ],
   [
-    "Confirm",
-    "Επιβεβαίωση"
-  ],
-  [
     "Rotate Space Keys",
     "Αντικατάσταση κλειδιών Space"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "Διαχείριση χρεώσεων"
+  ],
+  [
+    "More",
+    "Περισσότερα"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "Αυτό το Space δεν έχει ακόμη προσκλήσεις."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "Αποτυχία σάρωσης κωδικού QR. Σφάλμα: "
+    "Account information",
+    "Πληροφορίες λογαριασμού"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "Αποτυχία σάρωσης κωδικού QR. Σφάλμα: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "Θέλετε σίγουρα να διαγράψετε αυτόν τον λογαριασμό; Θα χάσετε όλα τα συνδεδεμένα θησαυροφυλάκια και τα δεδομένα τους και θα ακυρωθούν αμέσως όλες οι ενεργές συνδρομές. Αυτή η ενέργεια δεν αναιρείται!"
   ],
   [
+    "WARNING:",
+    "ΠΡΟΣΟΧΗ:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "Μαζί με τον λογαριασμό σας θα διαγραφούν και τα παρακάτω Spaces που σας ανήκουν:"
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "Εμφάνιση"
-  ],
-  [
-    "Theme",
-    "Θέμα"
-  ],
-  [
-    "System",
-    "Συστήματος"
-  ],
-  [
-    "Light",
-    "Φωτεινό"
-  ],
-  [
-    "Dark",
-    "Σκούρο"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "Απενεργοποίηση βιομετρικού ξεκλειδώματος"
   ],
   [
+    "Hardware Key",
+    "Κλειδί υλικού"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan κ.λπ."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy κ.λπ."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Τι είδους μέσο ελέγχου ταυτότητας πολλών παραγόντων θέλετε να προσθέσετε;"
+  ],
+  [
+    "Add MFA Method",
+    "Προσθήκη μεθόδου MFA"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "Θέλετε σίγουρα να ανακαλέσετε το βιομετρικό ξεκλείδωμα για τη συσκευή «{0}»;"
   ],
   [
+    "Unknown Device",
+    "Άγνωστη συσκευή"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Ανάκληση βιομετρικού ξεκλειδώματος"
   ],
@@ -2152,20 +2288,16 @@
     "ανακλήθηκε"
   ],
   [
+    "Last Used: {0}",
+    "Τελευταία χρήση: {0}"
+  ],
+  [
     "never",
     "ποτέ"
   ],
   [
     "Test",
     "Δοκιμή"
-  ],
-  [
-    "Add MFA Method",
-    "Προσθήκη μεθόδου MFA"
-  ],
-  [
-    "Unknown Device",
-    "Άγνωστη συσκευή"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "Τρέχουσα συνεδρία"
+  ],
+  [
+    "Last Active: {0}",
+    "Τελευταία δραστηριότητα: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Τελευταία γνωστή τοποθεσία: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "Μη έγκυρος κωδικός"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Για να αποδεχτείτε την πρόσκληση, πρέπει πρώτα να **ξεκλειδώσετε την εφαρμογή**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Προσοχή:** Η πρόσκληση προορίζεται για τη διεύθυνση **{0}**, αλλά έχετε συνδεθεί ως **{1}**."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "Για να αποδεχτείτε την πρόσκληση, πρώτα [αποσυνδεθείτε] από τον τρέχοντα λογαριασμό."
+  ],
+  [
     "Welcome back,",
     "Καλώς επιστρέψατε,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "Έχετε συνδεθεί ως"
+  ],
+  [
+    "Forgot Password",
+    "Ξεχάσατε τον κωδικό πρόσβασης;"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "Δεν έχει επιλεγεί θησαυροφυλάκιο."
   ],
   [
+    "Enter Vault Name",
+    "Εισαγάγετε όνομα θησαυροφυλακίου"
+  ],
+  [
     "Vault access",
     "Πρόσβαση στο θησαυροφυλάκιο"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Οι τοποθεσίες που προσδιορίζονται από τη διεύθυνση IP είναι κατά προσέγγιση και ενδέχεται να μην είναι ακριβείς."
+  ],
+  [
+    "Encrypted Container",
+    "Κρυπτογραφημένο κοντέινερ"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Αποτυχία ανάλυσης του αρχείου .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Δεν βρέθηκαν γραμμές στο αρχείο .csv."
+  ],
+  [
     "Notes",
     "Σημειώσεις"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "Αποτυχία ανάλυσης του αρχείου .1pux."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Αποτυχία ανάλυσης του αρχείου .json του Bitwarden."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "Δεν επιτρέπεται η πρόσβαση"
   ],
   [
+    "Light",
+    "Φωτεινό"
+  ],
+  [
+    "Dark",
+    "Σκούρο"
+  ],
+  [
+    "System",
+    "Συστήματος"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "Η συνεδρία σας έληξε. Συνδεθείτε ξανά!"
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Ορισμένα δεδομένα του λογαριασμού σας αποθηκεύτηκαν με νεότερη έκδοση της εφαρμογής και δεν μπορούν να αποκωδικοποιηθούν. Εγκαταστήστε την τελευταία έκδοση!"
-  ],
-  [
-    "Update Required",
-    "Απαιτείται ενημέρωση"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "Διαθέσιμη ενημέρωση"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Αποτυχία ενεργοποίησης του μέσου ελέγχου ταυτότητας. Λανθασμένος κωδικός ενεργοποίησης!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Λανθασμένος κωδικός επαλήθευσης."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Αποτυχία ενεργοποίησης του μέσου ελέγχου ταυτότητας. Μη έγκυρη υπογραφή!"
+  ],
+  [
+    "Invalid signature.",
+    "Μη έγκυρη υπογραφή."
+  ],
+  [
+    "Incorrect verification code!",
+    "Λανθασμένος κωδικός επαλήθευσης!"
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Το αίτημα ελέγχου ταυτότητας απορρίφθηκε. Περιμένετε να εμφανιστεί ο επόμενος κωδικός!"
+  ],
+  [
+    "Website",
+    "Ιστότοπος"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "Χρήση άλλου παρόχου"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "Παρουσιάστηκε πρόβλημα με αυτό το αίτημα. Δοκιμάστε ξανά!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Η διεύθυνση email που επέστρεψε το μέσο ελέγχου ταυτότητας δεν συμφωνεί με την αναμενόμενη."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Αποτυχία ανάκτησης διακριτικού ελέγχου ταυτότητας."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Αυτός ο τύπος ελέγχου ταυτότητας μπορεί να ξεκινήσει μόνο για ενεργούς λογαριασμούς."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Λείπει το αναγνωριστικό χρήστη του μέσου ελέγχου ταυτότητας."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Αποτυχία ενεργοποίησης του μέσου ελέγχου ταυτότητας. Δεν δόθηκαν παράμετροι εγγραφής."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Η ενεργοποίηση του μέσου ελέγχου ταυτότητας απέτυχε επειδή δεν ήταν δυνατή η επαλήθευση των παραμέτρων εγγραφής."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Η εγγραφή του μέσου ελέγχου ταυτότητας δεν έχει ολοκληρωθεί."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Αποτυχία ολοκλήρωσης του αιτήματος ελέγχου ταυτότητας."
+  ],
+  [
     "owner",
     "κάτοχος"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "γραμμές"
+  ],
+  [
+    "Log Event",
+    "Καταγεγραμμένο συμβάν"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "Παράμετροι"
   ],
   [
+    "Account is not a member.",
+    "Ο λογαριασμός δεν ανήκει σε μέλος."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Αποτυχία επαλήθευσης δημόσιου κλειδιού για {0}!"
+  ],
+  [
+    "No remembered master key available!",
+    "Δεν υπάρχει διαθέσιμο αποθηκευμένο κύριο κλειδί!"
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "Πρέπει να ορίσετε τουλάχιστον ένα μέλος ή μία ομάδα!"
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Σας έχει δοθεί πρόσβαση σε αυτό το θησαυροφυλάκιο. Για να δείτε τα περιεχόμενά του, πρέπει πρώτα να συνδεθεί στον λογαριασμό του κάποιος άλλος με πρόσβαση σε αυτό. Μόλις αποκτήσετε πλήρη πρόσβαση, αυτή η προειδοποίηση θα εξαφανιστεί αυτόματα."
   ],
@@ -2876,8 +3152,32 @@
     "Ενημερώστε τον διακομιστή Padloc για να συγχρονίσετε θησαυροφυλάκια που περιέχουν κλειδιά πρόσβασης."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "Η τιμή της ιδιότητας 'minMemberUpdated' δεν μπορεί να μειωθεί!"
+  ],
+  [
     "This group name is not available!",
     "Αυτό το όνομα ομάδας δεν είναι διαθέσιμο!"
+  ],
+  [
+    "A group with this name already exists!",
+    "Υπάρχει ήδη ομάδα με αυτό το όνομα!"
+  ],
+  [
+    "Group not found!",
+    "Η ομάδα δεν βρέθηκε!"
+  ],
+  [
+    "Another group with this name already exists!",
+    "Υπάρχει ήδη άλλη ομάδα με αυτό το όνομα!"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Αποτυχία επαλήθευσης των στοιχείων του παραλήπτη της πρόσκλησης!"
+  ],
+  [
+    "Failed to send email to {0}",
+    "Δεν ήταν δυνατή η αποστολή email στη διεύθυνση {0}."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Έχετε πρόσκληση σε Space"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "Έχετε πρόσκληση από {0} για συμμετοχή στο {1} στο Padloc."
-  ],
-  [
     "View Invite",
     "Προβολή πρόσκλησης"
   ],
@@ -3072,10 +3368,6 @@
     "Άνοιγμα Padloc"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "Οι τοποθεσίες που προσδιορίζονται από τη διεύθυνση IP είναι κατά προσέγγιση και ενδέχεται να μην είναι ακριβείς."
-  ],
-  [
     "If this was you, no action is needed.",
     "Αν ήσασταν εσείς, δεν χρειάζεται να κάνετε τίποτα."
   ],
@@ -3128,6 +3420,62 @@
     "Στη συνέχεια αλλάξτε τον κύριο κωδικό πρόσβασής σας."
   ],
   [
+    "No signed public key provided!",
+    "Δεν δόθηκε υπογεγραμμένο δημόσιο κλειδί!"
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "Δεν μπορείτε να μεταβιβάσετε αυτό το Space στον συγκεκριμένο λογαριασμό, επειδή του ανήκει ήδη άλλο Space."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Αποτυχία επαλήθευσης της υπογραφής του αιτήματος!"
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Το αίτημα απορρίφθηκε επειδή η χρονική του σήμανση είναι πολύ παλιά. Ελέγξτε ότι το ρολόι της συσκευής σας δείχνει τη σωστή ώρα και δοκιμάστε ξανά!"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Αποτυχία ολοκλήρωσης της εγγραφής του μέσου ελέγχου ταυτότητας."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Δεν υπάρχει μέσο ελέγχου ταυτότητας με αυτό το αναγνωριστικό!"
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Δεν βρέθηκε κατάλληλο μέσο ελέγχου ταυτότητας!"
+  ],
+  [
+    "Failed to complete auth request.",
+    "Αποτυχία ολοκλήρωσης του αιτήματος ελέγχου ταυτότητας."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Ξεπεράσατε τον επιτρεπόμενο αριθμό προσπαθειών!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Αποτυχία εκκίνησης του αιτήματος ελέγχου ταυτότητας."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Ο τύπος του αιτήματος ελέγχου ταυτότητας δεν αντιστοιχεί στον τύπο του μέσου ελέγχου ταυτότητας!"
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Δεν βρέθηκε αξιόπιστη συσκευή με αυτό το αναγνωριστικό!"
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Αυτή η λειτουργία είναι διαθέσιμη μόνο στους διαχειριστές της υπηρεσίας."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Δεν υπάρχει λογαριασμός με αυτή τη διεύθυνση email!"
+  ],
+  [
     "{0} in {1}",
     "{0} (τοποθεσία: {1})"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "άγνωστη τοποθεσία"
+  ],
+  [
+    "No srp session with the given id found!",
+    "Δεν βρέθηκε συνεδρία SRP με το συγκεκριμένο αναγνωριστικό!"
+  ],
+  [
+    "This account already exists!",
+    "Αυτός ο λογαριασμός υπάρχει ήδη!"
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Δεν έχετε άδεια να αλλάξετε τη διεύθυνση email σας."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Υπάρχει ήδη λογαριασμός με αυτή τη διεύθυνση email!"
+  ],
+  [
+    "There is no account with this email address!",
+    "Δεν υπάρχει λογαριασμός με αυτή τη διεύθυνση email!"
+  ],
+  [
+    "Please provide a Space name!",
+    "Εισαγάγετε όνομα για το Space!"
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "Δεν έχετε προς το παρόν άδεια να δημιουργήσετε Space."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "Δεν βρέθηκαν ρυθμίσεις παροχής πόρων για αυτό το Space!"
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Μόνο οι διαχειριστές μπορούν να κάνουν αλλαγές στα Spaces!"
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Η τιμή της ιδιότητας `minMemberUpdated` πρέπει να είναι ίση ή μεγαλύτερη από την προηγούμενη!"
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Μόνο οι κάτοχοι Space μπορούν να προσθέτουν ή να αφαιρούν μέλη, να αλλάζουν ρόλους και να δημιουργούν προσκλήσεις!"
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Κάθε μέλος του Space πρέπει να εμφανίζεται μόνο μία φορά και το Space πρέπει να έχει ακριβώς έναν κάτοχο."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "Φτάσατε το μέγιστο πλήθος μελών για αυτό το Space!"
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "Φτάσατε το μέγιστο πλήθος ομάδων για αυτό το Space!"
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Δεν είναι δυνατή η προσθήκη θησαυροφυλακίων μέσω ενημέρωσης του Space."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Ο συγχρονισμός καταλόγου απαιτεί διακομιστή Enterprise."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "Δεν είναι δυνατός ο συγχρονισμός αυτού του θησαυροφυλακίου επειδή η συμμετοχή σας στο αντίστοιχο Space έχει ανασταλεί."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Δεν βρέθηκαν ρυθμίσεις παροχής πόρων για αυτό το θησαυροφυλάκιο!"
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "Αυτό το θησαυροφυλάκιο περιέχει κλειδιά πρόσβασης που απαιτούν νεότερη έκδοση του Padloc. Ενημερώστε το Padloc σε αυτή τη συσκευή για να συγχρονίσετε τις αλλαγές σας."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "Δεν μπορείτε να κάνετε αλλαγές σε θησαυροφυλάκιο όσο το Space στο οποίο ανήκει παραμένει παγωμένο!"
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Δεν μπορείτε να κάνετε αλλαγές στο θησαυροφυλάκιό σας όσο ο λογαριασμός σας παραμένει παγωμένος!"
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "Τα κοινόχρηστα θησαυροφυλάκια πρέπει να ανήκουν σε κάποιο Space."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "Φτάσατε το μέγιστο πλήθος θησαυροφυλακίων για αυτό το Space!"
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Μόνο ο παραλήπτης της πρόσκλησης μπορεί να την αποδεχτεί."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "Φτάσατε το όριο αποθήκευσης αρχείων για αυτό το Space!"
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Φτάσατε το όριο αποθήκευσης αρχείων για αυτόν τον λογαριασμό!"
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Αυτή η εγκατάσταση του Padloc δεν υποστηρίζει τη συγκεκριμένη λειτουργία!"
+  ],
+  [
+    "No legacy account found.",
+    "Δεν βρέθηκε λογαριασμός από παλαιότερη έκδοση."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "Δεν είναι δυνατή η ενημέρωση θησαυροφυλακίου που ανήκει σε άλλο Space ή λογαριασμό."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Δεν βρέθηκε κατάλληλο μέσο ελέγχου ταυτότητας!"
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Δεν έχετε τα απαραίτητα δικαιώματα για να εκτελέσετε αυτή την ενέργεια!"
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Δεν έχετε τα απαραίτητα δικαιώματα για να χρησιμοποιήσετε αυτή τη λειτουργία!"
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Η τρέχουσα συνεδρία σας δεν είναι έγκυρη σε αυτό το πλαίσιο!"
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Ο διακομιστής δεν υποστηρίζει αυτόν τον τύπο ελέγχου ταυτότητας πολλών παραγόντων!"
+  ],
+  [
+    "Failed to verify auth token",
+    "Αποτυχία επαλήθευσης του διακριτικού ελέγχου ταυτότητας."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Παρουσιάστηκε πρόβλημα κατά την επεξεργασία του αιτήματός σας. Η ομάδα μας έχει ενημερωθεί και θα επιλύσει το πρόβλημα το συντομότερο δυνατό!"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Το βιομετρικό ξεκλείδωμα δεν είναι διαθέσιμο. Ενεργοποιήστε το πρώτα στις Ρυθμίσεις > Ασφάλεια."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Δεν ήταν δυνατή η έναρξη του βιομετρικού ξεκλειδώματος."
+  ],
+  [
+    "Please Log In",
+    "Συνδεθείτε"
+  ],
+  [
+    "Matching items: {0}",
+    "Στοιχεία που ταιριάζουν: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Στοιχεία που ταιριάζουν: {0} (ξεκλειδώστε την εφαρμογή για προβολή)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Προς το παρόν δεν υποστηρίζεται η αλλαγή των διευθύνσεων email των χρηστών."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "Δεν ήταν δυνατή η κοινοποίηση του αρχείου. Δοκιμάστε ξανά. Το μέγεθος κάθε αρχείου δεν πρέπει να υπερβαίνει τα 64 MB."
+  ],
+  [
+    "Couldn’t Share File",
+    "Αποτυχία κοινοποίησης αρχείου"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Το Padloc δεν μπόρεσε να επαναφέρει με ασφάλεια τα τοπικά δεδομένα από την προηγούμενη εφαρμογή. Τα αρχικά δεδομένα σας διατηρήθηκαν. Δοκιμάστε ξανά και, αν το πρόβλημα επιμένει, επικοινωνήστε με την υποστήριξη."
+  ],
+  [
+    "Retry",
+    "Δοκιμάστε ξανά"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Το Padloc {0} είναι διαθέσιμο. Θέλετε να το κατεβάσετε και να το εγκαταστήσετε;"
+  ],
+  [
+    "Update",
+    "Ενημέρωση"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "Η ενημέρωση εγκαταστάθηκε. Θέλετε να επανεκκινήσετε το Padloc για να τη χρησιμοποιήσετε;"
+  ],
+  [
+    "Restart",
+    "Επανεκκίνηση"
+  ],
+  [
+    "Restart Padloc",
+    "Επανεκκίνηση του Padloc"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης. Δοκιμάστε ξανά αργότερα."
+  ],
+  [
+    "Update Failed",
+    "Αποτυχία ενημέρωσης"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Δεν ήταν δυνατό το άνοιγμα αυτού του συνδέσμου. Ελέγξτε τη διεύθυνση και δοκιμάστε ξανά."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Αποτυχία ανοίγματος συνδέσμου"
+  ],
+  [
+    "A QR scan is already running.",
+    "Η σάρωση κωδικού QR βρίσκεται ήδη σε εξέλιξη."
+  ],
+  [
+    "Scan cancelled.",
+    "Η σάρωση ακυρώθηκε."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "Δεν επιτρέπεται η πρόσβαση στην κάμερα. Για να σαρώσετε κωδικούς QR, επιτρέψτε την πρόσβαση στην κάμερα στις Ρυθμίσεις."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "Η σάρωση του κωδικού QR έδωσε μη έγκυρο αποτέλεσμα."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "Η σάρωση μέσω κάμερας δεν είναι διαθέσιμη σε αυτή τη συσκευή."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Εισαγάγετε τον εξαψήφιο κωδικό επαλήθευσης που στάλθηκε στη διεύθυνση {0}!"
+  ],
+  [
+    "Sent:",
+    "Αποστολή:"
+  ],
+  [
+    "Subject:",
+    "Θέμα:"
+  ],
+  [
+    "Email Authentication",
+    "Έλεγχος ταυτότητας μέσω email"
+  ],
+  [
+    "Enter Verification Code",
+    "Εισαγάγετε κωδικό επαλήθευσης"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Εισαγάγετε τον εξαψήφιο κωδικό επαλήθευσης!"
+  ],
+  [
+    "Redirecting you to",
+    "Ανακατεύθυνση προς"
+  ],
+  [
+    "Continue to Sign In",
+    "Συνέχεια στη σύνδεση"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Δεν ήταν δυνατό το άνοιγμα του παραθύρου ελέγχου ταυτότητας!"
+  ],
+  [
+    "The authentication process was canceled.",
+    "Ο έλεγχος ταυτότητας ακυρώθηκε."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Σαρώστε τον παρακάτω κωδικό QR με την εφαρμογή ελέγχου ταυτότητας και εισαγάγετε τον κωδικό που εμφανίζεται για επιβεβαίωση."
+  ],
+  [
+    "Secret:",
+    "Μυστικό κλειδί:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Για να συνεχίσετε, εισαγάγετε τον κωδικό που εμφανίζεται στην εφαρμογή ελέγχου ταυτότητας."
+  ],
+  [
+    "TOTP Authentication",
+    "Έλεγχος ταυτότητας μέσω TOTP"
   ]
 ]

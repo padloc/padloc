@@ -3,46 +3,44 @@
 This package contains shared translations for the Padloc app and transactional
 emails, along with word lists and localization tools.
 
-## How To Contribute
+## Reporting translation issues
 
-### Translations
+Please [open an issue](https://github.com/padloc/padloc/issues/new) for missing
+or incorrect translations. Include the language, where the text appears and your
+suggested wording. See the
+[translation guidelines](https://github.com/padloc/padloc/issues/248#issuecomment-8078607757)
+for details.
 
-One of the easiest ways to contribute to this project is to help create or
-improve translations in your language. Translations are stored as simple
-[JSON](https://www.json.org/) files in the following format:
+## Adding translatable messages
 
-```json
-[
-    [
-        "Hello World", // Original text in English
-        "Hallo Welt" // Translation
-    ],
-    [
-        "{0} times {1} makes {2}", // Original text with placeholders
-        "{0} mal {1} ergibt {2}" // Translation with placeholders
-    ]
-]
-```
+Use `$l("Hello, {0}!", name)` when the UI renders or a dialog opens. The device
+language may still be loading when a module is imported. Keep the English key
+literal so the extractor can find it.
 
-Find your language in the [translations directory](res/translations/) and edit
-the second string in each pair. Keep the English key unchanged and preserve all
-numbered placeholders. You can reorder them to suit the translation.
+Wrap static RPC error messages in `serverMessage()` from
+[error.ts](../core/src/error.ts). The server sends the English key unchanged and
+the client translates it. Transactional emails use a separate translator for
+each recipient.
 
-For a new language, copy the [template](res/translations/_template.json) to
-`xx.json` using the lowercase language code. The app loads catalogs based on the
-device locale. Register the catalog in [messenger.ts](../core/src/messenger.ts)
-to enable it for email too, and add a rendering case to the
+Run `npm run locale:extract` from the repository root after changing source
+strings. Each entry in the [catalogs](res/translations/) pairs an English key
+with its translation. Preserve numbered placeholders, which can be reordered as
+needed. In messages rendered by `formatInline`, keep `**emphasis**` and
+`[link text]` around the corresponding translated words. The app supplies link
+destinations and actions.
+
+## Adding a language
+
+Copy the [template](res/translations/_template.json) to `xx.json` using the
+lowercase language code. Add a lazy date locale loader in
+[util.ts](../app/src/lib/util.ts), register the catalog in
+[messenger.ts](../core/src/messenger.ts) and add a rendering case to the
 [email tests](../server/test/transactional-emails.ts).
 
 [Locale matching](src/translate.ts) maps Norwegian `no` to Bokmål (`nb.json`).
 Simplified Chinese uses `zh.json`. Traditional Chinese uses the legacy `tw.json`
 catalog for `zh-Hant`, `zh-TW`, `zh-HK` and `zh-MO`.
 
-Run `npm run locale:extract` from the repository root to update the template and
-catalogs after changing English source strings.
+## Word Lists
 
-### Word Lists
-
-Word lists are used to generate random passphrases from a list of commonly used
-words from a given language. You can find all existing word lists
-[here](packages/locale/res/wordlists/).
+Padloc uses [word lists](res/wordlists/) to generate random passphrases.

@@ -1,3 +1,4 @@
+import { translate as $l, loadLanguage } from "@padloc/locale/src/translate";
 import { setPlatform } from "@padloc/core/src/platform";
 import { TauriPlatform, isMobile } from "./platform";
 import { initializeExternalLinks } from "./links";
@@ -44,13 +45,15 @@ function createApp() {
         } catch {
             // Do not initialize App: its normal load path can persist a blank
             // state after a storage error. Preserve both origins for recovery.
+            await loadLanguage(navigator.language || "en").catch(() => undefined);
             const message = document.createElement("div");
             message.style.cssText = "padding:80px 24px;max-width:36em;margin:auto;font:18px system-ui";
             const text = document.createElement("p");
-            text.textContent =
-                "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.";
+            text.textContent = $l(
+                "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues."
+            );
             const retry = document.createElement("button");
-            retry.textContent = "Retry";
+            retry.textContent = $l("Retry");
             retry.onclick = () => location.reload();
             message.append(text, retry);
             document.body.replaceChildren(message);
@@ -82,7 +85,7 @@ function createApp() {
 
 async function checkForUpdates() {
     const { check } = await import("@tauri-apps/plugin-updater");
-    const { translate } = await import("@padloc/locale/src/translate");
+    await window.app.loaded;
     const { confirm, alert } = await import("@padloc/app/src/lib/dialog");
     const update = await check();
     if (!update) {
@@ -90,17 +93,22 @@ async function checkForUpdates() {
     }
     try {
         if (
-            !(await confirm(`Padloc ${update.version} is available. Download and install it?`, "Update", "Later", {
-                title: translate("Update Available"),
-                icon: "download",
-            }))
+            !(await confirm(
+                $l("Padloc {0} is available. Download and install it?", update.version),
+                $l("Update"),
+                $l("Later"),
+                {
+                    title: $l("Update Available"),
+                    icon: "download",
+                }
+            ))
         ) {
             return;
         }
         await update.downloadAndInstall();
         if (
-            await confirm("The update is installed. Restart Padloc to use it?", "Restart", "Later", {
-                title: translate("Restart Padloc"),
+            await confirm($l("The update is installed. Restart Padloc to use it?"), $l("Restart"), $l("Later"), {
+                title: $l("Restart Padloc"),
                 icon: "refresh",
             })
         ) {
@@ -109,8 +117,8 @@ async function checkForUpdates() {
         }
     } catch (error) {
         console.warn("Unable to install update", error);
-        await alert("The update could not be installed. Please try again later.", {
-            title: translate("Update Failed"),
+        await alert($l("The update could not be installed. Please try again later."), {
+            title: $l("Update Failed"),
             type: "warning",
         });
     } finally {

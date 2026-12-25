@@ -1,4 +1,4 @@
-import { Err, ErrorCode } from "../error";
+import { Err, ErrorCode, serverMessage } from "../error";
 import { generateSecret, getCounter, validateHotp } from "../otp";
 import { base32ToBytes } from "../base32";
 import { AuthServer, AuthType, Authenticator, AuthRequest } from "../auth";
@@ -38,7 +38,7 @@ export class TotpAuthServer implements AuthServer {
         if (!(await this._verifyCode(authenticator, code))) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "Failed to activate authenticator. Incorrect activation code!"
+                serverMessage("Failed to activate authenticator. Incorrect activation code!")
             );
         }
     }
@@ -49,7 +49,7 @@ export class TotpAuthServer implements AuthServer {
 
     async verifyAuthRequest(authenticator: Authenticator, _request: AuthRequest, { code }: { code: string }) {
         if (!(await this._verifyCode(authenticator, code))) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Incorrect verification code!");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, serverMessage("Incorrect verification code!"));
         }
     }
 
@@ -60,7 +60,7 @@ export class TotpAuthServer implements AuthServer {
         if (counter <= lastCounter) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "Authentication request denied. Please wait for the next time window!"
+                serverMessage("Authentication request denied. Please wait for the next time window!")
             );
         }
         const verified = await validateHotp(secret, code, counter, this._config);

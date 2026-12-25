@@ -43,12 +43,12 @@ function extract(files: ts.SourceFile[]) {
 
     function traverseFile(file: ts.SourceFile) {
         function traverseNode(node: ts.Node) {
-            if (node.kind === ts.SyntaxKind.CallExpression) {
-                const call = node as ts.CallExpression;
-                if ((call.expression as ts.Identifier).escapedText === "$l") {
+            if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.arguments.length) {
+                const name = node.expression.text;
+                if (name === "$l" || name === "serverMessage") {
                     const fileText = file.getText();
-                    const { line, character } = file.getLineAndCharacterOfPosition(call.getFullStart());
-                    const keyExpr = call.arguments[0];
+                    const { line, character } = file.getLineAndCharacterOfPosition(node.getFullStart());
+                    const keyExpr = node.arguments[0];
                     const original = parseExpression(keyExpr);
 
                     if (original) {
@@ -81,8 +81,6 @@ function extract(files: ts.SourceFile[]) {
                         }
 
                         item.sources.push(source);
-
-                        return;
                     }
                 }
             }
@@ -230,8 +228,8 @@ function main() {
     }
 
     if (!files.length) {
-        // Match the historical shell expansion: one subdirectory first, then src roots.
-        for (const pattern of ["*/src/*/*.ts", "*/src/*.ts"]) {
+        // Match the historical shell expansion: one subdirectory first, then src roots. Append deeper files last.
+        for (const pattern of ["*/src/*/*.ts", "*/src/*.ts", "*/src/*/*/**/*.ts"]) {
             files.push(
                 ...["packages", "enterprise/packages"]
                     .flatMap((directory) =>

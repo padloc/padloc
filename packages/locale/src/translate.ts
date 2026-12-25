@@ -84,18 +84,8 @@ export function createTranslator(entries: string[][] = []) {
  * ```
  */
 export function translate(msg: string, ...fmtArgs: string[]) {
-    // Choose translations for current language
-    const lang = languages.get(defaultLanguage);
-
-    // Look up translation. If no translation is found, use the original message.
-    let res = (lang && lang.get(msg)) || msg;
-
-    // Replace placeholders with function arguments
-    for (let i = 0; i < fmtArgs.length; i++) {
-        res = res.replace(new RegExp(`\\{${i}\\}`, "g"), fmtArgs[i]);
-    }
-
-    return res;
+    const translation = languages.get(defaultLanguage)?.get(msg);
+    return formatTranslation(translation || msg, fmtArgs);
 }
 
 export { translate as $l };

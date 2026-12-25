@@ -1248,7 +1248,7 @@ export class App {
 
     async unlockWithRememberedMasterKey(authToken: string) {
         if (!this.state.rememberedMasterKey) {
-            throw "No remembered master key available!";
+            throw $l("No remembered master key available!");
         }
 
         const encryptedMasterKey = this.state.rememberedMasterKey;
@@ -1305,7 +1305,7 @@ export class App {
         groups: { name: string; readonly: boolean }[] = []
     ): Promise<Vault> {
         if (!members.length && !groups.length) {
-            throw new Error("You have to assign at least one member or group!");
+            throw new Error($l("You have to assign at least one member or group!"));
         }
 
         let vault = new Vault();
@@ -1356,7 +1356,7 @@ export class App {
         groups: { name: string; readonly: boolean }[] = []
     ) {
         if (!members.length && !groups.length) {
-            throw new Error("You have to assign at least one member or group!");
+            throw new Error($l("You have to assign at least one member or group!"));
         }
 
         await this.updateOrg(orgId, async (org: Org) => {
@@ -1912,7 +1912,7 @@ export class App {
     /** Move `items` from their current vault to the `target` vault */
     async moveItems(items: VaultItem[], target: Vault) {
         if (items.some((item) => !!item.attachments.length)) {
-            throw "Items with attachments cannot be moved!";
+            throw $l("Items with attachments cannot be moved!");
         }
         const newItems = await Promise.all(items.map(async (item) => new VaultItem({ ...item, id: await uuid() })));
         await this.addItems(newItems, target);
@@ -2069,7 +2069,7 @@ export class App {
         // Verify that the updated organization object has a `minMemberUpdated`
         // property equal to or higher than the previous (local) one.
         if (existing && org.minMemberUpdated < existing.minMemberUpdated) {
-            throw new Err(ErrorCode.VERIFICATION_ERROR, "'minMemberUpdated' property may not decrease!");
+            throw new Err(ErrorCode.VERIFICATION_ERROR, $l("'minMemberUpdated' property may not decrease!"));
         }
 
         const account = this.account;
@@ -2155,7 +2155,7 @@ export class App {
         group.vaults = vaults;
         await this.updateOrg(org.id, async (org: Org) => {
             if (org.getGroup(name)) {
-                throw "A group with this name already exists!";
+                throw $l("A group with this name already exists!");
             }
             org.groups.push(group);
         });
@@ -2177,10 +2177,10 @@ export class App {
         await this.updateOrg(org.id, async (org) => {
             const group = org.getGroup(name);
             if (!group) {
-                throw "Group not found!";
+                throw $l("Group not found!");
             }
             if (newName && newName !== name && org.getGroup(newName)) {
-                throw "Another group with this name already exists!";
+                throw $l("Another group with this name already exists!");
             }
             if (newName) {
                 group.name = newName;
@@ -2350,7 +2350,7 @@ export class App {
 
         // Verify invitee information
         if (!(await invite.verifyInvitee())) {
-            throw new Err(ErrorCode.VERIFICATION_ERROR, "Failed to verify invitee information!");
+            throw new Err(ErrorCode.VERIFICATION_ERROR, $l("Failed to verify invitee information!"));
         }
 
         // Add member and update organization

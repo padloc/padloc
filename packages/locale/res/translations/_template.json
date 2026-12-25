@@ -116,6 +116,10 @@
     ""
   ],
   [
+    "Need to download attachment first!",
+    ""
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     ""
   ],
@@ -188,7 +192,7 @@
     ""
   ],
   [
-    "More",
+    "More colors",
     ""
   ],
   [
@@ -284,11 +288,11 @@
     ""
   ],
   [
-    "All Vaults",
+    "Export Data",
     ""
   ],
   [
-    "Export Data",
+    "All Vaults",
     ""
   ],
   [
@@ -328,11 +332,19 @@
     ""
   ],
   [
+    "Enter Password",
+    ""
+  ],
+  [
     "Please choose a password!",
     ""
   ],
   [
     "Please repeat the password!",
+    ""
+  ],
+  [
+    "Repeat Password",
     ""
   ],
   [
@@ -365,10 +377,6 @@
   ],
   [
     "Scan QR Code",
-    ""
-  ],
-  [
-    "Enter Password",
     ""
   ],
   [
@@ -440,6 +448,10 @@
     ""
   ],
   [
+    "Regenerate",
+    ""
+  ],
+  [
     "Remove {0} from group",
     ""
   ],
@@ -477,6 +489,10 @@
   ],
   [
     "No group selected.",
+    ""
+  ],
+  [
+    "Enter Group Name",
     ""
   ],
   [
@@ -704,6 +720,18 @@
     ""
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    ""
+  ],
+  [
+    "Hi there!",
+    ""
+  ],
+  [
+    "Someone",
+    ""
+  ],
+  [
     "This invite has expired",
     ""
   ],
@@ -736,6 +764,10 @@
     ""
   ],
   [
+    "Member Added",
+    ""
+  ],
+  [
     "Couldn’t Confirm Invite",
     ""
   ],
@@ -752,7 +784,23 @@
     ""
   ],
   [
+    "A membership confirmation request was sent to:",
+    ""
+  ],
+  [
+    "An invite was sent to:",
+    ""
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
+    ""
+  ],
+  [
+    "Confirm",
+    ""
+  ],
+  [
+    "Add Member",
     ""
   ],
   [
@@ -785,6 +833,10 @@
   ],
   [
     "Field",
+    ""
+  ],
+  [
+    "Attachment",
     ""
   ],
   [
@@ -917,6 +969,14 @@
   ],
   [
     "File uploaded successfully!",
+    ""
+  ],
+  [
+    "Upload Complete",
+    ""
+  ],
+  [
+    "Invalid Code! Please try again!",
     ""
   ],
   [
@@ -1144,6 +1204,10 @@
     ""
   ],
   [
+    "Incorrect Master Password",
+    ""
+  ],
+  [
     "Server error.",
     ""
   ],
@@ -1169,6 +1233,10 @@
   ],
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    ""
+  ],
+  [
+    "Account Migration",
     ""
   ],
   [
@@ -1212,7 +1280,19 @@
     ""
   ],
   [
-    "has invited you to join their Space",
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    ""
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    ""
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    ""
+  ],
+  [
+    "Switch to {0}",
     ""
   ],
   [
@@ -1232,11 +1312,27 @@
     ""
   ],
   [
+    "Hi there,",
+    ""
+  ],
+  [
+    "Stranger",
+    ""
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    ""
+  ],
+  [
     "Display name",
     ""
   ],
   [
     "Enter display name",
+    ""
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
     ""
   ],
   [
@@ -1269,6 +1365,10 @@
   ],
   [
     "Try Another One",
+    ""
+  ],
+  [
+    "or",
     ""
   ],
   [
@@ -1464,7 +1564,15 @@
     ""
   ],
   [
+    "Update Required",
+    ""
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
+    ""
+  ],
+  [
+    "Sync Failed",
     ""
   ],
   [
@@ -1504,7 +1612,19 @@
     ""
   ],
   [
+    "Lock",
+    ""
+  ],
+  [
     "Theme:",
+    ""
+  ],
+  [
+    "Theme",
+    ""
+  ],
+  [
+    "Sync",
     ""
   ],
   [
@@ -1608,10 +1728,6 @@
     ""
   ],
   [
-    "Confirm",
-    ""
-  ],
-  [
     "Rotate Space Keys",
     ""
   ],
@@ -1657,6 +1773,10 @@
   ],
   [
     "Manage Billing",
+    ""
+  ],
+  [
+    "More",
     ""
   ],
   [
@@ -1724,7 +1844,11 @@
     ""
   ],
   [
-    "Failed to scan QR code. Error: ",
+    "Account information",
+    ""
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
     ""
   ],
   [
@@ -1920,6 +2044,10 @@
     ""
   ],
   [
+    "WARNING:",
+    ""
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     ""
   ],
@@ -1945,22 +2073,6 @@
   ],
   [
     "Display",
-    ""
-  ],
-  [
-    "Theme",
-    ""
-  ],
-  [
-    "System",
-    ""
-  ],
-  [
-    "Light",
-    ""
-  ],
-  [
-    "Dark",
     ""
   ],
   [
@@ -2080,7 +2192,27 @@
     ""
   ],
   [
+    "Hardware Key",
+    ""
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    ""
+  ],
+  [
+    "TOTP",
+    ""
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    ""
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
+    ""
+  ],
+  [
+    "Add MFA Method",
     ""
   ],
   [
@@ -2136,6 +2268,10 @@
     ""
   ],
   [
+    "Unknown Device",
+    ""
+  ],
+  [
     "Revoke Biometric Unlock",
     ""
   ],
@@ -2152,19 +2288,15 @@
     ""
   ],
   [
+    "Last Used: {0}",
+    ""
+  ],
+  [
     "never",
     ""
   ],
   [
     "Test",
-    ""
-  ],
-  [
-    "Add MFA Method",
-    ""
-  ],
-  [
-    "Unknown Device",
     ""
   ],
   [
@@ -2189,6 +2321,14 @@
   ],
   [
     "Current Session",
+    ""
+  ],
+  [
+    "Last Active: {0}",
+    ""
+  ],
+  [
+    "Last Known Location: {0}",
     ""
   ],
   [
@@ -2344,6 +2484,18 @@
     ""
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    ""
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    ""
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    ""
+  ],
+  [
     "Welcome back,",
     ""
   ],
@@ -2357,6 +2509,10 @@
   ],
   [
     "Logged In As",
+    ""
+  ],
+  [
+    "Forgot Password",
     ""
   ],
   [
@@ -2472,6 +2628,10 @@
     ""
   ],
   [
+    "Enter Vault Name",
+    ""
+  ],
+  [
     "Vault access",
     ""
   ],
@@ -2544,7 +2704,31 @@
     ""
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    ""
+  ],
+  [
+    "Encrypted Container",
+    ""
+  ],
+  [
+    "Failed to parse .csv file.",
+    ""
+  ],
+  [
+    "No rows found in .csv file.",
+    ""
+  ],
+  [
     "Notes",
+    ""
+  ],
+  [
+    "Failed to parse .1pux file.",
+    ""
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
     ""
   ],
   [
@@ -2648,6 +2832,18 @@
     ""
   ],
   [
+    "Light",
+    ""
+  ],
+  [
+    "Dark",
+    ""
+  ],
+  [
+    "System",
+    ""
+  ],
+  [
     "Your session has expired. Please log in again!",
     ""
   ],
@@ -2657,10 +2853,6 @@
   ],
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
-    ""
-  ],
-  [
-    "Update Required",
     ""
   ],
   [
@@ -2681,6 +2873,34 @@
   ],
   [
     "Update Available",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    ""
+  ],
+  [
+    "Incorrect verification code.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    ""
+  ],
+  [
+    "Invalid signature.",
+    ""
+  ],
+  [
+    "Incorrect verification code!",
+    ""
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    ""
+  ],
+  [
+    "Website",
     ""
   ],
   [
@@ -2744,6 +2964,42 @@
     ""
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    ""
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    ""
+  ],
+  [
+    "Failed to retrieve auth token.",
+    ""
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    ""
+  ],
+  [
+    "Missing authenticator user handle.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    ""
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    ""
+  ],
+  [
+    "Authenticator not fully registered.",
+    ""
+  ],
+  [
+    "Failed to complete authentication request.",
+    ""
+  ],
+  [
     "owner",
     ""
   ],
@@ -2765,6 +3021,10 @@
   ],
   [
     "lines",
+    ""
+  ],
+  [
+    "Log Event",
     ""
   ],
   [
@@ -2856,6 +3116,22 @@
     ""
   ],
   [
+    "Account is not a member.",
+    ""
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    ""
+  ],
+  [
+    "No remembered master key available!",
+    ""
+  ],
+  [
+    "You have to assign at least one member or group!",
+    ""
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     ""
   ],
@@ -2876,7 +3152,31 @@
     ""
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    ""
+  ],
+  [
     "This group name is not available!",
+    ""
+  ],
+  [
+    "A group with this name already exists!",
+    ""
+  ],
+  [
+    "Group not found!",
+    ""
+  ],
+  [
+    "Another group with this name already exists!",
+    ""
+  ],
+  [
+    "Failed to verify invitee information!",
+    ""
+  ],
+  [
+    "Failed to send email to {0}",
     ""
   ],
   [
@@ -3012,10 +3312,6 @@
     ""
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    ""
-  ],
-  [
     "View Invite",
     ""
   ],
@@ -3072,10 +3368,6 @@
     ""
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    ""
-  ],
-  [
     "If this was you, no action is needed.",
     ""
   ],
@@ -3128,6 +3420,62 @@
     ""
   ],
   [
+    "No signed public key provided!",
+    ""
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    ""
+  ],
+  [
+    "Failed to verify request signature!",
+    ""
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    ""
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    ""
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    ""
+  ],
+  [
+    "No appropriate authenticator found!",
+    ""
+  ],
+  [
+    "Failed to complete auth request.",
+    ""
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    ""
+  ],
+  [
+    "Failed to start auth request.",
+    ""
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    ""
+  ],
+  [
+    "No trusted device with this ID was found!",
+    ""
+  ],
+  [
+    "This feature is only available for service administrators.",
+    ""
+  ],
+  [
+    "An account with this email does not exist!",
+    ""
+  ],
+  [
     "{0} in {1}",
     ""
   ],
@@ -3137,6 +3485,302 @@
   ],
   [
     "unknown location",
+    ""
+  ],
+  [
+    "No srp session with the given id found!",
+    ""
+  ],
+  [
+    "This account already exists!",
+    ""
+  ],
+  [
+    "You are not allowed to change your email address.",
+    ""
+  ],
+  [
+    "There already exists an account with this email address!",
+    ""
+  ],
+  [
+    "There is no account with this email address!",
+    ""
+  ],
+  [
+    "Please provide a Space name!",
+    ""
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    ""
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    ""
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    ""
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    ""
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    ""
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    ""
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    ""
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    ""
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    ""
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    ""
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    ""
+  ],
+  [
+    "No provisioning found for this vault!",
+    ""
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    ""
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    ""
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    ""
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    ""
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    ""
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    ""
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    ""
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    ""
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    ""
+  ],
+  [
+    "No legacy account found.",
+    ""
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    ""
+  ],
+  [
+    "No suitable authenticator found!",
+    ""
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    ""
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    ""
+  ],
+  [
+    "Your current session is not valid in this context!",
+    ""
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    ""
+  ],
+  [
+    "Failed to verify auth token",
+    ""
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    ""
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    ""
+  ],
+  [
+    "Could not start biometric unlock.",
+    ""
+  ],
+  [
+    "Please Log In",
+    ""
+  ],
+  [
+    "Matching items: {0}",
+    ""
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    ""
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    ""
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    ""
+  ],
+  [
+    "Couldn’t Share File",
+    ""
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    ""
+  ],
+  [
+    "Retry",
+    ""
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    ""
+  ],
+  [
+    "Update",
+    ""
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    ""
+  ],
+  [
+    "Restart",
+    ""
+  ],
+  [
+    "Restart Padloc",
+    ""
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    ""
+  ],
+  [
+    "Update Failed",
+    ""
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    ""
+  ],
+  [
+    "Couldn’t Open Link",
+    ""
+  ],
+  [
+    "A QR scan is already running.",
+    ""
+  ],
+  [
+    "Scan cancelled.",
+    ""
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    ""
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    ""
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    ""
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    ""
+  ],
+  [
+    "Sent:",
+    ""
+  ],
+  [
+    "Subject:",
+    ""
+  ],
+  [
+    "Email Authentication",
+    ""
+  ],
+  [
+    "Enter Verification Code",
+    ""
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    ""
+  ],
+  [
+    "Redirecting you to",
+    ""
+  ],
+  [
+    "Continue to Sign In",
+    ""
+  ],
+  [
+    "Failed to open authentication window!",
+    ""
+  ],
+  [
+    "The authentication process was canceled.",
+    ""
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    ""
+  ],
+  [
+    "Secret:",
+    ""
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    ""
+  ],
+  [
+    "TOTP Authentication",
     ""
   ]
 ]

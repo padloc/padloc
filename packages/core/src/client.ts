@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { API, PromiseWithProgress } from "./api";
 import { Sender, Request, Response, RequestProgress } from "./transport";
 import { DeviceInfo } from "./platform";
@@ -5,6 +6,12 @@ import { Session } from "./session";
 import { Account } from "./account";
 import { Err, ErrorCode } from "./error";
 import { Serializable } from "./encoding";
+
+function localizeServerError(message: string) {
+    // Older servers also send the recipient as part of this message.
+    const prefix = "Failed to send email to ";
+    return message.startsWith(prefix) ? $l("Failed to send email to {0}", message.slice(prefix.length)) : $l(message);
+}
 
 /**
  * Client state, keeping track of [[session]], [[account]] and [[device]] info
@@ -85,7 +92,7 @@ export class Client extends API {
         }
 
         if (res.error) {
-            const err = new Err(res.error.code as any as ErrorCode, res.error.message);
+            const err = new Err(res.error.code as ErrorCode, localizeServerError(res.error.message || ""));
             if (progress) {
                 progress.error = err;
             }

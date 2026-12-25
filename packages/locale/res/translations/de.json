@@ -116,6 +116,10 @@
     "Download fehlgeschlagen!"
   ],
   [
+    "Need to download attachment first!",
+    "Lade zuerst den Anhang herunter!"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Möchtest du diese Datei auf deiner Festplatte speichern? WARNUNG: Die Datei ist dann ungeschützt und kann von anderen gelesen werden!"
   ],
@@ -188,8 +192,8 @@
     "Die Zwischenablage konnte nicht geleert werden. Bitte versuche es erneut."
   ],
   [
-    "More",
-    "Mehr"
+    "More colors",
+    "Weitere Farben"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Space erstellen"
   ],
   [
-    "All Vaults",
-    "Alle Tresore"
-  ],
-  [
     "Export Data",
     "Daten exportieren"
+  ],
+  [
+    "All Vaults",
+    "Alle Tresore"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "Passwort wählen"
   ],
   [
+    "Enter Password",
+    "Passwort eingeben"
+  ],
+  [
     "Please choose a password!",
     "Bitte wähle ein Passwort!"
   ],
   [
     "Please repeat the password!",
     "Bitte wiederhole das Passwort!"
+  ],
+  [
+    "Repeat Password",
+    "Passwort wiederholen"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "QR-Code scannen"
-  ],
-  [
-    "Enter Password",
-    "Passwort eingeben"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "Länge"
   ],
   [
+    "Regenerate",
+    "Neu generieren"
+  ],
+  [
     "Remove {0} from group",
     "{0} aus der Gruppe entfernen"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "Keine Gruppe ausgewählt."
+  ],
+  [
+    "Enter Group Name",
+    "Gruppennamen eingeben"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "Nicht jetzt"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} hat dich bei Padloc in den Space {1} eingeladen."
+  ],
+  [
+    "Hi there!",
+    "Hallo!"
+  ],
+  [
+    "Someone",
+    "Jemand"
+  ],
+  [
     "This invite has expired",
     "Diese Einladung ist abgelaufen."
   ],
@@ -736,6 +764,10 @@
     "{0} wurde deinem Space hinzugefügt!"
   ],
   [
+    "Member Added",
+    "Mitglied hinzugefügt"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "Einladung konnte nicht bestätigt werden"
   ],
@@ -752,8 +784,24 @@
     "{0} hat deine Einladung in folgenden Space angenommen:"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Eine Anfrage zur Bestätigung der Mitgliedschaft wurde gesendet an:"
+  ],
+  [
+    "An invite was sent to:",
+    "Eine Einladung wurde gesendet an:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Die eingeladene Person benötigt außerdem den folgenden Bestätigungscode. Bitte teile ihn ihr separat mit."
+  ],
+  [
+    "Confirm",
+    "Bestätigen"
+  ],
+  [
+    "Add Member",
+    "Mitglied hinzufügen"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "Feld"
+  ],
+  [
+    "Attachment",
+    "Anhang"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "Datei erfolgreich hochgeladen!"
+  ],
+  [
+    "Upload Complete",
+    "Upload abgeschlossen"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Ungültiger Code! Bitte versuche es erneut."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "Du hast dein Masterpasswort nicht richtig wiederholt. Bitte versuche es erneut!"
   ],
   [
+    "Incorrect Master Password",
+    "Falsches Masterpasswort"
+  ],
+  [
     "Server error.",
     "Serverfehler."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Du hast noch kein Konto für Padloc 4, aber wir haben ein Konto aus einer älteren Version gefunden. Möchtest du es jetzt zu Padloc 4 migrieren?"
+  ],
+  [
+    "Account Migration",
+    "Benutzerkonto migrieren"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "Administratorportal"
   ],
   [
-    "has invited you to join their Space",
-    "hat dich in einen Space eingeladen"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Bevor du die Einladung annehmen kannst, müssen wir **ein Konto für dich erstellen**. Das dauert nur einen Moment."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "**Melde dich zuerst an**, um die Einladung anzunehmen."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Achtung:** Die Einladung ist für **{0}** bestimmt, aber du hast **{1}** eingegeben."
+  ],
+  [
+    "Switch to {0}",
+    "Zu {0} wechseln"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "Weiter"
   ],
   [
+    "Hi there,",
+    "Hallo,"
+  ],
+  [
+    "Stranger",
+    "Gast"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Richten wir dein neues {0}-Konto ein! (Das dauert nur einen Moment.)"
+  ],
+  [
     "Display name",
     "Anzeigename"
   ],
   [
     "Enter display name",
     "Anzeigenamen eingeben"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Ich habe die [Nutzungsbedingungen] gelesen und akzeptiere sie"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "Neu generieren"
+  ],
+  [
+    "or",
+    "oder"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "Um diesen Tresor zu synchronisieren, benötigst du eine neuere Version von {0}. Bitte installiere jetzt die neueste Version!"
   ],
   [
+    "Update Required",
+    "Aktualisierung erforderlich"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Dieser Tresor konnte nicht synchronisiert werden, weil du keinen Zugriff mehr hast."
+  ],
+  [
+    "Sync Failed",
+    "Synchronisierung fehlgeschlagen"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "Anwendung sperren"
   ],
   [
+    "Lock",
+    "Sperren"
+  ],
+  [
     "Theme:",
     "Erscheinungsbild:"
+  ],
+  [
+    "Theme",
+    "Erscheinungsbild"
+  ],
+  [
+    "Sync",
+    "Synchronisieren"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "Möchtest du die kryptografischen Schlüssel dieses Spaces erneuern? Alle Mitgliedschaften müssen erneut bestätigt werden. Es gehen keine Daten verloren."
   ],
   [
-    "Confirm",
-    "Bestätigen"
-  ],
-  [
     "Rotate Space Keys",
     "Schlüssel des Spaces erneuern"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "Abrechnung verwalten"
+  ],
+  [
+    "More",
+    "Mehr"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "Dieser Space hat noch keine Einladungen."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "QR-Code konnte nicht gescannt werden. Fehler: "
+    "Account information",
+    "Kontoinformationen"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "QR-Code konnte nicht gescannt werden. Fehler: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "Möchtest du dieses Benutzerkonto wirklich löschen? Alle zugehörigen Tresore und deren Inhalte gehen verloren. Alle aktiven Abonnements werden sofort gekündigt. Diese Aktion kann nicht rückgängig gemacht werden!"
   ],
   [
+    "WARNING:",
+    "WARNUNG:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "Die folgenden Spaces gehören dir und werden zusammen mit deinem Konto gelöscht:"
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "Anzeige"
-  ],
-  [
-    "Theme",
-    "Erscheinungsbild"
-  ],
-  [
-    "System",
-    "System"
-  ],
-  [
-    "Light",
-    "Hell"
-  ],
-  [
-    "Dark",
-    "Dunkel"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "Biometrisches Entsperren deaktivieren"
   ],
   [
+    "Hardware Key",
+    "Hardware-Sicherheitsschlüssel"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan usw."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy usw."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Welche Methode zur Multi-Faktor-Authentifizierung möchtest du hinzufügen?"
+  ],
+  [
+    "Add MFA Method",
+    "MFA-Methode hinzufügen"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "Möchtest du das biometrische Entsperren für das Gerät „{0}“ wirklich widerrufen?"
   ],
   [
+    "Unknown Device",
+    "Unbekanntes Gerät"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Biometrisches Entsperren widerrufen"
   ],
@@ -2152,20 +2288,16 @@
     "widerrufen"
   ],
   [
+    "Last Used: {0}",
+    "Zuletzt verwendet: {0}"
+  ],
+  [
     "never",
     "nie"
   ],
   [
     "Test",
     "Test"
-  ],
-  [
-    "Add MFA Method",
-    "MFA-Methode hinzufügen"
-  ],
-  [
-    "Unknown Device",
-    "Unbekanntes Gerät"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "Aktuelle Sitzung"
+  ],
+  [
+    "Last Active: {0}",
+    "Zuletzt aktiv: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Letzter bekannter Standort: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "Ungültiger Code"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "**Entsperre zuerst die Anwendung**, um die Einladung anzunehmen."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Achtung:** Die Einladung ist für **{0}** bestimmt, aber du bist als **{1}** angemeldet."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "Um die Einladung anzunehmen, musst du dich zuerst vom aktuellen Konto [abmelden]."
+  ],
+  [
     "Welcome back,",
     "Willkommen zurück,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "Angemeldet als"
+  ],
+  [
+    "Forgot Password",
+    "Passwort vergessen?"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "Kein Tresor ausgewählt."
   ],
   [
+    "Enter Vault Name",
+    "Tresornamen eingeben"
+  ],
+  [
     "Vault access",
     "Tresorzugriff"
   ],
@@ -2544,8 +2704,32 @@
     "Sicherheitscode"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Der Standort wird anhand der IP-Adresse geschätzt und kann ungenau sein."
+  ],
+  [
+    "Encrypted Container",
+    "Verschlüsselter Container"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "CSV-Datei konnte nicht verarbeitet werden."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Keine Zeilen in der CSV-Datei gefunden."
+  ],
+  [
     "Notes",
     "Notizen"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    ".1pux-Datei konnte nicht verarbeitet werden."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Bitwarden-JSON-Datei konnte nicht verarbeitet werden."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "Zugriff verweigert"
   ],
   [
+    "Light",
+    "Hell"
+  ],
+  [
+    "Dark",
+    "Dunkel"
+  ],
+  [
+    "System",
+    "System"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an!"
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Einige Benutzerdaten wurden mit einer neueren Version dieser Anwendung gespeichert und können nicht dekodiert werden. Bitte installiere die neueste Version!"
-  ],
-  [
-    "Update Required",
-    "Aktualisierung erforderlich"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "Aktualisierung verfügbar"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Authentifizierungsmethode konnte nicht aktiviert werden. Falscher Aktivierungscode!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Falscher Bestätigungscode."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Authentifizierungsmethode konnte nicht aktiviert werden. Ungültige Signatur!"
+  ],
+  [
+    "Invalid signature.",
+    "Ungültige Signatur."
+  ],
+  [
+    "Incorrect verification code!",
+    "Falscher Bestätigungscode."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Authentifizierungsanfrage abgelehnt. Bitte warte auf das nächste Zeitfenster!"
+  ],
+  [
+    "Website",
+    "Website"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "Anderen Anbieter verwenden"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "Bei dieser Anfrage ist ein Fehler aufgetreten. Bitte versuche es erneut!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Die von der Authentifizierungsmethode zurückgegebene E-Mail-Adresse stimmt nicht überein."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Authentifizierungstoken konnte nicht abgerufen werden."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Diese Authentifizierungsmethode kann nur für aktive Konten eingerichtet werden."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Die Benutzerkennung für diese Authentifizierungsmethode fehlt."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Authentifizierungsmethode konnte nicht aktiviert werden. Die Registrierungsoptionen fehlen."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Authentifizierungsmethode konnte nicht aktiviert werden. Die Registrierungsoptionen konnten nicht überprüft werden."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Die Authentifizierungsmethode ist nicht vollständig registriert."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Die Authentifizierungsanfrage konnte nicht abgeschlossen werden."
+  ],
+  [
     "owner",
     "Inhaber"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "Zeilen"
+  ],
+  [
+    "Log Event",
+    "Protokolleintrag"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "Parameter"
   ],
   [
+    "Account is not a member.",
+    "Das Konto ist kein Mitglied."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Der öffentliche Schlüssel von {0} konnte nicht überprüft werden."
+  ],
+  [
+    "No remembered master key available!",
+    "Kein gespeicherter Hauptschlüssel verfügbar!"
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "Du musst mindestens ein Mitglied oder eine Gruppe zuweisen!"
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Du hast Zugriff auf diesen Tresor erhalten. Bevor du seinen Inhalt sehen kannst, muss sich jedoch eine andere Person mit Zugriff auf den Tresor anmelden. Sobald du vollen Zugriff hast, verschwindet dieser Hinweis automatisch."
   ],
@@ -2876,8 +3152,32 @@
     "Aktualisiere deinen Padloc-Server, um Tresore mit Passkeys zu synchronisieren."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "Der Wert von 'minMemberUpdated' darf nicht sinken."
+  ],
+  [
     "This group name is not available!",
     "Dieser Gruppenname ist nicht verfügbar!"
+  ],
+  [
+    "A group with this name already exists!",
+    "Es gibt bereits eine Gruppe mit diesem Namen!"
+  ],
+  [
+    "Group not found!",
+    "Gruppe nicht gefunden!"
+  ],
+  [
+    "Another group with this name already exists!",
+    "Eine andere Gruppe hat bereits diesen Namen!"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Die Angaben zur eingeladenen Person konnten nicht überprüft werden."
+  ],
+  [
+    "Failed to send email to {0}",
+    "E-Mail an {0} konnte nicht gesendet werden."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Du bist zu einem Space eingeladen"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} hat dich bei Padloc in den Space {1} eingeladen."
-  ],
-  [
     "View Invite",
     "Einladung ansehen"
   ],
@@ -3072,10 +3368,6 @@
     "Padloc öffnen"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "Der Standort wird anhand der IP-Adresse geschätzt und kann ungenau sein."
-  ],
-  [
     "If this was you, no action is needed.",
     "Wenn du das warst, musst du nichts weiter tun."
   ],
@@ -3128,6 +3420,62 @@
     "Ändere anschließend dein Masterpasswort."
   ],
   [
+    "No signed public key provided!",
+    "Kein signierter öffentlicher Schlüssel angegeben."
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "Du kannst diesen Space nicht auf dieses Konto übertragen, weil ihm bereits ein anderer Space gehört."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Die Signatur der Anfrage konnte nicht überprüft werden."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Die Anfrage wurde abgelehnt, weil ihr Zeitstempel zu weit in der Vergangenheit liegt. Prüfe, ob die Uhrzeit auf deinem Gerät stimmt, und versuche es erneut."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Die Registrierung der Authentifizierungsmethode konnte nicht abgeschlossen werden."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Es gibt keine Authentifizierungsmethode mit dieser ID."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Keine passende Authentifizierungsmethode gefunden."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Die Authentifizierungsanfrage konnte nicht abgeschlossen werden."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Du hast die zulässige Anzahl an Versuchen überschritten!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Die Authentifizierungsanfrage konnte nicht gestartet werden."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Der Anfragetyp passt nicht zur Authentifizierungsmethode."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Kein vertrauenswürdiges Gerät mit dieser ID gefunden."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Diese Funktion ist nur für Administratoren des Dienstes verfügbar."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Es gibt kein Konto mit dieser E-Mail-Adresse."
+  ],
+  [
     "{0} in {1}",
     "{0} in {1}"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "unbekannter Standort"
+  ],
+  [
+    "No srp session with the given id found!",
+    "Keine SRP-Sitzung mit dieser ID gefunden."
+  ],
+  [
+    "This account already exists!",
+    "Dieses Konto existiert bereits."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Du darfst deine E-Mail-Adresse nicht ändern."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Es gibt bereits ein Konto mit dieser E-Mail-Adresse."
+  ],
+  [
+    "There is no account with this email address!",
+    "Es gibt kein Konto mit dieser E-Mail-Adresse."
+  ],
+  [
+    "Please provide a Space name!",
+    "Bitte gib einen Namen für den Space ein!"
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "Du darfst derzeit keinen Space erstellen."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "Keine Bereitstellungseinstellungen für diesen Space gefunden."
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Nur Admins dürfen Änderungen an Spaces vornehmen."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Der Wert von `minMemberUpdated` muss mindestens so groß sein wie der vorherige Wert."
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Nur der Inhaber eines Spaces kann Mitglieder hinzufügen oder entfernen, Rollen ändern oder Einladungen erstellen."
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Jedes Mitglied darf in einem Space nur einmal vorkommen, und jeder Space muss genau einen Inhaber haben."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "Du hast die maximale Mitgliederzahl für diesen Space erreicht."
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "Du hast die maximale Anzahl an Gruppen für diesen Space erreicht."
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Beim Aktualisieren eines Spaces können keine Tresore hinzugefügt werden."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Für die Verzeichnissynchronisierung ist der Enterprise-Server erforderlich."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "Dieser Tresor kann nicht synchronisiert werden, weil deine Mitgliedschaft im zugehörigen Space ausgesetzt wurde."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Keine Bereitstellungseinstellungen für diesen Tresor gefunden."
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "Dieser Tresor enthält Passkeys, die eine neuere Version von Padloc erfordern. Aktualisiere Padloc auf diesem Gerät, um deine Änderungen zu synchronisieren."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "Solange der zugehörige Space eingefroren ist, kannst du diesen Tresor nicht ändern."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Solange dein Konto eingefroren ist, kannst du deinen Tresor nicht ändern."
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "Gemeinsame Tresore müssen zu einem Space gehören."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "Du hast die maximale Anzahl an Tresoren für diesen Space erreicht."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Nur der Empfänger kann die Einladung annehmen."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "Der Dateispeicher dieses Spaces ist voll."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Der Dateispeicher dieses Kontos ist voll."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Diese Padloc-Instanz unterstützt diese Funktion nicht."
+  ],
+  [
+    "No legacy account found.",
+    "Kein altes Benutzerkonto gefunden."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "Ein Tresor, der zu einem anderen Space oder Konto gehört, kann nicht aktualisiert werden."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Keine geeignete Authentifizierungsmethode gefunden."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Dir fehlen die Berechtigungen für diese Aktion."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Dir fehlen die Berechtigungen für diese Funktion."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Deine aktuelle Sitzung ist in diesem Kontext ungültig."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Dieser Server unterstützt diese Art der Multi-Faktor-Authentifizierung nicht."
+  ],
+  [
+    "Failed to verify auth token",
+    "Authentifizierungstoken konnte nicht überprüft werden."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Bei der Bearbeitung deiner Anfrage ist ein Fehler aufgetreten. Unser Team wurde benachrichtigt und wird das Problem so schnell wie möglich beheben!"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biometrisches Entsperren ist nicht verfügbar. Aktiviere es zuerst unter Einstellungen > Sicherheit."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Biometrisches Entsperren konnte nicht gestartet werden."
+  ],
+  [
+    "Please Log In",
+    "Bitte anmelden"
+  ],
+  [
+    "Matching items: {0}",
+    "Passende Einträge: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Passende Einträge: {0} (zum Anzeigen entsperren)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Das Ändern von Benutzer-E-Mail-Adressen wird derzeit nicht unterstützt."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "Die Datei konnte nicht geteilt werden. Bitte versuche es erneut. Dateien dürfen höchstens 64 MB groß sein."
+  ],
+  [
+    "Couldn’t Share File",
+    "Datei konnte nicht geteilt werden"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Padloc konnte die lokalen Daten aus der vorherigen App nicht sicher wiederherstellen. Deine ursprünglichen Daten sind erhalten geblieben. Bitte versuche es erneut oder wende dich an den Support, falls das Problem weiterhin besteht."
+  ],
+  [
+    "Retry",
+    "Erneut versuchen"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Padloc {0} ist verfügbar. Möchtest du das Update herunterladen und installieren?"
+  ],
+  [
+    "Update",
+    "Aktualisieren"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "Das Update ist installiert. Möchtest du Padloc neu starten, um es zu verwenden?"
+  ],
+  [
+    "Restart",
+    "Neu starten"
+  ],
+  [
+    "Restart Padloc",
+    "Padloc neu starten"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "Das Update konnte nicht installiert werden. Bitte versuche es später erneut."
+  ],
+  [
+    "Update Failed",
+    "Update fehlgeschlagen"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Der Link konnte nicht geöffnet werden. Prüfe die Adresse und versuche es erneut."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Link konnte nicht geöffnet werden"
+  ],
+  [
+    "A QR scan is already running.",
+    "Es läuft bereits ein QR-Scan."
+  ],
+  [
+    "Scan cancelled.",
+    "Scan abgebrochen."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "Der Kamerazugriff wurde verweigert. Erlaube den Zugriff in den Einstellungen, um QR-Codes zu scannen."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "Der QR-Scanner hat ein ungültiges Ergebnis geliefert."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "Der Kamera-Scanner ist auf diesem Gerät nicht verfügbar."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Bitte gib den sechsstelligen Bestätigungscode ein, der an {0} gesendet wurde!"
+  ],
+  [
+    "Sent:",
+    "Gesendet:"
+  ],
+  [
+    "Subject:",
+    "Betreff:"
+  ],
+  [
+    "Email Authentication",
+    "E-Mail-Authentifizierung"
+  ],
+  [
+    "Enter Verification Code",
+    "Bestätigungscode eingeben"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Bitte gib den sechsstelligen Bestätigungscode ein!"
+  ],
+  [
+    "Redirecting you to",
+    "Weiterleitung zu"
+  ],
+  [
+    "Continue to Sign In",
+    "Weiter zur Anmeldung"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Authentifizierungsfenster konnte nicht geöffnet werden."
+  ],
+  [
+    "The authentication process was canceled.",
+    "Die Authentifizierung wurde abgebrochen."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Scanne den folgenden QR-Code mit deiner Authentifizierungs-App und gib zur Bestätigung den angezeigten Code ein!"
+  ],
+  [
+    "Secret:",
+    "Geheimschlüssel:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Gib den in deiner Authentifizierungs-App angezeigten Code ein, um fortzufahren!"
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP-Authentifizierung"
   ]
 ]

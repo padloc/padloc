@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { authenticate, getPlatformAuthType } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import { alert } from "@padloc/app/src/lib/dialog";
@@ -74,10 +75,10 @@ export class ExtensionApp extends App {
             const current = await browser.windows.getCurrent();
             const started = await browser.runtime.sendMessage({ type: "startBiometricHandoff", windowId: current.id });
             if (started) window.close();
-            else throw new Error("Biometric unlock is not available. Enable it in Settings > Security first.");
+            else throw new Error($l("Biometric unlock is not available. Enable it in Settings > Security first."));
         } catch (error) {
-            await alert(error.message || "Could not start biometric unlock.", {
-                title: "Biometric Unlock",
+            await alert(error.message || $l("Could not start biometric unlock."), {
+                title: $l("Biometric Unlock"),
                 type: "warning",
             });
         } finally {
