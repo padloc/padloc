@@ -237,6 +237,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
             .wrapper {
                 --rail-width: 3.75em;
+                padding-top: var(--title-bar-height, 0);
                 display: flex;
                 isolation: isolate;
                 transform-origin: 0 center;
@@ -347,7 +348,8 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 }
 
                 .views {
-                    margin: 0;
+                    /* Absolute panels bypass the wrapper's title bar padding. */
+                    margin: var(--title-bar-height, 0) 0 0;
                     --panel-left-inset: var(--spacing);
                 }
 
@@ -480,7 +482,8 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     box-shadow: var(--app-wrapper-shadow);
                     margin: auto;
                     overflow: hidden;
-                    top: 2em;
+                    padding-top: 0;
+                    top: max(2em, var(--title-bar-height, 0px));
                     left: 2em;
                     right: 2em;
                     bottom: 2em;

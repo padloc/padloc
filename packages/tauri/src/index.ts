@@ -1,11 +1,37 @@
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { setPlatform } from "@padloc/core/src/platform";
 import { TauriPlatform, isMobile } from "./platform";
 import { initializeExternalLinks } from "./links";
+
+function syncMacTitleBar() {
+    const currentWindow = getCurrentWindow();
+    const update = async () => {
+        try {
+            const fullscreen = await currentWindow.isFullscreen();
+            document.documentElement.classList.toggle("fullscreen", fullscreen);
+        } catch (error) {
+            console.warn("Unable to read fullscreen state", error);
+        }
+    };
+
+    let timer: number;
+    window.addEventListener("resize", () => {
+        window.clearTimeout(timer);
+        // macOS can finish exiting fullscreen after the last resize event.
+        timer = window.setTimeout(update, 800);
+        void update();
+    });
+    void update();
+}
 
 function createApp() {
     const app = document.createElement("pl-app");
     document.body.appendChild(app);
     window.app.loaded.then(() => {
+        if (process.env.PL_PLATFORM === "darwin" || process.env.PL_PLATFORM === "macos") {
+            document.documentElement.classList.add("macos");
+            syncMacTitleBar();
+        }
         document.body.classList.remove("starting");
         const syncTheme = () => {
             const { theme } = window.app.state.settings;

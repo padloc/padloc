@@ -1,0 +1,8 @@
+{
+    "$schema": "../gen/schemas/desktop-schema.json",
+    "identifier": "macos-titlebar",
+    "description": "Allow dragging the main window by its custom macOS title bar.",
+    "windows": ["main"],
+    "permissions": ["core:window:allow-start-dragging"],
+    "platforms": ["macOS"]
+}
