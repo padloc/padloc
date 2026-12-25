@@ -1799,7 +1799,7 @@ export class Controller extends API {
         const vault = await this.storage.get(Vault, vaultId);
         const org = vault.org && (await this.storage.get(Org, vault.org.id));
 
-        const allowed = org ? org.canRead(vault, account) : vault.owner === account.id;
+        const allowed = org ? !org.isSuspended(account) && org.canRead(vault, account) : vault.owner === account.id;
 
         if (!allowed) {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);

@@ -1,11 +1,12 @@
 import { strict as assert } from "assert";
 import { suite, test, beforeEach, afterEach } from "mocha";
 import { Account } from "@padloc/core/src/account";
-import { MemoryAttachmentStorage } from "@padloc/core/src/attachment";
+import { GetAttachmentParams } from "@padloc/core/src/api";
+import { Attachment, MemoryAttachmentStorage } from "@padloc/core/src/attachment";
 import { Auth } from "@padloc/core/src/auth";
 import { ErrorCode } from "@padloc/core/src/error";
 import { StubMessenger } from "@padloc/core/src/messenger";
-import { Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
+import { Group, Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Controller, Server, ServerConfig } from "@padloc/core/src/server";
@@ -121,6 +122,50 @@ suite("Organization member identity", () => {
         await assert.rejects(admin.updateOrg(org), denied);
         await assert.rejects(admin.createVault(vault), denied);
         await assert.rejects(admin.deleteVault(vault.id), denied);
+    });
+
+    for (const assignment of ["direct", "group"]) {
+        test(`suspension blocks attachment downloads with a retained ${assignment} assignment`, async () => {
+            const api = controller("member");
+            const member = org.getMember({ email: "member@example.com" })!;
+            const vault = Object.assign(new Vault(), { id: "shared", org: org.info });
+            await storage.save(vault);
+            org.vaults.push({ id: vault.id, name: vault.name });
+            const access = { id: vault.id, readonly: true };
+            if (assignment === "direct") {
+                member.vaults.push(access);
+            } else {
+                org.groups.push(new Group({ name: "Team", members: [{ email: member.email }], vaults: [access] }));
+            }
+            await storage.save(org);
+            const params = new GetAttachmentParams({ vault: vault.id, id: "file" });
+            const attachment = new Attachment({ vault: vault.id, id: params.id });
+            await server.attachmentStorage.put(attachment);
+            assert.equal(await api.getAttachment(params), attachment);
+
+            member.status = OrgMemberStatus.Suspended;
+            await storage.save(org);
+            await assert.rejects(api.getVault(vault.id), denied);
+            await assert.rejects(api.getAttachment(params), denied);
+            await assert.rejects(
+                api.getAttachment(new GetAttachmentParams({ vault: vault.id, id: "missing" })),
+                denied
+            );
+
+            member.status = OrgMemberStatus.Active;
+            await storage.save(org);
+            assert.equal(await api.getAttachment(params), attachment);
+        });
+    }
+
+    test("private attachments remain accessible only to their owner", async () => {
+        const vault = Object.assign(new Vault(), { id: "private", owner: "member" });
+        await storage.save(vault);
+        const params = new GetAttachmentParams({ vault: vault.id, id: "file" });
+        const attachment = new Attachment({ vault: vault.id, id: params.id });
+        await server.attachmentStorage.put(attachment);
+        assert.equal(await controller("member").getAttachment(params), attachment);
+        await assert.rejects(controller("admin").getAttachment(params), denied);
     });
 
     test("admins can change vault assignments with independently decoded member keys", async () => {
