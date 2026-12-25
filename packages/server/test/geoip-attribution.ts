@@ -20,6 +20,7 @@ suite("Configurable GeoIP attribution", () => {
                 : undefined;
         const data = {
             location,
+            clientUrl: "https://example.org/app/",
             geoipAttribution: attribution,
         };
         const message = failed ? new FailedLoginAttemptMessage(data) : new NewLoginMessage(data);
@@ -33,6 +34,9 @@ suite("Configurable GeoIP attribution", () => {
             config.attributionText = 'Example <provider> & "credit"';
             config.attributionUrl = "https://example.com/geoip";
             const { html, text } = render(config, failed);
+            assert.ok(html.includes('href="https://example.org/app/settings/security"'));
+            assert.ok(html.includes("Manage Logins"));
+            assert.ok(text.includes("Manage Logins\nhttps://example.org/app/settings/security"));
             assert.match(html, /href="https:\/\/example.com\/geoip"/);
             assert.match(html, /Example &lt;provider&gt; &amp; "credit"/);
             assert.match(html, /Berlin, Germany\./);

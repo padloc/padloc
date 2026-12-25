@@ -1,3 +1,4 @@
+import { removeTrailingSlash } from "./util";
 import { GeoIP } from "./geoip";
 
 export type MessageData = { [param: string]: string };
@@ -64,10 +65,19 @@ export class JoinOrgInviteCompletedMessage extends Message<{ orgName: string; op
 
 abstract class LoginNotificationMessage extends Message<{
     location: string;
+    manageLoginsUrl: string;
     geoipAttribution: string;
     geoipAttributionHtml: string;
 }> {
-    constructor({ location, geoipAttribution }: { location: string; geoipAttribution?: GeoIP["attribution"] }) {
+    constructor({
+        location,
+        clientUrl,
+        geoipAttribution,
+    }: {
+        location: string;
+        clientUrl: string;
+        geoipAttribution?: GeoIP["attribution"];
+    }) {
         const text = geoipAttribution?.text.trim() || "";
         const url = geoipAttribution?.url;
         const escape = (value: string) =>
@@ -78,6 +88,7 @@ abstract class LoginNotificationMessage extends Message<{
         const accuracy = "IP-based locations are approximate and may be inaccurate.";
         super({
             location,
+            manageLoginsUrl: `${removeTrailingSlash(clientUrl)}/settings/security`,
             geoipAttribution: text ? `${text}${url ? ` (${url})` : ""}. ${accuracy}` : "",
             geoipAttributionHtml: text
                 ? `${url ? `<a href="${escape(url)}">${escape(text)}</a>` : escape(text)}. ${accuracy}`

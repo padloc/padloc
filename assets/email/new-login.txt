@@ -1,11 +1,15 @@
-Hi there!
+New login to your account
 
-This is just an email to warn you that there was a new successful login to your account in Padloc, from {{ location }}.
+Someone signed in to your Padloc account from {{ location }}.
 
-If this was you, there's no action necessary, otherwise you might want to make sure your trusted devices haven't been compromised, or to remove potentially compromised devices from your trusted list inside the app.
+If this was you, no action is needed.
 
-Have a great day!
+Don’t recognize this login? Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices. Then change your master password.
 
-This email was sent to you by Padloc (https://padloc.app). If you have any questions, please don't hesitate to contact us at support@padloc.app!
+Manage Logins
+{{ manageLoginsUrl }}
 
 {{ geoipAttribution }}
+
+Padloc · https://padloc.app
+support@padloc.app

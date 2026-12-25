@@ -657,6 +657,7 @@ export class Controller extends API {
                             acc.email,
                             new FailedLoginAttemptMessage({
                                 location,
+                                clientUrl: this.config.clientUrl,
                                 geoipAttribution: this.server.geoip?.attribution,
                             })
                         );
@@ -704,6 +705,7 @@ export class Controller extends API {
                         acc.email,
                         new NewLoginMessage({
                             location,
+                            clientUrl: this.config.clientUrl,
                             geoipAttribution: this.server.geoip?.attribution,
                         })
                     );
