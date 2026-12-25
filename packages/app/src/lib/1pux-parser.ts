@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { loadAsync } from "jszip";
 
 export type OnePuxItemDetailsLoginField = {
@@ -204,6 +205,13 @@ export function parseToRowData(item: OnePuxItem["item"], defaultTags?: string[])
     // Skip documents
     if (item.details.documentAttributes && item.details.loginFields.length === 0) {
         return;
+    }
+
+    // overview.url is the main website, keep the others as extra URL fields
+    for (const { label, url } of item.overview.urls || []) {
+        if (url && url !== rowData.url) {
+            rowData.extraFields.push({ name: label || $l("URL"), type: "url", value: url });
+        }
     }
 
     // Extract username, password, and some extraFields
