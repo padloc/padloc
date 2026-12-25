@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import { Storage } from "@padloc/core/src/storage";
-import { readBody } from "@padloc/server/src/transport/http";
+import { createRequestServer, readBody } from "@padloc/server/src/transport/http";
 import { ConfigParam } from "@padloc/core/src/config";
 import {
     AccountFeatures,
@@ -17,7 +17,6 @@ import {
 } from "@padloc/core/src/provisioning";
 import { uuid } from "@padloc/core/src/util";
 import { Org, OrgInfo } from "@padloc/core/src/org";
-import { createRequestServer } from "../http";
 import { IncomingMessage, ServerResponse } from "http";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes, bytesToBase64, stringToBytes } from "@padloc/core/src/encoding";

@@ -10,19 +10,37 @@ and this project adheres to
 
 ### Security fixes
 
--   Fix several security issues in the Padloc server. We recommend upgrading
-    self-hosted deployments to 4.4.1.
+-   Prevent organization admins from changing member identities or taking
+    ownership of an organization without the owner's approval.
+-   Prevent suspended admins from updating organization settings or creating and
+    deleting shared vaults.
+-   Block suspended members from downloading attachments from shared vaults.
+-   Restrict server-wide account provisioning through SCIM to explicitly trusted
+    organizations.
+-   Fix a denial-of-service issue that could interrupt the server when
+    processing malformed SCIM requests.
+-   Prevent invalid or expired Stripe billing portal links and failed webhook
+    requests from disrupting the server.
+-   Remove the manual Stripe sync endpoint, which allowed unauthorized callers
+    to trigger billing updates.
 
 ### Before upgrading a self-hosted server
 
 -   **Directory provisioning (enterprise).** If you use
     `PL_PROVISIONING_BACKEND=directory`, set
-    `PL_PROVISIONING_DIRECTORY_TRUSTED_ORG_IDS` to a comma-separated list of
-    organization IDs authorized to manage accounts across the entire server.
-    With an empty or unset list, organization membership and group sync
-    continue, but SCIM no longer provisions new accounts or revokes server
-    access when users are suspended or deleted. See the
-    [directory provisioning guide](enterprise/packages/server/README.md#directory-provisioning).
+    `PL_PROVISIONING_DIRECTORY_TRUSTED_ORG_IDS` before restarting the server.
+    Enter a comma-separated list of organization IDs. Each ID is the last path
+    segment of the organization's SCIM tenant URL.
+
+    Only list organizations whose SCIM administrators may manage **all accounts
+    on this server**, including suspending users and removing provisioning
+    records for accounts and their organizations. Other organizations can still
+    synchronize their own members and groups.
+
+    If the list is empty or unset, SCIM leaves existing account provisioning
+    unchanged. New accounts remain unprovisioned, and suspending or deleting
+    users in the directory no longer revokes their server access.
+
 -   **Stripe billing (enterprise).** The manual `POST /sync` endpoint has been
     removed. Remove any calls to it from your scripts or scheduled jobs.
     Automatic billing sync and Stripe webhooks need no changes.

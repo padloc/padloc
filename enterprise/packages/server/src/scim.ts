@@ -6,7 +6,7 @@ import { IncomingMessage, ServerResponse } from "http";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes } from "@padloc/core/src/encoding";
 import { setPath, uuid } from "@padloc/core/src/util";
-import { createRequestServer, readJsonObject } from "./http";
+import { createRequestServer, readJsonObject } from "@padloc/server/src/transport/http";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
 
 export class ScimServerConfig extends Config {
