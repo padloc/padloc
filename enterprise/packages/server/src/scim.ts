@@ -815,56 +815,35 @@ export class ScimServer implements DirectoryProvider {
         return this._sendResponse(httpRes, 200, listResponse);
     }
 
-    private _handleScimPost(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        const url = new URL(`http://localhost${httpReq.url || ""}`);
-        if (url.pathname.includes("/Groups")) {
-            return this._handleScimGroupsPost(httpReq, httpRes);
-        } else if (url.pathname.includes("/Users")) {
-            return this._handleScimUsersPost(httpReq, httpRes);
-        }
-
-        httpRes.statusCode = 404;
-        httpRes.end();
-    }
-
-    private _handleScimPatch(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        const url = new URL(`http://localhost${httpReq.url || ""}`);
-        if (url.pathname.includes("/Groups")) {
-            return this._handleScimGroupsPatch(httpReq, httpRes);
-        } else if (url.pathname.includes("/Users")) {
-            return this._handleScimUsersPatch(httpReq, httpRes);
-        }
-
-        httpRes.statusCode = 404;
-        httpRes.end();
-    }
-
-    private _handleScimDelete(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        const url = new URL(`http://localhost${httpReq.url || ""}`);
-        if (url.pathname.includes("/Groups")) {
-            return this._handleScimGroupsDelete(httpReq, httpRes);
-        } else if (url.pathname.includes("/Users")) {
-            return this._handleScimUsersDelete(httpReq, httpRes);
-        }
-
-        httpRes.statusCode = 404;
-        httpRes.end();
-    }
+    // Keep the existing group-first matching order and the combined GET listing.
+    private readonly _routes = [
+        { method: "GET", resource: "Groups", handle: this._handleScimGet },
+        { method: "GET", resource: "Users", handle: this._handleScimGet },
+        { method: "GET", resource: "", handle: this._handleScimGet },
+        { method: "POST", resource: "Groups", handle: this._handleScimGroupsPost },
+        { method: "POST", resource: "Users", handle: this._handleScimUsersPost },
+        { method: "PATCH", resource: "Groups", handle: this._handleScimGroupsPatch },
+        { method: "PATCH", resource: "Users", handle: this._handleScimUsersPatch },
+        { method: "DELETE", resource: "Groups", handle: this._handleScimGroupsDelete },
+        { method: "DELETE", resource: "Users", handle: this._handleScimUsersDelete },
+    ];
 
     private async _handleScimRequest(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        switch (httpReq.method) {
-            case "GET":
-                return this._handleScimGet(httpReq, httpRes);
-            case "POST":
-                return this._handleScimPost(httpReq, httpRes);
-            case "PATCH":
-                return this._handleScimPatch(httpReq, httpRes);
-            case "DELETE":
-                return this._handleScimDelete(httpReq, httpRes);
-            default:
-                httpRes.statusCode = 405;
-                httpRes.end();
+        const routes = this._routes.filter(({ method }) => method === httpReq.method);
+        if (!routes.length) {
+            httpRes.statusCode = 405;
+            httpRes.end();
+            return;
         }
+
+        const { pathname } = new URL(`http://localhost${httpReq.url || ""}`);
+        const route = routes.find(({ resource }) => !resource || pathname.includes("/" + resource));
+        if (!route) {
+            httpRes.statusCode = 404;
+            httpRes.end();
+            return;
+        }
+        return route.handle.call(this, httpReq, httpRes);
     }
 
     private _createServer() {

@@ -25,6 +25,7 @@ suite("SCIM permission matrix", () => {
     let previous: ReturnType<typeof getPlatform>;
     let storage: MemoryStorage;
     let server: Server;
+    let scim: ScimServer;
     let events: string[];
 
     beforeEach(async () => {
@@ -45,7 +46,7 @@ suite("SCIM permission matrix", () => {
             const groups = [{ id: "group", displayName: orgId, members: [], meta: {} }];
             await storage.save(new OrgProvisioning({ orgId, metaData: { scim: { users, groups } } }));
         }
-        const scim = new ScimServer(new ScimServerConfig(), storage);
+        scim = new ScimServer(new ScimServerConfig(), storage);
         events = [];
         const record = (event: string) => async (_entry: unknown, orgId: string) => {
             events.push(orgId + ":" + event);
@@ -74,7 +75,48 @@ suite("SCIM permission matrix", () => {
         return JSON.stringify([(await storage.get(Org, id)).toRaw(), (await storage.get(OrgProvisioning, id)).toRaw()]);
     }
 
-    for (const resource of ["Users", "Groups"] as const) {
+    test("a credential change applies to the next HTTP request", async () => {
+        const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/target/Users`;
+        const read = async (secret: Uint8Array) => {
+            const response = await fetch(url, { headers: { Authorization: "Bearer " + bytesToBase64(secret) } });
+            await response.text();
+            return response.status;
+        };
+        assert.equal(await read(target), 200);
+        const replacement = new Uint8Array(32).fill(4);
+        const org = await storage.get(Org, "target");
+        org.directory.scim!.secret = replacement;
+        await storage.save(org);
+        assert.equal(await read(target), 401);
+        assert.equal(await read(replacement), 200);
+    });
+
+    test("unsupported routes and methods do not trigger directory changes", async () => {
+        const before = await snapshot("target");
+        const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/target/`;
+        for (const [method, path, status] of [
+            ["POST", "Unknown", 404],
+            ["PUT", "Users", 405],
+        ] as const) {
+            const response = await fetch(base + path, {
+                method,
+                headers: { Authorization: "Bearer " + bytesToBase64(target) },
+            });
+            assert.equal(response.status, status);
+            await response.text();
+        }
+        assert.deepEqual(events, []);
+        assert.equal(await snapshot("target"), before);
+    });
+
+    // Every registered route must run the full organization-token policy matrix below.
+    const covered = new Set<string>();
+    test("every SCIM route has an organization-token policy test", () => {
+        const routes = scim["_routes"].map(({ method, resource }) => method + " /" + resource);
+        assert.deepEqual(routes.sort(), [...covered].sort());
+    });
+
+    for (const resource of ["Users", "Groups", ""] as const) {
         const users = resource === "Users";
         const id = users ? "user" : "group";
         const collection = users ? "users" : "groups";
@@ -90,7 +132,9 @@ suite("SCIM permission matrix", () => {
             ["PATCH", "/" + id, patch, 200],
             ["DELETE", "/" + id, undefined, 204],
         ] as const) {
-            suite(method + " " + resource + suffix, () => {
+            if (!resource && (method !== "GET" || suffix)) continue;
+            covered.add(method + " /" + resource);
+            suite(method + " /" + resource + suffix, () => {
                 for (const { name, token, query, denied } of credentials) {
                     test(name, async () => {
                         const before = await snapshot("target");
@@ -117,7 +161,11 @@ suite("SCIM permission matrix", () => {
                                 assert.equal(result.Resources, undefined);
                             } else {
                                 const stored = await storage.get(OrgProvisioning, "target");
-                                assert.deepEqual(result.Resources, stored.metaData.scim[collection]);
+                                const { groups, users } = stored.metaData.scim;
+                                assert.deepEqual(
+                                    result.Resources,
+                                    resource ? stored.metaData.scim[collection] : [...groups, ...users]
+                                );
                             }
                             return;
                         }
