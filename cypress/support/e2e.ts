@@ -61,40 +61,8 @@ declare global {
              * @example cy.unlock()
              */
             unlock(email: string): Chainable<Element>;
-
-            /**
-             * Custom command to run all the steps to signup in the v3 app.
-             * @example cy.v3_signup()
-             */
-            v3_signup(email: string): Chainable<void>;
-
-            /**
-             * Custom command to run all the steps to login in the v3 app.
-             * @example cy.v3_login()
-             */
-            v3_login(email: string): Chainable<void>;
-
-            /**
-             * Custom command to run all the steps to lock the v3 app.
-             * @example cy.v3_lock()
-             */
-            v3_lock(): Chainable<Element>;
-
-            /**
-             * Custom command to run all the steps to unlock the v3 app.
-             * @example cy.v3_unlock()
-             */
-            v3_unlock(email: string): Chainable<Element>;
         }
     }
 }
 
 import "./commands";
-
-// The archived v3 client embeds this address. Route it to the configured test
-// server so local fixture requests do not go through an HTTP proxy.
-beforeEach(() => {
-    cy.intercept("http://0.0.0.0:3000/**", (request) => {
-        request.url = request.url.replace("http://0.0.0.0:3000", Cypress.expose("serverUrl"));
-    });
-});
