@@ -19,7 +19,10 @@ export class EmailAuthServer implements AuthServer {
             try {
                 await this.messenger.send(
                     email,
-                    new EmailAuthMessage({ code: authenticator.state.activationCode, requestId })
+                    new EmailAuthMessage(
+                        { code: authenticator.state.activationCode, requestId },
+                        authenticator.device?.locale || auth.emailLanguage
+                    )
                 );
                 return { email, requestId, sentAt };
             } catch (e) {
@@ -49,7 +52,7 @@ export class EmailAuthServer implements AuthServer {
         };
         const requestId = request.id.split("-")[0];
         const sentAt = new Date().toISOString();
-        const message = new EmailAuthMessage({ code: verificationCode, requestId });
+        const message = new EmailAuthMessage({ code: verificationCode, requestId }, request.device?.locale);
         try {
             await this.messenger.send(authenticator.state.email, message);
             return { email, subject: message.title, sentAt };

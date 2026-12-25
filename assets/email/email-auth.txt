@@ -1,12 +1,12 @@
-Verify your email
+{{ heading }}
 
-Enter this code in Padloc to verify your email address.
+{{ intro }}
 
 {{ code }}
 
-Request ID {{ requestId }}
+{{ requestLabel }} {{ requestId }}
 
-If you didn’t request this code, you can ignore this email. Never share your code with anyone.
+{{ warning }}
 
 Padloc · https://padloc.app
 support@padloc.app

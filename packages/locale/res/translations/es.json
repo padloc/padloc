@@ -2978,5 +2978,165 @@
   [
     "Custom",
     "Personalizado"
+  ],
+  [
+    "Email Verification (Request ID: {0})",
+    ""
+  ],
+  [
+    "Verify your email",
+    ""
+  ],
+  [
+    "Enter this code in Padloc to verify your email address.",
+    ""
+  ],
+  [
+    "Request ID",
+    ""
+  ],
+  [
+    "If you didn’t request this code, you can ignore this email. Never share your code with anyone.",
+    ""
+  ],
+  [
+    "You’ll need the confirmation code sent separately by the Space owner.",
+    ""
+  ],
+  [
+    "{0} invited you to join the {1} Space \"{2}\"",
+    ""
+  ],
+  [
+    "You’re invited to a Space",
+    ""
+  ],
+  [
+    "{0} invited you to join {1} on Padloc.",
+    ""
+  ],
+  [
+    "View Invite",
+    ""
+  ],
+  [
+    "Confirm your membership in the {0} Space \"{1}\"",
+    ""
+  ],
+  [
+    "Confirm your membership",
+    ""
+  ],
+  [
+    "{0} asked you to confirm your membership in the Padloc Space {1}.",
+    ""
+  ],
+  [
+    "Confirm Membership",
+    ""
+  ],
+  [
+    "{0} has accepted your invite!",
+    ""
+  ],
+  [
+    "Invite accepted",
+    ""
+  ],
+  [
+    "{0} accepted your invite to join {1}.",
+    ""
+  ],
+  [
+    "Check their details in Padloc and confirm their membership to give them access to the Space.",
+    ""
+  ],
+  [
+    "Review Membership",
+    ""
+  ],
+  [
+    "You have successfully joined {0} on {1}!",
+    ""
+  ],
+  [
+    "You’ve joined {0}",
+    ""
+  ],
+  [
+    "Open Padloc to see the vaults shared with you.",
+    ""
+  ],
+  [
+    "Open Padloc",
+    ""
+  ],
+  [
+    "IP-based locations are approximate and may be inaccurate.",
+    ""
+  ],
+  [
+    "If this was you, no action is needed.",
+    ""
+  ],
+  [
+    "Open Settings → Security in Padloc. End any sessions you don’t recognize and remove unfamiliar trusted devices.",
+    ""
+  ],
+  [
+    "Manage Logins",
+    ""
+  ],
+  [
+    "Failed Login Attempt from {0}",
+    ""
+  ],
+  [
+    "Failed login attempts",
+    ""
+  ],
+  [
+    "Someone tried to sign in to your Padloc account several times from {0}. These attempts failed.",
+    ""
+  ],
+  [
+    "If this device was trusted, Padloc automatically removed it from your trusted devices.",
+    ""
+  ],
+  [
+    "Don’t recognize these attempts?",
+    ""
+  ],
+  [
+    "New Login from {0}",
+    ""
+  ],
+  [
+    "New login to your account",
+    ""
+  ],
+  [
+    "Someone signed in to your Padloc account from {0}.",
+    ""
+  ],
+  [
+    "Don’t recognize this login?",
+    ""
+  ],
+  [
+    "Then change your master password.",
+    ""
+  ],
+  [
+    "{0} in {1}",
+    ""
+  ],
+  [
+    "{0} in unknown location",
+    ""
+  ],
+  [
+    "unknown location",
+    ""
   ]
 ]

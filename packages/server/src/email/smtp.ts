@@ -1,4 +1,5 @@
-import { Message, MessageData, Messenger } from "@padloc/core/src/messenger";
+import { formatTranslation } from "@padloc/locale/src/translate";
+import { Message, MessageData, Messenger, MessageContent } from "@padloc/core/src/messenger";
 import { createTransport, Transporter, TransportOptions } from "nodemailer";
 import { Config, ConfigParam } from "@padloc/core/src/config";
 import { readFileSync, readdirSync } from "fs";
@@ -91,7 +92,7 @@ export class SMTPSender implements Messenger {
         }
     }
 
-    private _getMessageContent<T extends MessageData>(message: Message<T>) {
+    private _getMessageContent(message: Message<MessageData>) {
         const html = this._templates.get(`${message.template}.html`);
         const text = this._templates.get(`${message.template}.txt`);
 
@@ -102,24 +103,36 @@ export class SMTPSender implements Messenger {
         // Custom template directories can still supply standalone documents.
         const layout = this._templates.get("layout.html");
         const document = layout ? layout.replace("{{ content }}", () => html) : html;
-        const values = new Map(
-            Object.entries({ title: message.title, ...message.data }).map(
-                ([name, value]) => [name.toLowerCase(), value] as const
-            )
+        const values = new Map<string, MessageContent[string]>(
+            Object.entries({
+                title: message.title,
+                language: message.language,
+                ...message.content,
+                ...message.data,
+            }).map(([name, value]) => [name.toLowerCase(), value] as const)
         );
+        const escape = (value: string) =>
+            value
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
         const render = (source: string, isHtml: boolean) =>
             source.replace(/{{\s*(\w+)\s*}}/g, (token, key: string) => {
                 const name = key.toLowerCase();
                 const value = values.get(name);
                 if (value === undefined) return token;
+                if (typeof value !== "string") {
+                    return isHtml
+                        ? formatTranslation(
+                              escape(value.sentence),
+                              value.emphasis.map((arg) => `<strong>${escape(arg)}</strong>`)
+                          )
+                        : formatTranslation(value.sentence, value.emphasis);
+                }
                 if (!isHtml) return value;
-                if (name === "geoipattributionhtml") return dompurify.sanitize(value);
-                return value
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#39;");
+                return name === "geoipattributionhtml" ? dompurify.sanitize(value) : escape(value);
             });
 
         return {

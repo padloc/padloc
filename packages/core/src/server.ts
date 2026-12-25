@@ -48,6 +48,8 @@ import { Vault, VaultID } from "./vault";
 import { Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
 import { Invite } from "./invite";
 import {
+    emailLanguage,
+    emailTranslator,
     ConfirmMembershipInviteMessage,
     PlainMessage,
     JoinOrgInviteAcceptedMessage,
@@ -224,6 +226,9 @@ export class Controller extends API {
         // Update session info
         session.lastUsed = new Date();
         session.device = ctx.device;
+        if (!session.asAdmin && ctx.device?.locale) {
+            auth.emailLanguage = emailLanguage(ctx.device.locale);
+        }
         session.lastLocation = req.location;
         session.updated = new Date();
 
@@ -592,18 +597,31 @@ export class Controller extends API {
 
     private _buildLocationAndDeviceString(
         locationData: { city?: string; country?: string } | undefined,
-        deviceInfo: DeviceInfo | undefined
+        deviceInfo: DeviceInfo | undefined,
+        locale?: string
     ) {
-        const location =
-            [locationData?.city?.trim(), locationData?.country?.trim()].filter(Boolean).join(", ") ||
-            "unknown location";
+        const $l = emailTranslator(locale);
+        const location = [locationData?.city?.trim(), locationData?.country?.trim()].filter(Boolean).join(", ");
         const device = deviceInfo?.description;
 
         if (device) {
-            return `${device} in ${location}`;
+            return location ? $l("{0} in {1}", device, location) : $l("{0} in unknown location", device);
         }
 
-        return location;
+        return location || $l("unknown location");
+    }
+
+    private async _sendLoginNotification(
+        auth: Auth,
+        Notification: typeof NewLoginMessage | typeof FailedLoginAttemptMessage
+    ) {
+        const { email, emailLanguage } = auth;
+        const location = this._buildLocationAndDeviceString(this.context.location, this.context.device, emailLanguage);
+        const message = new Notification(
+            { location, clientUrl: this.config.clientUrl, geoipAttribution: this.server.geoip?.attribution },
+            emailLanguage
+        );
+        await this.messenger.send(email, message);
     }
 
     async completeCreateSession({
@@ -650,18 +668,7 @@ export class Controller extends API {
                 await this.storage.save(auth);
 
                 if (acc.settings.notifications.failedLoginAttempts) {
-                    try {
-                        const location = this._buildLocationAndDeviceString(this.context.location, this.context.device);
-
-                        this.messenger.send(
-                            acc.email,
-                            new FailedLoginAttemptMessage({
-                                location,
-                                clientUrl: this.config.clientUrl,
-                                geoipAttribution: this.server.geoip?.attribution,
-                            })
-                        );
-                    } catch (e) {}
+                    this._sendLoginNotification(auth, FailedLoginAttemptMessage).catch(() => {});
                 }
             } else {
                 // Saves the updated failed attempts
@@ -698,19 +705,12 @@ export class Controller extends API {
 
             // Send new login notification (it's a new or untrusted device)
             if (acc.settings.notifications.newLogins) {
-                try {
-                    const location = this._buildLocationAndDeviceString(this.context.location, this.context.device);
-
-                    this.messenger.send(
-                        acc.email,
-                        new NewLoginMessage({
-                            location,
-                            clientUrl: this.config.clientUrl,
-                            geoipAttribution: this.server.geoip?.attribution,
-                        })
-                    );
-                } catch (e) {}
+                this._sendLoginNotification(auth, NewLoginMessage).catch(() => {});
             }
+        }
+        // Notify the owner in their previous language before adopting the new device's language.
+        if (!session.asAdmin && this.context.device?.locale) {
+            auth.emailLanguage = emailLanguage(this.context.device.locale);
         }
         await this.storage.save(auth);
 
@@ -774,6 +774,7 @@ export class Controller extends API {
         auth.verifier = verifier;
         auth.keyParams = keyParams;
         auth.accountStatus = AccountStatus.Active;
+        auth.emailLanguage = emailLanguage(this.context.device?.locale);
 
         // Add device to trusted devices
         if (this.context.device && !auth.trustedDevices.some(({ id }) => id === this.context.device!.id)) {
@@ -1338,13 +1339,16 @@ export class Controller extends API {
                         // Send invite link to invitees email address
                         await this.messenger.send(
                             invite.email,
-                            new messageClass({
-                                orgName: invite.org.name,
-                                invitedBy: invite.invitedBy!.name || invite.invitedBy!.email,
-                                acceptInviteUrl: `${removeTrailingSlash(
-                                    this.config.clientUrl
-                                )}${path}?${params.toString()}`,
-                            })
+                            new messageClass(
+                                {
+                                    orgName: invite.org.name,
+                                    invitedBy: invite.invitedBy!.name || invite.invitedBy!.email,
+                                    acceptInviteUrl: `${removeTrailingSlash(
+                                        this.config.clientUrl
+                                    )}${path}?${params.toString()}`,
+                                },
+                                auth.emailLanguage || this.context.device?.locale
+                            )
                         );
                     } catch (e) {}
                 })()
@@ -1408,10 +1412,13 @@ export class Controller extends API {
                 try {
                     await this.messenger.send(
                         member.email,
-                        new JoinOrgInviteCompletedMessage({
-                            orgName: org.name,
-                            openAppUrl: `${removeTrailingSlash(this.config.clientUrl)}/org/${org.id}`,
-                        })
+                        new JoinOrgInviteCompletedMessage(
+                            {
+                                orgName: org.name,
+                                openAppUrl: `${removeTrailingSlash(this.config.clientUrl)}/org/${org.id}`,
+                            },
+                            await this._recipientLanguage(member.email)
+                        )
                     );
                 } catch (e) {}
             }
@@ -1744,11 +1751,16 @@ export class Controller extends API {
             try {
                 await this.messenger.send(
                     invite.invitedBy.email,
-                    new JoinOrgInviteAcceptedMessage({
-                        orgName: org.name,
-                        invitee: invite.invitee.name || invite.invitee.email,
-                        confirmMemberUrl: `${removeTrailingSlash(this.config.clientUrl)}/invite/${org.id}/${invite.id}`,
-                    })
+                    new JoinOrgInviteAcceptedMessage(
+                        {
+                            orgName: org.name,
+                            invitee: invite.invitee.name || invite.invitee.email,
+                            confirmMemberUrl: `${removeTrailingSlash(this.config.clientUrl)}/invite/${org.id}/${
+                                invite.id
+                            }`,
+                        },
+                        await this._recipientLanguage(invite.invitedBy.email)
+                    )
                 );
             } catch (e) {}
         }
@@ -2146,6 +2158,16 @@ export class Controller extends API {
         });
         await authServer.initAuthenticator(authenticator, auth);
         return authenticator;
+    }
+
+    // Reading another recipient's language must not run auth maintenance or prevent delivery.
+    private async _recipientLanguage(email: string) {
+        try {
+            const auth = await this.storage.get(Auth, await getIdFromEmail(email));
+            return auth.emailLanguage;
+        } catch {
+            return undefined;
+        }
     }
 
     protected async _getAuth(email: string) {

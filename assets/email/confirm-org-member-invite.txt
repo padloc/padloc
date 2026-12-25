@@ -1,10 +1,10 @@
-Confirm your membership
+{{ heading }}
 
-{{ invitedBy }} asked you to confirm your membership in the Padloc Space {{ orgName }}.
+{{ intro }}
 
-You’ll need the confirmation code sent separately by the Space owner.
+{{ instructions }}
 
-Confirm Membership
+{{ action }}
 {{ acceptInviteUrl }}
 
 Padloc · https://padloc.app

@@ -1,12 +1,9 @@
 <h1 style="margin: 0 0 16px; font-size: 28px; line-height: 35px; letter-spacing: -0.6px; color: #292d34">
-    New login to your account
+    {{ heading }}
 </h1>
-<p style="margin: 16px 0 0">Someone signed in to your Padloc account from {{ location }}.</p>
-<p style="margin: 16px 0 0">If this was you, no action is needed.</p>
-<p style="margin: 16px 0 0">
-    <strong>Don’t recognize this login?</strong> Open Settings → Security in Padloc. End any sessions you don’t
-    recognize and remove unfamiliar trusted devices. Then change your master password.
-</p>
+<p style="margin: 16px 0 0">{{ intro }}</p>
+<p style="margin: 16px 0 0">{{ reassurance }}</p>
+<p style="margin: 16px 0 0"><strong>{{ warning }}</strong> {{ instructions }} {{ passwordAdvice }}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top: 24px">
     <tr>
         <td class="action" bgcolor="#126861" style="border-radius: 12px; mso-padding-alt: 13px 22px">
@@ -19,7 +16,7 @@
                     text-decoration: none;
                 "
                 href="{{ manageLoginsUrl }}"
-                >Manage Logins</a
+                >{{ action }}</a
             >
         </td>
     </tr>

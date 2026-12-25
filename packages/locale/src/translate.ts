@@ -59,6 +59,17 @@ export function resolveLanguage(locale: string, supportedLanguages: { [lang: str
     return Object.keys(supportedLanguages)[0];
 }
 
+/** Substitute each argument once, keeping user-provided dollar signs and placeholders literal. */
+export function formatTranslation(message: string, args: string[]) {
+    return message.replace(/\{(\d+)\}/g, (token, index) => args[Number(index)] ?? token);
+}
+
+/** A translator bound to one catalog, independent of the application's current language. */
+export function createTranslator(entries: string[][] = []) {
+    const catalog = new Map(entries.map(([source, translation]) => [source, translation] as const));
+    return (message: string, ...args: string[]) => formatTranslation(catalog.get(message) || message, args);
+}
+
 /**
  * Translate `msg` into the current language. The message can contain simple numbered
  * placeholders that are substituted after translation with the corresponding arguments

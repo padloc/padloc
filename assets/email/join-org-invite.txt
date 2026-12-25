@@ -1,10 +1,10 @@
-You’re invited to a Space
+{{ heading }}
 
-{{ invitedBy }} invited you to join {{ orgName }} on Padloc.
+{{ intro }}
 
-You’ll need the confirmation code sent separately by the Space owner.
+{{ instructions }}
 
-View Invite
+{{ action }}
 {{ acceptInviteUrl }}
 
 Padloc · https://padloc.app
