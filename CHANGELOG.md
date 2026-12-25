@@ -6,7 +6,48 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to
 [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## 4.4.0 (Unreleased)
+## 4.4.1 (Unreleased)
+
+### Security fixes
+
+-   Fix a security issue in the Padloc server. We recommend that self-hosted
+    deployments upgrade to 4.4.1.
+
+### Bug fixes
+
+-   Import one-time password fields from 1Password exports even when the secret
+    was entered manually. ([#834](https://github.com/padloc/padloc/pull/834))
+-   Prompt users to set up biometric unlock again after migrating from the
+    previous mobile app. ([#832](https://github.com/padloc/padloc/pull/832))
+-   Fix the Android launcher icon and spacing around the system bars.
+    ([#833](https://github.com/padloc/padloc/pull/833))
+
+### New stuff & Improvements
+
+-   Open the relevant Stripe portal page directly when updating billing details,
+    payment methods or subscriptions.
+    ([#849](https://github.com/padloc/padloc/pull/849))
+
+### Self-hosting
+
+-   Return HTTP 503 from the health endpoint when a configured database,
+    attachment storage or SMTP check fails or times out.
+    ([#853](https://github.com/padloc/padloc/pull/853))
+-   Add optional
+    [Better Stack error logging](enterprise/packages/server/README.md#logging)
+    to the enterprise server.
+    ([#853](https://github.com/padloc/padloc/pull/853))
+
+### Development & Build
+
+-   Include signed Android APKs and portable web app archives in release builds.
+    ([#830](https://github.com/padloc/padloc/pull/830),
+    [#840](https://github.com/padloc/padloc/pull/840))
+-   Verify existing prereleases before promotion and support web-only release
+    candidates. ([#831](https://github.com/padloc/padloc/pull/831),
+    [#852](https://github.com/padloc/padloc/pull/852))
+
+## 4.4.0
 
 ### New stuff & Improvements
 
