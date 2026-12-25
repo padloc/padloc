@@ -179,6 +179,13 @@ export class Unlock extends StartForm {
                         ${this._labelIcon("lock")}
                     </pl-password-input>
 
+                    ${this._errorMessage
+                        ? html`<div class="negative highlighted text-centering" role="alert">
+                              <pl-icon icon="warning" class="inline" aria-hidden="true"></pl-icon>
+                              ${this._errorMessage}
+                          </div>`
+                        : ""}
+
                     <pl-button
                         id="unlockButton"
                         class="primary"
@@ -188,12 +195,6 @@ export class Unlock extends StartForm {
                         <pl-icon icon="unlock" class="right-margined"></pl-icon>
                         <div>${$l("Unlock")}</div>
                     </pl-button>
-
-                    ${this._errorMessage
-                        ? html`<div class="negative highlighted text-centering" role="alert">
-                              ${this._errorMessage}
-                          </div>`
-                        : ""}
                 </form>
 
                 <div class="stretch"></div>
