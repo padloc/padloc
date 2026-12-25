@@ -1,6 +1,6 @@
 Hi there!
 
-You have been invited by {{ invitedBy }} to join their Padloc organization {{ orgName }}!
+You have been invited by {{ invitedBy }} to join their Padloc Space {{ orgName }}!
 
 Join {{ orgName }}: {{ acceptInviteUrl }}
 

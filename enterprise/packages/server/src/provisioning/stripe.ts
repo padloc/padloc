@@ -468,7 +468,7 @@ export class StripeProvisioner extends BasicProvisioner {
                         <strong>${featureName}</strong> is not available in your current plan. Please choose a
                         compatible plan to enable this feature.
                     </p>
-                    ${allowUpdate ? "" : html`<p class="small">Only the organization owner can change plans.</p>`}
+                    ${allowUpdate ? "" : html`<p class="small">Only the Space owner can change plans.</p>`}
                     ${await this._renderPlans(tiers, account, allowUpdate, highlightFeature)}
                 </div>
             `,
@@ -531,11 +531,7 @@ export class StripeProvisioner extends BasicProvisioner {
 
         if (!organizationTiers.includes(tier)) {
             features.createOrg.disabled = true;
-            features.createOrg.message = await this._getUpgradeMessage(
-                account,
-                organizationTiers,
-                "Creating an organization"
-            );
+            features.createOrg.message = await this._getUpgradeMessage(account, organizationTiers, "Creating a Space");
         }
 
         return features;
@@ -612,13 +608,13 @@ export class StripeProvisioner extends BasicProvisioner {
                 features.addMember.message = await this._getUpgradeMessage(
                     account,
                     [Tier.Team, Tier.Business],
-                    "Adding more organization members",
+                    "Adding more Space members",
                     false
                 );
                 features.addMember.messageOwner = await this._getUpgradeMessage(
                     account,
                     [Tier.Team, Tier.Business],
-                    "Adding more organization members",
+                    "Adding more Space members",
                     true
                 );
             } else if (quota.members !== -1 && org?.members.length >= quota.members) {
@@ -626,7 +622,7 @@ export class StripeProvisioner extends BasicProvisioner {
                 features.addMember.message = {
                     type: "plain",
                     content:
-                        "You have reached your member limit. Please ask the organization owner to increase the number of seats in your subscription!",
+                        "You have reached your member limit. Please ask the Space owner to increase the number of seats in your subscription!",
                 };
                 features.addMember.messageOwner = {
                     type: "html",
@@ -703,7 +699,7 @@ export class StripeProvisioner extends BasicProvisioner {
                     ? "My Team"
                     : tier === Tier.Business
                     ? "My Business"
-                    : "My Org"),
+                    : "My Space"),
             owner: {
                 email: account.email,
                 accountId: account.accountId,
@@ -716,25 +712,25 @@ export class StripeProvisioner extends BasicProvisioner {
         let reason: string;
         let resolution: string;
         if (!organizationTiers.includes(tier)) {
-            reason = `The ${this._tiers[tier].name} plan doesn't support sharing data through organizations.`;
+            reason = `The ${this._tiers[tier].name} plan doesn't support sharing data through Spaces.`;
             resolution =
                 subscription?.status === "unpaid"
-                    ? "Pay the outstanding invoice, then switch to Family, Team, or Business to unfreeze the organization."
-                    : "Switch to Family, Team, or Business to unfreeze the organization.";
+                    ? "Pay the outstanding invoice, then switch to Family, Team, or Business to unfreeze the Space."
+                    : "Switch to Family, Team, or Business to unfreeze the Space.";
         } else if (!subscription || subscription.status === "canceled") {
-            reason = "The organization's subscription has ended.";
-            resolution = "Renew the subscription to unfreeze the organization.";
+            reason = "The Space's subscription has ended.";
+            resolution = "Renew the subscription to unfreeze the Space.";
         } else if (subscription.status === "unpaid") {
             reason = "The last subscription payment failed.";
-            resolution = "Review the billing details and pay the outstanding invoice to unfreeze the organization.";
+            resolution = "Review the billing details and pay the outstanding invoice to unfreeze the Space.";
         } else if (org && org.members.length > quota.members) {
-            reason = "This organization has more members than seats.";
-            resolution = "Add seats or remove members to bring the organization within its seat limit.";
+            reason = "This Space has more members than seats.";
+            resolution = "Add seats or remove members to bring the Space within its seat limit.";
         } else if (org && org.groups.length > quota.groups) {
-            reason = "This organization exceeds the plan's group limit.";
+            reason = "This Space exceeds the plan's group limit.";
             resolution = "Switch to a plan that supports more groups or remove groups to stay within the limit.";
         } else if (org && org.vaults.length > quota.vaults) {
-            reason = "This organization exceeds the plan's vault limit.";
+            reason = "This Space exceeds the plan's vault limit.";
             resolution = "Switch to a plan that supports more vaults or remove vaults to stay within the limit.";
         } else {
             provisioning.status = ProvisioningStatus.Active;
@@ -744,7 +740,7 @@ export class StripeProvisioner extends BasicProvisioner {
         provisioning.status = ProvisioningStatus.Frozen;
         provisioning.statusMessage = [
             reason,
-            "While the organization is frozen, shared vaults are read-only. Members can still view items they have access to, but they can't add, edit, or delete items.",
+            "While the Space is frozen, shared vaults are read-only. Members can still view items they have access to, but they can't add, edit, or delete items.",
             resolution,
         ].join("\n\n");
 

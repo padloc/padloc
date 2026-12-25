@@ -1607,7 +1607,7 @@ export class App {
                     throw new Err(
                         ErrorCode.OUTDATED_REVISION,
                         $l(
-                            `Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!`
+                            `Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's Space. If this problem persists please contact customer support!`
                         )
                     );
                 }
@@ -1629,7 +1629,7 @@ export class App {
                 if (provisioning?.status === ProvisioningStatus.Frozen) {
                     throw new Err(
                         ErrorCode.PROVISIONING_NOT_ALLOWED,
-                        $l("Syncing local changes failed because the organization this vault belongs to is frozen.")
+                        $l("Syncing local changes failed because the Space this vault belongs to is frozen.")
                     );
                 }
 
@@ -2185,7 +2185,7 @@ export class App {
         }
     ): Promise<OrgMember> {
         if (!this.account || this.account.locked) {
-            throw "App needs to be logged in and unlocked to update an organization member!";
+            throw "App needs to be logged in and unlocked to update a Space member!";
         }
         await this.updateOrg(org.id, async (org) => {
             const member = org.getMember({ email, accountId })!;
@@ -2224,7 +2224,7 @@ export class App {
      */
     async removeMember(org: Org, member: OrgMember) {
         if (!this.account || this.account.locked) {
-            throw "App needs to be logged in and unlocked to remove a organization member!";
+            throw "App needs to be logged in and unlocked to remove a Space member!";
         }
         await this.updateOrg(org.id, async (org) => {
             await org.unlock(this.account as UnlockedAccount);
@@ -2237,7 +2237,7 @@ export class App {
      */
     async transferOwnership(org: Org, member: OrgMember) {
         if (!this.account || this.account.locked) {
-            throw "App needs to be logged in and unlocked to transfer an organizations ownership!";
+            throw "App needs to be logged in and unlocked to transfer ownership of a Space!";
         }
         await this.updateOrg(org.id, async (org) => {
             await org.unlock(this.account as UnlockedAccount);

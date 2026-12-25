@@ -209,8 +209,8 @@ export const icons: Record<string, TemplateResult> = {
     <circle cx="12" cy="12" r="1" />
     <circle cx="19" cy="12" r="1" />`,
     note: svg`<path d="M5 3h14a2 2 0 0 1 2 2v10l-6 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 21v-6h6M7 8h10M7 12h6" />`,
-    org: svg`<rect x="5" y="3" width="14" height="18" rx="1.5" />
-    <path d="M9 21v-5h6v5M9 7h1M14 7h1M9 11h1M14 11h1" />`,
+    org: svg`<circle cx="12" cy="12" r="8.625" style="stroke-width: calc(var(--icon-stroke-width, 1.75px) * 2.00000000)" />
+    <circle cx="12" cy="12" r="3.52" fill="#fa702a" stroke="none" />`,
     owner: svg`<path d="m3 6 4 4 5-7 5 7 4-4-2 14H5L3 6ZM5 16h14" />`,
     passport: svg`<rect x="4" y="2" width="16" height="20" rx="1.5" />
     <circle cx="12" cy="10" r="5" />

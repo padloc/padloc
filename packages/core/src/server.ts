@@ -1037,17 +1037,14 @@ export class Controller extends API {
         const { account, provisioning } = this._requireAuth();
 
         if (!name) {
-            throw new Err(ErrorCode.BAD_REQUEST, "Please provide an organization name!");
+            throw new Err(ErrorCode.BAD_REQUEST, "Please provide a Space name!");
         }
 
         if (
             provisioning.account.status !== ProvisioningStatus.Active ||
             provisioning.account.features.createOrg.disabled
         ) {
-            throw new Err(
-                ErrorCode.PROVISIONING_NOT_ALLOWED,
-                "You're not allowed to create an organization right now."
-            );
+            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, "You're not allowed to create a Space right now.");
         }
 
         const org = new Org();
@@ -1127,7 +1124,7 @@ export class Controller extends API {
         const orgProvisioning = provisioning.orgs.find((o) => o.orgId === id);
 
         if (!orgProvisioning) {
-            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, "Could not find provisioning for this organization!");
+            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, "Could not find provisioning for this Space!");
         }
 
         // Check the revision id to make sure the changes are based on the most
@@ -1143,7 +1140,7 @@ export class Controller extends API {
 
         // Only admins can make any changes to organizations at all.
         if (!isAdmin) {
-            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Only admins can make changes to organizations!");
+            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Only admins can make changes to Spaces!");
         }
 
         // Verify that `minMemberUpdated` is equal to or larger than the previous value
@@ -1175,7 +1172,7 @@ export class Controller extends API {
         ) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                "Only organization owners can add or remove members, change roles or create invites!"
+                "Only Space owners can add or remove members, change roles or create invites!"
             );
         }
 
@@ -1187,7 +1184,7 @@ export class Controller extends API {
         ) {
             throw new Err(
                 ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                "You have reached the maximum number of members for this organization!"
+                "You have reached the maximum number of members for this Space!"
             );
         }
 
@@ -1195,7 +1192,7 @@ export class Controller extends API {
         if (addedGroups.length && orgProvisioning.quota.groups !== -1 && groups.length > orgProvisioning.quota.groups) {
             throw new Err(
                 ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                "You have reached the maximum number of groups for this organization!"
+                "You have reached the maximum number of groups for this Space!"
             );
         }
 
@@ -1203,7 +1200,7 @@ export class Controller extends API {
         // An organization update must never claim an arbitrary existing vault.
         const existingVaultIds = new Set(org.vaults.map((vault) => vault.id));
         if (vaults.some((vault) => !existingVaultIds.has(vault.id))) {
-            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Cannot add vaults through an organization update.");
+            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Cannot add vaults through a Space update.");
         }
 
         // SCIM credentials are managed by the server.
@@ -1454,7 +1451,7 @@ export class Controller extends API {
         if (org && org.isSuspended(account)) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                "This vault cannot be synchronized because you're suspended from it's organization."
+                "This vault cannot be synchronized because you're suspended from its Space."
             );
         }
 
@@ -1497,7 +1494,7 @@ export class Controller extends API {
         if (org && org.isSuspended(account)) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                "This vault cannot be synchronized because you're suspended from it's organization."
+                "This vault cannot be synchronized because you're suspended from its Space."
             );
         }
 
@@ -1523,7 +1520,7 @@ export class Controller extends API {
             throw new Err(
                 ErrorCode.PROVISIONING_NOT_ALLOWED,
                 org
-                    ? 'You can not make any updates to a vault while it\'s organization is in "frozen" state!'
+                    ? 'You can not make any updates to a vault while its Space is in "frozen" state!'
                     : 'You can\'t make any updates to your vault while your account is in "frozen" state!'
             );
         }
@@ -1576,7 +1573,7 @@ export class Controller extends API {
         // Explicitly creating vaults only works in the context of an
         // organization (private vaults are created automatically)
         if (!vault.org) {
-            throw new Err(ErrorCode.BAD_REQUEST, "Shared vaults have to be attached to an organization.");
+            throw new Err(ErrorCode.BAD_REQUEST, "Shared vaults have to be attached to a Space.");
         }
 
         const org = await this.storage.get(Org, vault.org.id);
@@ -1605,7 +1602,7 @@ export class Controller extends API {
         if (orgProvisioning.quota.vaults !== -1 && org.vaults.length > orgProvisioning.quota.vaults) {
             throw new Err(
                 ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                "You have reached the maximum number of vaults for this organization!"
+                "You have reached the maximum number of vaults for this Space!"
             );
         }
 
@@ -1758,7 +1755,7 @@ export class Controller extends API {
             if (quota !== -1 && usage + att.size > quota * 1e6) {
                 throw new Err(
                     ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                    "You have reached the file storage limit for this org!"
+                    "You have reached the file storage limit for this Space!"
                 );
             }
         } else {
@@ -1888,7 +1885,7 @@ export class Controller extends API {
                         if (vault.org?.id !== org.id) {
                             throw new Err(
                                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                                "Cannot update a vault belonging to another organization or account."
+                                "Cannot update a vault belonging to another Space or account."
                             );
                         }
 

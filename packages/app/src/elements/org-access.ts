@@ -300,7 +300,7 @@ export function vaultAccess(
 ) {
     if (!org.vaults.length)
         return html`<div class="double-padded subtle text-centering">
-            ${$l("This organization does not have any vaults yet.")}
+            ${$l("This Space does not have any vaults yet.")}
         </div>`;
     return accessList(
         org.vaults.map((vault) => ({

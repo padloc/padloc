@@ -4,7 +4,7 @@ import { Invite } from "@padloc/core/src/invite";
 import { formatDateFromNow } from "../lib/util";
 import { shared } from "../styles";
 import { app } from "../globals";
-import { alert, confirm } from "../lib/dialog";
+import { alert } from "../lib/dialog";
 import { Routing } from "../mixins/routing";
 import { StateMixin } from "../mixins/state";
 import { Button } from "./button";
@@ -89,19 +89,21 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
         }
     }
 
-    private async _dismiss() {
-        if (
-            await confirm($l("Are you sure you want to dismiss this invite?"), $l("Dismiss"), $l("Cancel"), {
-                title: $l("Dismiss Invite"),
-            })
-        ) {
-            this.go("");
-        }
-    }
-
     static styles = [
         shared,
         css`
+            .invite-content {
+                max-width: 27em;
+            }
+
+            #codeInput {
+                --input-font-family: var(--font-family-mono);
+            }
+
+            .vertically-double-margined {
+                margin-block: calc(2 * var(--spacing));
+            }
+
             :host {
                 position: relative;
                 background: var(--color-background);
@@ -116,15 +118,19 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
             </div>`;
         }
 
+        const title = html`<pl-button
+            class="transparent skinny menu-button header-title"
+            @click=${() => this.dispatchEvent(new CustomEvent("toggle-menu", { composed: true, bubbles: true }))}
+        >
+            <div class="half-margined horizontal spacing center-aligning layout text-left-aligning">
+                <pl-icon icon="mail"></pl-icon>
+                <div class="stretch ellipsis">${$l("Invite")}</div>
+            </div>
+        </pl-button>`;
+
         if (!this._invite) {
             return html` <div class="fullbleed vertical layout">
-                <header class="padded horizontal center-aligning layout">
-                    <pl-button class="transparent back-button" @click=${() => this.go("")}>
-                        <pl-icon icon="backward"></pl-icon>
-                    </pl-button>
-
-                    <div class="stretch large padded">${$l("Invite")}</div>
-                </header>
+                <header class="padded spacing center-aligning horizontal layout">${title}</header>
                 <div class="centering layout stretch">${$l("Invite not found.")}</div>
             </div>`;
         }
@@ -145,21 +151,20 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
                   ),
               };
 
-        const invitor = this._invite.invitedBy
-            ? this._invite.invitedBy.name
-                ? `${this._invite.invitedBy.name} <${this._invite.invitedBy.email}>`
-                : this._invite.invitedBy.email
-            : "Someone";
+        const { invitedBy } = this._invite;
+        const name = invitedBy?.name?.trim();
+        const [before, after] = (
+            purpose === "confirm_membership"
+                ? $l("{0} requested to confirm your membership with")
+                : $l("{0} invited you to join")
+        ).split("{0}");
 
         return html`
             <div class="fullbleed vertical layout">
-                <header class="padded horizontal center-aligning layout">
-                    <pl-button class="transparent back-button" @click=${() => this.go("")}>
-                        <pl-icon icon="backward"></pl-icon>
-                    </pl-button>
+                <header class="padded spacing center-aligning horizontal layout">
+                    ${title}
 
-                    <div class="stretch large padded">${$l("Invite")}</div>
-
+                    <div class="stretch"></div>
                     <div class="small tag ${status.class}">
                         <pl-icon icon="${status.icon}" class="inline"></pl-icon>
                         ${status.text}
@@ -168,53 +173,61 @@ export class InviteRecipient extends Routing(StateMixin(LitElement)) {
 
                 <pl-scroller class="stretch">
                     <div class="center-aligning vertical layout fill-vertically">
-                        <div class="max-width-30em padded double-margined box">
+                        <div class="invite-content padded vertically-double-margined">
                             <div class="large spacer"></div>
 
-                            <div class="margined text-centering">
-                                ${purpose === "confirm_membership"
-                                    ? $l("{0} requested to confirm your membership with", invitor)
-                                    : $l("{0} invited to join", invitor)}
+                            <div class="vertically-margined horizontally-padded text-centering">
+                                ${before}
+                                <strong class="block large bottom-margined">
+                                    <pl-icon icon="user" class="inline"></pl-icon>
+                                    ${invitedBy?.email ? name : name || "Someone"}
+                                    ${invitedBy?.email
+                                        ? html`<span class="semibold ${name ? "subtle" : ""}">${invitedBy.email}</span>`
+                                        : null}
+                                </strong>
+                                ${after}
                             </div>
 
-                            <div class="huge padded margined highlighted text-centering">
-                                <pl-icon icon="members" class="inline"></pl-icon>
+                            <div class="huge vertically-padded vertically-margined text-centering">
+                                <pl-icon icon="org" class="inline"></pl-icon>
                                 <span>${this._invite.org.name}</span>
                             </div>
 
                             ${accepted || expired
                                 ? html`
-                                      <div class="double-margined padded negative highlighted text-centering box">
+                                      <div
+                                          class="vertically-double-margined padded negative highlighted text-centering box"
+                                      >
                                           ${accepted
                                               ? $l("You have already accepted this invite!")
                                               : $l("This invite has expired!")}
                                       </div>
 
-                                      <pl-button class="margined transparent" @click=${() => this.go("")}>
+                                      <pl-button class="vertically-margined transparent" @click=${() => this.go("")}>
                                           ${$l("Dismiss")}
                                       </pl-button>
                                   `
                                 : html`
-                                      <div class="double-margined text-centering">
+                                      <div class="vertically-double-margined horizontally-padded text-centering">
                                           ${$l(
-                                              "Please enter the confirmation code provided to you by the organization owner!"
+                                              "Please enter the confirmation code provided to you by the Space owner!"
                                           )}
                                       </div>
 
                                       <pl-input
                                           id="codeInput"
-                                          class="large double-margined mono"
+                                          class="large vertically-double-margined"
                                           .label=${$l("Confirmation Code")}
                                           .placeholder=${$l("Enter confirmation code")}
                                       >
                                       </pl-input>
 
-                                      <div class="horziontal margined evenly stretching spacing horizontal layout">
+                                      <div class="vertically-margined evenly stretching spacing horizontal layout">
                                           <pl-button id="submitButton" class="primary" @click=${this._submit}>
-                                              ${$l("Submit")}
+                                              ${$l("Accept Invite")}
                                           </pl-button>
-                                          <pl-button @click=${this._dismiss} class="transparent">
-                                              ${$l("Dismiss")}
+                                          <pl-button @click=${() => this.go("")} class="transparent">
+                                              ${$l("Not Now")}
                                           </pl-button>
                                       </div>
                                   `}

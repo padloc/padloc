@@ -43,13 +43,13 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
     private async _deleteOrg() {
         const deleted = await prompt(
             $l(
-                "Are you sure you want to delete this organization? " +
+                "Are you sure you want to delete this Space? " +
                     "All associated vaults and the data within them will be lost! " +
                     "This action can not be undone."
             ),
             {
                 type: "destructive",
-                title: $l("Delete Organization"),
+                title: $l("Delete Space"),
                 confirmLabel: $l("Delete"),
                 placeholder: $l("Type 'DELETE' to confirm"),
                 validate: async (val) => {
@@ -66,13 +66,13 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
         if (deleted) {
             this.go("");
-            alert($l("Organization deleted successfully."), { type: "success", title: $l("Delete Organization") });
+            alert($l("Space deleted successfully."), { type: "success", title: $l("Delete Space") });
         }
     }
 
     private async _changeName() {
         await prompt("", {
-            title: $l("Rename Organization"),
+            title: $l("Rename Space"),
             confirmLabel: $l("Save"),
             label: $l("Company Name"),
             placeholder: $l("Enter company name"),
@@ -96,12 +96,12 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
         const confirmed = await confirm(
             $l(
-                "Do you want to rotate this organization's cryptographic keys? All organization " +
+                "Do you want to rotate this Space's cryptographic keys? All Space " +
                     "memberships will have to be reconfirmed but no data will be lost."
             ),
             $l("Confirm"),
             $l("Cancel"),
-            { title: $l("Rotate Organization Keys"), icon: "key" }
+            { title: $l("Rotate Space Keys"), icon: "key" }
         );
 
         if (!confirmed) {
@@ -115,10 +115,10 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             this._rotateKeysButton.success();
             alert(
                 $l(
-                    "The organization's cryptographic keys have been rotated successfully and " +
+                    "The Space's cryptographic keys have been rotated successfully and " +
                         "membership confirmation requests for all members have been sent out."
                 ),
-                { title: $l("Organization Keys Rotated"), type: "success" }
+                { title: $l("Space Keys Rotated"), type: "success" }
             );
         } catch (e) {
             this._rotateKeysButton.fail();
@@ -137,7 +137,7 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
         const confirmed = await confirm(
             $l(
-                "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members."
+                "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members."
             ),
             $l("Confirm"),
             $l("Cancel"),
@@ -235,9 +235,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                             <h2 class="padded uppercase semibold section-title">${$l("More")}</h2>
 
                             <div class="vertical spacing layout">
-                                <pl-button @click=${this._changeName}> ${$l("Change Organization Name")} </pl-button>
+                                <pl-button @click=${this._changeName}> ${$l("Change Space Name")} </pl-button>
                                 <pl-button class="negative" @click=${this._deleteOrg}>
-                                    ${$l("Delete Organization")}
+                                    ${$l("Delete Space")}
                                 </pl-button>
                             </div>
                         </section>

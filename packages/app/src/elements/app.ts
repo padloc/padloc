@@ -386,6 +386,16 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     font-size: calc((1em + var(--font-size-large)) / 2);
                 }
 
+                .invite-count {
+                    min-width: 1.5em;
+                    padding: 0 0.35em;
+                    box-sizing: border-box;
+                    border-radius: 1em;
+                    background: var(--color-highlight);
+                    color: var(--color-background);
+                    line-height: 1.5;
+                }
+
                 .phone-nav button:disabled {
                     opacity: 0.5;
                     cursor: default;
@@ -455,7 +465,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         const orgs = app.orgs.filter((org) => org.isAdmin(account));
         const invites = app.authInfo?.invites || [];
         const showCreate = !app.orgs.length && !app.getAccountFeatures().createOrg.hidden;
-        const showPicker = orgs.length !== 1 && (orgs.length > 1 || invites.length > 0 || showCreate);
+        const showPicker = orgs.length > 1 || invites.length > 0 || showCreate;
         const reportCount = app.count.report;
         const current = (...pages: string[]) => (pages.includes(this._page) ? "page" : "false");
         const navigate = (path: string) => {
@@ -475,16 +485,21 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     <pl-icon icon="vaults"></pl-icon>
                 </button>
                 <button
-                    aria-label=${$l("Orgs")}
+                    aria-label=${invites.length
+                        ? `${$l("Spaces")}, ${$l("Invites")} (${invites.length})`
+                        : $l("Spaces")}
                     ?disabled=${!orgs.length && !showPicker}
                     aria-current=${current("orgs", "invite")}
                     aria-haspopup=${showPicker ? "menu" : "false"}
                     @click=${() => {
                         this._menuOpen = false;
-                        if (orgs.length === 1) navigate(`orgs/${orgs[0].id}/members`);
+                        if (!showPicker && orgs.length === 1) navigate(`orgs/${orgs[0].id}/members`);
                     }}
                 >
                     <pl-icon icon="org"></pl-icon>
+                    ${invites.length
+                        ? html`<span class="invite-count tiny bold left-half-margined">${invites.length}</span>`
+                        : null}
                 </button>
                 ${showPicker
                     ? html`<pl-popover hide-on-click .preferAlignment=${["top", "top-left"]}>
@@ -511,7 +526,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                                             class="popover-padded list-item center-aligning spacing horizontal layout hover click"
                                             @click=${this._createOrg}
                                         >
-                                            <pl-icon icon="add"></pl-icon><span>${$l("New Organization")}</span>
+                                            <pl-icon icon="org"></pl-icon><span>${$l("Create Shared Space")}</span>
                                         </div>
                                     `
                                   : null}

@@ -549,7 +549,7 @@ export class Org extends SharedContainer implements Storable {
      */
     async sign(member: OrgMember): Promise<OrgMember> {
         if (!this.privateKey) {
-            throw "Organisation needs to be unlocked first.";
+            throw "Unlock the Space first.";
         }
 
         if (!member.publicKey) {
@@ -634,7 +634,7 @@ export class Org extends SharedContainer implements Storable {
         status?: OrgMemberStatus;
     }) {
         if (!this.privateKey) {
-            throw "Organisation needs to be unlocked first.";
+            throw "Unlock the Space first.";
         }
 
         const existing = this.getMember({ email, accountId });
@@ -657,7 +657,7 @@ export class Org extends SharedContainer implements Storable {
      */
     async removeMember(member: { email: string }, reSignMembers = true) {
         if (reSignMembers && !this.privateKey) {
-            throw "Organisation needs to be unlocked first.";
+            throw "Unlock the Space first.";
         }
 
         // Remove member from all groups
@@ -687,7 +687,7 @@ export class Org extends SharedContainer implements Storable {
      */
     async makeOwner(member: { email: string }) {
         if (!this.privateKey) {
-            throw "Organisation needs to be unlocked first.";
+            throw "Unlock the Space first.";
         }
 
         // Verify members and groups with current public key

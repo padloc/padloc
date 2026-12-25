@@ -247,7 +247,7 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
                                 aria-selected=${this._page === "orgs"}
                             >
                                 <pl-icon icon="org"></pl-icon>
-                                <div>${$l("Orgs")}</div>
+                                <div>${$l("Spaces")}</div>
                             </div>
 
                             <div

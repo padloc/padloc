@@ -323,7 +323,7 @@ export class ScimServer implements DirectoryProvider {
         const { secretToken, orgId } = this._getDataFromScimRequest(httpReq);
 
         if (!secretToken || !orgId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Org Id");
+            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
         }
 
         try {
@@ -356,7 +356,7 @@ export class ScimServer implements DirectoryProvider {
 
             const scimOrg = await this._getScimOrg(org.id);
             if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "An organization with this id does not exist.");
+                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
             }
 
             const email = this._getScimUserEmail(newUser);
@@ -401,7 +401,7 @@ export class ScimServer implements DirectoryProvider {
         const { secretToken, orgId, objectId } = this._getDataFromScimRequest(httpReq);
 
         if (!secretToken || !orgId || !objectId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Org Id / User Id");
+            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID / User Id");
         }
 
         try {
@@ -434,7 +434,7 @@ export class ScimServer implements DirectoryProvider {
 
             const scimOrg = await this._getScimOrg(orgId);
             if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "An organization with this id does not exist.");
+                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
             }
 
             const userToUpdate = scimOrg.users.find((user) => user.id === objectId);
@@ -472,7 +472,7 @@ export class ScimServer implements DirectoryProvider {
         const { secretToken, orgId, objectId } = this._getDataFromScimRequest(httpReq);
 
         if (!secretToken || !orgId || !objectId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Org Id / User Id");
+            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID / User Id");
         }
 
         try {
@@ -493,7 +493,7 @@ export class ScimServer implements DirectoryProvider {
 
             const scimOrg = await this._getScimOrg(orgId);
             if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "An organization with this id does not exist.");
+                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
             }
 
             const existingUser = scimOrg.users.find((user) => user.id === objectId);
@@ -523,7 +523,7 @@ export class ScimServer implements DirectoryProvider {
         const { secretToken, orgId } = this._getDataFromScimRequest(httpReq);
 
         if (!secretToken || !orgId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Org Id");
+            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
         }
 
         try {
@@ -556,7 +556,7 @@ export class ScimServer implements DirectoryProvider {
 
             const scimOrg = await this._getScimOrg(orgId);
             if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "An organization with this id does not exist.");
+                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
             }
             if (scimOrg.groups.some((group) => group.displayName === newGroup.displayName)) {
                 return this._sendErrorResponse(httpRes, 409, "Groups must have unique display names.");
@@ -593,7 +593,7 @@ export class ScimServer implements DirectoryProvider {
         const { secretToken, orgId, objectId } = this._getDataFromScimRequest(httpReq);
 
         if (!secretToken || !orgId || !objectId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Org Id / Group Id");
+            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID / Group Id");
         }
 
         try {
@@ -626,7 +626,7 @@ export class ScimServer implements DirectoryProvider {
 
             const scimOrg = await this._getScimOrg(orgId);
             if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "An organization with this id does not exist.");
+                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
             }
 
             const existingGroup = scimOrg.groups.find((group) => group.id === objectId);
@@ -677,7 +677,7 @@ export class ScimServer implements DirectoryProvider {
         const { secretToken, orgId, objectId } = this._getDataFromScimRequest(httpReq);
 
         if (!secretToken || !orgId || !objectId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Org Id / Group Id");
+            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID / Group Id");
         }
 
         try {
@@ -698,7 +698,7 @@ export class ScimServer implements DirectoryProvider {
 
             const scimOrg = await this._getScimOrg(orgId);
             if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "An organization with this id does not exist.");
+                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
             }
 
             const existingGroup = scimOrg.groups.find((group) => group.id === objectId);
@@ -730,14 +730,14 @@ export class ScimServer implements DirectoryProvider {
         const queryValue = queryParts.join(" ");
 
         if (!secretToken || !orgId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Org Id");
+            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
         }
 
         let org: Org;
         try {
             org = await this.storage.get(Org, orgId);
         } catch (e) {
-            return this._sendErrorResponse(httpRes, 404, "An organization with this id does not exist.");
+            return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
         }
 
         if (!org.directory.scim) {
@@ -760,7 +760,7 @@ export class ScimServer implements DirectoryProvider {
 
         const scimOrg = await this._getScimOrg(orgId);
         if (!scimOrg) {
-            return this._sendErrorResponse(httpRes, 404, "An organization with this id does not exist.");
+            return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
         }
         const listResponse: ScimListResponse = {
             id: await uuid(),

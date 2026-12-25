@@ -130,7 +130,7 @@ export class AccountDialog extends Dialog<Account, void> {
                     ? html`
                           <div class="padded top-margined negative highlighted box">
                               <strong>WARNING:</strong> ${$l(
-                                  "The following organizations are owned by you and will be deleted along with your account:"
+                                  "The following Spaces are owned by you and will be deleted along with your account:"
                               )}
                               <strong>${ownedOrgs.map((org) => org.name).join(", ")}</strong>
                           </div>
@@ -199,7 +199,7 @@ export class AccountDialog extends Dialog<Account, void> {
                         </tr>
 
                         <tr>
-                            <th>${$l("Orgs")}</th>
+                            <th>${$l("Spaces")}</th>
                             <td>
                                 <div class="horizontal spacing wrapping layout">
                                     ${this._account.orgs.map((org) => {

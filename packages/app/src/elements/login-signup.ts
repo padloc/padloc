@@ -669,6 +669,53 @@ export class LoginOrSignup extends StartForm {
                 text-shadow: none;
             }
 
+            .consent {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.65em;
+                cursor: pointer;
+            }
+
+            #tosCheckbox {
+                flex: none;
+                width: 1.3em;
+                height: 1.3em;
+                margin: 0;
+                font: inherit;
+                cursor: inherit;
+                accent-color: var(--color-highlight);
+            }
+
+            #tosCheckbox:focus-visible {
+                outline: 2px solid var(--color-highlight);
+                outline-offset: 3px;
+            }
+
+            @media (forced-colors: none) {
+                #tosCheckbox {
+                    appearance: none;
+                    display: grid;
+                    place-items: center;
+                    box-sizing: border-box;
+                    border: 1.5px solid var(--color-highlight);
+                    border-radius: 0.35em;
+                    background: var(--color-highlight-bg);
+                }
+
+                #tosCheckbox:checked {
+                    background: var(--color-highlight);
+                }
+
+                #tosCheckbox:checked::after {
+                    content: "";
+                    width: 0.3em;
+                    height: 0.6em;
+                    border: solid var(--color-background);
+                    border-width: 0 2px 2px 0;
+                    transform: translateY(-0.08em) rotate(45deg);
+                }
+            }
+
             .master-password {
                 position: relative;
                 background: var(--shade-2-color);
@@ -729,7 +776,7 @@ export class LoginOrSignup extends StartForm {
                                   style="max-width: 25em; margin-bottom: 1.5em"
                               >
                                   Hi there! <strong>${invite.invitor}</strong>
-                                  <span>${$l("has invited you to join their organization")}</span>
+                                  <span>${$l("has invited you to join their Space")}</span>
                                   <strong class="highlighted">${invite.orgName}</strong>.
                                   ${this._page === "signup"
                                       ? html`
@@ -837,13 +884,13 @@ export class LoginOrSignup extends StartForm {
 
                             <div class="spacer"></div>
 
-                            <div class="small padded">
-                                <label>
-                                    <input type="checkbox" id="tosCheckbox" @input=${() => this.requestUpdate()} />
+                            <label class="consent small padded">
+                                <input type="checkbox" id="tosCheckbox" @input=${() => this.requestUpdate()} />
+                                <span>
                                     I have read and agree to the
                                     <a href="${process.env.PL_TERMS_OF_SERVICE || "#"}">Terms of Service</a>
-                                </label>
-                            </div>
+                                </span>
+                            </label>
 
                             <div class="spacer"></div>
 

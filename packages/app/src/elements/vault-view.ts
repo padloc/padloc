@@ -172,7 +172,7 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
         const org = this._org!;
         if (!org.groups.length)
             return html`<div class="double-padded subtle text-centering">
-                ${$l("This organization does not have any groups yet.")}
+                ${$l("This Space does not have any groups yet.")}
             </div>`;
         return accessList(
             org.groups.map(({ name }) => ({

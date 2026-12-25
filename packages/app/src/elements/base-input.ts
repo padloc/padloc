@@ -217,7 +217,7 @@ export abstract class BaseInput extends LitElement {
                 line-height: inherit;
                 text-align: inherit;
                 font-size: inherit;
-                font-family: inherit;
+                font-family: var(--input-font-family, inherit);
                 text-transform: inherit;
             }
 

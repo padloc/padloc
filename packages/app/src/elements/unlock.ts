@@ -114,7 +114,7 @@ export class Unlock extends StartForm {
                               style="max-width: 25em; margin-bottom: 1.5em"
                           >
                               Hi there! <strong>${invite.invitor}</strong>
-                              <span>${$l("has invited you to join their organization")}</span>
+                              <span>${$l("has invited you to join their Space")}</span>
                               <strong class="highlighted">${invite.orgName}</strong>.
                               ${invite.email === email
                                   ? html` Before you can accept, you'll need to <strong>unlock the app</strong>. `

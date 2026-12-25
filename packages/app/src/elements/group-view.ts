@@ -249,7 +249,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
 
     private async _removeGroup() {
         const confirmed = await confirm(
-            $l("Are you sure you want to remove this group from this organization?"),
+            $l("Are you sure you want to remove this group from this Space?"),
             $l("Remove"),
             $l("Cancel"),
             {

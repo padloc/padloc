@@ -230,11 +230,11 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                         ${frozen
                             ? html`<pl-button
                                   class="negative slim"
-                                  title=${$l("This org is frozen")}
+                                  title=${$l("This Space is frozen")}
                                   @click=${async () => {
                                       const showBilling = owner && !!this.app.getAccountProvisioning().billingPage;
                                       const choice = await alert(renderProvisioningContent(statusMessage), {
-                                          title: $l("This org is frozen"),
+                                          title: $l("This Space is frozen"),
                                           icon: "frozen",
                                           options: showBilling
                                               ? [$l("Review Billing"), $l("Dismiss")]
@@ -278,7 +278,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                     ${invites && !frozen
                         ? nothing
                         : pillGroup({
-                              label: $l("Organization"),
+                              label: $l("Space"),
                               options: tabs,
                               selected: section,
                               onSelect: (id) => this.go(`${this._base}/${id}`),
@@ -364,10 +364,10 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                                             ${filter
                                                 ? $l("Nothing Found")
                                                 : invites
-                                                ? $l("This organization does not have any invites yet.")
+                                                ? $l("This Space does not have any invites yet.")
                                                 : section === "groups"
-                                                ? $l("This organization does not have any groups yet.")
-                                                : $l("This organization does not have any vaults yet.")}
+                                                ? $l("This Space does not have any groups yet.")
+                                                : $l("This Space does not have any vaults yet.")}
                                         </div>
                                         ${canAdd && !filter
                                             ? html`<pl-button @click=${this._add}>

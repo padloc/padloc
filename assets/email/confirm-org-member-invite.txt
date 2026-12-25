@@ -1,6 +1,6 @@
 Hi there!
 
-You have been asked by {{ invitedBy }} to confirm your membership with the Padloc organization {{ orgName }}.
+You have been asked by {{ invitedBy }} to confirm your membership in the Padloc Space {{ orgName }}.
 
 Confirm Membership: {{ acceptInviteUrl }}
 

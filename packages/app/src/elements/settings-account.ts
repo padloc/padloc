@@ -45,9 +45,9 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                 message +=
                     " " +
                     $l(
-                        "WARNING: You'll be suspended from any organizations you're not an owner of " +
-                            "and will lose access to any shared vaults of that organization until " +
-                            "the organization owner unsuspends you."
+                        "WARNING: You'll be suspended from any Spaces you're not an owner of " +
+                            "and will lose access to any shared vaults of that Space until " +
+                            "the Space owner unsuspends you."
                     );
             }
 
@@ -156,7 +156,7 @@ export class SettingsAccount extends Routing(StateMixin(LitElement)) {
                     ? html`
                           <div class="padded top-margined negative highlighted box">
                               <strong>WARNING:</strong> ${$l(
-                                  "The following organizations are owned by you and will be deleted along with your account:"
+                                  "The following Spaces are owned by you and will be deleted along with your account:"
                               )}
                               <strong>${ownedOrgs.map((org) => org.name).join(", ")}</strong>
                           </div>
