@@ -1,7 +1,7 @@
 import { legacyPlanStyles, stripeStyles } from "./stripe-styles";
 import Stripe from "stripe";
 import { Storage } from "@padloc/core/src/storage";
-import { readBody } from "@padloc/server/src/transport/http";
+import { createRequestServer, readBody } from "@padloc/server/src/transport/http";
 import { ConfigParam } from "@padloc/core/src/config";
 import {
     AccountFeatures,
@@ -18,7 +18,7 @@ import {
 } from "@padloc/core/src/provisioning";
 import { uuid } from "@padloc/core/src/util";
 import { Org, OrgInfo } from "@padloc/core/src/org";
-import { createServer, IncomingMessage, ServerResponse } from "http";
+import { IncomingMessage, ServerResponse } from "http";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes, bytesToBase64, stringToBytes } from "@padloc/core/src/encoding";
 import { HMACKeyParams, HMACParams } from "@padloc/core/src/crypto";
@@ -978,8 +978,7 @@ export class StripeProvisioner extends BasicProvisioner {
 
         if (!(await this._verifyPortalParams(params))) {
             httpRes.writeHead(401);
-            httpRes.write("Invalid or expired url!");
-            httpRes.end();
+            httpRes.end("Invalid or expired url!");
             return;
         }
 
@@ -1617,28 +1616,6 @@ export class StripeProvisioner extends BasicProvisioner {
         httpRes.end();
     }
 
-    protected async _handleSyncBilling(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        let params: { email: string; accountId?: string };
-        try {
-            const body = await readBody(httpReq);
-            params = JSON.parse(body);
-        } catch (e) {
-            httpRes.statusCode = 400;
-            httpRes.end();
-            return;
-        }
-
-        const provisioning = await this.getProvisioning({
-            email: params.email,
-            accountId: params.accountId,
-        });
-
-        await this._syncBilling(provisioning);
-
-        httpRes.statusCode = 200;
-        httpRes.end();
-    }
-
     protected async _handleCallbackRequest(_httpReq: IncomingMessage, httpRes: ServerResponse) {
         // const params = new URL(httpReq.url!, "http://localhost").searchParams;
         // const message = params.get("message");
@@ -1672,16 +1649,6 @@ export class StripeProvisioner extends BasicProvisioner {
             return this._handleStripeEvent(httpReq, httpRes);
         }
 
-        if (path.endsWith("/sync")) {
-            if (httpReq.method !== "POST") {
-                httpRes.statusCode = 405;
-                httpRes.end();
-                return;
-            }
-
-            return this._handleSyncBilling(httpReq, httpRes);
-        }
-
         if (path.endsWith("/portal")) {
             if (httpReq.method !== "GET") {
                 httpRes.statusCode = 405;
@@ -1706,8 +1673,12 @@ export class StripeProvisioner extends BasicProvisioner {
         httpRes.end();
     }
 
+    private _createServer() {
+        return createRequestServer((req, res) => this._handleRequest(req, res));
+    }
+
     private async _startServer() {
-        const server = createServer((req, res) => this._handleRequest(req, res));
+        const server = this._createServer();
         server.listen(this.config.port);
     }
 }

@@ -99,6 +99,10 @@ export class ProvisioningContent extends LitElement {
             ALLOWED_ATTR: ["class", "icon", "href", "id", "role", "name", "type", "value", "checked", "open"],
             ALLOW_DATA_ATTR: true,
         });
+        if (!clean) {
+            doc.body.replaceChildren();
+            return;
+        }
         const fragment = doc.importNode(clean, true);
         // Keep native disclosure as a fallback outside pages that support dialogs.
         const showDialog = this.showDialog;

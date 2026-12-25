@@ -1,4 +1,4 @@
-import { createServer, IncomingMessage } from "http";
+import { createServer, IncomingMessage, ServerResponse } from "http";
 import { Receiver, Request, Sender, Response } from "@padloc/core/src/transport";
 import { marshal, unmarshal } from "@padloc/core/src/encoding";
 import { Err, ErrorCode } from "@padloc/core/src/error";
@@ -26,6 +26,38 @@ export function readBody(request: IncomingMessage, maxSize = 1e7): Promise<strin
             .on("end", () => {
                 resolve(Buffer.concat(body).toString());
             });
+    });
+}
+
+export async function readJsonObject<T extends object>(request: IncomingMessage): Promise<T> {
+    const body = JSON.parse(await readBody(request));
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+        throw new Error("Expected a JSON object.");
+    }
+    return body;
+}
+
+// Node's HTTP server doesn't await request listeners. Keep failures local to the request.
+export function createRequestServer(
+    handle: (req: IncomingMessage, res: ServerResponse) => Promise<void>,
+    sendError: (res: ServerResponse) => void = (res) => {
+        res.statusCode = 500;
+        res.end();
+    }
+) {
+    return createServer(async (req, res) => {
+        try {
+            await handle(req, res);
+        } catch {
+            if (res.destroyed || res.writableEnded) {
+                return;
+            }
+            if (res.headersSent) {
+                res.destroy();
+                return;
+            }
+            sendError(res);
+        }
     });
 }
 

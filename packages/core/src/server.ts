@@ -1,5 +1,5 @@
 import { GeoIP } from "./geoip";
-import { Serializable, stringToBase64 } from "./encoding";
+import { equalBytes, Serializable, stringToBase64 } from "./encoding";
 import {
     API,
     StartCreateSessionParams,
@@ -1097,6 +1097,18 @@ export class Controller extends API {
         return result;
     }
 
+    private _sameMemberIdentity(stored: OrgMember, incoming: OrgMember) {
+        const sameBytes = (a?: Uint8Array, b?: Uint8Array) => a === b || (!!a && !!b && equalBytes(a, b));
+        return (
+            stored.accountId === incoming.accountId &&
+            stored.role === incoming.role &&
+            stored.status === incoming.status &&
+            sameBytes(stored.publicKey, incoming.publicKey) &&
+            sameBytes(stored.signature, incoming.signature) &&
+            sameBytes(stored.orgSignature, incoming.orgSignature)
+        );
+    }
+
     async updateOrg({
         id,
         name,
@@ -1135,11 +1147,15 @@ export class Controller extends API {
             throw new Err(ErrorCode.OUTDATED_REVISION);
         }
 
-        const isOwner = org.owner?.accountId === account.id || org.isOwner(account);
-        const isAdmin = isOwner || org.isAdmin(account);
-
-        // Only admins can make any changes to organizations at all.
-        if (!isAdmin) {
+        // Owners need to initialize provisioned organizations and reactivate after an email change.
+        const isOwner = org.owner?.accountId ? org.owner.accountId === account.id : org.isOwner(account);
+        const caller = org.getMember(account);
+        if (
+            !isOwner &&
+            (caller?.role !== OrgRole.Admin ||
+                caller.status !== OrgMemberStatus.Active ||
+                caller.accountId !== account.id)
+        ) {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Only admins can make changes to Spaces!");
         }
 
@@ -1161,19 +1177,34 @@ export class Controller extends API {
         if (
             !isOwner &&
             (owner?.email !== org.owner?.email ||
+                members.length !== org.members.length ||
                 addedMembers.length ||
                 removedMembers.length ||
                 addedInvites.length ||
                 removedInvites.length ||
-                members.some(({ email, role, status }) => {
-                    const member = org.getMember({ email });
-                    return !member || member.role !== role || member.status !== status;
+                members.some((incoming) => {
+                    const stored = org.getMember(incoming);
+                    return !stored || !this._sameMemberIdentity(stored, incoming);
                 }))
         ) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
                 "Only Space owners can add or remove members, change roles or create invites!"
             );
+        }
+
+        const accountIds = members.flatMap((m) => (m.accountId ? [m.accountId] : []));
+        if (
+            new Set(members.map((m) => m.email)).size !== members.length ||
+            new Set(accountIds).size !== accountIds.length ||
+            members.filter((m) => m.role === OrgRole.Owner).length !== 1
+        ) {
+            throw new Err(ErrorCode.BAD_REQUEST, "Organization members must be unique and have exactly one owner.");
+        }
+
+        // Admins may only change vault assignments on existing member records.
+        if (!isOwner) {
+            members = members.map((incoming) => Object.assign(org.getMember(incoming)!, { vaults: incoming.vaults }));
         }
 
         // Check members quota
@@ -1585,7 +1616,7 @@ export class Controller extends API {
         }
 
         // Only admins can create new vaults for an organization
-        if (!org.isAdmin(account)) {
+        if (!org.isAdmin(account) || org.isSuspended(account)) {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
         }
 
@@ -1633,7 +1664,7 @@ export class Controller extends API {
         const org = await this.storage.get(Org, vault.org.id);
 
         // Only org admins can delete vaults
-        if (!org.isAdmin(account)) {
+        if (!org.isAdmin(account) || org.isSuspended(account)) {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
         }
 
@@ -1795,7 +1826,7 @@ export class Controller extends API {
         const vault = await this.storage.get(Vault, vaultId);
         const org = vault.org && (await this.storage.get(Org, vault.org.id));
 
-        const allowed = org ? org.canRead(vault, account) : vault.owner === account.id;
+        const allowed = org ? !org.isSuspended(account) && org.canRead(vault, account) : vault.owner === account.id;
 
         if (!allowed) {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);

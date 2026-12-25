@@ -1,23 +1,9 @@
 import { readFileSync } from "fs";
-import { MongoClient } from "mongodb";
 import { resolve } from "path";
 import { Pool } from "pg";
 import { getConfig } from "../config";
-import { MongoDBStorageConfig } from "../storage/mongodb";
+import { createMongoClient } from "../storage/mongodb";
 import { PostgresConfig } from "../storage/postgres";
-
-function getMongoClient(config: MongoDBStorageConfig) {
-    let { username, password, host, port, protocol = "mongodb", database, tls, tlsCAFile } = config;
-    tlsCAFile = tlsCAFile && resolve(process.cwd(), tlsCAFile);
-    return new MongoClient(`${protocol}://${host}${database ? `/${database}` : ""}${port ? `:${port}` : ""}`, {
-        auth: {
-            username,
-            password,
-        },
-        tls,
-        tlsCAFile,
-    });
-}
 
 function getPostgresPool(config: PostgresConfig) {
     const { host, user, password, port, database, tls, tlsCAFile } = config;
@@ -40,11 +26,9 @@ function getPostgresPool(config: PostgresConfig) {
 
 async function main() {
     const config = getConfig();
-    console.log("migrating data from mongodb to postgres. config: ", {
-        mongodb: config.data.mongodb,
-        postgres: config.data.postgres,
-    });
-    const mongoClient = getMongoClient(config.data.mongodb!);
+    console.log("Migrating data from MongoDB to PostgreSQL");
+    const mongoConfig = config.data.mongodb!;
+    const mongoClient = createMongoClient(mongoConfig, mongoConfig.authDatabase || mongoConfig.database);
     await mongoClient.connect();
     const mongo = mongoClient.db("padloc_data");
     const postgres = getPostgresPool(config.data.postgres!);

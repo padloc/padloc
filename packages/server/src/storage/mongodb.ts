@@ -69,37 +69,29 @@ function queryToMongoFilter(query: StorageQuery): Filter<any> {
     }
 }
 
+type MongoRecord = { _id: string | ObjectId };
+
+export function createMongoClient(config: MongoDBStorageConfig, authSource = config.authDatabase) {
+    const { username, password, host, port, protocol = "mongodb", tls, tlsCAFile } = config;
+    const endpoint = protocol === "mongodb+srv" || !port ? host : `${host}:${port}`;
+    return new MongoClient(`${protocol}://${endpoint}`, {
+        auth: username ? { username, password } : undefined,
+        authSource: authSource || undefined,
+        tls,
+        tlsCAFile: tlsCAFile ? path.resolve(tlsCAFile) : undefined,
+    });
+}
+
 export class MongoDBStorage implements Storage {
     readonly config: MongoDBStorageConfig;
 
     private _client: MongoClient;
     private _db!: Db;
-    private _collections = new Map<string, Promise<Collection>>();
+    private _collections = new Map<string, Promise<Collection<MongoRecord>>>();
 
     constructor(config: MongoDBStorageConfig) {
         this.config = config;
-        let { username, password, host, port, protocol = "mongodb", authDatabase, tls, tlsCAFile } = config;
-        tlsCAFile = tlsCAFile && path.resolve(process.cwd(), tlsCAFile);
-        console.log(
-            `${protocol}://${host}${authDatabase ? `/${authDatabase}` : ""}${port ? `:${port}` : ""}`,
-            username,
-            password,
-            tls,
-            tlsCAFile
-        );
-        this._client = new MongoClient(
-            `${protocol}://${host}${authDatabase ? `/${authDatabase}` : ""}${port ? `:${port}` : ""}`,
-            {
-                auth: username
-                    ? {
-                          username,
-                          password,
-                      }
-                    : undefined,
-                tls,
-                tlsCAFile,
-            }
-        );
+        this._client = createMongoClient(config);
     }
 
     private async _getCollection(kind: string) {
@@ -121,7 +113,7 @@ export class MongoDBStorage implements Storage {
                             }
                             await this._db.createCollection(kind, opts);
                         }
-                        resolve(this._db.collection(kind));
+                        resolve(this._db.collection<MongoRecord>(kind));
                     } catch (e) {
                         reject(e);
                     }
@@ -138,7 +130,7 @@ export class MongoDBStorage implements Storage {
     }
 
     async checkHealth() {
-        await this._db.command({ ping: 1 }, { maxTimeMS: 4000 });
+        await this._db.command({ ping: 1 }, { timeoutMS: 4000 });
     }
 
     async get<T extends Storable>(
