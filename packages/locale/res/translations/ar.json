@@ -1,0 +1,2494 @@
+[
+  [
+    "OK",
+    "حسنًا"
+  ],
+  [
+    "o f f l i n e",
+    "غير متصل"
+  ],
+  [
+    "It looks like the app cannot connect to the {0} servers right now, probably due to a missing internet connection. You can still access your vaults and even create or edit Vault Items but your changes won't be synchronized until you're back online.",
+    "يبدو أن التطبيق لا يستطيع الاتصال بخوادم {0} حاليًا، ربما بسبب انقطاع الإنترنت۔ ما زال بإمكانك الوصول إلى خزائنك، بل وإنشاء عناصر الخزنة أو تعديلها، لكن تغييراتك لن تتم مزامنتها حتى تعود للاتصال بالإنترنت۔"
+  ],
+  [
+    "You're Offline",
+    "أنت غير متصل"
+  ],
+  [
+    "Biometric unlock is not supported on this device.",
+    "الفتح البيومتري غير مدعوم على هذا الجهاز۔"
+  ],
+  [
+    "Device Not Supported",
+    "الجهاز غير مدعوم"
+  ],
+  [
+    "Do you want to enable biometric unlock for this device?",
+    "هل تريد تفعيل الفتح البيومتري لهذا الجهاز؟"
+  ],
+  [
+    "Setup",
+    "إعداد"
+  ],
+  [
+    "Cancel",
+    "إلغاء"
+  ],
+  [
+    "Biometric Unlock",
+    "الفتح البيومتري"
+  ],
+  [
+    "Biometric authentication failed! Canceling Setup. (Reason: {0})",
+    "فشلت المصادقة البيومترية! يتم إلغاء الإعداد۔ (السبب: {0})"
+  ],
+  [
+    "Setup Failed",
+    "فشل الإعداد"
+  ],
+  [
+    "Please enter your master password!",
+    "الرجاء إدخال كلمة المرور الرئيسية!"
+  ],
+  [
+    "Enter Master Password",
+    "أدخل كلمة المرور الرئيسية"
+  ],
+  [
+    "Wrong password! Please try again!",
+    "كلمة المرور غير صحيحة! حاول مرة أخرى!"
+  ],
+  [
+    "Biometric unlock activated successfully!",
+    "تم تفعيل الفتح البيومتري بنجاح!"
+  ],
+  [
+    "Are you sure you want to delete this attachment?",
+    "هل أنت متأكد من حذف هذا المرفق؟"
+  ],
+  [
+    "Delete",
+    "حذف"
+  ],
+  [
+    "Delete Attachment",
+    "حذف المرفق"
+  ],
+  [
+    "Download failed!",
+    "فشل التنزيل!"
+  ],
+  [
+    "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
+    "هل تريد حفظ هذا الملف على جهازك؟ تحذير: سيبقى الملف مكشوفًا وغير محمي على القرص الصلب!"
+  ],
+  [
+    "Save",
+    "حفظ"
+  ],
+  [
+    "Save To Disk",
+    "حفظ على القرص"
+  ],
+  [
+    "Edit Name",
+    "تعديل الاسم"
+  ],
+  [
+    "Attachment Name",
+    "اسم المرفق"
+  ],
+  [
+    "Please enter an attachment name!",
+    "الرجاء إدخال اسم للمرفق!"
+  ],
+  [
+    "Unknown File Type",
+    "نوع ملف غير معروف"
+  ],
+  [
+    "downloading... {0}/{1}",
+    "جارٍ التنزيل... {0}/{1}"
+  ],
+  [
+    "No preview available.",
+    "لا توجد معاينة متاحة۔"
+  ],
+  [
+    "Enter Attachment Name",
+    "أدخل اسم المرفق"
+  ],
+  [
+    "Unnamed",
+    "بدون اسم"
+  ],
+  [
+    "View",
+    "عرض"
+  ],
+  [
+    "Download",
+    "تنزيل"
+  ],
+  [
+    "Email Address",
+    "البريد الإلكتروني"
+  ],
+  [
+    "Continue",
+    "متابعة"
+  ],
+  [
+    "Authentication Failed",
+    "فشلت المصادقة"
+  ],
+  [
+    "Try Again",
+    "حاول مرة أخرى"
+  ],
+  [
+    "Try Another Method",
+    "جرّب طريقة أخرى"
+  ],
+  [
+    "Please enter a valid email address!",
+    "الرجاء إدخال بريد إلكتروني صحيح!"
+  ],
+  [
+    "Copied To Clipboard",
+    "تم النسخ إلى الحافظة"
+  ],
+  [
+    "Unable to copy to clipboard. Please try again.",
+    "تعذّر النسخ إلى الحافظة۔ حاول مرة أخرى۔"
+  ],
+  [
+    "Unable to clear the clipboard. Please try again.",
+    "تعذّر مسح الحافظة۔ حاول مرة أخرى۔"
+  ],
+  [
+    "More",
+    "المزيد"
+  ],
+  [
+    "Please enter at least one email address!",
+    "الرجاء إدخال عنوان بريد إلكتروني واحد على الأقل!"
+  ],
+  [
+    "You have entered too many email addresses! Please delete some before submitting!",
+    "لقد أدخلت عناوين بريد إلكتروني كثيرة جدًا! احذف بعضها قبل الإرسال!"
+  ],
+  [
+    "Some of the emails you entered appear to be invalid!",
+    "يبدو أن بعض عناوين البريد الإلكتروني التي أدخلتها غير صحيحة!"
+  ],
+  [
+    "Something went wrong! Please try again later!",
+    "حدث خطأ! حاول مرة أخرى لاحقًا!"
+  ],
+  [
+    "Invite New Members",
+    "دعوة أعضاء جدد"
+  ],
+  [
+    "Please enter up to {0} email addresses of the persons you would like to invite, separated by spaces or commas!",
+    "أدخل عناوين البريد الإلكتروني للأشخاص الذين تريد دعوتهم، مفصولة بمسافات أو فواصل (الحد الأقصى: {0})!"
+  ],
+  [
+    "Enter Email Address",
+    "أدخل البريد الإلكتروني"
+  ],
+  [
+    "Submit",
+    "إرسال"
+  ],
+  [
+    "New Vault Item",
+    "عنصر جديد في الخزنة"
+  ],
+  [
+    "Select Vault",
+    "اختر الخزنة"
+  ],
+  [
+    "What kind of item you would like to add?",
+    "ما نوع العنصر الذي تريد إضافته؟"
+  ],
+  [
+    "Create",
+    "إنشاء"
+  ],
+  [
+    "Current Tab",
+    "علامة التبويب الحالية"
+  ],
+  [
+    "Username",
+    "اسم المستخدم"
+  ],
+  [
+    "Password",
+    "كلمة المرور"
+  ],
+  [
+    "URL",
+    "الرابط"
+  ],
+  [
+    "Please enter an organization name!",
+    "الرجاء إدخال اسم المؤسسة!"
+  ],
+  [
+    "Something went wrong. Please try again later!",
+    "حدث خطأ۔ حاول مرة أخرى لاحقًا!"
+  ],
+  [
+    "Create Organization",
+    "إنشاء مؤسسة"
+  ],
+  [
+    "Organization Name",
+    "اسم المؤسسة"
+  ],
+  [
+    "All Vaults",
+    "كل الخزائن"
+  ],
+  [
+    "Export Data",
+    "تصدير البيانات"
+  ],
+  [
+    "Target Vault",
+    "الخزنة الهدف"
+  ],
+  [
+    "Format",
+    "التنسيق"
+  ],
+  [
+    "WARNING: Exporting to CSV format will save your data without encryption of any kind which means it can be read by anyone. We strongly recommend exporting your data as a secure, encrypted file, instead!",
+    "تحذير: التصدير بتنسيق CSV سيحفظ بياناتك دون تشفير من أي نوع، أي يمكن لأي شخص قراءتها۔ ننصح بشدة بتصدير بياناتك كملف آمن ومشفّر بدلًا من ذلك!"
+  ],
+  [
+    "Export {0} Items",
+    "تصدير العناصر ({0})"
+  ],
+  [
+    "Please choose a password to protect this backup with!",
+    "الرجاء اختيار كلمة مرور لحماية هذه النسخة الاحتياطية!"
+  ],
+  [
+    "Choose Password",
+    "اختر كلمة مرور"
+  ],
+  [
+    "Please choose a password!",
+    "الرجاء اختيار كلمة مرور!"
+  ],
+  [
+    "Please repeat the password!",
+    "الرجاء إعادة إدخال كلمة المرور!"
+  ],
+  [
+    "Password not repeated correctly!",
+    "كلمتا المرور غير متطابقتان!"
+  ],
+  [
+    "Choose A Field Type",
+    "اختر نوع الحقل"
+  ],
+  [
+    "What kind of field you would like to add?",
+    "ما نوع الحقل الذي تريد إضافته؟"
+  ],
+  [
+    "Expand",
+    "توسيع"
+  ],
+  [
+    "Copy",
+    "نسخ"
+  ],
+  [
+    "Edit",
+    "تعديل"
+  ],
+  [
+    "empty",
+    "فارغ"
+  ],
+  [
+    "Enter Secret",
+    "أدخل السر"
+  ],
+  [
+    "Scan QR Code",
+    "امسح رمز QR"
+  ],
+  [
+    "Enter Password",
+    "أدخل كلمة المرور"
+  ],
+  [
+    "Enter Value Here",
+    "أدخل القيمة هنا"
+  ],
+  [
+    "Enter Field Name",
+    "أدخل اسم الحقل"
+  ],
+  [
+    "Generate Password",
+    "إنشاء كلمة مرور"
+  ],
+  [
+    "Use",
+    "استخدام"
+  ],
+  [
+    "Discard",
+    "تجاهل"
+  ],
+  [
+    "Password Generator",
+    "مولّد كلمات المرور"
+  ],
+  [
+    "Dash",
+    "شرطة"
+  ],
+  [
+    "Underscore",
+    "شرطة سفلية"
+  ],
+  [
+    "Slash",
+    "شرطة مائلة"
+  ],
+  [
+    "Space",
+    "مسافة"
+  ],
+  [
+    "passphrase",
+    "عبارة مرور"
+  ],
+  [
+    "random string",
+    "نص عشوائي"
+  ],
+  [
+    "Word Separator",
+    "فاصل الكلمات"
+  ],
+  [
+    "Language",
+    "اللغة"
+  ],
+  [
+    "words",
+    "كلمات"
+  ],
+  [
+    "length",
+    "الطول"
+  ],
+  [
+    "Please enter a Group name!",
+    "الرجاء إدخال اسم المجموعة!"
+  ],
+  [
+    "Group name required!",
+    "اسم المجموعة مطلوب!"
+  ],
+  [
+    "Are you sure you want to remove this group from this organization?",
+    "هل أنت متأكد من إزالة هذه المجموعة من هذه المؤسسة؟"
+  ],
+  [
+    "Remove",
+    "إزالة"
+  ],
+  [
+    "Remove Group",
+    "إزالة المجموعة"
+  ],
+  [
+    "No group selected.",
+    "لم يتم تحديد مجموعة۔"
+  ],
+  [
+    "Duplicate",
+    "تكرار"
+  ],
+  [
+    "Members",
+    "الأعضاء"
+  ],
+  [
+    "No more Members available",
+    "لا يوجد أعضاء آخرون متاحون"
+  ],
+  [
+    "Remove Member",
+    "إزالة العضو"
+  ],
+  [
+    "This group does not have any members yet.",
+    "هذه المجموعة لا تحتوي على أعضاء بعد۔"
+  ],
+  [
+    "Vaults",
+    "الخزائن"
+  ],
+  [
+    "No more Vaults available",
+    "لا توجد خزائن أخرى متاحة"
+  ],
+  [
+    "Remove Vault",
+    "إزالة الوصول إلى الخزنة"
+  ],
+  [
+    "Write Permission",
+    "صلاحية الكتابة"
+  ],
+  [
+    "Allow Editing",
+    "السماح بالتعديل"
+  ],
+  [
+    "This group does not have access to any vaults yet.",
+    "هذه المجموعة ليس لها وصول إلى أي خزنة بعد۔"
+  ],
+  [
+    "by {0}",
+    "بواسطة {0}"
+  ],
+  [
+    "Name",
+    "الاسم"
+  ],
+  [
+    "<Unnamed>",
+    "<بدون اسم>"
+  ],
+  [
+    "Restore",
+    "استعادة"
+  ],
+  [
+    "Tags",
+    "الوسوم"
+  ],
+  [
+    "None",
+    "لا شيء"
+  ],
+  [
+    "Fields",
+    "الحقول"
+  ],
+  [
+    "restore",
+    "استعادة"
+  ],
+  [
+    "Are you sure you want to restore your item to this version?",
+    "هل أنت متأكد من استعادة العنصر إلى هذه النسخة؟"
+  ],
+  [
+    "Restore Version",
+    "استعادة النسخة"
+  ],
+  [
+    "Import Data",
+    "استيراد البيانات"
+  ],
+  [
+    "Choose the correct column names and types for each column below.",
+    "اختر الاسم والنوع المناسبين لكل عمود أدناه۔"
+  ],
+  [
+    "First row contains field names",
+    "الصف الأول يحتوي على أسماء الحقول"
+  ],
+  [
+    "Name Column",
+    "عمود الاسم"
+  ],
+  [
+    "Tags Column",
+    "عمود الوسوم"
+  ],
+  [
+    "Column {0}",
+    "العمود {0}"
+  ],
+  [
+    "Field Name",
+    "اسم الحقل"
+  ],
+  [
+    "Field Type",
+    "نوع الحقل"
+  ],
+  [
+    "Import {0} Items",
+    "استيراد العناصر ({0})"
+  ],
+  [
+    "This file is protected by a password.",
+    "هذا الملف محمي بكلمة مرور۔"
+  ],
+  [
+    "Wrong Password",
+    "كلمة المرور غير صحيحة"
+  ],
+  [
+    "Successfully imported {0} items.",
+    "تم استيراد العناصر ({0}) بنجاح۔"
+  ],
+  [
+    "expired",
+    "انتهت الصلاحية"
+  ],
+  [
+    "accepted",
+    "مقبولة"
+  ],
+  [
+    "{0}",
+    "{0}"
+  ],
+  [
+    "Please enter a confirmation code!",
+    "الرجاء إدخال رمز التأكيد!"
+  ],
+  [
+    "You have successfully accepted the invite. You'll be notified once you've been granted access.",
+    "لقد قبلت الدعوة بنجاح۔ سنُخطرك عند منحك حق الوصول۔"
+  ],
+  [
+    "Invite Accepted",
+    "تم قبول الدعوة"
+  ],
+  [
+    "Wrong confirmation code. Please try again!",
+    "رمز التأكيد غير صحيح۔ حاول مرة أخرى!"
+  ],
+  [
+    "Are you sure you want to dismiss this invite?",
+    "هل أنت متأكد من تجاهل هذه الدعوة؟"
+  ],
+  [
+    "Dismiss",
+    "تجاهل"
+  ],
+  [
+    "Dismiss Invite",
+    "تجاهل الدعوة"
+  ],
+  [
+    "Invite",
+    "دعوة"
+  ],
+  [
+    "Invite not found.",
+    "الدعوة غير موجودة۔"
+  ],
+  [
+    "This invite has expired",
+    "انتهت صلاحية هذه الدعوة"
+  ],
+  [
+    "Accepted",
+    "مقبولة"
+  ],
+  [
+    "expires {0}",
+    "تنتهي صلاحيتها في {0}"
+  ],
+  [
+    "{0} requested to confirm your membership with",
+    "طلب {0} تأكيد عضويتك في"
+  ],
+  [
+    "{0} invited to join",
+    "قام {0} بدعوتك للانضمام"
+  ],
+  [
+    "You have already accepted this invite!",
+    "لقد قبلت هذه الدعوة من قبل!"
+  ],
+  [
+    "This invite has expired!",
+    "انتهت صلاحية هذه الدعوة!"
+  ],
+  [
+    "Please enter the confirmation code provided to you by the organization owner!",
+    "الرجاء إدخال رمز التأكيد الذي قدمه لك مالك المؤسسة!"
+  ],
+  [
+    "Confirmation Code",
+    "رمز التأكيد"
+  ],
+  [
+    "Are you sure you want to delete this invite?",
+    "هل أنت متأكد من حذف هذه الدعوة؟"
+  ],
+  [
+    "Delete Invite",
+    "حذف الدعوة"
+  ],
+  [
+    "{0} was successfully added to your organization!",
+    "تمت إضافة {0} إلى مؤسستك بنجاح!"
+  ],
+  [
+    "No invite selected.",
+    "لم يتم تحديد دعوة۔"
+  ],
+  [
+    "They will also need the following confirmation code, which you should communicate to them separately:",
+    "سيحتاجون أيضًا إلى رمز التأكيد التالي، والذي يجب أن تبلغهم به بشكل منفصل:"
+  ],
+  [
+    "Resend",
+    "إعادة الإرسال"
+  ],
+  [
+    "No item selected.",
+    "لم يتم تحديد عنصر۔"
+  ],
+  [
+    "Enter Item Name",
+    "أدخل اسم العنصر"
+  ],
+  [
+    "Favorite",
+    "مفضلة"
+  ],
+  [
+    "Field",
+    "حقل"
+  ],
+  [
+    "More Options",
+    "خيارات إضافية"
+  ],
+  [
+    "Move To Vault ...",
+    "نقل إلى خزنة ..."
+  ],
+  [
+    "Delete Item",
+    "حذف العنصر"
+  ],
+  [
+    "tags",
+    "الوسوم"
+  ],
+  [
+    "Add Field",
+    "إضافة حقل"
+  ],
+  [
+    "Attachments",
+    "المرفقات"
+  ],
+  [
+    "Click or drag files here to add an attachment!",
+    "اسحب الملفات إلى هنا أو انقر لإضافة مرفق!"
+  ],
+  [
+    "Expiration",
+    "تاريخ الانتهاء"
+  ],
+  [
+    "Expire",
+    "انتهاء الصلاحية"
+  ],
+  [
+    "days after being updated.",
+    "أيام بعد آخر تحديث۔"
+  ],
+  [
+    "Remove Expiration",
+    "إزالة تاريخ الانتهاء"
+  ],
+  [
+    "Expires",
+    "ينتهي"
+  ],
+  [
+    "Expired",
+    "انتهت الصلاحية"
+  ],
+  [
+    "Add Expiration",
+    "إضافة تاريخ انتهاء"
+  ],
+  [
+    "History",
+    "السجل"
+  ],
+  [
+    "Current Version",
+    "النسخة الحالية"
+  ],
+  [
+    "Are you sure you want to remove this field?",
+    "هل أنت متأكد من إزالة هذا الحقل؟"
+  ],
+  [
+    "Remove Field",
+    "إزالة الحقل"
+  ],
+  [
+    "Are you sure you want to delete this item?",
+    "هل أنت متأكد من حذف هذا العنصر؟"
+  ],
+  [
+    "Delete Vault Item",
+    "حذف عنصر الخزنة"
+  ],
+  [
+    "Items with attachments cannot be moved!",
+    "لا يمكن نقل العناصر التي تحتوي على مرفقات!"
+  ],
+  [
+    "The selected file is too large! Only files of up to 5 MB are supported.",
+    "الملف المحدد كبير جدًا! الحد الأقصى لحجم الملف هو 5 ميغابايت۔"
+  ],
+  [
+    "File uploaded successfully!",
+    "تم رفع الملف بنجاح!"
+  ],
+  [
+    "New Item",
+    "عنصر جديد"
+  ],
+  [
+    "copied",
+    "تم النسخ"
+  ],
+  [
+    "No Fields",
+    "لا توجد حقول"
+  ],
+  [
+    "This item has no fields.",
+    "هذا العنصر لا يحتوي على حقول۔"
+  ],
+  [
+    "Your search did not match any items.",
+    "لم يطابق بحثك أي عنصر۔"
+  ],
+  [
+    "This vault does not have any items yet.",
+    "هذه الخزنة لا تحتوي على أي عناصر بعد۔"
+  ],
+  [
+    "You don't have any attachments yet.",
+    "ليس لديك أي مرفقات بعد۔"
+  ],
+  [
+    "You don't have any favorites yet.",
+    "ليس لديك أي مفضلات بعد۔"
+  ],
+  [
+    "You don't have any recently used items!",
+    "ليس لديك أي عناصر استُخدمت مؤخرًا!"
+  ],
+  [
+    "You don't have any items yet.",
+    "ليس لديك أي عناصر بعد۔"
+  ],
+  [
+    "Favorites",
+    "المفضلة"
+  ],
+  [
+    "Recently Used",
+    "المستخدمة مؤخرًا"
+  ],
+  [
+    "Type To Search",
+    "اكتب للبحث..."
+  ],
+  [
+    "{0} items selected",
+    "تم تحديد: {0}"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be deleted. Do you want to proceed deleting the other items?",
+    "لا يمكن حذف بعض العناصر المحددة لأنها موجودة في خزائن لا تملك صلاحية الكتابة فيها۔ هل تريد متابعة حذف بقية العناصر؟"
+  ],
+  [
+    "Yes",
+    "نعم"
+  ],
+  [
+    "No",
+    "لا"
+  ],
+  [
+    "Are you sure you want to delete these items? This action can not be undone!",
+    "هل أنت متأكد من حذف هذه العناصر؟ لا يمكن التراجع عن هذا الإجراء!"
+  ],
+  [
+    "Delete {0} Items",
+    "حذف العناصر ({0})"
+  ],
+  [
+    "Some items in your selection have attachments and cannot be moved. Do you want to proceed moving the other items?",
+    "بعض العناصر في تحديدك تحتوي على مرفقات ولا يمكن نقلها۔ هل تريد المتابعة في نقل العناصر الأخرى؟"
+  ],
+  [
+    "Some items in your selection are from Vaults you don't have write access to and cannot be moved. Do you want to proceed moving the other items?",
+    "لا يمكن نقل بعض العناصر المحددة لأنها موجودة في خزائن لا تملك صلاحية الكتابة فيها۔ هل تريد متابعة نقل بقية العناصر؟"
+  ],
+  [
+    "An account with this email address does not exist!",
+    "لا يوجد حساب بهذا البريد الإلكتروني!"
+  ],
+  [
+    "Sign Up",
+    "إنشاء حساب"
+  ],
+  [
+    "Do you want to add this device as a trusted device?",
+    "هل تريد إضافة هذا الجهاز كجهاز موثوق؟"
+  ],
+  [
+    "Add Trusted Device",
+    "إضافة جهاز موثوق"
+  ],
+  [
+    "We failed to verify your email address. Please start over!",
+    "فشلنا في التحقق من بريدك الإلكتروني۔ يرجى البدء من جديد!"
+  ],
+  [
+    "Wrong master password. Please try again!",
+    "كلمة المرور الرئيسية غير صحيحة۔ حاول مرة أخرى!"
+  ],
+  [
+    "Can't remember your master password?",
+    "نسيت كلمة المرور الرئيسية؟"
+  ],
+  [
+    "Recover Account",
+    "استعادة الحساب"
+  ],
+  [
+    "We failed to verify your session. Please start over!",
+    "فشلنا في التحقق من جلستك۔ يرجى البدء من جديد!"
+  ],
+  [
+    "We recommend using a randomly generated password that is both strong and easy to remember.",
+    "ننصح باستخدام كلمة مرور عشوائية قوية وسهلة التذكر في الوقت نفسه۔"
+  ],
+  [
+    "Keep This One",
+    "احتفظ بهذه"
+  ],
+  [
+    "Generate Another",
+    "إنشاء أخرى"
+  ],
+  [
+    "Choose My Own",
+    "اختيار كلمة مرور بنفسي"
+  ],
+  [
+    "Want A Different Master Password?",
+    "تريد كلمة مرور رئيسية مختلفة؟"
+  ],
+  [
+    "Choose Own Master Password",
+    "اختيار كلمة مرور رئيسية خاصة بي"
+  ],
+  [
+    "The password you entered is weak which makes it easier for attackers to break the encryption used to protect your data. Try to use a longer password or include a variation of uppercase, lowercase and special characters as well as numbers!",
+    "كلمة المرور التي أدخلتها ضعيفة، وهذا يسهّل على المهاجمين كسر التشفير الذي يحمي بياناتك۔ حاول استخدام كلمة مرور أطول، أو استخدم مزيجًا من الأحرف الكبيرة والصغيرة والرموز الخاصة والأرقام!"
+  ],
+  [
+    "Choose Different Password",
+    "اختر كلمة مرور أخرى"
+  ],
+  [
+    "Use Anyway",
+    "استخدمها على أي حال"
+  ],
+  [
+    "WARNING: Weak Password",
+    "تحذير: كلمة مرور ضعيفة"
+  ],
+  [
+    "You didn't repeat your master password correctly. Try again!",
+    "لم تكرر كلمة المرور الرئيسية بشكل صحيح۔ حاول مرة أخرى!"
+  ],
+  [
+    "Server error.",
+    "خطأ في الخادم۔"
+  ],
+  [
+    "An account with this email address already exists!",
+    "يوجد حساب بهذا البريد الإلكتروني بالفعل!"
+  ],
+  [
+    "Login",
+    "تسجيل الدخول"
+  ],
+  [
+    "Change Email",
+    "تغيير البريد الإلكتروني"
+  ],
+  [
+    "Account Exists",
+    "الحساب موجود"
+  ],
+  [
+    "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
+    "ليس لديك حساب Padloc 4 بعد، لكننا وجدنا حسابًا من نسخة أقدم۔ هل تريد ترحيل حسابك إلى Padloc 4 الآن؟"
+  ],
+  [
+    "Migrate",
+    "ترحيل"
+  ],
+  [
+    "Learn More",
+    "اعرف المزيد"
+  ],
+  [
+    "Migrating Account",
+    "جارٍ ترحيل الحساب"
+  ],
+  [
+    "Your account and all associated data was migrated successfully! Do you want to delete your old account now?",
+    "تم ترحيل حسابك وكل البيانات المرتبطة به بنجاح! هل تريد حذف حسابك القديم الآن؟"
+  ],
+  [
+    "Delete Legacy Account",
+    "حذف الحساب القديم"
+  ],
+  [
+    "All done! Please note that you won't be able to access your Padloc 4 account with older versions of the app, so please make sure you have the latest version installed on all your devices! (You can find download links for all platforms at https://padloc.app/downloads/). Enjoy using Padloc 4!",
+    "تم كل شيء! يرجى ملاحظة أنك لن تتمكن من الوصول إلى حساب Padloc 4 باستخدام النسخ القديمة من التطبيق، لذا تأكد من تثبيت أحدث نسخة على كل أجهزتك! (يمكنك العثور على روابط التنزيل لكل المنصات على https://padloc.app/downloads/). نتمنى لك تجربة ممتعة مع Padloc 4!"
+  ],
+  [
+    "Migration Complete",
+    "اكتمل الترحيل"
+  ],
+  [
+    "Unfortunately we could not complete migration of your data.",
+    "للأسف لم نتمكن من إكمال ترحيل بياناتك۔"
+  ],
+  [
+    "Admin Portal",
+    "بوابة المسؤول"
+  ],
+  [
+    "has invited you to join their organization",
+    "قام بدعوتك للانضمام إلى مؤسسته"
+  ],
+  [
+    "Welcome! Please enter your email address to continue.",
+    "مرحبًا! أدخل بريدك الإلكتروني للمتابعة۔"
+  ],
+  [
+    "Your Name (Optional)",
+    "اسمك (اختياري)"
+  ],
+  [
+    "Create Account",
+    "إنشاء حساب"
+  ],
+  [
+    "Master Password",
+    "كلمة المرور الرئيسية"
+  ],
+  [
+    "Say hello to your",
+    "تعرّف على عبارة مرورك الجديدة"
+  ],
+  [
+    "[Tap To Reveal]",
+    "[اضغط للإظهار]"
+  ],
+  [
+    "[Hover To Reveal]",
+    "[مرر المؤشر للإظهار]"
+  ],
+  [
+    "This random passphrase was generated just for you and is designed to be both secure and easy to remember.",
+    "أُنشئت عبارة المرور العشوائية هذه خصيصًا لك، وهي مصممة لتكون آمنة وسهلة التذكر في الوقت نفسه۔"
+  ],
+  [
+    "Don't like it?",
+    "لا تعجبك؟"
+  ],
+  [
+    "Try Another One",
+    "جرّب واحدة أخرى"
+  ],
+  [
+    "Choose Your Own",
+    "اختر بنفسك"
+  ],
+  [
+    "Change Name",
+    "تغيير الاسم"
+  ],
+  [
+    "Repeat Master Password",
+    "أعد إدخال كلمة المرور الرئيسية"
+  ],
+  [
+    "Your master password is the last password you'll ever have to remember! Please memorize it and never reveal it to anyone - not even us! We recommend writing it down on a piece of paper and storing it somewhere safe, at least until you have it safely memorized.",
+    "كلمة مرورك الرئيسية هي آخر كلمة مرور ستحتاج إلى تذكرها! احفظها في ذاكرتك ولا تُفشِها لأي شخص، ولا حتى لنا! ننصح بكتابتها على ورقة وحفظها في مكان آمن، على الأقل حتى تحفظها جيدًا۔"
+  ],
+  [
+    "Change Password",
+    "تغيير كلمة المرور"
+  ],
+  [
+    "All set!",
+    "تم كل شيء!"
+  ],
+  [
+    "Your account was created successfully. Enjoy using {0}!",
+    "تم إنشاء حسابك بنجاح۔ نتمنى لك تجربة ممتعة مع {0}!"
+  ],
+  [
+    "Get Started",
+    "ابدأ"
+  ],
+  [
+    "Owner",
+    "المالك"
+  ],
+  [
+    "Admin",
+    "مسؤول"
+  ],
+  [
+    "Provisioned",
+    "مُهيّأ"
+  ],
+  [
+    "Suspended",
+    "معلّق"
+  ],
+  [
+    "Something went wrong while processing your request. Please try again later!",
+    "حدث خطأ أثناء معالجة طلبك۔ حاول مرة أخرى لاحقًا!"
+  ],
+  [
+    "Are you sure you want to remove this member from this organization?",
+    "هل أنت متأكد من إزالة هذا العضو من هذه المؤسسة؟"
+  ],
+  [
+    "Are you sure you want to make this member an admin? Admins can manage vaults, groups and permissions.",
+    "هل أنت متأكد من جعل هذا العضو مسؤولًا؟ يستطيع المسؤولون إدارة الخزائن والمجموعات والصلاحيات۔"
+  ],
+  [
+    "Make Admin",
+    "تعيين العضو مسؤولًا"
+  ],
+  [
+    "Are you sure you want to transfer this organization's ownership to {0}?",
+    "هل أنت متأكد من نقل ملكية هذه المؤسسة إلى {0}؟"
+  ],
+  [
+    "Make Owner",
+    "نقل الملكية إلى العضو"
+  ],
+  [
+    "The organization ownership was transferred successfully!",
+    "تم نقل ملكية المؤسسة بنجاح!"
+  ],
+  [
+    "Are you sure you want to remove this member as admin?",
+    "هل أنت متأكد من سحب صلاحيات المسؤول من هذا العضو؟"
+  ],
+  [
+    "Remove Admin",
+    "سحب صلاحيات المسؤول"
+  ],
+  [
+    "Are you sure you want to suspend this member?",
+    "هل أنت متأكد من تعليق عضوية هذا العضو؟"
+  ],
+  [
+    "Suspend Member",
+    "تعليق العضوية"
+  ],
+  [
+    "No member selected.",
+    "لم يتم تحديد عضو۔"
+  ],
+  [
+    "Suspend",
+    "تعليق"
+  ],
+  [
+    "Unsuspend",
+    "رفع التعليق"
+  ],
+  [
+    "Groups",
+    "المجموعات"
+  ],
+  [
+    "No more Groups available",
+    "لا توجد مجموعات أخرى متاحة"
+  ],
+  [
+    "Remove From Group",
+    "إزالة من المجموعة"
+  ],
+  [
+    "This member is not part of any groups yet.",
+    "هذا العضو ليس جزءًا من أي مجموعة بعد۔"
+  ],
+  [
+    "Via Groups",
+    "عبر المجموعات"
+  ],
+  [
+    "This member does not have access to any vaults yet.",
+    "ليس لهذا العضو وصول إلى أي خزنة بعد۔"
+  ],
+  [
+    "Close",
+    "إغلاق"
+  ],
+  [
+    "Dashboard",
+    "لوحة التحكم"
+  ],
+  [
+    "Settings",
+    "الإعدادات"
+  ],
+  [
+    "Invites",
+    "الدعوات"
+  ],
+  [
+    "A newer version of {0} is required to synchronize this vault. Please update to the latest version now!",
+    "تتطلّب مزامنة هذه الخزنة إصدارًا أحدث من {0}. يُرجى التحديث إلى أحدث إصدار الآن!"
+  ],
+  [
+    "This vault could not be synchronized because you no longer have access to it.",
+    "تعذّرت مزامنة هذه الخزنة لأنه لم يعد لديك وصول إليها۔"
+  ],
+  [
+    "This vault could not be synchronized because you currently don't have access to it's data.",
+    "تعذّرت مزامنة هذه الخزنة لأنك لا تستطيع حاليًا الوصول إلى بياناتها۔"
+  ],
+  [
+    "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support.",
+    "حدث خطأ غير معروف أثناء مزامنة هذه الخزنة۔ إذا استمرت المشكلة، يرجى التواصل مع الدعم الفني۔"
+  ],
+  [
+    "Vaults & Items",
+    "الخزائن والعناصر"
+  ],
+  [
+    "My Vault",
+    "خزنتي"
+  ],
+  [
+    "New Vault",
+    "خزنة جديدة"
+  ],
+  [
+    "Manage Tags",
+    "إدارة الوسوم"
+  ],
+  [
+    "Orgs & Teams",
+    "المؤسسات والفرق"
+  ],
+  [
+    "New Organization",
+    "مؤسسة جديدة"
+  ],
+  [
+    "Security Report",
+    "تقرير الأمان"
+  ],
+  [
+    "Support",
+    "الدعم"
+  ],
+  [
+    "Lock App",
+    "قفل التطبيق"
+  ],
+  [
+    "Theme:",
+    "السمة:"
+  ],
+  [
+    "Last Sync:",
+    "آخر مزامنة:"
+  ],
+  [
+    "Never",
+    "أبدًا"
+  ],
+  [
+    "{0} Items",
+    "عناصر ({0})"
+  ],
+  [
+    "Move {0} To",
+    "نقل {0} إلى"
+  ],
+  [
+    "No target vaults available!",
+    "لا توجد خزائن متاحة لنقل العناصر إليها!"
+  ],
+  [
+    "Vault",
+    "الخزنة"
+  ],
+  [
+    "Move Item",
+    "نقل العنصر"
+  ],
+  [
+    "Move Items",
+    "نقل العناصر"
+  ],
+  [
+    "Successfully created {0} invites!",
+    "تم إنشاء الدعوات ({0}) بنجاح!"
+  ],
+  [
+    "This org is frozen",
+    "هذه المؤسسة مجمّدة"
+  ],
+  [
+    "Show All",
+    "عرض الكل"
+  ],
+  [
+    "This organization does not have any groups yet.",
+    "هذه المؤسسة لا تحتوي على أي مجموعات بعد۔"
+  ],
+  [
+    "Create Group",
+    "إنشاء مجموعة"
+  ],
+  [
+    "This organization does not have any vaults yet.",
+    "هذه المؤسسة لا تحتوي على أي خزائن بعد۔"
+  ],
+  [
+    "Create Vault",
+    "إنشاء خزنة"
+  ],
+  [
+    "Search...",
+    "بحث..."
+  ],
+  [
+    "No matching invites.",
+    "لا توجد دعوات مطابقة۔"
+  ],
+  [
+    "This organization does not have any invites yet.",
+    "هذه المؤسسة لا تحتوي على أي دعوات بعد۔"
+  ],
+  [
+    "Are you sure you want to delete this organization? All associated vaults and the data within them will be lost! This action can not be undone.",
+    "هل أنت متأكد من حذف هذه المؤسسة؟ ستُفقد جميع الخزائن التابعة لها والبيانات المخزنة فيها! لا يمكن التراجع عن هذا الإجراء۔"
+  ],
+  [
+    "Delete Organization",
+    "حذف المؤسسة"
+  ],
+  [
+    "Type 'DELETE' to confirm",
+    "اكتب 'DELETE' للتأكيد"
+  ],
+  [
+    "Organization deleted successfully.",
+    "تم حذف المؤسسة بنجاح۔"
+  ],
+  [
+    "Rename Organization",
+    "إعادة تسمية المؤسسة"
+  ],
+  [
+    "Company Name",
+    "اسم الشركة"
+  ],
+  [
+    "Please enter a name!",
+    "الرجاء إدخال اسم!"
+  ],
+  [
+    "Do you want to rotate this organization's cryptographic keys? All organization memberships will have to be reconfirmed but no data will be lost.",
+    "هل تريد تدوير المفاتيح التشفيرية لهذه المؤسسة؟ سيتعين إعادة تأكيد عضوية جميع الأعضاء، لكن لن تُفقد أي بيانات۔"
+  ],
+  [
+    "Confirm",
+    "تأكيد"
+  ],
+  [
+    "The organization's cryptographic keys have been rotated successfully and membership confirmation requests for all members have been sent out.",
+    "تم تدوير المفاتيح التشفيرية للمؤسسة بنجاح، وأُرسلت طلبات تأكيد العضوية إلى جميع الأعضاء۔"
+  ],
+  [
+    "Do you want to enable Directory Sync via SCIM for this organization? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "هل تريد تفعيل مزامنة الدليل عبر SCIM لهذه المؤسسة؟ ستحصل على رابط فريد لإعداده في خادم Active Directory أو LDAP لديك، لمزامنة بيانات الأعضاء وتهيئة حساباتهم۔"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "هل تريد تعطيل مزامنة الدليل؟ بعد التعطيل، لن تتم مزامنة بيانات الأعضاء أو تهيئة حساباتهم تلقائيًا۔"
+  ],
+  [
+    "Security",
+    "الأمان"
+  ],
+  [
+    "Rotate Cryptographic Keys",
+    "تدوير المفاتيح التشفيرية"
+  ],
+  [
+    "Change Organization Name",
+    "تغيير اسم المؤسسة"
+  ],
+  [
+    "Directory Sync",
+    "مزامنة الدليل"
+  ],
+  [
+    "Enable Directory Sync",
+    "تفعيل مزامنة الدليل"
+  ],
+  [
+    "SCIM Tenant Url",
+    "رابط مستأجر SCIM"
+  ],
+  [
+    "Tenant URL",
+    "رابط المستأجر"
+  ],
+  [
+    "SCIM Secret Token",
+    "الرمز السري لـ SCIM"
+  ],
+  [
+    "Secret Token",
+    "الرمز السري"
+  ],
+  [
+    "Organizations allow you to securely share passwords, documents and other data within your family, team or any other kind of group!",
+    "المؤسسات تتيح لك مشاركة كلمات المرور والمستندات وبيانات أخرى بأمان ضمن عائلتك أو فريقك أو أي مجموعة أخرى!"
+  ],
+  [
+    "Failed to scan QR code. Error: ",
+    "فشل مسح رمز QR. الخطأ: "
+  ],
+  [
+    "Unable to stop the QR scanner. Please close and reopen the app.",
+    "تعذّر إيقاف ماسح QR. يرجى إغلاق التطبيق وإعادة فتحه۔"
+  ],
+  [
+    "Public Key Fingerprint",
+    "بصمة المفتاح العام"
+  ],
+  [
+    "Back To Login",
+    "العودة لتسجيل الدخول"
+  ],
+  [
+    "Please enter your email address and new master password.",
+    "الرجاء إدخال بريدك الإلكتروني وكلمة المرور الرئيسية الجديدة۔"
+  ],
+  [
+    "New Master Password",
+    "كلمة المرور الرئيسية الجديدة"
+  ],
+  [
+    "WARNING: Weak Password!",
+    "تحذير: كلمة مرور ضعيفة!"
+  ],
+  [
+    "IMPORTANT, READ CAREFULLY: {0} is designed in a way that makes it impossible for us to access the data encrypted in any of your vaults even if we wanted to. While this is essential to ensuring the security of your data, it also has the following implications:",
+    "مهم، اقرأ بعناية: {0} مصمم بطريقة تجعل من المستحيل علينا الوصول إلى البيانات المشفّرة في أي من خزائنك، حتى لو أردنا ذلك۔ وبينما هذا ضروري لضمان أمان بياناتك، فإنه يترتب عليه الآثار التالية:"
+  ],
+  [
+    "Any data stored in your private vault can not be recovered and will be permantently lost.",
+    "لا يمكن استعادة أي بيانات مخزنة في خزنتك الخاصة، وستُفقد نهائيًا۔"
+  ],
+  [
+    "All your organization memberships will be suspended temporarily until confirmed by the organization owner.",
+    "سيتم تعليق عضويتك في كل المؤسسات مؤقتًا إلى أن يؤكدها مالك المؤسسة۔"
+  ],
+  [
+    "All members of organizations you own will be suspended temporarily until confirmed by you.",
+    "ستُعلَّق عضوية جميع الأعضاء في المؤسسات التي تملكها مؤقتًا حتى تؤكد عضويتهم۔"
+  ],
+  [
+    "Please enter a master password!",
+    "الرجاء إدخال كلمة المرور الرئيسية!"
+  ],
+  [
+    "All data in your personal vault **WILL BE DELETED** and cannot be recovered!",
+    "سيتم **حذف كل البيانات** في خزنتك الشخصية ولا يمكن استعادتها!"
+  ],
+  [
+    "Delete data and recover account",
+    "حذف البيانات واستعادة الحساب"
+  ],
+  [
+    "Account recovery successful!",
+    "تمت استعادة الحساب بنجاح!"
+  ],
+  [
+    "Account Recovery",
+    "استعادة الحساب"
+  ],
+  [
+    "Report Errors",
+    "الإبلاغ عن الأخطاء"
+  ],
+  [
+    "{0} Errors Detected",
+    "تم رصد أخطاء: {0}"
+  ],
+  [
+    "Padloc has registered {0} errors during your use of the app. These errors may not have any impact on functionality and can often be ignored, but reporting them may help us diagnose problems, identify possible failure modes and generally improve the stability of the app.",
+    "سجّل Padloc {0} من الأخطاء أثناء استخدامك للتطبيق۔ قد لا يكون لهذه الأخطاء أي تأثير على الوظائف، ويمكن تجاهلها في كثير من الأحيان، لكن الإبلاغ عنها قد يساعدنا في تشخيص المشكلات وتحديد أنماط الفشل المحتملة وتحسين استقرار التطبيق بشكل عام۔"
+  ],
+  [
+    "All Security Reports have been disabled.",
+    "تم تعطيل كل تقارير الأمان۔"
+  ],
+  [
+    "Enable In Settings",
+    "التفعيل من الإعدادات"
+  ],
+  [
+    "Nothing Found",
+    "لم يتم العثور على شيء"
+  ],
+  [
+    "Text Mode",
+    "وضع النص"
+  ],
+  [
+    "Bold",
+    "غامق"
+  ],
+  [
+    "Italic",
+    "مائل"
+  ],
+  [
+    "Strikethrough",
+    "يتوسطه خط"
+  ],
+  [
+    "Unordered List",
+    "قائمة نقطية"
+  ],
+  [
+    "Ordered List",
+    "قائمة مرقمة"
+  ],
+  [
+    "Blockquote",
+    "اقتباس"
+  ],
+  [
+    "Code Block",
+    "كتلة كود"
+  ],
+  [
+    "Insert Horizontal Line",
+    "إدراج خط أفقي"
+  ],
+  [
+    "Are you sure you want to change your email address to {0}? Please enter your master password to continue.",
+    "هل أنت متأكد من تغيير بريدك الإلكتروني إلى {0}؟ الرجاء إدخال كلمة المرور الرئيسية للمتابعة۔"
+  ],
+  [
+    "WARNING: You'll be suspended from any organizations you're not an owner of and will lose access to any shared vaults of that organization until the organization owner unsuspends you.",
+    "تحذير: سيتم تعليق عضويتك في أي مؤسسة لست مالكًا لها، وستفقد الوصول إلى أي خزائن مشتركة تابعة لتلك المؤسسة إلى أن يرفع مالك المؤسسة التعليق عنك۔"
+  ],
+  [
+    "Change Email Address",
+    "تغيير البريد الإلكتروني"
+  ],
+  [
+    "Your email address has been changed successfully!",
+    "تم تغيير بريدك الإلكتروني بنجاح!"
+  ],
+  [
+    "Do you really want to log out?",
+    "هل تريد تسجيل الخروج فعلًا؟"
+  ],
+  [
+    "Log Out",
+    "تسجيل الخروج"
+  ],
+  [
+    "Please enter your master password to proceed.",
+    "الرجاء إدخال كلمة المرور الرئيسية للمتابعة۔"
+  ],
+  [
+    "Delete Account",
+    "حذف الحساب"
+  ],
+  [
+    "Are you sure you want to delete this account? All associated vaults and the data within them will be lost and any active subscriptions will be canceled immediately. This action can not be undone!",
+    "هل أنت متأكد من حذف هذا الحساب؟ ستُفقد جميع الخزائن المرتبطة به وكل البيانات المخزنة فيها، وستُلغى أي اشتراكات نشطة فورًا۔ لا يمكن التراجع عن هذا الإجراء!"
+  ],
+  [
+    "The following organizations are owned by you and will be deleted along with your account:",
+    "المؤسسات التالية مملوكة لك وسيتم حذفها مع حسابك:"
+  ],
+  [
+    "Account",
+    "الحساب"
+  ],
+  [
+    "Profile",
+    "الملف الشخصي"
+  ],
+  [
+    "Email",
+    "البريد الإلكتروني"
+  ],
+  [
+    "Display Name",
+    "اسم العرض"
+  ],
+  [
+    "Billing",
+    "الفوترة"
+  ],
+  [
+    "Display",
+    "العرض"
+  ],
+  [
+    "Theme",
+    "السمة"
+  ],
+  [
+    "Favicons",
+    "أيقونات المواقع"
+  ],
+  [
+    "If this option is enabled, {0} will automatically load and display website icons for vault items that have at least one URL field.",
+    "إذا فعّلت هذا الخيار، سيقوم {0} بتحميل أيقونات المواقع وعرضها تلقائيًا لعناصر الخزنة التي تحتوي على حقل رابط واحد على الأقل۔"
+  ],
+  [
+    "Enable Favicons",
+    "تفعيل أيقونات المواقع"
+  ],
+  [
+    "Masked Fields",
+    "الحقول المخفية"
+  ],
+  [
+    "If this option is enabled, masked fields such as passwords or credit card numbers will be unmasked when you move your mouse over them. Disable this option if you would rather use an explicit button.",
+    "عند تفعيل هذا الخيار، تظهر محتويات الحقول المخفية، مثل كلمات المرور أو أرقام بطاقات الائتمان، عند تمرير مؤشر الفأرة فوقها۔ عطّل هذا الخيار إذا كنت تفضّل الضغط على زر الإظهار۔"
+  ],
+  [
+    "Reveal On Hover",
+    "الإظهار عند وضع المؤشر فوق الحقل"
+  ],
+  [
+    "Extension",
+    "الإضافة"
+  ],
+  [
+    "Badge",
+    "الشارة"
+  ],
+  [
+    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
+    "إذا فعّلت هذا الخيار، ستعرض أيقونة الإضافة شارة بعدد العناصر المطابقة (إن وجدت) للتبويب النشط حاليًا۔ ملاحظة: قد يستغرق تغيير هذا الإعداد دقيقة كاملة حتى يسري۔"
+  ],
+  [
+    "Enable Badge",
+    "تفعيل الشارة"
+  ],
+  [
+    "Please enter your current password!",
+    "الرجاء إدخال كلمة المرور الحالية!"
+  ],
+  [
+    "Change Master Password",
+    "تغيير كلمة المرور الرئيسية"
+  ],
+  [
+    "Enter Current Password",
+    "أدخل كلمة المرور الحالية"
+  ],
+  [
+    "Now choose a new master password!",
+    "الآن اختر كلمة مرور رئيسية جديدة!"
+  ],
+  [
+    "Enter New Password",
+    "أدخل كلمة المرور الجديدة"
+  ],
+  [
+    "Please enter a password!",
+    "الرجاء إدخال كلمة المرور!"
+  ],
+  [
+    "Please confirm your new password!",
+    "الرجاء تأكيد كلمة المرور الجديدة!"
+  ],
+  [
+    "Repeat New Password",
+    "أعد إدخال كلمة المرور الجديدة"
+  ],
+  [
+    "Master password changed successfully.",
+    "تم تغيير كلمة المرور الرئيسية بنجاح۔"
+  ],
+  [
+    "Are you sure you want to disable biometric unlock for this device?",
+    "هل أنت متأكد من تعطيل الفتح البيومتري لهذا الجهاز؟"
+  ],
+  [
+    "Disable",
+    "تعطيل"
+  ],
+  [
+    "Disable Biometric Unlock",
+    "تعطيل الفتح البيومتري"
+  ],
+  [
+    "What kind of multi-factor authenticator would you like to add?",
+    "ما طريقة المصادقة متعددة العوامل التي تريد إضافتها؟"
+  ],
+  [
+    "Failed to add authenticator",
+    "تعذّرت إضافة طريقة المصادقة۔"
+  ],
+  [
+    "Are you sure you want to delete this authenticator?",
+    "هل أنت متأكد من حذف طريقة المصادقة هذه؟"
+  ],
+  [
+    "Delete Authenticator",
+    "حذف طريقة المصادقة"
+  ],
+  [
+    "Are you sure you want to revoke this session?",
+    "هل أنت متأكد من إلغاء هذه الجلسة؟"
+  ],
+  [
+    "Revoke",
+    "إبطال"
+  ],
+  [
+    "Revoke Session",
+    "إلغاء الجلسة"
+  ],
+  [
+    "Are you sure you want to remove this device from your trusted devices?",
+    "هل أنت متأكد من إزالة هذا الجهاز من أجهزتك الموثوقة؟"
+  ],
+  [
+    "Remove Trusted Device",
+    "إزالة الجهاز الموثوق"
+  ],
+  [
+    "The test was successfull!",
+    "نجح الاختبار!"
+  ],
+  [
+    "Test Authenticator",
+    "اختبار طريقة المصادقة"
+  ],
+  [
+    "Test failed!",
+    "فشل الاختبار!"
+  ],
+  [
+    "Test failed! Error: {0}",
+    "فشل الاختبار! الخطأ: {0}"
+  ],
+  [
+    "Are you sure you want to revoke biometric unlock for the device \"{0}\"?",
+    "هل أنت متأكد من إلغاء الفتح البيومتري للجهاز «{0}»؟"
+  ],
+  [
+    "Revoke Biometric Unlock",
+    "إلغاء الفتح البيومتري"
+  ],
+  [
+    "Multi-Factor Authentication",
+    "المصادقة متعددة العوامل"
+  ],
+  [
+    "not activated",
+    "غير مفعّلة"
+  ],
+  [
+    "revoked",
+    "ملغاة"
+  ],
+  [
+    "never",
+    "أبدًا"
+  ],
+  [
+    "Test",
+    "اختبار"
+  ],
+  [
+    "Add MFA Method",
+    "إضافة طريقة مصادقة متعددة العوامل"
+  ],
+  [
+    "Active Sessions",
+    "الجلسات النشطة"
+  ],
+  [
+    "Active sessions indicate which devices or browsers are currently logged into your account. Note that sessions are not automatically revoked if you close or uninstall the Padloc app (or close the browser tab if you're using the web app). So it's possible that some devices that you haven't used Padloc on in a while still show up as active sessions. If you're unsure which device a session belongs to, simply revoke it.",
+    "تُبيّن الجلسات النشطة الأجهزة أو المتصفحات التي سُجّل الدخول إلى حسابك منها ولا يزال تسجيل الدخول قائمًا عليها۔ لا تُلغى الجلسات تلقائيًا عند إغلاق تطبيق Padloc أو إلغاء تثبيته (أو عند إغلاق علامة تبويب المتصفح إذا كنت تستخدم تطبيق الويب). لذلك قد تظهر جلسات نشطة لأجهزة لم تستخدم عليها Padloc منذ فترة۔ إذا لم تكن متأكدًا من الجهاز المرتبط بإحدى الجلسات، فألغِها۔"
+  ],
+  [
+    "Unknown",
+    "غير معروف"
+  ],
+  [
+    "Unknown City",
+    "مدينة غير معروفة"
+  ],
+  [
+    "Unknown Country",
+    "دولة غير معروفة"
+  ],
+  [
+    "Unknown Device",
+    "جهاز غير معروف"
+  ],
+  [
+    "Current Session",
+    "الجلسة الحالية"
+  ],
+  [
+    "Trusted Devices",
+    "الأجهزة الموثوقة"
+  ],
+  [
+    "Trusted devices are devices that are excluded from multi-factor authentication, which means that logging in from these devices will only require your email and master password. If you have lost or don't recognise any of these devices, please make sure to remove them.",
+    "الأجهزة الموثوقة هي أجهزة مستثناة من المصادقة متعددة العوامل، أي أن تسجيل الدخول من هذه الأجهزة لا يتطلب إلا بريدك الإلكتروني وكلمة المرور الرئيسية۔ إذا فقدت أيًا من هذه الأجهزة أو لم تتعرف على أي منها، فتأكد من إزالتها۔"
+  ],
+  [
+    "Current Device",
+    "الجهاز الحالي"
+  ],
+  [
+    "You don't have any trusted devices yet.",
+    "ليس لديك أي أجهزة موثوقة بعد۔"
+  ],
+  [
+    "Supported",
+    "مدعوم"
+  ],
+  [
+    "Not Supported",
+    "غير مدعوم"
+  ],
+  [
+    "Weak Passwords",
+    "كلمات المرور الضعيفة"
+  ],
+  [
+    "Reused Passwords",
+    "كلمات المرور المعاد استخدامها"
+  ],
+  [
+    "Compromised Passwords",
+    "كلمات المرور المسرّبة"
+  ],
+  [
+    "Expiring or Expired Items",
+    "عناصر قاربت صلاحيتها على الانتهاء أو انتهت صلاحيتها"
+  ],
+  [
+    "Email Notifications",
+    "إشعارات البريد الإلكتروني"
+  ],
+  [
+    "Failed Login Attempts",
+    "محاولات تسجيل الدخول الفاشلة"
+  ],
+  [
+    "New Logins (on new or untrusted devices)",
+    "تسجيلات الدخول الجديدة (من الأجهزة الجديدة أو غير الموثوقة)"
+  ],
+  [
+    "Auto Lock",
+    "القفل التلقائي"
+  ],
+  [
+    "Lock Automatically",
+    "القفل تلقائيًا"
+  ],
+  [
+    " min",
+    " د"
+  ],
+  [
+    "After",
+    "بعد"
+  ],
+  [
+    "Please enter the new tag name.",
+    "الرجاء إدخال اسم الوسم الجديد۔"
+  ],
+  [
+    "Rename Tag",
+    "إعادة تسمية الوسم"
+  ],
+  [
+    "Create Tag",
+    "إنشاء وسم"
+  ],
+  [
+    "Are you sure you want to delete this tag? This will remove it from all vault items.",
+    "هل أنت متأكد من حذف هذا الوسم؟ سيُزال من جميع عناصر الخزنة۔"
+  ],
+  [
+    "Delete Tag",
+    "حذف الوسم"
+  ],
+  [
+    "You don't have any tags yet.",
+    "ليس لديك أي وسوم بعد۔"
+  ],
+  [
+    "Rename",
+    "إعادة تسمية"
+  ],
+  [
+    "Unlist",
+    "إخفاء من القائمة"
+  ],
+  [
+    "Unlisted",
+    "الوسوم المخفية"
+  ],
+  [
+    "Unlisted tags still show up on vault items but are hidden from the main menu and from suggestions.",
+    "الوسوم المخفية تظل ظاهرة على عناصر الخزنة، لكنها لا تظهر في القائمة الرئيسية أو في الاقتراحات۔"
+  ],
+  [
+    "You don't have any unlisted tags.",
+    "ليس لديك أي وسوم مخفية۔"
+  ],
+  [
+    "Remove From Unlisted",
+    "إلغاء الإخفاء"
+  ],
+  [
+    "Tools",
+    "الأدوات"
+  ],
+  [
+    "Import / Export",
+    "الاستيراد / التصدير"
+  ],
+  [
+    "Import...",
+    "استيراد..."
+  ],
+  [
+    "Export...",
+    "تصدير..."
+  ],
+  [
+    "Type tag name...",
+    "اكتب اسم الوسم..."
+  ],
+  [
+    "Choose A Template",
+    "اختر قالبًا"
+  ],
+  [
+    "Invalid Code",
+    "رمز غير صحيح"
+  ],
+  [
+    "Welcome back! Please enter your master password to unlock the app.",
+    "مرحبًا بعودتك! أدخل كلمة المرور الرئيسية لفتح التطبيق۔"
+  ],
+  [
+    "Logged In As",
+    "مسجل الدخول باسم"
+  ],
+  [
+    "Unlock",
+    "فتح"
+  ],
+  [
+    "Failed to unlock too many times. You will have to login again.",
+    "تجاوزت الحد المسموح به لمحاولات الفتح الفاشلة۔ يجب تسجيل الدخول مرة أخرى۔"
+  ],
+  [
+    "Failed To Unlock",
+    "فشل فتح القفل"
+  ],
+  [
+    "Wrong password! Please try again.",
+    "كلمة المرور غير صحيحة! حاول مرة أخرى۔"
+  ],
+  [
+    "Are you sure you want to log out of this account?",
+    "هل أنت متأكد من تسجيل الخروج من هذا الحساب؟"
+  ],
+  [
+    "Biometric unlock expired. Complete setup to reeneable.",
+    "انتهت صلاحية الفتح البيومتري۔ أكمل الإعداد لإعادة تفعيله۔"
+  ],
+  [
+    "Biometric Unlock Failed",
+    "فشل الفتح البيومتري"
+  ],
+  [
+    "Biometric unlock failed! Reason: {0}",
+    "فشل الفتح البيومتري! السبب: {0}"
+  ],
+  [
+    "Storage limit exceeded!",
+    "تم تجاوز حد التخزين!"
+  ],
+  [
+    "Upload failed! Please try again!",
+    "فشل الرفع! حاول مرة أخرى!"
+  ],
+  [
+    "Upload Attachment",
+    "رفع مرفق"
+  ],
+  [
+    "uploading... {0}/{1}",
+    "جارٍ الرفع... {0}/{1}"
+  ],
+  [
+    "Unkown File Type",
+    "نوع ملف غير معروف"
+  ],
+  [
+    "Retry Upload",
+    "إعادة محاولة الرفع"
+  ],
+  [
+    "Upload",
+    "رفع"
+  ],
+  [
+    "Please enter a Vault name!",
+    "الرجاء إدخال اسم الخزنة!"
+  ],
+  [
+    "Vault name required!",
+    "اسم الخزنة مطلوب!"
+  ],
+  [
+    "Please enter a different Vault name!",
+    "الرجاء إدخال اسم مختلف للخزنة!"
+  ],
+  [
+    "Reserved Name!",
+    "اسم محجوز!"
+  ],
+  [
+    "Please assign at least one member or group to this vault!",
+    "امنح عضوًا واحدًا أو مجموعةً واحدةً على الأقل حق الوصول إلى هذه الخزنة!"
+  ],
+  [
+    "Are you sure you want to delete this vault? All the data stored in it will be lost! This action can not be undone.",
+    "هل أنت متأكد من حذف هذه الخزنة؟ ستُفقد كل البيانات المخزنة فيها! لا يمكن التراجع عن هذا الإجراء۔"
+  ],
+  [
+    "Delete Vault",
+    "حذف الخزنة"
+  ],
+  [
+    "Vault deleted successfully!",
+    "تم حذف الخزنة بنجاح!"
+  ],
+  [
+    "No vault selected.",
+    "لم يتم تحديد خزنة۔"
+  ],
+  [
+    "No Groups have been given access to this vault yet.",
+    "لم تُمنح أي مجموعات حق الوصول إلى هذه الخزنة بعد۔"
+  ],
+  [
+    "No Members have been given access to this vault yet.",
+    "لم يُمنح أي أعضاء حق الوصول إلى هذه الخزنة بعد۔"
+  ],
+  [
+    "The app could not establish a connection with our servers, please check your internet connection or try again later!",
+    "لم يتمكن التطبيق من الاتصال بخوادمنا۔ يرجى التحقق من اتصالك بالإنترنت أو المحاولة لاحقًا!"
+  ],
+  [
+    "You don't have any items with weak passwords!",
+    "ليس لديك أي عناصر بكلمات مرور ضعيفة!"
+  ],
+  [
+    "You don't have any items with reused passwords!",
+    "ليس لديك أي عناصر بكلمات مرور مُعاد استخدامها!"
+  ],
+  [
+    "You don't have any items with compromised passwords!",
+    "ليس لديك أي عناصر بكلمات مرور مسرّبة!"
+  ],
+  [
+    "You don't have any expired items!",
+    "ليس لديك أي عناصر منتهية الصلاحية!"
+  ],
+  [
+    "You don't have any insecure items!",
+    "ليس لديك أي عناصر غير آمنة!"
+  ],
+  [
+    "Expired Items",
+    "عناصر منتهية الصلاحية"
+  ],
+  [
+    "Insecure",
+    "غير آمن"
+  ],
+  [
+    "Passwords are considered weak if they're too short, don't have a lot of variation or contain commonly used words or phrases. These passwords generally don't offer enough protection against automated guessing attempts and should be replaced with strong, randomly generated passwords.",
+    "تُعتبر كلمات المرور ضعيفة إذا كانت قصيرة جدًا، أو تفتقر إلى التنوع، أو تحتوي على كلمات أو عبارات شائعة الاستخدام۔ وعادةً لا توفر هذه الكلمات حماية كافية ضد محاولات التخمين الآلي، ويجب استبدالها بكلمات مرور قوية وعشوائية الإنشاء۔"
+  ],
+  [
+    "Using the same password in multiple places is strongly discouraged as a data leak in one of those places will automatically compromise all other accounts/logins using the same password. We recommend generating strong, random and unique passwords for every single vault item.",
+    "استخدام كلمة المرور نفسها في أكثر من مكان غير مستحسن بشدة، لأن تسريب البيانات من أحد تلك الأماكن سيعرّض تلقائيًا كل الحسابات الأخرى التي تستخدم كلمة المرور نفسها للخطر۔ ننصح بإنشاء كلمات مرور قوية وعشوائية وفريدة لكل عنصر في الخزنة۔"
+  ],
+  [
+    "Compromised passwords are those that have been identified as having been leaked in the past by comparing them against a database of known data breaches. These passwords can no longer be considered secure and should be changed immediately.",
+    "كلمات المرور المسرّبة هي التي تم رصد تسريبها في الماضي عبر مقارنتها بقاعدة بيانات لاختراقات معروفة۔ لم تعد هذه الكلمات تُعتبر آمنة، ويجب تغييرها فورًا۔"
+  ],
+  [
+    "Expired items are those that have been identified as being past their set expiry date, which haven't been updated in a given number of days. These items should be rotated as soon as possible.",
+    "العناصر المنتهية الصلاحية هي التي تجاوزت تاريخ انتهائها المحدد، ولم يتم تحديثها خلال عدد معين من الأيام۔ ينبغي تغييرها في أقرب وقت ممكن۔"
+  ],
+  [
+    "One-Time Password",
+    "كلمة مرور لمرة واحدة"
+  ],
+  [
+    "Card Number",
+    "رقم البطاقة"
+  ],
+  [
+    "Card Owner",
+    "مالك البطاقة"
+  ],
+  [
+    "Valid Until",
+    "صالحة حتى"
+  ],
+  [
+    "CVC",
+    "رمز CVC"
+  ],
+  [
+    "Notes",
+    "ملاحظات"
+  ],
+  [
+    "Other Username",
+    "اسم مستخدم آخر"
+  ],
+  [
+    "Cardholder Name",
+    "اسم حامل البطاقة"
+  ],
+  [
+    "Expiry Date",
+    "تاريخ الانتهاء"
+  ],
+  [
+    "Zip Code",
+    "الرمز البريدي"
+  ],
+  [
+    "Full Name",
+    "الاسم الكامل"
+  ],
+  [
+    "Phone Number",
+    "رقم الهاتف"
+  ],
+  [
+    "Address 1",
+    "العنوان 1"
+  ],
+  [
+    "Address 2",
+    "العنوان 2"
+  ],
+  [
+    "City",
+    "المدينة"
+  ],
+  [
+    "Country",
+    "الدولة"
+  ],
+  [
+    "State",
+    "المنطقة"
+  ],
+  [
+    "{0} on {1}",
+    "{0} على {1}"
+  ],
+  [
+    "{0} Device",
+    "جهاز {0}"
+  ],
+  [
+    "Authentication type not supported!",
+    "نوع المصادقة غير مدعوم!"
+  ],
+  [
+    "Setup Canceled",
+    "تم إلغاء الإعداد"
+  ],
+  [
+    "The request was canceled.",
+    "تم إلغاء الطلب۔"
+  ],
+  [
+    "Your account has been frozen, meaning you can still access your existing data, but you won't be able to create new vault items or edit existing ones.",
+    "تم تجميد حسابك، أي أنه ما زال بإمكانك الوصول إلى بياناتك الحالية، لكنك لن تتمكن من إنشاء عناصر جديدة في الخزنة أو تعديل العناصر الموجودة۔"
+  ],
+  [
+    "Your account has been suspended, meaning you can no longer use this service. If you believe your account has been suspended in error, please contact your service administrator or customer support.",
+    "تم تعليق حسابك، ولم يعد بإمكانك استخدام هذه الخدمة۔ إذا كنت تعتقد أن حسابك عُلّق عن طريق الخطأ، فتواصل مع مسؤول الخدمة أو دعم العملاء۔"
+  ],
+  [
+    "You don't currently have permission to use this service. Please contact the service administrator to request access.",
+    "ليس لديك صلاحية استخدام هذه الخدمة حاليًا۔ يرجى التواصل مع مسؤول الخدمة لطلب الوصول۔"
+  ],
+  [
+    "Active",
+    "نشط"
+  ],
+  [
+    "Account Deleted",
+    "الحساب محذوف"
+  ],
+  [
+    "Account Frozen",
+    "الحساب مجمّد"
+  ],
+  [
+    "Account Suspended",
+    "الحساب معلّق"
+  ],
+  [
+    "Access Denied",
+    "تم رفض الوصول"
+  ],
+  [
+    "Your session has expired. Please log in again!",
+    "انتهت صلاحية جلستك۔ يرجى تسجيل الدخول مرة أخرى!"
+  ],
+  [
+    "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
+    "بعض البيانات المرتبطة بحسابك حُفظت بنسخة أحدث من هذا التطبيق ولا يمكن فك ترميزها۔ يرجى تثبيت أحدث نسخة!"
+  ],
+  [
+    "Update Required",
+    "مطلوب تحديث"
+  ],
+  [
+    "Are you sure you want to leave this page? Any changes will be lost.",
+    "هل أنت متأكد من مغادرة هذه الصفحة؟ ستضيع أي تغييرات۔"
+  ],
+  [
+    "A new update is ready to install! Do you want to install it now?",
+    "يوجد تحديث جديد جاهز للتثبيت! هل تريد تثبيته الآن؟"
+  ],
+  [
+    "Install & Reload",
+    "تثبيت وإعادة التحميل"
+  ],
+  [
+    "Later",
+    "لاحقًا"
+  ],
+  [
+    "Update Available",
+    "يتوفر تحديث"
+  ],
+  [
+    "Created",
+    "تاريخ الإنشاء"
+  ],
+  [
+    "Orgs",
+    "المؤسسات"
+  ],
+  [
+    "owner",
+    "مالك"
+  ],
+  [
+    "Raw Data",
+    "البيانات الخام"
+  ],
+  [
+    "Done",
+    "تم"
+  ],
+  [
+    "Accounts",
+    "الحسابات"
+  ],
+  [
+    "Logs",
+    "السجلات"
+  ],
+  [
+    "lines",
+    "أسطر"
+  ],
+  [
+    "Time",
+    "الوقت"
+  ],
+  [
+    "Class",
+    "الفئة"
+  ],
+  [
+    "User",
+    "المستخدم"
+  ],
+  [
+    "Device",
+    "الجهاز"
+  ],
+  [
+    "App Version",
+    "إصدار التطبيق"
+  ],
+  [
+    "Location",
+    "الموقع"
+  ],
+  [
+    "Unknown Location",
+    "موقع غير معروف"
+  ],
+  [
+    "Changes",
+    "التغييرات"
+  ],
+  [
+    "Object",
+    "الكائن"
+  ],
+  [
+    "Audit Logs",
+    "سجلات التدقيق"
+  ],
+  [
+    "API Requests",
+    "طلبات API"
+  ],
+  [
+    "Display events between",
+    "عرض الأحداث بين"
+  ],
+  [
+    "and",
+    "و"
+  ],
+  [
+    "Apply",
+    "تطبيق"
+  ],
+  [
+    "Filter By Email Address...",
+    "تصفية حسب البريد الإلكتروني..."
+  ],
+  [
+    "Action",
+    "الإجراء"
+  ],
+  [
+    "Endpoint",
+    "نقطة النهاية"
+  ],
+  [
+    "Response Time",
+    "زمن الاستجابة"
+  ],
+  [
+    "Delete Org",
+    "حذف المؤسسة"
+  ],
+  [
+    "Org",
+    "مؤسسة"
+  ],
+  [
+    "admin",
+    "مسؤول"
+  ],
+  [
+    "Request",
+    "الطلب"
+  ],
+  [
+    "Method",
+    "الطريقة"
+  ],
+  [
+    "Params",
+    "المعاملات"
+  ],
+  [
+    "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
+    "مُنحت حق الوصول إلى هذه الخزنة، لكن للاطلاع على محتوياتها يجب أولًا أن يسجّل الدخول إلى حسابه شخص آخر يمكنه الوصول إليها۔ سيختفي هذا التحذير تلقائيًا عندما يصبح بإمكانك الوصول إلى الخزنة بالكامل۔"
+  ],
+  [
+    "Local changes to this vault could not be synchronized because there was a problem retrieving information for this vault's organization. If this problem persists please contact customer support!",
+    "تعذّرت مزامنة التغييرات المحلية في هذه الخزنة بسبب مشكلة في استرجاع معلومات مؤسسة هذه الخزنة۔ إذا استمرت المشكلة، يرجى التواصل مع الدعم الفني!"
+  ],
+  [
+    "Syncing local changes failed because the organization this vault belongs to is frozen.",
+    "فشلت مزامنة التغييرات المحلية لأن المؤسسة التي تتبع لها هذه الخزنة مجمّدة۔"
+  ],
+  [
+    "Syncing local changes failed because you don't have write permissions for this vault.",
+    "فشلت مزامنة التغييرات المحلية لأنه ليس لديك صلاحية الكتابة في هذه الخزنة۔"
+  ],
+  [
+    "This group name is not available!",
+    "اسم المجموعة غير متاح!"
+  ],
+  [
+    "Open",
+    "فتح"
+  ],
+  [
+    "Date",
+    "التاريخ"
+  ],
+  [
+    "Month",
+    "الشهر"
+  ],
+  [
+    "Credit Card Number",
+    "رقم البطاقة الائتمانية"
+  ],
+  [
+    "PIN",
+    "رقم التعريف الشخصي (PIN)"
+  ],
+  [
+    "Plain Text",
+    "نص عادي"
+  ],
+  [
+    "Richtext / Markdown",
+    "نص منسق / Markdown"
+  ],
+  [
+    "Website / App",
+    "موقع / تطبيق"
+  ],
+  [
+    "Computer",
+    "حاسوب"
+  ],
+  [
+    "Credit Card",
+    "بطاقة ائتمان"
+  ],
+  [
+    "Bank Account",
+    "حساب بنكي"
+  ],
+  [
+    "Account Owner",
+    "صاحب الحساب"
+  ],
+  [
+    "IBAN",
+    "IBAN"
+  ],
+  [
+    "BIC",
+    "BIC"
+  ],
+  [
+    "Card PIN",
+    "رقم PIN للبطاقة"
+  ],
+  [
+    "WIFI Password",
+    "كلمة مرور شبكة WIFI"
+  ],
+  [
+    "Passport",
+    "جواز سفر"
+  ],
+  [
+    "Passport Number",
+    "رقم جواز السفر"
+  ],
+  [
+    "Birthdate",
+    "تاريخ الميلاد"
+  ],
+  [
+    "Birthplace",
+    "مكان الميلاد"
+  ],
+  [
+    "Issued On",
+    "تاريخ الإصدار"
+  ],
+  [
+    "Note",
+    "ملاحظة"
+  ],
+  [
+    "Authenticator",
+    "طريقة مصادقة"
+  ],
+  [
+    "Document",
+    "مستند"
+  ],
+  [
+    "Custom",
+    "مخصص"
+  ]
+]

@@ -80,6 +80,10 @@ export class WebPlatform extends StubPlatform implements Platform {
     async getDeviceInfo() {
         const { os, browser } = await browserInfo;
         const platform = (os.name && os.name.replace(" ", "")) || "";
+        // Set the document language so that language-specific CSS (e.g. the Arabic font rules) applies
+        if (typeof document !== "undefined") {
+            document.documentElement.lang = navigator.language || "en";
+        }
         return new DeviceInfo({
             platform,
             osVersion: (os.version && os.version.replace(" ", "")) || "",
