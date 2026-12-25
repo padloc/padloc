@@ -1,0 +1,143 @@
+import { strict as assert } from "assert";
+import { Server } from "http";
+import { AddressInfo } from "net";
+import { afterEach, beforeEach, suite, test } from "mocha";
+import { bytesToBase64 } from "@padloc/core/src/encoding";
+import { Org, ScimSettings } from "@padloc/core/src/org";
+import { getPlatform, setPlatform } from "@padloc/core/src/platform";
+import { OrgProvisioning } from "@padloc/core/src/provisioning";
+import { MemoryStorage } from "@padloc/core/src/storage";
+import { NodePlatform } from "@padloc/server/src/platform/node";
+import { ScimServer, ScimServerConfig } from "../src/scim";
+
+suite("SCIM permission matrix", () => {
+    const target = new Uint8Array(32).fill(1);
+    const other = new Uint8Array(32).fill(2);
+    const invalid = new Uint8Array(32).fill(3);
+    const credentials = [
+        { name: "missing token", token: undefined, query: false, denied: 400 },
+        { name: "invalid bearer", token: invalid, query: false, denied: 401 },
+        { name: "other organization's bearer", token: other, query: false, denied: 401 },
+        { name: "other organization's query token", token: other, query: true, denied: 401 },
+        { name: "matching bearer", token: target, query: false, denied: 0 },
+        { name: "matching query token", token: target, query: true, denied: 0 },
+    ];
+    let previous: ReturnType<typeof getPlatform>;
+    let storage: MemoryStorage;
+    let server: Server;
+    let events: string[];
+
+    beforeEach(async () => {
+        previous = getPlatform();
+        setPlatform(new NodePlatform());
+        storage = new MemoryStorage();
+        for (const [orgId, secret] of [
+            ["target", target],
+            ["other", other],
+        ] as const) {
+            const org = new Org();
+            org.id = orgId;
+            org.directory.syncProvider = "scim";
+            org.directory.scim = Object.assign(new ScimSettings(), { secret });
+            await storage.save(org);
+            // Both tenants deliberately use the same local resource IDs.
+            const users = [{ id: "user", userName: orgId + "@example.test", active: true, meta: {} }];
+            const groups = [{ id: "group", displayName: orgId, members: [], meta: {} }];
+            await storage.save(new OrgProvisioning({ orgId, metaData: { scim: { users, groups } } }));
+        }
+        const scim = new ScimServer(new ScimServerConfig(), storage);
+        events = [];
+        const record = (event: string) => async (_entry: unknown, orgId: string) => {
+            events.push(orgId + ":" + event);
+        };
+        scim.subscribe({
+            userCreated: record("POST Users"),
+            userUpdated: record("PATCH Users"),
+            userDeleted: record("DELETE Users"),
+            groupCreated: record("POST Groups"),
+            groupUpdated: record("PATCH Groups"),
+            groupDeleted: record("DELETE Groups"),
+        });
+        server = scim["_createServer"]();
+        await new Promise<void>((resolve, reject) => {
+            server.once("error", reject);
+            server.listen(0, "127.0.0.1", resolve);
+        });
+    });
+
+    afterEach(async () => {
+        setPlatform(previous);
+        await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
+    });
+
+    async function snapshot(id: string) {
+        return JSON.stringify([(await storage.get(Org, id)).toRaw(), (await storage.get(OrgProvisioning, id)).toRaw()]);
+    }
+
+    for (const resource of ["Users", "Groups"] as const) {
+        const users = resource === "Users";
+        const id = users ? "user" : "group";
+        const collection = users ? "users" : "groups";
+        const create = users
+            ? { userName: "new@example.test", name: { formatted: "New" }, active: true }
+            : { displayName: "New" };
+        const change = users ? { path: "active", value: false } : { path: "displayName", value: "Changed" };
+        const patch = { Operations: [{ op: "replace", ...change }] };
+        for (const [method, suffix, body, status] of [
+            ["GET", "", undefined, 200],
+            ["GET", "/" + id, undefined, 200],
+            ["POST", "", create, 201],
+            ["PATCH", "/" + id, patch, 200],
+            ["DELETE", "/" + id, undefined, 204],
+        ] as const) {
+            suite(method + " " + resource + suffix, () => {
+                for (const { name, token, query, denied } of credentials) {
+                    test(name, async () => {
+                        const before = await snapshot("target");
+                        const unrelated = await snapshot("other");
+                        const url = new URL(
+                            `http://127.0.0.1:${(server.address() as AddressInfo).port}/target/${resource}${suffix}`
+                        );
+                        const headers: Record<string, string> = { "Content-Type": "application/scim+json" };
+                        if (token) {
+                            if (query) url.searchParams.set("token", bytesToBase64(token));
+                            else headers.Authorization = "Bearer " + bytesToBase64(token);
+                        }
+                        const response = await fetch(url, { method, headers, body: JSON.stringify(body) });
+                        const text = await response.text();
+                        assert.equal(response.status, denied || status);
+                        assert.equal(await snapshot("other"), unrelated);
+                        if (denied || method === "GET") {
+                            assert.deepEqual(events, []);
+                            assert.equal(await snapshot("target"), before);
+                            const result = JSON.parse(text);
+                            if (denied) {
+                                assert.deepEqual(result.schemas, ["urn:ietf:params:scim:api:messages:2.0:Error"]);
+                                assert.equal(result.status, denied);
+                                assert.equal(result.Resources, undefined);
+                            } else {
+                                const stored = await storage.get(OrgProvisioning, "target");
+                                assert.deepEqual(result.Resources, stored.metaData.scim[collection]);
+                            }
+                            return;
+                        }
+                        assert.deepEqual(events, [`target:${method} ${resource}`]);
+                        const records = (await storage.get(OrgProvisioning, "target")).metaData.scim[collection];
+                        if (method === "POST") {
+                            assert.equal(records.length, 2);
+                            assert.equal(records[1].id, JSON.parse(text).id);
+                            assert.equal(
+                                users ? records[1].userName : records[1].displayName,
+                                users ? "new@example.test" : "New"
+                            );
+                        } else if (method === "PATCH") {
+                            assert.equal(records[0][change.path], change.value);
+                        } else {
+                            assert.deepEqual(records, []);
+                        }
+                    });
+                }
+            });
+        }
+    }
+});
