@@ -1,6 +1,6 @@
 {
     "name": "@padloc/admin",
-    "version": "4.4.0",
+    "version": "4.4.1",
     "author": "Martin Kleinschrodt <martin@maklesoft.com>",
     "license": "SEE LICENSE IN ../../../LICENSE-ENTERPRISE.txt",
     "private": true,
@@ -18,9 +18,9 @@
         "npm": "11.20.0"
     },
     "dependencies": {
-        "@padloc/app": "4.4.0",
-        "@padloc/core": "4.4.0",
-        "@padloc/locale": "4.4.0",
+        "@padloc/app": "4.4.1",
+        "@padloc/core": "4.4.1",
+        "@padloc/locale": "4.4.1",
         "@types/diff": "5.0.2",
         "diff": "5.2.2",
         "lit": "2.3.1"
@@ -40,7 +40,6 @@
         "webpack": "5.112.0",
         "webpack-cli": "5.1.4",
         "webpack-dev-server": "5.2.7",
-        "webpack-pwa-manifest": "4.3.0",
         "workbox-cli": "7.4.1",
         "workbox-webpack-plugin": "7.4.1"
     },

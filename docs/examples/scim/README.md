@@ -9,11 +9,15 @@ These are simple instructions to setup SCIM provisioning with Active Directory
    `PL_PROVISIONING_BACKEND=directory` and `PL_DIRECTORY_PROVIDERS=scim`).
 2. Go to your organization's settings in Padloc and enable Directory Sync. Take
    note of the `Tenant URL` and `Secret Token` values, as you'll need them in
-   step 4.
-3. In your Active Directory, create a new Enterprise application (you can name
+   step 5.
+3. To let this directory manage accounts across the entire server, set
+   `PL_PROVISIONING_DIRECTORY_TRUSTED_ORG_IDS` to the organization ID at the end
+   of the tenant URL and restart the server. Skip this step for
+   organization-only membership and group synchronization.
+4. In your Active Directory, create a new Enterprise application (you can name
    id "Padloc", for example) and choose Automatic provisioning.
-4. Enter the proper `Tenant URL` and `Secret Token` values you got from step 2.
-5. Test the connection, it should pass.
+5. Enter the proper `Tenant URL` and `Secret Token` values you got from step 2.
+6. Test the connection, it should pass.
 
 That is it. You can now optionally try "Provision on demand" to manually
 provision some user, or simply "Start provisioning" to get it automatically

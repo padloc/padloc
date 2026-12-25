@@ -6,7 +6,98 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to
 [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## 4.4.0 (Unreleased)
+## 4.4.1
+
+### Security fixes
+
+-   Prevent organization admins from changing member identities or taking
+    ownership of an organization without the owner's approval.
+-   Prevent suspended admins from updating organization settings or creating and
+    deleting shared vaults.
+-   Block suspended members from downloading attachments from shared vaults.
+-   Restrict server-wide account provisioning through SCIM to explicitly trusted
+    organizations.
+-   Fix a denial-of-service issue that could interrupt the server when
+    processing malformed SCIM requests.
+-   Prevent invalid or expired Stripe billing portal links and failed webhook
+    requests from disrupting the server.
+-   Remove the manual Stripe sync endpoint, which allowed unauthorized callers
+    to trigger billing updates.
+-   Update dependencies to address known vulnerabilities in the server, clients
+    and build tools.
+
+### Before upgrading a self-hosted server
+
+-   **MongoDB.** If you use MongoDB for storage or logging, make sure your
+    database server runs MongoDB 4.4 or later before upgrading Padloc.
+
+-   **Directory provisioning (enterprise).** If you use
+    `PL_PROVISIONING_BACKEND=directory`, set
+    `PL_PROVISIONING_DIRECTORY_TRUSTED_ORG_IDS` before restarting the server.
+    Enter a comma-separated list of organization IDs. Each ID is the last path
+    segment of the organization's SCIM tenant URL.
+
+    Only list organizations whose SCIM administrators may manage **all accounts
+    on this server**, including suspending users and removing provisioning
+    records for accounts and their organizations. Other organizations can still
+    synchronize their own members and groups.
+
+    If the list is empty or unset, SCIM leaves existing account provisioning
+    unchanged. New accounts remain unprovisioned, and suspending or deleting
+    users in the directory no longer revokes their server access.
+
+-   **Stripe billing (enterprise).** The manual `POST /sync` endpoint has been
+    removed. Remove any calls to it from your scripts or scheduled jobs.
+    Automatic billing sync and Stripe webhooks need no changes.
+-   **Mixpanel logging.** The server no longer supports Mixpanel. Before
+    restarting, unset any `PL_LOGGING_BACKEND` or `PL_LOGGING_SECONDARY_BACKEND`
+    set to `mixpanel`, or switch to a supported backend such as `std`. Remove
+    obsolete `PL_LOGGING_MIXPANEL_*` settings.
+
+### Bug fixes
+
+-   Import one-time password fields from 1Password exports even when the secret
+    was entered manually. ([#834](https://github.com/padloc/padloc/pull/834))
+-   Prompt users to set up biometric unlock again after migrating from the
+    previous mobile app. ([#832](https://github.com/padloc/padloc/pull/832))
+-   Fix the Android launcher icon and spacing around the system bars.
+    ([#833](https://github.com/padloc/padloc/pull/833))
+
+### New stuff & Improvements
+
+-   Open the relevant Stripe portal page directly when updating billing details,
+    payment methods or subscriptions.
+    ([#849](https://github.com/padloc/padloc/pull/849))
+
+### Self-hosting
+
+-   Use `/healthcheck` as a readiness probe. It now returns HTTP 503 when a
+    configured database, attachment storage or SMTP check fails or times out. If
+    you restrict S3 access by prefix, allow the server to list objects under
+    `__padloc_healthcheck__/`.
+    ([#853](https://github.com/padloc/padloc/pull/853))
+-   The default `void` logging backend now writes error diagnostics to the
+    server console. Use `std` to log other events as well.
+-   Add optional
+    [Better Stack error logging](enterprise/packages/server/README.md#logging)
+    to the enterprise server.
+    ([#853](https://github.com/padloc/padloc/pull/853))
+
+### Development & Build
+
+-   Add permission regression tests for the server and SCIM, including checks
+    for permission changes during active sessions.
+-   Add a [Compose deployment guide](deploy/compose/README.md) for deploying a
+    pinned server image and web app archive.
+    ([#841](https://github.com/padloc/padloc/pull/841))
+-   Include signed Android APKs and portable web app archives in release builds.
+    ([#830](https://github.com/padloc/padloc/pull/830),
+    [#840](https://github.com/padloc/padloc/pull/840))
+-   Verify existing prereleases before promotion and support web-only release
+    candidates. ([#831](https://github.com/padloc/padloc/pull/831),
+    [#852](https://github.com/padloc/padloc/pull/852))
+
+## 4.4.0
 
 ### New stuff & Improvements
 

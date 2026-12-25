@@ -119,11 +119,10 @@ suite("Organization SCIM credentials", () => {
         assert.equal(items[0].directory.scim, undefined);
     });
 
-    test("omits credentials from a suspended admin's update response", async () => {
+    test("rejects suspended admin updates without changing SCIM credentials", async () => {
         const api = controller(suspendedAdmin);
         const org = await api.getOrg("org");
-        const updated = await api.updateOrg(org);
-        assert.equal(updated.directory.scim, undefined);
+        await assert.rejects(api.updateOrg(org), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
         assert.deepEqual((await storage.get(Org, org.id)).directory.scim, scim);
     });
 

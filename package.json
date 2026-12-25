@@ -1,7 +1,7 @@
 {
     "name": "padloc",
     "private": true,
-    "version": "4.4.0",
+    "version": "4.4.1",
     "description": "A minimalist password manager",
     "author": "Martin Kleinschrodt <martin@maklesoft.com>",
     "license": "SEE LICENSE IN LICENSE.txt",
@@ -19,7 +19,6 @@
         "@types/node": "26.6.5",
         "concurrently": "7.6.0",
         "cypress": "16.2.0",
-        "http-server": "14.1.0",
         "maildev": "git+https://github.com/padloc/maildev.git#master",
         "prettier": "2.8.4",
         "ts-node": "10.9.2",
@@ -46,7 +45,6 @@
         "cordova:build:ios": "npm run build:ios --workspace @padloc/cordova",
         "cordova:build:ios:signed": "npm run build:ios:signed --workspace @padloc/cordova",
         "start": "npm run pwa:build && concurrently --kill-others \"npm run start --workspace @padloc/server\" \"npm run start --workspace @padloc/pwa\"",
-        "start:v3": "http-server cypress/fixtures/v3-client -s -p 8081 --proxy http://0.0.0.0:8081?",
         "dev": "concurrently --kill-others \"npm run dev --workspace @padloc/server\" \"npm run dev --workspace @padloc/pwa\"",
         "tauri:dev": "concurrently --kill-others \"npm run dev --workspace @padloc/server\" \"npm run dev --workspace @padloc/tauri\"",
         "tauri:update": "npm run update-tauri --workspace @padloc/tauri",
@@ -54,8 +52,8 @@
         "tauri:build:debug": "npm run build:debug --workspace @padloc/tauri --",
         "repl": "npm run repl --workspace @padloc/server",
         "test": "npm run test --workspaces --if-present",
-        "test:e2e": "concurrently --prefix=name --prefix-length=30 --kill-others --success=first -n app,v3-app,maildev,cypress \"PL_DATA_BACKEND=memory PL_DISABLE_SW=true PL_EMAIL_BACKEND=smtp PL_EMAIL_SMTP_HOST=localhost PL_EMAIL_SMTP_PORT=1025 PL_EMAIL_SMTP_IGNORE_TLS=true npm start\" \"npm run start:v3\" \"npx maildev\" \"./node_modules/.bin/wait-on tcp:localhost:8080 && CYPRESS_CRASH_REPORTS=0 cypress run\"",
-        "test:e2e:dev": "concurrently --prefix=name --prefix-length=30 --kill-others --success=first -n app,v3-app,cypress \"PL_DATA_BACKEND=memory PL_DISABLE_SW=true PL_EMAIL_BACKEND=smtp PL_EMAIL_SMTP_HOST=localhost PL_EMAIL_SMTP_PORT=1025 PL_EMAIL_SMTP_IGNORE_TLS=true npm run dev\" \"npm run start:v3\" \"npx maildev\" \"./node_modules/.bin/wait-on tcp:localhost:8080 && CYPRESS_CRASH_REPORTS=0 cypress open\"",
+        "test:e2e": "concurrently --prefix=name --prefix-length=30 --kill-others --success=first -n app,maildev,cypress \"PL_DATA_BACKEND=memory PL_DISABLE_SW=true PL_EMAIL_BACKEND=smtp PL_EMAIL_SMTP_HOST=localhost PL_EMAIL_SMTP_PORT=1025 PL_EMAIL_SMTP_IGNORE_TLS=true npm start\" \"npx maildev\" \"./node_modules/.bin/wait-on tcp:localhost:8080 && CYPRESS_CRASH_REPORTS=0 cypress run\"",
+        "test:e2e:dev": "concurrently --prefix=name --prefix-length=30 --kill-others --success=first -n app,maildev,cypress \"PL_DATA_BACKEND=memory PL_DISABLE_SW=true PL_EMAIL_BACKEND=smtp PL_EMAIL_SMTP_HOST=localhost PL_EMAIL_SMTP_PORT=1025 PL_EMAIL_SMTP_IGNORE_TLS=true npm run dev\" \"npx maildev\" \"./node_modules/.bin/wait-on tcp:localhost:8080 && CYPRESS_CRASH_REPORTS=0 cypress open\"",
         "locale:extract": "npm run extract --workspace @padloc/locale",
         "prettier": "prettier --write .",
         "prettier:check": "prettier --check .",
@@ -77,7 +75,7 @@
         },
         "smtp-server": "3.20.2",
         "maildev": {
-            "dompurify": "3.4.17",
+            "dompurify": "3.5.2",
             "socket.io": "4.8.4"
         },
         "external-editor": {
@@ -89,8 +87,15 @@
         "sockjs": {
             "uuid": "11.1.1"
         },
-        "webpack-pwa-manifest": {
-            "jimp": "0.22.12"
+        "glob@>=9 <14": "14.0.9",
+        "minimatch@>=7 <11": "11.0.23",
+        "semver@~7.7.3": "7.8.6",
+        "tar@7": "8.2.1",
+        "websocket-driver": "0.8.3",
+        "ws@~8.21.0": "8.23.4",
+        "renderkid": {
+            "css-select": "7.0.0",
+            "htmlparser2": "12.0.0"
         }
     }
 }

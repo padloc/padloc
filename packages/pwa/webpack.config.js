@@ -1,11 +1,10 @@
 const { resolve, join } = require("path");
-const { existsSync, readFileSync, writeFileSync } = require("fs");
+const { readFileSync, writeFileSync } = require("fs");
 const { EnvironmentPlugin } = require("webpack");
 const { InjectManifest } = require("workbox-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
-const WebpackPwaManifest = require("webpack-pwa-manifest");
-const sharp = require("sharp");
+const webManifest = require("../app/webpack-manifest");
 const { version } = require("../../package.json");
 
 function removeTrailingSlash(url) {
@@ -152,39 +151,7 @@ const config = {
             template: resolve(__dirname, "src/index.html"),
             meta: htmlMetaTags,
         }),
-        new WebpackPwaManifest({
-            name: name,
-            short_name: name,
-            icons: [
-                {
-                    src: resolve(__dirname, assetsDir, "app-icon.png"),
-                    sizes: [96, 128, 192, 256, 384, 512],
-                },
-            ],
-        }),
-        {
-            apply(compiler) {
-                compiler.hooks.emit.tapPromise("Generate Favicon", async (compilation) => {
-                    const icon = await sharp(resolve(__dirname, assetsDir, "app-icon.png"))
-                        .resize({
-                            width: 256,
-                            height: 256,
-                        })
-                        .toBuffer();
-
-                    const darkPath = join(assetsDir, "favicon-dark.png");
-                    const darkIcon = existsSync(darkPath) ? readFileSync(darkPath) : icon;
-                    for (const [file, image] of Object.entries({ "favicon.png": icon, "favicon-dark.png": darkIcon })) {
-                        compilation.assets[file] = {
-                            source: () => image,
-                            size: () => image.length,
-                        };
-                    }
-
-                    return true;
-                });
-            },
-        },
+        webManifest(name, resolve(assetsDir, "app-icon.png"), resolve(assetsDir, "favicon-dark.png")),
         {
             apply(compiler) {
                 if (disableCsp) {
