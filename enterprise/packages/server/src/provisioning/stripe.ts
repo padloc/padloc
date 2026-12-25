@@ -17,7 +17,9 @@ import {
 } from "@padloc/core/src/provisioning";
 import { uuid } from "@padloc/core/src/util";
 import { Org, OrgInfo } from "@padloc/core/src/org";
-import { createServer, IncomingMessage, ServerResponse } from "http";
+import { timingSafeEqual } from "crypto";
+import { createRequestServer, readJsonObject } from "../http";
+import { IncomingMessage, ServerResponse } from "http";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes, bytesToBase64, stringToBytes } from "@padloc/core/src/encoding";
 import { HMACKeyParams, HMACParams } from "@padloc/core/src/crypto";
@@ -43,6 +45,9 @@ export class StripeProvisionerConfig extends BasicProvisionerConfig {
 
     @ConfigParam("string", true)
     webhookSecret?: string;
+
+    @ConfigParam("string", true)
+    syncKey?: string;
 
     @ConfigParam("number")
     urlsExpireAfter: number = 48 * 60 * 60;
@@ -958,8 +963,8 @@ export class StripeProvisioner extends BasicProvisioner {
 
         if (!(await this._verifyPortalParams(params))) {
             httpRes.writeHead(401);
-            httpRes.write("Invalid or expired url!");
-            httpRes.end();
+            httpRes.end("Invalid or expired url!");
+            return;
         }
 
         const email = params.get("email");
@@ -1533,11 +1538,35 @@ export class StripeProvisioner extends BasicProvisioner {
     }
 
     protected async _handleSyncBilling(httpReq: IncomingMessage, httpRes: ServerResponse) {
+        const key = this.config.syncKey;
+        if (!key) {
+            httpRes.statusCode = 404;
+            httpRes.end();
+            return;
+        }
+
+        const expected = Buffer.from(`Bearer ${key}`);
+        const supplied = Buffer.from(httpReq.headers.authorization || "");
+        if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
+            httpRes.statusCode = 401;
+            httpRes.end();
+            return;
+        }
+
         let params: { email: string; accountId?: string };
         try {
-            const body = await readBody(httpReq);
-            params = JSON.parse(body);
+            params = await readJsonObject(httpReq);
         } catch (e) {
+            httpRes.statusCode = 400;
+            httpRes.end();
+            return;
+        }
+
+        if (
+            typeof params.email !== "string" ||
+            !params.email.trim() ||
+            (params.accountId !== undefined && (typeof params.accountId !== "string" || !params.accountId.trim()))
+        ) {
             httpRes.statusCode = 400;
             httpRes.end();
             return;
@@ -1621,8 +1650,12 @@ export class StripeProvisioner extends BasicProvisioner {
         httpRes.end();
     }
 
+    private _createServer() {
+        return createRequestServer((req, res) => this._handleRequest(req, res));
+    }
+
     private async _startServer() {
-        const server = createServer((req, res) => this._handleRequest(req, res));
+        const server = this._createServer();
         server.listen(this.config.port);
     }
 }

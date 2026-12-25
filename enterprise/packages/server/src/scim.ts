@@ -2,11 +2,11 @@ import { Storage } from "@padloc/core/src/storage";
 import { Config, ConfigParam } from "@padloc/core/src/config";
 import { Org, OrgID } from "@padloc/core/src/org";
 import { DirectoryProvider, DirectorySubscriber, DirectoryUser, DirectoryGroup } from "@padloc/core/src/directory";
-import { createServer, IncomingMessage, ServerResponse } from "http";
+import { IncomingMessage, ServerResponse } from "http";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes } from "@padloc/core/src/encoding";
 import { setPath, uuid } from "@padloc/core/src/util";
-import { readBody } from "@padloc/server/src/transport/http";
+import { createRequestServer, readJsonObject } from "./http";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
 
 export class ScimServerConfig extends Config {
@@ -174,7 +174,7 @@ export class ScimServer implements DirectoryProvider {
     private _getScimUserEmail(user: ScimUser) {
         if (!Array.isArray(user.emails) || user.emails?.length === 0) {
             // Azure AD tends to use userName as email
-            if (user.userName?.includes("@")) {
+            if (typeof user.userName === "string" && user.userName.includes("@")) {
                 return user.userName;
             }
 
@@ -189,11 +189,17 @@ export class ScimServer implements DirectoryProvider {
     }
 
     private _validateScimUser(user: ScimUser) {
+        if (
+            user.emails !== undefined &&
+            (!Array.isArray(user.emails) || user.emails.some((email) => typeof email?.value !== "string"))
+        ) {
+            return "Invalid user emails";
+        }
         if (!this._getScimUserEmail(user)) {
             return "User must contain email";
         }
 
-        if (!user.name?.formatted) {
+        if (typeof user.name?.formatted !== "string" || !user.name.formatted) {
             return "User must contain name.formatted";
         }
 
@@ -239,7 +245,7 @@ export class ScimServer implements DirectoryProvider {
     }
 
     private _validateScimGroup(group: ScimGroup) {
-        if (!group.displayName) {
+        if (typeof group.displayName !== "string" || !group.displayName) {
             return "Group must contain displayName";
         }
 
@@ -253,16 +259,22 @@ export class ScimServer implements DirectoryProvider {
 
         for (const operation of patchData.Operations) {
             if (
+                typeof operation?.op !== "string" ||
+                !["replace", "add", "remove"].includes(operation.op.toLowerCase())
+            ) {
+                return "Invalid group operation";
+            }
+            if (
                 operation.op.toLowerCase() === "replace" &&
                 ((operation.path && operation.path !== "displayName") ||
-                    (!operation.path && !operation.value.displayName))
+                    (!operation.path && !operation.value?.displayName))
             ) {
                 return "Replace operations are only supported for displayName";
             }
 
             if (
                 (operation.op.toLowerCase() === "add" || operation.op.toLowerCase() === "remove") &&
-                ((operation.path && operation.path !== "members") || (!operation.path && !operation.value.members))
+                ((operation.path && operation.path !== "members") || (!operation.path && !operation.value?.members))
             ) {
                 return "Add and Remove operations are only supported for members";
             }
@@ -294,7 +306,7 @@ export class ScimServer implements DirectoryProvider {
         const basePath = new URL(this.config.url).pathname.replace(/\/$/, "");
         const secretToken =
             url.searchParams.get("token") || httpReq.headers.authorization?.replace("Bearer ", "") || "";
-        const filter = decodeURIComponent(url.searchParams.get("filter") || "").replace(/\+/g, " ");
+        const filter = url.searchParams.get("filter") || "";
 
         const matchUrl = url.pathname.match(
             new RegExp(`${basePath}/(?<orgId>[^/]+)(?:/(?<resourceType>Users|Groups)(?:/(?<objectId>[^/?#]+))?)?`, "i")
@@ -327,8 +339,7 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const body = await readBody(httpReq);
-            newUser = JSON.parse(body);
+            newUser = await readJsonObject(httpReq);
         } catch (e) {
             return this._sendErrorResponse(httpRes, 400, "Failed to read request body.");
         }
@@ -405,8 +416,7 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const body = await readBody(httpReq);
-            patchData = JSON.parse(body);
+            patchData = await readJsonObject(httpReq);
         } catch (e) {
             return this._sendErrorResponse(httpRes, 400, "Failed to read request body.");
         }
@@ -527,8 +537,7 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const body = await readBody(httpReq);
-            newGroup = JSON.parse(body);
+            newGroup = await readJsonObject(httpReq);
         } catch (e) {
             return this._sendErrorResponse(httpRes, 400, "Failed to read request body.");
         }
@@ -597,8 +606,7 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const body = await readBody(httpReq);
-            patchData = JSON.parse(body);
+            patchData = await readJsonObject(httpReq);
         } catch (e) {
             return this._sendErrorResponse(httpRes, 400, "Failed to read request body.");
         }
@@ -859,9 +867,16 @@ export class ScimServer implements DirectoryProvider {
         }
     }
 
+    private _createServer() {
+        return createRequestServer(
+            (req, res) => this._handleScimRequest(req, res),
+            (res) => this._sendErrorResponse(res, 500, "Internal server error")
+        );
+    }
+
     private async _startScimServer() {
         console.log(`Starting SCIM server on port ${this.config.port}`);
-        const server = createServer((req, res) => this._handleScimRequest(req, res));
+        const server = this._createServer();
         await new Promise<void>((resolve, reject) => {
             server.once("error", reject);
             server.listen(this.config.port, () => {
