@@ -13,7 +13,7 @@ import { Dialog } from "./dialog";
 import { html } from "lit";
 import { customElement, query } from "lit/decorators.js";
 
-const ALL_VAULTS_OPTION = $l("All Vaults");
+const ALL_VAULTS_OPTION = "all";
 
 @customElement("pl-export-dialog")
 export class ExportDialog extends Dialog<void, void> {
@@ -38,8 +38,8 @@ export class ExportDialog extends Dialog<void, void> {
                         .options=${[
                             {
                                 value: ALL_VAULTS_OPTION,
-                                label: `${ALL_VAULTS_OPTION} (${totalCount})`,
-                                content: optionRow("vaults", ALL_VAULTS_OPTION, undefined, totalCount),
+                                label: `${$l("All Vaults")} (${totalCount})`,
+                                content: optionRow("vaults", $l("All Vaults"), undefined, totalCount),
                             },
                             ...app.vaults.map((vault) => vaultOption(vault, "export")),
                         ]}
@@ -128,7 +128,7 @@ export class ExportDialog extends Dialog<void, void> {
             password = await prompt($l("Please choose a password to protect this backup with!"), {
                 title: $l("Choose Password"),
                 type: "password",
-                placeholder: "Enter Password",
+                placeholder: $l("Enter Password"),
                 validate: async (val) => {
                     if (!val) {
                         throw $l("Please choose a password!");
@@ -145,7 +145,7 @@ export class ExportDialog extends Dialog<void, void> {
             const repeated = await prompt($l("Please repeat the password!"), {
                 title: $l("Choose Password"),
                 type: "password",
-                placeholder: "Repeat Password",
+                placeholder: $l("Repeat Password"),
                 validate: async (val) => {
                     if (val !== password) {
                         throw $l("Password not repeated correctly!");

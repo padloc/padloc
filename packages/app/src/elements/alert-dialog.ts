@@ -5,8 +5,6 @@ import { Dialog } from "./dialog";
 import "./button";
 import "./icon";
 
-const defaultButtonLabel = $l("OK");
-
 export type AlertType = "info" | "warning" | "destructive" | "choice" | "question" | "success";
 
 export interface AlertOptions {
@@ -28,8 +26,6 @@ export interface AlertOptions {
 
 @customElement("pl-alert-dialog")
 export class AlertDialog extends Dialog<AlertOptions, number> {
-    @property()
-    buttonLabel: string = defaultButtonLabel;
     @property()
     dialogTitle: string = "";
     @property()
@@ -120,7 +116,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
     async show({
         message = "",
         title = "",
-        options = ["OK"],
+        options = [$l("OK")],
         cancelIndex,
         type = "info",
         preventDismiss = false,

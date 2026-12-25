@@ -4,7 +4,7 @@ import { AccountStatus, AuthPurpose, AuthRequest, AuthRequestStatus, AuthType } 
 import { PBKDF2Params } from "./crypto";
 import { AccountID } from "./account";
 import { Session } from "./session";
-import { Err, ErrorCode } from "./error";
+import { Err, ErrorCode, serverMessage } from "./error";
 import { Controller } from "./server";
 
 /**
@@ -200,13 +200,13 @@ export const V3Compat = (base: Constructor<Controller>) => {
                     .reverse()
                     .find((m) => m.type === AuthType.Email && m.purpose === purpose && m.state.email === email);
                 if (!request) {
-                    throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to complete auth request.");
+                    throw new Err(ErrorCode.AUTHENTICATION_FAILED, serverMessage("Failed to complete auth request."));
                 }
 
                 if (request.tries >= 3) {
                     throw new Err(
                         ErrorCode.AUTHENTICATION_TRIES_EXCEEDED,
-                        "You have exceed your allowed numer of tries!"
+                        serverMessage("You have exceed your allowed numer of tries!")
                     );
                 }
 
@@ -214,13 +214,13 @@ export const V3Compat = (base: Constructor<Controller>) => {
 
                 const authenticator = authenticators.find((m) => m.id === request.authenticatorId);
                 if (!authenticator) {
-                    throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to complete auth request.");
+                    throw new Err(ErrorCode.AUTHENTICATION_FAILED, serverMessage("Failed to complete auth request."));
                 }
 
                 if (request.type !== authenticator.type) {
                     throw new Err(
                         ErrorCode.AUTHENTICATION_FAILED,
-                        "The auth request type and authenticator type do not match!"
+                        serverMessage("The auth request type and authenticator type do not match!")
                     );
                 }
 

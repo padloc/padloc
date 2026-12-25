@@ -5,11 +5,21 @@ import { until } from "lit/directives/until.js";
 import { formatDateFromNow } from "../lib/util";
 import "./icon";
 
+export function renderInviteGreeting({ invitor, orgName }: { invitor: string; orgName: string }) {
+    const message = $l("{0} invited you to join {1} on Padloc.");
+    const parts = message.split(/(\{[01]\})/).map((part) => {
+        if (part === "{0}") return html`<strong>${invitor}</strong>`;
+        if (part === "{1}") return html`<strong class="highlighted">${orgName}</strong>`;
+        return part;
+    });
+    return html`${$l("Hi there!")} ${parts}`;
+}
+
 export function renderInviteMessage(message: string, name?: string, email?: string) {
     const [before, after] = message.split("{0}");
     const displayName = name?.trim();
     const identity = !email
-        ? displayName || "Someone"
+        ? displayName || $l("Someone")
         : displayName
         ? html`${displayName} <span class="semibold subtle">&lt;${email}&gt;</span>`
         : html`<span class="semibold">${email}</span>`;

@@ -16,7 +16,7 @@ import "./list";
 import "./popover";
 import { customElement, property, state } from "lit/decorators.js";
 import { css, html, LitElement } from "lit";
-import { formatDateFromNow } from "../lib/util";
+import { formatDateFromNow, formatTheme } from "../lib/util";
 import { until } from "lit/directives/until.js";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import "./icon";
@@ -102,7 +102,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                             process.env.PL_APP_NAME!
                         ),
                     {
-                        title: "Update Required",
+                        title: $l("Update Required"),
                         type: "warning",
                     }
                 );
@@ -112,7 +112,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     error.message ||
                         $l("This vault could not be synchronized because you no longer have access to it."),
                     {
-                        title: "Sync Failed",
+                        title: $l("Sync Failed"),
                         type: "warning",
                     }
                 );
@@ -125,7 +125,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                             "This vault could not be synchronized because you currently don't have access to it's data."
                         ),
                     {
-                        title: "Sync Failed",
+                        title: $l("Sync Failed"),
                         type: "warning",
                     }
                 );
@@ -137,7 +137,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                             "An unknown error occured while synchronizing this vault. If this problem persists please contact customer support."
                         ),
                     {
-                        title: "Sync Failed",
+                        title: $l("Sync Failed"),
                         type: "warning",
                     }
                 );
@@ -687,17 +687,17 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 <pl-button class="menu-footer-button round lock-button" @click=${this._lock} title="${$l("Lock App")}">
                     <div class="vertical centering layout">
                         <pl-icon icon="lock" class="menu-footer-button-icon"></pl-icon>
-                        <div class="menu-footer-button-label">Lock</div>
+                        <div class="menu-footer-button-label">${$l("Lock")}</div>
                     </div>
                 </pl-button>
                 <pl-button
                     class="menu-footer-button round"
                     @click=${this._nextTheme}
-                    title="Theme: ${app.settings.theme}"
+                    title="${$l("Theme:")} ${formatTheme(app.settings.theme)}"
                 >
                     <div class="vertical centering layout">
                         <pl-icon icon="theme-${app.settings.theme}" class="menu-footer-button-icon"></pl-icon>
-                        <div class="menu-footer-button-label">Theme</div>
+                        <div class="menu-footer-button-label">${$l("Theme")}</div>
                     </div>
                 </pl-button>
                 <pl-popover
@@ -705,7 +705,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     trigger="hover"
                     .preferAlignment=${["top", "top-left", "top-right"]}
                 >
-                    <strong>${$l("Theme:")}</strong> ${app.settings.theme}
+                    <strong>${$l("Theme:")}</strong> ${formatTheme(app.settings.theme)}
                 </pl-popover>
                 <pl-button
                     class="menu-footer-button round"
@@ -714,7 +714,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 >
                     <div class="vertical centering layout">
                         <pl-icon icon="refresh" class="menu-footer-button-icon"></pl-icon>
-                        <div class="menu-footer-button-label">Sync</div>
+                        <div class="menu-footer-button-label">${$l("Sync")}</div>
                     </div>
                 </pl-button>
                 <pl-popover

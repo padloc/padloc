@@ -21,7 +21,7 @@ class Dialog {
     }
 }
 const deps = {
-    "@padloc/locale/src/translate": { translate: (x) => x },
+    "@padloc/locale/src/translate": { translate: (text, detail) => text.replace("{0}", detail) },
     "@padloc/core/src/platform": {
         scanQR: () => new Promise((resolve, reject) => pending.push({ resolve, reject })),
         stopScanQR: async () => {

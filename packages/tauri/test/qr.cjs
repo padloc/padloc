@@ -43,7 +43,12 @@ function fixture() {
         ts.transpileModule(fs.readFileSync(path.join(__dirname, "../src/qr.ts"), "utf8"), {
             compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
         }).outputText,
-        { module, exports: module.exports, document, require: () => plugin }
+        {
+            module,
+            exports: module.exports,
+            document,
+            require: (name) => (name === "@padloc/locale/src/translate" ? { translate: (text) => text } : plugin),
+        }
     );
     return {
         scanner: new module.exports.NativeQRScanner(),

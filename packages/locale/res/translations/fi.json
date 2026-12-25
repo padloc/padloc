@@ -116,6 +116,10 @@
     "Lataus epäonnistui."
   ],
   [
+    "Need to download attachment first!",
+    "Lataa liite ensin."
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Haluatko tallentaa tämän tiedoston levylle? VAROITUS: Tiedosto tallennetaan levylle suojaamattomana."
   ],
@@ -188,8 +192,8 @@
     "Leikepöydän tyhjennys epäonnistui. Yritä uudelleen."
   ],
   [
-    "More",
-    "Lisää"
+    "More colors",
+    "Lisää värejä"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Luo Space"
   ],
   [
-    "All Vaults",
-    "Kaikki holvit"
-  ],
-  [
     "Export Data",
     "Vie tiedot"
+  ],
+  [
+    "All Vaults",
+    "Kaikki holvit"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "Valitse salasana"
   ],
   [
+    "Enter Password",
+    "Anna salasana"
+  ],
+  [
     "Please choose a password!",
     "Valitse salasana."
   ],
   [
     "Please repeat the password!",
     "Anna salasana uudelleen."
+  ],
+  [
+    "Repeat Password",
+    "Anna salasana uudelleen"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "Skannaa QR-koodi"
-  ],
-  [
-    "Enter Password",
-    "Anna salasana"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "pituus"
   ],
   [
+    "Regenerate",
+    "Luo uudelleen"
+  ],
+  [
     "Remove {0} from group",
     "Poista {0} ryhmästä"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "Ryhmää ei ole valittu."
+  ],
+  [
+    "Enter Group Name",
+    "Anna ryhmän nimi"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "Ei nyt"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} kutsui sinut liittymään Spaceen {1} Padlocissa."
+  ],
+  [
+    "Hi there!",
+    "Hei!"
+  ],
+  [
+    "Someone",
+    "Joku"
+  ],
+  [
     "This invite has expired",
     "Tämä kutsu on vanhentunut"
   ],
@@ -736,6 +764,10 @@
     "{0} lisättiin Spaceesi."
   ],
   [
+    "Member Added",
+    "Jäsen lisätty"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "Kutsun vahvistaminen epäonnistui"
   ],
@@ -752,8 +784,24 @@
     "{0} hyväksyi kutsusi liittyä Spaceen"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Jäsenyyden vahvistuspyyntö lähetettiin osoitteeseen:"
+  ],
+  [
+    "An invite was sent to:",
+    "Kutsu lähetettiin osoitteeseen:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Kutsuttu tarvitsee myös seuraavan vahvistuskoodin. Toimita se hänelle erikseen:"
+  ],
+  [
+    "Confirm",
+    "Vahvista"
+  ],
+  [
+    "Add Member",
+    "Lisää jäsen"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "Kenttä"
+  ],
+  [
+    "Attachment",
+    "Liite"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "Tiedosto lähetetty."
+  ],
+  [
+    "Upload Complete",
+    "Lähetys valmis"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Virheellinen koodi. Yritä uudelleen."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "Pääsalasanat eivät täsmää. Yritä uudelleen."
   ],
   [
+    "Incorrect Master Password",
+    "Väärä pääsalasana"
+  ],
+  [
     "Server error.",
     "Palvelinvirhe."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Sinulla ei vielä ole Padloc 4 -tiliä, mutta löysimme aiempaan versioon luodun tilin. Haluatko siirtää tilisi nyt Padloc 4:ään?"
+  ],
+  [
+    "Account Migration",
+    "Tilin siirto"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "Ylläpitoportaali"
   ],
   [
-    "has invited you to join their Space",
-    "kutsui sinut liittymään Spaceensa"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Ennen kuin voit hyväksyä kutsun, meidän on **luotava sinulle tili**. Se vie vain hetken."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "Sinun on **kirjauduttava sisään**, ennen kuin voit hyväksyä kutsun."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Varoitus:** Kutsu on tarkoitettu osoitteelle **{0}**, mutta annoit osoitteen **{1}**."
+  ],
+  [
+    "Switch to {0}",
+    "Vaihda osoitteeseen {0}"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "Jatka"
   ],
   [
+    "Hi there,",
+    "Hei,"
+  ],
+  [
+    "Stranger",
+    "vieras"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Luodaan sinulle uusi {0}-tili! (Se vie vain hetken.)"
+  ],
+  [
     "Display name",
     "Näyttönimi"
   ],
   [
     "Enter display name",
     "Anna näyttönimi"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Olen lukenut ja hyväksyn [käyttöehdot]"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "Kokeile toista"
+  ],
+  [
+    "or",
+    "tai"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "Tämän holvin synkronointiin tarvitaan sovelluksen {0} uudempi versio. Päivitä uusimpaan versioon nyt."
   ],
   [
+    "Update Required",
+    "Päivitys vaaditaan"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Holvia ei voitu synkronoida, koska sinulla ei enää ole sen käyttöoikeutta."
+  ],
+  [
+    "Sync Failed",
+    "Synkronointi epäonnistui"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "Lukitse sovellus"
   ],
   [
+    "Lock",
+    "Lukitse"
+  ],
+  [
     "Theme:",
     "Teema:"
+  ],
+  [
+    "Theme",
+    "Teema"
+  ],
+  [
+    "Sync",
+    "Synkronoi"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "Haluatko vaihtaa tämän Spacen salausavaimet? Kaikki jäsenyydet on vahvistettava uudelleen, mutta tietoja ei menetetä."
   ],
   [
-    "Confirm",
-    "Vahvista"
-  ],
-  [
     "Rotate Space Keys",
     "Vaihda Spacen avaimet"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "Hallitse laskutusta"
+  ],
+  [
+    "More",
+    "Lisää"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "Tässä Spacessa ei ole vielä kutsuja."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "QR-koodin skannaus epäonnistui. Virhe: "
+    "Account information",
+    "Tilin tiedot"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "QR-koodin skannaus epäonnistui. Virhe: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "Haluatko varmasti poistaa tämän tilin? Kaikki siihen kuuluvat holvit ja niiden sisältämät tiedot menetetään ja kaikki voimassa olevat tilaukset perutaan heti. Tätä toimintoa ei voi kumota."
   ],
   [
+    "WARNING:",
+    "VAROITUS:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "Omistat seuraavat Space-tilat, jotka poistetaan tilisi mukana:"
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "Näyttö"
-  ],
-  [
-    "Theme",
-    "Teema"
-  ],
-  [
-    "System",
-    "Järjestelmä"
-  ],
-  [
-    "Light",
-    "Vaalea"
-  ],
-  [
-    "Dark",
-    "Tumma"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "Poista biometrinen lukituksen avaus käytöstä"
   ],
   [
+    "Hardware Key",
+    "Fyysinen suojausavain"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan ym."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy ym."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Minkä todennustavan haluat lisätä monivaiheiseen tunnistautumiseen?"
+  ],
+  [
+    "Add MFA Method",
+    "Lisää todennustapa"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "Haluatko varmasti poistaa biometrisen lukituksen avauksen käytöstä laitteella ”{0}”?"
   ],
   [
+    "Unknown Device",
+    "Tuntematon laite"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Poista biometrinen lukituksen avaus käytöstä"
   ],
@@ -2152,20 +2288,16 @@
     "peruttu"
   ],
   [
+    "Last Used: {0}",
+    "Käytetty viimeksi: {0}"
+  ],
+  [
     "never",
     "ei koskaan"
   ],
   [
     "Test",
     "Testaa"
-  ],
-  [
-    "Add MFA Method",
-    "Lisää todennustapa"
-  ],
-  [
-    "Unknown Device",
-    "Tuntematon laite"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "Nykyinen istunto"
+  ],
+  [
+    "Last Active: {0}",
+    "Viimeksi aktiivinen: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Viimeisin tunnettu sijainti: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "Virheellinen koodi"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Sinun on **avattava sovelluksen lukitus**, ennen kuin voit hyväksyä kutsun."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Varoitus:** Kutsu on tarkoitettu osoitteelle **{0}**, mutta olet kirjautunut tilille **{1}**."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "Jotta voit hyväksyä kutsun, [kirjaudu ensin ulos] nykyiseltä tililtä."
+  ],
+  [
     "Welcome back,",
     "Tervetuloa takaisin,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "Kirjautuneena käyttäjänä"
+  ],
+  [
+    "Forgot Password",
+    "Unohditko salasanasi?"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "Holvia ei ole valittu."
   ],
   [
+    "Enter Vault Name",
+    "Anna holvin nimi"
+  ],
+  [
     "Vault access",
     "Holvin käyttöoikeudet"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "IP-osoitteeseen perustuvat sijainnit ovat suuntaa antavia ja voivat olla virheellisiä."
+  ],
+  [
+    "Encrypted Container",
+    "Salattu säilö"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "CSV-tiedoston lukeminen epäonnistui."
+  ],
+  [
+    "No rows found in .csv file.",
+    "CSV-tiedostosta ei löytynyt rivejä."
+  ],
+  [
     "Notes",
     "Muistiinpanot"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    ".1pux-tiedoston lukeminen epäonnistui."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Bitwardenin JSON-tiedoston lukeminen epäonnistui."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "Pääsy evätty"
   ],
   [
+    "Light",
+    "Vaalea"
+  ],
+  [
+    "Dark",
+    "Tumma"
+  ],
+  [
+    "System",
+    "Järjestelmä"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "Istuntosi on vanhentunut. Kirjaudu uudelleen sisään."
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Osa tilisi tiedoista on tallennettu sovelluksen uudemmalla versiolla, eikä niitä voi lukea. Asenna uusin versio."
-  ],
-  [
-    "Update Required",
-    "Päivitys vaaditaan"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "Päivitys saatavilla"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Todennustavan aktivointi epäonnistui. Väärä aktivointikoodi."
+  ],
+  [
+    "Incorrect verification code.",
+    "Väärä vahvistuskoodi."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Todennustavan aktivointi epäonnistui. Virheellinen allekirjoitus."
+  ],
+  [
+    "Invalid signature.",
+    "Virheellinen allekirjoitus."
+  ],
+  [
+    "Incorrect verification code!",
+    "Väärä vahvistuskoodi."
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Todennuspyyntö hylättiin. Odota seuraavan aikavälin alkua."
+  ],
+  [
+    "Website",
+    "Verkkosivusto"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "Käytä toista palveluntarjoajaa"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "Pyynnössä tapahtui virhe. Yritä uudelleen."
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "Todennustavan palauttama sähköpostiosoite ei täsmää."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Todennustunnuksen nouto epäonnistui."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Tämän todennustavan voi ottaa käyttöön vain aktiivisilla tileillä."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Todennustavan käyttäjätunniste puuttuu."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Todennustavan aktivointi epäonnistui. Rekisteröintiasetukset puuttuvat."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Todennustavan aktivointi epäonnistui. Rekisteröintiasetuksia ei voitu vahvistaa."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Todennustavan rekisteröinti on kesken."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Todennuspyyntöä ei voitu suorittaa loppuun."
+  ],
+  [
     "owner",
     "omistaja"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "riviä"
+  ],
+  [
+    "Log Event",
+    "Lokitapahtuma"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "Parametrit"
   ],
   [
+    "Account is not a member.",
+    "Tili ei ole jäsen."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Kohteen {0} julkista avainta ei voitu vahvistaa."
+  ],
+  [
+    "No remembered master key available!",
+    "Tallennettua pääavainta ei ole käytettävissä."
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "Sinun on annettava käyttöoikeus vähintään yhdelle jäsenelle tai ryhmälle."
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Sinulle on myönnetty pääsy tähän holviin. Ennen kuin näet sen sisällön, jonkun muun holvin käyttäjän on kirjauduttava tililleen. Tämä ilmoitus poistuu automaattisesti, kun pääset käyttämään holvia."
   ],
@@ -2876,8 +3152,32 @@
     "Päivitä Padloc-palvelimesi, jotta voit synkronoida pääsyavaimia sisältäviä holveja."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "Ominaisuuden 'minMemberUpdated' arvoa ei voi pienentää."
+  ],
+  [
     "This group name is not available!",
     "Ryhmän nimi ei ole käytettävissä."
+  ],
+  [
+    "A group with this name already exists!",
+    "Tämänniminen ryhmä on jo olemassa."
+  ],
+  [
+    "Group not found!",
+    "Ryhmää ei löytynyt."
+  ],
+  [
+    "Another group with this name already exists!",
+    "Toisella ryhmällä on jo tämä nimi."
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Kutsutun henkilön tietoja ei voitu vahvistaa."
+  ],
+  [
+    "Failed to send email to {0}",
+    "Sähköpostin lähetys osoitteeseen {0} epäonnistui."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Sait kutsun Spaceen"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} kutsui sinut liittymään Spaceen {1} Padlocissa."
-  ],
-  [
     "View Invite",
     "Näytä kutsu"
   ],
@@ -3072,10 +3368,6 @@
     "Avaa Padloc"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "IP-osoitteeseen perustuvat sijainnit ovat suuntaa antavia ja voivat olla virheellisiä."
-  ],
-  [
     "If this was you, no action is needed.",
     "Jos kyse oli omasta kirjautumisestasi, sinun ei tarvitse tehdä mitään."
   ],
@@ -3128,6 +3420,62 @@
     "Vaihda sitten pääsalasanasi."
   ],
   [
+    "No signed public key provided!",
+    "Allekirjoitettua julkista avainta ei annettu."
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "Et voi siirtää tätä Spacea tälle tilille, koska tili omistaa jo toisen Spacen."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Pyynnön allekirjoitusta ei voitu vahvistaa."
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Pyyntö hylättiin, koska sen aikaleima on liian vanha. Tarkista, että laitteesi kello on oikeassa ajassa, ja yritä uudelleen."
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Todennustavan rekisteröintiä ei voitu suorittaa loppuun."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Tällä tunnisteella ei ole todennustapaa."
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Sopivaa todennustapaa ei löytynyt."
+  ],
+  [
+    "Failed to complete auth request.",
+    "Todennuspyyntöä ei voitu suorittaa loppuun."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Olet ylittänyt sallitun yritysmäärän."
+  ],
+  [
+    "Failed to start auth request.",
+    "Todennuspyyntöä ei voitu käynnistää."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Todennuspyynnön tyyppi ei vastaa todennustapaa."
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Tällä tunnisteella ei löytynyt luotettua laitetta."
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Tämä toiminto on vain palvelun ylläpitäjien käytettävissä."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Tällä sähköpostiosoitteella ei ole tiliä."
+  ],
+  [
     "{0} in {1}",
     "{0}, sijainti: {1}"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "tuntematon sijainti"
+  ],
+  [
+    "No srp session with the given id found!",
+    "Tällä tunnisteella ei löytynyt SRP-istuntoa."
+  ],
+  [
+    "This account already exists!",
+    "Tili on jo olemassa."
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Sinulla ei ole oikeutta vaihtaa sähköpostiosoitettasi."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Tällä sähköpostiosoitteella on jo tili."
+  ],
+  [
+    "There is no account with this email address!",
+    "Tällä sähköpostiosoitteella ei ole tiliä."
+  ],
+  [
+    "Please provide a Space name!",
+    "Anna Spacelle nimi."
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "Et voi luoda Spacea juuri nyt."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "Tämän Spacen käyttöönottoasetuksia ei löytynyt."
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Vain ylläpitäjät voivat muokata Space-tiloja."
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Ominaisuuden `minMemberUpdated` arvon on oltava vähintään yhtä suuri kuin edellinen arvo."
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Vain Spacen omistaja voi lisätä tai poistaa jäseniä, muuttaa rooleja tai luoda kutsuja."
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Jokainen jäsen saa olla Spacessa vain kerran, ja Spacella on oltava täsmälleen yksi omistaja."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "Tämän Spacen jäsenten enimmäismäärä on saavutettu."
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "Tämän Spacen ryhmien enimmäismäärä on saavutettu."
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Holveja ei voi lisätä päivittämällä Spacea."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Hakemistosynkronointi edellyttää Enterprise-palvelinta."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "Holvia ei voi synkronoida, koska jäsenyytesi sen Spacessa on keskeytetty."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Holvin käyttöönottoasetuksia ei löytynyt."
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "Holvi sisältää pääsyavaimia, jotka vaativat Padlocin uudemman version. Synkronoi muutokset päivittämällä Padloc tällä laitteella."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "Et voi muokata holvia, kun Space, johon se kuuluu, on jäädytetty."
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Et voi muokata holviasi, kun tilisi on jäädytetty."
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "Jaettujen holvien on kuuluttava Spaceen."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "Tämän Spacen holvien enimmäismäärä on saavutettu."
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Vain kutsun vastaanottaja voi hyväksyä sen."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "Tämän Spacen tiedostojen tallennustila on täynnä."
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "Tämän tilin tiedostojen tallennustila on täynnä."
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Tämä Padloc-asennus ei tue toimintoa."
+  ],
+  [
+    "No legacy account found.",
+    "Aiempaan versioon luotua tiliä ei löytynyt."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "Et voi päivittää toiselle Spacelle tai tilille kuuluvaa holvia."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Sopivaa todennustapaa ei löytynyt."
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "Sinulla ei ole oikeutta suorittaa tätä toimintoa."
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "Sinulla ei ole oikeutta käyttää tätä toimintoa."
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Nykyinen istuntosi ei kelpaa tässä yhteydessä."
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Palvelin ei tue tällaista monivaiheista tunnistautumista."
+  ],
+  [
+    "Failed to verify auth token",
+    "Todennustunnusta ei voitu vahvistaa."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Pyynnön käsittelyssä tapahtui virhe. Tiimimme on saanut ilmoituksen ja korjaa ongelman mahdollisimman pian."
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biometrinen lukituksen avaus ei ole käytettävissä. Ota se ensin käyttöön kohdassa Asetukset > Tietoturva."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Biometristä lukituksen avausta ei voitu käynnistää."
+  ],
+  [
+    "Please Log In",
+    "Kirjaudu sisään"
+  ],
+  [
+    "Matching items: {0}",
+    "Vastaavia tietueita: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Vastaavia tietueita: {0} (näet ne avaamalla lukituksen)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Käyttäjien sähköpostiosoitteiden muuttamista ei tällä hetkellä tueta."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "Tiedoston jakaminen epäonnistui. Yritä uudelleen. Tiedoston enimmäiskoko on 64 Mt."
+  ],
+  [
+    "Couldn’t Share File",
+    "Tiedoston jakaminen epäonnistui"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Padloc ei voinut palauttaa aiemman sovelluksen paikallisia tietoja turvallisesti. Alkuperäiset tietosi ovat tallessa. Yritä uudelleen. Jos ongelma jatkuu, ota yhteyttä tukeen."
+  ],
+  [
+    "Retry",
+    "Yritä uudelleen"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Padloc {0} on saatavilla. Haluatko ladata ja asentaa päivityksen?"
+  ],
+  [
+    "Update",
+    "Päivitä"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "Päivitys on asennettu. Haluatko ottaa sen käyttöön käynnistämällä Padlocin uudelleen?"
+  ],
+  [
+    "Restart",
+    "Käynnistä uudelleen"
+  ],
+  [
+    "Restart Padloc",
+    "Käynnistä Padloc uudelleen"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "Päivityksen asennus epäonnistui. Yritä myöhemmin uudelleen."
+  ],
+  [
+    "Update Failed",
+    "Päivitys epäonnistui"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Linkkiä ei voitu avata. Tarkista osoite ja yritä uudelleen."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Linkkiä ei voitu avata"
+  ],
+  [
+    "A QR scan is already running.",
+    "QR-koodin skannaus on jo käynnissä."
+  ],
+  [
+    "Scan cancelled.",
+    "Skannaus peruttu."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "Kameran käyttö on estetty. Salli kameran käyttö asetuksissa, jotta voit skannata QR-koodeja."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "QR-lukija palautti virheellisen tuloksen."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "Kameralla skannaaminen ei ole käytettävissä tällä laitteella."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Anna osoitteeseen {0} lähetetty kuusinumeroinen vahvistuskoodi."
+  ],
+  [
+    "Sent:",
+    "Lähetetty:"
+  ],
+  [
+    "Subject:",
+    "Aihe:"
+  ],
+  [
+    "Email Authentication",
+    "Tunnistautuminen sähköpostitse"
+  ],
+  [
+    "Enter Verification Code",
+    "Anna vahvistuskoodi"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Anna kuusinumeroinen vahvistuskoodi."
+  ],
+  [
+    "Redirecting you to",
+    "Siirrytään osoitteeseen"
+  ],
+  [
+    "Continue to Sign In",
+    "Jatka kirjautumiseen"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Tunnistautumisikkunaa ei voitu avata."
+  ],
+  [
+    "The authentication process was canceled.",
+    "Tunnistautuminen peruttiin."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "Skannaa QR-koodi todennussovelluksellasi ja vahvista antamalla sovelluksen näyttämä koodi."
+  ],
+  [
+    "Secret:",
+    "Salainen avain:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Jatka antamalla todennussovelluksesi näyttämä koodi."
+  ],
+  [
+    "TOTP Authentication",
+    "TOTP-todennus"
   ]
 ]

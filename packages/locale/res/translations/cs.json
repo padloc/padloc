@@ -116,6 +116,10 @@
     "Stažení se nezdařilo!"
   ],
   [
+    "Need to download attachment first!",
+    "Nejprve si stáhněte přílohu!"
+  ],
+  [
     "Do you want to save this file to your disk? WARNING: Doing this will leave the file exposed and unprotected on your harddrive!",
     "Uložit soubor na disk? POZOR: Na disku bude soubor nechráněný a bude si ho moci přečíst kdokoli!"
   ],
@@ -188,8 +192,8 @@
     "Schránku se nepodařilo vymazat. Zkuste to znovu."
   ],
   [
-    "More",
-    "Další"
+    "More colors",
+    "Další barvy"
   ],
   [
     "Please enter at least one email address!",
@@ -284,12 +288,12 @@
     "Vytvořit Space"
   ],
   [
-    "All Vaults",
-    "Všechny trezory"
-  ],
-  [
     "Export Data",
     "Exportovat data"
+  ],
+  [
+    "All Vaults",
+    "Všechny trezory"
   ],
   [
     "Target Vault",
@@ -328,12 +332,20 @@
     "Zvolit heslo"
   ],
   [
+    "Enter Password",
+    "Zadejte heslo"
+  ],
+  [
     "Please choose a password!",
     "Zvolte heslo!"
   ],
   [
     "Please repeat the password!",
     "Zopakujte heslo!"
+  ],
+  [
+    "Repeat Password",
+    "Zadejte heslo znovu"
   ],
   [
     "Password not repeated correctly!",
@@ -366,10 +378,6 @@
   [
     "Scan QR Code",
     "Naskenovat QR kód"
-  ],
-  [
-    "Enter Password",
-    "Zadejte heslo"
   ],
   [
     "Enter Value Here",
@@ -440,6 +448,10 @@
     "délka"
   ],
   [
+    "Regenerate",
+    "Vygenerovat znovu"
+  ],
+  [
     "Remove {0} from group",
     "Odebrat ze skupiny: {0}"
   ],
@@ -478,6 +490,10 @@
   [
     "No group selected.",
     "Není vybrána žádná skupina."
+  ],
+  [
+    "Enter Group Name",
+    "Zadejte název skupiny"
   ],
   [
     "Rename",
@@ -704,6 +720,18 @@
     "Teď ne"
   ],
   [
+    "{0} invited you to join {1} on Padloc.",
+    "{0} vás zve do {1} v aplikaci Padloc."
+  ],
+  [
+    "Hi there!",
+    "Dobrý den!"
+  ],
+  [
+    "Someone",
+    "Někdo"
+  ],
+  [
     "This invite has expired",
     "Platnost pozvánky vypršela"
   ],
@@ -736,6 +764,10 @@
     "{0} je teď členem vašeho Space!"
   ],
   [
+    "Member Added",
+    "Člen přidán"
+  ],
+  [
     "Couldn’t Confirm Invite",
     "Pozvánku se nepodařilo potvrdit"
   ],
@@ -752,8 +784,24 @@
     "{0} přijímá vaši pozvánku do"
   ],
   [
+    "A membership confirmation request was sent to:",
+    "Žádost o potvrzení členství byla odeslána na adresu:"
+  ],
+  [
+    "An invite was sent to:",
+    "Pozvánka byla odeslána na adresu:"
+  ],
+  [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Pozvaná osoba potřebuje také následující potvrzovací kód. Předejte jí ho odděleně od pozvánky:"
+  ],
+  [
+    "Confirm",
+    "Potvrdit"
+  ],
+  [
+    "Add Member",
+    "Přidat člena"
   ],
   [
     "Resend",
@@ -786,6 +834,10 @@
   [
     "Field",
     "Pole"
+  ],
+  [
+    "Attachment",
+    "Příloha"
   ],
   [
     "More Options",
@@ -918,6 +970,14 @@
   [
     "File uploaded successfully!",
     "Soubor byl nahrán!"
+  ],
+  [
+    "Upload Complete",
+    "Nahrávání dokončeno"
+  ],
+  [
+    "Invalid Code! Please try again!",
+    "Neplatný kód! Zkuste to znovu."
   ],
   [
     "Invalid QR Code",
@@ -1144,6 +1204,10 @@
     "Zadaná hlavní hesla se neshodují. Zkuste to znovu!"
   ],
   [
+    "Incorrect Master Password",
+    "Nesprávné hlavní heslo"
+  ],
+  [
     "Server error.",
     "Chyba serveru."
   ],
@@ -1170,6 +1234,10 @@
   [
     "You don't have a Padloc 4 account yet but we've found an account from an older version. Would you like to migrate your account to Padloc 4 now?",
     "Účet Padloc 4 ještě nemáte, ale našli jsme účet ze starší verze. Převést ho teď do Padloc 4?"
+  ],
+  [
+    "Account Migration",
+    "Převod účtu"
   ],
   [
     "Migrate",
@@ -1212,8 +1280,20 @@
     "Portál správce"
   ],
   [
-    "has invited you to join their Space",
-    "vás zve do svého Space"
+    "Before you can accept, we'll need to **create an account** for you. This will only take a few moments.",
+    "Než budete moci pozvánku přijmout, musíme vám **vytvořit účet**. Zabere to jen chvilku."
+  ],
+  [
+    "Before you can accept, you'll need to **log in**.",
+    "Než budete moci pozvánku přijmout, musíte se **přihlásit**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you've entered **{1}**.",
+    "**Upozornění:** Pozvánka je určena pro **{0}**, ale zadali jste **{1}**."
+  ],
+  [
+    "Switch to {0}",
+    "Přepnout na {0}"
   ],
   [
     "Enter email address",
@@ -1232,12 +1312,28 @@
     "Pokračovat"
   ],
   [
+    "Hi there,",
+    "Dobrý den,"
+  ],
+  [
+    "Stranger",
+    "hoste"
+  ],
+  [
+    "Let's set up your brand new {0} account! (This will only take a few moments.)",
+    "Nastavíme váš nový účet v aplikaci {0}! Zabere to jen chvilku."
+  ],
+  [
     "Display name",
     "Zobrazované jméno"
   ],
   [
     "Enter display name",
     "Zadejte zobrazované jméno"
+  ],
+  [
+    "I have read and agree to the [Terms of Service]",
+    "Potvrzuji, že jsem si přečetl(a) [podmínky služby] a souhlasím s nimi"
   ],
   [
     "Create Account",
@@ -1270,6 +1366,10 @@
   [
     "Try Another One",
     "Zkusit jiné"
+  ],
+  [
+    "or",
+    "nebo"
   ],
   [
     "Choose Your Own",
@@ -1464,8 +1564,16 @@
     "K synchronizaci tohoto trezoru potřebujete novější verzi {0}. Aktualizujte aplikaci na nejnovější verzi!"
   ],
   [
+    "Update Required",
+    "Je nutná aktualizace"
+  ],
+  [
     "This vault could not be synchronized because you no longer have access to it.",
     "Trezor nelze synchronizovat, protože už k němu nemáte přístup."
+  ],
+  [
+    "Sync Failed",
+    "Synchronizace se nezdařila"
   ],
   [
     "This vault could not be synchronized because you currently don't have access to it's data.",
@@ -1504,8 +1612,20 @@
     "Zamknout aplikaci"
   ],
   [
+    "Lock",
+    "Zamknout"
+  ],
+  [
     "Theme:",
     "Motiv:"
+  ],
+  [
+    "Theme",
+    "Motiv"
+  ],
+  [
+    "Sync",
+    "Synchronizovat"
   ],
   [
     "Last Sync:",
@@ -1608,10 +1728,6 @@
     "Chcete vyměnit kryptografické klíče tohoto Space? Všechna členství bude nutné znovu potvrdit, ale žádná data se neztratí."
   ],
   [
-    "Confirm",
-    "Potvrdit"
-  ],
-  [
     "Rotate Space Keys",
     "Vyměnit klíče Space"
   ],
@@ -1658,6 +1774,10 @@
   [
     "Manage Billing",
     "Spravovat fakturaci"
+  ],
+  [
+    "More",
+    "Další"
   ],
   [
     "Change Space Name",
@@ -1724,8 +1844,12 @@
     "V tomto Space zatím nejsou žádné pozvánky."
   ],
   [
-    "Failed to scan QR code. Error: ",
-    "QR kód se nepodařilo načíst. Chyba: "
+    "Account information",
+    "Informace o účtu"
+  ],
+  [
+    "Failed to scan QR code. Error: {0}",
+    "QR kód se nepodařilo načíst. Chyba: {0}"
   ],
   [
     "QR Scan Failed",
@@ -1920,6 +2044,10 @@
     "Opravdu chcete tento účet smazat? Přijdete o všechny související trezory včetně jejich obsahu a všechna aktivní předplatná budou okamžitě zrušena. Tuto akci nelze vrátit zpět!"
   ],
   [
+    "WARNING:",
+    "UPOZORNĚNÍ:"
+  ],
+  [
     "The following Spaces are owned by you and will be deleted along with your account:",
     "Spolu s účtem budou smazány i následující Spaces, které vlastníte:"
   ],
@@ -1946,22 +2074,6 @@
   [
     "Display",
     "Zobrazení"
-  ],
-  [
-    "Theme",
-    "Motiv"
-  ],
-  [
-    "System",
-    "Systémový"
-  ],
-  [
-    "Light",
-    "Světlý"
-  ],
-  [
-    "Dark",
-    "Tmavý"
   ],
   [
     "List View",
@@ -2080,8 +2192,28 @@
     "Vypnout biometrické odemykání"
   ],
   [
+    "Hardware Key",
+    "Hardwarový klíč"
+  ],
+  [
+    "YubiKey, Google Titan etc.",
+    "YubiKey, Google Titan apod."
+  ],
+  [
+    "TOTP",
+    "TOTP"
+  ],
+  [
+    "Google Authenticator, Authy etc.",
+    "Google Authenticator, Authy apod."
+  ],
+  [
     "What kind of multi-factor authenticator would you like to add?",
     "Jaký typ ověřovacího prostředku chcete přidat pro vícefaktorové ověřování?"
+  ],
+  [
+    "Add MFA Method",
+    "Přidat metodu MFA"
   ],
   [
     "Failed to add authenticator",
@@ -2136,6 +2268,10 @@
     "Opravdu chcete pro zařízení „{0}“ zrušit biometrické odemykání?"
   ],
   [
+    "Unknown Device",
+    "Neznámé zařízení"
+  ],
+  [
     "Revoke Biometric Unlock",
     "Zrušit biometrické odemykání"
   ],
@@ -2152,20 +2288,16 @@
     "odvoláno"
   ],
   [
+    "Last Used: {0}",
+    "Poslední použití: {0}"
+  ],
+  [
     "never",
     "nikdy"
   ],
   [
     "Test",
     "Otestovat"
-  ],
-  [
-    "Add MFA Method",
-    "Přidat metodu MFA"
-  ],
-  [
-    "Unknown Device",
-    "Neznámé zařízení"
   ],
   [
     "Active Sessions",
@@ -2190,6 +2322,14 @@
   [
     "Current Session",
     "Aktuální relace"
+  ],
+  [
+    "Last Active: {0}",
+    "Poslední aktivita: {0}"
+  ],
+  [
+    "Last Known Location: {0}",
+    "Poslední známá poloha: {0}"
   ],
   [
     "Trusted Devices",
@@ -2344,6 +2484,18 @@
     "Neplatný kód"
   ],
   [
+    "Before you can accept, you'll need to **unlock the app**.",
+    "Než budete moci pozvánku přijmout, musíte **odemknout aplikaci**."
+  ],
+  [
+    "**Warning:** This invite is meant for **{0}**, but you're logged in as **{1}**.",
+    "**Upozornění:** Pozvánka je určena pro **{0}**, ale jste přihlášeni jako **{1}**."
+  ],
+  [
+    "To accept the invite, first [log out] of the current account.",
+    "Chcete-li pozvánku přijmout, nejprve se [odhlaste] z aktuálního účtu."
+  ],
+  [
     "Welcome back,",
     "Vítejte zpět,"
   ],
@@ -2358,6 +2510,10 @@
   [
     "Logged In As",
     "Přihlášený účet"
+  ],
+  [
+    "Forgot Password",
+    "Zapomněli jste heslo?"
   ],
   [
     "Enter master password.",
@@ -2472,6 +2628,10 @@
     "Není vybrán žádný trezor."
   ],
   [
+    "Enter Vault Name",
+    "Zadejte název trezoru"
+  ],
+  [
     "Vault access",
     "Přístup k trezoru"
   ],
@@ -2544,8 +2704,32 @@
     "CVC"
   ],
   [
+    "IP-based locations are approximate and may be inaccurate.",
+    "Poloha určená podle IP adresy je pouze přibližná a může být nepřesná."
+  ],
+  [
+    "Encrypted Container",
+    "Šifrovaný kontejner"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Soubor .csv se nepodařilo zpracovat."
+  ],
+  [
+    "No rows found in .csv file.",
+    "V souboru .csv nebyly nalezeny žádné řádky."
+  ],
+  [
     "Notes",
     "Poznámky"
+  ],
+  [
+    "Failed to parse .1pux file.",
+    "Soubor .1pux se nepodařilo zpracovat."
+  ],
+  [
+    "Failed to parse Bitwarden .json file.",
+    "Soubor .json z aplikace Bitwarden se nepodařilo zpracovat."
   ],
   [
     "Other Username",
@@ -2648,6 +2832,18 @@
     "Přístup odepřen"
   ],
   [
+    "Light",
+    "Světlý"
+  ],
+  [
+    "Dark",
+    "Tmavý"
+  ],
+  [
+    "System",
+    "Systémový"
+  ],
+  [
     "Your session has expired. Please log in again!",
     "Platnost relace vypršela. Přihlaste se znovu!"
   ],
@@ -2658,10 +2854,6 @@
   [
     "Some data associated with your account was saved with a newer version of this app and cannot be decoded. Please install the latest version!",
     "Některá data spojená s vaším účtem byla uložena novější verzí aplikace a nelze je dekódovat. Nainstalujte nejnovější verzi!"
-  ],
-  [
-    "Update Required",
-    "Je nutná aktualizace"
   ],
   [
     "Are you sure you want to leave this page? Any changes will be lost.",
@@ -2682,6 +2874,34 @@
   [
     "Update Available",
     "Dostupná aktualizace"
+  ],
+  [
+    "Failed to activate authenticator. Incorrect activation code!",
+    "Ověřovací prostředek se nepodařilo aktivovat. Nesprávný aktivační kód!"
+  ],
+  [
+    "Incorrect verification code.",
+    "Nesprávný ověřovací kód."
+  ],
+  [
+    "Failed to activate authenticator. Invalid signature!",
+    "Ověřovací prostředek se nepodařilo aktivovat. Neplatný podpis!"
+  ],
+  [
+    "Invalid signature.",
+    "Neplatný podpis."
+  ],
+  [
+    "Incorrect verification code!",
+    "Nesprávný ověřovací kód!"
+  ],
+  [
+    "Authentication request denied. Please wait for the next time window!",
+    "Žádost o ověření byla zamítnuta. Počkejte na další kód!"
+  ],
+  [
+    "Website",
+    "Web"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
@@ -2744,6 +2964,42 @@
     "Použít jiného poskytovatele"
   ],
   [
+    "There was something wrong with this request. Please try again!",
+    "Při zpracování požadavku se něco pokazilo. Zkuste to znovu!"
+  ],
+  [
+    "Email returned from authenticator does not match.",
+    "E-mailová adresa vrácená ověřovacím prostředkem neodpovídá očekávané adrese."
+  ],
+  [
+    "Failed to retrieve auth token.",
+    "Ověřovací token se nepodařilo získat."
+  ],
+  [
+    "This authentication type can only be initialized for active accounts.",
+    "Tento typ ověření lze spustit jen u aktivních účtů."
+  ],
+  [
+    "Missing authenticator user handle.",
+    "Chybí identifikátor uživatele ověřovacího prostředku."
+  ],
+  [
+    "Failed to activate authenticator. No registration options provided.",
+    "Ověřovací prostředek se nepodařilo aktivovat. Chybí parametry registrace."
+  ],
+  [
+    "Failed to activate authenticator. Failed to verify Registration options.",
+    "Ověřovací prostředek nelze aktivovat, protože se nepodařilo ověřit parametry registrace."
+  ],
+  [
+    "Authenticator not fully registered.",
+    "Registrace ověřovacího prostředku není dokončena."
+  ],
+  [
+    "Failed to complete authentication request.",
+    "Žádost o ověření se nepodařilo dokončit."
+  ],
+  [
     "owner",
     "vlastník"
   ],
@@ -2766,6 +3022,10 @@
   [
     "lines",
     "řádků"
+  ],
+  [
+    "Log Event",
+    "Událost v protokolu"
   ],
   [
     "Time",
@@ -2856,6 +3116,22 @@
     "Parametry"
   ],
   [
+    "Account is not a member.",
+    "Účet není členem."
+  ],
+  [
+    "Failed to verify public key of {0}!",
+    "Veřejný klíč se nepodařilo ověřit: {0}."
+  ],
+  [
+    "No remembered master key available!",
+    "Není k dispozici žádný uložený hlavní klíč!"
+  ],
+  [
+    "You have to assign at least one member or group!",
+    "Musíte přiřadit alespoň jednoho člena nebo jednu skupinu!"
+  ],
+  [
     "You have been granted access to this vault, but before you can see its contents somebody else with access to it has to log into their account first. Once you have full access, this warning will disappear automatically.",
     "Získali jste přístup k tomuto trezoru, ale jeho obsah uvidíte až poté, co se ke svému účtu přihlásí někdo další s přístupem k trezoru. Jakmile budete mít plný přístup, toto upozornění automaticky zmizí."
   ],
@@ -2876,8 +3152,32 @@
     "Chcete-li synchronizovat trezory s přístupovými klíči, aktualizujte server Padloc."
   ],
   [
+    "'minMemberUpdated' property may not decrease!",
+    "Hodnota vlastnosti 'minMemberUpdated' se nesmí snížit!"
+  ],
+  [
     "This group name is not available!",
     "Tento název skupiny není k dispozici!"
+  ],
+  [
+    "A group with this name already exists!",
+    "Skupina s tímto názvem už existuje!"
+  ],
+  [
+    "Group not found!",
+    "Skupina nebyla nalezena!"
+  ],
+  [
+    "Another group with this name already exists!",
+    "Jiná skupina už má tento název!"
+  ],
+  [
+    "Failed to verify invitee information!",
+    "Údaje o pozvané osobě se nepodařilo ověřit!"
+  ],
+  [
+    "Failed to send email to {0}",
+    "E-mail se nepodařilo odeslat na adresu {0}."
   ],
   [
     "Open",
@@ -3012,10 +3312,6 @@
     "Máte pozvánku do Space"
   ],
   [
-    "{0} invited you to join {1} on Padloc.",
-    "{0} vás zve do {1} v aplikaci Padloc."
-  ],
-  [
     "View Invite",
     "Zobrazit pozvánku"
   ],
@@ -3072,10 +3368,6 @@
     "Otevřít Padloc"
   ],
   [
-    "IP-based locations are approximate and may be inaccurate.",
-    "Poloha určená podle IP adresy je pouze přibližná a může být nepřesná."
-  ],
-  [
     "If this was you, no action is needed.",
     "Pokud jste to byli vy, nemusíte nic dělat."
   ],
@@ -3128,6 +3420,62 @@
     "Potom si změňte hlavní heslo."
   ],
   [
+    "No signed public key provided!",
+    "Nebyl zadán žádný podepsaný veřejný klíč!"
+  ],
+  [
+    "You cannot transfer this Space to this account because the account already owns a different Space.",
+    "Tento Space nemůžete převést na tento účet, protože už vlastní jiný Space."
+  ],
+  [
+    "Failed to verify request signature!",
+    "Podpis požadavku se nepodařilo ověřit!"
+  ],
+  [
+    "The request was rejected because it's timestamp is too far in the past. Please make sure your local clock is set to the correct time and try again!",
+    "Požadavek byl zamítnut, protože jeho časové razítko je příliš staré. Zkontrolujte nastavení času na zařízení a zkuste to znovu!"
+  ],
+  [
+    "Failed to complete authenticator registration.",
+    "Registraci ověřovacího prostředku se nepodařilo dokončit."
+  ],
+  [
+    "An authenticator with this ID does not exist!",
+    "Ověřovací prostředek s tímto ID neexistuje!"
+  ],
+  [
+    "No appropriate authenticator found!",
+    "Nebyl nalezen vhodný ověřovací prostředek!"
+  ],
+  [
+    "Failed to complete auth request.",
+    "Žádost o ověření se nepodařilo dokončit."
+  ],
+  [
+    "You have exceed your allowed numer of tries!",
+    "Překročili jste povolený počet pokusů!"
+  ],
+  [
+    "Failed to start auth request.",
+    "Žádost o ověření se nepodařilo zahájit."
+  ],
+  [
+    "The auth request type and authenticator type do not match!",
+    "Typ žádosti o ověření neodpovídá typu ověřovacího prostředku!"
+  ],
+  [
+    "No trusted device with this ID was found!",
+    "Nebylo nalezeno důvěryhodné zařízení s tímto ID!"
+  ],
+  [
+    "This feature is only available for service administrators.",
+    "Tato funkce je dostupná jen správcům služby."
+  ],
+  [
+    "An account with this email does not exist!",
+    "Účet s touto e-mailovou adresou neexistuje!"
+  ],
+  [
     "{0} in {1}",
     "{0} (poloha: {1})"
   ],
@@ -3138,5 +3486,301 @@
   [
     "unknown location",
     "neznámá poloha"
+  ],
+  [
+    "No srp session with the given id found!",
+    "Relace SRP se zadaným ID nebyla nalezena!"
+  ],
+  [
+    "This account already exists!",
+    "Tento účet už existuje!"
+  ],
+  [
+    "You are not allowed to change your email address.",
+    "Nemáte oprávnění změnit svou e-mailovou adresu."
+  ],
+  [
+    "There already exists an account with this email address!",
+    "Účet s touto e-mailovou adresou už existuje!"
+  ],
+  [
+    "There is no account with this email address!",
+    "Účet s touto e-mailovou adresou neexistuje!"
+  ],
+  [
+    "Please provide a Space name!",
+    "Zadejte název Space!"
+  ],
+  [
+    "You're not allowed to create a Space right now.",
+    "Momentálně nemáte oprávnění vytvořit Space."
+  ],
+  [
+    "Could not find provisioning for this Space!",
+    "Pro tento Space nebylo nalezeno nastavení přidělování prostředků!"
+  ],
+  [
+    "Only admins can make changes to Spaces!",
+    "Změny ve Spaces mohou provádět jen správci!"
+  ],
+  [
+    "`minMemberUpdated` property needs to be equal to or larger than the previous one!",
+    "Hodnota vlastnosti `minMemberUpdated` musí být stejná jako předchozí hodnota nebo vyšší!"
+  ],
+  [
+    "Only Space owners can add or remove members, change roles or create invites!",
+    "Přidávat a odebírat členy, měnit role a vytvářet pozvánky mohou jen vlastníci Space!"
+  ],
+  [
+    "Organization members must be unique and have exactly one owner.",
+    "Každý člen může být ve Space uveden jen jednou a právě jeden člen musí být vlastníkem."
+  ],
+  [
+    "You have reached the maximum number of members for this Space!",
+    "V tomto Space jste dosáhli maximálního počtu členů!"
+  ],
+  [
+    "You have reached the maximum number of groups for this Space!",
+    "V tomto Space jste dosáhli maximálního počtu skupin!"
+  ],
+  [
+    "Cannot add vaults through a Space update.",
+    "Při aktualizaci Space nelze přidávat trezory."
+  ],
+  [
+    "Directory synchronization requires the enterprise server.",
+    "Synchronizace adresáře vyžaduje server Enterprise."
+  ],
+  [
+    "This vault cannot be synchronized because you're suspended from its Space.",
+    "Tento trezor nelze synchronizovat, protože vaše členství v příslušném Space bylo pozastaveno."
+  ],
+  [
+    "No provisioning found for this vault!",
+    "Pro tento trezor nebylo nalezeno nastavení přidělování prostředků!"
+  ],
+  [
+    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes.",
+    "Tento trezor obsahuje přístupové klíče, které vyžadují novější verzi aplikace Padloc. Chcete-li synchronizovat změny, aktualizujte na tomto zařízení aplikaci Padloc."
+  ],
+  [
+    "You can not make any updates to a vault while its Space is in \"frozen\" state!",
+    "Dokud je příslušný Space zmrazený, nemůžete trezor upravovat!"
+  ],
+  [
+    "You can't make any updates to your vault while your account is in \"frozen\" state!",
+    "Dokud je váš účet zmrazený, nemůžete trezor upravovat!"
+  ],
+  [
+    "Shared vaults have to be attached to a Space.",
+    "Sdílené trezory musí patřit do některého Space."
+  ],
+  [
+    "You have reached the maximum number of vaults for this Space!",
+    "V tomto Space jste dosáhli maximálního počtu trezorů!"
+  ],
+  [
+    "Only the invite recipient can accept the invite.",
+    "Pozvánku může přijmout jen její příjemce."
+  ],
+  [
+    "You have reached the file storage limit for this Space!",
+    "V tomto Space jste dosáhli limitu úložiště souborů!"
+  ],
+  [
+    "You have reached the file storage limit for this account!",
+    "U tohoto účtu jste dosáhli limitu úložiště souborů!"
+  ],
+  [
+    "This Padloc instance does not support this feature!",
+    "Tato instance aplikace Padloc tuto funkci nepodporuje!"
+  ],
+  [
+    "No legacy account found.",
+    "Nebyl nalezen účet ze starší verze."
+  ],
+  [
+    "Cannot update a vault belonging to another Space or account.",
+    "Nelze aktualizovat trezor, který patří jinému Space nebo účtu."
+  ],
+  [
+    "No suitable authenticator found!",
+    "Nebyl nalezen vhodný ověřovací prostředek!"
+  ],
+  [
+    "You don't have the necessary permissions to perform this action!",
+    "K provedení této akce nemáte potřebná oprávnění!"
+  ],
+  [
+    "You don't have the necessary permissions to use this feature!",
+    "K použití této funkce nemáte potřebná oprávnění!"
+  ],
+  [
+    "Your current session is not valid in this context!",
+    "Vaše aktuální relace v tomto kontextu není platná!"
+  ],
+  [
+    "This multi factor authentication type is not supported by this server!",
+    "Tento server nepodporuje tento typ vícefaktorového ověřování!"
+  ],
+  [
+    "Failed to verify auth token",
+    "Ověřovací token se nepodařilo ověřit."
+  ],
+  [
+    "Something went wrong while we were processing your request. Our team has been notified and will resolve the problem as soon as possible!",
+    "Při zpracování vašeho požadavku se něco pokazilo. Náš tým o problému ví a co nejdříve ho vyřeší!"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biometrické odemykání není dostupné. Nejprve ho zapněte v části Nastavení > Zabezpečení."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Biometrické odemykání se nepodařilo spustit."
+  ],
+  [
+    "Please Log In",
+    "Přihlaste se"
+  ],
+  [
+    "Matching items: {0}",
+    "Odpovídající položky: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Odpovídající položky: {0} (pro zobrazení odemkněte aplikaci)"
+  ],
+  [
+    "Updating user emails is not supported at this time",
+    "Změna e-mailových adres uživatelů není v současné době podporována."
+  ],
+  [
+    "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
+    "Soubor se nepodařilo sdílet. Zkuste to znovu. Velikost souboru nesmí překročit 64 MB."
+  ],
+  [
+    "Couldn’t Share File",
+    "Soubor se nepodařilo sdílet"
+  ],
+  [
+    "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
+    "Aplikaci Padloc se nepodařilo bezpečně obnovit místní data z předchozí aplikace. Původní data zůstala zachována. Zkuste to znovu. Pokud problém přetrvává, obraťte se na podporu."
+  ],
+  [
+    "Retry",
+    "Zkusit znovu"
+  ],
+  [
+    "Padloc {0} is available. Download and install it?",
+    "Je k dispozici Padloc {0}. Chcete tuto verzi stáhnout a nainstalovat?"
+  ],
+  [
+    "Update",
+    "Aktualizovat"
+  ],
+  [
+    "The update is installed. Restart Padloc to use it?",
+    "Aktualizace je nainstalovaná. Chcete restartovat Padloc a začít ji používat?"
+  ],
+  [
+    "Restart",
+    "Restartovat"
+  ],
+  [
+    "Restart Padloc",
+    "Restartovat Padloc"
+  ],
+  [
+    "The update could not be installed. Please try again later.",
+    "Aktualizaci se nepodařilo nainstalovat. Zkuste to později."
+  ],
+  [
+    "Update Failed",
+    "Aktualizace se nezdařila"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Odkaz se nepodařilo otevřít. Zkontrolujte adresu a zkuste to znovu."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Odkaz se nepodařilo otevřít"
+  ],
+  [
+    "A QR scan is already running.",
+    "Skenování QR kódu už probíhá."
+  ],
+  [
+    "Scan cancelled.",
+    "Skenování zrušeno."
+  ],
+  [
+    "Camera access is denied. Enable camera access in Settings to scan QR codes.",
+    "Přístup k fotoaparátu byl odepřen. Chcete-li skenovat QR kódy, povolte přístup k fotoaparátu v Nastavení."
+  ],
+  [
+    "The scanner returned an invalid QR result.",
+    "Skener vrátil neplatný výsledek skenování QR kódu."
+  ],
+  [
+    "The camera scanner is unavailable on this device.",
+    "Na tomto zařízení není skenování fotoaparátem dostupné."
+  ],
+  [
+    "Please enter the six digit verification code sent to {0}!",
+    "Zadejte šestimístný ověřovací kód zaslaný na adresu {0}!"
+  ],
+  [
+    "Sent:",
+    "Odesláno:"
+  ],
+  [
+    "Subject:",
+    "Předmět:"
+  ],
+  [
+    "Email Authentication",
+    "Ověření e-mailem"
+  ],
+  [
+    "Enter Verification Code",
+    "Zadejte ověřovací kód"
+  ],
+  [
+    "Please enter the 6-digit verification code!",
+    "Zadejte šestimístný ověřovací kód!"
+  ],
+  [
+    "Redirecting you to",
+    "Přesměrování na"
+  ],
+  [
+    "Continue to Sign In",
+    "Pokračovat k přihlášení"
+  ],
+  [
+    "Failed to open authentication window!",
+    "Okno pro ověření se nepodařilo otevřít!"
+  ],
+  [
+    "The authentication process was canceled.",
+    "Ověření bylo zrušeno."
+  ],
+  [
+    "Please scan the following qr-code in your authenticator app, then enter the displayed code to confirm!",
+    "V ověřovací aplikaci načtěte následující QR kód a poté zadejte zobrazený kód pro potvrzení."
+  ],
+  [
+    "Secret:",
+    "Tajný klíč:"
+  ],
+  [
+    "Please enter the code displayed in your authenticator app to proceed!",
+    "Pokračujte zadáním kódu z ověřovací aplikace."
+  ],
+  [
+    "TOTP Authentication",
+    "Ověření pomocí TOTP"
   ]
 ]

@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { Field, FieldType, VaultItem } from "../item";
 import type { App } from "../app";
 import type { Passkey } from "../passkey";
@@ -85,8 +86,8 @@ export async function savePasskey(
                 name: target.name,
                 icon: "passkey",
                 fields: [
-                    new Field({ type: FieldType.Username, name: "Username", value: passkey.userName }),
-                    new Field({ type: FieldType.Url, name: "Website", value: target.origin }),
+                    new Field({ type: FieldType.Username, name: $l("Username"), value: passkey.userName }),
+                    new Field({ type: FieldType.Url, name: $l("Website"), value: target.origin }),
                 ],
                 passkeys: [passkey],
                 updatedBy: app.account!.id,

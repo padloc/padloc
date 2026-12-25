@@ -1,4 +1,4 @@
-import { geoipAttribution } from "../lib/geoip";
+import { renderGeoipAttribution } from "../lib/geoip";
 import "./drawer";
 import "./popover";
 import "./list";
@@ -139,7 +139,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
             type: "password",
             validate: async (pwd) => {
                 if (pwd !== newPassword) {
-                    throw "Wrong password! Please try again!";
+                    throw $l("Wrong password! Please try again!");
                 }
 
                 return pwd;
@@ -208,8 +208,8 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 label: html`
                     <pl-icon icon="usb" class="large horizontally-half-margined"></pl-icon>
                     <div class="left-padded text-left-aligning stretch">
-                        <div>Hardware Key</div>
-                        <div class="small subtle">Yubikey, Google Titan etc.</div>
+                        <div>${$l("Hardware Key")}</div>
+                        <div class="small subtle">${$l("YubiKey, Google Titan etc.")}</div>
                     </div>
                 `,
             });
@@ -231,8 +231,8 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                 label: html`
                     <pl-icon icon="totp" class="large horizontally-half-margined"></pl-icon>
                     <div class="left-padded text-left-aligning stretch">
-                        <div>TOTP</div>
-                        <div class="small subtle">Google Authenticator, Authy etc.</div>
+                        <div>${$l("TOTP")}</div>
+                        <div class="small subtle">${$l("Google Authenticator, Authy etc.")}</div>
                     </div>
                 `,
             });
@@ -244,7 +244,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
             $l("What kind of multi-factor authenticator would you like to add?"),
             choices.map((c) => c.label),
             {
-                title: "New MFA-Method",
+                title: $l("Add MFA Method"),
                 cancelIndex: choices.length - 1,
                 icon: "key",
             }
@@ -431,9 +431,10 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                             ? html`<div class="warning">${$l("revoked")}</div>`
                                             : html`
                                                   <div
-                                                      title="Last Used: ${a.lastUsed
-                                                          ? formatDate(a.lastUsed)
-                                                          : $l("never")}"
+                                                      title="${$l(
+                                                          "Last Used: {0}",
+                                                          a.lastUsed ? formatDate(a.lastUsed) : $l("never")
+                                                      )}"
                                                   >
                                                       <pl-icon icon="time" class="inline"></pl-icon> ${a.lastUsed
                                                           ? until(formatDateFromNow(a.lastUsed), "")
@@ -542,13 +543,16 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                                   )}
                                               </div>`
                                             : ""}
-                                        <div title="Last Active: ${formatDate(session.lastUsed)}">
+                                        <div title="${$l("Last Active: {0}", formatDate(session.lastUsed))}">
                                             <pl-icon icon="time" class="inline"></pl-icon> ${session.lastUsed
                                                 ? until(formatDateFromNow(session.lastUsed), "")
                                                 : $l("never")}
                                         </div>
 
-                                        <div class="location" title="Last Known Location: ${lastKnownLocation}">
+                                        <div
+                                            class="location"
+                                            title="${$l("Last Known Location: {0}", lastKnownLocation)}"
+                                        >
                                             <pl-icon icon="location" class="inline"></pl-icon> ${lastKnownLocation}
                                         </div>
                                     </div>
@@ -623,8 +627,9 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                                   ${latestSession
                                                       ? html`
                                                             <div
-                                                                title="Last Active: ${formatDate(
-                                                                    latestSession.lastUsed
+                                                                title="${$l(
+                                                                    "Last Active: {0}",
+                                                                    formatDate(latestSession.lastUsed)
                                                                 )}"
                                                             >
                                                                 <pl-icon icon="time" class="inline"></pl-icon>
@@ -638,7 +643,10 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
 
                                                             <div
                                                                 class="location"
-                                                                title="Last Known Location: ${lastKnownLocation}"
+                                                                title="${$l(
+                                                                    "Last Known Location: {0}",
+                                                                    lastKnownLocation
+                                                                )}"
                                                             >
                                                                 <pl-icon icon="location" class="inline"></pl-icon>
                                                                 ${lastKnownLocation}
@@ -706,9 +714,12 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
                                               ${authenticator
                                                   ? html`
                                                         <div
-                                                            title="Last Used: ${authenticator.lastUsed
-                                                                ? formatDate(authenticator.lastUsed)
-                                                                : $l("never")}"
+                                                            title="${$l(
+                                                                "Last Used: {0}",
+                                                                authenticator.lastUsed
+                                                                    ? formatDate(authenticator.lastUsed)
+                                                                    : $l("never")
+                                                            )}"
                                                         >
                                                             <pl-icon icon="time" class="inline"></pl-icon>
                                                             ${authenticator.lastUsed
@@ -866,7 +877,7 @@ export class SettingsSecurity extends StateMixin(Routing(LitElement)) {
 
                         ${this._renderBiometricUnlock()} ${this._renderMFA()} ${this._renderSessions()}
                         ${this._renderTrustedDevices()} ${this._renderSecurityReport()}
-                        ${this._renderEmailNotifications()} ${geoipAttribution}
+                        ${this._renderEmailNotifications()} ${renderGeoipAttribution()}
                     </div>
                 </pl-scroller>
             </div>

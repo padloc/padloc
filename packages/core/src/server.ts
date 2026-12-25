@@ -43,7 +43,7 @@ import {
     AuthRequestStatus,
 } from "./auth";
 import { Request, Response } from "./transport";
-import { Err, ErrorCode } from "./error";
+import { Err, ErrorCode, serverMessage } from "./error";
 import { Vault, VaultID } from "./vault";
 import { Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
 import { Invite } from "./invite";
@@ -61,7 +61,6 @@ import {
 import { Server as SRPServer, SRPSession } from "./srp";
 import { DeviceInfo, getCryptoProvider } from "./platform";
 import { getIdFromEmail, uuid, removeTrailingSlash } from "./util";
-import { loadLanguage } from "@padloc/locale/src/translate";
 import { ChangeLogEntry, ChangeLogger, Logger, RequestLogEntry, RequestLogger, VoidLogger } from "./logging";
 import { PBES2Container } from "./container";
 import { KeyStoreEntry } from "./key-store";
@@ -199,7 +198,7 @@ export class Controller extends API {
 
         // Verify request signature
         if (!(await session.verify(req))) {
-            throw new Err(ErrorCode.INVALID_REQUEST, "Failed to verify request signature!");
+            throw new Err(ErrorCode.INVALID_REQUEST, serverMessage("Failed to verify request signature!"));
         }
 
         // Reject requests/responses older than a certain age to mitigate replay attacks
@@ -207,8 +206,10 @@ export class Controller extends API {
         if (age > this.config.maxRequestAge) {
             throw new Err(
                 ErrorCode.MAX_REQUEST_AGE_EXCEEDED,
-                "The request was rejected because it's timestamp is too far in the past. " +
-                    "Please make sure your local clock is set to the correct time and try again!"
+                serverMessage(
+                    "The request was rejected because it's timestamp is too far in the past. " +
+                        "Please make sure your local clock is set to the correct time and try again!"
+                )
             );
         }
 
@@ -286,7 +287,10 @@ export class Controller extends API {
         const { auth } = this._requireAuth();
         const authenticator = auth.authenticators.find((m) => m.id === id);
         if (!authenticator) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to complete authenticator registration.");
+            throw new Err(
+                ErrorCode.AUTHENTICATION_FAILED,
+                serverMessage("Failed to complete authenticator registration.")
+            );
         }
         const provider = this._getAuthServer(authenticator.type);
         const responseData = await provider.activateAuthenticator(authenticator, data);
@@ -316,7 +320,7 @@ export class Controller extends API {
         const index = auth.authenticators.findIndex((a) => a.id === id);
         const authenticator = auth.authenticators[index];
         if (index < 0) {
-            throw new Err(ErrorCode.NOT_FOUND, "An authenticator with this ID does not exist!");
+            throw new Err(ErrorCode.NOT_FOUND, serverMessage("An authenticator with this ID does not exist!"));
         }
         auth.authenticators.splice(index, 1);
         await this.storage.save(auth);
@@ -356,7 +360,7 @@ export class Controller extends API {
 
         const authenticator = availableAuthenticators[authenticatorIndex || 0];
         if (!authenticator) {
-            throw new Err(ErrorCode.NOT_FOUND, "No appropriate authenticator found!");
+            throw new Err(ErrorCode.NOT_FOUND, serverMessage("No appropriate authenticator found!"));
         }
 
         const provider = this._getAuthServer(authenticator.type);
@@ -420,24 +424,27 @@ export class Controller extends API {
 
         const request = auth.authRequests.find((m) => m.id === id);
         if (!request) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to complete auth request.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, serverMessage("Failed to complete auth request."));
         }
 
         if (request.tries >= 3) {
-            throw new Err(ErrorCode.AUTHENTICATION_TRIES_EXCEEDED, "You have exceed your allowed numer of tries!");
+            throw new Err(
+                ErrorCode.AUTHENTICATION_TRIES_EXCEEDED,
+                serverMessage("You have exceed your allowed numer of tries!")
+            );
         }
 
         const authenticators = await this._getAuthenticators(auth);
 
         const authenticator = authenticators.find((m) => m.id === request.authenticatorId);
         if (!authenticator) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to start auth request.");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, serverMessage("Failed to start auth request."));
         }
 
         if (request.type !== authenticator.type) {
             throw new Err(
                 ErrorCode.AUTHENTICATION_FAILED,
-                "The auth request type and authenticator type do not match!"
+                serverMessage("The auth request type and authenticator type do not match!")
             );
         }
 
@@ -530,7 +537,7 @@ export class Controller extends API {
         const index = auth.trustedDevices.findIndex((d) => d.id === id);
         const device = auth.trustedDevices[index];
         if (index < 0) {
-            throw new Err(ErrorCode.NOT_FOUND, "No trusted device with this ID was found!");
+            throw new Err(ErrorCode.NOT_FOUND, serverMessage("No trusted device with this ID was found!"));
         }
         auth.trustedDevices.splice(index, 1);
         this.log("account.removeTrustedDevice", { removedDevice: device.toRaw() });
@@ -562,14 +569,14 @@ export class Controller extends API {
         if (asAdmin && !this._isAdmin(email)) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                "This feature is only available for service administrators."
+                serverMessage("This feature is only available for service administrators.")
             );
         }
 
         if (!auth.account) {
             // The user has successfully verified their email address so it's safe to
             // tell them that this account doesn't exist.
-            throw new Err(ErrorCode.NOT_FOUND, "An account with this email does not exist!");
+            throw new Err(ErrorCode.NOT_FOUND, serverMessage("An account with this email does not exist!"));
         }
 
         const srpSession = new SRPSession();
@@ -639,7 +646,7 @@ export class Controller extends API {
         const srpSession = auth.srpSessions.find((s) => s.id === srpId);
 
         if (!srpSession) {
-            throw new Err(ErrorCode.INVALID_SESSION, "No srp session with the given id found!");
+            throw new Err(ErrorCode.INVALID_SESSION, serverMessage("No srp session with the given id found!"));
         }
 
         const srp = new SRPServer(srpSession);
@@ -762,7 +769,7 @@ export class Controller extends API {
 
         // Make sure that no account with this email exists and that the email is not blocked from signing up
         if (auth.account) {
-            throw new Err(ErrorCode.ACCOUNT_EXISTS, "This account already exists!");
+            throw new Err(ErrorCode.ACCOUNT_EXISTS, serverMessage("This account already exists!"));
         }
 
         // Most of the account object is constructed locally but account id and
@@ -896,11 +903,17 @@ export class Controller extends API {
         const { account, auth, provisioning } = this._requireAuth();
 
         if (provisioning.account.features.changeEmail.disabled) {
-            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, "You are not allowed to change your email address.");
+            throw new Err(
+                ErrorCode.PROVISIONING_NOT_ALLOWED,
+                serverMessage("You are not allowed to change your email address.")
+            );
         }
 
         if ((await this._getAuth(email)).accountId) {
-            throw new Err(ErrorCode.BAD_REQUEST, "There already exists an account with this email address!");
+            throw new Err(
+                ErrorCode.BAD_REQUEST,
+                serverMessage("There already exists an account with this email address!")
+            );
         }
 
         await this.storage.delete(auth);
@@ -944,7 +957,7 @@ export class Controller extends API {
         this.context.provisioning = await this.provisioner.getProvisioning(auth);
 
         if (!auth.account) {
-            throw new Err(ErrorCode.NOT_FOUND, "There is no account with this email address!");
+            throw new Err(ErrorCode.NOT_FOUND, serverMessage("There is no account with this email address!"));
         }
 
         // Fetch existing account
@@ -1039,14 +1052,17 @@ export class Controller extends API {
         const { account, provisioning } = this._requireAuth();
 
         if (!name) {
-            throw new Err(ErrorCode.BAD_REQUEST, "Please provide a Space name!");
+            throw new Err(ErrorCode.BAD_REQUEST, serverMessage("Please provide a Space name!"));
         }
 
         if (
             provisioning.account.status !== ProvisioningStatus.Active ||
             provisioning.account.features.createOrg.disabled
         ) {
-            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, "You're not allowed to create a Space right now.");
+            throw new Err(
+                ErrorCode.PROVISIONING_NOT_ALLOWED,
+                serverMessage("You're not allowed to create a Space right now.")
+            );
         }
 
         const org = new Org();
@@ -1138,7 +1154,10 @@ export class Controller extends API {
         const orgProvisioning = provisioning.orgs.find((o) => o.orgId === id);
 
         if (!orgProvisioning) {
-            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, "Could not find provisioning for this Space!");
+            throw new Err(
+                ErrorCode.PROVISIONING_NOT_ALLOWED,
+                serverMessage("Could not find provisioning for this Space!")
+            );
         }
 
         // Check the revision id to make sure the changes are based on the most
@@ -1158,14 +1177,14 @@ export class Controller extends API {
                 caller.status !== OrgMemberStatus.Active ||
                 caller.accountId !== account.id)
         ) {
-            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Only admins can make changes to Spaces!");
+            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, serverMessage("Only admins can make changes to Spaces!"));
         }
 
         // Verify that `minMemberUpdated` is equal to or larger than the previous value
         if (minMemberUpdated < org.minMemberUpdated) {
             throw new Err(
                 ErrorCode.BAD_REQUEST,
-                "`minMemberUpdated` property needs to be equal to or larger than the previous one!"
+                serverMessage("`minMemberUpdated` property needs to be equal to or larger than the previous one!")
             );
         }
 
@@ -1191,7 +1210,7 @@ export class Controller extends API {
         ) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                "Only Space owners can add or remove members, change roles or create invites!"
+                serverMessage("Only Space owners can add or remove members, change roles or create invites!")
             );
         }
 
@@ -1201,7 +1220,10 @@ export class Controller extends API {
             new Set(accountIds).size !== accountIds.length ||
             members.filter((m) => m.role === OrgRole.Owner).length !== 1
         ) {
-            throw new Err(ErrorCode.BAD_REQUEST, "Organization members must be unique and have exactly one owner.");
+            throw new Err(
+                ErrorCode.BAD_REQUEST,
+                serverMessage("Organization members must be unique and have exactly one owner.")
+            );
         }
 
         // Admins may only change vault assignments on existing member records.
@@ -1217,7 +1239,7 @@ export class Controller extends API {
         ) {
             throw new Err(
                 ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                "You have reached the maximum number of members for this Space!"
+                serverMessage("You have reached the maximum number of members for this Space!")
             );
         }
 
@@ -1225,7 +1247,7 @@ export class Controller extends API {
         if (addedGroups.length && orgProvisioning.quota.groups !== -1 && groups.length > orgProvisioning.quota.groups) {
             throw new Err(
                 ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                "You have reached the maximum number of groups for this Space!"
+                serverMessage("You have reached the maximum number of groups for this Space!")
             );
         }
 
@@ -1233,7 +1255,10 @@ export class Controller extends API {
         // An organization update must never claim an arbitrary existing vault.
         const existingVaultIds = new Set(org.vaults.map((vault) => vault.id));
         if (vaults.some((vault) => !existingVaultIds.has(vault.id))) {
-            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Cannot add vaults through a Space update.");
+            throw new Err(
+                ErrorCode.INSUFFICIENT_PERMISSIONS,
+                serverMessage("Cannot add vaults through a Space update.")
+            );
         }
 
         // SCIM credentials are managed by the server.
@@ -1244,7 +1269,10 @@ export class Controller extends API {
             directory.syncProvider !== "none" &&
             JSON.stringify(directory.toRaw()) !== JSON.stringify(org.directory.toRaw())
         ) {
-            throw new Err(ErrorCode.NOT_SUPPORTED, "Directory synchronization requires the enterprise server.");
+            throw new Err(
+                ErrorCode.NOT_SUPPORTED,
+                serverMessage("Directory synchronization requires the enterprise server.")
+            );
         }
 
         Object.assign(org, {
@@ -1491,7 +1519,7 @@ export class Controller extends API {
         if (org && org.isSuspended(account)) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                "This vault cannot be synchronized because you're suspended from its Space."
+                serverMessage("This vault cannot be synchronized because you're suspended from its Space.")
             );
         }
 
@@ -1528,13 +1556,13 @@ export class Controller extends API {
         const prov = orgProvisioning || provisioning.account;
 
         if (!prov) {
-            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, "No provisioning found for this vault!");
+            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, serverMessage("No provisioning found for this vault!"));
         }
 
         if (org && org.isSuspended(account)) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                "This vault cannot be synchronized because you're suspended from its Space."
+                serverMessage("This vault cannot be synchronized because you're suspended from its Space.")
             );
         }
 
@@ -1552,7 +1580,9 @@ export class Controller extends API {
         if (vault.requiresPasskeySupport && !supportsPasskeys) {
             throw new Err(
                 ErrorCode.UNSUPPORTED_VERSION,
-                "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes."
+                serverMessage(
+                    "This vault contains passkeys, which require a newer version of Padloc. Please update Padloc on this device to sync your changes."
+                )
             );
         }
 
@@ -1560,8 +1590,10 @@ export class Controller extends API {
             throw new Err(
                 ErrorCode.PROVISIONING_NOT_ALLOWED,
                 org
-                    ? 'You can not make any updates to a vault while its Space is in "frozen" state!'
-                    : 'You can\'t make any updates to your vault while your account is in "frozen" state!'
+                    ? serverMessage('You can not make any updates to a vault while its Space is in "frozen" state!')
+                    : serverMessage(
+                          'You can\'t make any updates to your vault while your account is in "frozen" state!'
+                      )
             );
         }
 
@@ -1613,14 +1645,14 @@ export class Controller extends API {
         // Explicitly creating vaults only works in the context of an
         // organization (private vaults are created automatically)
         if (!vault.org) {
-            throw new Err(ErrorCode.BAD_REQUEST, "Shared vaults have to be attached to a Space.");
+            throw new Err(ErrorCode.BAD_REQUEST, serverMessage("Shared vaults have to be attached to a Space."));
         }
 
         const org = await this.storage.get(Org, vault.org.id);
         const orgProvisioning = org && provisioning.orgs.find((o) => o.orgId === org.id);
 
         if (!orgProvisioning) {
-            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, "No provisioning found for this vault!");
+            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED, serverMessage("No provisioning found for this vault!"));
         }
 
         // Only admins can create new vaults for an organization
@@ -1642,7 +1674,7 @@ export class Controller extends API {
         if (orgProvisioning.quota.vaults !== -1 && org.vaults.length > orgProvisioning.quota.vaults) {
             throw new Err(
                 ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                "You have reached the maximum number of vaults for this Space!"
+                serverMessage("You have reached the maximum number of vaults for this Space!")
             );
         }
 
@@ -1741,7 +1773,10 @@ export class Controller extends API {
 
         // Only the invite recipient can accept the invite
         if (existing.email !== account.email) {
-            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, "Only the invite recipient can accept the invite.");
+            throw new Err(
+                ErrorCode.INSUFFICIENT_PERMISSIONS,
+                serverMessage("Only the invite recipient can accept the invite.")
+            );
         }
 
         if (!existing.accepted && invite.invitedBy) {
@@ -1806,7 +1841,7 @@ export class Controller extends API {
             if (quota !== -1 && usage + att.size > quota * 1e6) {
                 throw new Err(
                     ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                    "You have reached the file storage limit for this Space!"
+                    serverMessage("You have reached the file storage limit for this Space!")
                 );
             }
         } else {
@@ -1816,7 +1851,7 @@ export class Controller extends API {
             if (quota !== -1 && usage + att.size > quota * 1e6) {
                 throw new Err(
                     ErrorCode.PROVISIONING_QUOTA_EXCEEDED,
-                    "You have reached the file storage limit for this account!"
+                    serverMessage("You have reached the file storage limit for this account!")
                 );
             }
         }
@@ -1891,13 +1926,16 @@ export class Controller extends API {
         }
 
         if (!this.legacyServer) {
-            throw new Err(ErrorCode.NOT_SUPPORTED, "This Padloc instance does not support this feature!");
+            throw new Err(
+                ErrorCode.NOT_SUPPORTED,
+                serverMessage("This Padloc instance does not support this feature!")
+            );
         }
 
         const data = await this.legacyServer.getStore(email);
 
         if (!data) {
-            throw new Err(ErrorCode.NOT_FOUND, "No legacy account found.");
+            throw new Err(ErrorCode.NOT_FOUND, serverMessage("No legacy account found."));
         }
 
         this.log("account.getLegacyData");
@@ -1907,7 +1945,10 @@ export class Controller extends API {
 
     async deleteLegacyAccount() {
         if (!this.legacyServer) {
-            throw new Err(ErrorCode.NOT_SUPPORTED, "This Padloc instance does not support this feature!");
+            throw new Err(
+                ErrorCode.NOT_SUPPORTED,
+                serverMessage("This Padloc instance does not support this feature!")
+            );
         }
 
         const { account } = this._requireAuth();
@@ -1936,7 +1977,7 @@ export class Controller extends API {
                         if (vault.org?.id !== org.id) {
                             throw new Err(
                                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                                "Cannot update a vault belonging to another Space or account."
+                                serverMessage("Cannot update a vault belonging to another Space or account.")
                             );
                         }
 
@@ -2007,7 +2048,7 @@ export class Controller extends API {
             (a) => a.id === authenticatorId && a.purposes.includes(AuthPurpose.AccessKeyStore)
         );
         if (!authenticator) {
-            throw new Err(ErrorCode.NOT_FOUND, "No suitable authenticator found!");
+            throw new Err(ErrorCode.NOT_FOUND, serverMessage("No suitable authenticator found!"));
         }
 
         const entry = new KeyStoreEntry({ accountId: account.id, data, authenticatorId });
@@ -2052,7 +2093,7 @@ export class Controller extends API {
         if (entry.accountId !== account.id) {
             throw new Err(
                 ErrorCode.INSUFFICIENT_PERMISSIONS,
-                "You don't have the necessary permissions to perform this action!"
+                serverMessage("You don't have the necessary permissions to perform this action!")
             );
         }
 
@@ -2115,10 +2156,13 @@ export class Controller extends API {
             if (!this._isAdmin(account.email)) {
                 throw new Err(
                     ErrorCode.INSUFFICIENT_PERMISSIONS,
-                    "You don't have the necessary permissions to use this feature!"
+                    serverMessage("You don't have the necessary permissions to use this feature!")
                 );
             } else if (!session.asAdmin) {
-                throw new Err(ErrorCode.INVALID_SESSION, "Your current session is not valid in this context!");
+                throw new Err(
+                    ErrorCode.INVALID_SESSION,
+                    serverMessage("Your current session is not valid in this context!")
+                );
             }
         }
 
@@ -2256,7 +2300,7 @@ export class Controller extends API {
         if (!provider) {
             throw new Err(
                 ErrorCode.NOT_SUPPORTED,
-                `This multi factor authentication type is not supported by this server!`
+                serverMessage(`This multi factor authentication type is not supported by this server!`)
             );
         }
         return provider;
@@ -2277,7 +2321,7 @@ export class Controller extends API {
     }) {
         const auth = await this._getAuth(email);
         if (!auth) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to verify auth token");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, serverMessage("Failed to verify auth token"));
         }
 
         const request = auth.authRequests.find(
@@ -2290,7 +2334,7 @@ export class Controller extends API {
         );
 
         if (!request) {
-            throw new Err(ErrorCode.AUTHENTICATION_FAILED, "Failed to verify auth token");
+            throw new Err(ErrorCode.AUTHENTICATION_FAILED, serverMessage("Failed to verify auth token"));
         }
 
         auth.authRequests = auth.authRequests.filter((r) => r.id !== request.id);
@@ -2361,9 +2405,6 @@ export class Server {
             }
             context.device = req.device;
             context.location = req.location;
-            try {
-                await loadLanguage((context.device && context.device.locale) || "en");
-            } catch (e) {}
 
             const controller = this.makeController(context);
             await controller.authenticate(req, context);
@@ -2418,8 +2459,10 @@ export class Server {
                 ? error
                 : new Err(
                       ErrorCode.SERVER_ERROR,
-                      "Something went wrong while we were processing your request. " +
-                          "Our team has been notified and will resolve the problem as soon as possible!",
+                      serverMessage(
+                          "Something went wrong while we were processing your request. " +
+                              "Our team has been notified and will resolve the problem as soon as possible!"
+                      ),
                       { report: true, error }
                   );
 

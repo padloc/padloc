@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { RichContent } from "@padloc/core/src/provisioning";
 import { openExternalUrl } from "@padloc/core/src/platform";
 import DOMPurify from "dompurify";
@@ -53,7 +54,7 @@ export class ProvisioningContent extends LitElement {
 
     render() {
         return html`<iframe
-            title="Account information"
+            title=${$l("Account information")}
             sandbox="allow-same-origin"
             referrerpolicy="no-referrer"
             srcdoc=${shell}

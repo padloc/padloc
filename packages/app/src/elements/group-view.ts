@@ -329,7 +329,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                         <pl-icon class="left-margined" icon="group"></pl-icon>
                         <pl-input
                             class="transparent skinny stretch collapse"
-                            placeholder="Enter Group Name"
+                            .placeholder=${$l("Enter Group Name")}
                             id="nameInput"
                             @input=${() => this.requestUpdate()}
                         >

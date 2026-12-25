@@ -6,8 +6,6 @@ import { customElement, property, query } from "lit/decorators.js";
 import { css, html, TemplateResult } from "lit";
 import { fontWeightWithIcon } from "../styles/mixins";
 
-const defaultConfirmLabel = $l("OK");
-const defaultCancelLabel = $l("Cancel");
 const defaultType = "text";
 const defaultPlaceholder = "";
 
@@ -30,10 +28,10 @@ export interface PromptOptions {
 @customElement("pl-prompt-dialog")
 export class PromptDialog extends Dialog<PromptOptions, any> {
     @property()
-    confirmLabel: string = defaultConfirmLabel;
+    confirmLabel: string = $l("OK");
 
     @property()
-    cancelLabel: string = defaultCancelLabel;
+    cancelLabel: string = $l("Cancel");
 
     @property()
     title: string = "";
@@ -150,8 +148,8 @@ export class PromptDialog extends Dialog<PromptOptions, any> {
         value = "",
         type = defaultType,
         pattern = "",
-        confirmLabel = defaultConfirmLabel,
-        cancelLabel = defaultCancelLabel,
+        confirmLabel = $l("OK"),
+        cancelLabel = $l("Cancel"),
         preventDismiss = true,
         preventAutoClose = false,
         validate,

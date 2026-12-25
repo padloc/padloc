@@ -19,9 +19,9 @@ export async function shareFile(name: string, contents: Uint8Array): Promise<voi
         // Existing export/download callers do not await saveFile. Always handle
         // native errors here, without including file names or plaintext data.
         const { alert } = await import("@padloc/app/src/lib/dialog");
-        const { translate } = await import("@padloc/locale/src/translate");
-        await alert(translate("Unable to share this file. Please try again. Files must be no larger than 64 MB."), {
-            title: translate("Couldn’t Share File"),
+        const { translate: $l } = await import("@padloc/locale/src/translate");
+        await alert($l("Unable to share this file. Please try again. Files must be no larger than 64 MB."), {
+            title: $l("Couldn’t Share File"),
             type: "warning",
         });
     }

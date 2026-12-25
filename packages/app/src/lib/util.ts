@@ -1,6 +1,26 @@
+import type { Settings } from "@padloc/core/src/app";
+import { translate as $l, formatTranslation, getDefaultLanguage } from "@padloc/locale/src/translate";
+import type { Locale } from "date-fns";
 import DOMPurify from "dompurify";
-import { html } from "lit";
+import { html, type TemplateResult } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
+
+// Parse only the translated template. Values must stay literal, even if they contain markers.
+export function formatInline(
+    message: string,
+    { values = [], link }: { values?: string[]; link?: (label: string) => TemplateResult } = {}
+) {
+    const fill = (text: string) => formatTranslation(text, values);
+    return message.split(/(\*\*[^*]+\*\*|\[[^\]]+\])/g).map((part, index) => {
+        if (index % 2 === 0) {
+            return fill(part);
+        }
+        if (part.startsWith("**")) {
+            return html`<strong>${fill(part.slice(2, -2))}</strong>`;
+        }
+        return link ? link(fill(part.slice(1, -1))) : fill(part);
+    });
+}
 
 const loaded: Map<string, Promise<any>> = new Map<string, Promise<any>>();
 export function loadScript(src: string, global?: string): Promise<any> {
@@ -21,9 +41,49 @@ export function loadScript(src: string, global?: string): Promise<any> {
     return p;
 }
 
+const dateLocaleLoaders = new Map<string, () => Promise<{ default: Locale }>>([
+    ["cs", () => import("date-fns/locale/cs")],
+    ["da", () => import("date-fns/locale/da")],
+    ["de", () => import("date-fns/locale/de")],
+    ["el", () => import("date-fns/locale/el")],
+    ["es", () => import("date-fns/locale/es")],
+    ["fi", () => import("date-fns/locale/fi")],
+    ["fr", () => import("date-fns/locale/fr")],
+    ["it", () => import("date-fns/locale/it")],
+    ["ja", () => import("date-fns/locale/ja")],
+    ["ko", () => import("date-fns/locale/ko")],
+    ["mk", () => import("date-fns/locale/mk")],
+    ["nb", () => import("date-fns/locale/nb")],
+    ["nl", () => import("date-fns/locale/nl")],
+    ["pl", () => import("date-fns/locale/pl")],
+    ["pt", () => import("date-fns/locale/pt")],
+    ["ru", () => import("date-fns/locale/ru")],
+    ["sv", () => import("date-fns/locale/sv")],
+    ["tr", () => import("date-fns/locale/tr")],
+    ["tw", () => import("date-fns/locale/zh-TW")],
+    ["uk", () => import("date-fns/locale/uk")],
+    ["zh", () => import("date-fns/locale/zh-CN")],
+]);
+
 export async function formatDateFromNow(date: Date | string | number, addSuffix = true) {
-    const { formatDistanceToNow } = await import(/* webpackChunkName: "date-fns" */ "date-fns");
-    return formatDistanceToNow(new Date(date), { addSuffix });
+    const [{ formatDistanceToNow }, locale] = await Promise.all([
+        import(/* webpackChunkName: "date-fns" */ "date-fns"),
+        dateLocaleLoaders
+            .get(getDefaultLanguage())?.()
+            .catch(() => undefined),
+    ]);
+    return formatDistanceToNow(new Date(date), { addSuffix, locale: locale?.default });
+}
+
+export function formatTheme(theme: Settings["theme"]) {
+    switch (theme) {
+        case "light":
+            return $l("Light");
+        case "dark":
+            return $l("Dark");
+        case "auto":
+            return $l("System");
+    }
 }
 
 export function formatDate(date: Date | string | number) {
