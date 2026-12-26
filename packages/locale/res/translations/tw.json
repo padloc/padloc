@@ -1116,6 +1116,10 @@
     "新項目"
   ],
   [
+    "Click to fill",
+    "按一下以填入"
+  ],
+  [
     "copied",
     "已複製"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "您目前沒有任何近期使用項目。"
+  ],
+  [
+    "No matching accounts",
+    "找不到相符的帳號"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "點選圖示開啟 Padloc。在瀏覽器彈出式視窗中選取帳號即可填寫。"
   ],
   [
+    "Show the icon on this site",
+    "在此網站顯示圖示"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "在此網站隱藏圖示，直到重新啟動瀏覽器"
+  ],
+  [
     "Please enter your current password!",
     "請輸入您目前的密碼！"
   ],
@@ -2960,6 +2976,14 @@
     "網站"
   ],
   [
+    "Fill password",
+    "填入密碼"
+  ],
+  [
+    "Fill username",
+    "填入使用者名稱"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "表單只填寫了一部分。請先檢查頁面再繼續。"
   ],
@@ -2968,64 +2992,32 @@
     "頁面已變更或要求已過期。請重新開啟 Padloc 再試一次。"
   ],
   [
-    "Search accounts",
-    "搜尋帳號"
+    "Open Padloc",
+    "開啟 Padloc"
   ],
   [
     "Use passkey",
     "使用通行密鑰"
   ],
   [
-    "Fill code",
-    "填入驗證碼"
+    "Search accounts",
+    "搜尋帳號"
   ],
   [
     "Fill email",
     "填入電子郵件地址"
   ],
   [
-    "Fill username",
-    "填入使用者名稱"
-  ],
-  [
-    "Fill password",
-    "填入密碼"
-  ],
-  [
     "Fill login",
     "填入登入資訊"
   ],
   [
-    "No matching accounts",
-    "找不到相符的帳號"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "若要填入兩個欄位，請在已儲存的登入資料中新增使用者名稱或電子郵件地址欄位。"
+    "Fill code",
+    "填入驗證碼"
   ],
   [
     "One-Time Password",
     "一次性密碼"
-  ],
-  [
-    "Sign in to",
-    "登入網站"
-  ],
-  [
-    "Show the icon on this site",
-    "在此網站顯示圖示"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "在此網站隱藏圖示，直到重新啟動瀏覽器"
-  ],
-  [
-    "Browse vaults",
-    "瀏覽保管庫"
-  ],
-  [
-    "Open Padloc",
-    "開啟 Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

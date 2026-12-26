@@ -1,7 +1,7 @@
 import { View } from "./view";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
-import { ItemsList, ItemsFilter } from "./items-list";
+import { ItemsList, ItemsFilter, ActiveTabActions } from "./items-list";
 import "./item-view";
 import { customElement, property, query } from "lit/decorators.js";
 import { PaneSplit } from "./pane-split";
@@ -20,8 +20,15 @@ export class ItemsView extends Routing(StateMixin(View)) {
     @property({ attribute: false })
     filter?: ItemsFilter;
 
+    @property({ attribute: false })
+    activeTabActions?: ActiveTabActions;
+
     @query("pl-items-list")
     private _list: ItemsList;
+
+    get selecting() {
+        return !!this._list?.multiSelect;
+    }
 
     private _split = new PaneSplit(this, "itemListWidthPercent");
 
@@ -53,7 +60,7 @@ export class ItemsView extends Routing(StateMixin(View)) {
         // directly after unlocking the app (appears only in Chrome).
         // Somehow the page seems to enter a strange state where drag & drop events are not handled properly;
         // Focusing a text field seems to resolve that state for some reason
-        if (this.active) {
+        if (this.active && !this.filter.host) {
             await this.updateComplete;
             await wait(100);
             const workaroundInput = this.renderRoot.querySelector("#workaroundInput") as HTMLInputElement;
@@ -68,7 +75,7 @@ export class ItemsView extends Routing(StateMixin(View)) {
         // directly after unlocking the app (appears only in Chrome).
         // Somehow the page seems to enter a strange state where drag & drop events are not handled properly;
         // Focusing a text field seems to resolve that state for some reason
-        if (changes.has("active") && this.active) {
+        if (changes.has("active") && this.active && !this.filter?.host) {
             await wait(100);
             const workaroundInput = this.renderRoot.querySelector("#workaroundInput") as HTMLInputElement;
             workaroundInput?.focus();
@@ -90,7 +97,9 @@ export class ItemsView extends Routing(StateMixin(View)) {
             <div style="--list-width: ${this._split.width}%" class="fullbleed pane resizable layout ${
             !!this.selected ? "open" : ""
         }">
-                <pl-items-list .selected=${this.selected || ""} .filter=${this.filter}></pl-items-list>
+                <pl-items-list .activeTabActions=${this.activeTabActions} .selected=${this.selected || ""} .filter=${
+            this.filter
+        }></pl-items-list>
 
                 ${this._split.gutter($l("Vaults & Items"))}
                 <pl-item-view></pl-item-view>

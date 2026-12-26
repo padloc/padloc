@@ -1116,6 +1116,10 @@
     "Нова ставка"
   ],
   [
+    "Click to fill",
+    "Кликнете за пополнување"
+  ],
+  [
     "copied",
     "копирано"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Немате скоро користени ставки!"
+  ],
+  [
+    "No matching accounts",
+    "Нема соодветни сметки"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Иконата го отвора Padloc. Изберете сметка во скокачкиот прозорец на прелистувачот за да ги пополните полињата."
   ],
   [
+    "Show the icon on this site",
+    "Прикажи ја иконата на оваа страница"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Скриј ја иконата тука до рестартирање на прелистувачот"
+  ],
+  [
     "Please enter your current password!",
     "Ве молиме внесете ја тековната лозинка!"
   ],
@@ -2960,6 +2976,14 @@
     "Веб-локација"
   ],
   [
+    "Fill password",
+    "Внеси лозинка"
+  ],
+  [
+    "Fill username",
+    "Внеси корисничко име"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Формуларот е делумно пополнет. Проверете ја страницата пред да продолжите."
   ],
@@ -2968,64 +2992,32 @@
     "Страницата е изменета или барањето истече. Отворете го Padloc повторно и обидете се пак."
   ],
   [
-    "Search accounts",
-    "Пребарај сметки"
+    "Open Padloc",
+    "Отвори Padloc"
   ],
   [
     "Use passkey",
     "Користи клуч за пристап"
   ],
   [
-    "Fill code",
-    "Внеси код"
+    "Search accounts",
+    "Пребарај сметки"
   ],
   [
     "Fill email",
     "Внеси е-адреса"
   ],
   [
-    "Fill username",
-    "Внеси корисничко име"
-  ],
-  [
-    "Fill password",
-    "Внеси лозинка"
-  ],
-  [
     "Fill login",
     "Внеси податоци за најава"
   ],
   [
-    "No matching accounts",
-    "Нема соодветни сметки"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "За да се пополнат двете полиња, додајте поле за корисничко име или е-пошта во зачуваните податоци за најава."
+    "Fill code",
+    "Внеси код"
   ],
   [
     "One-Time Password",
     "Лозинка за една употреба"
-  ],
-  [
-    "Sign in to",
-    "Најава на"
-  ],
-  [
-    "Show the icon on this site",
-    "Прикажи ја иконата на оваа страница"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Скриј ја иконата тука до рестартирање на прелистувачот"
-  ],
-  [
-    "Browse vaults",
-    "Прегледај ги трезорите"
-  ],
-  [
-    "Open Padloc",
-    "Отвори Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

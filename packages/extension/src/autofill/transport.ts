@@ -80,8 +80,18 @@ export class FillTransport {
                         relyingParty(origin, raw.rpId)
                             ? raw
                             : undefined;
-                    const session = new FillSession(port, id, windowId, url, origin, action, request, () =>
-                        this.sessions.delete(session)
+                    const { focused, allowText } = message as { focused?: Role; allowText?: boolean };
+                    const session = new FillSession(
+                        port,
+                        id,
+                        windowId,
+                        url,
+                        origin,
+                        action,
+                        request,
+                        focused,
+                        focused === "username" && allowText === true,
+                        () => this.sessions.delete(session)
                     );
                     this.sessions.add(session);
                     resolve(session);
@@ -121,6 +131,8 @@ export class FillSession {
         readonly origin: string,
         readonly action: LoginStep,
         readonly request: Extract<PasskeyRequest, { operation: "get" }> | undefined,
+        readonly focused: Role | undefined,
+        readonly allowText: boolean,
         private remove: () => void
     ) {
         port.onDisconnect.addListener(() => this.close());
@@ -178,7 +190,9 @@ export class FillSession {
     }
 
     async deliver(
-        payload: { values: Values; only?: "username" | "password" } | { assertion: AssertionResponse },
+        payload:
+            | { values: Values; only?: "username" | "password"; manualText?: boolean }
+            | { assertion: AssertionResponse },
         unlockExpires: number | null,
         authorized: () => boolean,
         picker?: Runtime.Port

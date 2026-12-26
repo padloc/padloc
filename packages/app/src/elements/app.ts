@@ -1,5 +1,5 @@
 import "./watercolor";
-import { css, html, LitElement } from "lit";
+import { css, html, LitElement, nothing, TemplateResult } from "lit";
 import { customElement, property, state, query } from "lit/decorators.js";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { VaultItem } from "@padloc/core/src/item";
@@ -206,6 +206,30 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 from {
                     opacity: 0;
                 }
+            }
+
+            .start-action {
+                position: absolute;
+                top: var(--spacing);
+                right: var(--spacing);
+                z-index: 6;
+            }
+
+            .start-action button {
+                display: grid;
+                place-items: center;
+                border: 0;
+                background: transparent;
+                border-radius: var(--button-border-radius);
+                color: var(--color-foreground);
+                cursor: pointer;
+                font: inherit;
+                width: 2.75em;
+                height: 2.75em;
+            }
+
+            .start-action button:hover {
+                background: var(--color-shade-1);
             }
 
             :host(:not(.loaded)) {
@@ -496,6 +520,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         `,
     ];
 
+    protected _extraNavigationAction(): TemplateResult | typeof nothing {
+        return nothing;
+    }
+
     private _phoneNav() {
         const account = app.account;
         if (!account || app.state.locked) return html``;
@@ -591,6 +619,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 >
                     <pl-icon icon="settings"></pl-icon>
                 </button>
+                ${this._extraNavigationAction()}
             </nav>
         `;
     }
@@ -623,6 +652,9 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             <pl-watercolor aria-hidden="true"></pl-watercolor>
             <div class="main">
                 <pl-start id="startView" active></pl-start>
+                ${!app.account || app.state.locked
+                    ? html`<div class="start-action">${this._extraNavigationAction()}</div>`
+                    : null}
 
                 <div class="wrapper">
                     <pl-menu

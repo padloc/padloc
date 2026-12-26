@@ -1116,6 +1116,10 @@
     "Nyt element"
   ],
   [
+    "Click to fill",
+    "Klik for at udfylde"
+  ],
+  [
     "copied",
     "kopieret"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Du har ikke brugt nogen elementer for nylig."
+  ],
+  [
+    "No matching accounts",
+    "Ingen matchende konti"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Ikonet åbner Padloc. Vælg en konto i browserens pop op-vindue for at udfylde felterne."
   ],
   [
+    "Show the icon on this site",
+    "Vis ikonet på dette websted"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Skjul ikonet her, indtil browseren genstartes"
+  ],
+  [
     "Please enter your current password!",
     "Indtast din nuværende adgangskode."
   ],
@@ -2960,6 +2976,14 @@
     "Websted"
   ],
   [
+    "Fill password",
+    "Udfyld adgangskode"
+  ],
+  [
+    "Fill username",
+    "Udfyld brugernavn"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Kun en del af formularen blev udfyldt. Tjek siden, før du fortsætter."
   ],
@@ -2968,64 +2992,32 @@
     "Siden er ændret, eller anmodningen er udløbet. Åbn Padloc igen for at prøve igen."
   ],
   [
-    "Search accounts",
-    "Søg efter konti"
+    "Open Padloc",
+    "Åbn Padloc"
   ],
   [
     "Use passkey",
     "Brug adgangsnøgle"
   ],
   [
-    "Fill code",
-    "Udfyld kode"
+    "Search accounts",
+    "Søg efter konti"
   ],
   [
     "Fill email",
     "Udfyld mailadresse"
   ],
   [
-    "Fill username",
-    "Udfyld brugernavn"
-  ],
-  [
-    "Fill password",
-    "Udfyld adgangskode"
-  ],
-  [
     "Fill login",
     "Udfyld login"
   ],
   [
-    "No matching accounts",
-    "Ingen matchende konti"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Tilføj et felt til brugernavn eller e-mailadresse i det gemte login for at udfylde begge felter."
+    "Fill code",
+    "Udfyld kode"
   ],
   [
     "One-Time Password",
     "Engangskode"
-  ],
-  [
-    "Sign in to",
-    "Log ind på"
-  ],
-  [
-    "Show the icon on this site",
-    "Vis ikonet på dette websted"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Skjul ikonet her, indtil browseren genstartes"
-  ],
-  [
-    "Browse vaults",
-    "Gennemse bokse"
-  ],
-  [
-    "Open Padloc",
-    "Åbn Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

@@ -1116,6 +1116,10 @@
     "Nová položka"
   ],
   [
+    "Click to fill",
+    "Vyplnit kliknutím"
+  ],
+  [
     "copied",
     "zkopírováno"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Nemáte žádné nedávno použité položky!"
+  ],
+  [
+    "No matching accounts",
+    "Žádné odpovídající účty"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Ikona otevře Padloc. Pro vyplnění polí vyberte účet ve vyskakovacím okně prohlížeče."
   ],
   [
+    "Show the icon on this site",
+    "Zobrazit ikonu na tomto webu"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Skrýt zde ikonu do restartu prohlížeče"
+  ],
+  [
     "Please enter your current password!",
     "Zadejte své současné heslo!"
   ],
@@ -2960,6 +2976,14 @@
     "Web"
   ],
   [
+    "Fill password",
+    "Vyplnit heslo"
+  ],
+  [
+    "Fill username",
+    "Vyplnit uživatelské jméno"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Formulář byl vyplněn jen částečně. Než budete pokračovat, zkontrolujte stránku."
   ],
@@ -2968,64 +2992,32 @@
     "Stránka se změnila nebo platnost požadavku vypršela. Otevřete Padloc znovu a opakujte akci."
   ],
   [
-    "Search accounts",
-    "Hledat účty"
+    "Open Padloc",
+    "Otevřít Padloc"
   ],
   [
     "Use passkey",
     "Použít přístupový klíč"
   ],
   [
-    "Fill code",
-    "Vyplnit kód"
+    "Search accounts",
+    "Hledat účty"
   ],
   [
     "Fill email",
     "Vyplnit e-mail"
   ],
   [
-    "Fill username",
-    "Vyplnit uživatelské jméno"
-  ],
-  [
-    "Fill password",
-    "Vyplnit heslo"
-  ],
-  [
     "Fill login",
     "Vyplnit přihlašovací údaje"
   ],
   [
-    "No matching accounts",
-    "Žádné odpovídající účty"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Pro vyplnění obou polí přidejte k uloženým přihlašovacím údajům pole pro uživatelské jméno nebo e-mailovou adresu."
+    "Fill code",
+    "Vyplnit kód"
   ],
   [
     "One-Time Password",
     "Jednorázové heslo"
-  ],
-  [
-    "Sign in to",
-    "Přihlásit se na"
-  ],
-  [
-    "Show the icon on this site",
-    "Zobrazit ikonu na tomto webu"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Skrýt zde ikonu do restartu prohlížeče"
-  ],
-  [
-    "Browse vaults",
-    "Procházet trezory"
-  ],
-  [
-    "Open Padloc",
-    "Otevřít Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

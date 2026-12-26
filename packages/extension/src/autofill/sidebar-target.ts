@@ -8,6 +8,18 @@ export function loginStep(targets: Targets): LoginStep {
     return targets.password ? "password" : "totp";
 }
 
+export function focusedRole(targets: Targets, field = activeField()) {
+    return field && (Object.keys(targets) as Role[]).find((role) => targets[role] === field);
+}
+
+// Plain text is a manual override only. It never uses the methodless email
+// exception, and a password focus cannot authorize a different destination.
+export function allowsText(targets: Targets) {
+    return (
+        focusedRole(targets) === "username" && targets.username?.form?.getAttribute("method")?.toLowerCase() === "post"
+    );
+}
+
 function activeField() {
     let field = document.activeElement;
     while (field?.shadowRoot?.activeElement) field = field.shadowRoot.activeElement;
@@ -46,7 +58,7 @@ export class SidebarTarget {
             if (signal.aborted) return;
             const field = activeField();
             const targets = field && document.visibilityState === "visible" ? detectLogin(field) : undefined;
-            const focused = targets && (Object.keys(targets) as Role[]).find((role) => targets[role] === field);
+            const focused = targets && focusedRole(targets, field);
             const url = location.href;
             const write =
                 targets &&
@@ -69,6 +81,7 @@ export class SidebarTarget {
             const token = crypto.randomUUID();
             this.current = { token, field, url, targets, write, claimed: false };
             const focus: FieldFocus = { token, action: loginStep(targets), focused };
+            if (allowsText(targets)) focus.allowText = true;
             port.postMessage(focus);
         };
         const refresh = (event: Event) => {

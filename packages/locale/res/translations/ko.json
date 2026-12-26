@@ -1116,6 +1116,10 @@
     "새 항목"
   ],
   [
+    "Click to fill",
+    "클릭하여 입력"
+  ],
+  [
     "copied",
     "복사됨"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "최근에 사용한 항목이 없습니다."
+  ],
+  [
+    "No matching accounts",
+    "일치하는 계정 없음"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "아이콘을 누르면 Padloc이 열립니다. 브라우저 팝업에서 계정을 선택하면 정보가 입력됩니다."
   ],
   [
+    "Show the icon on this site",
+    "이 사이트에서 아이콘 표시"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "브라우저를 다시 시작할 때까지 여기서 아이콘 숨기기"
+  ],
+  [
     "Please enter your current password!",
     "현재 비밀번호를 입력하세요."
   ],
@@ -2960,6 +2976,14 @@
     "웹사이트"
   ],
   [
+    "Fill password",
+    "비밀번호 입력"
+  ],
+  [
+    "Fill username",
+    "사용자 이름 입력"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "양식이 일부만 채워졌습니다. 계속하기 전에 페이지를 확인하세요."
   ],
@@ -2968,64 +2992,32 @@
     "페이지가 변경되었거나 요청이 만료되었습니다. Padloc을 다시 열고 시도하세요."
   ],
   [
-    "Search accounts",
-    "계정 검색"
+    "Open Padloc",
+    "Padloc 열기"
   ],
   [
     "Use passkey",
     "패스키 사용"
   ],
   [
-    "Fill code",
-    "코드 입력"
+    "Search accounts",
+    "계정 검색"
   ],
   [
     "Fill email",
     "이메일 입력"
   ],
   [
-    "Fill username",
-    "사용자 이름 입력"
-  ],
-  [
-    "Fill password",
-    "비밀번호 입력"
-  ],
-  [
     "Fill login",
     "로그인 정보 입력"
   ],
   [
-    "No matching accounts",
-    "일치하는 계정 없음"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "두 필드를 모두 채우려면 저장된 로그인 정보에 사용자 이름 또는 이메일 주소 필드를 추가하세요."
+    "Fill code",
+    "코드 입력"
   ],
   [
     "One-Time Password",
     "일회용 비밀번호"
-  ],
-  [
-    "Sign in to",
-    "로그인할 사이트"
-  ],
-  [
-    "Show the icon on this site",
-    "이 사이트에서 아이콘 표시"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "브라우저를 다시 시작할 때까지 여기서 아이콘 숨기기"
-  ],
-  [
-    "Browse vaults",
-    "보관함 둘러보기"
-  ],
-  [
-    "Open Padloc",
-    "Padloc 열기"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

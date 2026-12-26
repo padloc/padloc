@@ -190,6 +190,9 @@ export class PasskeyProvider {
     conditionalChoices(origin: string, request: Extract<PasskeyRequest, { operation: "get" }>) {
         return this._conditionalMatches(origin, request).map(({ id, passkey, item, vault }) => ({
             key: id,
+            itemId: item.id,
+            vaultId: vault.id,
+            updated: item.updated.getTime(),
             name: passkey.userName,
             description: [item.name, vault.label].join(" · "),
             used: this._app.account?.passkeyLastUsed.get(passkey.credentialId)?.getTime() || 0,

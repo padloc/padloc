@@ -1116,6 +1116,10 @@
     "Ny post"
   ],
   [
+    "Click to fill",
+    "Klicka för att fylla i"
+  ],
+  [
     "copied",
     "kopierat"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Du har inte använt några poster på sistone."
+  ],
+  [
+    "No matching accounts",
+    "Inga matchande konton"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Ikonen öppnar Padloc. Välj ett konto i webbläsarens popupfönster för att fylla i fälten."
   ],
   [
+    "Show the icon on this site",
+    "Visa ikonen på den här webbplatsen"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Dölj ikonen här tills webbläsaren startas om"
+  ],
+  [
     "Please enter your current password!",
     "Ange ditt nuvarande lösenord."
   ],
@@ -2960,6 +2976,14 @@
     "Webbplats"
   ],
   [
+    "Fill password",
+    "Fyll i lösenord"
+  ],
+  [
+    "Fill username",
+    "Fyll i användarnamn"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Bara en del av formuläret fylldes i. Kontrollera sidan innan du fortsätter."
   ],
@@ -2968,64 +2992,32 @@
     "Sidan har ändrats eller begäran har löpt ut. Öppna Padloc igen och försök på nytt."
   ],
   [
-    "Search accounts",
-    "Sök konton"
+    "Open Padloc",
+    "Öppna Padloc"
   ],
   [
     "Use passkey",
     "Använd nyckel"
   ],
   [
-    "Fill code",
-    "Fyll i kod"
+    "Search accounts",
+    "Sök konton"
   ],
   [
     "Fill email",
     "Fyll i e-postadress"
   ],
   [
-    "Fill username",
-    "Fyll i användarnamn"
-  ],
-  [
-    "Fill password",
-    "Fyll i lösenord"
-  ],
-  [
     "Fill login",
     "Fyll i inloggningsuppgifter"
   ],
   [
-    "No matching accounts",
-    "Inga matchande konton"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Lägg till ett fält för användarnamn eller e-postadress i den sparade inloggningen för att fylla i båda fälten."
+    "Fill code",
+    "Fyll i kod"
   ],
   [
     "One-Time Password",
     "Engångslösenord"
-  ],
-  [
-    "Sign in to",
-    "Logga in på"
-  ],
-  [
-    "Show the icon on this site",
-    "Visa ikonen på den här webbplatsen"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Dölj ikonen här tills webbläsaren startas om"
-  ],
-  [
-    "Browse vaults",
-    "Bläddra bland valv"
-  ],
-  [
-    "Open Padloc",
-    "Öppna Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

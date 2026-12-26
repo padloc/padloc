@@ -1116,6 +1116,10 @@
     "新規アイテム"
   ],
   [
+    "Click to fill",
+    "クリックで入力"
+  ],
+  [
     "copied",
     "コピーしました"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "最近使用したアイテムはありません。"
+  ],
+  [
+    "No matching accounts",
+    "一致するアカウントがありません"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "アイコンを押すと Padloc が開きます。ブラウザのポップアップでアカウントを選択すると入力されます。"
   ],
   [
+    "Show the icon on this site",
+    "このサイトでアイコンを表示"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "ブラウザを再起動するまでこのサイトでアイコンを非表示"
+  ],
+  [
     "Please enter your current password!",
     "現在のパスワードを入力してください。"
   ],
@@ -2960,6 +2976,14 @@
     "ウェブサイト"
   ],
   [
+    "Fill password",
+    "パスワードを入力"
+  ],
+  [
+    "Fill username",
+    "ユーザー名を入力"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "フォームの一部のみ入力されました。続行する前にページを確認してください。"
   ],
@@ -2968,64 +2992,32 @@
     "ページが変更されたか、リクエストが期限切れになりました。Padloc を開き直して再試行してください。"
   ],
   [
-    "Search accounts",
-    "アカウントを検索"
+    "Open Padloc",
+    "Padloc を開く"
   ],
   [
     "Use passkey",
     "パスキーを使用"
   ],
   [
-    "Fill code",
-    "コードを入力"
+    "Search accounts",
+    "アカウントを検索"
   ],
   [
     "Fill email",
     "メールアドレスを入力"
   ],
   [
-    "Fill username",
-    "ユーザー名を入力"
-  ],
-  [
-    "Fill password",
-    "パスワードを入力"
-  ],
-  [
     "Fill login",
     "ログイン情報を入力"
   ],
   [
-    "No matching accounts",
-    "一致するアカウントがありません"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "両方の欄に入力するには、保存済みのログイン情報にユーザー名またはメールアドレスのフィールドを追加してください。"
+    "Fill code",
+    "コードを入力"
   ],
   [
     "One-Time Password",
     "ワンタイムパスワード"
-  ],
-  [
-    "Sign in to",
-    "ログイン先"
-  ],
-  [
-    "Show the icon on this site",
-    "このサイトでアイコンを表示"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "ブラウザを再起動するまでこのサイトでアイコンを非表示"
-  ],
-  [
-    "Browse vaults",
-    "保管庫を見る"
-  ],
-  [
-    "Open Padloc",
-    "Padloc を開く"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

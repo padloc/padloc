@@ -69,6 +69,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         injections: any[] = [];
     const tab = { id: 1, windowId: 2, active: true, url: "https://example.com/login" };
     let action = "login";
+    let allowText = false;
     let request: unknown;
     let badge = "";
     const browser = {
@@ -120,7 +121,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
                     },
                     disconnect: () => {},
                 });
-                onMessage.emit({ action: msg.role || action, request });
+                onMessage.emit({ action: msg.role || action, focused: "username", allowText, request });
                 return true;
             },
         },
@@ -194,6 +195,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         injections,
         errors,
         setRequest: (value: unknown) => (request = value),
+        setManualText: (allowed: boolean) => (allowText = allowed),
         setAction: (value: string) => (action = value),
         get badge() {
             return badge;
@@ -473,8 +475,12 @@ describe("built MV3 worker lifecycle", function () {
                 const data = view.messages[0];
                 assert.equal(data.origin, "https://example.com");
                 assert.equal(data.choices.length, 1);
-                assert.doesNotMatch(JSON.stringify(data), /test-only-secret|masterKey|unlockId|JBSWY|test-vault/);
+                assert.doesNotMatch(JSON.stringify(data), /test-only-secret|masterKey|unlockId|JBSWY/);
+                assert.doesNotMatch(JSON.stringify(data.choices), /test-vault|test-item/);
+                assert.equal(data.focused, "password");
+                assert.equal(data.bindings.length, 3);
                 const password = data.choices[0].fields.find((f: any) => f.action === "password");
+                assert.equal(data.bindings.find((binding: any) => binding.id === password.id).index, 1);
                 assert.equal(worker.fills.length, before);
                 if (step === "inactive") tab.active = false;
                 if (step === "disconnected") view.onDisconnect.emit();
@@ -519,6 +525,12 @@ describe("built MV3 worker lifecycle", function () {
         onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: 1, url: "https://example.com/login" });
         await flush();
         assert.equal(messages[0].choices[0].name, "test-login");
+        assert.equal(messages[0].focused, "username");
+        const username = messages[0].bindings.find((binding: any) => binding.action === "username");
+        assert.equal(username.itemId, "test-item");
+        assert.equal(username.vaultId, "test-vault");
+        assert.equal(username.index, 0);
+        assert.equal(username.id, messages[0].choices[0].fields[0].id);
         assert.ok(!JSON.stringify(messages).includes("test-only-secret"));
         onMessage.emit(messages[0].choices[0].id);
         onMessage.emit(messages[0].choices[0].id);
@@ -560,6 +572,50 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(worker.fills.length, before + 1);
             assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { password: "legacy-secret" });
         } finally {
+            tab.url = previous;
+        }
+    });
+
+    it("offers a private manual text binding only on a safe focused username and never as a suggestion", async () => {
+        const tab = await worker.browser.tabs.get();
+        const previous = tab.url;
+        tab.url = "https://example.org/login";
+        try {
+            for (const enabled of [false, true]) {
+                worker.setManualText(enabled);
+                const onMessage = event(),
+                    messages: any[] = [];
+                worker.browser.runtime.onConnect.emit({
+                    name: "padloc-login-picker",
+                    sender: { id: "padloc-test", url: worker.browser.runtime.getURL("popup.html#/items?host=true") },
+                    onMessage,
+                    onDisconnect: event(),
+                    postMessage: (msg: unknown) => messages.push(msg),
+                    disconnect: () => {},
+                });
+                onMessage.emit({
+                    unlockId: session[unlockStateKey].unlockId,
+                    tabId: tab.id,
+                    windowId: tab.windowId,
+                    url: tab.url,
+                });
+                await flush();
+                const data = messages[0];
+                assert.equal(data.choices.length, 1);
+                assert.equal(data.choices[0].action, "password");
+                assert.doesNotMatch(JSON.stringify(data), /private text|legacy-secret/);
+                const text = data.bindings.find((b: any) => b.action === "username");
+                assert.equal(!!text, enabled);
+                if (enabled) {
+                    assert.equal(text.index, 0);
+                    onMessage.emit(text.id);
+                    await flush();
+                    assert.equal(messages[1].result, "filled");
+                    assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { username: "private text" });
+                }
+            }
+        } finally {
+            worker.setManualText(false);
             tab.url = previous;
         }
     });

@@ -39,6 +39,24 @@ export interface ListItem {
     warning?: boolean;
 }
 
+export interface ItemAction {
+    label: string;
+    run: (event: MouseEvent | KeyboardEvent) => void;
+}
+
+export interface ItemActions {
+    buttons: ItemAction[];
+    fields: Map<Field, ItemAction>;
+    suggested?: Field;
+}
+
+// The extension owns the short-lived fill session. Keep it out of persisted
+// app state and out of lists other than the active tab's matches.
+export interface ActiveTabActions {
+    rows: Map<VaultItem, ItemActions>;
+    additionalItems: ListItem[];
+}
+
 export interface ItemsFilter {
     vault?: VaultID;
     tag?: Tag;
@@ -89,7 +107,18 @@ export class VaultItemListItem extends LitElement {
     revealOnHover = false;
 
     @property({ type: Boolean, reflect: true })
-    preview = false;
+    importPreview = false;
+    @property({ attribute: false })
+    activeTab = false;
+
+    @property({ attribute: false })
+    actions?: ItemActions;
+
+    @property({ attribute: false })
+    highlighted?: Field;
+
+    @property({ attribute: false })
+    preview?: (field?: Field) => void;
 
     @state()
     private _revealedField?: Field;
@@ -140,7 +169,18 @@ export class VaultItemListItem extends LitElement {
     }
 
     updated(changes: Map<string, unknown>) {
-        if (this.preview && this.showFields && changes.has("item")) this._scroller.scrollLeft = 0;
+        if (this.showFields && (changes.has("highlighted") || changes.has("item"))) {
+            if (changes.has("item")) this._scroller.scrollLeft = 0;
+            const target = this._scroller.querySelector<HTMLElement>("[data-highlighted]");
+            if (target) {
+                const { offsetLeft: left, offsetWidth: width } = target;
+                const { clientWidth, scrollLeft } = this._scroller;
+                const inset = 25;
+                if (left < scrollLeft + inset) this._scroller.scrollLeft = left - inset;
+                else if (left + width > scrollLeft + clientWidth - inset)
+                    this._scroller.scrollLeft = left + width + inset - clientWidth;
+            }
+        }
         this._scroll();
     }
 
@@ -171,7 +211,7 @@ export class VaultItemListItem extends LitElement {
 
     private async _copyField({ item }: ListItem, index: number, e: Event) {
         e.stopPropagation();
-        if (this.preview) return;
+        if (this.importPreview) return;
 
         const field = item.fields[index];
 
@@ -204,7 +244,7 @@ export class VaultItemListItem extends LitElement {
 
     private _openAttachment(a: AttachmentInfo, item: VaultItem, e: MouseEvent) {
         e.stopPropagation();
-        if (this.preview) return;
+        if (this.importPreview) return;
         this._attachmentDialog.show({ info: a, item: item.id });
     }
 
@@ -272,11 +312,62 @@ export class VaultItemListItem extends LitElement {
                 /* scroll-snap-align: start end; */
             }
 
+            .item-fields[data-active-tab] {
+                padding-top: 1.45em;
+                margin-top: 0;
+            }
+
+            .item-fields[data-active-tab] .item-field {
+                min-width: min(9em, 60%);
+            }
+
+            .item-field[data-highlighted] {
+                border-color: var(--color-highlight);
+                box-shadow: inset 0 0 0 1.5px var(--color-highlight);
+                background: color-mix(in srgb, var(--color-highlight) 9%, transparent);
+            }
+
+            .fill-flag {
+                position: absolute;
+                bottom: 100%;
+                left: 0.4em;
+                max-width: calc(100% - 0.8em);
+                padding: 0.15em 0.6em;
+                border-radius: 0.55em 0.55em 0 0;
+                font-size: 0.85em;
+                font-weight: 600;
+                line-height: 1.3;
+                background: var(--color-highlight);
+                color: var(--color-background);
+                pointer-events: none;
+            }
+
+            .item-field:focus-visible,
+            .item-action:focus-visible {
+                outline: 2px solid var(--color-highlight);
+                outline-offset: -2px;
+            }
+
+            .item-action {
+                position: relative;
+                pointer-events: auto;
+                color: var(--color-highlight);
+                background: var(--color-shade-1);
+                border: 0;
+                border-radius: 0.55em;
+                padding: 0.55em 0.7em;
+                cursor: pointer;
+                font: inherit;
+                font-size: var(--font-size-small);
+                font-weight: 600;
+                max-width: 43%;
+            }
+
             .item-field:not(:last-child) {
                 margin-right: var(--items-list-field-spacing, var(--spacing));
             }
 
-            :host([preview]) .item-field {
+            :host([importpreview]) .item-field {
                 cursor: default;
             }
 
@@ -385,13 +476,13 @@ export class VaultItemListItem extends LitElement {
         if (this.multiSelect) {
             return html`<pl-icon
                 icon=${this.selected ? "checkbox-checked" : "checkbox-unchecked"}
-                class=${!this.selected && !this.preview ? "faded" : ""}
+                class=${!this.selected && !this.importPreview ? "faded" : ""}
             ></pl-icon>`;
         }
-        if (this.preview && !this.selected) {
+        if (this.importPreview && !this.selected) {
             return html`<pl-icon icon="remove"></pl-icon>`;
         }
-        return html`<pl-item-icon .item=${this.item} .disableFavicon=${this.preview}></pl-item-icon>`;
+        return html`<pl-item-icon .item=${this.item} .disableFavicon=${this.importPreview}></pl-item-icon>`;
     }
 
     render() {
@@ -453,7 +544,22 @@ export class VaultItemListItem extends LitElement {
                           <strong>${until(formatDateFromNow(expiredAt))}.</strong>
                       </div>`
                     : nothing}
-                ${tags.map(
+                ${this.actions?.buttons.map(
+                    (action) => html`
+                        <button
+                            class="item-action hover click ellipsis"
+                            title=${action.label}
+                            @keydown=${(e: KeyboardEvent) => e.stopPropagation()}
+                            @click=${(e: MouseEvent) => {
+                                e.stopPropagation();
+                                action.run(e);
+                            }}
+                        >
+                            ${action.label}
+                        </button>
+                    `
+                )}
+                ${(this.actions?.buttons.length ? [] : tags).map(
                     (tag) => html`
                         <div
                             class="tiny tag ${tag.warning ? "warning" : ""} ${tag.color ? "colored" : ""} ellipsis"
@@ -493,30 +599,71 @@ export class VaultItemListItem extends LitElement {
 
                 <div
                     class="item-fields hide-scrollbar"
+                    ?data-active-tab=${this.activeTab}
                     ?can-scroll-left=${this._canScrollLeft}
                     ?can-scroll-right=${this._canScrollRight}
                     @scroll=${this._scroll}
                 >
                     ${item.fields.map((f: Field, i: number) => {
+                        const action = this.actions?.fields.get(f);
+                        const highlight = !!action && this.highlighted === f;
                         return html`
                             <div
                                 class="item-field hover click"
+                                ?data-highlighted=${highlight}
+                                role=${action ? "button" : nothing}
+                                tabindex=${action ? 0 : nothing}
+                                aria-label=${action
+                                    ? [action.label, f.name, item.name].filter(Boolean).join(" · ")
+                                    : nothing}
+                                title=${action?.label ?? nothing}
+                                @focus=${() => {
+                                    if (action) this.preview?.(f);
+                                }}
+                                @blur=${() => this.preview?.()}
+                                @keydown=${(e: KeyboardEvent) => {
+                                    if (!action || ![" ", "Enter"].includes(e.key)) return;
+                                    e.stopPropagation();
+                                    e.preventDefault();
+                                    if (!e.repeat) action.run(e);
+                                }}
                                 ?data-flagged=${this.auditType &&
                                 item.auditResults.some(
                                     (result) => result.type === this.auditType && result.fieldIndex === i
                                 )}
                                 @pointerenter=${(e: PointerEvent) => {
+                                    if (action) this.preview?.(f);
                                     if (this.revealOnHover && f.def.mask && e.pointerType === "mouse")
                                         this._revealedField = f;
                                 }}
-                                @pointerleave=${this._maskField}
-                                @pointercancel=${this._maskField}
-                                @click=${(e: MouseEvent) => this._copyField({ vault, item }, i, e)}
-                                draggable=${this.preview ? "false" : "true"}
-                                @dragstart=${this.preview
+                                @pointerleave=${() => {
+                                    this._maskField();
+                                    if (action) this.preview?.();
+                                }}
+                                @pointercancel=${() => {
+                                    this._maskField();
+                                    this.preview?.();
+                                }}
+                                @click=${(e: MouseEvent) => {
+                                    if (!action) {
+                                        // An expired or ineligible suggestion must never copy a
+                                        // value to the clipboard. Let the row open the item.
+                                        if (this.activeTab) return;
+                                        return this._copyField({ vault, item }, i, e);
+                                    }
+                                    e.stopPropagation();
+                                    action.run(e);
+                                }}
+                                draggable=${this.importPreview ? "false" : "true"}
+                                @dragstart=${this.importPreview
                                     ? nothing
                                     : (e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
                             >
+                                ${highlight
+                                    ? html`<span aria-hidden="true" class="fill-flag ellipsis"
+                                          >${$l("Click to fill")}</span
+                                      >`
+                                    : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="${f.icon}"></pl-icon>
@@ -649,20 +796,33 @@ export function vaultItemRow(
         selected = false,
         multiSelect = false,
         auditType,
-        preview = false,
-    }: { selected?: boolean; multiSelect?: boolean; auditType?: AuditType; preview?: boolean } = {}
+        importPreview = false,
+        activeTab,
+        actions,
+        highlighted,
+        preview,
+    }: {
+        selected?: boolean;
+        multiSelect?: boolean;
+        importPreview?: boolean;
+        auditType?: AuditType;
+        activeTab?: boolean;
+        actions?: ItemActions;
+        highlighted?: Field;
+        preview?: (field?: Field) => void;
+    } = {}
 ) {
-    const readOnly = preview && !multiSelect;
+    const readOnly = importPreview && !multiSelect;
     return html`
         <div
-            role=${readOnly ? "listitem" : preview ? "checkbox" : "option"}
-            aria-selected=${preview ? nothing : selected}
-            aria-checked=${preview && multiSelect ? selected : nothing}
+            role=${readOnly ? "listitem" : importPreview ? "checkbox" : activeTab ? "group" : "option"}
+            aria-selected=${importPreview ? nothing : selected}
+            aria-checked=${importPreview && multiSelect ? selected : nothing}
             aria-label="${item.name}"
             aria-description=${readOnly && !selected ? $l("Excluded from import") : nothing}
             class="list-item center-aligning horizontal layout"
             @click=${readOnly ? nothing : onSelect}
-            @keydown=${preview && multiSelect
+            @keydown=${importPreview && multiSelect
                 ? (e: KeyboardEvent) => {
                       if (e.key === " " && e.target === e.currentTarget) {
                           e.preventDefault();
@@ -677,13 +837,17 @@ export function vaultItemRow(
                 .vault=${vault}
                 .warning=${warning}
                 .auditType=${auditType}
+                .importPreview=${importPreview}
+                .revealOnHover=${importPreview || (!auditType && app.settings.unmaskListFieldsOnHover)}
+                .showFields=${importPreview || !!activeTab || !!auditType || app.settings.showItemListFields}
+                .activeTab=${!!activeTab}
+                .actions=${actions}
+                .highlighted=${highlighted}
                 .preview=${preview}
-                .revealOnHover=${preview || (!auditType && app.settings.unmaskListFieldsOnHover)}
-                .showFields=${preview || !!auditType || app.settings.showItemListFields}
                 ?inert=${!!auditType}
                 .multiSelect=${multiSelect}
                 .selected=${selected}
-                class="stretch collapse ${preview && !selected ? "faded" : ""}"
+                class="stretch collapse ${importPreview && !selected ? "faded" : ""}"
             >
             </pl-vault-item-list-item>
         </div>
@@ -700,6 +864,24 @@ export class ItemsList extends StateMixin(LitElement) {
 
     @property({ attribute: false })
     filter?: ItemsFilter;
+
+    @property({ attribute: false })
+    activeTabActions?: ActiveTabActions;
+
+    @state()
+    private _previewField?: Field;
+
+    private get _activeTab() {
+        return !!this.filter?.host && !this._filterShowing && !this.multiSelect;
+    }
+
+    private get _actions() {
+        return this._activeTab ? this.activeTabActions : undefined;
+    }
+
+    private _preview = (field?: Field) => {
+        this._previewField = field;
+    };
 
     @state()
     private _listItems: ListItem[] = [];
@@ -765,7 +947,19 @@ export class ItemsList extends StateMixin(LitElement) {
     }
 
     updated(changes: Map<string, any>) {
-        if (changes.has("filter")) {
+        if (
+            changes.has("filter") ||
+            changes.has("activeTabActions") ||
+            changes.has("_filterShowing") ||
+            changes.has("multiSelect")
+        )
+            this._previewField = undefined;
+        if (
+            changes.has("filter") ||
+            (changes.has("activeTabActions") &&
+                (this.activeTabActions?.additionalItems.length ||
+                    changes.get("activeTabActions")?.additionalItems.length))
+        ) {
             this.stateChanged();
         }
     }
@@ -947,6 +1141,8 @@ export class ItemsList extends StateMixin(LitElement) {
                   icon: "time",
                   text: $l("You don't have any recently used items!"),
               }
+            : host
+            ? { icon: "web", text: $l("No matching accounts") }
             : audit
             ? {
                   icon: "audit-pass",
@@ -970,7 +1166,7 @@ export class ItemsList extends StateMixin(LitElement) {
             ? { title: $l("Passkeys"), superTitle: "", icon: "passkey" }
             : host
             ? {
-                  title: new URL(this.state.context.browser?.url!).hostname.replace(/^www\./, ""),
+                  title: this.state.context.browser?.url ? new URL(this.state.context.browser.url).host : "",
                   superTitle: "",
                   icon: "web",
                   iconUrl: this.state.context.browser?.favIconUrl,
@@ -1071,13 +1267,16 @@ export class ItemsList extends StateMixin(LitElement) {
             <main>
                 <pl-virtual-list
                     itemSelector=".list-item"
-                    role="listbox"
+                    role=${this._activeTab ? "region" : "listbox"}
                     class="fullbleed"
                     .data=${this._listItems}
                     .renderItem=${((item: ListItem, i: number) => this._renderItem(item, i)) as any}
                     .guard=${(({ item, vault }: ListItem) => [
                         item.name,
                         item.tags,
+                        this._activeTab,
+                        this._actions,
+                        this._previewField,
                         app.settings.showItemListFields,
                         app.settings.unmaskListFieldsOnHover,
                         item.fields,
@@ -1246,6 +1445,9 @@ export class ItemsList extends StateMixin(LitElement) {
             );
         } else if (host) {
             items = this.app.getItemsForUrl(this.app.state.context.browser?.url!);
+            for (const extra of this.activeTabActions?.additionalItems || []) {
+                if (!items.some(({ item }) => item === extra.item)) items.push(extra);
+            }
         } else {
             for (const vault of this.state.vaults) {
                 // Filter by vault
@@ -1289,6 +1491,17 @@ export class ItemsList extends StateMixin(LitElement) {
         const { item } = li;
         const selected = this.multiSelect ? this._multiSelect.has(item.id) : item.id === this.selected;
 
-        return vaultItemRow(li, () => this.selectItem(li), { selected, multiSelect: this.multiSelect });
+        const rows = this._actions?.rows;
+        const actions = rows?.get(item);
+        const first = rows && this._listItems.find((row) => rows.get(row.item)?.suggested);
+        const highlighted = this._previewField || (first?.item === item ? actions?.suggested : undefined);
+        return vaultItemRow(li, () => this.selectItem(li), {
+            selected,
+            multiSelect: this.multiSelect,
+            activeTab: this._activeTab,
+            actions,
+            highlighted,
+            preview: this._preview,
+        });
     }
 }

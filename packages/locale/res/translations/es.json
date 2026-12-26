@@ -1116,6 +1116,10 @@
     "Nuevo elemento"
   ],
   [
+    "Click to fill",
+    "Clic para rellenar"
+  ],
+  [
     "copied",
     "copiado"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "¡No tienes ningún elemento usado recientemente!"
+  ],
+  [
+    "No matching accounts",
+    "No hay cuentas coincidentes"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "El icono abre Padloc. Elige una cuenta en la ventana emergente del navegador para rellenar los campos."
   ],
   [
+    "Show the icon on this site",
+    "Mostrar el icono en este sitio"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Ocultar el icono aquí hasta reiniciar el navegador"
+  ],
+  [
     "Please enter your current password!",
     "Introduce tu contraseña actual."
   ],
@@ -2960,6 +2976,14 @@
     "Sitio web"
   ],
   [
+    "Fill password",
+    "Rellenar contraseña"
+  ],
+  [
+    "Fill username",
+    "Rellenar nombre de usuario"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Solo se rellenó una parte del formulario. Revisa la página antes de continuar."
   ],
@@ -2968,64 +2992,32 @@
     "La página cambió o la solicitud caducó. Vuelve a abrir Padloc para intentarlo de nuevo."
   ],
   [
-    "Search accounts",
-    "Buscar cuentas"
+    "Open Padloc",
+    "Abrir Padloc"
   ],
   [
     "Use passkey",
     "Usar clave de acceso"
   ],
   [
-    "Fill code",
-    "Rellenar código"
+    "Search accounts",
+    "Buscar cuentas"
   ],
   [
     "Fill email",
     "Rellenar correo electrónico"
   ],
   [
-    "Fill username",
-    "Rellenar nombre de usuario"
-  ],
-  [
-    "Fill password",
-    "Rellenar contraseña"
-  ],
-  [
     "Fill login",
     "Rellenar credenciales"
   ],
   [
-    "No matching accounts",
-    "No hay cuentas coincidentes"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Para rellenar ambos campos, añade un campo de nombre de usuario o dirección de correo electrónico a los datos de acceso guardados."
+    "Fill code",
+    "Rellenar código"
   ],
   [
     "One-Time Password",
     "Contraseña de un solo uso"
-  ],
-  [
-    "Sign in to",
-    "Iniciar sesión en"
-  ],
-  [
-    "Show the icon on this site",
-    "Mostrar el icono en este sitio"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Ocultar el icono aquí hasta reiniciar el navegador"
-  ],
-  [
-    "Browse vaults",
-    "Explorar bóvedas"
-  ],
-  [
-    "Open Padloc",
-    "Abrir Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

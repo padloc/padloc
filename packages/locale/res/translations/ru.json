@@ -1116,6 +1116,10 @@
     "Новая запись"
   ],
   [
+    "Click to fill",
+    "Нажмите для заполнения"
+  ],
+  [
     "copied",
     "скопировано"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Недавно использованных записей нет."
+  ],
+  [
+    "No matching accounts",
+    "Нет подходящих аккаунтов"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Значок открывает Padloc. Чтобы заполнить поля, выберите аккаунт во всплывающем окне браузера."
   ],
   [
+    "Show the icon on this site",
+    "Показывать значок на этом сайте"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Скрыть значок здесь до перезапуска браузера"
+  ],
+  [
     "Please enter your current password!",
     "Введите текущий пароль!"
   ],
@@ -2960,6 +2976,14 @@
     "Сайт"
   ],
   [
+    "Fill password",
+    "Вставить пароль"
+  ],
+  [
+    "Fill username",
+    "Вставить имя пользователя"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Форма заполнена частично. Проверьте страницу, прежде чем продолжить."
   ],
@@ -2968,64 +2992,32 @@
     "Страница изменилась или время запроса истекло. Снова откройте Padloc и повторите попытку."
   ],
   [
-    "Search accounts",
-    "Поиск аккаунтов"
+    "Open Padloc",
+    "Открыть Padloc"
   ],
   [
     "Use passkey",
     "Использовать ключ доступа"
   ],
   [
-    "Fill code",
-    "Вставить код"
+    "Search accounts",
+    "Поиск аккаунтов"
   ],
   [
     "Fill email",
     "Вставить адрес почты"
   ],
   [
-    "Fill username",
-    "Вставить имя пользователя"
-  ],
-  [
-    "Fill password",
-    "Вставить пароль"
-  ],
-  [
     "Fill login",
     "Вставить данные для входа"
   ],
   [
-    "No matching accounts",
-    "Нет подходящих аккаунтов"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Чтобы заполнить оба поля, добавьте поле имени пользователя или адреса электронной почты в сохранённые данные для входа."
+    "Fill code",
+    "Вставить код"
   ],
   [
     "One-Time Password",
     "Одноразовый пароль"
-  ],
-  [
-    "Sign in to",
-    "Вход на сайт"
-  ],
-  [
-    "Show the icon on this site",
-    "Показывать значок на этом сайте"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Скрыть значок здесь до перезапуска браузера"
-  ],
-  [
-    "Browse vaults",
-    "Открыть хранилища"
-  ],
-  [
-    "Open Padloc",
-    "Открыть Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

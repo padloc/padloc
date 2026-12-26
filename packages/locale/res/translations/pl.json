@@ -1116,6 +1116,10 @@
     "Nowy element"
   ],
   [
+    "Click to fill",
+    "Kliknij, aby wypełnić"
+  ],
+  [
     "copied",
     "skopiowano"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Nie masz żadnych ostatnio używanych elementów!"
+  ],
+  [
+    "No matching accounts",
+    "Brak pasujących kont"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Ikona otwiera Padloc. Wybierz konto w okienku przeglądarki, aby uzupełnić pola."
   ],
   [
+    "Show the icon on this site",
+    "Pokaż ikonę w tej witrynie"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Ukryj tutaj ikonę do ponownego uruchomienia przeglądarki"
+  ],
+  [
     "Please enter your current password!",
     "Proszę wpisać swoje obecne hasło!"
   ],
@@ -2960,6 +2976,14 @@
     "Strona internetowa"
   ],
   [
+    "Fill password",
+    "Wstaw hasło"
+  ],
+  [
+    "Fill username",
+    "Wstaw nazwę użytkownika"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Wypełniono tylko część formularza. Sprawdź stronę, zanim przejdziesz dalej."
   ],
@@ -2968,64 +2992,32 @@
     "Strona się zmieniła lub żądanie wygasło. Otwórz Padloc ponownie i spróbuj jeszcze raz."
   ],
   [
-    "Search accounts",
-    "Szukaj kont"
+    "Open Padloc",
+    "Otwórz Padloc"
   ],
   [
     "Use passkey",
     "Użyj klucza dostępu"
   ],
   [
-    "Fill code",
-    "Wstaw kod"
+    "Search accounts",
+    "Szukaj kont"
   ],
   [
     "Fill email",
     "Wstaw adres e-mail"
   ],
   [
-    "Fill username",
-    "Wstaw nazwę użytkownika"
-  ],
-  [
-    "Fill password",
-    "Wstaw hasło"
-  ],
-  [
     "Fill login",
     "Wstaw dane logowania"
   ],
   [
-    "No matching accounts",
-    "Brak pasujących kont"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Aby wypełnić oba pola, dodaj pole nazwy użytkownika lub adresu e-mail do zapisanych danych logowania."
+    "Fill code",
+    "Wstaw kod"
   ],
   [
     "One-Time Password",
     "Hasło jednorazowe"
-  ],
-  [
-    "Sign in to",
-    "Zaloguj się do"
-  ],
-  [
-    "Show the icon on this site",
-    "Pokaż ikonę w tej witrynie"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Ukryj tutaj ikonę do ponownego uruchomienia przeglądarki"
-  ],
-  [
-    "Browse vaults",
-    "Przeglądaj sejfy"
-  ],
-  [
-    "Open Padloc",
-    "Otwórz Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

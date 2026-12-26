@@ -17,6 +17,7 @@ import {
     sidebarPath,
     FieldFocus,
     isFieldFocus,
+    ItemBinding,
     Suggestions,
     Values,
 } from "./protocol";
@@ -34,10 +35,14 @@ type Candidate = (Choice & { used: number }) &
         | {
               action: "passkey";
               key: string;
+              itemId: string;
+              vaultId: string;
+              updated: number;
           }
         | {
               action: Option["action"];
               index?: number;
+              manualText?: boolean;
               itemId: string;
               vaultId: string;
               updated: number;
@@ -159,8 +164,8 @@ export class LoginPicker {
                 }
                 const target = session;
                 const unlockId = unlock.unlockId;
-                const { choices, refs, hasPasskey } = this.candidates(target, frame);
-                if (!choices.length && !frame) {
+                const { choices, refs, hasPasskey } = this.candidates(target, frame, !frame && target.allowText);
+                if (!refs.size && !frame) {
                     target.close();
                     if (!this.app.settings.extensionInline) return;
                     port.postMessage({ origin: target.origin, action: target.action, inline: true, choices: [] });
@@ -195,6 +200,7 @@ export class LoginPicker {
                     inline: this.app.settings.extensionInline,
                     action: target.action,
                     choices,
+                    ...(!frame && { bindings: this.bindings(refs), focused: target.focused }),
                     hasPasskey,
                     locale: this.app.state.device.locale,
                     expires: Math.min(Date.now() + lifetime, unlock.expiresAt ?? Infinity),
@@ -258,7 +264,11 @@ export class LoginPicker {
                     return !closed && tab.active && tab.windowId === windowId && tab.url === url ? tab : undefined;
                 };
                 if (!(await active())) return false;
-                const { choices, refs } = this.candidates({ origin, action: field.action, request: undefined }, true);
+                const { choices, refs } = this.candidates(
+                    { origin, action: field.action, request: undefined },
+                    true,
+                    field.allowText === true
+                );
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
                     void this.run(async (): Promise<Outcome> => {
@@ -279,7 +289,13 @@ export class LoginPicker {
                         });
                 };
                 port.onMessage.addListener(choose);
-                port.postMessage({ origin, action: field.action, choices });
+                port.postMessage({
+                    origin,
+                    action: field.action,
+                    choices,
+                    bindings: this.bindings(refs),
+                    focused: field.focused,
+                });
                 return true;
             })
                 .catch(() => false)
@@ -290,12 +306,23 @@ export class LoginPicker {
         port.onMessage.addListener(start);
     }
 
-    private candidates(target: Pick<FillSession, "origin" | "action" | "request">, frame: boolean) {
+    private bindings(refs: Map<string, Candidate>): ItemBinding[] {
+        return Array.from(refs.values(), (ref) => ({
+            id: ref.id,
+            itemId: ref.itemId,
+            vaultId: ref.vaultId,
+            updated: ref.updated,
+            action: ref.action,
+            ...(ref.action === "passkey" ? { passkeyName: ref.name } : { index: ref.index }),
+        }));
+    }
+
+    private candidates(target: Pick<FillSession, "origin" | "action" | "request">, frame: boolean, allowText: boolean) {
         const rows: Candidate[] = [];
         const refs = new Map<string, Candidate>();
         for (const vault of passkeyVaults(this.app)) {
             for (const item of vault.items) {
-                const options = loginOptions(item, target.origin, target.action);
+                const options = loginOptions(item, target.origin, target.action, allowText);
                 const pair = options[0]?.action === "login";
                 let primary: Candidate | undefined;
                 for (const option of options) {
@@ -304,17 +331,21 @@ export class LoginPicker {
                         id: crypto.randomUUID(),
                         action,
                         index,
+                        manualText: option.manualText,
                         itemId: item.id,
                         vaultId: vault.id,
                         updated: item.updated.getTime(),
                         revision: vault.revision,
-                        name: username?.value || item.name,
+                        name: option.manualText ? item.name : username?.value || item.name,
                         description: [username && item.name, !pair && options.length > 1 && label, vault.label]
                             .filter(Boolean)
                             .join(" · "),
                         used: this.app.account?.itemLastUsed.get(item.id)?.getTime() || 0,
                     };
                     refs.set(ref.id, ref);
+                    // Manual text choices only get a private field binding, never a
+                    // suggestion, identifier, or button in the embedded picker.
+                    if (option.manualText) continue;
                     if (primary && action !== "login" && label) {
                         const text =
                             action === "username" && ref.name !== primary.name ? [label, ref.name].join(" · ") : label;
@@ -384,10 +415,16 @@ export class LoginPicker {
                 ?.items.get(ref.itemId);
         const item = lookup();
         if (!item || item.updated.getTime() !== ref.updated) return "changed";
-        const fields = loginOptions(item, target.origin, target.action).find(
+        if (ref.manualText && (!target.allowText || target.focused !== "username")) return "changed";
+        const fields = loginOptions(item, target.origin, target.action, ref.manualText).find(
             (f) => f.index === ref.index && f.action === ref.action
         );
-        if (!fields || fields.action !== ref.action || (fields.username?.value || item.name) !== ref.name)
+        if (
+            !fields ||
+            fields.action !== ref.action ||
+            fields.manualText !== ref.manualText ||
+            (fields.manualText ? item.name : fields.username?.value || item.name) !== ref.name
+        )
             return "changed";
         const values: Values = {};
         if (ref.action === "totp" && fields.totp) values.totp = await fields.totp.transform();
@@ -398,6 +435,7 @@ export class LoginPicker {
         const outcome = await target.deliver(
             {
                 values,
+                manualText: ref.manualText,
                 only:
                     target.action === "login" && (ref.action === "password" || ref.action === "username")
                         ? ref.action

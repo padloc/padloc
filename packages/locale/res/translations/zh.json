@@ -1116,6 +1116,10 @@
     "新项目"
   ],
   [
+    "Click to fill",
+    "点击填充"
+  ],
+  [
     "copied",
     "已复制"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "您最近没有使用过任何项目。"
+  ],
+  [
+    "No matching accounts",
+    "没有匹配的账户"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "点击图标打开 Padloc。在浏览器弹出窗口中选择账户即可填充。"
   ],
   [
+    "Show the icon on this site",
+    "在此网站显示图标"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "在此网站隐藏图标，直到浏览器重启"
+  ],
+  [
     "Please enter your current password!",
     "请输入您当前的密码！"
   ],
@@ -2960,6 +2976,14 @@
     "网站"
   ],
   [
+    "Fill password",
+    "填充密码"
+  ],
+  [
+    "Fill username",
+    "填充用户名"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "表单仅部分填充。请检查页面后再继续。"
   ],
@@ -2968,64 +2992,32 @@
     "页面已更改或请求已过期。请重新打开 Padloc 再试。"
   ],
   [
-    "Search accounts",
-    "搜索账户"
+    "Open Padloc",
+    "打开 Padloc"
   ],
   [
     "Use passkey",
     "使用通行密钥"
   ],
   [
-    "Fill code",
-    "填充验证码"
+    "Search accounts",
+    "搜索账户"
   ],
   [
     "Fill email",
     "填充邮箱地址"
   ],
   [
-    "Fill username",
-    "填充用户名"
-  ],
-  [
-    "Fill password",
-    "填充密码"
-  ],
-  [
     "Fill login",
     "填充登录信息"
   ],
   [
-    "No matching accounts",
-    "没有匹配的账户"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "要填写这两个字段，请在已保存的登录信息中添加用户名或电子邮件地址字段。"
+    "Fill code",
+    "填充验证码"
   ],
   [
     "One-Time Password",
     "一次性密码"
-  ],
-  [
-    "Sign in to",
-    "登录到"
-  ],
-  [
-    "Show the icon on this site",
-    "在此网站显示图标"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "在此网站隐藏图标，直到浏览器重启"
-  ],
-  [
-    "Browse vaults",
-    "浏览保险库"
-  ],
-  [
-    "Open Padloc",
-    "打开 Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

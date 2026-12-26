@@ -16,10 +16,11 @@ export interface Option {
     password?: Field;
     totp?: Field;
     index?: number;
+    manualText?: boolean;
     label?: string;
 }
 
-export function loginOptions(item: VaultItem, origin: string, step: LoginStep): Option[] {
+export function loginOptions(item: VaultItem, origin: string, step: LoginStep, allowText = false): Option[] {
     if (!matchesLogin(item, origin)) return [];
     const options: Option[] = [];
     if (step === "login") {
@@ -29,6 +30,10 @@ export function loginOptions(item: VaultItem, origin: string, step: LoginStep): 
     }
     const username = item.fields.filter((f) => f.value && manualRole(f.type) === "username");
     item.fields.forEach((field, index) => {
+        if (allowText && field.type === FieldType.Text && field.value && (step === "login" || step === "username")) {
+            options.push({ action: "username", index, username: field, manualText: true });
+            return;
+        }
         const action = manualRole(field.type);
         if (!action || !field.value) return;
         if (step === "email") {

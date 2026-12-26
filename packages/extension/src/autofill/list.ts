@@ -1,0 +1,59 @@
+import type { App } from "@padloc/core/src/app";
+import { FieldType } from "@padloc/core/src/item";
+import { translate as $l } from "@padloc/locale/src/translate";
+import type { ActiveTabActions, ItemAction, ItemActions } from "@padloc/app/src/elements/items-list";
+import { Suggestions } from "./protocol";
+import { loginOptions } from "./options";
+
+// Never associate a button by username, label or position in the sorted list.
+// Only the unlocked extension UI can resolve these worker references.
+export function listActions(
+    app: Pick<App, "getVault">,
+    data: Suggestions,
+    choose: (event: MouseEvent | KeyboardEvent, id: string) => void
+): ActiveTabActions {
+    const result: ActiveTabActions = { rows: new Map(), additionalItems: [] };
+    for (const ref of data.bindings || []) {
+        const vault = app.getVault(ref.vaultId);
+        const item = vault?.items.get(ref.itemId);
+        if (!vault || !item || item.updated.getTime() !== ref.updated) continue;
+        const row: ItemActions = result.rows.get(item) || { buttons: [], fields: new Map() };
+        const action = (label: string): ItemAction => ({
+            label,
+            run: (event) => {
+                if (item.updated.getTime() === ref.updated && vault.items.get(item.id) === item) choose(event, ref.id);
+            },
+        });
+        if (ref.action === "passkey") {
+            if (!item.passkeys.some((key) => key.userName === ref.passkeyName)) continue;
+            row.buttons.push(action([$l("Use passkey"), ref.passkeyName].join(" · ")));
+            result.additionalItems.push({ item, vault });
+        } else {
+            const option = loginOptions(item, data.origin, data.action, data.focused === "username").find(
+                (entry) => entry.action === ref.action && entry.index === ref.index
+            );
+            if (!option) continue;
+            if (ref.action === "login") row.buttons.push(action($l("Fill login")));
+            else if (ref.index !== undefined) {
+                const field = item.fields[ref.index];
+                const label =
+                    ref.action === "password"
+                        ? $l("Fill password")
+                        : ref.action === "totp"
+                        ? $l("Fill code")
+                        : data.action === "email"
+                        ? $l("Fill email")
+                        : $l("Fill username");
+                row.fields.set(field, action(label));
+                if (
+                    !option.manualText &&
+                    ref.action === data.focused &&
+                    (!row.suggested || field.type === FieldType.Username)
+                )
+                    row.suggested = field;
+            }
+        }
+        result.rows.set(item, row);
+    }
+    return result;
+}

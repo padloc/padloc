@@ -28,10 +28,12 @@ export interface FieldFocus {
     token: string;
     action: LoginStep;
     focused: Role;
+    allowText?: boolean;
 }
 export function isFieldFocus(data: unknown): data is FieldFocus {
     const field = data as Partial<FieldFocus> | null;
     if (!field || typeof field.token !== "string" || !field.token || !field.action) return false;
+    if (field.allowText && (field.focused !== "username" || field.action === "email")) return false;
     switch (field.focused) {
         case "username":
             return ["username", "email", "login"].includes(field.action);
@@ -59,7 +61,21 @@ export interface Choice {
     fields?: FieldChoice[];
     action: LoginAction | "passkey";
 }
+// Private to the unlocked popup/sidebar. Never include these references in the
+// suggestions sent to a web-accessible picker frame.
+export interface ItemBinding {
+    id: string;
+    itemId: string;
+    vaultId: string;
+    updated: number;
+    action: Choice["action"];
+    index?: number;
+    passkeyName?: string;
+}
+
 export interface Suggestions {
+    bindings?: ItemBinding[];
+    focused?: Role;
     origin: string;
     action: LoginStep;
     choices: Choice[];

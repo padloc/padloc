@@ -41,15 +41,10 @@ export function sidebarButton() {
             button.focus();
         }
     };
-    return html`<button
-        type="button"
-        class="open-sidebar"
-        @click=${open}
-        style="display:flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:1;cursor:pointer;background:var(--button-background);color:inherit;border:0;border-radius:10px;font:inherit;font-weight:600;font-size:0.87em;padding:8px;margin:6px 10px 0;width:calc(100% - 20px)"
-    >
+    return html`<button type="button" title=${$l("Open in sidebar")} aria-label=${$l("Open in sidebar")} @click=${open}>
         <svg
-            width="16"
-            height="16"
+            width="1.35em"
+            height="1.35em"
             viewBox="0 0 20 20"
             fill="none"
             stroke="currentColor"
@@ -59,7 +54,6 @@ export function sidebarButton() {
             <rect x="1.5" y="3" width="17" height="14" rx="3" />
             <path d="M12.5 3v14" />
         </svg>
-        ${$l("Open in sidebar")}
     </button>`;
 }
 

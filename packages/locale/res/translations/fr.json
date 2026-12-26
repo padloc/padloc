@@ -1116,6 +1116,10 @@
     "Nouvel élément"
   ],
   [
+    "Click to fill",
+    "Cliquer pour remplir"
+  ],
+  [
     "copied",
     "copié"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Vous n’avez pas d’éléments récemment utilisés !"
+  ],
+  [
+    "No matching accounts",
+    "Aucun compte correspondant"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "L’icône ouvre Padloc. Choisissez un compte dans la fenêtre du navigateur pour remplir les champs."
   ],
   [
+    "Show the icon on this site",
+    "Afficher l’icône sur ce site"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Masquer l’icône ici jusqu’au redémarrage du navigateur"
+  ],
+  [
     "Please enter your current password!",
     "Veuillez entrer votre mot de passe actuel !"
   ],
@@ -2960,6 +2976,14 @@
     "Site web"
   ],
   [
+    "Fill password",
+    "Insérer le mot de passe"
+  ],
+  [
+    "Fill username",
+    "Insérer le nom d’utilisateur"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Le formulaire est partiellement rempli. Vérifiez la page avant de continuer."
   ],
@@ -2968,64 +2992,32 @@
     "La page a changé ou la demande a expiré. Rouvrez Padloc pour réessayer."
   ],
   [
-    "Search accounts",
-    "Rechercher des comptes"
+    "Open Padloc",
+    "Ouvrir Padloc"
   ],
   [
     "Use passkey",
     "Utiliser une clé d’accès"
   ],
   [
-    "Fill code",
-    "Insérer le code"
+    "Search accounts",
+    "Rechercher des comptes"
   ],
   [
     "Fill email",
     "Insérer l’adresse e-mail"
   ],
   [
-    "Fill username",
-    "Insérer le nom d’utilisateur"
-  ],
-  [
-    "Fill password",
-    "Insérer le mot de passe"
-  ],
-  [
     "Fill login",
     "Remplir les identifiants"
   ],
   [
-    "No matching accounts",
-    "Aucun compte correspondant"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Pour remplir les deux champs, ajoutez un champ de type Nom d’utilisateur ou Adresse e-mail à l’identifiant enregistré."
+    "Fill code",
+    "Insérer le code"
   ],
   [
     "One-Time Password",
     "Mot de passe à usage unique"
-  ],
-  [
-    "Sign in to",
-    "Se connecter à"
-  ],
-  [
-    "Show the icon on this site",
-    "Afficher l’icône sur ce site"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Masquer l’icône ici jusqu’au redémarrage du navigateur"
-  ],
-  [
-    "Browse vaults",
-    "Parcourir les coffres"
-  ],
-  [
-    "Open Padloc",
-    "Ouvrir Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

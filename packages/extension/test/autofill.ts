@@ -5,7 +5,9 @@ import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
 import { placement, unchanged } from "../src/autofill/placement";
 import { loginOptions } from "../src/autofill/options";
 import type { Runtime } from "webextension-polyfill";
-import { SidebarTarget } from "../src/autofill/sidebar-target";
+import { Vault } from "@padloc/core/src/vault";
+import { listActions } from "../src/autofill/list";
+import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
 import { prepare, detectLogin } from "../src/autofill/dom";
 
 describe("autofill destination", () => {
@@ -48,6 +50,70 @@ describe("autofill destination", () => {
     });
 });
 
+describe("active tab list", () => {
+    const origin = "https://example.com";
+    function fixture() {
+        const vault = Object.assign(new Vault(), { id: "vault" });
+        const item = new VaultItem({
+            id: "one",
+            name: "Login",
+            fields: [
+                new Field({ type: FieldType.Url, value: origin }),
+                new Field({ type: FieldType.Username, name: "Account", value: "alex" }),
+                new Field({ type: FieldType.Email, name: "Account", value: "alex@example.com" }),
+                new Field({ type: FieldType.Password, value: "secret" }),
+            ],
+        });
+        vault.items.update(item);
+        const app = { getVault: (id: string) => (id === vault.id ? vault : undefined) };
+        const common = { itemId: item.id, vaultId: vault.id, updated: item.updated.getTime() };
+        const data = {
+            origin,
+            action: "login" as const,
+            focused: "username" as const,
+            choices: [],
+            bindings: [
+                { ...common, id: "pair", action: "login" as const },
+                { ...common, id: "handle", action: "username" as const, index: 1 },
+                { ...common, id: "email", action: "username" as const, index: 2 },
+                { ...common, id: "pw", action: "password" as const, index: 3 },
+            ],
+        };
+        return { app, item, data };
+    }
+
+    it("suggests the focused role and holds separate choices for duplicate labels and a full login", () => {
+        const { app, item, data } = fixture();
+        const calls: string[] = [];
+        const row = listActions(app, data, (_, id) => calls.push(id)).rows.get(item)!;
+        assert.equal(row.suggested, item.fields[1]);
+        assert.equal(row.fields.size, 3);
+        assert.equal(row.buttons.length, 1);
+        assert.equal(
+            listActions(app, { ...data, focused: "password" }, () => {}).rows.get(item)?.suggested,
+            item.fields[3]
+        );
+        assert.equal(listActions(app, { ...data, focused: undefined }, () => {}).rows.get(item)?.suggested, undefined);
+        assert.deepEqual(calls, []);
+        row.fields.get(item.fields[2])!.run({} as MouseEvent);
+        row.buttons[0].run({} as MouseEvent);
+        assert.deepEqual(calls, ["email", "pair"]);
+    });
+
+    it("never enables fields for related hosts, other vaults or stale item versions", () => {
+        const { app, item, data } = fixture();
+        const fail = () => assert.fail("stale choice");
+        assert.equal(listActions(app, { ...data, origin: "https://www.example.com" }, fail).rows.size, 0);
+        const row = listActions(app, data, fail).rows.get(item)!;
+        for (const patch of [{ itemId: "two" }, { updated: 0 }, { vaultId: "other" }]) {
+            const bindings = data.bindings.map((ref) => ({ ...ref, ...patch }));
+            assert.equal(listActions(app, { ...data, bindings }, fail).rows.size, 0);
+        }
+        item.updated = new Date(0);
+        row.buttons[0].run({} as MouseEvent);
+    });
+});
+
 describe("inline login picker", () => {
     it("only offers compatible typed fields and never guesses a pair between duplicate passwords", () => {
         const origin = "https://example.com";
@@ -66,6 +132,9 @@ describe("inline login picker", () => {
         assert.deepEqual(fields("login"), [undefined, 1, 2, 4]);
         assert.deepEqual(fields("username"), [1, 2]);
         assert.deepEqual(fields("email"), [2]);
+        assert.equal(loginOptions(item, origin, "login", true).find((f) => f.manualText)?.index, 3);
+        for (const step of ["email", "password", "totp"] as const)
+            assert.ok(!loginOptions(item, origin, step, true).some((f) => f.manualText));
         assert.deepEqual(fields("password"), [4]);
         assert.deepEqual(fields("totp"), [5]);
         item.fields.push(new Field({ type: FieldType.Password, name: "Additional", value: "secret2" }));
@@ -135,6 +204,20 @@ describe("autofill document", () => {
         } as unknown as Runtime.Port);
         return { target, messages, disconnect };
     }
+
+    it("enables manual text only on the recognized, focused POST username", () => {
+        document.body.innerHTML = '<form method="post"><input autocomplete="username"><input type="password"></form>';
+        const [name, password] = Array.from(document.querySelectorAll("input"));
+        name.focus();
+        const targets = detectLogin()!;
+        assert.equal(focusedRole(targets), "username");
+        assert.ok(allowsText(targets));
+        password.focus();
+        assert.equal(allowsText(targets), false);
+        name.focus();
+        name.form!.removeAttribute("method");
+        assert.equal(allowsText(targets), false);
+    });
 
     it("observes only the focused field for sidebar suggestions and revokes existing references", async () => {
         document.body.innerHTML =

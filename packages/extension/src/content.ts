@@ -1,7 +1,7 @@
 import { observeConditional } from "./passkeys/conditional";
 import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
-import { SidebarTarget, loginStep } from "./autofill/sidebar-target";
+import { SidebarTarget, loginStep, focusedRole, allowsText } from "./autofill/sidebar-target";
 import { prepare, detectLogin } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 
@@ -78,7 +78,12 @@ function install() {
             /(?:^|\s)webauthn\s*$/i.test(user.getAttribute("autocomplete") || "") &&
             detectLogin()?.username === user;
         const pending = !role && !panel && eligible() ? conditional.pending : undefined;
-        port.postMessage({ action, request: pending?.request });
+        port.postMessage({
+            action,
+            focused: focusedRole(targets),
+            allowText: !role && !inline && allowsText(targets),
+            request: pending?.request,
+        });
         const until = Date.now() + lifetime;
         const close = () => {
             cleanup();
@@ -98,6 +103,7 @@ function install() {
                 current() &&
                 (!inline || (!msg.assertion && inline.approved())) &&
                 (!panel || (!msg.assertion && panel.valid())) &&
+                (!msg.manualText || (!inline && !role && allowsText(targets))) &&
                 Date.now() < Math.min(until, msg.expires);
             const result = !valid
                 ? "changed"

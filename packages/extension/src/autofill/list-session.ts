@@ -1,0 +1,125 @@
+import browser, { Runtime, Tabs } from "webextension-polyfill";
+import type { App } from "@padloc/core/src/app";
+import type { ActiveTabActions } from "@padloc/app/src/elements/items-list";
+import { translate as $l } from "@padloc/locale/src/translate";
+import { alert } from "@padloc/app/src/lib/dialog";
+import { listActions } from "./list";
+import { sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
+
+// Bind one list to a single browser document. Releasing the list invalidates
+// even a previously rendered button with an outstanding shared-vault refresh.
+export class ListSession {
+    private port: Runtime.Port;
+    private timer?: number;
+    private closed = false;
+    private busy = false;
+    private shown = false;
+    private suggestions?: Suggestions;
+
+    // Sync may replace decrypted item objects while a list is already open.
+    // Rebind only the same item versions, without asking for another fill.
+    rebind() {
+        if (this.closed || !this.suggestions || this.app.state.locked) return;
+        const actions = listActions(this.app, this.suggestions, this.choose);
+        this.shown = !!actions.rows.size;
+        this.show(actions);
+    }
+
+    constructor(
+        private app: App,
+        unlockId: string,
+        private tab: Tabs.Tab,
+        private field: FieldFocus | undefined,
+        private show: (actions?: ActiveTabActions) => void,
+        private current: () => boolean,
+        private refresh: () => void
+    ) {
+        const port = (this.port = browser.runtime.connect({ name: field ? sidebarPort : pickerPort }));
+        window.addEventListener("blur", this.lostFocus);
+        port.onMessage.addListener(this.message);
+        port.onDisconnect.addListener(() => {
+            if (this.closed) return;
+            this.close();
+            if (this.shown && !this.busy) this.refresh();
+        });
+        port.postMessage({ unlockId, tabId: tab.id, windowId: tab.windowId, url: tab.url, field });
+    }
+
+    private message = async (message: unknown) => {
+        const data = message as Suggestions | FocusCheck | { result: Outcome };
+        if (this.closed) return;
+        const tab = this.tab;
+        if ("focusToken" in data) {
+            if (this.field) return;
+            const [current] = await browser.tabs.query({ active: true, currentWindow: true });
+            if (this.closed) return;
+            const focused =
+                this.busy &&
+                this.current() &&
+                current?.id === tab.id &&
+                current?.windowId === tab.windowId &&
+                current?.url === tab.url &&
+                browser.extension.getViews({ type: "popup" }).includes(window) &&
+                document.visibilityState === "visible" &&
+                document.hasFocus();
+            this.port.postMessage({ focusToken: data.focusToken, focused });
+            return;
+        }
+        if ("result" in data) {
+            this.close();
+            if (data.result === "filled") {
+                if (!this.field) window.close();
+                else this.refresh();
+            } else {
+                await alert(
+                    data.result === "partial"
+                        ? $l("Only part of the form was filled. Check the page before continuing.")
+                        : $l("The page changed or the request expired. Reopen Padloc to try again."),
+                    { type: "warning" }
+                );
+                this.refresh();
+            }
+            return;
+        }
+        if (!tab.url || data.origin !== new URL(tab.url).origin || (this.field && this.field.action !== data.action))
+            return this.close();
+        this.suggestions = data;
+        this.rebind();
+        if (!this.field && this.shown) {
+            // A new probe is independent of the previous choice. Never replay a click.
+            this.timer = window.setTimeout(() => {
+                if (this.closed || this.busy) return;
+                this.close();
+                this.refresh();
+            }, lifetime);
+        }
+    };
+
+    private choose = (event: MouseEvent | KeyboardEvent, id: string) => {
+        if (
+            !event.isTrusted ||
+            this.busy ||
+            this.closed ||
+            !this.current() ||
+            !document.hasFocus() ||
+            document.visibilityState !== "visible"
+        )
+            return;
+        this.busy = true;
+        this.port.postMessage(id);
+    };
+
+    private lostFocus = () => {
+        if (this.busy) this.close();
+    };
+
+    close() {
+        if (this.closed) return;
+        this.closed = true;
+        this.suggestions = undefined;
+        clearTimeout(this.timer);
+        window.removeEventListener("blur", this.lostFocus);
+        this.port.disconnect();
+        this.show();
+    }
+}

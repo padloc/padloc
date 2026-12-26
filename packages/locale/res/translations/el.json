@@ -1116,6 +1116,10 @@
     "Νέο στοιχείο"
   ],
   [
+    "Click to fill",
+    "Κλικ για συμπλήρωση"
+  ],
+  [
     "copied",
     "αντιγράφηκε"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Δεν έχετε χρησιμοποιήσει πρόσφατα κανένα στοιχείο!"
+  ],
+  [
+    "No matching accounts",
+    "Δεν βρέθηκαν λογαριασμοί"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Το εικονίδιο ανοίγει το Padloc. Επιλέξτε λογαριασμό στο αναδυόμενο παράθυρο του προγράμματος περιήγησης για συμπλήρωση των πεδίων."
   ],
   [
+    "Show the icon on this site",
+    "Εμφάνιση εικονιδίου σε αυτόν τον ιστότοπο"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Απόκρυψη εδώ μέχρι την επανεκκίνηση του προγράμματος περιήγησης"
+  ],
+  [
     "Please enter your current password!",
     "Εισαγάγετε τον τρέχοντα κωδικό πρόσβασής σας!"
   ],
@@ -2960,6 +2976,14 @@
     "Ιστότοπος"
   ],
   [
+    "Fill password",
+    "Συμπλήρωση συνθηματικού"
+  ],
+  [
+    "Fill username",
+    "Συμπλήρωση ονόματος χρήστη"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Η φόρμα συμπληρώθηκε εν μέρει. Ελέγξτε τη σελίδα πριν συνεχίσετε."
   ],
@@ -2968,64 +2992,32 @@
     "Η σελίδα άλλαξε ή το αίτημα έληξε. Ανοίξτε ξανά το Padloc για νέα προσπάθεια."
   ],
   [
-    "Search accounts",
-    "Αναζήτηση λογαριασμών"
+    "Open Padloc",
+    "Άνοιγμα Padloc"
   ],
   [
     "Use passkey",
     "Χρήση κλειδιού πρόσβασης"
   ],
   [
-    "Fill code",
-    "Συμπλήρωση κωδικού"
+    "Search accounts",
+    "Αναζήτηση λογαριασμών"
   ],
   [
     "Fill email",
     "Συμπλήρωση email"
   ],
   [
-    "Fill username",
-    "Συμπλήρωση ονόματος χρήστη"
-  ],
-  [
-    "Fill password",
-    "Συμπλήρωση συνθηματικού"
-  ],
-  [
     "Fill login",
     "Συμπλήρωση στοιχείων σύνδεσης"
   ],
   [
-    "No matching accounts",
-    "Δεν βρέθηκαν λογαριασμοί"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Για να συμπληρώνονται και τα δύο πεδία, προσθέστε ένα πεδίο ονόματος χρήστη ή διεύθυνσης email στα αποθηκευμένα στοιχεία σύνδεσης."
+    "Fill code",
+    "Συμπλήρωση κωδικού"
   ],
   [
     "One-Time Password",
     "Κωδικός μίας χρήσης"
-  ],
-  [
-    "Sign in to",
-    "Σύνδεση στο"
-  ],
-  [
-    "Show the icon on this site",
-    "Εμφάνιση εικονιδίου σε αυτόν τον ιστότοπο"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Απόκρυψη εδώ μέχρι την επανεκκίνηση του προγράμματος περιήγησης"
-  ],
-  [
-    "Browse vaults",
-    "Περιήγηση στα θησαυροφυλάκια"
-  ],
-  [
-    "Open Padloc",
-    "Άνοιγμα Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

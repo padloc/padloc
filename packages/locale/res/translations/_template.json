@@ -1116,6 +1116,10 @@
     ""
   ],
   [
+    "Click to fill",
+    ""
+  ],
+  [
     "copied",
     ""
   ],
@@ -1153,6 +1157,10 @@
   ],
   [
     "You don't have any recently used items!",
+    ""
+  ],
+  [
+    "No matching accounts",
     ""
   ],
   [
@@ -2268,6 +2276,14 @@
     ""
   ],
   [
+    "Show the icon on this site",
+    ""
+  ],
+  [
+    "Hide the icon here until browser restart",
+    ""
+  ],
+  [
     "Please enter your current password!",
     ""
   ],
@@ -2960,6 +2976,14 @@
     ""
   ],
   [
+    "Fill password",
+    ""
+  ],
+  [
+    "Fill username",
+    ""
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     ""
   ],
@@ -2968,7 +2992,7 @@
     ""
   ],
   [
-    "Search accounts",
+    "Open Padloc",
     ""
   ],
   [
@@ -2976,7 +3000,7 @@
     ""
   ],
   [
-    "Fill code",
+    "Search accounts",
     ""
   ],
   [
@@ -2984,47 +3008,15 @@
     ""
   ],
   [
-    "Fill username",
-    ""
-  ],
-  [
-    "Fill password",
-    ""
-  ],
-  [
     "Fill login",
     ""
   ],
   [
-    "No matching accounts",
-    ""
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "Fill code",
     ""
   ],
   [
     "One-Time Password",
-    ""
-  ],
-  [
-    "Sign in to",
-    ""
-  ],
-  [
-    "Show the icon on this site",
-    ""
-  ],
-  [
-    "Hide the icon here until browser restart",
-    ""
-  ],
-  [
-    "Browse vaults",
-    ""
-  ],
-  [
-    "Open Padloc",
     ""
   ],
   [

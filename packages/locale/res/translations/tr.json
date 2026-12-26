@@ -1116,6 +1116,10 @@
     "Yeni Kayıt"
   ],
   [
+    "Click to fill",
+    "Doldurmak için tıklayın"
+  ],
+  [
     "copied",
     "kopyalandı"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Son kullanılan kaydınız yok!"
+  ],
+  [
+    "No matching accounts",
+    "Eşleşen hesap yok"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Simge Padloc’u açar. Alanları doldurmak için tarayıcının açılır penceresinden bir hesap seçin."
   ],
   [
+    "Show the icon on this site",
+    "Bu sitede simgeyi göster"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Tarayıcı yeniden başlatılana kadar simgeyi burada gizle"
+  ],
+  [
     "Please enter your current password!",
     "Lütfen mevcut parolanızı girin!"
   ],
@@ -2960,6 +2976,14 @@
     "Web Sitesi"
   ],
   [
+    "Fill password",
+    "Parolayı doldur"
+  ],
+  [
+    "Fill username",
+    "Kullanıcı adını doldur"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Form kısmen dolduruldu. Devam etmeden önce sayfayı kontrol edin."
   ],
@@ -2968,64 +2992,32 @@
     "Sayfa değişti veya isteğin süresi doldu. Tekrar denemek için Padloc’u yeniden açın."
   ],
   [
-    "Search accounts",
-    "Hesaplarda ara"
+    "Open Padloc",
+    "Padloc’u aç"
   ],
   [
     "Use passkey",
     "Geçiş anahtarı kullan"
   ],
   [
-    "Fill code",
-    "Kodu doldur"
+    "Search accounts",
+    "Hesaplarda ara"
   ],
   [
     "Fill email",
     "E-postayı doldur"
   ],
   [
-    "Fill username",
-    "Kullanıcı adını doldur"
-  ],
-  [
-    "Fill password",
-    "Parolayı doldur"
-  ],
-  [
     "Fill login",
     "Giriş bilgilerini doldur"
   ],
   [
-    "No matching accounts",
-    "Eşleşen hesap yok"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Her iki alanı da doldurmak için kayıtlı giriş bilgilerine kullanıcı adı veya e-posta adresi alanı ekleyin."
+    "Fill code",
+    "Kodu doldur"
   ],
   [
     "One-Time Password",
     "Tek Kullanımlık Parola"
-  ],
-  [
-    "Sign in to",
-    "Şu sitede oturum aç"
-  ],
-  [
-    "Show the icon on this site",
-    "Bu sitede simgeyi göster"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Tarayıcı yeniden başlatılana kadar simgeyi burada gizle"
-  ],
-  [
-    "Browse vaults",
-    "Kasaları görüntüle"
-  ],
-  [
-    "Open Padloc",
-    "Padloc’u aç"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

@@ -1116,6 +1116,10 @@
     "Nieuw item"
   ],
   [
+    "Click to fill",
+    "Klik om in te vullen"
+  ],
+  [
     "copied",
     "gekopieerd"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Je hebt onlangs geen items gebruikt."
+  ],
+  [
+    "No matching accounts",
+    "Geen passende accounts"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Het pictogram opent Padloc. Kies een account in het browservenster om de velden in te vullen."
   ],
   [
+    "Show the icon on this site",
+    "Pictogram op deze site tonen"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Pictogram hier verbergen tot de browser opnieuw start"
+  ],
+  [
     "Please enter your current password!",
     "Voer je huidige wachtwoord in."
   ],
@@ -2960,6 +2976,14 @@
     "Website"
   ],
   [
+    "Fill password",
+    "Wachtwoord invullen"
+  ],
+  [
+    "Fill username",
+    "Gebruikersnaam invullen"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Het formulier is deels ingevuld. Controleer de pagina voordat je verdergaat."
   ],
@@ -2968,64 +2992,32 @@
     "De pagina is gewijzigd of het verzoek is verlopen. Open Padloc opnieuw en probeer het nog eens."
   ],
   [
-    "Search accounts",
-    "Accounts zoeken"
+    "Open Padloc",
+    "Padloc openen"
   ],
   [
     "Use passkey",
     "Passkey gebruiken"
   ],
   [
-    "Fill code",
-    "Code invullen"
+    "Search accounts",
+    "Accounts zoeken"
   ],
   [
     "Fill email",
     "E-mailadres invullen"
   ],
   [
-    "Fill username",
-    "Gebruikersnaam invullen"
-  ],
-  [
-    "Fill password",
-    "Wachtwoord invullen"
-  ],
-  [
     "Fill login",
     "Inloggegevens invullen"
   ],
   [
-    "No matching accounts",
-    "Geen passende accounts"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Voeg een veld voor de gebruikersnaam of het e-mailadres toe aan de opgeslagen inloggegevens om beide velden in te vullen."
+    "Fill code",
+    "Code invullen"
   ],
   [
     "One-Time Password",
     "Eenmalig wachtwoord"
-  ],
-  [
-    "Sign in to",
-    "Inloggen bij"
-  ],
-  [
-    "Show the icon on this site",
-    "Pictogram op deze site tonen"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Pictogram hier verbergen tot de browser opnieuw start"
-  ],
-  [
-    "Browse vaults",
-    "Kluizen bekijken"
-  ],
-  [
-    "Open Padloc",
-    "Padloc openen"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

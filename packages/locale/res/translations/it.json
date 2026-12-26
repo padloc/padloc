@@ -1116,6 +1116,10 @@
     "Nuovo elemento"
   ],
   [
+    "Click to fill",
+    "Fai clic per compilare"
+  ],
+  [
     "copied",
     "copiato"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Non hai elementi usati di recente!"
+  ],
+  [
+    "No matching accounts",
+    "Nessun account corrispondente"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "L’icona apre Padloc. Scegli un account nella finestra del browser per compilare i campi."
   ],
   [
+    "Show the icon on this site",
+    "Mostra l’icona su questo sito"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Nascondi l’icona qui fino al riavvio del browser"
+  ],
+  [
     "Please enter your current password!",
     "Inserisci la tua password attuale!"
   ],
@@ -2960,6 +2976,14 @@
     "Sito web"
   ],
   [
+    "Fill password",
+    "Inserisci password"
+  ],
+  [
+    "Fill username",
+    "Inserisci nome utente"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Il modulo è stato compilato solo in parte. Controlla la pagina prima di continuare."
   ],
@@ -2968,64 +2992,32 @@
     "La pagina è cambiata o la richiesta è scaduta. Riapri Padloc per riprovare."
   ],
   [
-    "Search accounts",
-    "Cerca account"
+    "Open Padloc",
+    "Apri Padloc"
   ],
   [
     "Use passkey",
     "Usa passkey"
   ],
   [
-    "Fill code",
-    "Inserisci codice"
+    "Search accounts",
+    "Cerca account"
   ],
   [
     "Fill email",
     "Inserisci email"
   ],
   [
-    "Fill username",
-    "Inserisci nome utente"
-  ],
-  [
-    "Fill password",
-    "Inserisci password"
-  ],
-  [
     "Fill login",
     "Inserisci credenziali"
   ],
   [
-    "No matching accounts",
-    "Nessun account corrispondente"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Per compilare entrambi i campi, aggiungi un campo Nome utente o Indirizzo email alle credenziali salvate."
+    "Fill code",
+    "Inserisci codice"
   ],
   [
     "One-Time Password",
     "Password monouso"
-  ],
-  [
-    "Sign in to",
-    "Accedi a"
-  ],
-  [
-    "Show the icon on this site",
-    "Mostra l’icona su questo sito"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Nascondi l’icona qui fino al riavvio del browser"
-  ],
-  [
-    "Browse vaults",
-    "Sfoglia casseforti"
-  ],
-  [
-    "Open Padloc",
-    "Apri Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

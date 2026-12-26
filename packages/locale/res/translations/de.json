@@ -1116,6 +1116,10 @@
     "Neuer Eintrag"
   ],
   [
+    "Click to fill",
+    "Zum Ausfüllen klicken"
+  ],
+  [
     "copied",
     "kopiert"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Du hast in letzter Zeit keine Einträge verwendet."
+  ],
+  [
+    "No matching accounts",
+    "Keine passenden Konten"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Das Symbol öffnet Padloc. Wähle im Browser-Popup ein Konto aus, um die Felder auszufüllen."
   ],
   [
+    "Show the icon on this site",
+    "Symbol auf dieser Website anzeigen"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Symbol hier bis zum Browserneustart ausblenden"
+  ],
+  [
     "Please enter your current password!",
     "Bitte gib dein aktuelles Passwort ein!"
   ],
@@ -2960,6 +2976,14 @@
     "Website"
   ],
   [
+    "Fill password",
+    "Passwort einfügen"
+  ],
+  [
+    "Fill username",
+    "Benutzernamen einfügen"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Das Formular wurde nur teilweise ausgefüllt. Prüfe die Seite, bevor du fortfährst."
   ],
@@ -2968,64 +2992,32 @@
     "Die Seite hat sich geändert oder die Anfrage ist abgelaufen. Öffne Padloc erneut, um es noch einmal zu versuchen."
   ],
   [
-    "Search accounts",
-    "Konten suchen"
+    "Open Padloc",
+    "Padloc öffnen"
   ],
   [
     "Use passkey",
     "Passkey verwenden"
   ],
   [
-    "Fill code",
-    "Code einfügen"
+    "Search accounts",
+    "Konten suchen"
   ],
   [
     "Fill email",
     "E-Mail einfügen"
   ],
   [
-    "Fill username",
-    "Benutzernamen einfügen"
-  ],
-  [
-    "Fill password",
-    "Passwort einfügen"
-  ],
-  [
     "Fill login",
     "Anmeldedaten einfügen"
   ],
   [
-    "No matching accounts",
-    "Keine passenden Konten"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Füge dem gespeicherten Login ein Feld vom Typ Benutzername oder E-Mail-Adresse hinzu, um beide Felder auszufüllen."
+    "Fill code",
+    "Code einfügen"
   ],
   [
     "One-Time Password",
     "Einmalpasswort"
-  ],
-  [
-    "Sign in to",
-    "Anmelden bei"
-  ],
-  [
-    "Show the icon on this site",
-    "Symbol auf dieser Website anzeigen"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Symbol hier bis zum Browserneustart ausblenden"
-  ],
-  [
-    "Browse vaults",
-    "Tresore durchsuchen"
-  ],
-  [
-    "Open Padloc",
-    "Padloc öffnen"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

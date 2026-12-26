@@ -1116,6 +1116,10 @@
     "Uusi tietue"
   ],
   [
+    "Click to fill",
+    "Täytä napsauttamalla"
+  ],
+  [
     "copied",
     "kopioitu"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Sinulla ei ole viime aikoina käytettyjä tietueita."
+  ],
+  [
+    "No matching accounts",
+    "Ei vastaavia tilejä"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "Kuvake avaa Padlocin. Täytä kentät valitsemalla tili selaimen ponnahdusikkunassa."
   ],
   [
+    "Show the icon on this site",
+    "Näytä kuvake tällä sivustolla"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Piilota kuvake täällä selaimen uudelleenkäynnistykseen asti"
+  ],
+  [
     "Please enter your current password!",
     "Anna nykyinen salasanasi."
   ],
@@ -2960,6 +2976,14 @@
     "Verkkosivusto"
   ],
   [
+    "Fill password",
+    "Täytä salasana"
+  ],
+  [
+    "Fill username",
+    "Täytä käyttäjätunnus"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Lomake täytettiin vain osittain. Tarkista sivu ennen jatkamista."
   ],
@@ -2968,64 +2992,32 @@
     "Sivu muuttui tai pyyntö vanheni. Avaa Padloc uudelleen ja yritä uudestaan."
   ],
   [
-    "Search accounts",
-    "Hae tilejä"
+    "Open Padloc",
+    "Avaa Padloc"
   ],
   [
     "Use passkey",
     "Käytä pääsyavainta"
   ],
   [
-    "Fill code",
-    "Täytä koodi"
+    "Search accounts",
+    "Hae tilejä"
   ],
   [
     "Fill email",
     "Täytä sähköpostiosoite"
   ],
   [
-    "Fill username",
-    "Täytä käyttäjätunnus"
-  ],
-  [
-    "Fill password",
-    "Täytä salasana"
-  ],
-  [
     "Fill login",
     "Täytä kirjautumistiedot"
   ],
   [
-    "No matching accounts",
-    "Ei vastaavia tilejä"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Jos haluat täyttää molemmat kentät, lisää tallennettuihin kirjautumistietoihin käyttäjätunnus- tai sähköpostiosoitekenttä."
+    "Fill code",
+    "Täytä koodi"
   ],
   [
     "One-Time Password",
     "Kertakäyttösalasana"
-  ],
-  [
-    "Sign in to",
-    "Kirjaudu sivustolle"
-  ],
-  [
-    "Show the icon on this site",
-    "Näytä kuvake tällä sivustolla"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Piilota kuvake täällä selaimen uudelleenkäynnistykseen asti"
-  ],
-  [
-    "Browse vaults",
-    "Selaa holveja"
-  ],
-  [
-    "Open Padloc",
-    "Avaa Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

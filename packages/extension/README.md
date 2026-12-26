@@ -24,17 +24,18 @@ distributing updates.
 
 ### Sign-in autofill
 
-Grant the extension access to the site and reload existing tabs. Open Padloc
-from the toolbar or the extension shortcut. On a recognized sign-in form, choose
-an account to fill the displayed step. The arrow keys move between accounts,
-Enter chooses one and Escape returns to the vault. Padloc never submits the
-form. For split sign-ins, invoke Padloc again at each step.
+Grant the extension access to the site and reload existing tabs. The toolbar
+popup opens the vault list for the active site when there are matches. This view
+shows fields even when they are hidden in other lists. Choose **Fill login** for
+a pair, or select an individual field marked **Click to fill**. For split
+sign-ins, choose a field at each step. Padloc never submits the form.
 
 In Chrome, Edge and Firefox, **Open in sidebar** keeps the full Padloc app
-beside the page. The toolbar button still opens the popup. Focus a supported
-sign-in field to see suggestions above your vaults. The site header shows the
-active field and collapses the suggestions. Select **Fill login** or an
-individual field to fill. Website passkey approval stays in the popup.
+beside the page. It is the last button in the popup's bottom navigation, or at
+the top right before unlocking. The sidebar follows the active tab. Focus a
+supported sign-in input to highlight a suggested field. Hover or tab to another
+compatible field to preview that choice. Use the item title to open the item as
+usual. Website passkey approval stays in the popup.
 
 Changing tabs or navigating invalidates the previous field selection. The
 sidebar shares the extension's unlock session. Website focus changes and
@@ -44,15 +45,18 @@ Padloc before sharing your screen, since account names can stay visible.
 For a full login, store the identifier in a **Username** or **Email Address**
 field and the password in a **Password** field. Padloc uses the field type,
 regardless of its label. An item with one password and no such identifier offers
-**Fill password** on a two-field form and leaves the username untouched.
+a password-only fill on a two-field form and leaves the username untouched. When
+a recognized username input on a safe POST form has focus, you can explicitly
+choose a **Text** field in the matching list. Padloc never suggests plain text
+or includes it in a full login.
 
 Enable **Settings → Extension → Show Padloc on sign-in fields** for a shortcut
 beside focused fields on browsers that can open the popup. On Chromium, also
 enable **Choose accounts beside sign-in fields** to open an extension-owned
 picker next to the form. Select the account to fill a full login or a button
 underneath to fill just that field. Only compatible fields are offered. Press
-Escape to dismiss. Open the toolbar popup to hide the icon for a site until the
-next browser restart.
+Escape to dismiss. Use **Settings → Extension** to hide the icon for a site
+until the next browser restart.
 
 The inline picker is optional because the page can influence the placement of
 embedded UI. The launcher checks visibility and position, and the worker binds

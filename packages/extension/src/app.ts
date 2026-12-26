@@ -2,7 +2,7 @@ import { translate as $l } from "@padloc/locale/src/translate";
 import { authenticate, getPlatformAuthType } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import { alert } from "@padloc/app/src/lib/dialog";
-import browser, { Runtime } from "webextension-polyfill";
+import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { isMessage, UnlockResponse } from "./message";
 import { Dialog } from "@padloc/app/src/elements/dialog";
 import { App } from "@padloc/app/src/elements/app";
@@ -12,9 +12,10 @@ import { Storable } from "@padloc/core/src/storage";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import type { PasskeyApprovalDialog } from "./passkeys/dialog";
-import { html, nothing } from "lit";
+
 import { Sidebar, isSidebar, sidebarButton } from "./sidebar";
-import { LoginDialog } from "./autofill/dialog";
+import { ListSession } from "./autofill/list-session";
+import type { FieldFocus } from "./autofill/protocol";
 
 const notifyStateChanged = debounce(() => {
     browser.runtime.sendMessage({
@@ -26,7 +27,6 @@ class RouterState extends Storable {
     id = "";
     path = "";
     params: { [key: string]: string } = {};
-    lastMatchingItems: string[] = [];
 
     constructor(vals: Partial<RouterState> = {}) {
         super();
@@ -38,41 +38,83 @@ export class ExtensionApp extends App {
     private _sidebar?: Sidebar;
     private _passkeyApproval?: PasskeyApprovalDialog;
 
-    render() {
-        const bar = isSidebar
-            ? html`<slot name="suggestions"></slot>`
-            : this._passkeyApprovalToken || this._handoffToken
-            ? nothing
-            : sidebarButton();
-        return html`${bar}${super.render()}`;
+    private _listSession?: ListSession;
+
+    protected _extraNavigationAction(): ReturnType<typeof sidebarButton> {
+        return sidebarButton();
     }
 
     private _stopSidebar() {
         this._sidebar?.stop();
         this._sidebar = undefined;
+        this._listSession?.close();
+        this._listSession = undefined;
+    }
+
+    private _showMatches() {
+        // Never interrupt edits, multi-select or a dialog in progress.
+        if (/\/(edit|new)$/.test(this.router.path) || this._items?.selecting || this.classList.contains("dialog-open"))
+            return;
+        if (this._matchingItems.length) this.router.go("items", { host: "true" }, true);
+        else if (this.router.params.host) this.router.go("items", {}, true);
+    }
+
+    private _connectList(id: string, tab: Tabs.Tab, field?: FieldFocus) {
+        this._listSession?.close();
+        if (this._unlockId !== id || this.app.state.locked || !tab.url?.startsWith("https://")) return;
+        const session: ListSession = new ListSession(
+            this.app,
+            id,
+            tab,
+            field,
+            (actions) => {
+                if (this._listSession !== session || !this._items) return;
+                this._items.activeTabActions = actions;
+                if (
+                    actions?.additionalItems.length &&
+                    !this._matchingItems.length &&
+                    this.router.path === "items" &&
+                    !this.router.params.search
+                )
+                    this.router.go("items", { host: "true" }, true);
+            },
+            () =>
+                this._listSession === session &&
+                this._unlockId === id &&
+                !this.app.state.locked &&
+                this.router.path === "items" &&
+                this.router.params.host === "true" &&
+                !this.router.params.search,
+            () => {
+                if (this._listSession !== session || this._unlockId !== id || this.app.state.locked) return;
+                if (field) void this._sidebar?.refresh();
+                else if (this.router.params.host) this._connectList(id, tab);
+            }
+        );
+        this._listSession = session;
     }
 
     private _startSidebar(id: string) {
         this._stopSidebar();
+        let previous: Tabs.Tab | undefined;
         const sidebar = (this._sidebar = new Sidebar(
             (tab) => {
-                // Keep full tab details in the transient picker, outside saved app state.
+                // A field update should never pull the user out of another view.
+                if (previous && previous.id === tab.id && previous.url === tab.url) return;
+                previous = tab;
                 const url = tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined;
-                if (this.router.params.host && !url) this.router.go("items", {}, true);
                 this.app.state.context.browser = { url };
+                this._showMatches();
                 this.app.publish();
             },
             (tab, field) => {
-                this.querySelector("pl-login-picker")?.remove();
-                if (!field || !tab || this._unlockId !== id || this.app.state.locked) return;
-                const picker = new LoginDialog();
-                picker.slot = "suggestions";
-                this.appendChild(picker);
-                picker.connectSidebar(id, tab, field, () => void sidebar.refresh());
+                this._listSession?.close();
+                if (field && tab) this._connectList(id, tab, field);
             }
         ));
         void sidebar.start();
     }
+
     private _isLocked = true;
     private _isLoggedIn = false;
     private _unlockId?: string;
@@ -287,7 +329,6 @@ export class ExtensionApp extends App {
 
     private async _lockPopup() {
         this._stopSidebar();
-        this.querySelector("pl-login-picker")?.remove();
         this._unlockEpoch++;
         this._unlockId = undefined;
         this._isLocked = true;
@@ -352,15 +393,9 @@ export class ExtensionApp extends App {
             }
         }
 
-        if (isSidebar) this.app.state.context.browser = {};
-        else [this.app.state.context.browser] = await browser.tabs.query({ currentWindow: true, active: true });
+        this.app.state.context.browser = {};
 
         const routerState = await this._getRouterState();
-        const matchingItems = this._matchingItems;
-        const hasNewMatchingItems =
-            matchingItems.length !== routerState.lastMatchingItems.length ||
-            matchingItems.some(({ item }) => !routerState.lastMatchingItems.includes(item.id));
-
         if (savedPasskeyId) {
             this.router.go(`items/${encodeURIComponent(savedPasskeyId)}`, {}, true);
             await this._saveRouterState();
@@ -371,12 +406,6 @@ export class ExtensionApp extends App {
             const { next, ...params } = routerState.params;
             this.router.go(next || "items", params, true);
             await this._saveRouterState();
-        } else if (
-            matchingItems.length &&
-            (hasNewMatchingItems || (routerState.path === "items" && !routerState.params.search))
-        ) {
-            this.router.go("items", { host: "true" }, true);
-            this._saveRouterState();
         } else {
             this.router.go(routerState.path, routerState.params, true);
         }
@@ -384,7 +413,6 @@ export class ExtensionApp extends App {
         this.router.addEventListener("route-changed", () => this._saveRouterState());
         this.router.addEventListener("params-changed", () => this._saveRouterState());
 
-        // this.addEventListener("field-clicked", (e: any) => this._fieldClicked(e));
         this.addEventListener("field-dragged", (e: any) => this._fieldDragged(e));
 
         if (this._handoffToken) {
@@ -405,15 +433,13 @@ export class ExtensionApp extends App {
             return this._startSidebar(id);
         }
         const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
-        if (
-            !tab?.url?.startsWith("https://") ||
-            id !== this._unlockId ||
-            this.app.state.locked ||
-            this.querySelector("pl-login-picker")
-        )
-            return;
-        const picker = this.appendChild(new LoginDialog());
-        picker.connect(id, tab);
+        if (!tab || this._unlockId !== id || this.app.state.locked) return;
+        this.app.state.context.browser = {
+            url: tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined,
+        };
+        this._showMatches();
+        this.app.publish();
+        this._connectList(id, tab);
     }
 
     async stateChanged() {
@@ -430,6 +456,7 @@ export class ExtensionApp extends App {
             return;
         }
         super.stateChanged();
+        this._listSession?.rebind();
         notifyStateChanged();
         if (this._isLocked !== this.app.state.locked) {
             this._isLocked = this.app.state.locked;
@@ -498,7 +525,6 @@ export class ExtensionApp extends App {
 
     _locked() {
         this._stopSidebar();
-        this.querySelector("pl-login-picker")?.remove();
         this._unlockEpoch++;
         this._unlockId = undefined;
         browser.runtime.sendMessage({
@@ -528,8 +554,7 @@ export class ExtensionApp extends App {
 
     private async _saveRouterState() {
         const { host, ...params } = this.router.params;
-        const lastMatchingItems = this._matchingItems.map(({ item }) => item.id);
-        await this.app.storage.save(new RouterState({ path: this.router.path, params, lastMatchingItems }));
+        await this.app.storage.save(new RouterState({ path: this.router.path, params }));
     }
 
     protected async _fieldDragged(e: CustomEvent<{ item: VaultItem; index: number; event: DragEvent }>) {

@@ -1116,6 +1116,10 @@
     "Novo item"
   ],
   [
+    "Click to fill",
+    "Clique para preencher"
+  ],
+  [
     "copied",
     "copiado"
   ],
@@ -1154,6 +1158,10 @@
   [
     "You don't have any recently used items!",
     "Não utilizou nenhum item recentemente."
+  ],
+  [
+    "No matching accounts",
+    "Nenhuma conta correspondente"
   ],
   [
     "You don't have any items yet.",
@@ -2268,6 +2276,14 @@
     "O ícone abre o Padloc. Escolha uma conta na janela do navegador para preencher os campos."
   ],
   [
+    "Show the icon on this site",
+    "Mostrar o ícone neste site"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Ocultar o ícone aqui até reiniciar o navegador"
+  ],
+  [
     "Please enter your current password!",
     "Introduza a sua palavra-passe atual."
   ],
@@ -2960,6 +2976,14 @@
     "Site"
   ],
   [
+    "Fill password",
+    "Preencher senha"
+  ],
+  [
+    "Fill username",
+    "Preencher nome de usuário"
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "O formulário foi preenchido apenas em parte. Confira a página antes de continuar."
   ],
@@ -2968,64 +2992,32 @@
     "A página mudou ou a solicitação expirou. Abra o Padloc novamente para tentar de novo."
   ],
   [
-    "Search accounts",
-    "Pesquisar contas"
+    "Open Padloc",
+    "Abrir o Padloc"
   ],
   [
     "Use passkey",
     "Usar chave de acesso"
   ],
   [
-    "Fill code",
-    "Preencher código"
+    "Search accounts",
+    "Pesquisar contas"
   ],
   [
     "Fill email",
     "Preencher e-mail"
   ],
   [
-    "Fill username",
-    "Preencher nome de usuário"
-  ],
-  [
-    "Fill password",
-    "Preencher senha"
-  ],
-  [
     "Fill login",
     "Preencher login"
   ],
   [
-    "No matching accounts",
-    "Nenhuma conta correspondente"
-  ],
-  [
-    "To fill both fields, add a Username or Email Address field to the saved login.",
-    "Para preencher os dois campos, adicione um campo de nome de usuário ou endereço de e-mail aos dados de login salvos."
+    "Fill code",
+    "Preencher código"
   ],
   [
     "One-Time Password",
     "Palavra-passe de utilização única"
-  ],
-  [
-    "Sign in to",
-    "Entrar em"
-  ],
-  [
-    "Show the icon on this site",
-    "Mostrar o ícone neste site"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Ocultar o ícone aqui até reiniciar o navegador"
-  ],
-  [
-    "Browse vaults",
-    "Explorar cofres"
-  ],
-  [
-    "Open Padloc",
-    "Abrir o Padloc"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
