@@ -11,6 +11,7 @@ export class LoginDialog extends LitElement {
     @state() private details?: Suggestions;
     @state() private error = "";
     @state() private busy = false;
+    @state() private muted = false;
     @state() private filter = "";
     private port?: Runtime.Port;
     private timer?: number;
@@ -136,6 +137,10 @@ export class LoginDialog extends LitElement {
                 else this.expire(data.result);
                 return;
             }
+            if (data.inline) {
+                const key = "mute:" + data.origin;
+                this.muted = !!(await browser.storage.session.get(key))[key];
+            }
             this.details = data;
             await this.updateComplete;
             if (!this.isConnected) return;
@@ -157,6 +162,13 @@ export class LoginDialog extends LitElement {
             outcome === "partial"
                 ? $l("Only part of the form was filled. Check the page before continuing.")
                 : $l("The page changed or the request expired. Reopen Padloc to try again.");
+    }
+
+    private async toggleMute() {
+        const key = "mute:" + this.details!.origin;
+        if (this.muted) await browser.storage.session.remove(key);
+        else await browser.storage.session.set({ [key]: true });
+        this.muted = !this.muted;
     }
 
     private choose(e: MouseEvent, choice: Choice) {
@@ -185,7 +197,7 @@ export class LoginDialog extends LitElement {
         return html`<dialog aria-labelledby="destination" @close=${() => this.remove()} @keydown=${this.keydown}>
             <header>
                 <small>${$l("Sign in to")}</small>
-                <h2 id="destination">${new URL(data.origin).host}</h2>
+                <h2 tabindex="-1" autofocus id="destination">${new URL(data.origin).host}</h2>
                 ${data.choices.length > 5 && !this.error
                     ? html`<input
                           type="search"
@@ -221,7 +233,18 @@ export class LoginDialog extends LitElement {
                       )
                     : html`<p role="status">${$l("No matching accounts")}</p>`}
             </div>
-            <footer><button @click=${() => this.dialog.close()}>${$l("Browse vaults")}</button></footer>
+            <footer>
+                ${data.inline
+                    ? html`<button @click=${this.toggleMute}>
+                          <small
+                              >${this.muted
+                                  ? $l("Show the icon on this site")
+                                  : $l("Hide the icon here until browser restart")}</small
+                          >
+                      </button>`
+                    : nothing}
+                <button @click=${() => this.dialog.close()}>${$l("Browse vaults")}</button>
+            </footer>
         </dialog>`;
     }
 }

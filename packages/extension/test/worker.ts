@@ -405,6 +405,31 @@ describe("built MV3 worker lifecycle", function () {
         worker.setAction("login");
     });
 
+    it("exposes only the opt-in launcher label, independent of stored matches and unlock activity", async () => {
+        const sender = {
+            id: "padloc-test",
+            tab: { id: 1 },
+            frameId: 0,
+            origin: "https://example.com",
+            url: "https://example.com/login",
+        };
+        const label = () => worker.message({ type: "inlineLabel" }, sender);
+        const previous = session[unlockStateKey].lastActivity;
+        assert.equal(await label(), false);
+        local[stateKey].settings.extensionInline = true;
+        await worker.message({ type: "state-changed" });
+        assert.equal(await label(), isSafari ? false : "Open Padloc");
+        assert.equal(await worker.message({ type: "inlineLabel" }, { ...sender, frameId: 1 }), undefined);
+        assert.equal(
+            await worker.message({ type: "inlineLabel" }, { ...sender, origin: "https://other.example" }),
+            false
+        );
+        session["mute:" + sender.origin] = true;
+        assert.equal(await label(), false);
+        assert.equal(session[unlockStateKey].lastActivity, previous);
+        delete session["mute:" + sender.origin];
+    });
+
     it("shares unlock state with the extension UI opened in a tab", async () => {
         const sender = {
             id: "padloc-test",

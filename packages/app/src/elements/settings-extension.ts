@@ -17,6 +17,9 @@ export class SettingsExtension extends StateMixin(LitElement) {
     @query("#badgeButton")
     private _badgeButton: ToggleButton;
 
+    @query("#inlineButton")
+    private _inlineButton: ToggleButton;
+
     connectedCallback() {
         super.connectedCallback();
         this.addEventListener("change", () => this._updateSettings());
@@ -24,6 +27,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
 
     private _updateSettings() {
         this.app.setSettings({
+            extensionInline: this._inlineButton.active,
             extensionBadge: this._badgeButton.active,
         });
     }
@@ -63,6 +67,18 @@ export class SettingsExtension extends StateMixin(LitElement) {
                             >
                             </pl-toggle-button>
                         </div>
+                    </section>
+                    <section class="vertically-margined">
+                        <h2 class="padded semibold uppercase section-title">${$l("Autofill")}</h2>
+                        <pl-toggle-button
+                            id="inlineButton"
+                            .active=${this.state.settings.extensionInline}
+                            .label=${$l("Show Padloc on sign-in fields")}
+                            reverse
+                        ></pl-toggle-button>
+                        <p class="padded small subtle">
+                            ${$l("The icon opens Padloc. Choose an account in the browser popup to fill it.")}
+                        </p>
                     </section>
                 </pl-scroller>
             </div>

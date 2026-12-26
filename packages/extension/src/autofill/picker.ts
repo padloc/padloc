@@ -65,6 +65,7 @@ export class LoginPicker {
                 port.onMessage.addListener(choose);
                 port.postMessage({
                     origin: target.origin,
+                    inline: this.app.settings.extensionInline,
                     choices: candidates.map(({ id, name, description, action }) => ({ id, name, description, action })),
                 });
                 return true;

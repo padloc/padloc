@@ -1,8 +1,10 @@
+import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
 import { prepare, detectLogin } from "./autofill/dom";
 import { fillPort, lifetime, Role } from "./autofill/protocol";
 
 function install() {
+    installInlineLauncher();
     let context: { input: HTMLInputElement; until: number; url: string } | undefined;
     window.addEventListener(
         "contextmenu",

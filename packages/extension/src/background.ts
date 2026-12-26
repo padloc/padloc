@@ -55,6 +55,17 @@ class ExtensionBackground {
         // waits for initialization and runs serially to avoid lock/unlock races.
         browser.runtime.onMessage.addListener((msg: unknown, sender: Runtime.MessageSender) => {
             if (
+                sender.id === browser.runtime.id &&
+                sender.frameId === 0 &&
+                sender.tab?.id !== undefined &&
+                msg &&
+                typeof msg === "object" &&
+                "type" in msg &&
+                (msg.type === "inlineLabel" || msg.type === "openInlinePicker")
+            ) {
+                return this._inline(sender, msg.type === "openInlinePicker").catch(() => false);
+            }
+            if (
                 !isMessage(msg) ||
                 sender.id !== browser.runtime.id ||
                 sender.url?.split(/[?#]/)[0] !== browser.runtime.getURL("popup.html")
@@ -104,6 +115,27 @@ class ExtensionBackground {
             void this._run(() => this._updateIcon()).catch(() => this._reportError());
         }).catch(() => this._reportError());
         this._refresh();
+    }
+
+    private async _inline(sender: Runtime.MessageSender, open: boolean) {
+        await this._ready;
+        if (!this.app.settings.extensionInline || !browser.action.openPopup || !sender.url?.startsWith("https://"))
+            return false;
+        const origin = loginOrigin(sender.url);
+        if (!origin || origin !== (sender as { origin?: string }).origin || sender.tab?.id === undefined) return false;
+        const key = "mute:" + origin;
+        if ((await browser.storage.session.get(key))[key]) return false;
+        if (!open) return $l("Open Padloc");
+        const tab = await browser.tabs.get(sender.tab.id);
+        if (
+            !tab.active ||
+            tab.url !== sender.url ||
+            tab.windowId === undefined ||
+            !(await browser.windows.get(tab.windowId)).focused
+        )
+            return false;
+        await browser.action.openPopup({ windowId: tab.windowId });
+        return true;
     }
 
     private async _initialize() {

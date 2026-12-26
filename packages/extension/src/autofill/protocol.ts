@@ -14,4 +14,5 @@ export interface Choice {
 export interface Suggestions {
     origin: string;
     choices: Choice[];
+    inline?: boolean;
 }
