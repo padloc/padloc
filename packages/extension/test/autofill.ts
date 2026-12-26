@@ -76,6 +76,44 @@ describe("autofill document", () => {
         assert.equal(prepare(targets)!(values), "partial");
         assert.equal(targets.password!.value, "");
     });
+    it("recognizes GitHub's sign-in pair without targeting the hidden anti-bot field", () => {
+        document.body.innerHTML = `
+            <form method="post" action="/session">
+                <input name="login" autocomplete="username" autofocus>
+                <input type="password" name="password" autocomplete="current-password">
+                <input type="text" name="required_field_9508" hidden>
+                <input type="submit" value="Sign in">
+            </form>`;
+        const [username, password, trap] = Array.from(document.querySelectorAll("input"));
+        const targets = detectLogin();
+        assert.deepEqual(targets, { username, password });
+        const values = { username: "test@example.com", password: "secret" };
+        const write = prepare(targets!, true)!;
+        trap.hidden = false;
+        assert.equal(write(values), "changed");
+        assert.equal(username.value, "");
+        assert.equal(password.value, "");
+        trap.hidden = true;
+        assert.equal(prepare(detectLogin()!, true)!(values), "filled");
+        assert.equal(username.value, values.username);
+        assert.equal(password.value, values.password);
+        assert.equal(trap.value, "");
+    });
+    it("keeps ambiguous inputs and hidden credential fields out of automatic detection", () => {
+        for (const extra of [
+            '<input type="text">',
+            '<input type="text" hidden style="display:block">',
+            '<input type="text" hidden autocomplete="username">',
+            '<input type="password" hidden autocomplete="new-password">',
+            '<input type="password" hidden>',
+        ]) {
+            document.body.innerHTML =
+                '<form><input autocomplete="username"><input type="password" autocomplete="current-password">' +
+                extra +
+                "</form>";
+            assert.equal(detectLogin(), undefined, extra);
+        }
+    });
     it("resolves one step at a time and ignores ambiguous or unsafe forms", () => {
         for (const [markup, role] of [
             ['<input autocomplete="section-a username webauthn">', "username"],
@@ -86,6 +124,8 @@ describe("autofill document", () => {
             ['<input><input type="password"><button>Register</button>', ""],
             ['<input><input type="password"><button formaction="https://other.example">Login</button>', ""],
             ['<input><input type="password"><input type="password">', ""],
+            ['<input><input type="password" autocomplete="current-password"><input hidden>', ""],
+            ['<input autocomplete="username"><input type="password"><input hidden>', ""],
         ]) {
             document.body.innerHTML = "<form>" + markup + "</form>";
             assert.equal(Object.keys(detectLogin() || {}).join(), role, markup);

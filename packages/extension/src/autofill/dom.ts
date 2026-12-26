@@ -153,9 +153,30 @@ function hints(input: HTMLInputElement) {
     return (input.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/);
 }
 
+function isHiddenTextField(input: HTMLInputElement) {
+    return (
+        input.type === "text" &&
+        input.hidden &&
+        !input.hasAttribute("autocomplete") &&
+        getComputedStyle(input).display === "none"
+    );
+}
+
 function classify(inputs: HTMLInputElement[]): Targets | undefined {
-    if (!inputs.length || inputs.length > 2 || inputs.some((input) => hints(input).includes("new-password"))) return;
-    const [first, second] = inputs;
+    if (!inputs.length || inputs.some((input) => hints(input).includes("new-password"))) return;
+    let fields = inputs;
+    if (inputs.length > 2) {
+        // Ignore hidden anti-bot text boxes only alongside an explicit sign-in pair.
+        // Recheck on every detection, including immediately before each write.
+        fields = inputs.filter((input) => !isHiddenTextField(input));
+        if (
+            fields.length !== 2 ||
+            !hints(fields[0]).includes("username") ||
+            !hints(fields[1]).includes("current-password")
+        )
+            return;
+    }
+    const [first, second] = fields;
     const form = first.form;
     const intent = [
         form?.id,
