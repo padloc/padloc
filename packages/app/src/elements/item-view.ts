@@ -222,8 +222,9 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
             : checkFeatureDisabled(app.getAccountFeatures().notesField);
     }
 
-    private async _copyToClipboard(item: VaultItem, field: Field) {
-        setClipboard(await field.transform(), `${item.name} / ${field.name}`);
+    private async _copyToClipboard(item: VaultItem, field: Field, { totpToken }: FieldElement) {
+        // Safari rejects clipboard writes that wait for the code to be generated.
+        setClipboard(totpToken || (await field.transform()), `${item.name} / ${field.name}`);
     }
 
     private _addFieldClicked(e: MouseEvent) {
@@ -641,7 +642,8 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                             .auditResults=${this._item?.auditResults.filter(
                                                 (auditResult) => auditResult.fieldIndex === index
                                             ) || []}
-                                            @copy-clipboard=${() => this._copyToClipboard(this._item!, field)}
+                                            @copy-clipboard=${(e: Event) =>
+                                                this._copyToClipboard(this._item!, field, e.target as FieldElement)}
                                             @remove=${() => this._removeField(index)}
                                             @generate=${() => this._generateValue(index)}
                                             @get-totp-qr=${() => this._getTotpQR(index)}

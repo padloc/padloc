@@ -18,6 +18,7 @@ import { MoveItemsDialog } from "./move-items-dialog";
 import { AttachmentDialog } from "./attachment-dialog";
 import "./icon";
 import "./virtual-list";
+import { TOTPElement } from "./totp";
 import "./totp";
 import "./button";
 import { customElement, property, query, queryAll, state } from "lit/decorators.js";
@@ -176,8 +177,10 @@ export class VaultItemListItem extends LitElement {
             return;
         }
 
-        setClipboard(await field.transform(), `${item.name} / ${field.name}`);
         const fieldEl = e.target as HTMLElement;
+        const totp = fieldEl.querySelector<TOTPElement>("pl-totp");
+        // Safari rejects clipboard writes that wait for the code to be generated.
+        setClipboard(totp?.token || (await field.transform()), `${item.name} / ${field.name}`);
         fieldEl.classList.add("copied");
         setTimeout(() => fieldEl.classList.remove("copied"), 1000);
         app.updateLastUsed(item);
