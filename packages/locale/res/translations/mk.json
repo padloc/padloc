@@ -2968,10 +2968,6 @@
     "Страницата е изменета или барањето истече. Отворете го Padloc повторно и обидете се пак."
   ],
   [
-    "Sign in to",
-    "Најава на"
-  ],
-  [
     "Search accounts",
     "Пребарај сметки"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "За да се пополнат двете полиња, додајте поле за корисничко име или е-пошта во зачуваните податоци за најава."
+  ],
+  [
+    "One-Time Password",
+    "Лозинка за една употреба"
+  ],
+  [
+    "Sign in to",
+    "Најава на"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Форматиран текст / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Лозинка за една употреба"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Соодветни ставки: {0} (отклучете ја апликацијата за да ги видите)"
+  ],
+  [
+    "Open in sidebar",
+    "Отвори во страничната лента"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

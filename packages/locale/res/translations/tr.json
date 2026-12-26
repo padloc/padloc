@@ -2968,10 +2968,6 @@
     "Sayfa değişti veya isteğin süresi doldu. Tekrar denemek için Padloc’u yeniden açın."
   ],
   [
-    "Sign in to",
-    "Şu sitede oturum aç"
-  ],
-  [
     "Search accounts",
     "Hesaplarda ara"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Her iki alanı da doldurmak için kayıtlı giriş bilgilerine kullanıcı adı veya e-posta adresi alanı ekleyin."
+  ],
+  [
+    "One-Time Password",
+    "Tek Kullanımlık Parola"
+  ],
+  [
+    "Sign in to",
+    "Şu sitede oturum aç"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Zengin Metin / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Tek Kullanımlık Parola"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Eşleşen kayıt sayısı: {0} (görüntülemek için kilidi açın)"
+  ],
+  [
+    "Open in sidebar",
+    "Kenar çubuğunda aç"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

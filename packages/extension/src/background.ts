@@ -2,7 +2,7 @@ import { LoginPicker, refreshLoginVault } from "./autofill/picker";
 import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { FillTransport } from "./autofill/transport";
-import { Role } from "./autofill/protocol";
+import { Role, sidebarPath } from "./autofill/protocol";
 import { manualRole } from "./autofill/options";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { toolbarIcon, watchIconTheme } from "./icon-theme";
@@ -75,10 +75,11 @@ class ExtensionBackground {
             ) {
                 return this._inline(sender, msg.type).catch(() => false);
             }
+            const sidebar = this._isSidebar(sender);
             if (
                 !isMessage(msg) ||
                 sender.id !== browser.runtime.id ||
-                sender.url?.split(/[?#]/)[0] !== browser.runtime.getURL("popup.html")
+                (!sidebar && sender.url?.split(/[?#]/)[0] !== browser.runtime.getURL("popup.html"))
             ) {
                 return;
             }
@@ -128,6 +129,14 @@ class ExtensionBackground {
             void this._run(() => this._updateIcon()).catch(() => this._reportError());
         }).catch(() => this._reportError());
         this._refresh();
+    }
+
+    private _isSidebar(sender: Runtime.MessageSender) {
+        return (
+            process.env.PL_EXTENSION_BROWSER !== "safari" &&
+            !sender.tab &&
+            sender.url?.split("#")[0] === browser.runtime.getURL(sidebarPath)
+        );
     }
 
     private async _inline(sender: Runtime.MessageSender, operation: string) {
@@ -294,6 +303,7 @@ class ExtensionBackground {
                 }
                 await this.app.unlockWithMasterKey(base64ToBytes(msg.masterKey), false);
                 const id = await this._rememberUnlock(msg.accountId, msg.masterKey);
+                if (id) void browser.runtime.sendMessage({ type: "unlockStateAvailable" }).catch(() => {});
                 return id ? { id } : null;
             }
             case "requestMasterKey": {
@@ -301,11 +311,13 @@ class ExtensionBackground {
                 if (!unlockState) {
                     return null;
                 }
-                if (!(await this._touch(unlockState))) {
+                if (!this._isSidebar(sender) && !(await this._touch(unlockState))) {
                     return null;
                 }
                 return { id: unlockState.unlockId, masterKey: unlockState.masterKey };
             }
+            case "validateUnlock":
+                return (await this._restoreUnlockState())?.unlockId === msg.unlockId;
             case "activity": {
                 const unlockState = await this._restoreUnlockState();
                 // A delayed popup message cannot revive an expired/older unlock state.

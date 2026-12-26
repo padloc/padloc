@@ -2968,10 +2968,6 @@
     ""
   ],
   [
-    "Sign in to",
-    ""
-  ],
-  [
     "Search accounts",
     ""
   ],
@@ -3005,6 +3001,14 @@
   ],
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
+    ""
+  ],
+  [
+    "One-Time Password",
+    ""
+  ],
+  [
+    "Sign in to",
     ""
   ],
   [
@@ -3325,10 +3329,6 @@
   ],
   [
     "Richtext / Markdown",
-    ""
-  ],
-  [
-    "One-Time Password",
     ""
   ],
   [
@@ -3793,6 +3793,10 @@
   ],
   [
     "Matching items: {0} (unlock to view)",
+    ""
+  ],
+  [
+    "Open in sidebar",
     ""
   ],
   [

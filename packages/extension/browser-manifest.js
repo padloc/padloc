@@ -21,7 +21,8 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
         },
     };
     if (browserTarget === "chromium") {
-        result.permissions = [...manifest.permissions, "offscreen"];
+        result.permissions = [...manifest.permissions, "offscreen", "sidePanel"];
+        result.side_panel = { default_path: "sidebar.html" };
         result.web_accessible_resources = [
             ...manifest.web_accessible_resources,
             { resources: ["inline.html"], matches: ["https://*/*"] },
@@ -30,6 +31,7 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
         delete result.minimum_chrome_version;
     }
     if (browserTarget === "firefox") {
+        result.sidebar_action = { default_panel: "sidebar.html", open_at_install: false };
         result.background = { scripts: ["background.js"], persistent: false };
         result.browser_specific_settings = {
             gecko: { strict_min_version: "128.0", ...(firefoxId ? { id: firefoxId } : {}) },

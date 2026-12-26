@@ -385,6 +385,122 @@ describe("built MV3 worker lifecycle", function () {
         assert.equal(worker.fills.length, 1, "stale menu");
     });
 
+    it("restores sidebar state without turning passive tab or focus updates into vault activity", async () => {
+        const { runtime } = worker.browser;
+        const sender = { id: runtime.id, url: runtime.getURL("sidebar.html#/items") };
+        const before = { ...session[unlockStateKey] };
+        clock.now += 1000;
+        try {
+            const state = await worker.message({ type: "requestMasterKey" }, sender);
+            if (isSafari) return assert.equal(state, undefined);
+            assert.equal(state.id, before.unlockId);
+            assert.equal(await worker.message({ type: "validateUnlock", unlockId: state.id }, sender), true);
+            assert.equal(await worker.message({ type: "validateUnlock", unlockId: "expired" }, sender), false);
+            assert.deepEqual(session[unlockStateKey], before);
+            for (const bad of [
+                { ...sender, tab: { id: 1 } },
+                { ...sender, url: runtime.getURL("inline.html") },
+                { ...sender, url: runtime.getURL("sidebar.html?extra") },
+                { ...sender, id: "foreign" },
+            ]) {
+                assert.equal(await worker.message({ type: "requestMasterKey" }, bad), undefined);
+            }
+        } finally {
+            clock.now -= 1000;
+        }
+    });
+
+    it("binds sidebar suggestions to the active site and prepares one fill only on selection", async function () {
+        if (isSafari) return this.skip();
+        const { runtime, tabs } = worker.browser;
+        const sender = { id: runtime.id, url: runtime.getURL("sidebar.html#/items") };
+        const tab = await tabs.get();
+        const field = { token: "local-reference", focused: "password", action: "login" };
+        const start = async (source: object = sender, changes: object = {}) => {
+            const onMessage = event(),
+                onDisconnect = event(),
+                messages: any[] = [];
+            let closed = false;
+            runtime.onConnect.emit({
+                name: "padloc-sidebar-picker",
+                sender: source,
+                onMessage,
+                onDisconnect,
+                postMessage: (msg: unknown) => messages.push(msg),
+                disconnect: () => {
+                    closed = true;
+                    onDisconnect.emit();
+                },
+            });
+            onMessage.emit({
+                tabId: tab.id,
+                windowId: tab.windowId,
+                url: tab.url,
+                unlockId: session[unlockStateKey].unlockId,
+                field,
+                ...changes,
+            });
+            await flush();
+            return { messages, closed, onMessage, onDisconnect };
+        };
+        for (const source of [
+            { ...sender, tab },
+            { ...sender, id: "foreign" },
+            { ...sender, url: runtime.getURL("inline.html") },
+            { ...sender, url: runtime.getURL("popup.html") },
+        ]) {
+            assert.ok((await start(source)).closed);
+        }
+        for (const params of [
+            { windowId: 500 },
+            { url: "https://other.example/" },
+            { unlockId: "stale" },
+            { field: { ...field, focused: "totp" } },
+        ]) {
+            assert.ok((await start(sender, params)).closed);
+        }
+        const original = tabs.sendMessage;
+        let probes = 0;
+        tabs.sendMessage = async (id, msg, options) => {
+            probes++;
+            assert.equal(msg.sidebarToken, field.token);
+            return original(id, msg, options);
+        };
+        const before = worker.fills.length;
+        try {
+            for (const step of ["disconnected", "inactive", "unknown", "wrong-step", "fill"]) {
+                const view = await start();
+                const data = view.messages[0];
+                assert.equal(data.origin, "https://example.com");
+                assert.equal(data.choices.length, 1);
+                assert.doesNotMatch(JSON.stringify(data), /test-only-secret|masterKey|unlockId|JBSWY|test-vault/);
+                const password = data.choices[0].fields.find((f: any) => f.action === "password");
+                assert.equal(worker.fills.length, before);
+                if (step === "inactive") tab.active = false;
+                if (step === "disconnected") view.onDisconnect.emit();
+                if (step === "wrong-step") worker.setAction("totp");
+                view.onMessage.emit(step === "unknown" ? "other" : password.id);
+                view.onMessage.emit(data.choices[0].id);
+                await flush();
+                worker.setAction("login");
+                tab.active = true;
+                if (step !== "fill") {
+                    assert.equal(worker.fills.length, before);
+                    assert.equal(probes, step === "wrong-step" ? 1 : 0);
+                } else {
+                    assert.equal(probes, 2);
+                    assert.equal(view.messages[1].result, "filled");
+                    assert.equal(worker.fills.length, before + 1);
+                    assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { password: "test-only-secret" });
+                }
+            }
+        } finally {
+            tabs.sendMessage = original;
+            worker.setAction("login");
+            tab.active = true;
+        }
+    });
+
     it("only lets the toolbar choose a login once and keeps secrets out of suggestions", async () => {
         const onMessage = event(),
             onDisconnect = event(),
@@ -1129,7 +1245,10 @@ describe(`${browserTarget} MV3 package`, () => {
             });
             assert.ok(existsSync(resolve(directory, "inline.js")));
         } else assert.ok(!resources.includes("inline.html"));
-        assert.ok(!resources.some((r: string) => /popup|background|\.js$/.test(r)));
+        if (!isSafari) {
+            assert.match(readFileSync(resolve(directory, "sidebar.html"), "utf8"), /popup\.js/);
+        }
+        assert.ok(!resources.some((r: string) => /popup|sidebar|background|\.js$/.test(r)));
         for (const resource of resources) {
             assert.ok(existsSync(resolve(directory, resource)), `Missing content resource: ${resource}`);
         }

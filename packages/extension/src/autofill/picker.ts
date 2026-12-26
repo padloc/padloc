@@ -1,11 +1,25 @@
 import type { PasskeyProvider } from "../passkeys/provider";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
+import { loginOrigin } from "@padloc/core/src/autofill";
 import { loginOptions, Option } from "./options";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
-import { Choice, framePath, framePort, lifetime, Outcome, pickerPort, Suggestions, Values } from "./protocol";
+import {
+    Choice,
+    framePath,
+    framePort,
+    lifetime,
+    Outcome,
+    pickerPort,
+    sidebarPort,
+    sidebarPath,
+    FieldFocus,
+    isFieldFocus,
+    Suggestions,
+    Values,
+} from "./protocol";
 
 interface Grant {
     token: string;
@@ -85,6 +99,7 @@ export class LoginPicker {
     }
 
     connect(port: Runtime.Port) {
+        if (port.name === sidebarPort) return this.connectSidebar(port);
         const frame = port.name === framePort;
         if (!frame && port.name !== pickerPort) return;
         const sender = port.sender as
@@ -198,7 +213,84 @@ export class LoginPicker {
         port.onMessage.addListener(start);
     }
 
-    private candidates(target: FillSession, frame: boolean) {
+    // A sidebar can stay open indefinitely. Display safe metadata now and
+    // prepare a fresh, document-bound fill only on explicit selection.
+    private connectSidebar(port: Runtime.Port) {
+        const sender = port.sender;
+        if (
+            process.env.PL_EXTENSION_BROWSER === "safari" ||
+            sender?.id !== browser.runtime.id ||
+            sender.tab ||
+            sender.url?.split("#")[0] !== browser.runtime.getURL(sidebarPath)
+        ) {
+            port.disconnect();
+            return;
+        }
+        let closed = false;
+        let session: FillSession | undefined;
+        port.onDisconnect.addListener(() => {
+            closed = true;
+            session?.close();
+        });
+        const start = (message: unknown) => {
+            const data = message as {
+                tabId: number;
+                windowId: number;
+                url: string;
+                unlockId: string;
+                field: FieldFocus;
+            };
+            port.onMessage.removeListener(start);
+            void this.run(async () => {
+                const { tabId, windowId, url, unlockId, field } = data;
+                const origin = loginOrigin(url);
+                if (
+                    !origin ||
+                    !Number.isInteger(tabId) ||
+                    !Number.isInteger(windowId) ||
+                    !isFieldFocus(field) ||
+                    !unlockId ||
+                    (await this.restore())?.unlockId !== unlockId
+                )
+                    return false;
+                const active = async () => {
+                    const tab = await browser.tabs.get(tabId);
+                    return !closed && tab.active && tab.windowId === windowId && tab.url === url ? tab : undefined;
+                };
+                if (!(await active())) return false;
+                const { choices, refs } = this.candidates({ origin, action: field.action, request: undefined }, true);
+                const choose = (id: unknown) => {
+                    port.onMessage.removeListener(choose);
+                    void this.run(async (): Promise<Outcome> => {
+                        const ref = typeof id === "string" && refs.get(id);
+                        if (!ref || ref.action === "passkey" || closed || (await this.restore())?.unlockId !== unlockId)
+                            return "changed";
+                        const tab = await active();
+                        if (!tab || !(await browser.windows.get(windowId)).focused || closed) return "changed";
+                        session = await this.transport.prepare(tab, undefined, undefined, field.token);
+                        if (closed || !session || session.origin !== origin || session.action !== field.action)
+                            return "changed";
+                        return this.fill(session, unlockId, ref);
+                    })
+                        .catch(() => "changed")
+                        .then((result) => {
+                            session?.close();
+                            if (!closed) port.postMessage({ result });
+                        });
+                };
+                port.onMessage.addListener(choose);
+                port.postMessage({ origin, action: field.action, choices });
+                return true;
+            })
+                .catch(() => false)
+                .then((shown) => {
+                    if (!shown && !closed) port.disconnect();
+                });
+        };
+        port.onMessage.addListener(start);
+    }
+
+    private candidates(target: Pick<FillSession, "origin" | "action" | "request">, frame: boolean) {
         const rows: Candidate[] = [];
         const refs = new Map<string, Candidate>();
         for (const vault of passkeyVaults(this.app)) {

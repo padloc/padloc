@@ -38,6 +38,18 @@ assert.deepEqual(chromium.content_scripts, [
 ]);
 assert.deepEqual(safari.content_scripts, chromium.content_scripts);
 const firefox = build("firefox");
+assert.deepEqual(chromium.side_panel, { default_path: "sidebar.html" });
+assert.ok(chromium.permissions.includes("sidePanel"));
+assert.deepEqual(firefox.sidebar_action, { default_panel: "sidebar.html", open_at_install: false });
+for (const manifest of [chromium, firefox, safari]) {
+    assert.equal(manifest.action.default_popup, "popup.html");
+    assert.ok(!manifest.web_accessible_resources.some((group) => group.resources.includes("sidebar.html")));
+    if (manifest !== chromium) {
+        assert.equal(manifest.side_panel, undefined);
+        assert.ok(!manifest.permissions.includes("sidePanel"));
+    }
+    if (manifest !== firefox) assert.equal(manifest.sidebar_action, undefined);
+}
 assert.ok(!firefox.permissions.includes("nativeMessaging"));
 assert.deepEqual(firefox.content_scripts, chromium.content_scripts);
 assert.deepEqual(firefox.background, { scripts: ["background.js"], persistent: false });

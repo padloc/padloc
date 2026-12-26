@@ -243,6 +243,10 @@ export class FieldElement extends LitElement {
                 line-height: 1.4em;
             }
 
+            .field-value[data-sensitive] {
+                visibility: var(--sensitive-field-visibility, inherit);
+            }
+
             .value-input {
                 --input-padding: 0.3em 0.8em 0.3em 0.4em;
                 margin-bottom: 0.3em;
@@ -514,7 +518,11 @@ export class FieldElement extends LitElement {
                         </pl-input>
                     </div>
 
-                    <div class="field-value">
+                    <div
+                        class="field-value"
+                        ?data-sensitive=${this.field.type === FieldType.Totp ||
+                        (this._fieldDef.mask && (this.editing || !this._masked))}
+                    >
                         ${this.editing ? this._renderEditValue() : this._renderDisplayValue()}
                     </div>
                 </div>

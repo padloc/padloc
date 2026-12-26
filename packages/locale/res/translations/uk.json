@@ -2968,10 +2968,6 @@
     "Сторінка змінилася або час запиту минув. Відкрийте Padloc ще раз і повторіть спробу."
   ],
   [
-    "Sign in to",
-    "Вхід на сайт"
-  ],
-  [
     "Search accounts",
     "Пошук облікових записів"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Щоб заповнити обидва поля, додайте поле імені користувача або адреси електронної пошти до збережених даних для входу."
+  ],
+  [
+    "One-Time Password",
+    "Одноразовий пароль"
+  ],
+  [
+    "Sign in to",
+    "Вхід на сайт"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Форматований текст / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Одноразовий пароль"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Відповідні записи: {0} (розблокуйте застосунок для перегляду)"
+  ],
+  [
+    "Open in sidebar",
+    "Відкрити на бічній панелі"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

@@ -2968,10 +2968,6 @@
     "页面已更改或请求已过期。请重新打开 Padloc 再试。"
   ],
   [
-    "Sign in to",
-    "登录到"
-  ],
-  [
     "Search accounts",
     "搜索账户"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "要填写这两个字段，请在已保存的登录信息中添加用户名或电子邮件地址字段。"
+  ],
+  [
+    "One-Time Password",
+    "一次性密码"
+  ],
+  [
+    "Sign in to",
+    "登录到"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "富文本 / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "一次性密码"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "匹配项目：{0} 个（解锁后查看）"
+  ],
+  [
+    "Open in sidebar",
+    "在侧边栏中打开"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

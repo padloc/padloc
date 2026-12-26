@@ -2968,10 +2968,6 @@
     "Sidan har ändrats eller begäran har löpt ut. Öppna Padloc igen och försök på nytt."
   ],
   [
-    "Sign in to",
-    "Logga in på"
-  ],
-  [
     "Search accounts",
     "Sök konton"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Lägg till ett fält för användarnamn eller e-postadress i den sparade inloggningen för att fylla i båda fälten."
+  ],
+  [
+    "One-Time Password",
+    "Engångslösenord"
+  ],
+  [
+    "Sign in to",
+    "Logga in på"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Formaterad text / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Engångslösenord"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Matchande poster: {0} (lås upp för att visa dem)"
+  ],
+  [
+    "Open in sidebar",
+    "Öppna i sidofältet"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

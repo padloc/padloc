@@ -7,7 +7,7 @@ export type Message =
     | { type: "focusBiometricHandoff" | "validateBiometricHandoff"; token: string }
     | { type: "abortBiometricHandoff"; token: string }
     | { type: "completeBiometricHandoff"; token: string; unlockId: string }
-    | { type: "activity"; unlockId: string }
+    | { type: "activity" | "validateUnlock"; unlockId: string }
     | { type: "unlockStateCleared" }
     | { type: "requestMasterKey" }
     | { type: "state-changed" };
@@ -33,6 +33,7 @@ export function isMessage(value: unknown): value is Message {
         case "completeBiometricHandoff":
             return typeof msg.token === "string" && typeof msg.unlockId === "string";
         case "activity":
+        case "validateUnlock":
             return typeof msg.unlockId === "string";
         default:
             return [

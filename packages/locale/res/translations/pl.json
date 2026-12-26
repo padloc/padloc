@@ -2968,10 +2968,6 @@
     "Strona się zmieniła lub żądanie wygasło. Otwórz Padloc ponownie i spróbuj jeszcze raz."
   ],
   [
-    "Sign in to",
-    "Zaloguj się do"
-  ],
-  [
     "Search accounts",
     "Szukaj kont"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Aby wypełnić oba pola, dodaj pole nazwy użytkownika lub adresu e-mail do zapisanych danych logowania."
+  ],
+  [
+    "One-Time Password",
+    "Hasło jednorazowe"
+  ],
+  [
+    "Sign in to",
+    "Zaloguj się do"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Tekst sformatowany / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Hasło jednorazowe"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Pasujące elementy: {0} (odblokuj aplikację, aby je zobaczyć)"
+  ],
+  [
+    "Open in sidebar",
+    "Otwórz na pasku bocznym"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

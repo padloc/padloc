@@ -12,6 +12,8 @@ import { Storable } from "@padloc/core/src/storage";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import type { PasskeyApprovalDialog } from "./passkeys/dialog";
+import { html, nothing } from "lit";
+import { Sidebar, isSidebar, sidebarButton } from "./sidebar";
 import { LoginDialog } from "./autofill/dialog";
 
 const notifyStateChanged = debounce(() => {
@@ -33,7 +35,44 @@ class RouterState extends Storable {
 }
 
 export class ExtensionApp extends App {
+    private _sidebar?: Sidebar;
     private _passkeyApproval?: PasskeyApprovalDialog;
+
+    render() {
+        const bar = isSidebar
+            ? html`<slot name="suggestions"></slot>`
+            : this._passkeyApprovalToken || this._handoffToken
+            ? nothing
+            : sidebarButton();
+        return html`${bar}${super.render()}`;
+    }
+
+    private _stopSidebar() {
+        this._sidebar?.stop();
+        this._sidebar = undefined;
+    }
+
+    private _startSidebar(id: string) {
+        this._stopSidebar();
+        const sidebar = (this._sidebar = new Sidebar(
+            (tab) => {
+                // Keep full tab details in the transient picker, outside saved app state.
+                const url = tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined;
+                if (this.router.params.host && !url) this.router.go("items", {}, true);
+                this.app.state.context.browser = { url };
+                this.app.publish();
+            },
+            (tab, field) => {
+                this.querySelector("pl-login-picker")?.remove();
+                if (!field || !tab || this._unlockId !== id || this.app.state.locked) return;
+                const picker = new LoginDialog();
+                picker.slot = "suggestions";
+                this.appendChild(picker);
+                picker.connectSidebar(id, tab, field, () => void sidebar.refresh());
+            }
+        ));
+        void sidebar.start();
+    }
     private _isLocked = true;
     private _isLoggedIn = false;
     private _unlockId?: string;
@@ -58,7 +97,7 @@ export class ExtensionApp extends App {
     async _enableBiometricAuth(event: CustomEvent) {
         if (this._usesFirefoxHandoff) {
             await browser.tabs.create({ url: browser.runtime.getURL("popup.html?biometric=1&setupBiometric=1") });
-            window.close();
+            if (!isSidebar) window.close();
             return;
         }
         await super._enableBiometricAuth(event);
@@ -74,8 +113,9 @@ export class ExtensionApp extends App {
             }
             const current = await browser.windows.getCurrent();
             const started = await browser.runtime.sendMessage({ type: "startBiometricHandoff", windowId: current.id });
-            if (started) window.close();
-            else throw new Error($l("Biometric unlock is not available. Enable it in Settings > Security first."));
+            if (started) {
+                if (!isSidebar) window.close();
+            } else throw new Error($l("Biometric unlock is not available. Enable it in Settings > Security first."));
         } catch (error) {
             await alert(error.message || $l("Could not start biometric unlock."), {
                 title: $l("Biometric Unlock"),
@@ -161,12 +201,19 @@ export class ExtensionApp extends App {
     }
 
     private _onMessage = (msg: unknown, sender: Runtime.MessageSender) => {
-        if (isMessage(msg) && sender.id === browser.runtime.id && !sender.tab && msg.type === "unlockStateCleared") {
+        if (sender.id !== browser.runtime.id || sender.tab) return;
+        // A popup or biometric handoff can unlock a previously locked sidebar.
+        // Reload the encrypted snapshot and request its key over the trusted channel.
+        if (isSidebar && (msg as { type?: string })?.type === "unlockStateAvailable" && this.app.state.locked) {
+            location.reload();
+        }
+        if (isMessage(msg) && msg.type === "unlockStateCleared") {
             this._lockPopup();
         }
     };
 
-    private _activity = async () => {
+    private _activity = async (event?: Event) => {
+        if (isSidebar && (!event?.isTrusted || !document.hasFocus())) return;
         const id = this._unlockId;
         if (!id || Date.now() - this._lastActivitySent < 1000) {
             return;
@@ -182,7 +229,30 @@ export class ExtensionApp extends App {
         }
     };
 
+    private _checkSidebar = async () => {
+        const id = this._unlockId;
+        if (!isSidebar || !id || document.visibilityState !== "visible") return;
+        const valid = await browser.runtime.sendMessage({ type: "validateUnlock", unlockId: id }).catch(() => false);
+        if (!valid && this._unlockId === id) await this._lockPopup();
+        if (valid && document.hasFocus() && this._unlockId === id)
+            this.style.removeProperty("--sensitive-field-visibility");
+    };
+
+    private _conceal = () => {
+        this.style.setProperty("--sensitive-field-visibility", "hidden");
+    };
+
     private _visibilityChanged = () => {
+        if (isSidebar) {
+            if (document.visibilityState === "hidden") {
+                this._conceal();
+                this._stopSidebar();
+            } else
+                void this._checkSidebar().then(() => {
+                    if (this._unlockId && !this.app.state.locked) this._startSidebar(this._unlockId);
+                });
+            return;
+        }
         if (document.visibilityState === "visible") {
             this._lastActivitySent = 0;
             this._activity();
@@ -195,6 +265,11 @@ export class ExtensionApp extends App {
         document.addEventListener("click", this._activity);
         document.addEventListener("keydown", this._activity);
         document.addEventListener("visibilitychange", this._visibilityChanged);
+        if (isSidebar) {
+            this._conceal();
+            window.addEventListener("blur", this._conceal);
+            window.addEventListener("focus", this._checkSidebar);
+        }
         super.connectedCallback();
     }
 
@@ -204,10 +279,14 @@ export class ExtensionApp extends App {
         document.removeEventListener("click", this._activity);
         document.removeEventListener("keydown", this._activity);
         document.removeEventListener("visibilitychange", this._visibilityChanged);
+        window.removeEventListener("focus", this._checkSidebar);
+        window.removeEventListener("blur", this._conceal);
+        this._stopSidebar();
         super.disconnectedCallback();
     }
 
     private async _lockPopup() {
+        this._stopSidebar();
         this.querySelector("pl-login-picker")?.remove();
         this._unlockEpoch++;
         this._unlockId = undefined;
@@ -273,8 +352,8 @@ export class ExtensionApp extends App {
             }
         }
 
-        const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
-        this.app.state.context.browser = tab;
+        if (isSidebar) this.app.state.context.browser = {};
+        else [this.app.state.context.browser] = await browser.tabs.query({ currentWindow: true, active: true });
 
         const routerState = await this._getRouterState();
         const matchingItems = this._matchingItems;
@@ -321,6 +400,10 @@ export class ExtensionApp extends App {
     private async _offerLogin() {
         const id = this._unlockId;
         if (!id || location.search || this.app.state.locked) return;
+        if (isSidebar) {
+            void this._checkSidebar();
+            return this._startSidebar(id);
+        }
         const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
         if (
             !tab?.url?.startsWith("https://") ||
@@ -414,6 +497,7 @@ export class ExtensionApp extends App {
     }
 
     _locked() {
+        this._stopSidebar();
         this.querySelector("pl-login-picker")?.remove();
         this._unlockEpoch++;
         this._unlockId = undefined;
@@ -451,6 +535,7 @@ export class ExtensionApp extends App {
     protected async _fieldDragged(e: CustomEvent<{ item: VaultItem; index: number; event: DragEvent }>) {
         super._fieldDragged(e);
 
+        if (isSidebar) return;
         const event = e.detail.event;
 
         const dragleave = () => {

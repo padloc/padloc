@@ -2968,10 +2968,6 @@
     "Die Seite hat sich geändert oder die Anfrage ist abgelaufen. Öffne Padloc erneut, um es noch einmal zu versuchen."
   ],
   [
-    "Sign in to",
-    "Anmelden bei"
-  ],
-  [
     "Search accounts",
     "Konten suchen"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Füge dem gespeicherten Login ein Feld vom Typ Benutzername oder E-Mail-Adresse hinzu, um beide Felder auszufüllen."
+  ],
+  [
+    "One-Time Password",
+    "Einmalpasswort"
+  ],
+  [
+    "Sign in to",
+    "Anmelden bei"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Richtext / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Einmalpasswort"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Passende Einträge: {0} (zum Anzeigen entsperren)"
+  ],
+  [
+    "Open in sidebar",
+    "In der Seitenleiste öffnen"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

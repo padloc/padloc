@@ -2968,10 +2968,6 @@
     "Siden er ændret, eller anmodningen er udløbet. Åbn Padloc igen for at prøve igen."
   ],
   [
-    "Sign in to",
-    "Log ind på"
-  ],
-  [
     "Search accounts",
     "Søg efter konti"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Tilføj et felt til brugernavn eller e-mailadresse i det gemte login for at udfylde begge felter."
+  ],
+  [
+    "One-Time Password",
+    "Engangskode"
+  ],
+  [
+    "Sign in to",
+    "Log ind på"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Formateret tekst / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Engangskode"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Matchende elementer: {0} (lås op for at se dem)"
+  ],
+  [
+    "Open in sidebar",
+    "Åbn i sidepanelet"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

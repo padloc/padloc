@@ -2968,10 +2968,6 @@
     "頁面已變更或要求已過期。請重新開啟 Padloc 再試一次。"
   ],
   [
-    "Sign in to",
-    "登入網站"
-  ],
-  [
     "Search accounts",
     "搜尋帳號"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "若要填入兩個欄位，請在已儲存的登入資料中新增使用者名稱或電子郵件地址欄位。"
+  ],
+  [
+    "One-Time Password",
+    "一次性密碼"
+  ],
+  [
+    "Sign in to",
+    "登入網站"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "富文字 / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "一次性密碼"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "符合的項目：{0} 個（解鎖後即可查看）"
+  ],
+  [
+    "Open in sidebar",
+    "在側邊欄開啟"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

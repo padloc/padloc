@@ -2,7 +2,8 @@ import { translate as $l } from "@padloc/locale/src/translate";
 import { LitElement, html, css, nothing } from "lit";
 import { customElement, state, query } from "lit/decorators.js";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
-import { pickerPort, Choice, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
+import { sidebarButton } from "../sidebar";
+import { sidebarPort, FieldFocus, pickerPort, Choice, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
 
 // The toolbar picker also handles passkey approval and the site icon preference.
 @customElement("pl-login-picker")
@@ -13,10 +14,65 @@ export class LoginDialog extends LitElement {
     @state() private busy = false;
     @state() private muted = false;
     @state() private filter = "";
+    @state() private collapsed = false;
+    private field?: FieldFocus;
+    private refresh?: () => void;
     private port?: Runtime.Port;
     private timer?: number;
 
     static styles = css`
+        :host([slot="suggestions"]) {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+            max-height: 43vh;
+            flex: 0 1 auto;
+            min-height: 0;
+            color: var(--color-foreground);
+            background: var(--color-background);
+            border-bottom: 1px solid var(--button-border-color);
+        }
+        .summary {
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: start;
+        }
+        .summary bdi {
+            overflow-wrap: anywhere;
+            flex: 1;
+            min-width: 0;
+        }
+        .summary small {
+            color: var(--color-primary);
+        }
+        .summary svg {
+            flex: none;
+        }
+        .summary[aria-expanded="true"] svg {
+            transform: rotate(180deg);
+        }
+        .fields button.preferred {
+            background: var(--button-primary-background);
+            color: var(--button-primary-color);
+        }
+        :host([slot="suggestions"]) .row {
+            padding: 9px;
+        }
+        :host([slot="suggestions"]) .action {
+            font-size: 0.82em;
+        }
+        :host([slot="suggestions"]) .fields {
+            margin-bottom: 12px;
+        }
+        :host([slot="suggestions"]) .choices {
+            overscroll-behavior: contain;
+        }
+        :host([slot="suggestions"]) input {
+            margin: 0 0 8px;
+        }
         dialog {
             padding: 0;
             border: 1px solid var(--button-border-color, transparent);
@@ -145,6 +201,32 @@ export class LoginDialog extends LitElement {
         }
     `;
 
+    connectSidebar(unlockId: string, tab: Tabs.Tab, field: FieldFocus, refresh: () => void) {
+        this.field = field;
+        this.refresh = refresh;
+        window.addEventListener("blur", this.lostFocus);
+        const port = (this.port = browser.runtime.connect({ name: sidebarPort }));
+        port.onMessage.addListener((message) => {
+            const data = message as Suggestions | { result: Outcome };
+            if (!this.isConnected) return;
+            if ("result" in data) {
+                if (data.result === "filled") this.remove();
+                else this.expire(data.result);
+                return;
+            }
+            if (!tab.url || data.origin !== new URL(tab.url).origin || data.action !== field.action)
+                return this.remove();
+            this.details = data;
+        });
+        port.onDisconnect.addListener(() => {
+            if (!this.isConnected) return;
+            this.remove();
+            // The browser can suspend an idle worker while the sidebar stays open.
+            if (this.details && !this.busy) refresh();
+        });
+        port.postMessage({ unlockId, tabId: tab.id, windowId: tab.windowId, url: tab.url, field });
+    }
+
     connect(unlockId: string, tab: Tabs.Tab) {
         const port = (this.port = browser.runtime.connect({ name: pickerPort }));
         window.addEventListener("blur", this.lostFocus);
@@ -219,7 +301,15 @@ export class LoginDialog extends LitElement {
     }
 
     private choose(e: MouseEvent, choice: Pick<Choice, "id">) {
-        if (!e.isTrusted || !document.hasFocus() || this.busy || this.error || !this.dialog.open) return;
+        if (
+            !e.isTrusted ||
+            !document.hasFocus() ||
+            this.busy ||
+            this.error ||
+            document.visibilityState !== "visible" ||
+            (!this.field && !this.dialog.open)
+        )
+            return;
         this.busy = true;
         this.port?.postMessage(choice.id);
     }
@@ -227,7 +317,7 @@ export class LoginDialog extends LitElement {
     private keydown(e: KeyboardEvent) {
         e.stopPropagation();
         if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
-        const buttons = Array.from(this.dialog.querySelectorAll<HTMLButtonElement>(".choices button"));
+        const buttons = Array.from(this.renderRoot.querySelectorAll<HTMLButtonElement>(".choices button"));
         if (!buttons.length) return;
         e.preventDefault();
         const current = buttons.indexOf(e.target as HTMLButtonElement);
@@ -241,72 +331,111 @@ export class LoginDialog extends LitElement {
         const choices = data.choices.filter((c) =>
             (c.name + " " + c.description).toLocaleLowerCase().includes(this.filter.toLocaleLowerCase())
         );
+        const search =
+            data.choices.length > 5 && !this.error
+                ? html`<input
+                      type="search"
+                      aria-label=${$l("Search accounts")}
+                      placeholder=${$l("Search accounts")}
+                      @input=${(e: Event) => (this.filter = (e.target as HTMLInputElement).value)}
+                  />`
+                : nothing;
+        const rows = html`<div class="choices" aria-busy=${this.busy}>
+            ${this.field ? search : nothing}
+            ${this.error
+                ? html`<p role="alert">${this.error}</p>
+                      ${this.refresh ? html`<button @click=${this.refresh}>${$l("Retry")}</button>` : nothing}`
+                : choices.length
+                ? choices.map(
+                      (choice) => html` <button
+                              class="row"
+                              ?disabled=${this.busy}
+                              @click=${(e: MouseEvent) => this.choose(e, choice)}
+                          >
+                              <span class="account"
+                                  ><bdi>${choice.name}</bdi><small><bdi>${choice.description}</bdi></small></span
+                              >
+                              <span class="action"
+                                  >${choice.action === "passkey"
+                                      ? $l("Use passkey")
+                                      : choice.action === "totp"
+                                      ? $l("Fill code")
+                                      : data.action === "email"
+                                      ? $l("Fill email")
+                                      : choice.action === "username"
+                                      ? $l("Fill username")
+                                      : choice.action === "password"
+                                      ? $l("Fill password")
+                                      : $l("Fill login")}</span
+                              >
+                          </button>
+                          ${choice.fields?.length
+                              ? html`<div class="fields">
+                                    ${choice.fields.map(
+                                        (field) => html`<button
+                                            class=${field.action === this.field?.focused ? "preferred" : ""}
+                                            ?disabled=${this.busy}
+                                            aria-label=${[
+                                                field.action === "password" ? $l("Fill password") : $l("Fill username"),
+                                                field.label,
+                                                choice.name,
+                                            ].join(" · ")}
+                                            @click=${(e: MouseEvent) => this.choose(e, field)}
+                                            title=${field.action === "password"
+                                                ? $l("Fill password")
+                                                : $l("Fill username")}
+                                        >
+                                            ${field.label}
+                                        </button>`
+                                    )}
+                                </div>`
+                              : nothing}`
+                  )
+                : html`<p role="status">${$l("No matching accounts")}</p>`}
+            ${!this.field && !this.error && data.action === "login" && choices.some((c) => c.action === "password")
+                ? html`<small class="hint"
+                      >${$l("To fill both fields, add a Username or Email Address field to the saved login.")}</small
+                  >`
+                : nothing}
+        </div>`;
+        if (this.field) {
+            const focused =
+                data.action === "email"
+                    ? $l("Email Address")
+                    : this.field.focused === "username"
+                    ? $l("Username")
+                    : this.field.focused === "password"
+                    ? $l("Password")
+                    : $l("One-Time Password");
+            return html`<button
+                    class="summary"
+                    aria-expanded=${!this.collapsed}
+                    @click=${() => (this.collapsed = !this.collapsed)}
+                >
+                    <bdi dir="ltr">${new URL(data.origin).host}</bdi><small>${focused}</small>
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                        <path
+                            d="M3 6l5 5 5-5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                </button>
+                ${this.collapsed
+                    ? nothing
+                    : html`<div style="display:contents" @keydown=${this.keydown}>${rows}</div>`}`;
+        }
         return html`<dialog aria-labelledby="destination" @close=${() => this.remove()} @keydown=${this.keydown}>
             <header>
                 <small>${$l("Sign in to")}</small>
                 <h2 tabindex="-1" autofocus id="destination">${new URL(data.origin).host}</h2>
-                ${data.choices.length > 5 && !this.error
-                    ? html`<input
-                          type="search"
-                          aria-label=${$l("Search accounts")}
-                          placeholder=${$l("Search accounts")}
-                          @input=${(e: Event) => (this.filter = (e.target as HTMLInputElement).value)}
-                      />`
-                    : nothing}
+                ${search}
             </header>
-            <div class="choices" aria-busy=${this.busy}>
-                ${this.error
-                    ? html`<p role="alert">${this.error}</p>`
-                    : choices.length
-                    ? choices.map(
-                          (choice) => html` <button
-                                  class="row"
-                                  ?disabled=${this.busy}
-                                  @click=${(e: MouseEvent) => this.choose(e, choice)}
-                              >
-                                  <span class="account"
-                                      ><bdi>${choice.name}</bdi><small><bdi>${choice.description}</bdi></small></span
-                                  >
-                                  <span class="action"
-                                      >${choice.action === "passkey"
-                                          ? $l("Use passkey")
-                                          : choice.action === "totp"
-                                          ? $l("Fill code")
-                                          : data.action === "email"
-                                          ? $l("Fill email")
-                                          : choice.action === "username"
-                                          ? $l("Fill username")
-                                          : choice.action === "password"
-                                          ? $l("Fill password")
-                                          : $l("Fill login")}</span
-                                  >
-                              </button>
-                              ${choice.fields?.length
-                                  ? html`<div class="fields">
-                                        ${choice.fields.map(
-                                            (field) => html`<button
-                                                ?disabled=${this.busy}
-                                                @click=${(e: MouseEvent) => this.choose(e, field)}
-                                                title=${field.action === "password"
-                                                    ? $l("Fill password")
-                                                    : $l("Fill username")}
-                                            >
-                                                ${field.label}
-                                            </button>`
-                                        )}
-                                    </div>`
-                                  : nothing}`
-                      )
-                    : html`<p role="status">${$l("No matching accounts")}</p>`}
-                ${!this.error && data.action === "login" && choices.some((c) => c.action === "password")
-                    ? html`<small class="hint"
-                          >${$l(
-                              "To fill both fields, add a Username or Email Address field to the saved login."
-                          )}</small
-                      >`
-                    : nothing}
-            </div>
+            ${rows}
             <footer>
+                ${sidebarButton()}
                 ${data.inline
                     ? html`<button @click=${this.toggleMute}>
                           <small

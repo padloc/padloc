@@ -30,6 +30,17 @@ an account to fill the displayed step. The arrow keys move between accounts,
 Enter chooses one and Escape returns to the vault. Padloc never submits the
 form. For split sign-ins, invoke Padloc again at each step.
 
+In Chrome, Edge and Firefox, **Open in sidebar** keeps the full Padloc app
+beside the page. The toolbar button still opens the popup. Focus a supported
+sign-in field to see suggestions above your vaults. The site header shows the
+active field and collapses the suggestions. Select **Fill login** or an
+individual field to fill. Website passkey approval stays in the popup.
+
+Changing tabs or navigating invalidates the previous field selection. The
+sidebar shares the extension's unlock session. Website focus changes and
+suggestion updates do not extend the auto-lock timer. Close the sidebar or lock
+Padloc before sharing your screen, since account names can stay visible.
+
 For a full login, store the identifier in a **Username** or **Email Address**
 field and the password in a **Password** field. Padloc uses the field type,
 regardless of its label. An item with one password and no such identifier offers

@@ -2968,10 +2968,6 @@
     "De pagina is gewijzigd of het verzoek is verlopen. Open Padloc opnieuw en probeer het nog eens."
   ],
   [
-    "Sign in to",
-    "Inloggen bij"
-  ],
-  [
     "Search accounts",
     "Accounts zoeken"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Voeg een veld voor de gebruikersnaam of het e-mailadres toe aan de opgeslagen inloggegevens om beide velden in te vullen."
+  ],
+  [
+    "One-Time Password",
+    "Eenmalig wachtwoord"
+  ],
+  [
+    "Sign in to",
+    "Inloggen bij"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Tekst met opmaak / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Eenmalig wachtwoord"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Gevonden items: {0} (ontgrendel om ze te bekijken)"
+  ],
+  [
+    "Open in sidebar",
+    "Openen in zijbalk"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

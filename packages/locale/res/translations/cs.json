@@ -2968,10 +2968,6 @@
     "Stránka se změnila nebo platnost požadavku vypršela. Otevřete Padloc znovu a opakujte akci."
   ],
   [
-    "Sign in to",
-    "Přihlásit se na"
-  ],
-  [
     "Search accounts",
     "Hledat účty"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Pro vyplnění obou polí přidejte k uloženým přihlašovacím údajům pole pro uživatelské jméno nebo e-mailovou adresu."
+  ],
+  [
+    "One-Time Password",
+    "Jednorázové heslo"
+  ],
+  [
+    "Sign in to",
+    "Přihlásit se na"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Formátovaný text / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Jednorázové heslo"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Odpovídající položky: {0} (pro zobrazení odemkněte aplikaci)"
+  ],
+  [
+    "Open in sidebar",
+    "Otevřít v postranním panelu"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

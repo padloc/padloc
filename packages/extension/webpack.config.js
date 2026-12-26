@@ -103,18 +103,21 @@ const ui = {
                   }),
               ]
             : []),
-        new HtmlWebpackPlugin({
-            title: name,
-            template: resolve(__dirname, "src/popup.html"),
-            chunks: ["popup"],
-            filename: "popup.html",
-            meta: {
-                "Content-Security-Policy": {
-                    "http-equiv": "Content-Security-Policy",
-                    content: extensionCsp,
-                },
-            },
-        }),
+        ...(browserTarget === "safari" ? ["popup"] : ["popup", "sidebar"]).map(
+            (view) =>
+                new HtmlWebpackPlugin({
+                    title: name,
+                    template: resolve(__dirname, "src/popup.html"),
+                    chunks: ["popup"],
+                    filename: view + ".html",
+                    meta: {
+                        "Content-Security-Policy": {
+                            "http-equiv": "Content-Security-Policy",
+                            content: extensionCsp,
+                        },
+                    },
+                })
+        ),
         {
             apply(compiler) {
                 compiler.hooks.emit.tapPromise("Web Extension Manifest", async (compilation) => {

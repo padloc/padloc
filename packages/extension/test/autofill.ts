@@ -4,6 +4,8 @@ import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
 import { placement, unchanged } from "../src/autofill/placement";
 import { loginOptions } from "../src/autofill/options";
+import type { Runtime } from "webextension-polyfill";
+import { SidebarTarget } from "../src/autofill/sidebar-target";
 import { prepare, detectLogin } from "../src/autofill/dom";
 
 describe("autofill destination", () => {
@@ -89,6 +91,8 @@ describe("autofill document", () => {
     beforeEach(() => {
         dom = new JSDOM('<form><input type="password"></form>', { url: "https://example.com/login" });
         for (const key of [
+            "window",
+            "AbortController",
             "Element",
             "document",
             "location",
@@ -118,6 +122,78 @@ describe("autofill document", () => {
         originals.forEach((value, key) =>
             value ? Object.defineProperty(globalThis, key, value) : Reflect.deleteProperty(globalThis, key)
         );
+    });
+    function observeSidebar() {
+        Object.defineProperty(document, "visibilityState", { value: "visible", configurable: true });
+        const target = new SidebarTarget();
+        const messages: any[] = [];
+        let disconnect!: () => void;
+        target.watch({
+            postMessage: (msg: unknown) => messages.push(msg),
+            onDisconnect: { addListener: (listener: () => void) => (disconnect = listener) },
+            disconnect: () => {},
+        } as unknown as Runtime.Port);
+        return { target, messages, disconnect };
+    }
+
+    it("observes only the focused field for sidebar suggestions and revokes existing references", async () => {
+        document.body.innerHTML =
+            '<form><input autocomplete="username"><input type="password"></form><input type="search">';
+        const [name, password, other] = Array.from(document.querySelectorAll("input"));
+        name.value = "private identifier";
+        name.focus();
+        const { target, messages, disconnect } = observeSidebar();
+        const [first] = messages;
+        assert.deepEqual(Object.keys(first).sort(), ["action", "focused", "token"]);
+        assert.equal(first.focused, "username");
+        assert.equal(first.action, "login");
+        assert.ok(!JSON.stringify(messages).includes(name.value));
+        password.focus();
+        assert.equal(target.claim(first.token), undefined);
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        const latest = messages[messages.length - 1];
+        assert.equal(latest.focused, "password");
+        assert.notEqual(latest.token, first.token);
+        const choice = target.claim(latest.token)!;
+        assert.equal(choice.valid(), true);
+        assert.equal(target.claim(latest.token), undefined, "a field reference is single use");
+        other.focus();
+        assert.equal(choice.valid(), false);
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        assert.equal(messages[messages.length - 1], null);
+        disconnect();
+    });
+
+    it("withdraws sidebar consent on disconnect or a focus change between the two writes", () => {
+        document.body.innerHTML =
+            '<form><input autocomplete="username"><input type="password"></form><input type="search">';
+        const [name, password, other] = Array.from(document.querySelectorAll("input"));
+        name.focus();
+        const first = observeSidebar();
+        const reference = first.target.claim(first.messages[0].token)!;
+        first.disconnect();
+        assert.equal(reference.valid(), false);
+        const { target, messages, disconnect } = observeSidebar();
+        const choice = target.claim(messages[0].token)!;
+        name.addEventListener("input", () => other.focus());
+        assert.equal(choice.write({ username: "demo", password: "secret" }), "partial");
+        assert.equal(password.value, "");
+        disconnect();
+    });
+
+    it("reports single-step email and one-time code actions without input values", () => {
+        document.body.innerHTML =
+            '<form><input type="email" name="user" autocomplete="username"></form><form><input autocomplete="one-time-code"></form>';
+        const [email, code] = Array.from(document.querySelectorAll("input"));
+        for (const [field, action] of [
+            [email, "email"],
+            [code, "totp"],
+        ] as const) {
+            field.focus();
+            const { messages, disconnect } = observeSidebar();
+            assert.equal(messages[0].action, action);
+            disconnect();
+        }
     });
     it("fills one pair, never submits and stops if the username event replaces the password", () => {
         document.body.innerHTML = '<form><input type="email"><input type="password"></form>';

@@ -1,5 +1,6 @@
 import { setPlatform } from "@padloc/core/src/platform";
 import { ExtensionPlatform } from "./platform";
+import { isSidebar } from "./sidebar";
 
 (async () => {
     setPlatform(new ExtensionPlatform());
@@ -13,6 +14,10 @@ import { ExtensionPlatform } from "./platform";
     }
 
     window.onload = () => {
+        if (isSidebar) {
+            document.body.style.width = "100%";
+            document.body.style.height = "100vh";
+        }
         const app = document.createElement("pl-extension-app");
         if (new URLSearchParams(window.location.search).has("handoff")) {
             // Keep the window unobtrusive while the OS owns authentication.
@@ -31,6 +36,7 @@ import { ExtensionPlatform } from "./platform";
         }
         document.body.appendChild(app);
 
+        if (isSidebar) return;
         setTimeout(focusWindow, 100);
         setTimeout(focusWindow, 250);
     };

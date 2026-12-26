@@ -21,6 +21,28 @@ export function isLoginEmail(value: string | undefined) {
 export const framePort = "padloc-inline-picker";
 export const framePath = "inline.html";
 export const pickerPort = "padloc-login-picker";
+export const sidebarPort = "padloc-sidebar-picker";
+export const fieldPort = "padloc-sidebar-field";
+export const sidebarPath = "sidebar.html";
+export interface FieldFocus {
+    token: string;
+    action: LoginStep;
+    focused: Role;
+}
+export function isFieldFocus(data: unknown): data is FieldFocus {
+    const field = data as Partial<FieldFocus> | null;
+    if (!field || typeof field.token !== "string" || !field.token || !field.action) return false;
+    switch (field.focused) {
+        case "username":
+            return ["username", "email", "login"].includes(field.action);
+        case "password":
+            return ["password", "login"].includes(field.action);
+        case "totp":
+            return field.action === "totp";
+        default:
+            return false;
+    }
+}
 export interface FocusCheck {
     focusToken: string;
 }

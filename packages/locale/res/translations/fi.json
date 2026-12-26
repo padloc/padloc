@@ -2968,10 +2968,6 @@
     "Sivu muuttui tai pyyntö vanheni. Avaa Padloc uudelleen ja yritä uudestaan."
   ],
   [
-    "Sign in to",
-    "Kirjaudu sivustolle"
-  ],
-  [
     "Search accounts",
     "Hae tilejä"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Jos haluat täyttää molemmat kentät, lisää tallennettuihin kirjautumistietoihin käyttäjätunnus- tai sähköpostiosoitekenttä."
+  ],
+  [
+    "One-Time Password",
+    "Kertakäyttösalasana"
+  ],
+  [
+    "Sign in to",
+    "Kirjaudu sivustolle"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Muotoiltu teksti / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Kertakäyttösalasana"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Vastaavia tietueita: {0} (näet ne avaamalla lukituksen)"
+  ],
+  [
+    "Open in sidebar",
+    "Avaa sivupalkissa"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

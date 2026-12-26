@@ -2968,10 +2968,6 @@
     "ページが変更されたか、リクエストが期限切れになりました。Padloc を開き直して再試行してください。"
   ],
   [
-    "Sign in to",
-    "ログイン先"
-  ],
-  [
     "Search accounts",
     "アカウントを検索"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "両方の欄に入力するには、保存済みのログイン情報にユーザー名またはメールアドレスのフィールドを追加してください。"
+  ],
+  [
+    "One-Time Password",
+    "ワンタイムパスワード"
+  ],
+  [
+    "Sign in to",
+    "ログイン先"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "リッチテキスト / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "ワンタイムパスワード"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "一致するアイテム：{0} 件（表示するにはロックを解除）"
+  ],
+  [
+    "Open in sidebar",
+    "サイドバーで開く"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

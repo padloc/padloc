@@ -2968,10 +2968,6 @@
     "Η σελίδα άλλαξε ή το αίτημα έληξε. Ανοίξτε ξανά το Padloc για νέα προσπάθεια."
   ],
   [
-    "Sign in to",
-    "Σύνδεση στο"
-  ],
-  [
     "Search accounts",
     "Αναζήτηση λογαριασμών"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "Για να συμπληρώνονται και τα δύο πεδία, προσθέστε ένα πεδίο ονόματος χρήστη ή διεύθυνσης email στα αποθηκευμένα στοιχεία σύνδεσης."
+  ],
+  [
+    "One-Time Password",
+    "Κωδικός μίας χρήσης"
+  ],
+  [
+    "Sign in to",
+    "Σύνδεση στο"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "Μορφοποιημένο κείμενο / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "Κωδικός μίας χρήσης"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Στοιχεία που ταιριάζουν: {0} (ξεκλειδώστε την εφαρμογή για προβολή)"
+  ],
+  [
+    "Open in sidebar",
+    "Άνοιγμα στην πλαϊνή γραμμή"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

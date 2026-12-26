@@ -2968,10 +2968,6 @@
     "페이지가 변경되었거나 요청이 만료되었습니다. Padloc을 다시 열고 시도하세요."
   ],
   [
-    "Sign in to",
-    "로그인할 사이트"
-  ],
-  [
     "Search accounts",
     "계정 검색"
   ],
@@ -3006,6 +3002,14 @@
   [
     "To fill both fields, add a Username or Email Address field to the saved login.",
     "두 필드를 모두 채우려면 저장된 로그인 정보에 사용자 이름 또는 이메일 주소 필드를 추가하세요."
+  ],
+  [
+    "One-Time Password",
+    "일회용 비밀번호"
+  ],
+  [
+    "Sign in to",
+    "로그인할 사이트"
   ],
   [
     "Show the icon on this site",
@@ -3326,10 +3330,6 @@
   [
     "Richtext / Markdown",
     "서식 있는 텍스트 / Markdown"
-  ],
-  [
-    "One-Time Password",
-    "일회용 비밀번호"
   ],
   [
     "Website / App",
@@ -3794,6 +3794,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "일치하는 항목: {0}개(보려면 잠금 해제)"
+  ],
+  [
+    "Open in sidebar",
+    "사이드바에서 열기"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

@@ -1,11 +1,28 @@
 import { observeConditional } from "./passkeys/conditional";
 import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
-import { prepare, detectLogin, isImplicitEmailStep } from "./autofill/dom";
-import { fillPort, lifetime, LoginStep, Role } from "./autofill/protocol";
+import { SidebarTarget, loginStep } from "./autofill/sidebar-target";
+import { prepare, detectLogin } from "./autofill/dom";
+import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 
 function install() {
     const launcher = installInlineLauncher();
+    const sidebar = new SidebarTarget();
+    if (process.env.PL_EXTENSION_BROWSER !== "safari") {
+        browser.runtime.onConnect.addListener((port) => {
+            if (port.name !== fieldPort) return;
+            const sender = port.sender;
+            if (
+                sender?.id !== browser.runtime.id ||
+                sender.tab ||
+                sender.url?.split("#")[0] !== browser.runtime.getURL(sidebarPath)
+            ) {
+                port.disconnect();
+                return;
+            }
+            sidebar.watch(port);
+        });
+    }
     let context: { input: HTMLInputElement; until: number; url: string } | undefined;
     window.addEventListener(
         "contextmenu",
@@ -37,6 +54,8 @@ function install() {
             typeof data.token !== "string"
         )
             return;
+        const panel = data.sidebarToken ? sidebar.claim(data.sidebarToken) : undefined;
+        if (data.sidebarToken && (!panel || data.role || data.inlineToken)) return Promise.resolve(false);
         const inline = data.inlineToken ? launcher.claim(data.inlineToken) : undefined;
         if (data.inlineToken && (!inline || data.role)) return Promise.resolve(false);
         if (!inline) launcher.dismiss();
@@ -47,27 +66,18 @@ function install() {
         if (!current()) return Promise.resolve(false);
         const role: Role | undefined = data.role;
         if (role && (!context || context.url !== url || Date.now() >= context.until)) return Promise.resolve(false);
-        const targets = role ? { [role]: context!.input } : inline?.targets || detectLogin();
-        const write = targets && prepare(targets, !role, inline?.field, inline?.approved);
+        const targets = role ? { [role]: context!.input } : panel?.targets || inline?.targets || detectLogin();
+        const write = panel?.write || (targets && prepare(targets, !role, inline?.field, inline?.approved));
         context = undefined;
-        if (!write) return Promise.resolve(false);
+        if (!targets || !write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
-        const action: LoginStep =
-            targets?.username && targets?.password
-                ? "login"
-                : targets?.username && isImplicitEmailStep(targets.username)
-                ? "email"
-                : targets?.username
-                ? "username"
-                : targets?.password
-                ? "password"
-                : "totp";
+        const action = loginStep(targets);
         const user = targets?.username;
         const eligible = () =>
             user &&
             /(?:^|\s)webauthn\s*$/i.test(user.getAttribute("autocomplete") || "") &&
             detectLogin()?.username === user;
-        const pending = !role && eligible() ? conditional.pending : undefined;
+        const pending = !role && !panel && eligible() ? conditional.pending : undefined;
         port.postMessage({ action, request: pending?.request });
         const until = Date.now() + lifetime;
         const close = () => {
@@ -87,6 +97,7 @@ function install() {
             const valid =
                 current() &&
                 (!inline || (!msg.assertion && inline.approved())) &&
+                (!panel || (!msg.assertion && panel.valid())) &&
                 Date.now() < Math.min(until, msg.expires);
             const result = !valid
                 ? "changed"
