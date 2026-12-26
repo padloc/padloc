@@ -1,6 +1,7 @@
 import { translate as $l } from "@padloc/locale/src/translate";
 import { authenticate, getPlatformAuthType } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
+import { fieldHover } from "@padloc/app/src/lib/hover-reveal";
 import { alert } from "@padloc/app/src/lib/dialog";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { isMessage, UnlockResponse } from "./message";
@@ -271,13 +272,14 @@ export class ExtensionApp extends App {
         }
     };
 
-    private _checkSidebar = async () => {
+    private _checkSidebar = async (): Promise<boolean> => {
         const id = this._unlockId;
-        if (!isSidebar || !id || document.visibilityState !== "visible") return;
+        if (!isSidebar || !id || document.visibilityState !== "visible" || this.app.state.locked) return false;
         const valid = await browser.runtime.sendMessage({ type: "validateUnlock", unlockId: id }).catch(() => false);
         if (!valid && this._unlockId === id) await this._lockPopup();
-        if (valid && document.hasFocus() && this._unlockId === id)
-            this.style.removeProperty("--sensitive-field-visibility");
+        if (!valid || this._unlockId !== id || this.app.state.locked || document.hidden) return false;
+        if (document.hasFocus()) this.style.removeProperty("--sensitive-field-visibility");
+        return true;
     };
 
     private _conceal = () => {
@@ -287,6 +289,7 @@ export class ExtensionApp extends App {
     private _visibilityChanged = () => {
         if (isSidebar) {
             if (document.visibilityState === "hidden") {
+                fieldHover.end();
                 this._conceal();
                 this._stopSidebar();
             } else
@@ -308,6 +311,7 @@ export class ExtensionApp extends App {
         document.addEventListener("keydown", this._activity);
         document.addEventListener("visibilitychange", this._visibilityChanged);
         if (isSidebar) {
+            fieldHover.validate = this._checkSidebar;
             this._conceal();
             window.addEventListener("blur", this._conceal);
             window.addEventListener("focus", this._checkSidebar);
@@ -321,6 +325,10 @@ export class ExtensionApp extends App {
         document.removeEventListener("click", this._activity);
         document.removeEventListener("keydown", this._activity);
         document.removeEventListener("visibilitychange", this._visibilityChanged);
+        if (isSidebar) {
+            fieldHover.end();
+            fieldHover.validate = undefined;
+        }
         window.removeEventListener("focus", this._checkSidebar);
         window.removeEventListener("blur", this._conceal);
         this._stopSidebar();
@@ -328,6 +336,7 @@ export class ExtensionApp extends App {
     }
 
     private async _lockPopup() {
+        fieldHover.end();
         this._stopSidebar();
         this._unlockEpoch++;
         this._unlockId = undefined;
@@ -524,6 +533,7 @@ export class ExtensionApp extends App {
     }
 
     _locked() {
+        fieldHover.end();
         this._stopSidebar();
         this._unlockEpoch++;
         this._unlockId = undefined;

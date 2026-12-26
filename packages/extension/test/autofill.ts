@@ -5,6 +5,7 @@ import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
 import { placement, unchanged } from "../src/autofill/placement";
 import { loginOptions } from "../src/autofill/options";
 import type { Runtime } from "webextension-polyfill";
+import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
 import { Vault } from "@padloc/core/src/vault";
 import { listActions } from "../src/autofill/list";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
@@ -47,6 +48,46 @@ describe("autofill destination", () => {
         item.fields.splice(3);
         item.fields.push(new Field({ type: FieldType.Password, value: "another" }));
         assert.equal(loginFields(item, origin, "login"), undefined);
+    });
+});
+
+describe("sidebar hover reveal", () => {
+    it("reveals just the hovered field while the page owns focus and masks it on leave", async () => {
+        const { window } = new JSDOM("<div></div><div></div>", { pretendToBeVisual: true });
+        const [first, second] = Array.from(window.document.querySelectorAll("div"));
+        const hover = new HoverReveal();
+        hover.validate = async () => true;
+        assert.equal(window.document.hasFocus(), false);
+        const shown = new Set<string>();
+        const track = (name: string) => (visible: boolean) => visible ? shown.add(name) : shown.delete(name);
+        await hover.start(first, track("first"));
+        assert.deepEqual([...shown], ["first"]);
+        await hover.start(second, track("second"));
+        hover.end(first);
+        assert.deepEqual([...shown], ["second"]);
+        hover.end(second);
+        assert.equal(shown.size, 0);
+        window.close();
+    });
+
+    it("ignores expired sessions and delayed approvals after leaving, locking or recycling a row", async () => {
+        const { window } = new JSDOM("<div></div>", { pretendToBeVisual: true });
+        const field = window.document.querySelector("div")!;
+        const hover = new HoverReveal();
+        const neverReveal = (visible: boolean) => assert.equal(visible, false);
+        hover.validate = async () => false;
+        await hover.start(field, neverReveal);
+        hover.validate = async () => {
+            throw new Error("worker unavailable");
+        };
+        await hover.start(field, neverReveal);
+        hover.validate = async () => true;
+        for (const cancel of [() => hover.end(field), () => hover.end(), () => field.remove()]) {
+            const pending = hover.start(field, neverReveal);
+            cancel();
+            await pending;
+        }
+        window.close();
     });
 });
 

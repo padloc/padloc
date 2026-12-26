@@ -15,6 +15,7 @@ import { css, html, LitElement } from "lit";
 import { generatePassphrase } from "@padloc/core/src/diceware";
 import { randomString, charSets, wait } from "@padloc/core/src/util";
 import { app } from "../globals";
+import { fieldHover } from "../lib/hover-reveal";
 import { descriptionForAudit, iconForAudit, titleTextForAudit } from "../lib/audit";
 import "./popover";
 import "./rich-input";
@@ -53,6 +54,9 @@ export class FieldElement extends LitElement {
 
     @state()
     private _masked: boolean = false;
+
+    @state()
+    private _hoverRevealed = false;
 
     @state()
     private _suggestions: string[] | null = null;
@@ -134,12 +138,25 @@ export class FieldElement extends LitElement {
 
     connectedCallback() {
         super.connectedCallback();
-        this.addEventListener("mouseenter", () => this._mouseenter());
-        this.addEventListener("mouseleave", () => this._mouseleave());
+        this.addEventListener("mouseenter", this._mouseenter);
+        this.addEventListener("mouseleave", this._mouseleave);
+    }
+
+    disconnectedCallback() {
+        fieldHover.end(this);
+        this.removeEventListener("mouseenter", this._mouseenter);
+        this.removeEventListener("mouseleave", this._mouseleave);
+        super.disconnectedCallback();
+    }
+
+    willUpdate(changes: Map<string, unknown>) {
+        if (changes.has("field") || changes.has("editing")) {
+            fieldHover.end(this);
+            this._masked = this._fieldDef.mask;
+        }
     }
 
     private _fieldChanged() {
-        this._masked = this._fieldDef.mask;
         const usernames = new Map<string, number>();
         usernames.set(app.account!.email, 1);
         for (const vault of app.vaults) {
@@ -162,19 +179,17 @@ export class FieldElement extends LitElement {
         }
     }
 
-    protected _mouseenter() {
-        if (app.settings.unmaskFieldsOnHover) {
-            this._masked = false;
+    private _mouseenter = (event: MouseEvent) => {
+        if (event.isTrusted && !this.editing && this._fieldDef.mask && app.settings.unmaskFieldsOnHover) {
+            void fieldHover.start(this, (visible) => (this._hoverRevealed = visible));
         }
         this._drawer.collapsed = this.editing;
-    }
+    };
 
-    protected _mouseleave() {
-        if (app.settings.unmaskFieldsOnHover) {
-            this._masked = true;
-        }
+    private _mouseleave = () => {
+        fieldHover.end(this);
         this._drawer.collapsed = true;
-    }
+    };
 
     private async _updateSuggestions() {
         switch (this.field.type) {
@@ -284,6 +299,7 @@ export class FieldElement extends LitElement {
     ];
 
     private _renderDisplayValue() {
+        const masked = this._masked && !this._hoverRevealed;
         const format = this._fieldDef.format || ((value: string, _masked: boolean) => value);
         if (!this.field.value) {
             return html`<pre class="subtle value-display mono">[${$l("empty")}]</pre>`;
@@ -291,7 +307,7 @@ export class FieldElement extends LitElement {
         switch (this.field.type) {
             case "password":
             case "pin":
-                return html` <pre class="value-display mono">${format(this.field.value, this._masked)}</pre> `;
+                return html` <pre class="value-display mono">${format(this.field.value, masked)}</pre> `;
             case "totp":
                 return html` <pl-totp class="mono value-display" .secret=${this.field.value}></pl-totp> `;
             case "note":
@@ -301,7 +317,7 @@ export class FieldElement extends LitElement {
                     .content=${this.field.value}
                 ></pl-rich-content>`;
             default:
-                return html` <pre class="value-display">${format(this.field.value, this._masked)}</pre> `;
+                return html` <pre class="value-display">${format(this.field.value, masked)}</pre> `;
         }
     }
 

@@ -7,6 +7,7 @@ import { translate as $l } from "@padloc/locale/src/translate";
 import { debounce, wait } from "@padloc/core/src/util";
 import { AttachmentInfo } from "@padloc/core/src/attachment";
 import { StateMixin } from "../mixins/state";
+import { fieldHover } from "../lib/hover-reveal";
 import { setClipboard } from "../lib/clipboard";
 import { app, router } from "../globals";
 import { dialog, confirm } from "../lib/dialog";
@@ -124,7 +125,7 @@ export class VaultItemListItem extends LitElement {
     private _revealedField?: Field;
 
     private _maskField() {
-        this._revealedField = undefined;
+        fieldHover.end(this);
     }
 
     willUpdate(changes: Map<string, unknown>) {
@@ -633,8 +634,11 @@ export class VaultItemListItem extends LitElement {
                                 )}
                                 @pointerenter=${(e: PointerEvent) => {
                                     if (action) this.preview?.(f);
-                                    if (this.revealOnHover && f.def.mask && e.pointerType === "mouse")
-                                        this._revealedField = f;
+                                    if (this.revealOnHover && f.def.mask && e.pointerType === "mouse" && e.isTrusted)
+                                        void fieldHover.start(
+                                            this,
+                                            (visible) => (this._revealedField = visible ? f : undefined)
+                                        );
                                 }}
                                 @pointerleave=${() => {
                                     this._maskField();
@@ -676,10 +680,7 @@ export class VaultItemListItem extends LitElement {
                                               .secret=${f.value}
                                           ></pl-totp>`
                                         : f.value
-                                        ? html` <div
-                                              class="item-field-value"
-                                              ?data-sensitive=${this._revealedField === f}
-                                          >
+                                        ? html` <div class="item-field-value">
                                               ${f.format(this._revealedField !== f)}
                                           </div>`
                                         : html`<div class="item-field-value faded">[${$l("empty")}]</div>`}
