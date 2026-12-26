@@ -30,6 +30,11 @@ an account to fill the displayed step. The arrow keys move between accounts,
 Enter chooses one and Escape returns to the vault. Padloc never submits the
 form. For split sign-ins, invoke Padloc again at each step.
 
+For a full login, store the identifier in a **Username** or **Email Address**
+field and the password in a **Password** field. Padloc uses the field type,
+regardless of its label. An item with one password and no such identifier offers
+**Fill password** on a two-field form and leaves the username untouched.
+
 Enable **Settings → Extension → Show Padloc on sign-in fields** for a shortcut
 beside focused fields on browsers that can open the popup. Hide it on an
 individual site from the picker until the next browser restart. The icon cannot

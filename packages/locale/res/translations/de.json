@@ -2992,6 +2992,10 @@
     "Keine passenden Konten"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "Füge dem gespeicherten Login ein Feld vom Typ Benutzername oder E-Mail-Adresse hinzu, um beide Felder auszufüllen."
+  ],
+  [
     "Show the icon on this site",
     "Symbol auf dieser Website anzeigen"
   ],

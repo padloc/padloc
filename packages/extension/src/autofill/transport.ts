@@ -137,7 +137,7 @@ export class FillSession {
     }
 
     async deliver(
-        payload: { values: Values } | { assertion: AssertionResponse },
+        payload: { values: Values; passwordOnly?: boolean } | { assertion: AssertionResponse },
         unlockExpires: number | null,
         authorized: () => boolean
     ): Promise<Outcome> {

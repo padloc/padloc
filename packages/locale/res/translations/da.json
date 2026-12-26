@@ -2992,6 +2992,10 @@
     "Ingen matchende konti"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "Tilføj et felt til brugernavn eller e-mailadresse i det gemte login for at udfylde begge felter."
+  ],
+  [
     "Show the icon on this site",
     "Vis ikonet på dette websted"
   ],

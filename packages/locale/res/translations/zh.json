@@ -2992,6 +2992,10 @@
     "没有匹配的账户"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "要填写这两个字段，请在已保存的登录信息中添加用户名或电子邮件地址字段。"
+  ],
+  [
     "Show the icon on this site",
     "在此网站显示图标"
   ],

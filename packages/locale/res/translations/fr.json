@@ -2992,6 +2992,10 @@
     "Aucun compte correspondant"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "Pour remplir les deux champs, ajoutez un champ de type Nom d’utilisateur ou Adresse e-mail à l’identifiant enregistré."
+  ],
+  [
     "Show the icon on this site",
     "Afficher l’icône sur ce site"
   ],

@@ -2992,6 +2992,10 @@
     "일치하는 계정 없음"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "두 필드를 모두 채우려면 저장된 로그인 정보에 사용자 이름 또는 이메일 주소 필드를 추가하세요."
+  ],
+  [
     "Show the icon on this site",
     "이 사이트에서 아이콘 표시"
   ],

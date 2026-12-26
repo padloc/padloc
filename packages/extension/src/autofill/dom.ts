@@ -116,7 +116,13 @@ export function prepare(targets: Targets, automatic = false) {
         input.getAttribute("autocomplete") === hint &&
         accepts(input, role);
     if (!fields.length || !fields.every(valid)) return;
-    return (values: Values): Outcome => {
+    const originalUsername = targets.username?.value;
+    return (values: Values, passwordOnly = false): Outcome => {
+        // A password-only choice for a pair still binds both original controls.
+        // Leave the identifier alone and reject a switch while the popup is open.
+        if (passwordOnly && (!automatic || !targets.username || !targets.password || values.username !== undefined))
+            return "changed";
+        const selected = passwordOnly ? fields.filter(({ role }) => role === "password") : fields;
         const ready = (field: (typeof fields)[number]) => {
             const { role, input } = field;
             const value = values[role];
@@ -130,11 +136,15 @@ export function prepare(targets: Targets, automatic = false) {
         const sameGroup = () => {
             if (!automatic) return true;
             const current = detectLogin();
-            return current && fields.every(({ input, role }) => current[role] === input);
+            return (
+                current &&
+                (!passwordOnly || targets.username!.value === originalUsername) &&
+                fields.every((field) => current[field.role] === field.input && valid(field))
+            );
         };
-        if (!sameGroup() || !fields.every(ready)) return "changed";
+        if (!sameGroup() || !selected.every(ready)) return "changed";
         let written = false;
-        for (const field of fields) {
+        for (const field of selected) {
             if (!sameGroup() || !ready(field)) return written ? "partial" : "changed";
             const { input, role } = field;
             if (input.value) continue;

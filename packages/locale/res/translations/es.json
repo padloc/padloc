@@ -2992,6 +2992,10 @@
     "No hay cuentas coincidentes"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "Para rellenar ambos campos, añade un campo de nombre de usuario o dirección de correo electrónico a los datos de acceso guardados."
+  ],
+  [
     "Show the icon on this site",
     "Mostrar el icono en este sitio"
   ],

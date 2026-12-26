@@ -2992,6 +2992,10 @@
     "Ei vastaavia tilejä"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "Jos haluat täyttää molemmat kentät, lisää tallennettuihin kirjautumistietoihin käyttäjätunnus- tai sähköpostiosoitekenttä."
+  ],
+  [
     "Show the icon on this site",
     "Näytä kuvake tällä sivustolla"
   ],

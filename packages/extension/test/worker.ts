@@ -234,6 +234,16 @@ describe("built MV3 worker lifecycle", function () {
             ],
         });
         vault.items.update(item);
+        const passwordOnly = new VaultItem({
+            id: "password-only",
+            name: "Legacy login",
+            fields: [
+                new Field({ type: FieldType.Text, name: "Username", value: "private text" }),
+                new Field({ type: FieldType.Password, name: "Password", value: "legacy-secret" }),
+                new Field({ type: FieldType.Url, name: "URL", value: "https://example.org" }),
+            ],
+        });
+        vault.items.update(passwordOnly);
         await vault.commit();
         account.mainVault = { id: vault.id };
         const state = new AppState();
@@ -245,7 +255,7 @@ describe("built MV3 worker lifecycle", function () {
             key: new Uint8Array(32),
         });
         state.settings.extensionBadge = true;
-        await state.index.fromItems([item]);
+        await state.index.fromItems([item, passwordOnly]);
         stateKey = `${state.kind}_${state.id}`;
         local = { [stateKey]: state.toRaw() };
         session = {};
@@ -387,6 +397,39 @@ describe("built MV3 worker lifecycle", function () {
         });
     });
 
+    it("offers a password-only choice for a pair without exposing the plain-text identifier", async () => {
+        const tab = await worker.browser.tabs.get();
+        const previous = tab.url;
+        tab.url = "https://example.org/login";
+        try {
+            const onMessage = event(),
+                messages: any[] = [];
+            worker.browser.runtime.onConnect.emit({
+                name: "padloc-login-picker",
+                sender: { id: "padloc-test", url: worker.browser.runtime.getURL("popup.html") },
+                onMessage,
+                onDisconnect: event(),
+                postMessage: (msg: unknown) => messages.push(msg),
+                disconnect: () => {},
+            });
+            onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
+            await flush();
+            assert.equal(messages[0].action, "login");
+            assert.equal(messages[0].choices.length, 1);
+            assert.equal(messages[0].choices[0].action, "password");
+            assert.equal(messages[0].choices[0].name, "Legacy login");
+            assert.doesNotMatch(JSON.stringify(messages), /private text|legacy-secret/);
+            const before = worker.fills.length;
+            onMessage.emit(messages[0].choices[0].id);
+            await flush();
+            assert.equal(messages[1].result, "filled");
+            assert.equal(worker.fills.length, before + 1);
+            assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { password: "legacy-secret" });
+        } finally {
+            tab.url = previous;
+        }
+    });
+
     it("releases only the requested step and never the TOTP seed", async () => {
         for (const role of ["username", "password", "totp"]) {
             worker.setAction(role);
@@ -436,6 +479,31 @@ describe("built MV3 worker lifecycle", function () {
         assert.equal(await label(), false);
         assert.equal(session[unlockStateKey].lastActivity, previous);
         delete session["mute:" + sender.origin];
+    });
+
+    it("shows an empty picker without accepting a selection when no origin matches", async () => {
+        const tab = await worker.browser.tabs.get();
+        const previous = tab.url;
+        tab.url = "https://www.example.com/login";
+        try {
+            const onMessage = event(),
+                messages: any[] = [];
+            worker.browser.runtime.onConnect.emit({
+                name: "padloc-login-picker",
+                sender: { id: "padloc-test", url: worker.browser.runtime.getURL("popup.html") },
+                onMessage,
+                onDisconnect: event(),
+                postMessage: (msg: unknown) => messages.push(msg),
+                disconnect: () => {},
+            });
+            onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
+            await flush();
+            assert.equal(messages[0].origin, "https://www.example.com");
+            assert.equal(messages[0].choices.length, 0);
+            assert.equal(onMessage.listeners.length, 0);
+        } finally {
+            tab.url = previous;
+        }
     });
 
     it("offers a passkey only for a matching conditional request and never fills a password on abort", async () => {

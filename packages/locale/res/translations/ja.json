@@ -2992,6 +2992,10 @@
     "一致するアカウントがありません"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "両方の欄に入力するには、保存済みのログイン情報にユーザー名またはメールアドレスのフィールドを追加してください。"
+  ],
+  [
     "Show the icon on this site",
     "このサイトでアイコンを表示"
   ],

@@ -113,6 +113,10 @@ export class LoginDialog extends LitElement {
             padding: 7px 9px;
             max-width: 40%;
         }
+        .hint {
+            margin: 4px 12px 12px;
+            line-height: 1.4;
+        }
         footer {
             padding: 0 10px 8px;
         }
@@ -148,7 +152,7 @@ export class LoginDialog extends LitElement {
             await this.updateComplete;
             if (!this.isConnected) return;
             this.dialog.showModal();
-            this.timer = window.setTimeout(() => this.expire(), lifetime);
+            if (data.choices.length) this.timer = window.setTimeout(() => this.expire(), lifetime);
         });
         port.postMessage({ unlockId, tabId: tab.id, url: tab.url });
     }
@@ -238,6 +242,13 @@ export class LoginDialog extends LitElement {
                           </button>`
                       )
                     : html`<p role="status">${$l("No matching accounts")}</p>`}
+                ${!this.error && data.action === "login" && choices.some((c) => c.action === "password")
+                    ? html`<small class="hint"
+                          >${$l(
+                              "To fill both fields, add a Username or Email Address field to the saved login."
+                          )}</small
+                      >`
+                    : nothing}
             </div>
             <footer>
                 ${data.inline

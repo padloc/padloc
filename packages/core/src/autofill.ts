@@ -32,7 +32,10 @@ export function loginFields(item: VaultItem, origin: string, action: LoginAction
     const codes = fields(FieldType.Totp);
     const username = identifiers.length === 1 ? identifiers[0] : undefined;
     const password = passwords.length === 1 ? passwords[0] : undefined;
-    if (action === "totp") return codes.length === 1 ? { username, totp: codes[0] } : undefined;
-    if (!password || identifiers.length > 1 || (!username && action !== "password")) return;
-    return { username, password };
+    if (action === "totp") return codes.length === 1 ? { action, username, totp: codes[0] } : undefined;
+    if (!password || identifiers.length > 1 || (!username && action === "username")) return;
+    // A login without a typed identifier can only offer an explicit password fill.
+    // Never infer an identifier from a label or an unrelated text field.
+    const offered: LoginAction = action === "login" && !username ? "password" : action;
+    return { action: offered, username, password };
 }

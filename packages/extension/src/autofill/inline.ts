@@ -1,4 +1,5 @@
 import browser from "webextension-polyfill";
+import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { detectLogin } from "./dom";
 
 // A page may move, cover or imitate this button. It can only request that
@@ -63,19 +64,12 @@ function show(field: HTMLInputElement, label: string, hide: () => void) {
     // Keep normal tab order. The extension's browser shortcut opens the same picker.
     button.tabIndex = -1;
     button.style.cssText =
-        "display:grid;place-items:center;cursor:pointer;background:#1262bd;color:white;width:26px;height:26px;border-radius:8px;border:1px solid #fff9;padding:0;box-shadow:0 1px 5px #0003";
-    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    icon.setAttribute("viewBox", "0 0 24 24");
-    icon.setAttribute("width", "18");
-    icon.setAttribute("height", "18");
-    const path = document.createElementNS(icon.namespaceURI, "path");
-    path.setAttribute("fill", "currentColor");
-    path.setAttribute("fill-rule", "evenodd");
-    path.setAttribute(
-        "d",
-        "M5 10H6V7A6 6 0 0 1 18 7V10H19Q21 10 21 12V20Q21 22 19 22H5Q3 22 3 20V12Q3 10 5 10M9 10H15V7A3 3 0 0 0 9 7ZM11 16V19H13V16A2 2 0 1 0 11 16"
-    );
-    icon.append(path);
+        "display:grid;place-items:center;cursor:pointer;background:white;width:26px;height:26px;border-radius:8px;border:1px solid #292d3429;padding:0;box-shadow:0 1px 5px #0002";
+    // Bundle the same mark as the app without a web-accessible extension URL.
+    const icon = new DOMParser().parseFromString(appIcon, "image/svg+xml").documentElement;
+    icon.setAttribute("width", "20");
+    icon.setAttribute("height", "20");
+    icon.setAttribute("aria-hidden", "true");
     button.append(icon);
     root.append(button);
     button.addEventListener("mousedown", (e) => e.preventDefault());

@@ -70,7 +70,14 @@ export class LoginPicker {
                 const target = session;
                 const unlockId = unlock.unlockId;
                 const candidates = this.candidates(target);
-                if (!candidates.length) return;
+                if (!candidates.length) {
+                    // The launcher is independent of vault matches. Give it an empty
+                    // state without leaving a live document session behind.
+                    target.close();
+                    if (!this.app.settings.extensionInline) return;
+                    port.postMessage({ origin: target.origin, action: target.action, inline: true, choices: [] });
+                    return true;
+                }
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
                     const selected = candidates.find((c) => c.id === id);
@@ -85,6 +92,7 @@ export class LoginPicker {
                 port.postMessage({
                     origin: target.origin,
                     inline: this.app.settings.extensionInline,
+                    action: target.action,
                     choices: candidates.map(({ id, name, description, action }) => ({ id, name, description, action })),
                 });
                 return true;
@@ -113,8 +121,8 @@ export class LoginPicker {
                     updated: item.updated.getTime(),
                     revision: vault.revision,
                     name: fields.username?.value || item.name,
-                    description: [item.name, vault.label].join(" · "),
-                    action: target.action,
+                    description: fields.username ? [item.name, vault.label].join(" · ") : vault.label,
+                    action: fields.action,
                     used: this.app.account?.itemLastUsed.get(item.id)?.getTime() || 0,
                 });
             }
@@ -164,8 +172,9 @@ export class LoginPicker {
                 ?.items.get(ref.itemId);
         const item = lookup();
         if (!item || item.updated.getTime() !== ref.updated) return "changed";
-        const fields = loginFields(item, target.origin, ref.action);
-        if (!fields || (fields.username?.value || item.name) !== ref.name) return "changed";
+        const fields = loginFields(item, target.origin, target.action);
+        if (!fields || fields.action !== ref.action || (fields.username?.value || item.name) !== ref.name)
+            return "changed";
         const values: Values = {};
         if (ref.action === "totp" && fields.totp) values.totp = await fields.totp.transform();
         if ((ref.action === "login" || ref.action === "username") && fields.username)
@@ -173,7 +182,7 @@ export class LoginPicker {
         if ((ref.action === "login" || ref.action === "password") && fields.password)
             values.password = fields.password.value;
         const outcome = await target.deliver(
-            { values },
+            { values, passwordOnly: target.action === "login" && ref.action === "password" },
             unlock.expiresAt,
             () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id)
         );

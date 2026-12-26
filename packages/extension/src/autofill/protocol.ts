@@ -1,3 +1,5 @@
+import type { LoginAction } from "@padloc/core/src/autofill";
+
 export const fillPort = "padloc-fill:";
 export const lifetime = 30000;
 export type Role = "password" | "username" | "totp";
@@ -9,10 +11,11 @@ export interface Choice {
     id: string;
     name: string;
     description: string;
-    action: import("@padloc/core/src/autofill").LoginAction | "passkey";
+    action: LoginAction | "passkey";
 }
 export interface Suggestions {
     origin: string;
+    action: LoginAction;
     choices: Choice[];
     inline?: boolean;
 }

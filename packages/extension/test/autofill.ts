@@ -1,6 +1,7 @@
 import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
-import { loginOrigin } from "@padloc/core/src/autofill";
+import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
+import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
 import { prepare, detectLogin } from "../src/autofill/dom";
 
 describe("autofill destination", () => {
@@ -19,6 +20,27 @@ describe("autofill destination", () => {
             "//example.com",
         ])
             assert.equal(loginOrigin(value), undefined, value);
+    });
+    it("never treats a plain label as an identifier or guesses between credentials", () => {
+        const origin = "https://example.com";
+        const item = new VaultItem({
+            fields: [
+                new Field({ type: FieldType.Url, value: origin }),
+                new Field({ type: FieldType.Text, name: "Username", value: "private text" }),
+                new Field({ type: FieldType.Password, value: "secret" }),
+            ],
+        });
+        assert.equal(loginFields(item, origin, "login")?.action, "password");
+        assert.equal(loginFields(item, origin, "login")?.username, undefined);
+        assert.equal(loginFields(item, origin, "username"), undefined);
+        assert.equal(loginFields(item, "https://www.example.com", "login"), undefined);
+        item.fields.push(new Field({ type: FieldType.Email, value: "test@example.com" }));
+        assert.equal(loginFields(item, origin, "login")?.action, "login");
+        item.fields.push(new Field({ type: FieldType.Email, value: "other@example.com" }));
+        assert.equal(loginFields(item, origin, "login"), undefined);
+        item.fields.splice(3);
+        item.fields.push(new Field({ type: FieldType.Password, value: "another" }));
+        assert.equal(loginFields(item, origin, "login"), undefined);
     });
 });
 
@@ -75,6 +97,26 @@ describe("autofill document", () => {
         targets.username!.addEventListener("input", () => targets.password!.replaceWith(targets.password!.cloneNode()));
         assert.equal(prepare(targets)!(values), "partial");
         assert.equal(targets.password!.value, "");
+    });
+    it("requires explicit password-only approval and preserves the same username control and value", () => {
+        document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
+        const pair = detectLogin()!;
+        const values = { password: "secret" };
+        const before = prepare(pair, true)!;
+        assert.equal(before(values), "changed");
+        pair.username!.value = "typed";
+        assert.equal(before(values, true), "changed");
+        assert.equal(pair.password!.value, "");
+        const write = prepare(pair, true)!;
+        assert.equal(write({ ...values, username: "typed" }, true), "changed");
+        assert.equal(write(values, true), "filled");
+        assert.equal(pair.username!.value, "typed");
+        assert.equal(pair.password!.value, "secret");
+        pair.password!.value = "";
+        const replaced = prepare(pair, true)!;
+        pair.username!.replaceWith(pair.username!.cloneNode());
+        assert.equal(replaced(values, true), "changed");
+        assert.equal(pair.password!.value, "");
     });
     it("recognizes GitHub's sign-in pair without targeting the hidden anti-bot field", () => {
         document.body.innerHTML = `

@@ -2992,6 +2992,10 @@
     "Ingen samsvarende kontoer"
   ],
   [
+    "To fill both fields, add a Username or Email Address field to the saved login.",
+    "Legg til et felt for brukernavn eller e-postadresse i den lagrede påloggingen for å fylle ut begge feltene."
+  ],
+  [
     "Show the icon on this site",
     "Vis ikonet på dette nettstedet"
   ],

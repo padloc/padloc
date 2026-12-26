@@ -86,7 +86,7 @@ function install() {
                 ? pending && eligible() && conditional.complete(pending, msg.assertion)
                     ? "filled"
                     : "changed"
-                : write(msg.values);
+                : write(msg.values, msg.passwordOnly === true);
             port.postMessage(result);
         });
         return Promise.resolve(true);
