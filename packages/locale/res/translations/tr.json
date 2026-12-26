@@ -632,6 +632,42 @@
     "Sürümü Geri Yükle"
   ],
   [
+    "Custom CSV",
+    "Özel CSV"
+  ],
+  [
+    "Import Data",
+    "Verileri İçe Aktar"
+  ],
+  [
+    "Select File",
+    "Dosya seç"
+  ],
+  [
+    "Choose file",
+    "Dosya seç"
+  ],
+  [
+    "No items found in this file.",
+    "Bu dosyada kayıt bulunamadı."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Ekler ve geçiş anahtarları dahil edilmez. İçe aktarılan kayıtları kontrol ettikten sonra şifrelenmemiş dışa aktarma dosyasını silin."
+  ],
+  [
+    "Import",
+    "İçe aktar"
+  ],
+  [
+    "Import 1 Item",
+    "1 Kaydı İçe Aktar"
+  ],
+  [
+    "Import {0} Items",
+    "{0} Kaydı İçe Aktar"
+  ],
+  [
     "Generates rotating codes",
     "Süreli kodlar üretir"
   ],
@@ -640,8 +676,8 @@
     "Bu sütunu atla"
   ],
   [
-    "Import Data",
-    "Verileri İçe Aktar"
+    "Column {0}",
+    "Sütun {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "İlk satır alan adları içeriyor"
+  ],
+  [
+    "Show sample values",
+    "Örnek değerleri göster"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "Hiçbiri"
   ],
   [
-    "Column {0}",
-    "Sütun {0}"
-  ],
-  [
     "Field Name",
     "Alan Adı"
   ],
@@ -680,8 +716,8 @@
     "Alan Türü"
   ],
   [
-    "Import {0} Items",
-    "{0} Kaydı İçe Aktar"
+    "This file does not match the selected format.",
+    "Bu dosya seçilen biçimle eşleşmiyor."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "Yanlış Parola"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Dosya okunamadı. Dışa aktarma biçimini kontrol edin ve diğer parola yöneticileri için şifrelenmemiş bir dosya kullanın."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "Belirlenen gün sayısı içinde güncellenmeyen kayıtların süresi dolmuş sayılır. Bu kayıtlardaki bilgileri en kısa sürede yenileyin."
   ],
   [
-    "One-Time Password",
-    "Tek Kullanımlık Parola"
-  ],
-  [
-    "Card Number",
-    "Kart Numarası"
-  ],
-  [
-    "Card Owner",
-    "Kart Sahibi"
-  ],
-  [
-    "Valid Until",
-    "Geçerlilik Tarihi"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "IP adresine dayalı konum bilgileri yaklaşıktır ve hatalı olabilir."
   ],
   [
     "Encrypted Container",
     "Şifreli kapsayıcı"
-  ],
-  [
-    "Failed to parse .csv file.",
-    ".csv dosyası ayrıştırılamadı."
-  ],
-  [
-    "No rows found in .csv file.",
-    ".csv dosyasında satır bulunamadı."
-  ],
-  [
-    "Notes",
-    "Notlar"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    ".1pux dosyası ayrıştırılamadı."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Bitwarden .json dosyası ayrıştırılamadı."
-  ],
-  [
-    "Other Username",
-    "Diğer Kullanıcı Adı"
-  ],
-  [
-    "Cardholder Name",
-    "Kart Sahibinin Adı"
-  ],
-  [
-    "Expiry Date",
-    "Son Kullanma Tarihi"
-  ],
-  [
-    "Zip Code",
-    "Posta Kodu"
-  ],
-  [
-    "Full Name",
-    "Tam Ad"
-  ],
-  [
-    "Phone Number",
-    "Telefon Numarası"
-  ],
-  [
-    "Address 1",
-    "Adres 1"
-  ],
-  [
-    "Address 2",
-    "Adres 2"
-  ],
-  [
-    "City",
-    "Şehir"
-  ],
-  [
-    "Country",
-    "Ülke"
-  ],
-  [
-    "State",
-    "Eyalet"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "Kredi Kartı Numarası"
   ],
   [
+    "Phone Number",
+    "Telefon Numarası"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3216,10 @@
     "Zengin Metin / Markdown"
   ],
   [
+    "One-Time Password",
+    "Tek Kullanımlık Parola"
+  ],
+  [
     "Website / App",
     "Web Sitesi / Uygulama"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "Kredi Kartı"
+  ],
+  [
+    "Card Number",
+    "Kart Numarası"
+  ],
+  [
+    "Card Owner",
+    "Kart Sahibi"
+  ],
+  [
+    "Valid Until",
+    "Geçerlilik Tarihi"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "Pasaport"
   ],
   [
+    "Full Name",
+    "Tam Ad"
+  ],
+  [
     "Passport Number",
     "Pasaport Numarası"
+  ],
+  [
+    "Country",
+    "Ülke"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "TOTP ile kimlik doğrulama"
+  ],
+  [
+    "Failed to parse .csv file.",
+    ".csv dosyası ayrıştırılamadı."
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv dosyasında satır bulunamadı."
+  ],
+  [
+    "Other Username",
+    "Diğer Kullanıcı Adı"
+  ],
+  [
+    "Cardholder Name",
+    "Kart Sahibinin Adı"
+  ],
+  [
+    "Expiry Date",
+    "Son Kullanma Tarihi"
+  ],
+  [
+    "Zip Code",
+    "Posta Kodu"
+  ],
+  [
+    "Address 1",
+    "Adres 1"
+  ],
+  [
+    "Address 2",
+    "Adres 2"
+  ],
+  [
+    "City",
+    "Şehir"
+  ],
+  [
+    "State",
+    "Eyalet"
+  ],
+  [
+    "Notes",
+    "Notlar"
   ]
 ]

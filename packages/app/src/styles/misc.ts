@@ -22,6 +22,17 @@ export const misc = css`
         transform-origin: center 49%;
     }
 
+    .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing);
+    }
+
+    .tag-list.sample-values {
+        /* Align the first tag's text with the label above it. */
+        margin-inline-start: calc(-0.6em - 1px);
+    }
+
     .tag {
         border-radius: 999px;
         padding: var(--tag-padding, 0.5em);

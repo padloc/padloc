@@ -632,6 +632,42 @@
     "Відновити версію"
   ],
   [
+    "Custom CSV",
+    "Користувацький CSV"
+  ],
+  [
+    "Import Data",
+    "Імпортувати дані"
+  ],
+  [
+    "Select File",
+    "Вибрати файл"
+  ],
+  [
+    "Choose file",
+    "Вибрати файл"
+  ],
+  [
+    "No items found in this file.",
+    "У цьому файлі не знайдено записів."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Вкладення та ключі доступу не імпортуються. Перевіривши імпортовані записи, видаліть незашифрований файл експорту."
+  ],
+  [
+    "Import",
+    "Імпортувати"
+  ],
+  [
+    "Import 1 Item",
+    "Імпортувати 1 запис"
+  ],
+  [
+    "Import {0} Items",
+    "Імпортувати записи ({0})"
+  ],
+  [
     "Generates rotating codes",
     "Генерує коди, що періодично змінюються"
   ],
@@ -640,8 +676,8 @@
     "Пропустити цей стовпець"
   ],
   [
-    "Import Data",
-    "Імпортувати дані"
+    "Column {0}",
+    "Стовпець {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "Перший рядок містить назви полів"
+  ],
+  [
+    "Show sample values",
+    "Показати приклади значень"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "Немає"
   ],
   [
-    "Column {0}",
-    "Стовпець {0}"
-  ],
-  [
     "Field Name",
     "Назва поля"
   ],
@@ -680,8 +716,8 @@
     "Тип поля"
   ],
   [
-    "Import {0} Items",
-    "Імпортувати записи ({0})"
+    "This file does not match the selected format.",
+    "Файл не відповідає вибраному формату."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "Хибний пароль"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Не вдалося прочитати файл. Перевірте формат експорту. Для інших менеджерів паролів використовуйте незашифрований файл."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "Термін дії записів спливає, якщо їх не оновлювати протягом заданої кількості днів. Якнайшвидше змініть дані в таких записах."
   ],
   [
-    "One-Time Password",
-    "Одноразовий пароль"
-  ],
-  [
-    "Card Number",
-    "Номер картки"
-  ],
-  [
-    "Card Owner",
-    "Власник картки"
-  ],
-  [
-    "Valid Until",
-    "Дійсна до"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "Місцезнаходження, визначене за IP-адресою, є приблизним і може бути неточним."
   ],
   [
     "Encrypted Container",
     "Зашифрований контейнер"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Не вдалося обробити файл .csv."
-  ],
-  [
-    "No rows found in .csv file.",
-    "У файлі .csv не знайдено жодного рядка."
-  ],
-  [
-    "Notes",
-    "Нотатки"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Не вдалося обробити файл .1pux."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Не вдалося обробити файл .json із Bitwarden."
-  ],
-  [
-    "Other Username",
-    "Інше ім’я користувача"
-  ],
-  [
-    "Cardholder Name",
-    "Ім’я власника картки"
-  ],
-  [
-    "Expiry Date",
-    "Дата завершення терміну дії"
-  ],
-  [
-    "Zip Code",
-    "Поштовий індекс"
-  ],
-  [
-    "Full Name",
-    "Повне ім’я"
-  ],
-  [
-    "Phone Number",
-    "Номер телефону"
-  ],
-  [
-    "Address 1",
-    "Адреса, рядок 1"
-  ],
-  [
-    "Address 2",
-    "Адреса, рядок 2"
-  ],
-  [
-    "City",
-    "Місто"
-  ],
-  [
-    "Country",
-    "Країна"
-  ],
-  [
-    "State",
-    "Штат / область"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "Номер кредитної картки"
   ],
   [
+    "Phone Number",
+    "Номер телефону"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3216,10 @@
     "Форматований текст / Markdown"
   ],
   [
+    "One-Time Password",
+    "Одноразовий пароль"
+  ],
+  [
     "Website / App",
     "Сайт / застосунок"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "Кредитна картка"
+  ],
+  [
+    "Card Number",
+    "Номер картки"
+  ],
+  [
+    "Card Owner",
+    "Власник картки"
+  ],
+  [
+    "Valid Until",
+    "Дійсна до"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "Паспорт"
   ],
   [
+    "Full Name",
+    "Повне ім’я"
+  ],
+  [
     "Passport Number",
     "Номер паспорта"
+  ],
+  [
+    "Country",
+    "Країна"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "Автентифікація за допомогою TOTP"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Не вдалося обробити файл .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "У файлі .csv не знайдено жодного рядка."
+  ],
+  [
+    "Other Username",
+    "Інше ім’я користувача"
+  ],
+  [
+    "Cardholder Name",
+    "Ім’я власника картки"
+  ],
+  [
+    "Expiry Date",
+    "Дата завершення терміну дії"
+  ],
+  [
+    "Zip Code",
+    "Поштовий індекс"
+  ],
+  [
+    "Address 1",
+    "Адреса, рядок 1"
+  ],
+  [
+    "Address 2",
+    "Адреса, рядок 2"
+  ],
+  [
+    "City",
+    "Місто"
+  ],
+  [
+    "State",
+    "Штат / область"
+  ],
+  [
+    "Notes",
+    "Нотатки"
   ]
 ]

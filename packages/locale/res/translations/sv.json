@@ -632,6 +632,42 @@
     "Återställ version"
   ],
   [
+    "Custom CSV",
+    "Anpassad CSV"
+  ],
+  [
+    "Import Data",
+    "Importera data"
+  ],
+  [
+    "Select File",
+    "Välj fil"
+  ],
+  [
+    "Choose file",
+    "Välj fil"
+  ],
+  [
+    "No items found in this file.",
+    "Inga poster hittades i filen."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Bilagor och passnycklar importeras inte. Radera den okrypterade exporten när du har kontrollerat de importerade posterna."
+  ],
+  [
+    "Import",
+    "Importera"
+  ],
+  [
+    "Import 1 Item",
+    "Importera 1 post"
+  ],
+  [
+    "Import {0} Items",
+    "Importera {0} poster"
+  ],
+  [
     "Generates rotating codes",
     "Genererar koder som byts ut regelbundet"
   ],
@@ -640,8 +676,8 @@
     "Hoppa över den här kolumnen"
   ],
   [
-    "Import Data",
-    "Importera data"
+    "Column {0}",
+    "Kolumn {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "Första raden innehåller fältnamn"
+  ],
+  [
+    "Show sample values",
+    "Visa exempelvärden"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "Ingen"
   ],
   [
-    "Column {0}",
-    "Kolumn {0}"
-  ],
-  [
     "Field Name",
     "Fältnamn"
   ],
@@ -680,8 +716,8 @@
     "Fälttyp"
   ],
   [
-    "Import {0} Items",
-    "Importera {0} poster"
+    "This file does not match the selected format.",
+    "Filen matchar inte det valda formatet."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "Fel lösenord"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Det gick inte att läsa filen. Kontrollera exportformatet och använd en okrypterad fil från andra lösenordshanterare."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "Utgångna poster har inte uppdaterats inom det angivna antalet dagar. Uppdatera dem så snart som möjligt."
   ],
   [
-    "One-Time Password",
-    "Engångslösenord"
-  ],
-  [
-    "Card Number",
-    "Kortnummer"
-  ],
-  [
-    "Card Owner",
-    "Kortinnehavare"
-  ],
-  [
-    "Valid Until",
-    "Giltigt till"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "Platser baserade på IP-adresser är ungefärliga och kan vara felaktiga."
   ],
   [
     "Encrypted Container",
     "Krypterad behållare"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Det gick inte att läsa CSV-filen."
-  ],
-  [
-    "No rows found in .csv file.",
-    "Inga rader hittades i CSV-filen."
-  ],
-  [
-    "Notes",
-    "Anteckningar"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Det gick inte att läsa .1pux-filen."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Det gick inte att läsa JSON-filen från Bitwarden."
-  ],
-  [
-    "Other Username",
-    "Annat användarnamn"
-  ],
-  [
-    "Cardholder Name",
-    "Kortinnehavarens namn"
-  ],
-  [
-    "Expiry Date",
-    "Utgångsdatum"
-  ],
-  [
-    "Zip Code",
-    "Postnummer"
-  ],
-  [
-    "Full Name",
-    "Fullständigt namn"
-  ],
-  [
-    "Phone Number",
-    "Telefonnummer"
-  ],
-  [
-    "Address 1",
-    "Adress 1"
-  ],
-  [
-    "Address 2",
-    "Adress 2"
-  ],
-  [
-    "City",
-    "Stad"
-  ],
-  [
-    "Country",
-    "Land"
-  ],
-  [
-    "State",
-    "Delstat"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "Kreditkortsnummer"
   ],
   [
+    "Phone Number",
+    "Telefonnummer"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3216,10 @@
     "Formaterad text / Markdown"
   ],
   [
+    "One-Time Password",
+    "Engångslösenord"
+  ],
+  [
     "Website / App",
     "Webbplats / app"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "Kreditkort"
+  ],
+  [
+    "Card Number",
+    "Kortnummer"
+  ],
+  [
+    "Card Owner",
+    "Kortinnehavare"
+  ],
+  [
+    "Valid Until",
+    "Giltigt till"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "Pass"
   ],
   [
+    "Full Name",
+    "Fullständigt namn"
+  ],
+  [
     "Passport Number",
     "Passnummer"
+  ],
+  [
+    "Country",
+    "Land"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "TOTP-autentisering"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Det gick inte att läsa CSV-filen."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Inga rader hittades i CSV-filen."
+  ],
+  [
+    "Other Username",
+    "Annat användarnamn"
+  ],
+  [
+    "Cardholder Name",
+    "Kortinnehavarens namn"
+  ],
+  [
+    "Expiry Date",
+    "Utgångsdatum"
+  ],
+  [
+    "Zip Code",
+    "Postnummer"
+  ],
+  [
+    "Address 1",
+    "Adress 1"
+  ],
+  [
+    "Address 2",
+    "Adress 2"
+  ],
+  [
+    "City",
+    "Stad"
+  ],
+  [
+    "State",
+    "Delstat"
+  ],
+  [
+    "Notes",
+    "Anteckningar"
   ]
 ]

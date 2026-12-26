@@ -632,6 +632,42 @@
     "Palauta versio"
   ],
   [
+    "Custom CSV",
+    "Mukautettu CSV"
+  ],
+  [
+    "Import Data",
+    "Tuo tiedot"
+  ],
+  [
+    "Select File",
+    "Valitse tiedosto"
+  ],
+  [
+    "Choose file",
+    "Valitse tiedosto"
+  ],
+  [
+    "No items found in this file.",
+    "Tiedostosta ei löytynyt tietueita."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Liitteitä ja pääsyavaimia ei tuoda. Kun olet tarkistanut tuodut tietueet, poista salaamaton vientitiedosto."
+  ],
+  [
+    "Import",
+    "Tuo"
+  ],
+  [
+    "Import 1 Item",
+    "Tuo 1 tietue"
+  ],
+  [
+    "Import {0} Items",
+    "Tuo {0} tietuetta"
+  ],
+  [
     "Generates rotating codes",
     "Luo vaihtuvia koodeja"
   ],
@@ -640,8 +676,8 @@
     "Ohita tämä sarake"
   ],
   [
-    "Import Data",
-    "Tuo tiedot"
+    "Column {0}",
+    "Sarake {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "Ensimmäinen rivi sisältää kenttien nimet"
+  ],
+  [
+    "Show sample values",
+    "Näytä esimerkkiarvot"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "Ei mitään"
   ],
   [
-    "Column {0}",
-    "Sarake {0}"
-  ],
-  [
     "Field Name",
     "Kentän nimi"
   ],
@@ -680,8 +716,8 @@
     "Kentän tyyppi"
   ],
   [
-    "Import {0} Items",
-    "Tuo {0} tietuetta"
+    "This file does not match the selected format.",
+    "Tiedosto ei vastaa valittua muotoa."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "Väärä salasana"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Tiedostoa ei voitu lukea. Tarkista vientimuoto ja käytä muiden salasananhallintaohjelmien kanssa salaamatonta tiedostoa."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "Vanhentuneiden tietueiden voimassaoloaika on päättynyt, koska niitä ei ole päivitetty määritetyn ajan kuluessa. Uusi nämä tiedot mahdollisimman pian."
   ],
   [
-    "One-Time Password",
-    "Kertakäyttösalasana"
-  ],
-  [
-    "Card Number",
-    "Kortin numero"
-  ],
-  [
-    "Card Owner",
-    "Kortinhaltija"
-  ],
-  [
-    "Valid Until",
-    "Voimassa asti"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "IP-osoitteeseen perustuvat sijainnit ovat suuntaa antavia ja voivat olla virheellisiä."
   ],
   [
     "Encrypted Container",
     "Salattu säilö"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "CSV-tiedoston lukeminen epäonnistui."
-  ],
-  [
-    "No rows found in .csv file.",
-    "CSV-tiedostosta ei löytynyt rivejä."
-  ],
-  [
-    "Notes",
-    "Muistiinpanot"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    ".1pux-tiedoston lukeminen epäonnistui."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Bitwardenin JSON-tiedoston lukeminen epäonnistui."
-  ],
-  [
-    "Other Username",
-    "Muu käyttäjätunnus"
-  ],
-  [
-    "Cardholder Name",
-    "Kortinhaltijan nimi"
-  ],
-  [
-    "Expiry Date",
-    "Viimeinen voimassaolopäivä"
-  ],
-  [
-    "Zip Code",
-    "Postinumero"
-  ],
-  [
-    "Full Name",
-    "Koko nimi"
-  ],
-  [
-    "Phone Number",
-    "Puhelinnumero"
-  ],
-  [
-    "Address 1",
-    "Osoiterivi 1"
-  ],
-  [
-    "Address 2",
-    "Osoiterivi 2"
-  ],
-  [
-    "City",
-    "Kaupunki"
-  ],
-  [
-    "Country",
-    "Maa"
-  ],
-  [
-    "State",
-    "Osavaltio"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "Luottokortin numero"
   ],
   [
+    "Phone Number",
+    "Puhelinnumero"
+  ],
+  [
     "PIN",
     "PIN-koodi"
   ],
@@ -3256,6 +3216,10 @@
     "Muotoiltu teksti / Markdown"
   ],
   [
+    "One-Time Password",
+    "Kertakäyttösalasana"
+  ],
+  [
     "Website / App",
     "Verkkosivusto / sovellus"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "Luottokortti"
+  ],
+  [
+    "Card Number",
+    "Kortin numero"
+  ],
+  [
+    "Card Owner",
+    "Kortinhaltija"
+  ],
+  [
+    "Valid Until",
+    "Voimassa asti"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "Passi"
   ],
   [
+    "Full Name",
+    "Koko nimi"
+  ],
+  [
     "Passport Number",
     "Passin numero"
+  ],
+  [
+    "Country",
+    "Maa"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "TOTP-todennus"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "CSV-tiedoston lukeminen epäonnistui."
+  ],
+  [
+    "No rows found in .csv file.",
+    "CSV-tiedostosta ei löytynyt rivejä."
+  ],
+  [
+    "Other Username",
+    "Muu käyttäjätunnus"
+  ],
+  [
+    "Cardholder Name",
+    "Kortinhaltijan nimi"
+  ],
+  [
+    "Expiry Date",
+    "Viimeinen voimassaolopäivä"
+  ],
+  [
+    "Zip Code",
+    "Postinumero"
+  ],
+  [
+    "Address 1",
+    "Osoiterivi 1"
+  ],
+  [
+    "Address 2",
+    "Osoiterivi 2"
+  ],
+  [
+    "City",
+    "Kaupunki"
+  ],
+  [
+    "State",
+    "Osavaltio"
+  ],
+  [
+    "Notes",
+    "Muistiinpanot"
   ]
 ]

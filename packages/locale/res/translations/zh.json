@@ -632,6 +632,42 @@
     "还原版本"
   ],
   [
+    "Custom CSV",
+    "自定义 CSV"
+  ],
+  [
+    "Import Data",
+    "导入数据"
+  ],
+  [
+    "Select File",
+    "选择文件"
+  ],
+  [
+    "Choose file",
+    "选择文件"
+  ],
+  [
+    "No items found in this file.",
+    "此文件中未找到任何项目。"
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "不会导入附件和通行密钥。确认导入的项目后，请删除未加密的导出文件。"
+  ],
+  [
+    "Import",
+    "导入"
+  ],
+  [
+    "Import 1 Item",
+    "导入 1 个项目"
+  ],
+  [
+    "Import {0} Items",
+    "导入 {0} 个项目"
+  ],
+  [
     "Generates rotating codes",
     "生成定期更新的验证码"
   ],
@@ -640,8 +676,8 @@
     "忽略此列"
   ],
   [
-    "Import Data",
-    "导入数据"
+    "Column {0}",
+    "第 {0} 列"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "第一行包含字段名称"
+  ],
+  [
+    "Show sample values",
+    "显示示例值"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "无"
   ],
   [
-    "Column {0}",
-    "第 {0} 列"
-  ],
-  [
     "Field Name",
     "字段名称"
   ],
@@ -680,8 +716,8 @@
     "字段类型"
   ],
   [
-    "Import {0} Items",
-    "导入 {0} 个项目"
+    "This file does not match the selected format.",
+    "此文件与所选格式不符。"
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "密码错误"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "无法读取此文件。请检查导出格式，并使用其他密码管理器导出的未加密文件。"
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "若项目在设置的天数内未更新，超过到期日后就会被视为已到期。请尽快更新这些项目的数据。"
   ],
   [
-    "One-Time Password",
-    "一次性密码"
-  ],
-  [
-    "Card Number",
-    "卡号"
-  ],
-  [
-    "Card Owner",
-    "持卡人"
-  ],
-  [
-    "Valid Until",
-    "有效期"
-  ],
-  [
-    "CVC",
-    "安全码"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "根据 IP 地址估算的位置仅供参考，可能不准确。"
   ],
   [
     "Encrypted Container",
     "加密容器"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "无法解析 .csv 文件。"
-  ],
-  [
-    "No rows found in .csv file.",
-    ".csv 文件中没有数据行。"
-  ],
-  [
-    "Notes",
-    "笔记"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "无法解析 .1pux 文件。"
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "无法解析 Bitwarden 的 .json 文件。"
-  ],
-  [
-    "Other Username",
-    "其他用户名"
-  ],
-  [
-    "Cardholder Name",
-    "持卡人姓名"
-  ],
-  [
-    "Expiry Date",
-    "到期日"
-  ],
-  [
-    "Zip Code",
-    "邮政编码"
-  ],
-  [
-    "Full Name",
-    "全名"
-  ],
-  [
-    "Phone Number",
-    "电话号码"
-  ],
-  [
-    "Address 1",
-    "地址 1"
-  ],
-  [
-    "Address 2",
-    "地址 2"
-  ],
-  [
-    "City",
-    "城市"
-  ],
-  [
-    "Country",
-    "国家"
-  ],
-  [
-    "State",
-    "州／省"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "信用卡卡号"
   ],
   [
+    "Phone Number",
+    "电话号码"
+  ],
+  [
     "PIN",
     "PIN 码"
   ],
@@ -3256,6 +3216,10 @@
     "富文本 / Markdown"
   ],
   [
+    "One-Time Password",
+    "一次性密码"
+  ],
+  [
     "Website / App",
     "网站 / 应用"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "信用卡"
+  ],
+  [
+    "Card Number",
+    "卡号"
+  ],
+  [
+    "Card Owner",
+    "持卡人"
+  ],
+  [
+    "Valid Until",
+    "有效期"
+  ],
+  [
+    "CVC",
+    "安全码"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "护照"
   ],
   [
+    "Full Name",
+    "全名"
+  ],
+  [
     "Passport Number",
     "护照号码"
+  ],
+  [
+    "Country",
+    "国家"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "TOTP 验证"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "无法解析 .csv 文件。"
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv 文件中没有数据行。"
+  ],
+  [
+    "Other Username",
+    "其他用户名"
+  ],
+  [
+    "Cardholder Name",
+    "持卡人姓名"
+  ],
+  [
+    "Expiry Date",
+    "到期日"
+  ],
+  [
+    "Zip Code",
+    "邮政编码"
+  ],
+  [
+    "Address 1",
+    "地址 1"
+  ],
+  [
+    "Address 2",
+    "地址 2"
+  ],
+  [
+    "City",
+    "城市"
+  ],
+  [
+    "State",
+    "州／省"
+  ],
+  [
+    "Notes",
+    "笔记"
   ]
 ]

@@ -632,6 +632,42 @@
     "Przywróć wersję"
   ],
   [
+    "Custom CSV",
+    "Niestandardowy CSV"
+  ],
+  [
+    "Import Data",
+    "Importuj dane"
+  ],
+  [
+    "Select File",
+    "Wybierz plik"
+  ],
+  [
+    "Choose file",
+    "Wybierz plik"
+  ],
+  [
+    "No items found in this file.",
+    "Nie znaleziono elementów w tym pliku."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Załączniki i klucze dostępu są pomijane. Po sprawdzeniu zaimportowanych elementów usuń niezaszyfrowany plik eksportu."
+  ],
+  [
+    "Import",
+    "Importuj"
+  ],
+  [
+    "Import 1 Item",
+    "Importuj 1 element"
+  ],
+  [
+    "Import {0} Items",
+    "Importuj elementy: {0}"
+  ],
+  [
     "Generates rotating codes",
     "Generuje kody tymczasowe"
   ],
@@ -640,8 +676,8 @@
     "Pomiń tę kolumnę"
   ],
   [
-    "Import Data",
-    "Importuj dane"
+    "Column {0}",
+    "Kolumna {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "Pierwszy wiersz zawiera nazwy pól"
+  ],
+  [
+    "Show sample values",
+    "Pokaż przykładowe wartości"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "Brak"
   ],
   [
-    "Column {0}",
-    "Kolumna {0}"
-  ],
-  [
     "Field Name",
     "Nazwa pola"
   ],
@@ -680,8 +716,8 @@
     "Rodzaj pola"
   ],
   [
-    "Import {0} Items",
-    "Importuj elementy: {0}"
+    "This file does not match the selected format.",
+    "Plik nie jest zgodny z wybranym formatem."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "Nieprawidłowe hasło"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Nie można odczytać pliku. Sprawdź format eksportu. W przypadku innych menedżerów haseł użyj niezaszyfrowanego pliku."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "Elementy wygasają, gdy od ostatniej aktualizacji upłynie ustalona liczba dni. Jak najszybciej odnów dane tych elementów."
   ],
   [
-    "One-Time Password",
-    "Hasło jednorazowe"
-  ],
-  [
-    "Card Number",
-    "Numer karty"
-  ],
-  [
-    "Card Owner",
-    "Właściciel karty"
-  ],
-  [
-    "Valid Until",
-    "Ważna do"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "Lokalizacja ustalona na podstawie adresu IP jest przybliżona i może być niedokładna."
   ],
   [
     "Encrypted Container",
     "Zaszyfrowany kontener"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Nie udało się przetworzyć pliku .csv."
-  ],
-  [
-    "No rows found in .csv file.",
-    "W pliku .csv nie znaleziono wierszy."
-  ],
-  [
-    "Notes",
-    "Notatki"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Nie udało się przetworzyć pliku .1pux."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Nie udało się przetworzyć pliku .json z Bitwarden."
-  ],
-  [
-    "Other Username",
-    "Inna nazwa użytkownika"
-  ],
-  [
-    "Cardholder Name",
-    "Imię i nazwisko posiadacza karty"
-  ],
-  [
-    "Expiry Date",
-    "Data ważności"
-  ],
-  [
-    "Zip Code",
-    "Kod pocztowy"
-  ],
-  [
-    "Full Name",
-    "Imię i nazwisko"
-  ],
-  [
-    "Phone Number",
-    "Numer telefonu"
-  ],
-  [
-    "Address 1",
-    "Adres 1"
-  ],
-  [
-    "Address 2",
-    "Adres 2"
-  ],
-  [
-    "City",
-    "Miasto"
-  ],
-  [
-    "Country",
-    "Państwo"
-  ],
-  [
-    "State",
-    "Stan lub region"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "Numer karty kredytowej"
   ],
   [
+    "Phone Number",
+    "Numer telefonu"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3216,10 @@
     "Tekst sformatowany / Markdown"
   ],
   [
+    "One-Time Password",
+    "Hasło jednorazowe"
+  ],
+  [
     "Website / App",
     "Strona internetowa / Aplikacja"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "Karta kredytowa"
+  ],
+  [
+    "Card Number",
+    "Numer karty"
+  ],
+  [
+    "Card Owner",
+    "Właściciel karty"
+  ],
+  [
+    "Valid Until",
+    "Ważna do"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "Paszport"
   ],
   [
+    "Full Name",
+    "Imię i nazwisko"
+  ],
+  [
     "Passport Number",
     "Numer paszportu"
+  ],
+  [
+    "Country",
+    "Państwo"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "Uwierzytelnianie TOTP"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Nie udało się przetworzyć pliku .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "W pliku .csv nie znaleziono wierszy."
+  ],
+  [
+    "Other Username",
+    "Inna nazwa użytkownika"
+  ],
+  [
+    "Cardholder Name",
+    "Imię i nazwisko posiadacza karty"
+  ],
+  [
+    "Expiry Date",
+    "Data ważności"
+  ],
+  [
+    "Zip Code",
+    "Kod pocztowy"
+  ],
+  [
+    "Address 1",
+    "Adres 1"
+  ],
+  [
+    "Address 2",
+    "Adres 2"
+  ],
+  [
+    "City",
+    "Miasto"
+  ],
+  [
+    "State",
+    "Stan lub region"
+  ],
+  [
+    "Notes",
+    "Notatki"
   ]
 ]

@@ -632,6 +632,42 @@
     ""
   ],
   [
+    "Custom CSV",
+    ""
+  ],
+  [
+    "Import Data",
+    ""
+  ],
+  [
+    "Select File",
+    ""
+  ],
+  [
+    "Choose file",
+    ""
+  ],
+  [
+    "No items found in this file.",
+    ""
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    ""
+  ],
+  [
+    "Import",
+    ""
+  ],
+  [
+    "Import 1 Item",
+    ""
+  ],
+  [
+    "Import {0} Items",
+    ""
+  ],
+  [
     "Generates rotating codes",
     ""
   ],
@@ -640,7 +676,7 @@
     ""
   ],
   [
-    "Import Data",
+    "Column {0}",
     ""
   ],
   [
@@ -649,6 +685,10 @@
   ],
   [
     "First row contains field names",
+    ""
+  ],
+  [
+    "Show sample values",
     ""
   ],
   [
@@ -664,10 +704,6 @@
     ""
   ],
   [
-    "Column {0}",
-    ""
-  ],
-  [
     "Field Name",
     ""
   ],
@@ -680,7 +716,7 @@
     ""
   ],
   [
-    "Import {0} Items",
+    "This file does not match the selected format.",
     ""
   ],
   [
@@ -689,6 +725,10 @@
   ],
   [
     "Wrong Password",
+    ""
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
     ""
   ],
   [
@@ -2736,95 +2776,11 @@
     ""
   ],
   [
-    "One-Time Password",
-    ""
-  ],
-  [
-    "Card Number",
-    ""
-  ],
-  [
-    "Card Owner",
-    ""
-  ],
-  [
-    "Valid Until",
-    ""
-  ],
-  [
-    "CVC",
-    ""
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     ""
   ],
   [
     "Encrypted Container",
-    ""
-  ],
-  [
-    "Failed to parse .csv file.",
-    ""
-  ],
-  [
-    "No rows found in .csv file.",
-    ""
-  ],
-  [
-    "Notes",
-    ""
-  ],
-  [
-    "Failed to parse .1pux file.",
-    ""
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    ""
-  ],
-  [
-    "Other Username",
-    ""
-  ],
-  [
-    "Cardholder Name",
-    ""
-  ],
-  [
-    "Expiry Date",
-    ""
-  ],
-  [
-    "Zip Code",
-    ""
-  ],
-  [
-    "Full Name",
-    ""
-  ],
-  [
-    "Phone Number",
-    ""
-  ],
-  [
-    "Address 1",
-    ""
-  ],
-  [
-    "Address 2",
-    ""
-  ],
-  [
-    "City",
-    ""
-  ],
-  [
-    "Country",
-    ""
-  ],
-  [
-    "State",
     ""
   ],
   [
@@ -3244,6 +3200,10 @@
     ""
   ],
   [
+    "Phone Number",
+    ""
+  ],
+  [
     "PIN",
     ""
   ],
@@ -3256,6 +3216,10 @@
     ""
   ],
   [
+    "One-Time Password",
+    ""
+  ],
+  [
     "Website / App",
     ""
   ],
@@ -3265,6 +3229,22 @@
   ],
   [
     "Credit Card",
+    ""
+  ],
+  [
+    "Card Number",
+    ""
+  ],
+  [
+    "Card Owner",
+    ""
+  ],
+  [
+    "Valid Until",
+    ""
+  ],
+  [
+    "CVC",
     ""
   ],
   [
@@ -3296,7 +3276,15 @@
     ""
   ],
   [
+    "Full Name",
+    ""
+  ],
+  [
     "Passport Number",
+    ""
+  ],
+  [
+    "Country",
     ""
   ],
   [
@@ -3817,6 +3805,50 @@
   ],
   [
     "TOTP Authentication",
+    ""
+  ],
+  [
+    "Failed to parse .csv file.",
+    ""
+  ],
+  [
+    "No rows found in .csv file.",
+    ""
+  ],
+  [
+    "Other Username",
+    ""
+  ],
+  [
+    "Cardholder Name",
+    ""
+  ],
+  [
+    "Expiry Date",
+    ""
+  ],
+  [
+    "Zip Code",
+    ""
+  ],
+  [
+    "Address 1",
+    ""
+  ],
+  [
+    "Address 2",
+    ""
+  ],
+  [
+    "City",
+    ""
+  ],
+  [
+    "State",
+    ""
+  ],
+  [
+    "Notes",
     ""
   ]
 ]

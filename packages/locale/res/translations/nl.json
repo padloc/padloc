@@ -632,6 +632,42 @@
     "Versie herstellen"
   ],
   [
+    "Custom CSV",
+    "Aangepaste CSV"
+  ],
+  [
+    "Import Data",
+    "Gegevens importeren"
+  ],
+  [
+    "Select File",
+    "Bestand kiezen"
+  ],
+  [
+    "Choose file",
+    "Bestand kiezen"
+  ],
+  [
+    "No items found in this file.",
+    "Geen items gevonden in dit bestand."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Bijlagen en passkeys worden overgeslagen. Verwijder de onversleutelde export nadat je de geïmporteerde items hebt gecontroleerd."
+  ],
+  [
+    "Import",
+    "Importeren"
+  ],
+  [
+    "Import 1 Item",
+    "1 item importeren"
+  ],
+  [
+    "Import {0} Items",
+    "{0} items importeren"
+  ],
+  [
     "Generates rotating codes",
     "Genereert wisselende codes"
   ],
@@ -640,8 +676,8 @@
     "Deze kolom overslaan"
   ],
   [
-    "Import Data",
-    "Gegevens importeren"
+    "Column {0}",
+    "Kolom {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "De eerste rij bevat veldnamen"
+  ],
+  [
+    "Show sample values",
+    "Voorbeeldwaarden tonen"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "Geen"
   ],
   [
-    "Column {0}",
-    "Kolom {0}"
-  ],
-  [
     "Field Name",
     "Veldnaam"
   ],
@@ -680,8 +716,8 @@
     "Veldtype"
   ],
   [
-    "Import {0} Items",
-    "{0} items importeren"
+    "This file does not match the selected format.",
+    "Dit bestand komt niet overeen met de gekozen indeling."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "Onjuist wachtwoord"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Kan dit bestand niet lezen. Controleer de exportindeling en gebruik voor andere wachtwoordmanagers een onversleuteld bestand."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "Items zijn verlopen als ze niet binnen het ingestelde aantal dagen zijn bijgewerkt. Vernieuw de gegevens van deze items zo snel mogelijk."
   ],
   [
-    "One-Time Password",
-    "Eenmalig wachtwoord"
-  ],
-  [
-    "Card Number",
-    "Kaartnummer"
-  ],
-  [
-    "Card Owner",
-    "Kaarthouder"
-  ],
-  [
-    "Valid Until",
-    "Geldig tot"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "Locaties op basis van IP-adressen zijn schattingen en kunnen afwijken van de werkelijke locatie."
   ],
   [
     "Encrypted Container",
     "Versleutelde container"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Kan het .csv-bestand niet verwerken."
-  ],
-  [
-    "No rows found in .csv file.",
-    "Geen rijen gevonden in het .csv-bestand."
-  ],
-  [
-    "Notes",
-    "Notities"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Kan het .1pux-bestand niet verwerken."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Kan het .json-bestand van Bitwarden niet verwerken."
-  ],
-  [
-    "Other Username",
-    "Andere gebruikersnaam"
-  ],
-  [
-    "Cardholder Name",
-    "Naam van de kaarthouder"
-  ],
-  [
-    "Expiry Date",
-    "Vervaldatum"
-  ],
-  [
-    "Zip Code",
-    "Postcode"
-  ],
-  [
-    "Full Name",
-    "Volledige naam"
-  ],
-  [
-    "Phone Number",
-    "Telefoonnummer"
-  ],
-  [
-    "Address 1",
-    "Adresregel 1"
-  ],
-  [
-    "Address 2",
-    "Adresregel 2"
-  ],
-  [
-    "City",
-    "Plaats"
-  ],
-  [
-    "Country",
-    "Land"
-  ],
-  [
-    "State",
-    "Provincie"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "Creditcardnummer"
   ],
   [
+    "Phone Number",
+    "Telefoonnummer"
+  ],
+  [
     "PIN",
     "Pincode"
   ],
@@ -3256,6 +3216,10 @@
     "Tekst met opmaak / Markdown"
   ],
   [
+    "One-Time Password",
+    "Eenmalig wachtwoord"
+  ],
+  [
     "Website / App",
     "Website / App"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "Creditcard"
+  ],
+  [
+    "Card Number",
+    "Kaartnummer"
+  ],
+  [
+    "Card Owner",
+    "Kaarthouder"
+  ],
+  [
+    "Valid Until",
+    "Geldig tot"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "Paspoort"
   ],
   [
+    "Full Name",
+    "Volledige naam"
+  ],
+  [
     "Passport Number",
     "Paspoortnummer"
+  ],
+  [
+    "Country",
+    "Land"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "TOTP-verificatie"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Kan het .csv-bestand niet verwerken."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Geen rijen gevonden in het .csv-bestand."
+  ],
+  [
+    "Other Username",
+    "Andere gebruikersnaam"
+  ],
+  [
+    "Cardholder Name",
+    "Naam van de kaarthouder"
+  ],
+  [
+    "Expiry Date",
+    "Vervaldatum"
+  ],
+  [
+    "Zip Code",
+    "Postcode"
+  ],
+  [
+    "Address 1",
+    "Adresregel 1"
+  ],
+  [
+    "Address 2",
+    "Adresregel 2"
+  ],
+  [
+    "City",
+    "Plaats"
+  ],
+  [
+    "State",
+    "Provincie"
+  ],
+  [
+    "Notes",
+    "Notities"
   ]
 ]

@@ -632,6 +632,42 @@
     "Врати верзија"
   ],
   [
+    "Custom CSV",
+    "Прилагоден CSV"
+  ],
+  [
+    "Import Data",
+    "Увези податоци"
+  ],
+  [
+    "Select File",
+    "Избери датотека"
+  ],
+  [
+    "Choose file",
+    "Избери датотека"
+  ],
+  [
+    "No items found in this file.",
+    "Не се пронајдени ставки во оваа датотека."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Прилозите и клучевите за пристап не се увезуваат. Откако ќе ги проверите увезените ставки, избришете ја нешифрираната извезена датотека."
+  ],
+  [
+    "Import",
+    "Увези"
+  ],
+  [
+    "Import 1 Item",
+    "Увези 1 ставка"
+  ],
+  [
+    "Import {0} Items",
+    "Увези {0} ставки"
+  ],
+  [
     "Generates rotating codes",
     "Генерира кодови што се менуваат"
   ],
@@ -640,8 +676,8 @@
     "Прескокни ја оваа колона"
   ],
   [
-    "Import Data",
-    "Увези податоци"
+    "Column {0}",
+    "Колона {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "Првата редица содржи имиња на полиња"
+  ],
+  [
+    "Show sample values",
+    "Прикажи примероци на вредности"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "Ниедно"
   ],
   [
-    "Column {0}",
-    "Колона {0}"
-  ],
-  [
     "Field Name",
     "Име на поле"
   ],
@@ -680,8 +716,8 @@
     "Тип на поле"
   ],
   [
-    "Import {0} Items",
-    "Увези {0} ставки"
+    "This file does not match the selected format.",
+    "Датотеката не одговара на избраниот формат."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "Погрешна лозинка"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Датотеката не може да се прочита. Проверете го форматот за извоз и користете нешифрирана датотека за други управувачи со лозинки."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "Рокот на важност на ставката истекува кога таа не е ажурирана во зададениот број денови. Обновете ги овие ставки што е можно поскоро."
   ],
   [
-    "One-Time Password",
-    "Лозинка за една употреба"
-  ],
-  [
-    "Card Number",
-    "Број на картичка"
-  ],
-  [
-    "Card Owner",
-    "Сопственик на картичка"
-  ],
-  [
-    "Valid Until",
-    "Валидно до"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "Локацијата одредена според IP-адресата е приближна и може да биде неточна."
   ],
   [
     "Encrypted Container",
     "Шифриран контејнер"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Не може да се обработи датотеката .csv."
-  ],
-  [
-    "No rows found in .csv file.",
-    "Нема редови во датотеката .csv."
-  ],
-  [
-    "Notes",
-    "Белешки"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Не може да се обработи датотеката .1pux."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Не може да се обработи датотеката .json од Bitwarden."
-  ],
-  [
-    "Other Username",
-    "Друго корисничко име"
-  ],
-  [
-    "Cardholder Name",
-    "Име на сопственикот на картичката"
-  ],
-  [
-    "Expiry Date",
-    "Датум на истекување"
-  ],
-  [
-    "Zip Code",
-    "Поштенски код"
-  ],
-  [
-    "Full Name",
-    "Цело име"
-  ],
-  [
-    "Phone Number",
-    "Телефонски број"
-  ],
-  [
-    "Address 1",
-    "Адреса 1"
-  ],
-  [
-    "Address 2",
-    "Адреса 2"
-  ],
-  [
-    "City",
-    "Град"
-  ],
-  [
-    "Country",
-    "Држава"
-  ],
-  [
-    "State",
-    "Сојузна држава или регион"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "Број на кредитна картичка"
   ],
   [
+    "Phone Number",
+    "Телефонски број"
+  ],
+  [
     "PIN",
     "ПИН"
   ],
@@ -3256,6 +3216,10 @@
     "Форматиран текст / Markdown"
   ],
   [
+    "One-Time Password",
+    "Лозинка за една употреба"
+  ],
+  [
     "Website / App",
     "Веб-локација / апликација"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "Кредитна картичка"
+  ],
+  [
+    "Card Number",
+    "Број на картичка"
+  ],
+  [
+    "Card Owner",
+    "Сопственик на картичка"
+  ],
+  [
+    "Valid Until",
+    "Валидно до"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "Пасош"
   ],
   [
+    "Full Name",
+    "Цело име"
+  ],
+  [
     "Passport Number",
     "Број на пасош"
+  ],
+  [
+    "Country",
+    "Држава"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "Автентикација со TOTP"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Не може да се обработи датотеката .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Нема редови во датотеката .csv."
+  ],
+  [
+    "Other Username",
+    "Друго корисничко име"
+  ],
+  [
+    "Cardholder Name",
+    "Име на сопственикот на картичката"
+  ],
+  [
+    "Expiry Date",
+    "Датум на истекување"
+  ],
+  [
+    "Zip Code",
+    "Поштенски код"
+  ],
+  [
+    "Address 1",
+    "Адреса 1"
+  ],
+  [
+    "Address 2",
+    "Адреса 2"
+  ],
+  [
+    "City",
+    "Град"
+  ],
+  [
+    "State",
+    "Сојузна држава или регион"
+  ],
+  [
+    "Notes",
+    "Белешки"
   ]
 ]

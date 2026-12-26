@@ -632,6 +632,42 @@
     "Obnovit verzi"
   ],
   [
+    "Custom CSV",
+    "Vlastní CSV"
+  ],
+  [
+    "Import Data",
+    "Importovat data"
+  ],
+  [
+    "Select File",
+    "Vybrat soubor"
+  ],
+  [
+    "Choose file",
+    "Vybrat soubor"
+  ],
+  [
+    "No items found in this file.",
+    "V souboru nebyly nalezeny žádné položky."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Přílohy a přístupové klíče se neimportují. Po kontrole importovaných položek nešifrovaný export smažte."
+  ],
+  [
+    "Import",
+    "Importovat"
+  ],
+  [
+    "Import 1 Item",
+    "Importovat 1 položku"
+  ],
+  [
+    "Import {0} Items",
+    "Importovat položky ({0})"
+  ],
+  [
     "Generates rotating codes",
     "Generuje pravidelně se měnící kódy"
   ],
@@ -640,8 +676,8 @@
     "Přeskočit tento sloupec"
   ],
   [
-    "Import Data",
-    "Importovat data"
+    "Column {0}",
+    "Sloupec {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "První řádek obsahuje názvy polí"
+  ],
+  [
+    "Show sample values",
+    "Zobrazit ukázkové hodnoty"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "Žádný"
   ],
   [
-    "Column {0}",
-    "Sloupec {0}"
-  ],
-  [
     "Field Name",
     "Název pole"
   ],
@@ -680,8 +716,8 @@
     "Typ pole"
   ],
   [
-    "Import {0} Items",
-    "Importovat položky ({0})"
+    "This file does not match the selected format.",
+    "Soubor neodpovídá vybranému formátu."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "Nesprávné heslo"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Soubor se nepodařilo načíst. Zkontrolujte formát exportu. U jiných správců hesel použijte nešifrovaný soubor."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "Položkám, které nebyly aktualizovány po nastavený počet dní, vypršela platnost. Co nejdříve jejich údaje obměňte."
   ],
   [
-    "One-Time Password",
-    "Jednorázové heslo"
-  ],
-  [
-    "Card Number",
-    "Číslo karty"
-  ],
-  [
-    "Card Owner",
-    "Držitel karty"
-  ],
-  [
-    "Valid Until",
-    "Platnost do"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "Poloha určená podle IP adresy je pouze přibližná a může být nepřesná."
   ],
   [
     "Encrypted Container",
     "Šifrovaný kontejner"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Soubor .csv se nepodařilo zpracovat."
-  ],
-  [
-    "No rows found in .csv file.",
-    "V souboru .csv nebyly nalezeny žádné řádky."
-  ],
-  [
-    "Notes",
-    "Poznámky"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Soubor .1pux se nepodařilo zpracovat."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Soubor .json z aplikace Bitwarden se nepodařilo zpracovat."
-  ],
-  [
-    "Other Username",
-    "Další uživatelské jméno"
-  ],
-  [
-    "Cardholder Name",
-    "Jméno držitele karty"
-  ],
-  [
-    "Expiry Date",
-    "Datum vypršení platnosti"
-  ],
-  [
-    "Zip Code",
-    "PSČ"
-  ],
-  [
-    "Full Name",
-    "Celé jméno"
-  ],
-  [
-    "Phone Number",
-    "Telefonní číslo"
-  ],
-  [
-    "Address 1",
-    "Adresa, řádek 1"
-  ],
-  [
-    "Address 2",
-    "Adresa, řádek 2"
-  ],
-  [
-    "City",
-    "Město"
-  ],
-  [
-    "Country",
-    "Země"
-  ],
-  [
-    "State",
-    "Stát / kraj"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "Číslo platební karty"
   ],
   [
+    "Phone Number",
+    "Telefonní číslo"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3216,10 @@
     "Formátovaný text / Markdown"
   ],
   [
+    "One-Time Password",
+    "Jednorázové heslo"
+  ],
+  [
     "Website / App",
     "Web / aplikace"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "Platební karta"
+  ],
+  [
+    "Card Number",
+    "Číslo karty"
+  ],
+  [
+    "Card Owner",
+    "Držitel karty"
+  ],
+  [
+    "Valid Until",
+    "Platnost do"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "Cestovní pas"
   ],
   [
+    "Full Name",
+    "Celé jméno"
+  ],
+  [
     "Passport Number",
     "Číslo pasu"
+  ],
+  [
+    "Country",
+    "Země"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "Ověření pomocí TOTP"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Soubor .csv se nepodařilo zpracovat."
+  ],
+  [
+    "No rows found in .csv file.",
+    "V souboru .csv nebyly nalezeny žádné řádky."
+  ],
+  [
+    "Other Username",
+    "Další uživatelské jméno"
+  ],
+  [
+    "Cardholder Name",
+    "Jméno držitele karty"
+  ],
+  [
+    "Expiry Date",
+    "Datum vypršení platnosti"
+  ],
+  [
+    "Zip Code",
+    "PSČ"
+  ],
+  [
+    "Address 1",
+    "Adresa, řádek 1"
+  ],
+  [
+    "Address 2",
+    "Adresa, řádek 2"
+  ],
+  [
+    "City",
+    "Město"
+  ],
+  [
+    "State",
+    "Stát / kraj"
+  ],
+  [
+    "Notes",
+    "Poznámky"
   ]
 ]

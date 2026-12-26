@@ -632,6 +632,42 @@
     "버전 복원"
   ],
   [
+    "Custom CSV",
+    "사용자 지정 CSV"
+  ],
+  [
+    "Import Data",
+    "데이터 가져오기"
+  ],
+  [
+    "Select File",
+    "파일 선택"
+  ],
+  [
+    "Choose file",
+    "파일 선택"
+  ],
+  [
+    "No items found in this file.",
+    "이 파일에서 항목을 찾을 수 없습니다."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "첨부 파일과 패스키는 제외됩니다. 가져온 항목을 확인한 후 암호화되지 않은 내보내기 파일을 삭제하세요."
+  ],
+  [
+    "Import",
+    "가져오기"
+  ],
+  [
+    "Import 1 Item",
+    "항목 1개 가져오기"
+  ],
+  [
+    "Import {0} Items",
+    "항목 {0}개 가져오기"
+  ],
+  [
     "Generates rotating codes",
     "주기적으로 바뀌는 코드 생성"
   ],
@@ -640,8 +676,8 @@
     "이 열 건너뛰기"
   ],
   [
-    "Import Data",
-    "데이터 가져오기"
+    "Column {0}",
+    "열 {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +686,10 @@
   [
     "First row contains field names",
     "첫 번째 행에 필드 이름 포함"
+  ],
+  [
+    "Show sample values",
+    "예시 값 표시"
   ],
   [
     "Name Column",
@@ -664,10 +704,6 @@
     "없음"
   ],
   [
-    "Column {0}",
-    "열 {0}"
-  ],
-  [
     "Field Name",
     "필드 이름"
   ],
@@ -680,8 +716,8 @@
     "필드 유형"
   ],
   [
-    "Import {0} Items",
-    "항목 {0}개 가져오기"
+    "This file does not match the selected format.",
+    "선택한 형식과 파일이 일치하지 않습니다."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +726,10 @@
   [
     "Wrong Password",
     "잘못된 비밀번호"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "파일을 읽을 수 없습니다. 내보내기 형식을 확인하고 다른 비밀번호 관리자에서는 암호화되지 않은 파일을 사용하세요."
   ],
   [
     "Successfully imported {0} items.",
@@ -2736,96 +2776,12 @@
     "설정한 일수 이내에 업데이트하지 않아 만료일이 지난 항목입니다. 해당 항목의 정보를 최대한 빨리 갱신하세요."
   ],
   [
-    "One-Time Password",
-    "일회용 비밀번호"
-  ],
-  [
-    "Card Number",
-    "카드 번호"
-  ],
-  [
-    "Card Owner",
-    "카드 명의자"
-  ],
-  [
-    "Valid Until",
-    "유효 기한"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "IP 주소를 기반으로 추정한 위치는 실제 위치와 다를 수 있습니다."
   ],
   [
     "Encrypted Container",
     "암호화된 컨테이너"
-  ],
-  [
-    "Failed to parse .csv file.",
-    ".csv 파일을 분석하지 못했습니다."
-  ],
-  [
-    "No rows found in .csv file.",
-    ".csv 파일에 데이터 행이 없습니다."
-  ],
-  [
-    "Notes",
-    "메모"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    ".1pux 파일을 분석하지 못했습니다."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Bitwarden .json 파일을 분석하지 못했습니다."
-  ],
-  [
-    "Other Username",
-    "다른 사용자 이름"
-  ],
-  [
-    "Cardholder Name",
-    "카드 명의자 이름"
-  ],
-  [
-    "Expiry Date",
-    "만료일"
-  ],
-  [
-    "Zip Code",
-    "우편번호"
-  ],
-  [
-    "Full Name",
-    "성명"
-  ],
-  [
-    "Phone Number",
-    "전화번호"
-  ],
-  [
-    "Address 1",
-    "주소 1"
-  ],
-  [
-    "Address 2",
-    "주소 2"
-  ],
-  [
-    "City",
-    "도시"
-  ],
-  [
-    "Country",
-    "국가"
-  ],
-  [
-    "State",
-    "시·도"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3200,10 @@
     "신용카드 번호"
   ],
   [
+    "Phone Number",
+    "전화번호"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3216,10 @@
     "서식 있는 텍스트 / Markdown"
   ],
   [
+    "One-Time Password",
+    "일회용 비밀번호"
+  ],
+  [
     "Website / App",
     "웹사이트 / 앱"
   ],
@@ -3266,6 +3230,22 @@
   [
     "Credit Card",
     "신용카드"
+  ],
+  [
+    "Card Number",
+    "카드 번호"
+  ],
+  [
+    "Card Owner",
+    "카드 명의자"
+  ],
+  [
+    "Valid Until",
+    "유효 기한"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3276,16 @@
     "여권"
   ],
   [
+    "Full Name",
+    "성명"
+  ],
+  [
     "Passport Number",
     "여권 번호"
+  ],
+  [
+    "Country",
+    "국가"
   ],
   [
     "Birthdate",
@@ -3818,5 +3806,49 @@
   [
     "TOTP Authentication",
     "TOTP 인증"
+  ],
+  [
+    "Failed to parse .csv file.",
+    ".csv 파일을 분석하지 못했습니다."
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv 파일에 데이터 행이 없습니다."
+  ],
+  [
+    "Other Username",
+    "다른 사용자 이름"
+  ],
+  [
+    "Cardholder Name",
+    "카드 명의자 이름"
+  ],
+  [
+    "Expiry Date",
+    "만료일"
+  ],
+  [
+    "Zip Code",
+    "우편번호"
+  ],
+  [
+    "Address 1",
+    "주소 1"
+  ],
+  [
+    "Address 2",
+    "주소 2"
+  ],
+  [
+    "City",
+    "도시"
+  ],
+  [
+    "State",
+    "시·도"
+  ],
+  [
+    "Notes",
+    "메모"
   ]
 ]

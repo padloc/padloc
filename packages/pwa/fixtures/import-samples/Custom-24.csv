@@ -1,0 +1,25 @@
+Name,Tags,Username,Password,URL,Notes
+Harbor Mail,Work,ada@example.test,Demo-Mail-47,https://mail.example.test,Studio inbox
+Garden Club,Personal,ada.silva,Demo-Garden-38,https://garden.example.test,"Community garden, plot 23"
+Atlas Rail,Travel,ada.rail,Demo-Rail-16,https://rail.example.test,Monthly ticket
+Studio Calendar,"Work,Team",ada@example.test,Demo-Calendar-54,https://calendar.example.test,Shared calendar
+Paper Lantern,"Shopping,Books",reader.ada,Demo-Books-17,https://books.example.test,Bookshop rewards
+North Coast Maps,Travel,ada.maps,Demo-Maps-93,https://maps.example.test,Offline trail maps
+Bluebird Music,Media,ada.music,Demo-Music-25,https://music.example.test,"Playlist: ""Sunday morning"""
+Sunrise Bakery,Shopping,ada@example.test,Demo-Bread-62,https://bakery.example.test,Saturday pickup
+Riverside Library,"Personal,Books",0004831,Demo-Library-31,https://library.example.test,Digital lending
+Studio Invoices,"Work,Finance",ada.finance,Demo-Invoice-06,https://invoices.example.test,Monthly statements
+Lighthouse Photos,"Personal,Media",ada.photo,Demo-Photos-75,https://photos.example.test,Holiday albums
+Pinecone Hosting,Work,ada.admin,Demo-Hosting-82,https://hosting.example.test,Staging site
+Bike Locker,Travel,ada.bike,Demo-Bike-37,https://bike.example.test,Station locker
+Porto Café,Shopping,ada@example.test,Demo-Coffee-58,https://cafe.example.test,Cartão de cliente
+Orchard Market,"Home,Shopping",ada.market,Demo-Fruit-22,https://market.example.test,Weekly produce box
+Beacon Utilities,Home,ada.home,Demo-Power-46,https://energy.example.test,Electricity account
+Willow Water,Home,ada.water,Demo-Water-83,https://water.example.test,
+Cloud Notebook,"Work,Team",ada.notes,"Demo,Notes-14",https://notes.example.test,"Meeting notes, drafts and ideas"
+Mountain Lodge,Travel,ada@example.test,Demo-Lodge-35,https://lodge.example.test,Winter booking
+Mosaic Gallery,Personal,ada.art,Demo-Art-64,https://gallery.example.test,Annual membership
+Juniper Classes,Learning,ada.learn,Demo-Course-78,https://classes.example.test,Portuguese lessons
+City Pool,"Personal,Sports",ada.swim,Demo-Swim-59,https://pool.example.test,Lane reservations
+Cedar Cinema,Media,ada.film,Demo-Film-23,https://cinema.example.test,Film club
+West Pier Workshop,"Work,Team",ada.studio,Demo-Pier-89,https://workshop.example.test,Equipment bookings
