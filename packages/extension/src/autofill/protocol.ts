@@ -3,8 +3,20 @@ import type { LoginAction } from "@padloc/core/src/autofill";
 export const fillPort = "padloc-fill:";
 export const lifetime = 30000;
 export type Role = "password" | "username" | "totp";
+export type LoginStep = LoginAction | "email";
 export type Values = Partial<Record<Role, string>>;
 export type Outcome = "filled" | "changed" | "partial";
+
+// Only a single email address can be offered for a methodless email step.
+// Check in both the picker and the document, without importing vault code there.
+export function isLoginEmail(value: string | undefined) {
+    return (
+        typeof value === "string" &&
+        /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$/i.test(
+            value
+        )
+    );
+}
 
 export const pickerPort = "padloc-login-picker";
 export interface FocusCheck {
@@ -19,7 +31,7 @@ export interface Choice {
 }
 export interface Suggestions {
     origin: string;
-    action: LoginAction;
+    action: LoginStep;
     choices: Choice[];
     inline?: boolean;
 }

@@ -46,8 +46,12 @@ sign-in origins. Wildcards and www aliases are for discovery only. Manual
 context-menu filling uses the same checks and supports username, email, password
 and one-time code fields. A reload, lock or replaced form requires a fresh
 selection. Filling from a shared vault requires a successful vault refresh.
-Named form controls require a non-GET submission method to keep credentials out
-of URLs.
+Named controls require a non-GET submission method, with one exception for
+email-first sign-ins. If the form omits both method and action, the picker can
+offer **Fill email** for a single visible email input marked
+`autocomplete="username"` with an optional trailing `webauthn` token. Only an
+email address can be filled. If the site's JavaScript fails, a native form
+submission may put that address in the URL. Explicit GET forms remain blocked.
 
 ### Website passkey prototype
 

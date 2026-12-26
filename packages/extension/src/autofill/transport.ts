@@ -1,7 +1,6 @@
 import { AssertionResponse, isPasskeyRequest, passkeyOrigin, PasskeyRequest, relyingParty } from "../passkeys/protocol";
-import type { LoginAction } from "@padloc/core/src/autofill";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
-import { fillPort, lifetime, Outcome, Role, Values } from "./protocol";
+import { fillPort, lifetime, LoginStep, Outcome, Role, Values } from "./protocol";
 import { loginOrigin } from "@padloc/core/src/autofill";
 
 export class FillTransport {
@@ -59,11 +58,11 @@ export class FillTransport {
                 const ready = (message: unknown) => {
                     clearTimeout(handshake);
                     port.onMessage.removeListener(ready);
-                    const action = (message as { action?: LoginAction })?.action;
+                    const action = (message as { action?: LoginStep })?.action;
                     if (
                         this.generation !== generation ||
                         !action ||
-                        !["login", "username", "password", "totp"].includes(action) ||
+                        !["login", "username", "email", "password", "totp"].includes(action) ||
                         (role && role !== action)
                     ) {
                         port.disconnect();
@@ -73,7 +72,7 @@ export class FillTransport {
                     const raw = (message as { request?: unknown }).request;
                     const request =
                         !role &&
-                        (action === "login" || action === "username") &&
+                        (action === "login" || action === "username" || action === "email") &&
                         isPasskeyRequest(raw) &&
                         raw.operation === "get" &&
                         passkeyOrigin(sender, process.env.PL_EXTENSION_BROWSER) === origin &&
@@ -112,7 +111,7 @@ export class FillSession {
         private windowId: number,
         private url: string,
         readonly origin: string,
-        readonly action: LoginAction,
+        readonly action: LoginStep,
         readonly request: Extract<PasskeyRequest, { operation: "get" }> | undefined,
         private remove: () => void
     ) {

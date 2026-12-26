@@ -245,6 +245,16 @@ describe("built MV3 worker lifecycle", function () {
             ],
         });
         vault.items.update(passwordOnly);
+        const emailLogin = new VaultItem({
+            id: "email-login",
+            name: "Email login",
+            fields: [
+                new Field({ type: FieldType.Email, name: "Email", value: "demo@example.test" }),
+                new Field({ type: FieldType.Password, name: "Password", value: "email-secret" }),
+                new Field({ type: FieldType.Url, name: "URL", value: "https://email.example" }),
+            ],
+        });
+        vault.items.update(emailLogin);
         await vault.commit();
         account.mainVault = { id: vault.id };
         const state = new AppState();
@@ -256,7 +266,7 @@ describe("built MV3 worker lifecycle", function () {
             key: new Uint8Array(32),
         });
         state.settings.extensionBadge = true;
-        await state.index.fromItems([item, passwordOnly]);
+        await state.index.fromItems([item, passwordOnly, emailLogin]);
         stateKey = `${state.kind}_${state.id}`;
         local = { [stateKey]: state.toRaw() };
         session = {};
@@ -575,6 +585,53 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(onMessage.listeners.length, 0);
         } finally {
             tab.url = previous;
+        }
+    });
+
+    it("limits methodless email choices to addresses and keeps conditional passkeys available", async () => {
+        const tab = await worker.browser.tabs.get();
+        const previous = tab.url;
+        worker.setAction("email");
+        try {
+            for (const host of ["example.com", "email.example"]) {
+                tab.url = `https://${host}/login`;
+                worker.setRequest({ operation: "get", challenge: "AQID", rpId: host, allowCredentials: [] });
+                const onMessage = event(),
+                    onDisconnect = event(),
+                    messages: any[] = [];
+                worker.browser.runtime.onConnect.emit({
+                    name: "padloc-login-picker",
+                    sender: { id: "padloc-test", url: worker.browser.runtime.getURL("popup.html") },
+                    onMessage,
+                    onDisconnect,
+                    postMessage: (msg: unknown) => messages.push(msg),
+                    disconnect: () => onDisconnect.emit(),
+                });
+                const before = worker.fills.length;
+                onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
+                await flush();
+                assert.equal(worker.fills.length, before);
+                assert.equal(messages[0].action, "email");
+                assert.equal(messages[0].choices.length, 1);
+                const [choice] = messages[0].choices;
+                if (host === "example.com") {
+                    // This login has a handle rather than an email address.
+                    assert.equal(choice.action, "passkey");
+                    onDisconnect.emit();
+                    continue;
+                }
+                assert.equal(choice.name, "demo@example.test");
+                assert.equal(choice.action, "username");
+                assert.ok(!JSON.stringify(messages).includes("email-secret"));
+                onMessage.emit(choice.id);
+                await flush();
+                assert.equal(messages[1].result, "filled");
+                assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { username: "demo@example.test" });
+            }
+        } finally {
+            tab.url = previous;
+            worker.setRequest(undefined);
+            worker.setAction("login");
         }
     });
 

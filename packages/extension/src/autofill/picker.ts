@@ -1,11 +1,18 @@
 import type { PasskeyProvider } from "../passkeys/provider";
 import browser, { Runtime } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
+import type { VaultItem } from "@padloc/core/src/item";
 import { loginFields } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
-import { Choice, Outcome, pickerPort, Values } from "./protocol";
+import { Choice, isLoginEmail, Outcome, pickerPort, Values } from "./protocol";
+
+function fieldsForStep(item: VaultItem, target: FillSession) {
+    if (target.action !== "email") return loginFields(item, target.origin, target.action);
+    const fields = loginFields(item, target.origin, "username");
+    return isLoginEmail(fields?.username?.value) ? fields : undefined;
+}
 
 type Candidate = (Choice & { used: number }) &
     (
@@ -114,7 +121,7 @@ export class LoginPicker {
         const choices: Candidate[] = [];
         for (const vault of passkeyVaults(this.app)) {
             for (const item of vault.items) {
-                const fields = loginFields(item, target.origin, target.action);
+                const fields = fieldsForStep(item, target);
                 if (!fields) continue;
                 choices.push({
                     id: crypto.randomUUID(),
@@ -177,7 +184,7 @@ export class LoginPicker {
                 ?.items.get(ref.itemId);
         const item = lookup();
         if (!item || item.updated.getTime() !== ref.updated) return "changed";
-        const fields = loginFields(item, target.origin, target.action);
+        const fields = fieldsForStep(item, target);
         if (!fields || fields.action !== ref.action || (fields.username?.value || item.name) !== ref.name)
             return "changed";
         const values: Values = {};

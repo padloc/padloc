@@ -1,8 +1,8 @@
 import { observeConditional } from "./passkeys/conditional";
 import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
-import { prepare, detectLogin } from "./autofill/dom";
-import { fillPort, lifetime, Role } from "./autofill/protocol";
+import { prepare, detectLogin, isImplicitEmailStep } from "./autofill/dom";
+import { fillPort, lifetime, LoginStep, Role } from "./autofill/protocol";
 
 function install() {
     installInlineLauncher();
@@ -49,9 +49,11 @@ function install() {
         context = undefined;
         if (!write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
-        const action =
+        const action: LoginStep =
             targets?.username && targets?.password
                 ? "login"
+                : targets?.username && isImplicitEmailStep(targets.username)
+                ? "email"
                 : targets?.username
                 ? "username"
                 : targets?.password

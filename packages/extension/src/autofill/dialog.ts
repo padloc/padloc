@@ -256,6 +256,8 @@ export class LoginDialog extends LitElement {
                                       ? $l("Use passkey")
                                       : choice.action === "totp"
                                       ? $l("Fill code")
+                                      : data.action === "email"
+                                      ? $l("Fill email")
                                       : choice.action === "username"
                                       ? $l("Fill username")
                                       : choice.action === "password"

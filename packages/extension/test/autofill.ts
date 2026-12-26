@@ -187,6 +187,116 @@ describe("autofill document", () => {
         document.querySelector("button")!.setAttribute("formmethod", "get");
         assert.equal(detectLogin(), undefined);
     });
+    it("offers only an email through the picker on Booking.com's methodless username step", () => {
+        document.body.innerHTML = `<form class="nw-signin" novalidate>
+            <div style="width: 0; height: 0; overflow: hidden">
+                <input type="password" name="password" autocomplete="current-password" aria-hidden="true" tabindex="-1">
+            </div>
+            <input type="email" name="username" autocomplete="username webauthn" id="username">
+            <button type="submit">Continue with email</button>
+        </form>`;
+        const [placeholder, username] = Array.from(document.querySelectorAll("input"));
+        const wrapper = placeholder.parentElement!;
+        const rect = wrapper.getBoundingClientRect();
+        wrapper.getBoundingClientRect = () => ({ ...rect, width: 0, height: 0 });
+        username.focus();
+        const targets = detectLogin()!;
+        assert.deepEqual(targets, { username });
+        assert.equal(prepare({ username }), undefined);
+        assert.equal(prepare({ password: placeholder }), undefined);
+        const values = { username: "test@example.com" };
+        document.addEventListener("submit", () => assert.fail("submitted"));
+        for (const [element, name, value] of [
+            [placeholder, "aria-hidden", "false"],
+            [placeholder, "tabindex", "0"],
+            [placeholder, "autocomplete", "new-password"],
+            [placeholder, "style", "position:fixed"],
+            [wrapper, "style", "overflow:visible"],
+        ] as const) {
+            const write = prepare(detectLogin()!, true)!;
+            const original = element.getAttribute(name);
+            element.setAttribute(name, value);
+            assert.equal(detectLogin(), undefined);
+            assert.equal(write(values), "changed");
+            if (original === null) element.removeAttribute(name);
+            else element.setAttribute(name, original);
+        }
+        const write = prepare(targets, true)!;
+        wrapper.getBoundingClientRect = () => rect;
+        assert.equal(write(values), "changed");
+        wrapper.getBoundingClientRect = () => ({ ...rect, width: 0, height: 0 });
+        for (const invalid of ["handle", "a@b,c@d", "test @example.com", "a@b@c", "a@b/path", "a@-example.com"])
+            assert.equal(prepare(targets, true)!({ username: invalid }), "changed");
+        assert.equal(prepare(targets, true)!({ ...values, password: "secret" }), "changed");
+        assert.equal(prepare(targets, true)!({ ...values, totp: "123456" }), "changed");
+        assert.equal(username.value, "");
+        assert.equal(prepare(targets, true)!(values), "filled");
+        assert.equal(username.value, values.username);
+        assert.equal(placeholder.value, "");
+        assert.equal(detectLogin(), undefined);
+    });
+    it("rechecks the original email step when the form changes while the picker is open", () => {
+        document.body.innerHTML = '<form><input type="email" name="user" autocomplete="username"></form>';
+        const username = document.querySelector("input")!;
+        const form = username.form!;
+        const values = { username: "test@example.com" };
+        for (const change of [
+            () => form.setAttribute("action", "/signin"),
+            () => form.setAttribute("method", "get"),
+            () => username.setAttribute("multiple", ""),
+            () => form.insertAdjacentHTML("beforeend", '<button formmethod="get">Continue</button>'),
+            () => form.insertAdjacentHTML("beforeend", '<input type="password">'),
+        ]) {
+            const fill = prepare(detectLogin()!, true)!;
+            change();
+            assert.equal(fill(values), "changed");
+            form.removeAttribute("action");
+            form.removeAttribute("method");
+            username.removeAttribute("multiple");
+            form.replaceChildren(username);
+        }
+        form.method = "post";
+        const fill = prepare({ username }, true)!;
+        form.removeAttribute("method");
+        assert.equal(fill(values), "changed");
+        assert.equal(username.value, "");
+    });
+    it("requires a single explicit email username before allowing an omitted method", () => {
+        for (const attributes of [
+            'type="email"',
+            'type="email" autocomplete="email"',
+            'type="email" autocomplete="username" multiple',
+            'type="email" autocomplete="username one-time-code"',
+            'type="text" autocomplete="username"',
+            'type="password" autocomplete="current-password"',
+            'type="tel" autocomplete="one-time-code"',
+        ]) {
+            document.body.innerHTML = `<form><input name="user" ${attributes}><button>Sign in</button></form>`;
+            assert.equal(detectLogin(), undefined, attributes);
+        }
+    });
+    it("rejects unsafe destinations and ambiguous fields even on an explicit email sign-in step", () => {
+        for (const [form, extra] of [
+            ['method="get"', ""],
+            ['method="invalid"', ""],
+            ['action="https://other.example"', ""],
+            ['action="http://example.com"', ""],
+            ['action="/signin"', ""],
+            ["", '<button formmethod="get">Continue</button>'],
+            ["", '<button formaction="/session">Continue</button>'],
+            ["", '<button formaction="https://other.example">Continue</button>'],
+            ["", '<input type="password" name="password" autocomplete="current-password">'],
+            ["", '<input name="account" autocomplete="username">'],
+            ["", '<input type="search">'],
+            ["", '<textarea name="message"></textarea>'],
+            ["", "<button>Register</button>"],
+        ]) {
+            document.body.innerHTML = `<form ${form}>
+                <input type="email" name="username" autocomplete="username webauthn">
+                ${extra}</form>`;
+            assert.equal(detectLogin(), undefined, form || extra);
+        }
+    });
     it("discovers late open shadow forms and stops at an obscured host", () => {
         document.body.innerHTML = "<div></div>";
         const host = document.querySelector("div")!;
