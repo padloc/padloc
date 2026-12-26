@@ -7,6 +7,7 @@ import { Input } from "./input";
 import { Textarea } from "./textarea";
 import "./input";
 import "./textarea";
+import { TOTPElement } from "./totp";
 import "./totp";
 import "./button";
 import { Drawer } from "./drawer";
@@ -66,11 +67,18 @@ export class FieldElement extends LitElement {
     @query(".value-input")
     private _valueInput: Input | Textarea;
 
+    @query("pl-totp")
+    private _totp: TOTPElement | null;
+
     @query(".drawer")
     private _drawer: Drawer;
 
     @singleton("pl-note-dialog")
     private _noteDialog: NoteDialog;
+
+    get totpToken() {
+        return this._totp?.token;
+    }
 
     private get _fieldDef() {
         return FIELD_DEFS[this.field.type] || FIELD_DEFS.text;

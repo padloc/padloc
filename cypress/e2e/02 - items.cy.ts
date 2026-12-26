@@ -102,4 +102,48 @@ describe("Items", () => {
             cy.get("main > div.centering").should("contain.text", "did not match any items");
         });
     });
+
+    it("copies one-time passwords while the click is still being handled", () => {
+        cy.unlock(email);
+
+        cy.window().then(async (window) => {
+            const { app, router } = window as any;
+            const Field = [...app.mainVault.items][0].fields[0].constructor;
+            const item = await app.createItem({
+                name: "One-Time Password",
+                vault: app.mainVault,
+                fields: [
+                    new Field({ name: "One-Time Password", type: "totp", value: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ" }),
+                ],
+            });
+            router.go(`items/${item.id}`);
+        });
+
+        // Safari rejects clipboard writes once an asynchronous crypto operation
+        // separates them from the click.
+        const shouldCopyDuringClick = (container: string, copyTarget: string) => {
+            cy.get(container)
+                .find("pl-totp")
+                .should(($totp) => expect(($totp[0] as any).token).to.match(/^\d{6}$/))
+                .then(($totp) => {
+                    cy.get(container)
+                        .find(copyTarget)
+                        .then(($target) => {
+                            const copied: string[] = [];
+                            const { ownerDocument } = $target[0];
+                            const execCommand = cy.stub(ownerDocument, "execCommand").callsFake(() => {
+                                copied.push((ownerDocument.activeElement as HTMLTextAreaElement).value);
+                                return true;
+                            });
+                            $target[0].click();
+                            expect(copied).to.deep.equal([($totp[0] as any).token]);
+                            execCommand.restore();
+                        });
+                });
+        };
+
+        shouldCopyDuringClick("pl-item-view", "pl-button:has(pl-icon[icon='copy'])");
+        cy.get("pl-clipboard").should("have.class", "showing");
+        shouldCopyDuringClick("pl-vault-item-list-item", ".item-field:has(pl-totp)");
+    });
 });

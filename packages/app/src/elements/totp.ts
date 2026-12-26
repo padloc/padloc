@@ -68,6 +68,8 @@ export class TOTPElement extends LitElement {
 
     updated(changes: Map<string, any>) {
         if (changes.has("secret")) {
+            this.token = "";
+            this._counter = 0;
             this._update();
         }
     }
