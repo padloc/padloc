@@ -75,6 +75,43 @@ describe("autofill document", () => {
         assert.equal(prepare(targets)!(values), "partial");
         assert.equal(targets.password!.value, "");
     });
+    it("resolves one step at a time and ignores ambiguous or unsafe forms", () => {
+        for (const [markup, role] of [
+            ['<input autocomplete="section-a username webauthn">', "username"],
+            ['<input type="password" autocomplete="current-password">', "password"],
+            ['<input type="tel" autocomplete="one-time-code">', "totp"],
+            ['<input type="email">', ""],
+            ['<input><input type="password" autocomplete="new-password">', ""],
+            ['<input><input type="password"><button>Register</button>', ""],
+            ['<input><input type="password"><button formaction="https://other.example">Login</button>', ""],
+            ['<input><input type="password"><input type="password">', ""],
+        ]) {
+            document.body.innerHTML = "<form>" + markup + "</form>";
+            assert.equal(Object.keys(detectLogin() || {}).join(), role, markup);
+        }
+        document.body.innerHTML = '<form><input><input type="password"></form>'.repeat(2);
+        assert.equal(detectLogin(), undefined);
+        const first = document.querySelector("input")!;
+        first.focus();
+        assert.equal(detectLogin()?.username, first);
+    });
+    it("discovers late open shadow forms and stops at an obscured host", () => {
+        document.body.innerHTML = "<div></div>";
+        const host = document.querySelector("div")!;
+        const root = host.attachShadow({ mode: "open" });
+        assert.equal(detectLogin(), undefined);
+        root.innerHTML = '<form><input><input type="password"></form>';
+        const inputs = root.querySelectorAll("input");
+        document.elementFromPoint = () => host;
+        inputs.forEach(
+            (input, i) =>
+                (input.getBoundingClientRect = () => ({ left: 0, top: i * 40, width: 140, height: 32 } as DOMRect))
+        );
+        root.elementFromPoint = (_, y) => inputs[Math.floor(y / 40)];
+        assert.equal(detectLogin()?.password, inputs[1]);
+        document.elementFromPoint = () => document.body;
+        assert.equal(detectLogin(), undefined);
+    });
     it("rechecks the original field, form and visibility at the time of writing", () => {
         const input = document.querySelector("input")!;
         for (const change of [

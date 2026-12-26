@@ -4,7 +4,7 @@ import { loginFields } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
-import { Choice, Outcome, pickerPort } from "./protocol";
+import { Choice, Outcome, pickerPort, Values } from "./protocol";
 
 interface Candidate extends Choice {
     itemId: string;
@@ -84,7 +84,7 @@ export class LoginPicker {
         const choices: Candidate[] = [];
         for (const vault of passkeyVaults(this.app)) {
             for (const item of vault.items) {
-                const fields = loginFields(item, target.origin, "login");
+                const fields = loginFields(item, target.origin, target.action);
                 if (!fields) continue;
                 choices.push({
                     id: crypto.randomUUID(),
@@ -92,9 +92,9 @@ export class LoginPicker {
                     vaultId: vault.id,
                     updated: item.updated.getTime(),
                     revision: vault.revision,
-                    name: fields.username.value,
+                    name: fields.username?.value || item.name,
                     description: [item.name, vault.label].join(" · "),
-                    action: "login",
+                    action: target.action,
                     used: this.app.account?.itemLastUsed.get(item.id)?.getTime() || 0,
                 });
             }
@@ -112,9 +112,15 @@ export class LoginPicker {
         const item = lookup();
         if (!item || item.updated.getTime() !== ref.updated) return "changed";
         const fields = loginFields(item, target.origin, ref.action);
-        if (!fields || fields.username.value !== ref.name) return "changed";
+        if (!fields || (fields.username?.value || item.name) !== ref.name) return "changed";
+        const values: Values = {};
+        if (ref.action === "totp" && fields.totp) values.totp = await fields.totp.transform();
+        if ((ref.action === "login" || ref.action === "username") && fields.username)
+            values.username = fields.username.value;
+        if ((ref.action === "login" || ref.action === "password") && fields.password)
+            values.password = fields.password.value;
         const outcome = await target.deliver(
-            { username: fields.username.value, password: fields.password.value },
+            values,
             unlock.expiresAt,
             () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id)
         );

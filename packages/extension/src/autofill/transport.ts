@@ -1,9 +1,11 @@
+import type { LoginAction } from "@padloc/core/src/autofill";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { fillPort, lifetime, Outcome, Role, Values } from "./protocol";
 import { loginOrigin } from "@padloc/core/src/autofill";
 
 export class FillTransport {
     private probes = new Map<string, (port?: Runtime.Port) => void>();
+    private generation = 0;
     private sessions = new Set<FillSession>();
 
     connect(port: Runtime.Port) {
@@ -14,6 +16,7 @@ export class FillTransport {
     }
 
     cancel() {
+        this.generation++;
         for (const reject of this.probes.values()) reject();
         for (const session of this.sessions) session.close();
     }
@@ -23,6 +26,7 @@ export class FillTransport {
         if (windowId === undefined || id === undefined || !url || !url.startsWith("https://") || !tab.active) return;
         const origin = loginOrigin(url);
         if (!origin) return;
+        const generation = this.generation;
         const token = crypto.randomUUID();
         const name = fillPort + token;
         return new Promise<FillSession | undefined>((resolve) => {
@@ -47,9 +51,31 @@ export class FillTransport {
                     resolve(undefined);
                     return;
                 }
-                const session = new FillSession(port, id, windowId, url, origin, () => this.sessions.delete(session));
-                this.sessions.add(session);
-                resolve(session);
+                const handshake = setTimeout(() => {
+                    port.disconnect();
+                    resolve(undefined);
+                }, 1000);
+                const ready = (message: unknown) => {
+                    clearTimeout(handshake);
+                    port.onMessage.removeListener(ready);
+                    const action = (message as { action?: LoginAction })?.action;
+                    if (
+                        this.generation !== generation ||
+                        !action ||
+                        !["login", "username", "password", "totp"].includes(action) ||
+                        (role && role !== action)
+                    ) {
+                        port.disconnect();
+                        resolve(undefined);
+                        return;
+                    }
+                    const session = new FillSession(port, id, windowId, url, origin, action, () =>
+                        this.sessions.delete(session)
+                    );
+                    this.sessions.add(session);
+                    resolve(session);
+                };
+                port.onMessage.addListener(ready);
             };
             this.probes.set(name, finish);
             // This probe has no secrets. Only the responding document's own port
@@ -75,6 +101,7 @@ export class FillSession {
         private windowId: number,
         private url: string,
         readonly origin: string,
+        readonly action: LoginAction,
         private remove: () => void
     ) {
         port.onDisconnect.addListener(() => this.close());

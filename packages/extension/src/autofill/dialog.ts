@@ -208,7 +208,15 @@ export class LoginDialog extends LitElement {
                               <span class="account"
                                   ><bdi>${choice.name}</bdi><small><bdi>${choice.description}</bdi></small></span
                               >
-                              <span class="action">${$l("Fill login")}</span>
+                              <span class="action"
+                                  >${choice.action === "totp"
+                                      ? $l("Fill code")
+                                      : choice.action === "username"
+                                      ? $l("Fill username")
+                                      : choice.action === "password"
+                                      ? $l("Fill password")
+                                      : $l("Fill login")}</span
+                              >
                           </button>`
                       )
                     : html`<p role="status">${$l("No matching accounts")}</p>`}

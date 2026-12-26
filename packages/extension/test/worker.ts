@@ -67,6 +67,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         fills: any[] = [],
         injections: any[] = [];
     const tab = { id: 1, windowId: 2, active: true, url: "https://example.com/login" };
+    let action = "login";
     let badge = "";
     const browser = {
         runtime: {
@@ -116,6 +117,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
                     },
                     disconnect: () => {},
                 });
+                onMessage.emit({ action: msg.role || action });
                 return true;
             },
         },
@@ -187,6 +189,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         fills,
         injections,
         errors,
+        setAction: (value: string) => (action = value),
         get badge() {
             return badge;
         },
@@ -221,6 +224,7 @@ describe("built MV3 worker lifecycle", function () {
                 new Field({ type: FieldType.Username, name: "Username", value: "test-login" }),
                 new Field({ type: FieldType.Password, name: "Password", value: "test-only-secret" }),
                 new Field({ type: FieldType.Url, name: "URL", value: "https://example.com" }),
+                new Field({ type: FieldType.Totp, name: "Code", value: "JBSWY3DPEHPK3PXP" }),
             ],
         });
         vault.items.update(item);
@@ -373,6 +377,32 @@ describe("built MV3 worker lifecycle", function () {
             username: "test-login",
             password: "test-only-secret",
         });
+    });
+
+    it("releases only the requested step and never the TOTP seed", async () => {
+        for (const role of ["username", "password", "totp"]) {
+            worker.setAction(role);
+            const onMessage = event(),
+                messages: any[] = [];
+            worker.browser.runtime.onConnect.emit({
+                name: "padloc-login-picker",
+                sender: { id: "padloc-test", url: worker.browser.runtime.getURL("popup.html") },
+                onMessage,
+                onDisconnect: event(),
+                postMessage: (msg: unknown) => messages.push(msg),
+                disconnect: () => {},
+            });
+            onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: 1, url: "https://example.com/login" });
+            await flush();
+            assert.equal(messages[0].choices[0].action, role);
+            onMessage.emit(messages[0].choices[0].id);
+            await flush();
+            assert.equal(messages[1].result, "filled");
+            const values = worker.fills.pop();
+            assert.deepEqual(Object.keys(values), [role]);
+            if (role === "totp") assert.match(values.totp, /^\d{6}$/);
+        }
+        worker.setAction("login");
     });
 
     it("shares unlock state with the extension UI opened in a tab", async () => {

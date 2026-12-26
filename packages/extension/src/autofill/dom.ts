@@ -76,7 +76,7 @@ export function accepts(input: HTMLInputElement, role: Role) {
 
 export type Targets = Partial<Record<Role, HTMLInputElement>>;
 
-export function prepare(targets: Targets) {
+export function prepare(targets: Targets, automatic = false) {
     const fields = (Object.keys(targets) as Role[]).map((role) => {
         const input = targets[role]!;
         return {
@@ -106,10 +106,15 @@ export function prepare(targets: Targets) {
                 (input.maxLength < 0 || value.length <= input.maxLength)
             );
         };
-        if (!fields.every(ready)) return "changed";
+        const sameGroup = () => {
+            if (!automatic) return true;
+            const current = detectLogin();
+            return current && fields.every(({ input, role }) => current[role] === input);
+        };
+        if (!sameGroup() || !fields.every(ready)) return "changed";
         let written = false;
         for (const field of fields) {
-            if (!ready(field)) return written ? "partial" : "changed";
+            if (!sameGroup() || !ready(field)) return written ? "partial" : "changed";
             const { input, role } = field;
             if (input.value) continue;
             const value = values[role]!;
@@ -123,22 +128,82 @@ export function prepare(targets: Targets) {
     };
 }
 
-export function detectLogin(): Targets | undefined {
-    const groups = new Map<HTMLFormElement, HTMLInputElement[]>();
-    const inputs = document.querySelectorAll("input");
-    if (inputs.length > 200) return;
-    for (const input of Array.from(inputs)) {
-        if (!input.form || !["password", "email", "text", "tel"].includes(input.type)) continue;
-        const group = groups.get(input.form) || [];
-        group.push(input);
-        groups.set(input.form, group);
+function hints(input: HTMLInputElement) {
+    return (input.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/);
+}
+
+function classify(inputs: HTMLInputElement[]): Targets | undefined {
+    if (!inputs.length || inputs.length > 2 || inputs.some((input) => hints(input).includes("new-password"))) return;
+    const [first, second] = inputs;
+    const form = first.form;
+    const intent = [
+        form?.id,
+        form?.getAttribute("action"),
+        ...inputs.map((input) => input.name + " " + input.id),
+        form?.querySelector("button:not([type]),button[type=submit],input[type=submit]")?.textContent?.slice(0, 80),
+    ].join(" ");
+    if (
+        /sign[ _-]?up|register|creat(e|ing) (an? )?account|reset|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i.test(
+            intent
+        )
+    )
+        return;
+    if (second) {
+        if (!second.value && accepts(first, "username") && accepts(second, "password"))
+            return { username: first, password: second };
+        return;
     }
+    const tokens = hints(first);
+    if (first.value) return;
+    if (tokens.includes("one-time-code") && accepts(first, "totp")) return { totp: first };
+    if (tokens.includes("current-password") && accepts(first, "password")) return { password: first };
+    if (
+        (tokens.includes("username") || (first.type === "email" && /sign[ _-]?in|log[ _-]?in/i.test(intent))) &&
+        accepts(first, "username")
+    )
+        return { username: first };
+    return;
+}
+
+// Scan only on demand. A new request sees the latest SPA view. Never resume
+// a previous decision on newly mounted nodes, even if they look identical.
+export function detectLogin(): Targets | undefined {
+    const groups = new Map<Element, HTMLInputElement[]>();
+    let budget = 5000,
+        controls = 0;
+    function collect(root: Document | ShadowRoot, depth: number): boolean {
+        if (depth > 10) return false;
+        const walker = document.createTreeWalker(root, 1);
+        for (let node = walker.nextNode() as Element | null; node; node = walker.nextNode() as Element | null) {
+            if (--budget < 0) return false;
+            if (node.shadowRoot && !collect(node.shadowRoot, depth + 1)) return false;
+            if (
+                !(node instanceof HTMLInputElement) ||
+                !["password", "text", "email", "tel", "number"].includes(node.type)
+            )
+                continue;
+            if (++controls > 200) return false;
+            const owner =
+                node.form ||
+                node.closest('[role="form"],[role="dialog"],fieldset') ||
+                node.parentElement ||
+                (root instanceof ShadowRoot ? root.host : null);
+            if (!owner) continue;
+            const group = groups.get(owner) || [];
+            group.push(node);
+            groups.set(owner, group);
+        }
+        return true;
+    }
+    if (!collect(document, 0)) return;
+    let focus = document.activeElement;
+    while (focus?.shadowRoot?.activeElement) focus = focus.shadowRoot.activeElement;
     const matches: Targets[] = [];
     for (const group of groups.values()) {
-        if (group.length !== 2) continue;
-        const [username, password] = group;
-        if (!password.value && accepts(username, "username") && accepts(password, "password"))
-            matches.push({ username, password });
+        const match = classify(group);
+        if (!match) continue;
+        if (group.some((input) => input === focus)) return match;
+        matches.push(match);
     }
     return matches.length === 1 ? matches[0] : undefined;
 }

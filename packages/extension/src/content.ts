@@ -41,10 +41,19 @@ function install() {
         const role: Role | undefined = data.role;
         if (role && (!context || context.url !== url || Date.now() >= context.until)) return Promise.resolve(false);
         const targets = role ? { [role]: context!.input } : detectLogin();
-        const write = targets && prepare(targets);
+        const write = targets && prepare(targets, !role);
         context = undefined;
         if (!write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
+        const action =
+            targets?.username && targets?.password
+                ? "login"
+                : targets?.username
+                ? "username"
+                : targets?.password
+                ? "password"
+                : "totp";
+        port.postMessage({ action });
         const until = Date.now() + lifetime;
         const close = () => {
             cleanup();
