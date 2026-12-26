@@ -1,3 +1,4 @@
+import { LoginPicker } from "./autofill/picker";
 import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { FillTransport } from "./autofill/transport";
@@ -30,6 +31,12 @@ class ExtensionBackground {
         async () => (await this._restoreUnlockState())?.unlockId
     );
     private _fills = new FillTransport();
+    private _picker = new LoginPicker(
+        this.app,
+        this._fills,
+        (fn) => this._run(fn),
+        () => this._restoreUnlockState()
+    );
     private _fields = new Map<
         string,
         { vaultId: string; itemId: string; index: number; updated: number; role: Role; unlockId: string }
@@ -41,6 +48,7 @@ class ExtensionBackground {
     constructor() {
         browser.runtime.onConnect.addListener((port) => {
             this._fills.connect(port);
+            this._picker.connect(port);
             this._passkeys.connect(port);
         });
         // Register listeners synchronously on every worker start. Every handler

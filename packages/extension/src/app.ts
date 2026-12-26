@@ -12,7 +12,7 @@ import { Storable } from "@padloc/core/src/storage";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import type { PasskeyApprovalDialog } from "./passkeys/dialog";
-// import { messageTab } from "./message";
+import { LoginDialog } from "./autofill/dialog";
 
 const notifyStateChanged = debounce(() => {
     browser.runtime.sendMessage({
@@ -208,6 +208,7 @@ export class ExtensionApp extends App {
     }
 
     private async _lockPopup() {
+        this.querySelector("pl-login-picker")?.remove();
         this._unlockEpoch++;
         this._unlockId = undefined;
         this._isLocked = true;
@@ -314,20 +315,22 @@ export class ExtensionApp extends App {
             void this._enableBiometricAuth(new CustomEvent("enable-biometric-auth"));
         }
 
-        // this._autoFill(
-        //     new CustomEvent("auto-fill", {
-        //         detail: {
-        //             item: {
-        //                 name: "Test",
-        //                 fields: [
-        //                     { name: "username", value: "martin@maklesoft.com" },
-        //                     { name: "password", value: "mypassword" }
-        //                 ]
-        //             } as VaultItem,
-        //             index: 0
-        //         }
-        //     })
-        // );
+        if (!savedPasskeyId) void this._offerLogin();
+    }
+
+    private async _offerLogin() {
+        const id = this._unlockId;
+        if (!id || location.search || this.app.state.locked) return;
+        const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
+        if (
+            !tab?.url?.startsWith("https://") ||
+            id !== this._unlockId ||
+            this.app.state.locked ||
+            this.querySelector("pl-login-picker")
+        )
+            return;
+        const picker = this.appendChild(new LoginDialog());
+        picker.connect(id, tab);
     }
 
     async stateChanged() {
@@ -385,6 +388,7 @@ export class ExtensionApp extends App {
             if (epoch === this._unlockEpoch && unlockState) {
                 this._unlockId = unlockState.id;
                 passkeyApproval?.resume(unlockState.id);
+                if (!passkeyApproval) void this._offerLogin();
                 if (this._handoffToken) {
                     // Completion closes this very page. Its message channel
                     // may disappear before a reply; that is not an unlock failure.
@@ -410,6 +414,7 @@ export class ExtensionApp extends App {
     }
 
     _locked() {
+        this.querySelector("pl-login-picker")?.remove();
         this._unlockEpoch++;
         this._unlockId = undefined;
         browser.runtime.sendMessage({
@@ -468,14 +473,6 @@ export class ExtensionApp extends App {
         document.addEventListener("dragleave", dragleave, { once: true });
         event.target!.addEventListener("dragend", dragend, { once: true });
         // document.addEventListener("drag", drag);
-
-        // const field = item.fields[index];
-        // const value = await transformedValue(field);
-        //
-        // await messageTab({
-        //     type: "fillOnDrop",
-        //     value
-        // });
     }
 }
 

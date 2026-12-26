@@ -218,6 +218,7 @@ describe("built MV3 worker lifecycle", function () {
             id: "test-item",
             name: "Example Login",
             fields: [
+                new Field({ type: FieldType.Username, name: "Username", value: "test-login" }),
                 new Field({ type: FieldType.Password, name: "Password", value: "test-only-secret" }),
                 new Field({ type: FieldType.Url, name: "URL", value: "https://example.com" }),
             ],
@@ -342,6 +343,36 @@ describe("built MV3 worker lifecycle", function () {
         click();
         await flush();
         assert.equal(worker.fills.length, 1, "stale menu");
+    });
+
+    it("only lets the toolbar choose a login once and keeps secrets out of suggestions", async () => {
+        const onMessage = event(),
+            onDisconnect = event(),
+            messages: any[] = [];
+        const port = {
+            name: "padloc-login-picker",
+            sender: { id: "padloc-test", url: worker.browser.runtime.getURL("popup.html") },
+            onMessage,
+            onDisconnect,
+            postMessage: (msg: unknown) => messages.push(msg),
+            disconnect: () => onDisconnect.emit(),
+        };
+        worker.browser.runtime.onConnect.emit({ ...port, sender: { ...port.sender, tab: { id: 3 } } });
+        assert.equal(onMessage.listeners.length, 0);
+        worker.browser.runtime.onConnect.emit(port);
+        onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: 1, url: "https://example.com/login" });
+        await flush();
+        assert.equal(messages[0].choices[0].name, "test-login");
+        assert.ok(!JSON.stringify(messages).includes("test-only-secret"));
+        onMessage.emit(messages[0].choices[0].id);
+        onMessage.emit(messages[0].choices[0].id);
+        await flush();
+        assert.equal(messages[1].result, "filled");
+        assert.equal(worker.fills.length, 2);
+        assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), {
+            username: "test-login",
+            password: "test-only-secret",
+        });
     });
 
     it("shares unlock state with the extension UI opened in a tab", async () => {

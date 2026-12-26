@@ -18,7 +18,7 @@ export class FillTransport {
         for (const session of this.sessions) session.close();
     }
 
-    async prepare(tab: Tabs.Tab, role: Role) {
+    async prepare(tab: Tabs.Tab, role?: Role) {
         const { id, url, windowId } = tab;
         if (windowId === undefined || id === undefined || !url || !url.startsWith("https://") || !tab.active) return;
         const origin = loginOrigin(url);

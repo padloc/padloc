@@ -122,3 +122,23 @@ export function prepare(targets: Targets) {
         return written ? "filled" : "changed";
     };
 }
+
+export function detectLogin(): Targets | undefined {
+    const groups = new Map<HTMLFormElement, HTMLInputElement[]>();
+    const inputs = document.querySelectorAll("input");
+    if (inputs.length > 200) return;
+    for (const input of Array.from(inputs)) {
+        if (!input.form || !["password", "email", "text", "tel"].includes(input.type)) continue;
+        const group = groups.get(input.form) || [];
+        group.push(input);
+        groups.set(input.form, group);
+    }
+    const matches: Targets[] = [];
+    for (const group of groups.values()) {
+        if (group.length !== 2) continue;
+        const [username, password] = group;
+        if (!password.value && accepts(username, "username") && accepts(password, "password"))
+            matches.push({ username, password });
+    }
+    return matches.length === 1 ? matches[0] : undefined;
+}

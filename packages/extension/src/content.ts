@@ -1,5 +1,5 @@
 import browser, { Runtime } from "webextension-polyfill";
-import { prepare } from "./autofill/dom";
+import { prepare, detectLogin } from "./autofill/dom";
 import { fillPort, lifetime, Role } from "./autofill/protocol";
 
 function install() {
@@ -37,9 +37,11 @@ function install() {
         const url = location.href;
         const current = () =>
             document.visibilityState === "visible" && location.href === url && self.origin === location.origin;
-        if (!current() || !context || context.url !== url || Date.now() >= context.until) return Promise.resolve(false);
-        const role: Role = data.role;
-        const write = prepare({ [role]: context.input });
+        if (!current()) return Promise.resolve(false);
+        const role: Role | undefined = data.role;
+        if (role && (!context || context.url !== url || Date.now() >= context.until)) return Promise.resolve(false);
+        const targets = role ? { [role]: context!.input } : detectLogin();
+        const write = targets && prepare(targets);
         context = undefined;
         if (!write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });

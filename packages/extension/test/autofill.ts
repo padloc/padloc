@@ -1,7 +1,7 @@
 import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { loginOrigin } from "@padloc/core/src/autofill";
-import { prepare } from "../src/autofill/dom";
+import { prepare, detectLogin } from "../src/autofill/dom";
 
 describe("autofill destination", () => {
     it("requires explicit HTTPS origins and preserves non-default ports", () => {
@@ -56,6 +56,24 @@ describe("autofill document", () => {
         originals.forEach((value, key) =>
             value ? Object.defineProperty(globalThis, key, value) : Reflect.deleteProperty(globalThis, key)
         );
+    });
+    it("fills one pair, never submits and stops if the username event replaces the password", () => {
+        document.body.innerHTML = '<form><input type="email"><input type="password"></form>';
+        const targets = detectLogin()!;
+        let events = 0;
+        document.addEventListener("input", () => events++);
+        document.addEventListener("submit", () => assert.fail("submitted"));
+        const values = { username: "test@example.com", password: "secret" };
+        assert.equal(prepare(targets)!(values), "filled");
+        assert.equal(events, 2);
+        targets.username!.value = "other";
+        targets.password!.value = "";
+        assert.equal(prepare(targets)!(values), "changed");
+        assert.equal(targets.password!.value, "");
+        targets.username!.value = "";
+        targets.username!.addEventListener("input", () => targets.password!.replaceWith(targets.password!.cloneNode()));
+        assert.equal(prepare(targets)!(values), "partial");
+        assert.equal(targets.password!.value, "");
     });
     it("rechecks the original field, form and visibility at the time of writing", () => {
         const input = document.querySelector("input")!;

@@ -18,3 +18,19 @@ export function loginOrigin(value: string): string | undefined {
 export function matchesLogin(item: VaultItem, origin: string) {
     return item.fields.some((field) => field.type === FieldType.Url && loginOrigin(field.value) === origin);
 }
+
+export type LoginAction = "login";
+
+// Candidate projection is independent of the browser DOM. Ambiguous credentials
+// remain available through explicit manual field selection.
+export function loginFields(item: VaultItem, origin: string, action: LoginAction) {
+    if (!matchesLogin(item, origin)) return;
+    const fields = (type: FieldType) => item.fields.filter((field) => field.type === type && field.value);
+    const names = fields(FieldType.Username);
+    const identifiers = names.length ? names : fields(FieldType.Email);
+    const passwords = fields(FieldType.Password);
+    if (action === "login" && identifiers.length === 1 && passwords.length === 1) {
+        return { username: identifiers[0], password: passwords[0] };
+    }
+    return;
+}
