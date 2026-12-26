@@ -3,6 +3,7 @@ import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { FillTransport } from "./autofill/transport";
 import { Role } from "./autofill/protocol";
+import { manualRole } from "./autofill/options";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
@@ -70,9 +71,9 @@ class ExtensionBackground {
                 msg &&
                 typeof msg === "object" &&
                 "type" in msg &&
-                (msg.type === "inlineLabel" || msg.type === "openInlinePicker")
+                (msg.type === "inlineLabel" || msg.type === "openInlinePicker" || msg.type === "beginInline")
             ) {
-                return this._inline(sender, msg.type === "openInlinePicker").catch(() => false);
+                return this._inline(sender, msg.type).catch(() => false);
             }
             if (
                 !isMessage(msg) ||
@@ -81,7 +82,7 @@ class ExtensionBackground {
             ) {
                 return;
             }
-            if (["loggedOut", "locked", "unlocked"].includes(msg.type)) this._fills.cancel();
+            if (["loggedOut", "locked", "unlocked"].includes(msg.type)) this._picker.cancel();
             // popup.html is also a trusted extension page when opened in a
             // browser tab. Content scripts have the host page's sender URL,
             // so the exact extension URL check still excludes them.
@@ -103,7 +104,7 @@ class ExtensionBackground {
         });
         browser.tabs.onUpdated.addListener(() => this._refresh());
         browser.tabs.onActivated.addListener(() => {
-            this._fills.cancel();
+            this._picker.cancel();
             this._refresh();
         });
         browser.contextMenus.onClicked.addListener((info: Menus.OnClickData, tab?: Tabs.Tab) => {
@@ -129,7 +130,7 @@ class ExtensionBackground {
         this._refresh();
     }
 
-    private async _inline(sender: Runtime.MessageSender, open: boolean) {
+    private async _inline(sender: Runtime.MessageSender, operation: string) {
         await this._ready;
         if (!this.app.settings.extensionInline || !browser.action.openPopup || !sender.url?.startsWith("https://"))
             return false;
@@ -141,7 +142,7 @@ class ExtensionBackground {
             const { version } = await browser.runtime.getBrowserInfo();
             if (!(parseInt(version, 10) >= 149)) return false;
         }
-        if (!open) return $l("Open Padloc");
+        if (operation === "inlineLabel") return $l("Open Padloc");
         const tab = await browser.tabs.get(sender.tab.id);
         if (
             !tab.active ||
@@ -150,6 +151,11 @@ class ExtensionBackground {
             !(await browser.windows.get(tab.windowId)).focused
         )
             return false;
+        if (operation === "beginInline") {
+            if (process.env.PL_EXTENSION_BROWSER !== "chromium" || !this.app.settings.extensionInlinePicker)
+                return false;
+            return this._run(() => this._picker.grant(tab, sender));
+        }
         await browser.action.openPopup({ windowId: tab.windowId });
         return true;
     }
@@ -217,7 +223,7 @@ class ExtensionBackground {
     }
 
     private async _lock(includeLockedRequests = true) {
-        this._fills.cancel();
+        this._picker.cancel();
         this._passkeys.cancelAll(includeLockedRequests);
         await this._biometricHandoff.cancel();
         await this._unlockStateStore.clear();
@@ -436,12 +442,6 @@ class ExtensionBackground {
             }
         }
     }
-}
-
-function manualRole(type: string): Role | undefined {
-    if (type === "email") return "username";
-    if (type === "username" || type === "password" || type === "totp") return type;
-    return;
 }
 
 new ExtensionBackground();

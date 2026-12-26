@@ -2256,6 +2256,14 @@
     "在登录字段中显示 Padloc"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "在登录字段旁选择账户"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "解锁和通行密钥始终在浏览器弹出窗口中打开。"
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "点击图标打开 Padloc。在浏览器弹出窗口中选择账户即可填充。"
   ],
@@ -3012,6 +3020,10 @@
     "浏览保险库"
   ],
   [
+    "Open Padloc",
+    "打开 Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc 无法完成请求。请检查密码库能否同步，或选择其他提供商。"
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "打开 Padloc 即可查看与您共享的密码库。"
-  ],
-  [
-    "Open Padloc",
-    "打开 Padloc"
   ],
   [
     "If this was you, no action is needed.",

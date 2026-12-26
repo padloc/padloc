@@ -2256,6 +2256,14 @@
     "Visa Padloc i inloggningsfält"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Välj konton intill inloggningsfälten"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Upplåsning och nycklar öppnas alltid i webbläsarens popupfönster."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Ikonen öppnar Padloc. Välj ett konto i webbläsarens popupfönster för att fylla i fälten."
   ],
@@ -3012,6 +3020,10 @@
     "Bläddra bland valv"
   ],
   [
+    "Open Padloc",
+    "Öppna Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc kunde inte slutföra begäran. Kontrollera att valvet kan synkroniseras eller välj en annan leverantör."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Öppna Padloc för att se valven som har delats med dig."
-  ],
-  [
-    "Open Padloc",
-    "Öppna Padloc"
   ],
   [
     "If this was you, no action is needed.",

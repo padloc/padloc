@@ -2256,6 +2256,14 @@
     "Näytä Padloc kirjautumiskentissä"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Valitse tili kirjautumiskentän vierestä"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Lukituksen avaus ja pääsyavaimet avautuvat aina selaimen ponnahdusikkunassa."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Kuvake avaa Padlocin. Täytä kentät valitsemalla tili selaimen ponnahdusikkunassa."
   ],
@@ -3012,6 +3020,10 @@
     "Selaa holveja"
   ],
   [
+    "Open Padloc",
+    "Avaa Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc ei voinut suorittaa pyyntöä loppuun. Tarkista, että holvin voi synkronoida, tai valitse toinen palveluntarjoaja."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Avaa Padloc, niin näet kanssasi jaetut holvit."
-  ],
-  [
-    "Open Padloc",
-    "Avaa Padloc"
   ],
   [
     "If this was you, no action is needed.",

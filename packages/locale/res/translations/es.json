@@ -2256,6 +2256,14 @@
     "Mostrar Padloc en los campos de acceso"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Elegir cuentas junto a los campos de inicio de sesión"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "El desbloqueo y las llaves de acceso siempre se abren en la ventana emergente del navegador."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "El icono abre Padloc. Elige una cuenta en la ventana emergente del navegador para rellenar los campos."
   ],
@@ -3012,6 +3020,10 @@
     "Explorar bóvedas"
   ],
   [
+    "Open Padloc",
+    "Abrir Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc no ha podido completar la solicitud. Comprueba que el almacén se pueda sincronizar o elige otro proveedor."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Abre Padloc para ver los almacenes que han compartido contigo."
-  ],
-  [
-    "Open Padloc",
-    "Abrir Padloc"
   ],
   [
     "If this was you, no action is needed.",

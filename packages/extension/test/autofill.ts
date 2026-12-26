@@ -2,6 +2,8 @@ import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
+import { placement, unchanged } from "../src/autofill/placement";
+import { loginOptions } from "../src/autofill/options";
 import { prepare, detectLogin } from "../src/autofill/dom";
 
 describe("autofill destination", () => {
@@ -41,6 +43,43 @@ describe("autofill destination", () => {
         item.fields.splice(3);
         item.fields.push(new Field({ type: FieldType.Password, value: "another" }));
         assert.equal(loginFields(item, origin, "login"), undefined);
+    });
+});
+
+describe("inline login picker", () => {
+    it("only offers compatible typed fields and never guesses a pair between duplicate passwords", () => {
+        const origin = "https://example.com";
+        const item = new VaultItem({
+            fields: [
+                new Field({ type: FieldType.Url, value: origin }),
+                new Field({ type: FieldType.Username, name: "Handle", value: "user" }),
+                new Field({ type: FieldType.Email, name: "Mail", value: "user@example.com" }),
+                new Field({ type: FieldType.Text, name: "Password", value: "private text" }),
+                new Field({ type: FieldType.Password, name: "Current", value: "secret" }),
+                new Field({ type: FieldType.Totp, name: "Code", value: "seed" }),
+            ],
+        });
+        const fields = (action: Parameters<typeof loginOptions>[2]) =>
+            loginOptions(item, origin, action).map((o) => o.index);
+        assert.deepEqual(fields("login"), [undefined, 1, 2, 4]);
+        assert.deepEqual(fields("username"), [1, 2]);
+        assert.deepEqual(fields("email"), [2]);
+        assert.deepEqual(fields("password"), [4]);
+        assert.deepEqual(fields("totp"), [5]);
+        item.fields.push(new Field({ type: FieldType.Password, name: "Additional", value: "secret2" }));
+        assert.deepEqual(fields("login"), [1, 2, 4, 6]);
+        assert.deepEqual(loginOptions(item, "https://other.example", "login"), []);
+    });
+    it("keeps the picker outside every selected field and rejects clipped or cramped layouts", () => {
+        const field = { left: 300, right: 600, top: 60, bottom: 100 };
+        const second = { ...field, top: 120, bottom: 160 };
+        assert.ok(placement([field, second], 800, 600)!.top > second.bottom);
+        const above = placement([{ ...field, top: 450, bottom: 490 }], 800, 500)!;
+        assert.ok(above.top + above.height < 450);
+        assert.equal(placement([field], 280, 700), undefined);
+        assert.equal(placement([field], 640, 180), undefined);
+        assert.equal(placement([{ ...field, left: -1 }], 800, 600), undefined);
+        assert.ok(!unchanged(field, { ...field, top: 71 }));
     });
 });
 
@@ -98,6 +137,16 @@ describe("autofill document", () => {
         assert.equal(prepare(targets)!(values), "partial");
         assert.equal(targets.password!.value, "");
     });
+    it("stops a full login if the picker loses approval during the username event", () => {
+        document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
+        const targets = detectLogin()!;
+        let visible = true;
+        const write = prepare(targets, true, targets.username, () => visible)!;
+        targets.username!.addEventListener("input", () => (visible = false));
+        assert.equal(write({ username: "demo", password: "secret" }), "partial");
+        assert.equal(targets.username!.value, "demo");
+        assert.equal(targets.password!.value, "");
+    });
     it("requires explicit password-only approval and preserves the same username control and value", () => {
         document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
         const pair = detectLogin()!;
@@ -105,18 +154,37 @@ describe("autofill document", () => {
         const before = prepare(pair, true)!;
         assert.equal(before(values), "changed");
         pair.username!.value = "typed";
-        assert.equal(before(values, true), "changed");
+        assert.equal(before(values, "password"), "changed");
         assert.equal(pair.password!.value, "");
         const write = prepare(pair, true)!;
-        assert.equal(write({ ...values, username: "typed" }, true), "changed");
-        assert.equal(write(values, true), "filled");
+        assert.equal(write({ ...values, username: "typed" }, "password"), "changed");
+        assert.equal(write(values, "password"), "filled");
         assert.equal(pair.username!.value, "typed");
         assert.equal(pair.password!.value, "secret");
         pair.password!.value = "";
         const replaced = prepare(pair, true)!;
         pair.username!.replaceWith(pair.username!.cloneNode());
-        assert.equal(replaced(values, true), "changed");
+        assert.equal(replaced(values, "password"), "changed");
         assert.equal(pair.password!.value, "");
+    });
+    it("binds a username-only selection to the original pair after focus moves to the picker", () => {
+        document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>'.repeat(2);
+        const first = document.querySelector("input")!;
+        const pair = detectLogin(first)!;
+        assert.equal(detectLogin(), undefined);
+        const write = prepare(pair, true, first)!;
+        assert.equal(write({ username: "demo", password: "secret" }, "username"), "changed");
+        assert.equal(write({ password: "secret" }, "username"), "changed");
+        const old = pair.password!;
+        old.disabled = true;
+        assert.equal(write({ username: "demo" }, "username"), "changed");
+        old.disabled = false;
+        assert.equal(write({ username: "demo" }, "username"), "filled");
+        assert.equal(first.value, "demo");
+        assert.equal(old.value, "");
+        first.value = "";
+        first.replaceWith(first.cloneNode());
+        assert.equal(write({ username: "demo" }, "username"), "changed");
     });
     it("recognizes GitHub's sign-in pair without targeting the hidden anti-bot field", () => {
         document.body.innerHTML = `

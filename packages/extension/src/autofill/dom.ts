@@ -149,7 +149,7 @@ export function accepts(input: HTMLInputElement, role: Role, emailStep = false) 
 
 export type Targets = Partial<Record<Role, HTMLInputElement>>;
 
-export function prepare(targets: Targets, automatic = false) {
+export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputElement, approved?: () => boolean) {
     const fields = (Object.keys(targets) as Role[]).map((role) => {
         const input = targets[role]!;
         return {
@@ -170,13 +170,20 @@ export function prepare(targets: Targets, automatic = false) {
         accepts(input, role, emailStep);
     if (!fields.length || !fields.every(valid)) return;
     const originalUsername = targets.username?.value;
-    return (values: Values, passwordOnly = false): Outcome => {
-        // A password-only choice for a pair still binds both original controls.
-        // Leave the identifier alone and reject a switch while the popup is open.
-        if (passwordOnly && (!automatic || !targets.username || !targets.password || values.username !== undefined))
+    return (values: Values, only?: "username" | "password"): Outcome => {
+        // Partial fills still bind and revalidate both original controls.
+        if (
+            only !== undefined &&
+            ((only !== "username" && only !== "password") ||
+                !automatic ||
+                !targets.username ||
+                !targets.password ||
+                Object.keys(values).length !== 1 ||
+                !values[only])
+        )
             return "changed";
         if (emailStep && (!isLoginEmail(values.username) || Object.keys(values).length !== 1)) return "changed";
-        const selected = passwordOnly ? fields.filter(({ role }) => role === "password") : fields;
+        const selected = only ? fields.filter(({ role }) => role === only) : fields;
         const ready = (field: (typeof fields)[number]) => {
             const { role, input } = field;
             const value = values[role];
@@ -189,18 +196,20 @@ export function prepare(targets: Targets, automatic = false) {
         };
         const sameGroup = () => {
             if (!automatic) return true;
-            const current = detectLogin();
+            const current = detectLogin(anchor);
             return (
                 current &&
                 Object.keys(current).length === fields.length &&
-                (!passwordOnly || targets.username!.value === originalUsername) &&
+                (!only || targets.username!.value === originalUsername) &&
                 fields.every((field) => current[field.role] === field.input && valid(field))
             );
         };
         if (!sameGroup() || !selected.every(ready)) return "changed";
         let written = false;
         for (const field of selected) {
-            if (!sameGroup() || !ready(field)) return written ? "partial" : "changed";
+            // A site can move a field or change focus synchronously in its
+            // username input handler. Check the picker again before each write.
+            if (!sameGroup() || !ready(field) || (approved && !approved())) return written ? "partial" : "changed";
             const { input, role } = field;
             if (input.value) continue;
             const value = values[role]!;
@@ -284,7 +293,7 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
 
 // Scan only on demand. A new request sees the latest SPA view. Never resume
 // a previous decision on newly mounted nodes, even if they look identical.
-export function detectLogin(): Targets | undefined {
+export function detectLogin(anchor?: HTMLInputElement): Targets | undefined {
     const groups = new Map<Element, HTMLInputElement[]>();
     let budget = 5000,
         controls = 0;
@@ -313,7 +322,7 @@ export function detectLogin(): Targets | undefined {
         return true;
     }
     if (!collect(document, 0)) return;
-    let focus = document.activeElement;
+    let focus = anchor || document.activeElement;
     while (focus?.shadowRoot?.activeElement) focus = focus.shadowRoot.activeElement;
     const matches: Targets[] = [];
     for (const group of groups.values()) {
@@ -322,5 +331,5 @@ export function detectLogin(): Targets | undefined {
         if (group.some((input) => input === focus)) return match;
         matches.push(match);
     }
-    return matches.length === 1 ? matches[0] : undefined;
+    return !anchor && matches.length === 1 ? matches[0] : undefined;
 }

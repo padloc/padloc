@@ -2256,6 +2256,14 @@
     "Padloc in Anmeldefeldern anzeigen"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Konten direkt am Anmeldefeld auswählen"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Entsperren und Passkeys werden immer im Browser-Popup geöffnet."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Das Symbol öffnet Padloc. Wähle im Browser-Popup ein Konto aus, um die Felder auszufüllen."
   ],
@@ -3012,6 +3020,10 @@
     "Tresore durchsuchen"
   ],
   [
+    "Open Padloc",
+    "Padloc öffnen"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc konnte die Anfrage nicht abschließen. Prüfe, ob der Tresor synchronisiert werden kann, oder wähle einen anderen Anbieter."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Öffne Padloc, um die mit dir geteilten Tresore zu sehen."
-  ],
-  [
-    "Open Padloc",
-    "Padloc öffnen"
   ],
   [
     "If this was you, no action is needed.",

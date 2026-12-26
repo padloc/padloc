@@ -2256,6 +2256,14 @@
     ""
   ],
   [
+    "Choose accounts beside sign-in fields",
+    ""
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    ""
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     ""
   ],
@@ -3012,6 +3020,10 @@
     ""
   ],
   [
+    "Open Padloc",
+    ""
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     ""
   ],
@@ -3497,10 +3509,6 @@
   ],
   [
     "Open Padloc to see the vaults shared with you.",
-    ""
-  ],
-  [
-    "Open Padloc",
     ""
   ],
   [

@@ -2256,6 +2256,14 @@
     "Vis Padloc i loginfelter"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Vælg konti ved loginfelterne"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Oplåsning og adgangsnøgler åbnes altid i browserens pop op-vindue."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Ikonet åbner Padloc. Vælg en konto i browserens pop op-vindue for at udfylde felterne."
   ],
@@ -3012,6 +3020,10 @@
     "Gennemse bokse"
   ],
   [
+    "Open Padloc",
+    "Åbn Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc kunne ikke gennemføre anmodningen. Kontrollér, at boksen kan synkroniseres, eller vælg en anden udbyder."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Åbn Padloc for at se de bokse, der er delt med dig."
-  ],
-  [
-    "Open Padloc",
-    "Åbn Padloc"
   ],
   [
     "If this was you, no action is needed.",

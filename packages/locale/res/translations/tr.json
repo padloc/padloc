@@ -2256,6 +2256,14 @@
     "Giriş alanlarında Padloc’u göster"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Oturum açma alanlarının yanında hesap seç"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Kilit açma ve geçiş anahtarları her zaman tarayıcının açılır penceresinde açılır."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Simge Padloc’u açar. Alanları doldurmak için tarayıcının açılır penceresinden bir hesap seçin."
   ],
@@ -3012,6 +3020,10 @@
     "Kasaları görüntüle"
   ],
   [
+    "Open Padloc",
+    "Padloc’u aç"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc isteği tamamlayamadı. Kasanın eşitlenebildiğini kontrol edin veya başka bir sağlayıcı seçin."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Sizinle paylaşılan kasaları görmek için Padloc’u açın."
-  ],
-  [
-    "Open Padloc",
-    "Padloc’u aç"
   ],
   [
     "If this was you, no action is needed.",

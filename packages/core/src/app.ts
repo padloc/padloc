@@ -77,6 +77,7 @@ export class Settings extends Serializable {
     /** Enable badge on web extension icon */
     extensionBadge = true;
     extensionInline = false;
+    extensionInlinePicker = false;
     /** Unmask Fields on hover */
     unmaskFieldsOnHover = true;
 }

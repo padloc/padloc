@@ -2256,6 +2256,14 @@
     "Mostra Padloc nei campi di accesso"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Scegli gli account accanto ai campi di accesso"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Lo sblocco e le passkey si aprono sempre nella finestra a comparsa del browser."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "L’icona apre Padloc. Scegli un account nella finestra del browser per compilare i campi."
   ],
@@ -3012,6 +3020,10 @@
     "Sfoglia casseforti"
   ],
   [
+    "Open Padloc",
+    "Apri Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc non ha potuto completare la richiesta. Verifica che l’archivio possa essere sincronizzato o scegli un altro fornitore."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Apri Padloc per vedere gli archivi condivisi con te."
-  ],
-  [
-    "Open Padloc",
-    "Apri Padloc"
   ],
   [
     "If this was you, no action is needed.",

@@ -2256,6 +2256,14 @@
     "로그인 입력란에 Padloc 표시"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "로그인 필드 옆에서 계정 선택"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "잠금 해제와 패스키는 항상 브라우저 팝업에서 열립니다."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "아이콘을 누르면 Padloc이 열립니다. 브라우저 팝업에서 계정을 선택하면 정보가 입력됩니다."
   ],
@@ -3012,6 +3020,10 @@
     "보관함 둘러보기"
   ],
   [
+    "Open Padloc",
+    "Padloc 열기"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc에서 요청을 완료할 수 없습니다. 보관함을 동기화할 수 있는지 확인하거나 다른 제공업체를 선택하세요."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Padloc을 열어 공유받은 보관함을 확인하세요."
-  ],
-  [
-    "Open Padloc",
-    "Padloc 열기"
   ],
   [
     "If this was you, no action is needed.",

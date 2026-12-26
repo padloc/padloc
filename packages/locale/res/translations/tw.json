@@ -2256,6 +2256,14 @@
     "在登入欄位顯示 Padloc"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "在登入欄位旁選擇帳號"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "解鎖和通行密鑰一律在瀏覽器的彈出式視窗中開啟。"
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "點選圖示開啟 Padloc。在瀏覽器彈出式視窗中選取帳號即可填寫。"
   ],
@@ -3012,6 +3020,10 @@
     "瀏覽保管庫"
   ],
   [
+    "Open Padloc",
+    "開啟 Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc 無法完成要求。請確認密碼庫能否同步，或選擇其他提供者。"
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "開啟 Padloc 即可查看與您共享的密碼庫。"
-  ],
-  [
-    "Open Padloc",
-    "開啟 Padloc"
   ],
   [
     "If this was you, no action is needed.",

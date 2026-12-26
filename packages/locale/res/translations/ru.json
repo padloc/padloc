@@ -2256,6 +2256,14 @@
     "Показывать Padloc в полях входа"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Выбирать аккаунт рядом с полями входа"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Разблокировка и ключи доступа всегда открываются во всплывающем окне браузера."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Значок открывает Padloc. Чтобы заполнить поля, выберите аккаунт во всплывающем окне браузера."
   ],
@@ -3012,6 +3020,10 @@
     "Открыть хранилища"
   ],
   [
+    "Open Padloc",
+    "Открыть Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc не удалось выполнить запрос. Проверьте, может ли хранилище синхронизироваться, или выберите другого поставщика."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Откройте Padloc, чтобы увидеть хранилища, к которым вам предоставили доступ."
-  ],
-  [
-    "Open Padloc",
-    "Открыть Padloc"
   ],
   [
     "If this was you, no action is needed.",

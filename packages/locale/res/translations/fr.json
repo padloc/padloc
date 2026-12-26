@@ -2256,6 +2256,14 @@
     "Afficher Padloc dans les champs de connexion"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Choisir un compte à côté des champs de connexion"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Le déverrouillage et les clés d’accès s’ouvrent toujours dans la fenêtre de l’extension."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "L’icône ouvre Padloc. Choisissez un compte dans la fenêtre du navigateur pour remplir les champs."
   ],
@@ -3012,6 +3020,10 @@
     "Parcourir les coffres"
   ],
   [
+    "Open Padloc",
+    "Ouvrir Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc n’a pas pu traiter la demande. Vérifiez que le coffre-fort peut être synchronisé ou choisissez un autre fournisseur."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Ouvrez Padloc pour voir les coffres-forts partagés avec vous."
-  ],
-  [
-    "Open Padloc",
-    "Ouvrir Padloc"
   ],
   [
     "If this was you, no action is needed.",

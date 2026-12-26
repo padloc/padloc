@@ -1,0 +1,50 @@
+import { loginFields, matchesLogin } from "@padloc/core/src/autofill";
+import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
+import { translate as $l } from "@padloc/locale/src/translate";
+import { isLoginEmail, LoginStep, Role } from "./protocol";
+
+export function manualRole(type: FieldType): Role | undefined {
+    if (type === FieldType.Email || type === FieldType.Username) return "username";
+    if (type === FieldType.Password) return "password";
+    if (type === FieldType.Totp) return "totp";
+}
+
+// Worker-only references. Never serialize a Field to either picker.
+export interface Option {
+    action: Role | "login";
+    username?: Field;
+    password?: Field;
+    totp?: Field;
+    index?: number;
+    label?: string;
+}
+
+export function loginOptions(item: VaultItem, origin: string, step: LoginStep): Option[] {
+    if (!matchesLogin(item, origin)) return [];
+    const options: Option[] = [];
+    if (step === "login") {
+        const pair = loginFields(item, origin, step);
+        if (pair?.action === "login")
+            options.push({ action: "login", username: pair.username, password: pair.password });
+    }
+    const username = item.fields.filter((f) => f.value && manualRole(f.type) === "username");
+    item.fields.forEach((field, index) => {
+        const action = manualRole(field.type);
+        if (!action || !field.value) return;
+        if (step === "email") {
+            if (action !== "username" || !isLoginEmail(field.value)) return;
+        } else if (step === "login" ? action === "totp" : action !== step) return;
+        const label =
+            field.name ||
+            (action === "username" ? $l("Username") : action === "password" ? $l("Password") : $l("One-Time Password"));
+        options.push({
+            action,
+            index,
+            label,
+            username: action === "username" ? field : username.length === 1 ? username[0] : undefined,
+            password: action === "password" ? field : undefined,
+            totp: action === "totp" ? field : undefined,
+        });
+    });
+    return options;
+}

@@ -2256,6 +2256,14 @@
     "Zobrazovat Padloc v přihlašovacích polích"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Vybírat účty u přihlašovacích polí"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Odemknutí a přístupové klíče se vždy otevřou ve vyskakovacím okně prohlížeče."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Ikona otevře Padloc. Pro vyplnění polí vyberte účet ve vyskakovacím okně prohlížeče."
   ],
@@ -3012,6 +3020,10 @@
     "Procházet trezory"
   ],
   [
+    "Open Padloc",
+    "Otevřít Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc nemohl požadavek dokončit. Zkontrolujte, zda lze trezor synchronizovat, nebo zvolte jiného poskytovatele."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Otevřete Padloc a podívejte se, které trezory s vámi ostatní sdílejí."
-  ],
-  [
-    "Open Padloc",
-    "Otevřít Padloc"
   ],
   [
     "If this was you, no action is needed.",

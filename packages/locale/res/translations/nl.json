@@ -2256,6 +2256,14 @@
     "Padloc tonen bij inlogvelden"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Accounts kiezen naast aanmeldvelden"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Ontgrendelen en toegangssleutels worden altijd geopend in de browserpop-up."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Het pictogram opent Padloc. Kies een account in het browservenster om de velden in te vullen."
   ],
@@ -3012,6 +3020,10 @@
     "Kluizen bekijken"
   ],
   [
+    "Open Padloc",
+    "Padloc openen"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc kon het verzoek niet voltooien. Controleer of de kluis kan synchroniseren of kies een andere aanbieder."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Open Padloc om de kluizen te bekijken die met je zijn gedeeld."
-  ],
-  [
-    "Open Padloc",
-    "Padloc openen"
   ],
   [
     "If this was you, no action is needed.",

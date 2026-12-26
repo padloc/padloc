@@ -4,7 +4,7 @@ import { customElement, state, query } from "lit/decorators.js";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { pickerPort, Choice, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
 
-// Keep identities, account counts and every approval inside the browser popup.
+// The toolbar picker also handles passkey approval and the site icon preference.
 @customElement("pl-login-picker")
 export class LoginDialog extends LitElement {
     @query("dialog") private dialog: HTMLDialogElement;
@@ -93,6 +93,22 @@ export class LoginDialog extends LitElement {
             text-align: start;
             margin-bottom: 6px;
             overflow-wrap: anywhere;
+        }
+        .fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: -2px 0 8px;
+        }
+        .fields button {
+            flex: 1;
+            font-size: 0.86em;
+            padding: 7px;
+            background: var(--button-background);
+            overflow-wrap: anywhere;
+        }
+        .fields button:hover {
+            box-shadow: inset 0 0 0 1px var(--color-primary);
         }
         .row:hover {
             box-shadow: inset 0 0 0 1px var(--color-primary);
@@ -202,7 +218,7 @@ export class LoginDialog extends LitElement {
         this.muted = !this.muted;
     }
 
-    private choose(e: MouseEvent, choice: Choice) {
+    private choose(e: MouseEvent, choice: Pick<Choice, "id">) {
         if (!e.isTrusted || !document.hasFocus() || this.busy || this.error || !this.dialog.open) return;
         this.busy = true;
         this.port?.postMessage(choice.id);
@@ -211,7 +227,7 @@ export class LoginDialog extends LitElement {
     private keydown(e: KeyboardEvent) {
         e.stopPropagation();
         if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
-        const buttons = Array.from(this.dialog.querySelectorAll<HTMLButtonElement>(".row"));
+        const buttons = Array.from(this.dialog.querySelectorAll<HTMLButtonElement>(".choices button"));
         if (!buttons.length) return;
         e.preventDefault();
         const current = buttons.indexOf(e.target as HTMLButtonElement);
@@ -244,27 +260,42 @@ export class LoginDialog extends LitElement {
                     : choices.length
                     ? choices.map(
                           (choice) => html` <button
-                              class="row"
-                              ?disabled=${this.busy}
-                              @click=${(e: MouseEvent) => this.choose(e, choice)}
-                          >
-                              <span class="account"
-                                  ><bdi>${choice.name}</bdi><small><bdi>${choice.description}</bdi></small></span
+                                  class="row"
+                                  ?disabled=${this.busy}
+                                  @click=${(e: MouseEvent) => this.choose(e, choice)}
                               >
-                              <span class="action"
-                                  >${choice.action === "passkey"
-                                      ? $l("Use passkey")
-                                      : choice.action === "totp"
-                                      ? $l("Fill code")
-                                      : data.action === "email"
-                                      ? $l("Fill email")
-                                      : choice.action === "username"
-                                      ? $l("Fill username")
-                                      : choice.action === "password"
-                                      ? $l("Fill password")
-                                      : $l("Fill login")}</span
-                              >
-                          </button>`
+                                  <span class="account"
+                                      ><bdi>${choice.name}</bdi><small><bdi>${choice.description}</bdi></small></span
+                                  >
+                                  <span class="action"
+                                      >${choice.action === "passkey"
+                                          ? $l("Use passkey")
+                                          : choice.action === "totp"
+                                          ? $l("Fill code")
+                                          : data.action === "email"
+                                          ? $l("Fill email")
+                                          : choice.action === "username"
+                                          ? $l("Fill username")
+                                          : choice.action === "password"
+                                          ? $l("Fill password")
+                                          : $l("Fill login")}</span
+                                  >
+                              </button>
+                              ${choice.fields?.length
+                                  ? html`<div class="fields">
+                                        ${choice.fields.map(
+                                            (field) => html`<button
+                                                ?disabled=${this.busy}
+                                                @click=${(e: MouseEvent) => this.choose(e, field)}
+                                                title=${field.action === "password"
+                                                    ? $l("Fill password")
+                                                    : $l("Fill username")}
+                                            >
+                                                ${field.label}
+                                            </button>`
+                                        )}
+                                    </div>`
+                                  : nothing}`
                       )
                     : html`<p role="status">${$l("No matching accounts")}</p>`}
                 ${!this.error && data.action === "login" && choices.some((c) => c.action === "password")

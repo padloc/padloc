@@ -2256,6 +2256,14 @@
     "Εμφάνιση του Padloc στα πεδία σύνδεσης"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Επιλογή λογαριασμών δίπλα στα πεδία σύνδεσης"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Το ξεκλείδωμα και τα κλειδιά πρόσβασης ανοίγουν πάντα στο αναδυόμενο παράθυρο του προγράμματος περιήγησης."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Το εικονίδιο ανοίγει το Padloc. Επιλέξτε λογαριασμό στο αναδυόμενο παράθυρο του προγράμματος περιήγησης για συμπλήρωση των πεδίων."
   ],
@@ -3012,6 +3020,10 @@
     "Περιήγηση στα θησαυροφυλάκια"
   ],
   [
+    "Open Padloc",
+    "Άνοιγμα Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Το Padloc δεν μπόρεσε να ολοκληρώσει το αίτημα. Ελέγξτε αν μπορεί να συγχρονιστεί το θησαυροφυλάκιο ή επιλέξτε άλλον πάροχο."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Ανοίξτε το Padloc για να δείτε τα θησαυροφυλάκια που μοιράστηκαν μαζί σας."
-  ],
-  [
-    "Open Padloc",
-    "Άνοιγμα Padloc"
   ],
   [
     "If this was you, no action is needed.",

@@ -18,15 +18,23 @@ export function isLoginEmail(value: string | undefined) {
     );
 }
 
+export const framePort = "padloc-inline-picker";
+export const framePath = "inline.html";
 export const pickerPort = "padloc-login-picker";
 export interface FocusCheck {
     focusToken: string;
 }
 
+export interface FieldChoice {
+    id: string;
+    label: string;
+    action: Role;
+}
 export interface Choice {
     id: string;
     name: string;
     description: string;
+    fields?: FieldChoice[];
     action: LoginAction | "passkey";
 }
 export interface Suggestions {
@@ -34,4 +42,7 @@ export interface Suggestions {
     action: LoginStep;
     choices: Choice[];
     inline?: boolean;
+    hasPasskey?: boolean;
+    locale?: string;
+    expires?: number;
 }

@@ -22,6 +22,10 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
     };
     if (browserTarget === "chromium") {
         result.permissions = [...manifest.permissions, "offscreen"];
+        result.web_accessible_resources = [
+            ...manifest.web_accessible_resources,
+            { resources: ["inline.html"], matches: ["https://*/*"] },
+        ];
     } else {
         delete result.minimum_chrome_version;
     }

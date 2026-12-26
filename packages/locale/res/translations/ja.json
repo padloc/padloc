@@ -2256,6 +2256,14 @@
     "ログイン欄に Padloc を表示"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "ログイン欄の横でアカウントを選択"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "ロック解除とパスキーは常にブラウザのポップアップで開きます。"
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "アイコンを押すと Padloc が開きます。ブラウザのポップアップでアカウントを選択すると入力されます。"
   ],
@@ -3012,6 +3020,10 @@
     "保管庫を見る"
   ],
   [
+    "Open Padloc",
+    "Padloc を開く"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc でリクエストを完了できませんでした。保管庫を同期できるか確認するか、別のプロバイダーを選択してください。"
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Padloc を開いて、共有された保管庫を確認してください。"
-  ],
-  [
-    "Open Padloc",
-    "Padloc を開く"
   ],
   [
     "If this was you, no action is needed.",

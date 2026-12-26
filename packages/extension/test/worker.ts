@@ -110,6 +110,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
                         url: tab.url,
                         origin: new URL(tab.url).origin,
                         documentLifecycle: "active",
+                        documentId: "top-document",
                     },
                     onDisconnect: event(),
                     onMessage,
@@ -563,6 +564,121 @@ describe("built MV3 worker lifecycle", function () {
         delete session["mute:" + sender.origin];
     });
 
+    it("authenticates inline sessions and only delivers the chosen login or field", async function () {
+        if (browserTarget !== "chromium") return this.skip();
+        const tab = await worker.browser.tabs.get();
+        const runtime = worker.browser.runtime;
+        const top = {
+            id: runtime.id,
+            documentId: "top-document",
+            documentLifecycle: "active",
+            frameId: 0,
+            tab,
+            url: tab.url,
+            origin: new URL(tab.url).origin,
+        };
+        const frame = {
+            ...top,
+            frameId: 7,
+            documentId: "frame",
+            origin: runtime.getURL("").slice(0, -1),
+            url: runtime.getURL("inline.html"),
+        };
+        const grant = (source = top) => worker.message({ type: "beginInline" }, source);
+        const connect = async (token: string, sender = frame) => {
+            const onMessage = event(),
+                onDisconnect = event(),
+                messages: any[] = [];
+            let closed = false;
+            runtime.onConnect.emit({
+                name: "padloc-inline-picker",
+                sender,
+                onMessage,
+                onDisconnect,
+                postMessage: (msg: unknown) => messages.push(msg),
+                disconnect: () => {
+                    closed = true;
+                    onDisconnect.emit();
+                },
+            });
+            onMessage.emit({ token });
+            await flush();
+            return {
+                onMessage,
+                messages,
+                onDisconnect,
+                get closed() {
+                    return closed;
+                },
+            };
+        };
+        assert.equal(await grant(), false, "second opt-in required");
+        local[stateKey].settings.extensionInlinePicker = true;
+        await worker.message({ type: "state-changed" });
+        assert.equal(await grant({ ...top, frameId: 2 }), undefined);
+        const once = await grant();
+        assert.equal(typeof once, "string");
+        assert.ok((await connect("unguessed")).closed);
+        assert.ok((await connect(once, { ...frame, url: runtime.getURL("inline.html#other") })).closed);
+        assert.ok((await connect(once, { ...frame, origin: top.origin })).closed);
+        assert.ok((await connect(once, { ...frame, frameId: 0 })).closed);
+        assert.ok((await connect(once, { ...frame, tab: { ...tab, id: 22 } })).closed);
+        const opened = await connect(once);
+        assert.equal(opened.messages[0].choices.length, 1);
+        assert.ok((await connect(once)).closed, "cannot replay grant");
+        opened.onDisconnect.emit();
+        assert.ok((await connect(await grant({ ...top, documentId: "previous" }))).closed);
+        const expired = await grant();
+        clock.now += 5001;
+        assert.ok((await connect(expired)).closed);
+        clock.now -= 5001;
+        worker.setRequest({ operation: "get", challenge: "AQID", rpId: "example.com", allowCredentials: [] });
+        try {
+            for (const action of ["username", "password", "login", "disconnect", "unknown", "inactive"]) {
+                const before = worker.fills.length;
+                const view = await connect(await grant());
+                const data = view.messages[0];
+                assert.equal(data.hasPasskey, true);
+                assert.equal(data.choices.length, 1);
+                const [login] = data.choices;
+                assert.equal(login.action, "login");
+                assert.equal(login.fields.length, 2);
+                assert.doesNotMatch(
+                    JSON.stringify(data),
+                    /test-only-secret|JBSWY|Example key|unlockId|masterKey|test-vault|test-item/
+                );
+                const id = login.fields.find((f: any) => f.action === action)?.id || login.id;
+                if (action === "disconnect") view.onDisconnect.emit();
+                if (action === "inactive") tab.active = false;
+                view.onMessage.emit(action === "unknown" ? "other" : id);
+                view.onMessage.emit(login.id);
+                await flush();
+                tab.active = true;
+                if (["disconnect", "unknown", "inactive"].includes(action)) {
+                    assert.equal(worker.fills.length, before);
+                } else {
+                    assert.equal(view.messages[1].result, "filled");
+                    assert.equal(worker.fills.length, before + 1);
+                    const values = JSON.parse(JSON.stringify(worker.fills.pop()));
+                    const username = "test-login",
+                        password = "test-only-secret";
+                    assert.deepEqual(
+                        values,
+                        action === "login"
+                            ? { username, password }
+                            : action === "username"
+                            ? { username }
+                            : { password }
+                    );
+                }
+            }
+        } finally {
+            worker.setRequest(undefined);
+            tab.active = true;
+            local[stateKey].settings.extensionInlinePicker = false;
+            await worker.message({ type: "state-changed" });
+        }
+    });
     it("shows an empty picker without accepting a selection when no origin matches", async () => {
         const tab = await worker.browser.tabs.get();
         const previous = tab.url;
@@ -1005,7 +1121,16 @@ describe(`${browserTarget} MV3 package`, () => {
         assert.ok(manifest.commands._execute_action);
         assert.ok(manifest.permissions.includes("scripting"));
         assert.ok(manifest.content_security_policy.extension_pages.includes("frame-src 'self' blob:"));
-        for (const resource of manifest.web_accessible_resources[0].resources) {
+        const resources = manifest.web_accessible_resources.flatMap((group: any) => group.resources);
+        if (browserTarget === "chromium") {
+            assert.deepEqual(manifest.web_accessible_resources[1], {
+                resources: ["inline.html"],
+                matches: ["https://*/*"],
+            });
+            assert.ok(existsSync(resolve(directory, "inline.js")));
+        } else assert.ok(!resources.includes("inline.html"));
+        assert.ok(!resources.some((r: string) => /popup|background|\.js$/.test(r)));
+        for (const resource of resources) {
             assert.ok(existsSync(resolve(directory, resource)), `Missing content resource: ${resource}`);
         }
         for (const { js } of manifest.content_scripts || []) {

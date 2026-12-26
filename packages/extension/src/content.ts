@@ -5,7 +5,7 @@ import { prepare, detectLogin, isImplicitEmailStep } from "./autofill/dom";
 import { fillPort, lifetime, LoginStep, Role } from "./autofill/protocol";
 
 function install() {
-    installInlineLauncher();
+    const launcher = installInlineLauncher();
     let context: { input: HTMLInputElement; until: number; url: string } | undefined;
     window.addEventListener(
         "contextmenu",
@@ -37,6 +37,9 @@ function install() {
             typeof data.token !== "string"
         )
             return;
+        const inline = data.inlineToken ? launcher.claim(data.inlineToken) : undefined;
+        if (data.inlineToken && (!inline || data.role)) return Promise.resolve(false);
+        if (!inline) launcher.dismiss();
         cancel?.();
         const url = location.href;
         const current = () =>
@@ -44,8 +47,8 @@ function install() {
         if (!current()) return Promise.resolve(false);
         const role: Role | undefined = data.role;
         if (role && (!context || context.url !== url || Date.now() >= context.until)) return Promise.resolve(false);
-        const targets = role ? { [role]: context!.input } : detectLogin();
-        const write = targets && prepare(targets, !role);
+        const targets = role ? { [role]: context!.input } : inline?.targets || detectLogin();
+        const write = targets && prepare(targets, !role, inline?.field, inline?.approved);
         context = undefined;
         if (!write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
@@ -81,14 +84,17 @@ function install() {
         port.onMessage.addListener((msg: any) => {
             if (cancel !== close) return;
             cleanup();
-            const valid = current() && Date.now() < Math.min(until, msg.expires);
+            const valid =
+                current() &&
+                (!inline || (!msg.assertion && inline.approved())) &&
+                Date.now() < Math.min(until, msg.expires);
             const result = !valid
                 ? "changed"
                 : msg.assertion
                 ? pending && eligible() && conditional.complete(pending, msg.assertion)
                     ? "filled"
                     : "changed"
-                : write(msg.values, msg.passwordOnly === true);
+                : write(msg.values, msg.only);
             port.postMessage(result);
         });
         return Promise.resolve(true);

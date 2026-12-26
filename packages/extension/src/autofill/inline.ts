@@ -2,11 +2,31 @@ import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { detectLogin } from "./dom";
 
-// A page may move, cover or imitate this button. It can only request that
-// the browser open Padloc. All choices stay in the extension's own popup.
+import { mountSurface, openPopup, Surface } from "./surface";
+
+// The launcher knows nothing about vault matches and cannot authorize a fill.
 export function installInlineLauncher() {
     let dismiss: (() => void) | undefined;
     let generation = 0;
+    let surface: Surface | undefined;
+    const open = async (field: HTMLInputElement, label: string) => {
+        const targets = detectLogin();
+        if (!targets || !Object.values(targets).includes(field)) return;
+        hide();
+        surface?.close();
+        surface = undefined;
+        const id = generation;
+        if (process.env.PL_EXTENSION_BROWSER === "chromium") {
+            try {
+                const token = await browser.runtime.sendMessage({ type: "beginInline" });
+                if (generation !== id || !field.matches(":focus") || !document.hasFocus()) return;
+                if (typeof token === "string" && token) surface = mountSurface(field, targets, token, label);
+            } catch {
+                /* Unsupported visibility tracking or a blocked frame. */
+            }
+        }
+        if (!surface) await openPopup();
+    };
     const hide = () => {
         generation++;
         dismiss?.();
@@ -43,16 +63,28 @@ export function installInlineLauncher() {
                     !Object.values(detectLogin() || {}).includes(field)
                 )
                     return;
-                dismiss = show(field, label, hide);
+                dismiss = show(field, label, hide, open);
             } catch {
                 /* The extension may have been reloaded. */
             }
         },
         true
     );
+    return {
+        claim: (token: string) => surface?.claim(token),
+        dismiss: () => {
+            surface?.close();
+            surface = undefined;
+        },
+    };
 }
 
-function show(field: HTMLInputElement, label: string, hide: () => void) {
+function show(
+    field: HTMLInputElement,
+    label: string,
+    hide: () => void,
+    open: (el: HTMLInputElement, label: string) => Promise<void>
+) {
     const host = document.createElement("span");
     host.style.cssText =
         "all:initial!important;position:fixed!important;z-index:2147483647!important;width:26px!important;height:26px!important;";
@@ -77,8 +109,9 @@ function show(field: HTMLInputElement, label: string, hide: () => void) {
         if (!e.isTrusted || !field.matches(":focus") || !document.hasFocus() || !host.isConnected) return;
         e.preventDefault();
         e.stopPropagation();
-        hide();
-        await browser.runtime.sendMessage({ type: "openInlinePicker" }).catch(() => {});
+        const rect = button.getBoundingClientRect();
+        if (document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== host) return;
+        await open(field, label);
     });
     const position = () => {
         const rect = field.getBoundingClientRect();

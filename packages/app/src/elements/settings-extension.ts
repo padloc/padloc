@@ -20,6 +20,9 @@ export class SettingsExtension extends StateMixin(LitElement) {
     @query("#inlineButton")
     private _inlineButton: ToggleButton;
 
+    @query("#pickerButton")
+    private _pickerButton?: ToggleButton;
+
     connectedCallback() {
         super.connectedCallback();
         this.addEventListener("change", () => this._updateSettings());
@@ -28,6 +31,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
     private _updateSettings() {
         this.app.setSettings({
             extensionInline: this._inlineButton.active,
+            extensionInlinePicker: this._pickerButton?.active ?? this.state.settings.extensionInlinePicker,
             extensionBadge: this._badgeButton.active,
         });
     }
@@ -76,9 +80,23 @@ export class SettingsExtension extends StateMixin(LitElement) {
                             .label=${$l("Show Padloc on sign-in fields")}
                             reverse
                         ></pl-toggle-button>
-                        <p class="padded small subtle">
-                            ${$l("The icon opens Padloc. Choose an account in the browser popup to fill it.")}
-                        </p>
+                        ${process.env.PL_EXTENSION_BROWSER === "chromium" && this.state.settings.extensionInline
+                            ? html`<pl-toggle-button
+                                  id="pickerButton"
+                                  .active=${this.state.settings.extensionInlinePicker}
+                                  .label=${$l("Choose accounts beside sign-in fields")}
+                                  reverse
+                              ></pl-toggle-button>`
+                            : null}
+                        ${process.env.PL_EXTENSION_BROWSER === "chromium" &&
+                        this.state.settings.extensionInline &&
+                        this.state.settings.extensionInlinePicker
+                            ? html`<p class="padded small subtle">
+                                  ${$l("Unlocking and passkeys always open in the browser popup.")}
+                              </p>`
+                            : html`<p class="padded small subtle">
+                                  ${$l("The icon opens Padloc. Choose an account in the browser popup to fill it.")}
+                              </p>`}
                     </section>
                 </pl-scroller>
             </div>

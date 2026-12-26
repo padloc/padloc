@@ -2256,6 +2256,14 @@
     "Pokaż Padloc w polach logowania"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Wybieraj konta obok pól logowania"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Odblokowywanie i klucze dostępu zawsze otwierają się w oknie rozszerzenia."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Ikona otwiera Padloc. Wybierz konto w okienku przeglądarki, aby uzupełnić pola."
   ],
@@ -3012,6 +3020,10 @@
     "Przeglądaj sejfy"
   ],
   [
+    "Open Padloc",
+    "Otwórz Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc nie może zrealizować żądania. Sprawdź, czy sejf może się synchronizować, lub wybierz innego dostawcę."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Otwórz Padloc, aby zobaczyć udostępnione Ci sejfy."
-  ],
-  [
-    "Open Padloc",
-    "Otwórz Padloc"
   ],
   [
     "If this was you, no action is needed.",

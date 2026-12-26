@@ -2256,6 +2256,14 @@
     "Vis Padloc i innloggingsfelt"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Velg kontoer ved innloggingsfeltene"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Opplåsing og passnøkler åpnes alltid i nettleserens sprettoppvindu."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Ikonet åpner Padloc. Velg en konto i nettleserens sprettoppvindu for å fylle ut feltene."
   ],
@@ -3012,6 +3020,10 @@
     "Bla gjennom hvelv"
   ],
   [
+    "Open Padloc",
+    "Åpne Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc kunne ikke fullføre forespørselen. Kontroller at hvelvet kan synkroniseres, eller velg en annen leverandør."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Åpne Padloc for å se hvelvene som er delt med deg."
-  ],
-  [
-    "Open Padloc",
-    "Åpne Padloc"
   ],
   [
     "If this was you, no action is needed.",

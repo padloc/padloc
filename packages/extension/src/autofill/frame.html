@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+        />
+        <title>Padloc</title>
+        <style>
+            @font-face {
+                font-family: Nunito;
+                src: url("Nunito-400.woff2");
+                font-weight: 400;
+            }
+            @font-face {
+                font-family: Nunito;
+                src: url("Nunito-600.woff2");
+                font-weight: 600;
+            }
+            :root {
+                color-scheme: light dark;
+                --paper: #fff;
+                --ink: #262c34;
+                --muted: #58616b;
+                --stroke: #dbe1e6;
+                --soft: #f4f6f7;
+                --primary: #126e66;
+                --on: #fff;
+                --tint: #e5f4f1;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --paper: #24282e;
+                    --ink: #fafafa;
+                    --muted: #c0c6ce;
+                    --stroke: #414952;
+                    --soft: #30363d;
+                    --primary: #98e3d2;
+                    --on: #152923;
+                    --tint: #233f3b;
+                }
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                color: var(--ink);
+                background: var(--paper);
+                font: 14px/1.35 Nunito, system-ui, sans-serif;
+            }
+            main {
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+                border-radius: 14px;
+                border: 1px solid var(--stroke);
+                overflow: hidden;
+            }
+            header,
+            footer,
+            .row,
+            .fields {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            header {
+                padding: 10px 12px;
+                border-bottom: 1px solid var(--stroke);
+            }
+            img {
+                width: 26px;
+                height: 26px;
+                border-radius: 7px;
+                background: white;
+            }
+            strong {
+                font-size: 15px;
+                overflow-wrap: anywhere;
+                flex: 1;
+            }
+            small {
+                display: block;
+                color: var(--muted);
+                font-size: 12px;
+            }
+            button,
+            input {
+                font: inherit;
+                color: inherit;
+                border: 0;
+                border-radius: 8px;
+                background: transparent;
+                min-width: 0;
+            }
+            button {
+                cursor: pointer;
+                font-weight: 600;
+                padding: 7px 10px;
+            }
+            button:hover {
+                background: var(--soft);
+            }
+            button:focus-visible,
+            input:focus-visible {
+                outline: 2px solid var(--primary);
+                outline-offset: -2px;
+            }
+            button:disabled {
+                opacity: 0.55;
+                cursor: default;
+            }
+            #close {
+                font: 22px/1 system-ui;
+                width: 30px;
+                height: 30px;
+                padding: 0;
+                color: var(--muted);
+            }
+            #list {
+                overflow: auto;
+                overscroll-behavior: contain;
+                flex: 1;
+                padding: 4px 10px;
+            }
+            article {
+                padding: 5px 0;
+            }
+            article + article {
+                border-top: 1px solid var(--stroke);
+            }
+            .row {
+                text-align: left;
+                width: 100%;
+                padding: 8px;
+            }
+            .row:hover {
+                background: var(--tint);
+            }
+            .row span {
+                flex: 1;
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+            .row b {
+                font-size: 12px;
+                max-width: 40%;
+                border-radius: 7px;
+                padding: 6px 9px;
+                text-align: center;
+                background: var(--primary);
+                color: var(--on);
+                overflow-wrap: anywhere;
+            }
+            .fields {
+                padding: 0 7px 5px;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            .fields button {
+                flex: 1 1 36%;
+                font-size: 12px;
+                padding: 6px;
+                background: var(--soft);
+                overflow-wrap: anywhere;
+            }
+            .fields button:hover {
+                background: var(--tint);
+                color: var(--primary);
+            }
+            input {
+                background: var(--soft);
+                padding: 7px 10px;
+                margin: 8px 12px 0;
+            }
+            footer {
+                padding: 6px 10px;
+                border-top: 1px solid var(--stroke);
+                justify-content: space-between;
+            }
+            footer button {
+                font-size: 13px;
+                color: var(--primary);
+            }
+            p {
+                padding: 0 8px;
+                overflow-wrap: anywhere;
+            }
+            [hidden] {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <main hidden role="dialog" aria-labelledby="origin">
+            <header>
+                <img alt="Padloc" src="icon.png" /><strong id="origin" dir="ltr"></strong
+                ><button id="close" type="button">×</button>
+            </header>
+            <input hidden id="search" type="search" autocomplete="off" spellcheck="false" />
+            <div id="list"></div>
+            <footer>
+                <button id="popup" type="button"></button><button id="passkey" type="button" hidden></button>
+            </footer>
+        </main>
+    </body>
+</html>

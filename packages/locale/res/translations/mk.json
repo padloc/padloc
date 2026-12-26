@@ -2256,6 +2256,14 @@
     "Прикажи Padloc во полињата за најава"
   ],
   [
+    "Choose accounts beside sign-in fields",
+    "Избери сметка до полињата за најава"
+  ],
+  [
+    "Unlocking and passkeys always open in the browser popup.",
+    "Отклучувањето и клучевите за пристап секогаш се отвораат во скокачкиот прозорец на прелистувачот."
+  ],
+  [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Иконата го отвора Padloc. Изберете сметка во скокачкиот прозорец на прелистувачот за да ги пополните полињата."
   ],
@@ -3012,6 +3020,10 @@
     "Прегледај ги трезорите"
   ],
   [
+    "Open Padloc",
+    "Отвори Padloc"
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc не успеа да го заврши барањето. Проверете дали сефот може да се синхронизира или изберете друг давател на услуги."
   ],
@@ -3498,10 +3510,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Отворете го Padloc за да ги видите сефовите споделени со вас."
-  ],
-  [
-    "Open Padloc",
-    "Отвори Padloc"
   ],
   [
     "If this was you, no action is needed.",

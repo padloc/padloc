@@ -1,19 +1,20 @@
 import type { PasskeyProvider } from "../passkeys/provider";
-import browser, { Runtime } from "webextension-polyfill";
+import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
-import type { VaultItem } from "@padloc/core/src/item";
-import { loginFields } from "@padloc/core/src/autofill";
+import { loginOptions, Option } from "./options";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
-import { Choice, isLoginEmail, Outcome, pickerPort, Values } from "./protocol";
+import { Choice, framePath, framePort, lifetime, Outcome, pickerPort, Suggestions, Values } from "./protocol";
 
-function fieldsForStep(item: VaultItem, target: FillSession) {
-    if (target.action !== "email") return loginFields(item, target.origin, target.action);
-    const fields = loginFields(item, target.origin, "username");
-    return isLoginEmail(fields?.username?.value) ? fields : undefined;
+interface Grant {
+    token: string;
+    documentId: string;
+    url: string;
+    windowId: number;
+    unlockId: string;
+    until: number;
 }
-
 type Candidate = (Choice & { used: number }) &
     (
         | {
@@ -21,7 +22,8 @@ type Candidate = (Choice & { used: number }) &
               key: string;
           }
         | {
-              action: FillSession["action"];
+              action: Option["action"];
+              index?: number;
               itemId: string;
               vaultId: string;
               updated: number;
@@ -48,12 +50,58 @@ export class LoginPicker {
         private restore: () => Promise<UnlockState | null>
     ) {}
 
+    private grants = new Map<number, Grant>();
+
+    cancel() {
+        this.grants.clear();
+        this.transport.cancel();
+    }
+
+    // Issued only to the isolated top-frame launcher. Never put this token in
+    // the page, the iframe URL, or a message addressed to the page.
+    async grant(tab: Tabs.Tab, sender: Runtime.MessageSender) {
+        const { documentId, documentLifecycle } = sender as Runtime.MessageSender & {
+            documentId?: string;
+            documentLifecycle?: string;
+        };
+        const { id, url, windowId } = tab;
+        if (!documentId || documentLifecycle !== "active" || id === undefined || !url || windowId === undefined)
+            return false;
+        const unlock = await this.restore();
+        if (!unlock || !this.app.settings.extensionInlinePicker || !this.app.settings.extensionInline) return false;
+        const grant: Grant = {
+            token: crypto.randomUUID(),
+            documentId,
+            url,
+            windowId,
+            unlockId: unlock.unlockId,
+            until: Date.now() + 5000,
+        };
+        this.grants.set(id, grant);
+        setTimeout(() => {
+            if (this.grants.get(id) === grant) this.grants.delete(id);
+        }, 5000);
+        return grant.token;
+    }
+
     connect(port: Runtime.Port) {
-        if (port.name !== pickerPort) return;
+        const frame = port.name === framePort;
+        if (!frame && port.name !== pickerPort) return;
+        const sender = port.sender as
+            | (Runtime.MessageSender & { origin?: string; documentLifecycle?: string })
+            | undefined;
+        const path = browser.runtime.getURL(framePath);
         if (
-            port.sender?.id !== browser.runtime.id ||
-            port.sender.tab ||
-            port.sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html")
+            sender?.id !== browser.runtime.id ||
+            (frame
+                ? process.env.PL_EXTENSION_BROWSER !== "chromium" ||
+                  !sender.tab ||
+                  !sender.frameId ||
+                  sender.frameId < 1 ||
+                  sender.url !== path ||
+                  sender.origin !== browser.runtime.getURL("").replace(/\/$/, "") ||
+                  sender.documentLifecycle !== "active"
+                : sender.tab || sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html"))
         ) {
             port.disconnect();
             return;
@@ -68,28 +116,57 @@ export class LoginPicker {
         const start = (data: any) => {
             port.onMessage.removeListener(start);
             void this.run(async () => {
+                const tabId = frame ? sender.tab?.id : data?.tabId;
+                const grant = frame ? this.grants.get(tabId) : undefined;
+                if (frame) {
+                    if (
+                        !grant ||
+                        grant.token !== data?.token ||
+                        grant.until <= Date.now() ||
+                        grant.url !== sender.tab?.url ||
+                        grant.windowId !== sender.tab?.windowId ||
+                        !this.app.settings.extensionInline ||
+                        !this.app.settings.extensionInlinePicker
+                    )
+                        return;
+                    this.grants.delete(tabId);
+                }
                 const unlock = await this.restore();
-                if (!unlock || unlock.unlockId !== data?.unlockId || closed) return;
+                if (!unlock || unlock.unlockId !== (frame ? grant?.unlockId : data?.unlockId) || closed) return;
                 const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
-                if (!tab || tab.id !== data.tabId || tab.url !== data.url) return;
-                session = await this.transport.prepare(tab);
-                if (!session || closed) return;
+                if (!tab || tab.id !== tabId || tab.url !== (frame ? grant?.url : data?.url)) return;
+                if (grant && (tab.windowId !== grant.windowId || !(await browser.windows.get(grant.windowId)).focused))
+                    return;
+                session = await this.transport.prepare(tab, undefined, grant);
+                if (!session || closed) {
+                    session?.close();
+                    return;
+                }
                 const target = session;
                 const unlockId = unlock.unlockId;
-                const candidates = this.candidates(target);
-                if (!candidates.length) {
-                    // The launcher is independent of vault matches. Give it an empty
-                    // state without leaving a live document session behind.
+                const { choices, refs, hasPasskey } = this.candidates(target, frame);
+                if (!choices.length && !frame) {
                     target.close();
                     if (!this.app.settings.extensionInline) return;
                     port.postMessage({ origin: target.origin, action: target.action, inline: true, choices: [] });
                     return true;
                 }
+                let choosing = false;
+                if (frame)
+                    target.onClose = () => {
+                        if (!closed && !choosing) port.disconnect();
+                    };
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
-                    const selected = candidates.find((c) => c.id === id);
+                    choosing = true;
+                    const selected = typeof id === "string" ? refs.get(id) : undefined;
                     void this.run(async () =>
-                        selected && !closed ? this.fill(target, unlockId, selected, port) : "changed"
+                        selected &&
+                        !closed &&
+                        target.active &&
+                        (!frame || (this.app.settings.extensionInline && this.app.settings.extensionInlinePicker))
+                            ? this.fill(target, unlockId, selected, frame ? undefined : port)
+                            : "changed"
                     )
                         .catch(() => "changed")
                         .then((result) => {
@@ -98,12 +175,16 @@ export class LoginPicker {
                         .finally(close);
                 };
                 port.onMessage.addListener(choose);
-                port.postMessage({
+                const suggestions: Suggestions = {
                     origin: target.origin,
                     inline: this.app.settings.extensionInline,
                     action: target.action,
-                    choices: candidates.map(({ id, name, description, action }) => ({ id, name, description, action })),
-                });
+                    choices,
+                    hasPasskey,
+                    locale: this.app.state.device.locale,
+                    expires: Math.min(Date.now() + lifetime, unlock.expiresAt ?? Infinity),
+                };
+                port.postMessage(suggestions);
                 return true;
             })
                 .catch(() => false)
@@ -117,43 +198,70 @@ export class LoginPicker {
         port.onMessage.addListener(start);
     }
 
-    private candidates(target: FillSession) {
-        const choices: Candidate[] = [];
+    private candidates(target: FillSession, frame: boolean) {
+        const rows: Candidate[] = [];
+        const refs = new Map<string, Candidate>();
         for (const vault of passkeyVaults(this.app)) {
             for (const item of vault.items) {
-                const fields = fieldsForStep(item, target);
-                if (!fields) continue;
-                choices.push({
-                    id: crypto.randomUUID(),
-                    itemId: item.id,
-                    vaultId: vault.id,
-                    updated: item.updated.getTime(),
-                    revision: vault.revision,
-                    name: fields.username?.value || item.name,
-                    description: fields.username ? [item.name, vault.label].join(" · ") : vault.label,
-                    action: fields.action,
-                    used: this.app.account?.itemLastUsed.get(item.id)?.getTime() || 0,
-                });
+                const options = loginOptions(item, target.origin, target.action);
+                const pair = options[0]?.action === "login";
+                let primary: Candidate | undefined;
+                for (const option of options) {
+                    const { username, action, index, label } = option;
+                    const ref: Candidate = {
+                        id: crypto.randomUUID(),
+                        action,
+                        index,
+                        itemId: item.id,
+                        vaultId: vault.id,
+                        updated: item.updated.getTime(),
+                        revision: vault.revision,
+                        name: username?.value || item.name,
+                        description: [username && item.name, !pair && options.length > 1 && label, vault.label]
+                            .filter(Boolean)
+                            .join(" · "),
+                        used: this.app.account?.itemLastUsed.get(item.id)?.getTime() || 0,
+                    };
+                    refs.set(ref.id, ref);
+                    if (primary && action !== "login" && label) {
+                        const text =
+                            action === "username" && ref.name !== primary.name ? [label, ref.name].join(" · ") : label;
+                        (primary.fields ??= []).push({ id: ref.id, action, label: text });
+                    } else {
+                        rows.push(ref);
+                        if (pair) primary = ref;
+                    }
+                }
             }
         }
-        if (target.request) {
-            for (const choice of this.passkeys.conditionalChoices(target.origin, target.request)) {
-                choices.push({ ...choice, action: "passkey", id: crypto.randomUUID() });
+        const keys = target.request ? this.passkeys.conditionalChoices(target.origin, target.request) : [];
+        if (!frame)
+            for (const choice of keys) {
+                const ref: Candidate = { ...choice, action: "passkey", id: crypto.randomUUID() };
+                refs.set(ref.id, ref);
+                rows.push(ref);
             }
-        }
-        return choices.sort(
+        rows.sort(
             (a, b) =>
                 Number(b.action === "passkey") - Number(a.action === "passkey") ||
                 b.used - a.used ||
                 a.name.localeCompare(b.name)
         );
+        const choices = rows.map(({ id, name, description, action, fields }) => ({
+            id,
+            name,
+            description,
+            action,
+            fields,
+        }));
+        return { choices, refs, hasPasskey: keys.length > 0 };
     }
 
-    private async fill(target: FillSession, unlockId: string, ref: Candidate, picker: Runtime.Port): Promise<Outcome> {
+    private async fill(target: FillSession, unlockId: string, ref: Candidate, picker?: Runtime.Port): Promise<Outcome> {
         const unlock = await this.restore();
         if (!unlock || unlock.unlockId !== unlockId) return "changed";
         if (ref.action === "passkey") {
-            if (!target.request) return "changed";
+            if (!picker || !target.request) return "changed";
             const result = await this.passkeys.approveConditional(
                 target.origin,
                 target.request,
@@ -184,7 +292,9 @@ export class LoginPicker {
                 ?.items.get(ref.itemId);
         const item = lookup();
         if (!item || item.updated.getTime() !== ref.updated) return "changed";
-        const fields = fieldsForStep(item, target);
+        const fields = loginOptions(item, target.origin, target.action).find(
+            (f) => f.index === ref.index && f.action === ref.action
+        );
         if (!fields || fields.action !== ref.action || (fields.username?.value || item.name) !== ref.name)
             return "changed";
         const values: Values = {};
@@ -194,7 +304,13 @@ export class LoginPicker {
         if ((ref.action === "login" || ref.action === "password") && fields.password)
             values.password = fields.password.value;
         const outcome = await target.deliver(
-            { values, passwordOnly: target.action === "login" && ref.action === "password" },
+            {
+                values,
+                only:
+                    target.action === "login" && (ref.action === "password" || ref.action === "username")
+                        ? ref.action
+                        : undefined,
+            },
             unlock.expiresAt,
             () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id),
             picker
