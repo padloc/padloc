@@ -262,6 +262,33 @@ export class VaultItemListItem extends LitElement {
                 margin: 0.25em var(--row-inset, 0em) 0 0.5em;
             }
 
+            /* Keep the item identity and full-login action clear of the overlaid flag. */
+            .item-header[data-active-tab] {
+                align-items: flex-start;
+            }
+
+            .item-header[data-active-tab] .large {
+                min-height: 1.8em;
+            }
+
+            .item-header[data-active-tab] .item-title {
+                display: flex;
+                align-items: baseline;
+                gap: 0.45em;
+            }
+
+            .item-header[data-active-tab] .vault-label {
+                order: 1;
+                max-width: 45%;
+                ${mixins.ellipsis()}
+            }
+
+            .field-strip {
+                position: relative;
+                display: flow-root;
+                margin-top: 0.25em;
+            }
+
             .item-fields {
                 position: relative;
                 display: flex;
@@ -272,7 +299,7 @@ export class VaultItemListItem extends LitElement {
                 /* Inset the viewport, keeping the first field aligned with the item name. */
                 --edge: calc(0.5em - var(--row-inset, 0em));
                 padding: 0 var(--edge) 0 calc(2.5em + var(--edge));
-                margin: 0.25em calc(-1 * var(--edge)) 0;
+                margin: 0 calc(-1 * var(--edge));
             }
 
             .item-fields:is([can-scroll-left], [can-scroll-right]) {
@@ -314,11 +341,15 @@ export class VaultItemListItem extends LitElement {
             }
 
             .item-fields[data-active-tab] {
-                padding-top: 1.45em;
-                margin-top: 0;
+                /* Extend the horizontal scrollport over the header without moving the fields or arrows. */
+                --flag-room: 1.6em;
+                padding-top: var(--flag-room);
+                margin-top: calc(-1 * var(--flag-room));
+                pointer-events: none;
             }
 
             .item-fields[data-active-tab] .item-field {
+                pointer-events: auto;
                 min-width: min(9em, 60%);
             }
 
@@ -331,16 +362,34 @@ export class VaultItemListItem extends LitElement {
             .fill-flag {
                 position: absolute;
                 bottom: 100%;
-                left: 0.4em;
-                max-width: calc(100% - 0.8em);
-                padding: 0.15em 0.6em;
+                left: 0.2em;
+                box-sizing: border-box;
+                width: 100%;
+                padding: 0.1em 0.6em;
                 border-radius: 0.55em 0.55em 0 0;
+                text-align: center;
                 font-size: 0.85em;
                 font-weight: 600;
                 line-height: 1.3;
                 background: var(--color-highlight);
                 color: var(--color-background);
-                pointer-events: none;
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                .fill-flag {
+                    animation: slide-out 160ms ease-out;
+                }
+            }
+
+            @keyframes slide-out {
+                from {
+                    transform: translateY(100%);
+                    clip-path: inset(0 0 100% 0);
+                }
+                to {
+                    transform: translateY(0);
+                    clip-path: inset(0);
+                }
             }
 
             .item-field:focus-visible,
@@ -356,7 +405,8 @@ export class VaultItemListItem extends LitElement {
                 background: var(--color-shade-1);
                 border: 0;
                 border-radius: 0.55em;
-                padding: 0.55em 0.7em;
+                margin-top: -0.3em;
+                padding: 0.25em 0.7em;
                 cursor: pointer;
                 font: inherit;
                 font-size: var(--font-size-small);
@@ -531,11 +581,11 @@ export class VaultItemListItem extends LitElement {
         }
 
         return html`
-            <div class="item-header spacing center-aligning horizontal layout">
+            <div class="item-header spacing center-aligning horizontal layout" ?data-active-tab=${this.activeTab}>
                 <div class="large">${this._renderIcon()}</div>
 
-                <div class="stretch collapse left-half-margined">
-                    <div class="tiny ellipsis">${vaultLabel(vault)}</div>
+                <div class="item-title stretch collapse left-half-margined">
+                    <div class="vault-label tiny">${vaultLabel(vault)}</div>
                     <div class="ellipsis semibold" ?disabled=${!item.name}>${item.name || $l("New Item")}</div>
                 </div>
 
@@ -581,7 +631,7 @@ export class VaultItemListItem extends LitElement {
     private _renderFields() {
         const { item, vault } = this;
         return html`
-            <div class="relative">
+            <div class="field-strip">
                 <pl-button
                     class="small round skinny move-left-button"
                     ?invisible=${!this._canScrollLeft}
@@ -633,7 +683,7 @@ export class VaultItemListItem extends LitElement {
                                     (result) => result.type === this.auditType && result.fieldIndex === i
                                 )}
                                 @pointerenter=${(e: PointerEvent) => {
-                                    if (action) this.preview?.(f);
+                                    if (this.activeTab) this.preview?.(f);
                                     if (this.revealOnHover && f.def.mask && e.pointerType === "mouse" && e.isTrusted)
                                         void fieldHover.start(
                                             this,
@@ -642,7 +692,7 @@ export class VaultItemListItem extends LitElement {
                                 }}
                                 @pointerleave=${() => {
                                     this._maskField();
-                                    if (action) this.preview?.();
+                                    if (this.activeTab) this.preview?.();
                                 }}
                                 @pointercancel=${() => {
                                     this._maskField();
@@ -872,6 +922,9 @@ export class ItemsList extends StateMixin(LitElement) {
     @state()
     private _previewField?: Field;
 
+    @state()
+    private _suggestionDismissed = false;
+
     private get _activeTab() {
         return !!this.filter?.host && !this._filterShowing && !this.multiSelect;
     }
@@ -880,7 +933,18 @@ export class ItemsList extends StateMixin(LitElement) {
         return this._activeTab ? this.activeTabActions : undefined;
     }
 
+    private get _suggestedField() {
+        const rows = this._actions?.rows;
+        if (!rows) return;
+        for (const { item } of this._listItems) {
+            const suggested = rows.get(item)?.suggested;
+            if (suggested) return suggested;
+        }
+    }
+
     private _preview = (field?: Field) => {
+        if (!this._actions) return;
+        if (field && field !== this._suggestedField) this._suggestionDismissed = true;
         this._previewField = field;
     };
 
@@ -948,13 +1012,11 @@ export class ItemsList extends StateMixin(LitElement) {
     }
 
     updated(changes: Map<string, any>) {
-        if (
-            changes.has("filter") ||
-            changes.has("activeTabActions") ||
-            changes.has("_filterShowing") ||
-            changes.has("multiSelect")
-        )
+        // A new page field clears the actions first. Rebinding the same list after sync does not.
+        if (!this._actions) {
             this._previewField = undefined;
+            this._suggestionDismissed = false;
+        }
         if (
             changes.has("filter") ||
             (changes.has("activeTabActions") &&
@@ -1100,6 +1162,7 @@ export class ItemsList extends StateMixin(LitElement) {
     ];
 
     render() {
+        const highlighted = this._previewField ?? (this._suggestionDismissed ? undefined : this._suggestedField);
         const {
             favorites,
             recent,
@@ -1271,13 +1334,13 @@ export class ItemsList extends StateMixin(LitElement) {
                     role=${this._activeTab ? "region" : "listbox"}
                     class="fullbleed"
                     .data=${this._listItems}
-                    .renderItem=${((item: ListItem, i: number) => this._renderItem(item, i)) as any}
+                    .renderItem=${((item: ListItem) => this._renderItem(item, highlighted)) as any}
                     .guard=${(({ item, vault }: ListItem) => [
                         item.name,
                         item.tags,
                         this._activeTab,
                         this._actions,
-                        this._previewField,
+                        highlighted,
                         app.settings.showItemListFields,
                         app.settings.unmaskListFieldsOnHover,
                         item.fields,
@@ -1488,19 +1551,15 @@ export class ItemsList extends StateMixin(LitElement) {
         return items;
     }
 
-    private _renderItem(li: ListItem, _index: number) {
+    private _renderItem(li: ListItem, highlighted?: Field) {
         const { item } = li;
         const selected = this.multiSelect ? this._multiSelect.has(item.id) : item.id === this.selected;
 
-        const rows = this._actions?.rows;
-        const actions = rows?.get(item);
-        const first = rows && this._listItems.find((row) => rows.get(row.item)?.suggested);
-        const highlighted = this._previewField || (first?.item === item ? actions?.suggested : undefined);
         return vaultItemRow(li, () => this.selectItem(li), {
             selected,
             multiSelect: this.multiSelect,
             activeTab: this._activeTab,
-            actions,
+            actions: this._actions?.rows.get(item),
             highlighted,
             preview: this._preview,
         });
