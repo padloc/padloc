@@ -1,5 +1,3 @@
-import browser from "webextension-polyfill";
-
 export type Message =
     | { type: "loggedIn" }
     | { type: "loggedOut" }
@@ -12,11 +10,6 @@ export type Message =
     | { type: "activity"; unlockId: string }
     | { type: "unlockStateCleared" }
     | { type: "requestMasterKey" }
-    | { type: "fillActive"; value: string }
-    | { type: "fillOnDrop"; value: string }
-    | { type: "calcTOTP"; secret: string }
-    | { type: "isContentReady" }
-    | { type: "hasActiveInput" }
     | { type: "state-changed" };
 
 export function isMessage(value: unknown): value is Message {
@@ -41,11 +34,6 @@ export function isMessage(value: unknown): value is Message {
             return typeof msg.token === "string" && typeof msg.unlockId === "string";
         case "activity":
             return typeof msg.unlockId === "string";
-        case "fillActive":
-        case "fillOnDrop":
-            return typeof msg.value === "string";
-        case "calcTOTP":
-            return typeof msg.secret === "string";
         default:
             return [
                 "loggedIn",
@@ -53,8 +41,7 @@ export function isMessage(value: unknown): value is Message {
                 "locked",
                 "unlockStateCleared",
                 "requestMasterKey",
-                "isContentReady",
-                "hasActiveInput",
+
                 "state-changed",
             ].includes(msg.type as string);
     }
@@ -63,22 +50,4 @@ export function isMessage(value: unknown): value is Message {
 export interface UnlockResponse {
     id: string;
     masterKey?: string;
-}
-
-export async function messageTab(msg: Message) {
-    const [activeTab] = await browser.tabs.query({ active: true, currentWindow: true });
-    if (activeTab) {
-        let contentReady = false;
-        try {
-            contentReady = await browser.tabs.sendMessage(activeTab.id!, { type: "isContentReady" });
-        } catch (e) {}
-
-        if (!contentReady) {
-            await browser.scripting.executeScript({ target: { tabId: activeTab.id! }, files: ["content.js"] });
-        }
-
-        return browser.tabs.sendMessage(activeTab.id!, msg);
-    } else {
-        return Promise.resolve();
-    }
 }

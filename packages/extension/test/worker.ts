@@ -66,6 +66,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
     const notifications: any[] = [],
         fills: any[] = [],
         injections: any[] = [];
+    const tab = { id: 1, windowId: 2, active: true, url: "https://example.com/login" };
     let badge = "";
     const browser = {
         runtime: {
@@ -89,14 +90,37 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         tabs: {
             onUpdated: event(),
             onActivated: event(),
-            query: async () => [{ id: 1, url: "https://example.com/login" }],
-            sendMessage: async (_id: number, msg: { type: string }) => {
-                if (msg.type === "isContentReady") return false;
-                fills.push(msg);
+            query: async () => [tab],
+            get: async () => tab,
+            sendMessage: async (id: number, msg: any, options: any) => {
+                assert.equal(id, 1);
+                assert.equal(options.frameId, 0);
+                assert.equal(msg.type, "prepareFill");
+                assert.equal(msg.values, undefined);
+                const onMessage = event();
+                browser.runtime.onConnect.emit({
+                    name: "padloc-fill:" + msg.token,
+                    sender: {
+                        id: "padloc-test",
+                        frameId: 0,
+                        tab,
+                        url: tab.url,
+                        origin: new URL(tab.url).origin,
+                        documentLifecycle: "active",
+                    },
+                    onDisconnect: event(),
+                    onMessage,
+                    postMessage: (data: any) => {
+                        fills.push(data.values);
+                        onMessage.emit("filled");
+                    },
+                    disconnect: () => {},
+                });
                 return true;
             },
         },
         windows: {
+            get: async () => ({ focused: true }),
             remove: async (_id: number) => {},
             update: async (_id: number, _options: unknown) => ({}),
         },
@@ -282,7 +306,7 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(JSON.stringify(local).includes(secret), false);
         }
         assert.equal(worker.badge, "1");
-        assert.equal(worker.menus.get("item/test-item").title, "Example Login");
+        assert.equal([...worker.menus.values()].find((m) => !m.parentId).title, "Example Login");
     });
 
     it("restores after termination without renewing the deadline, recreating lost alarms", async () => {
@@ -299,13 +323,25 @@ describe("built MV3 worker lifecycle", function () {
         assert.equal(response.id, original.unlockId);
     });
 
-    it("injects the packaged content script and fills from the restored vault", async () => {
-        worker.browser.contextMenus.onClicked.emit({ menuItemId: "item/test-item/0" });
+    it("sends a secret only to the original top document after restoring the vault", async () => {
+        const tab = await worker.browser.tabs.get();
+        const menuItemId = [...worker.menus.values()].find((m) => m.title === "Password").id;
+        const click = (frameId = 0) =>
+            worker.browser.contextMenus.onClicked.emit({ menuItemId, frameId, pageUrl: tab.url }, tab);
+        click(2);
+        const get = worker.browser.tabs.get;
+        worker.browser.tabs.get = async () => ({ ...tab, active: false });
+        click();
         await flush();
-        assert.deepEqual(JSON.parse(JSON.stringify(worker.injections)), [
-            { target: { tabId: 1 }, files: ["content.js"] },
-        ]);
-        assert.deepEqual(JSON.parse(JSON.stringify(worker.fills)), [{ type: "fillActive", value: "test-only-secret" }]);
+        assert.equal(worker.fills.length, 0);
+        worker.browser.tabs.get = get;
+        click();
+        await flush();
+        assert.deepEqual(JSON.parse(JSON.stringify(worker.fills)), [{ password: "test-only-secret" }]);
+        await worker.message({ type: "state-changed" });
+        click();
+        await flush();
+        assert.equal(worker.fills.length, 1, "stale menu");
     });
 
     it("shares unlock state with the extension UI opened in a tab", async () => {
@@ -462,7 +498,10 @@ describe("built MV3 worker lifecycle", function () {
         assert.equal(await worker.message({ type: "activity", unlockId: id }), false);
         assert.equal(await requestKey(), null);
         assert.equal(session[unlockStateKey], undefined);
-        assert.equal(worker.menus.has("item/test-item"), false);
+        assert.equal(
+            [...worker.menus.values()].some((m) => m.title === "Example Login"),
+            false
+        );
         worker.browser.contextMenus.onClicked.emit({ menuItemId: "item/test-item/0" });
         await requestKey();
         assert.equal(worker.fills.length, 1);
@@ -480,7 +519,10 @@ describe("built MV3 worker lifecycle", function () {
         assert.equal(session[unlockStateKey], undefined);
         assert.equal(worker.alarms.size, 0);
         assert.equal(await requestKey(), null);
-        assert.equal(worker.menus.has("item/test-item"), false);
+        assert.equal(
+            [...worker.menus.values()].some((m) => m.title === "Example Login"),
+            false
+        );
     });
 
     it("does not renew unlock state that expires during an awaited browser call", async () => {

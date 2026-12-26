@@ -9,7 +9,7 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
     const result = {
         ...manifest,
         content_scripts: [
-            { matches, js: ["passkey-bridge.js"], run_at: "document_start" },
+            { matches, js: ["passkey-bridge.js", "content.js"], run_at: "document_start" },
             { matches, js: ["passkey-page.js"], run_at: "document_start", world: "MAIN" },
         ],
         host_permissions: [

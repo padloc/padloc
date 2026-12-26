@@ -1,0 +1,121 @@
+import browser, { Runtime, Tabs } from "webextension-polyfill";
+import { fillPort, lifetime, Outcome, Role, Values } from "./protocol";
+import { loginOrigin } from "@padloc/core/src/autofill";
+
+export class FillTransport {
+    private probes = new Map<string, (port?: Runtime.Port) => void>();
+    private sessions = new Set<FillSession>();
+
+    connect(port: Runtime.Port) {
+        if (!port.name.startsWith(fillPort)) return;
+        const accept = this.probes.get(port.name);
+        if (accept) accept(port);
+        else port.disconnect();
+    }
+
+    cancel() {
+        for (const reject of this.probes.values()) reject();
+        for (const session of this.sessions) session.close();
+    }
+
+    async prepare(tab: Tabs.Tab, role: Role) {
+        const { id, url, windowId } = tab;
+        if (windowId === undefined || id === undefined || !url || !url.startsWith("https://") || !tab.active) return;
+        const origin = loginOrigin(url);
+        if (!origin) return;
+        const token = crypto.randomUUID();
+        const name = fillPort + token;
+        return new Promise<FillSession | undefined>((resolve) => {
+            const timer = setTimeout(() => finish(), 1500);
+            const finish = (port?: Runtime.Port) => {
+                if (!this.probes.delete(name)) return;
+                clearTimeout(timer);
+                const sender = port?.sender as
+                    | (Runtime.MessageSender & { documentLifecycle?: string; origin?: string })
+                    | undefined;
+                if (
+                    !port ||
+                    sender?.id !== browser.runtime.id ||
+                    sender.tab?.id !== id ||
+                    sender.tab.windowId !== windowId ||
+                    sender.frameId !== 0 ||
+                    sender.url !== url ||
+                    sender.origin !== origin ||
+                    (sender.documentLifecycle !== undefined && sender.documentLifecycle !== "active")
+                ) {
+                    port?.disconnect();
+                    resolve(undefined);
+                    return;
+                }
+                const session = new FillSession(port, id, windowId, url, origin, () => this.sessions.delete(session));
+                this.sessions.add(session);
+                resolve(session);
+            };
+            this.probes.set(name, finish);
+            // This probe has no secrets. Only the responding document's own port
+            // can receive values, even if a navigation reuses the same frame ID.
+            void browser.tabs.sendMessage(id, { type: "prepareFill", token, role }, { frameId: 0 }).then(
+                (ok) => {
+                    if (!ok) finish();
+                },
+                () => finish()
+            );
+        });
+    }
+}
+
+export class FillSession {
+    private expires = Date.now() + lifetime;
+    private timer = setTimeout(() => this.close(), lifetime);
+    private closed = false;
+    private result?: (outcome: Outcome) => void;
+    constructor(
+        private port: Runtime.Port,
+        readonly tabId: number,
+        private windowId: number,
+        private url: string,
+        readonly origin: string,
+        private remove: () => void
+    ) {
+        port.onDisconnect.addListener(() => this.close());
+        port.onMessage.addListener((value) => {
+            if (value === "filled" || value === "partial") this.result?.(value);
+            this.close();
+        });
+    }
+
+    close() {
+        if (this.closed) return;
+        this.closed = true;
+        clearTimeout(this.timer);
+        this.remove();
+        this.result?.("changed");
+        this.port.disconnect();
+    }
+
+    async deliver(values: Values, unlockExpires: number | null, authorized: () => boolean): Promise<Outcome> {
+        try {
+            const [tab, win] = await Promise.all([browser.tabs.get(this.tabId), browser.windows.get(this.windowId)]);
+            const expires = Math.min(this.expires, unlockExpires ?? Infinity, Date.now() + 1500);
+            if (
+                this.closed ||
+                this.result ||
+                !tab.active ||
+                tab.windowId !== this.windowId ||
+                !win.focused ||
+                tab.url !== this.url ||
+                Date.now() >= expires ||
+                !authorized()
+            )
+                return "changed";
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => this.close(), 1500);
+            return await new Promise<Outcome>((resolve) => {
+                this.result = resolve;
+                this.port.postMessage({ values, expires });
+            });
+        } finally {
+            this.close();
+        }
+    }
+}

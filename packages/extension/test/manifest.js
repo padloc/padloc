@@ -26,7 +26,7 @@ assert.ok(!chromium.permissions.includes("nativeMessaging"));
 assert.deepEqual(chromium.content_scripts, [
     {
         matches: ["https://*/*", "http://localhost/*"],
-        js: ["passkey-bridge.js"],
+        js: ["passkey-bridge.js", "content.js"],
         run_at: "document_start",
     },
     {

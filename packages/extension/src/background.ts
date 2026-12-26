@@ -1,14 +1,18 @@
+import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
+import { passkeyVaults } from "@padloc/core/src/passkeys/items";
+import { FillTransport } from "./autofill/transport";
+import { Role } from "./autofill/protocol";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
-import browser, { Menus, Runtime } from "webextension-polyfill";
+import browser, { Menus, Runtime, Tabs } from "webextension-polyfill";
 import { setPlatform } from "@padloc/core/src/platform";
 import { App } from "@padloc/core/src/app";
 import { base64ToBytes } from "@padloc/core/src/encoding";
 import { uuid } from "@padloc/core/src/util";
 import { BackgroundPlatform } from "./background-platform";
 import { FetchSender } from "./fetch";
-import { isMessage, Message, messageTab } from "./message";
+import { isMessage, Message } from "./message";
 import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "./unlock-state";
 import { ExtensionSessionStorage } from "./storage";
 import { PasskeyProvider } from "./passkeys/provider";
@@ -25,12 +29,20 @@ class ExtensionBackground {
         (fn) => this._run(fn),
         async () => (await this._restoreUnlockState())?.unlockId
     );
+    private _fills = new FillTransport();
+    private _fields = new Map<
+        string,
+        { vaultId: string; itemId: string; index: number; updated: number; role: Role; unlockId: string }
+    >();
     private _darkIcon = false;
     private _queue: Promise<unknown> = Promise.resolve();
     private _ready: Promise<void>;
 
     constructor() {
-        browser.runtime.onConnect.addListener((port) => this._passkeys.connect(port));
+        browser.runtime.onConnect.addListener((port) => {
+            this._fills.connect(port);
+            this._passkeys.connect(port);
+        });
         // Register listeners synchronously on every worker start. Every handler
         // waits for initialization and runs serially to avoid lock/unlock races.
         browser.runtime.onMessage.addListener((msg: unknown, sender: Runtime.MessageSender) => {
@@ -41,6 +53,7 @@ class ExtensionBackground {
             ) {
                 return;
             }
+            if (["loggedOut", "locked", "unlocked"].includes(msg.type)) this._fills.cancel();
             // popup.html is also a trusted extension page when opened in a
             // browser tab. Content scripts have the host page's sender URL,
             // so the exact extension URL check still excludes them.
@@ -62,11 +75,15 @@ class ExtensionBackground {
         });
         browser.tabs.onUpdated.addListener(() => this._refresh());
         browser.tabs.onActivated.addListener(() => this._refresh());
-        browser.contextMenus.onClicked.addListener((info: Menus.OnClickData) => {
-            this._run(async () => {
-                await this._restoreUnlockState();
-                await this._contextMenuClicked(info.menuItemId as string);
-            }).catch(() => this._reportError());
+        browser.contextMenus.onClicked.addListener((info: Menus.OnClickData, tab?: Tabs.Tab) => {
+            if (info.menuItemId === "openPopup") {
+                void browser.action.openPopup?.();
+                return;
+            }
+            if (!tab?.active || info.frameId !== 0 || !info.pageUrl || tab.url !== info.pageUrl) return;
+            void this._run(() => this._contextMenuClicked(String(info.menuItemId), tab)).catch(() =>
+                this._reportError()
+            );
         });
         browser.alarms.onAlarm.addListener((alarm) => {
             if (alarm.name === autoLockAlarm) {
@@ -144,6 +161,7 @@ class ExtensionBackground {
     }
 
     private async _lock(includeLockedRequests = true) {
+        this._fills.cancel();
         this._passkeys.cancelAll(includeLockedRequests);
         await this._biometricHandoff.cancel();
         await this._unlockStateStore.clear();
@@ -258,30 +276,31 @@ class ExtensionBackground {
         return tab || null;
     }
 
-    private async _contextMenuClicked(menuItemId: string) {
-        if (menuItemId === "openPopup") {
-            await browser.action.openPopup?.();
-            return;
-        }
-        if (this.app.state.locked) {
-            return;
-        }
-        const match = menuItemId.match(/^item\/([^\/]+)\/(\d+)$/);
-        if (!match) {
-            return;
-        }
-        const [, id, ind] = match;
-        const item = this.app.getItem(id);
-        if (!item) return;
-        const field = item.item.fields[parseInt(ind, 10)];
-        if (!field) {
-            return;
-        }
-        const value = await field.transform();
-        // TOTP calculation can be asynchronous: check expiry again before fill.
-        if (await this._restoreUnlockState()) {
-            await messageTab({ type: "fillActive", value });
-            await this.app.updateLastUsed(item.item);
+    private async _contextMenuClicked(menuItemId: string, tab: Tabs.Tab) {
+        const ref = this._fields.get(menuItemId);
+        if (!ref || (await this._restoreUnlockState())?.unlockId !== ref.unlockId) return;
+        const session = await this._fills.prepare(tab, ref.role);
+        if (!session) return;
+        try {
+            const lookup = () =>
+                passkeyVaults(this.app)
+                    .find((v) => v.id === ref.vaultId)
+                    ?.items.get(ref.itemId);
+            const item = lookup();
+            if (!item || item.updated.getTime() !== ref.updated || !matchesLogin(item, session.origin)) return;
+            const field = item.fields[ref.index];
+            if (!field || manualRole(field.type) !== ref.role) return;
+            const value = await field.transform();
+            const unlock = await this._restoreUnlockState();
+            if (!value || !unlock || unlock.unlockId !== ref.unlockId) return;
+            const outcome = await session.deliver(
+                { [ref.role]: value },
+                unlock.expiresAt,
+                () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id)
+            );
+            if (outcome === "filled") await this.app.updateLastUsed(item);
+        } finally {
+            session.close();
         }
     }
 
@@ -303,6 +322,7 @@ class ExtensionBackground {
         await browser.action.setTitle({
             title: this.app.account ? process.env.PL_APP_NAME || "" : $l("Please Log In"),
         });
+        this._fields.clear();
         await browser.contextMenus.removeAll();
         if (!count || !this.app.state.loggedIn) {
             return;
@@ -319,20 +339,38 @@ class ExtensionBackground {
             });
         } else {
             const tab = await this._getActiveTab();
-            const items = tab?.url ? this.app.getItemsForUrl(tab.url) : [];
-            for (const { item } of items) {
-                await browser.contextMenus.create({ id: `item/${item.id}`, title: item.name, contexts: ["editable"] });
-                for (const [index, field] of item.fields.entries()) {
-                    await browser.contextMenus.create({
-                        parentId: `item/${item.id}`,
-                        id: `item/${item.id}/${index}`,
-                        title: field.name,
-                        contexts: ["editable"],
-                    });
+            const origin = tab?.url && loginOrigin(tab.url);
+            const unlock = await this._unlockStateStore.read();
+            if (!origin || !unlock || !isValidUnlockState(unlock, this.app.account?.id)) return;
+            for (const vault of passkeyVaults(this.app)) {
+                for (const item of vault.items) {
+                    if (!matchesLogin(item, origin) || !item.fields.some((field) => manualRole(field.type))) continue;
+                    const parentId = "item/" + crypto.randomUUID();
+                    await browser.contextMenus.create({ id: parentId, title: item.name, contexts: ["editable"] });
+                    for (const [index, field] of item.fields.entries()) {
+                        const role = manualRole(field.type);
+                        if (!role || !field.value) continue;
+                        const id = crypto.randomUUID();
+                        this._fields.set(id, {
+                            vaultId: vault.id,
+                            itemId: item.id,
+                            index,
+                            updated: item.updated.getTime(),
+                            role,
+                            unlockId: unlock.unlockId,
+                        });
+                        await browser.contextMenus.create({ parentId, id, title: field.name, contexts: ["editable"] });
+                    }
                 }
             }
         }
     }
+}
+
+function manualRole(type: string): Role | undefined {
+    if (type === "email") return "username";
+    if (type === "username" || type === "password" || type === "totp") return type;
+    return;
 }
 
 new ExtensionBackground();
