@@ -2248,6 +2248,18 @@
     "Rozeti Etkinleştir"
   ],
   [
+    "Autofill",
+    "Otomatik doldurma"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Giriş alanlarında Padloc’u göster"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Simge Padloc’u açar. Alanları doldurmak için tarayıcının açılır penceresinden bir hesap seçin."
+  ],
+  [
     "Please enter your current password!",
     "Lütfen mevcut parolanızı girin!"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Web Sitesi"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Form kısmen dolduruldu. Devam etmeden önce sayfayı kontrol edin."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Sayfa değişti veya isteğin süresi doldu. Tekrar denemek için Padloc’u yeniden açın."
+  ],
+  [
+    "Sign in to",
+    "Şu sitede oturum aç"
+  ],
+  [
+    "Search accounts",
+    "Hesaplarda ara"
+  ],
+  [
+    "Use passkey",
+    "Geçiş anahtarı kullan"
+  ],
+  [
+    "Fill code",
+    "Kodu doldur"
+  ],
+  [
+    "Fill username",
+    "Kullanıcı adını doldur"
+  ],
+  [
+    "Fill password",
+    "Parolayı doldur"
+  ],
+  [
+    "Fill login",
+    "Giriş bilgilerini doldur"
+  ],
+  [
+    "No matching accounts",
+    "Eşleşen hesap yok"
+  ],
+  [
+    "Show the icon on this site",
+    "Bu sitede simgeyi göster"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Tarayıcı yeniden başlatılana kadar simgeyi burada gizle"
+  ],
+  [
+    "Browse vaults",
+    "Kasaları görüntüle"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

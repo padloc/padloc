@@ -2248,6 +2248,18 @@
     "Włącz plakietkę"
   ],
   [
+    "Autofill",
+    "Autouzupełnianie"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Pokaż Padloc w polach logowania"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Ikona otwiera Padloc. Wybierz konto w okienku przeglądarki, aby uzupełnić pola."
+  ],
+  [
     "Please enter your current password!",
     "Proszę wpisać swoje obecne hasło!"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Strona internetowa"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Wypełniono tylko część formularza. Sprawdź stronę, zanim przejdziesz dalej."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Strona się zmieniła lub żądanie wygasło. Otwórz Padloc ponownie i spróbuj jeszcze raz."
+  ],
+  [
+    "Sign in to",
+    "Zaloguj się do"
+  ],
+  [
+    "Search accounts",
+    "Szukaj kont"
+  ],
+  [
+    "Use passkey",
+    "Użyj klucza dostępu"
+  ],
+  [
+    "Fill code",
+    "Wstaw kod"
+  ],
+  [
+    "Fill username",
+    "Wstaw nazwę użytkownika"
+  ],
+  [
+    "Fill password",
+    "Wstaw hasło"
+  ],
+  [
+    "Fill login",
+    "Wstaw dane logowania"
+  ],
+  [
+    "No matching accounts",
+    "Brak pasujących kont"
+  ],
+  [
+    "Show the icon on this site",
+    "Pokaż ikonę w tej witrynie"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Ukryj tutaj ikonę do ponownego uruchomienia przeglądarki"
+  ],
+  [
+    "Browse vaults",
+    "Przeglądaj sejfy"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

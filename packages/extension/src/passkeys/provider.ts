@@ -172,7 +172,7 @@ export class PasskeyProvider {
             : this._matches(ceremony).length > 0;
     }
 
-    private _matches({ rpId, request }: Ceremony) {
+    private _matches({ rpId, request }: Pick<Ceremony, "rpId" | "request">) {
         return passkeyVaults(this._app).flatMap((vault) =>
             matchingPasskeys(vault.items, rpId, request).map((match) => ({
                 ...match,
@@ -180,6 +180,49 @@ export class PasskeyProvider {
                 id: JSON.stringify([vault.id, match.item.id, match.passkey.credentialId]),
             }))
         );
+    }
+
+    private _conditionalMatches(origin: string, request: Extract<PasskeyRequest, { operation: "get" }>) {
+        const rpId = relyingParty(origin, request.rpId);
+        return rpId && origin.startsWith("https://") ? this._matches({ rpId, request }) : [];
+    }
+
+    conditionalChoices(origin: string, request: Extract<PasskeyRequest, { operation: "get" }>) {
+        return this._conditionalMatches(origin, request).map(({ id, passkey, item, vault }) => ({
+            key: id,
+            name: passkey.userName,
+            description: [item.name, vault.label].join(" · "),
+            used: this._app.account?.passkeyLastUsed.get(passkey.credentialId)?.getTime() || 0,
+        }));
+    }
+
+    async approveConditional(
+        origin: string,
+        request: Extract<PasskeyRequest, { operation: "get" }>,
+        key: string,
+        unlockId: string,
+        active: () => boolean
+    ) {
+        const accountId = this._app.account?.id;
+        const current = async () =>
+            accountId && (await this._getUnlockId()) === unlockId && this._app.account?.id === accountId && active();
+        const lookup = () => this._conditionalMatches(origin, request).find((match) => match.id === key);
+        const initial = lookup();
+        if (!initial || !(await current())) return;
+        // Apply the same refresh and unlock checks as an explicit assertion.
+        const refreshed = await this._app.syncVault({ id: initial.vault.id });
+        if (initial.vault.org && !refreshed) return;
+        if (!(await current())) return;
+        const match = lookup();
+        if (!match || match.passkey.userName !== initial.passkey.userName || match.item.name !== initial.item.name)
+            return;
+        const { item, passkey, vault } = match;
+        const assertion = await usePasskey(request, origin, passkey, {
+            userVerified: request.userVerification !== "discouraged",
+            backedUp: vault.items.isPasskeySynced(item.id, passkey.credentialId),
+        });
+        if (!(await current()) || lookup()?.passkey !== passkey) return;
+        return { assertion, item, credentialId: passkey.credentialId };
     }
 
     private _destinations(rpId: string, userName: string) {

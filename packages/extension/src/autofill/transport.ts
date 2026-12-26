@@ -1,3 +1,4 @@
+import { AssertionResponse, isPasskeyRequest, passkeyOrigin, PasskeyRequest, relyingParty } from "../passkeys/protocol";
 import type { LoginAction } from "@padloc/core/src/autofill";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { fillPort, lifetime, Outcome, Role, Values } from "./protocol";
@@ -69,7 +70,17 @@ export class FillTransport {
                         resolve(undefined);
                         return;
                     }
-                    const session = new FillSession(port, id, windowId, url, origin, action, () =>
+                    const raw = (message as { request?: unknown }).request;
+                    const request =
+                        !role &&
+                        (action === "login" || action === "username") &&
+                        isPasskeyRequest(raw) &&
+                        raw.operation === "get" &&
+                        passkeyOrigin(sender, process.env.PL_EXTENSION_BROWSER) === origin &&
+                        relyingParty(origin, raw.rpId)
+                            ? raw
+                            : undefined;
+                    const session = new FillSession(port, id, windowId, url, origin, action, request, () =>
                         this.sessions.delete(session)
                     );
                     this.sessions.add(session);
@@ -102,6 +113,7 @@ export class FillSession {
         private url: string,
         readonly origin: string,
         readonly action: LoginAction,
+        readonly request: Extract<PasskeyRequest, { operation: "get" }> | undefined,
         private remove: () => void
     ) {
         port.onDisconnect.addListener(() => this.close());
@@ -109,6 +121,10 @@ export class FillSession {
             if (value === "filled" || value === "partial") this.result?.(value);
             this.close();
         });
+    }
+
+    get active() {
+        return !this.closed && Date.now() < this.expires;
     }
 
     close() {
@@ -120,7 +136,11 @@ export class FillSession {
         this.port.disconnect();
     }
 
-    async deliver(values: Values, unlockExpires: number | null, authorized: () => boolean): Promise<Outcome> {
+    async deliver(
+        payload: { values: Values } | { assertion: AssertionResponse },
+        unlockExpires: number | null,
+        authorized: () => boolean
+    ): Promise<Outcome> {
         try {
             const [tab, win] = await Promise.all([browser.tabs.get(this.tabId), browser.windows.get(this.windowId)]);
             const expires = Math.min(this.expires, unlockExpires ?? Infinity, Date.now() + 1500);
@@ -139,7 +159,7 @@ export class FillSession {
             this.timer = setTimeout(() => this.close(), 1500);
             return await new Promise<Outcome>((resolve) => {
                 this.result = resolve;
-                this.port.postMessage({ values, expires });
+                this.port.postMessage({ ...payload, expires });
             });
         } finally {
             this.close();

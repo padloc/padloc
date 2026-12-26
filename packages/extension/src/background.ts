@@ -1,4 +1,4 @@
-import { LoginPicker } from "./autofill/picker";
+import { LoginPicker, refreshLoginVault } from "./autofill/picker";
 import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { FillTransport } from "./autofill/transport";
@@ -9,7 +9,7 @@ import { BiometricHandoff } from "./biometric-handoff";
 import browser, { Menus, Runtime, Tabs } from "webextension-polyfill";
 import { setPlatform } from "@padloc/core/src/platform";
 import { App } from "@padloc/core/src/app";
-import { base64ToBytes } from "@padloc/core/src/encoding";
+import { base64ToBytes, bytesToBase64 } from "@padloc/core/src/encoding";
 import { uuid } from "@padloc/core/src/util";
 import { BackgroundPlatform } from "./background-platform";
 import { FetchSender } from "./fetch";
@@ -34,12 +34,21 @@ class ExtensionBackground {
     private _picker = new LoginPicker(
         this.app,
         this._fills,
+        this._passkeys,
         (fn) => this._run(fn),
         () => this._restoreUnlockState()
     );
     private _fields = new Map<
         string,
-        { vaultId: string; itemId: string; index: number; updated: number; role: Role; unlockId: string }
+        {
+            vaultId: string;
+            itemId: string;
+            index: number;
+            updated: number;
+            revision: string;
+            role: Role;
+            unlockId: string;
+        }
     >();
     private _darkIcon = false;
     private _queue: Promise<unknown> = Promise.resolve();
@@ -93,7 +102,10 @@ class ExtensionBackground {
             return this._run(() => this._handleMessage(msg, sender));
         });
         browser.tabs.onUpdated.addListener(() => this._refresh());
-        browser.tabs.onActivated.addListener(() => this._refresh());
+        browser.tabs.onActivated.addListener(() => {
+            this._fills.cancel();
+            this._refresh();
+        });
         browser.contextMenus.onClicked.addListener((info: Menus.OnClickData, tab?: Tabs.Tab) => {
             if (info.menuItemId === "openPopup") {
                 void browser.action.openPopup?.();
@@ -125,6 +137,10 @@ class ExtensionBackground {
         if (!origin || origin !== (sender as { origin?: string }).origin || sender.tab?.id === undefined) return false;
         const key = "mute:" + origin;
         if ((await browser.storage.session.get(key))[key]) return false;
+        if (process.env.PL_EXTENSION_BROWSER === "firefox") {
+            const { version } = await browser.runtime.getBrowserInfo();
+            if (!(parseInt(version, 10) >= 149)) return false;
+        }
         if (!open) return $l("Open Padloc");
         const tab = await browser.tabs.get(sender.tab.id);
         if (
@@ -322,9 +338,10 @@ class ExtensionBackground {
         const session = await this._fills.prepare(tab, ref.role);
         if (!session) return;
         try {
+            if (!(await refreshLoginVault(this.app, ref.vaultId))) return;
             const lookup = () =>
                 passkeyVaults(this.app)
-                    .find((v) => v.id === ref.vaultId)
+                    .find((v) => v.id === ref.vaultId && v.revision === ref.revision)
                     ?.items.get(ref.itemId);
             const item = lookup();
             if (!item || item.updated.getTime() !== ref.updated || !matchesLogin(item, session.origin)) return;
@@ -334,7 +351,7 @@ class ExtensionBackground {
             const unlock = await this._restoreUnlockState();
             if (!value || !unlock || unlock.unlockId !== ref.unlockId) return;
             const outcome = await session.deliver(
-                { [ref.role]: value },
+                { values: { [ref.role]: value } },
                 unlock.expiresAt,
                 () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id)
             );
@@ -381,18 +398,32 @@ class ExtensionBackground {
             const tab = await this._getActiveTab();
             const origin = tab?.url && loginOrigin(tab.url);
             const unlock = await this._unlockStateStore.read();
-            if (!origin || !unlock || !isValidUnlockState(unlock, this.app.account?.id)) return;
+            if (!tab || !origin || !unlock || !isValidUnlockState(unlock, this.app.account?.id)) return;
             for (const vault of passkeyVaults(this.app)) {
                 for (const item of vault.items) {
                     if (!matchesLogin(item, origin) || !item.fields.some((field) => manualRole(field.type))) continue;
-                    const parentId = "item/" + crypto.randomUUID();
+                    // The browser keeps context menus across MV3 worker restarts.
+                    // Reconstruct the same opaque reference only for the same
+                    // unlock, tab, site and item revision.
+                    const binding = JSON.stringify([
+                        unlock.unlockId,
+                        tab.id,
+                        origin,
+                        vault.id,
+                        vault.revision,
+                        item.id,
+                        item.updated.getTime(),
+                    ]);
+                    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(binding));
+                    const parentId = "item/" + bytesToBase64(new Uint8Array(digest));
                     await browser.contextMenus.create({ id: parentId, title: item.name, contexts: ["editable"] });
                     for (const [index, field] of item.fields.entries()) {
                         const role = manualRole(field.type);
                         if (!role || !field.value) continue;
-                        const id = crypto.randomUUID();
+                        const id = parentId + "/" + index + "/" + role;
                         this._fields.set(id, {
                             vaultId: vault.id,
+                            revision: vault.revision,
                             itemId: item.id,
                             index,
                             updated: item.updated.getTime(),

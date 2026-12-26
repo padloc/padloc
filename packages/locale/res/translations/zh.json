@@ -2248,6 +2248,18 @@
     "启用角标"
   ],
   [
+    "Autofill",
+    "自动填充"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "在登录字段中显示 Padloc"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "点击图标打开 Padloc。在浏览器弹出窗口中选择账户即可填充。"
+  ],
+  [
     "Please enter your current password!",
     "请输入您当前的密码！"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "网站"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "表单仅部分填充。请检查页面后再继续。"
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "页面已更改或请求已过期。请重新打开 Padloc 再试。"
+  ],
+  [
+    "Sign in to",
+    "登录到"
+  ],
+  [
+    "Search accounts",
+    "搜索账户"
+  ],
+  [
+    "Use passkey",
+    "使用通行密钥"
+  ],
+  [
+    "Fill code",
+    "填充验证码"
+  ],
+  [
+    "Fill username",
+    "填充用户名"
+  ],
+  [
+    "Fill password",
+    "填充密码"
+  ],
+  [
+    "Fill login",
+    "填充登录信息"
+  ],
+  [
+    "No matching accounts",
+    "没有匹配的账户"
+  ],
+  [
+    "Show the icon on this site",
+    "在此网站显示图标"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "在此网站隐藏图标，直到浏览器重启"
+  ],
+  [
+    "Browse vaults",
+    "浏览保险库"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

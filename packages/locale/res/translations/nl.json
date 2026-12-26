@@ -2248,6 +2248,18 @@
     "Badge inschakelen"
   ],
   [
+    "Autofill",
+    "Automatisch invullen"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Padloc tonen bij inlogvelden"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Het pictogram opent Padloc. Kies een account in het browservenster om de velden in te vullen."
+  ],
+  [
     "Please enter your current password!",
     "Voer je huidige wachtwoord in."
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Website"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Het formulier is deels ingevuld. Controleer de pagina voordat je verdergaat."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "De pagina is gewijzigd of het verzoek is verlopen. Open Padloc opnieuw en probeer het nog eens."
+  ],
+  [
+    "Sign in to",
+    "Inloggen bij"
+  ],
+  [
+    "Search accounts",
+    "Accounts zoeken"
+  ],
+  [
+    "Use passkey",
+    "Passkey gebruiken"
+  ],
+  [
+    "Fill code",
+    "Code invullen"
+  ],
+  [
+    "Fill username",
+    "Gebruikersnaam invullen"
+  ],
+  [
+    "Fill password",
+    "Wachtwoord invullen"
+  ],
+  [
+    "Fill login",
+    "Inloggegevens invullen"
+  ],
+  [
+    "No matching accounts",
+    "Geen passende accounts"
+  ],
+  [
+    "Show the icon on this site",
+    "Pictogram op deze site tonen"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Pictogram hier verbergen tot de browser opnieuw start"
+  ],
+  [
+    "Browse vaults",
+    "Kluizen bekijken"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

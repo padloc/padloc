@@ -110,8 +110,9 @@ function show(field: HTMLInputElement, label: string, hide: () => void) {
     window.addEventListener("resize", position);
     window.addEventListener("scroll", position, true);
     field.addEventListener("input", hide);
-    requestAnimationFrame(position);
+    const frame = requestAnimationFrame(position);
     return () => {
+        cancelAnimationFrame(frame);
         host.remove();
         observer.disconnect();
         window.removeEventListener("resize", position);

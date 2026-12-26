@@ -2248,6 +2248,18 @@
     "Näytä numeromerkki"
   ],
   [
+    "Autofill",
+    "Automaattinen täyttö"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Näytä Padloc kirjautumiskentissä"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Kuvake avaa Padlocin. Täytä kentät valitsemalla tili selaimen ponnahdusikkunassa."
+  ],
+  [
     "Please enter your current password!",
     "Anna nykyinen salasanasi."
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Verkkosivusto"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Lomake täytettiin vain osittain. Tarkista sivu ennen jatkamista."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Sivu muuttui tai pyyntö vanheni. Avaa Padloc uudelleen ja yritä uudestaan."
+  ],
+  [
+    "Sign in to",
+    "Kirjaudu sivustolle"
+  ],
+  [
+    "Search accounts",
+    "Hae tilejä"
+  ],
+  [
+    "Use passkey",
+    "Käytä pääsyavainta"
+  ],
+  [
+    "Fill code",
+    "Täytä koodi"
+  ],
+  [
+    "Fill username",
+    "Täytä käyttäjätunnus"
+  ],
+  [
+    "Fill password",
+    "Täytä salasana"
+  ],
+  [
+    "Fill login",
+    "Täytä kirjautumistiedot"
+  ],
+  [
+    "No matching accounts",
+    "Ei vastaavia tilejä"
+  ],
+  [
+    "Show the icon on this site",
+    "Näytä kuvake tällä sivustolla"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Piilota kuvake täällä selaimen uudelleenkäynnistykseen asti"
+  ],
+  [
+    "Browse vaults",
+    "Selaa holveja"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

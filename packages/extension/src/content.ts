@@ -1,3 +1,4 @@
+import { observeConditional } from "./passkeys/conditional";
 import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
 import { prepare, detectLogin } from "./autofill/dom";
@@ -19,6 +20,7 @@ function install() {
     );
 
     let cancel: (() => void) | undefined;
+    const conditional = observeConditional(() => cancel?.());
     window.addEventListener(
         "pagehide",
         () => {
@@ -55,7 +57,13 @@ function install() {
                 : targets?.password
                 ? "password"
                 : "totp";
-        port.postMessage({ action });
+        const user = targets?.username;
+        const eligible = () =>
+            user &&
+            /(?:^|\s)webauthn\s*$/i.test(user.getAttribute("autocomplete") || "") &&
+            detectLogin()?.username === user;
+        const pending = !role && eligible() ? conditional.pending : undefined;
+        port.postMessage({ action, request: pending?.request });
         const until = Date.now() + lifetime;
         const close = () => {
             cleanup();
@@ -71,7 +79,14 @@ function install() {
         port.onMessage.addListener((msg: any) => {
             if (cancel !== close) return;
             cleanup();
-            const result = current() && Date.now() < Math.min(until, msg.expires) ? write(msg.values) : "changed";
+            const valid = current() && Date.now() < Math.min(until, msg.expires);
+            const result = !valid
+                ? "changed"
+                : msg.assertion
+                ? pending && eligible() && conditional.complete(pending, msg.assertion)
+                    ? "filled"
+                    : "changed"
+                : write(msg.values);
             port.postMessage(result);
         });
         return Promise.resolve(true);

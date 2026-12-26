@@ -2248,6 +2248,18 @@
     "Zapnout odznak"
   ],
   [
+    "Autofill",
+    "Automatické vyplňování"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Zobrazovat Padloc v přihlašovacích polích"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Ikona otevře Padloc. Pro vyplnění polí vyberte účet ve vyskakovacím okně prohlížeče."
+  ],
+  [
     "Please enter your current password!",
     "Zadejte své současné heslo!"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Web"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Formulář byl vyplněn jen částečně. Než budete pokračovat, zkontrolujte stránku."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Stránka se změnila nebo platnost požadavku vypršela. Otevřete Padloc znovu a opakujte akci."
+  ],
+  [
+    "Sign in to",
+    "Přihlásit se na"
+  ],
+  [
+    "Search accounts",
+    "Hledat účty"
+  ],
+  [
+    "Use passkey",
+    "Použít přístupový klíč"
+  ],
+  [
+    "Fill code",
+    "Vyplnit kód"
+  ],
+  [
+    "Fill username",
+    "Vyplnit uživatelské jméno"
+  ],
+  [
+    "Fill password",
+    "Vyplnit heslo"
+  ],
+  [
+    "Fill login",
+    "Vyplnit přihlašovací údaje"
+  ],
+  [
+    "No matching accounts",
+    "Žádné odpovídající účty"
+  ],
+  [
+    "Show the icon on this site",
+    "Zobrazit ikonu na tomto webu"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Skrýt zde ikonu do restartu prohlížeče"
+  ],
+  [
+    "Browse vaults",
+    "Procházet trezory"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

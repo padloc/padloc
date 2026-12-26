@@ -2248,6 +2248,18 @@
     "啟用角標"
   ],
   [
+    "Autofill",
+    "自動填寫"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "在登入欄位顯示 Padloc"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "點選圖示開啟 Padloc。在瀏覽器彈出式視窗中選取帳號即可填寫。"
+  ],
+  [
     "Please enter your current password!",
     "請輸入您目前的密碼！"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "網站"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "表單只填寫了一部分。請先檢查頁面再繼續。"
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "頁面已變更或要求已過期。請重新開啟 Padloc 再試一次。"
+  ],
+  [
+    "Sign in to",
+    "登入網站"
+  ],
+  [
+    "Search accounts",
+    "搜尋帳號"
+  ],
+  [
+    "Use passkey",
+    "使用通行密鑰"
+  ],
+  [
+    "Fill code",
+    "填入驗證碼"
+  ],
+  [
+    "Fill username",
+    "填入使用者名稱"
+  ],
+  [
+    "Fill password",
+    "填入密碼"
+  ],
+  [
+    "Fill login",
+    "填入登入資訊"
+  ],
+  [
+    "No matching accounts",
+    "找不到相符的帳號"
+  ],
+  [
+    "Show the icon on this site",
+    "在此網站顯示圖示"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "在此網站隱藏圖示，直到重新啟動瀏覽器"
+  ],
+  [
+    "Browse vaults",
+    "瀏覽保管庫"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "fs";
 import { resolve } from "path";
 import { runInNewContext } from "vm";
 import { Account, UnlockedAccount } from "@padloc/core/src/account";
+import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
 import { ceremonyPort } from "../src/passkeys/protocol";
 import { AuthInfo } from "@padloc/core/src/api";
 import { AppState } from "@padloc/core/src/app";
@@ -68,6 +69,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         injections: any[] = [];
     const tab = { id: 1, windowId: 2, active: true, url: "https://example.com/login" };
     let action = "login";
+    let request: unknown;
     let badge = "";
     const browser = {
         runtime: {
@@ -112,12 +114,12 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
                     onDisconnect: event(),
                     onMessage,
                     postMessage: (data: any) => {
-                        fills.push(data.values);
+                        fills.push(data.values || data.assertion);
                         onMessage.emit("filled");
                     },
                     disconnect: () => {},
                 });
-                onMessage.emit({ action: msg.role || action });
+                onMessage.emit({ action: msg.role || action, request });
                 return true;
             },
         },
@@ -189,6 +191,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         fills,
         injections,
         errors,
+        setRequest: (value: unknown) => (request = value),
         setAction: (value: string) => (action = value),
         get badge() {
             return badge;
@@ -220,6 +223,9 @@ describe("built MV3 worker lifecycle", function () {
         const item = new VaultItem({
             id: "test-item",
             name: "Example Login",
+            passkeys: [
+                (await generatePasskey({ rpId: "example.com", userName: "Example key", userHandle: "AQ" })).passkey,
+            ],
             fields: [
                 new Field({ type: FieldType.Username, name: "Username", value: "test-login" }),
                 new Field({ type: FieldType.Password, name: "Password", value: "test-only-secret" }),
@@ -315,6 +321,7 @@ describe("built MV3 worker lifecycle", function () {
     });
 
     it("restores after termination without renewing the deadline, recreating lost alarms", async () => {
+        const beforeRestart = [...worker.menus.keys()];
         const original = { ...session[unlockStateKey] };
         worker.stop();
         clock.now += 30000;
@@ -326,6 +333,7 @@ describe("built MV3 worker lifecycle", function () {
         const response = await requestKey();
         assert.equal(response.masterKey, masterKey);
         assert.equal(response.id, original.unlockId);
+        assert.deepEqual([...worker.menus.keys()], beforeRestart);
     });
 
     it("sends a secret only to the original top document after restoring the vault", async () => {
@@ -343,7 +351,7 @@ describe("built MV3 worker lifecycle", function () {
         click();
         await flush();
         assert.deepEqual(JSON.parse(JSON.stringify(worker.fills)), [{ password: "test-only-secret" }]);
-        await worker.message({ type: "state-changed" });
+        await unlock();
         click();
         await flush();
         assert.equal(worker.fills.length, 1, "stale menu");
@@ -428,6 +436,42 @@ describe("built MV3 worker lifecycle", function () {
         assert.equal(await label(), false);
         assert.equal(session[unlockStateKey].lastActivity, previous);
         delete session["mute:" + sender.origin];
+    });
+
+    it("offers a passkey only for a matching conditional request and never fills a password on abort", async () => {
+        for (const valid of [false, true]) {
+            worker.setRequest({
+                operation: "get",
+                challenge: "AQID",
+                rpId: valid ? "example.com" : "example.org",
+                allowCredentials: [],
+            });
+            const onMessage = event(),
+                onDisconnect = event(),
+                messages: any[] = [];
+            worker.browser.runtime.onConnect.emit({
+                name: "padloc-login-picker",
+                sender: { id: "padloc-test", url: worker.browser.runtime.getURL("popup.html") },
+                onMessage,
+                onDisconnect,
+                postMessage: (msg: unknown) => messages.push(msg),
+                disconnect: () => {},
+            });
+            onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: 1, url: "https://example.com/login" });
+            await flush();
+            const choices = messages[0].choices;
+            assert.equal(choices.length, valid ? 2 : 1);
+            assert.equal(choices[0].action, valid ? "passkey" : "login");
+            if (valid) {
+                assert.equal(choices[0].name, "Example key");
+                assert.equal(choices[0].key, undefined);
+                onDisconnect.emit();
+                onMessage.emit(choices[0].id);
+                await flush();
+                assert.equal(worker.fills.length, 1);
+            } else onDisconnect.emit();
+        }
+        worker.setRequest(undefined);
     });
 
     it("shares unlock state with the extension UI opened in a tab", async () => {
@@ -680,6 +724,74 @@ describe(`${browserTarget} MV3 package`, () => {
         assert.notEqual(navigator.credentials.get, get);
         assert.equal(await navigator.credentials.create({}), "native create");
         assert.equal(await navigator.credentials.get({}), "native get");
+    });
+
+    it("keeps native conditional mediation alive until success or abort", async () => {
+        const listeners = new Set<(e: unknown) => void>();
+        const messages: any[] = [];
+        const win: any = {
+            addEventListener: (_: string, fn: (e: unknown) => void) => listeners.add(fn),
+            removeEventListener: (_: string, fn: (e: unknown) => void) => listeners.delete(fn),
+            postMessage: (msg: unknown) => messages.push(msg),
+        };
+        win.top = win;
+        let native!: (value: string) => void;
+        let signal!: AbortSignal;
+        const credentials: any = {
+            create: () => {},
+            get: (opts: CredentialRequestOptions) =>
+                new Promise((resolve, reject) => {
+                    signal = opts.signal!;
+                    native = resolve;
+                    signal.addEventListener("abort", () => reject(signal.reason));
+                }),
+        };
+        const location = { origin: "https://example.com", protocol: "https:" };
+        runInNewContext(readFileSync(resolve(buildDirectory, "passkey-page.js"), "utf8"), {
+            navigator: { credentials },
+            window: win,
+            location,
+            URL,
+            PublicKeyCredential: class {},
+            AuthenticatorAssertionResponse: class {},
+            crypto: webcrypto,
+            AbortController,
+            Uint8Array,
+            atob,
+            btoa,
+            clearTimeout,
+            DOMException,
+        });
+        const opts = { mediation: "conditional", publicKey: { challenge: new Uint8Array([1, 2, 3]) } };
+        const first = credentials.get(opts);
+        assert.equal(messages[0].type, "conditional");
+        native("native");
+        assert.equal(await first, "native");
+        assert.equal(messages[1].type, "cancel");
+        const abort = new AbortController();
+        const second = credentials.get({ ...opts, signal: abort.signal });
+        abort.abort();
+        await assert.rejects(second, { name: "AbortError" });
+        assert.equal(listeners.size, 0);
+        const third = credentials.get(opts);
+        const { id } = messages[messages.length - 1];
+        const credential = {
+            id: "AQ",
+            signature: "AQ",
+            userHandle: "Ag",
+            clientDataJSON: "Aw",
+            authenticatorData: "BA",
+        };
+        listeners.forEach((fn) =>
+            fn({
+                source: win,
+                origin: location.origin,
+                data: { id, channel: "padloc-passkey-extension", result: { status: "success", credential } },
+            })
+        );
+        assert.equal((await third).id, "AQ");
+        assert.ok(signal.aborted);
+        assert.equal(listeners.size, 0);
     });
 
     it("declares MV3 APIs and exposes only packaged content-script resources", () => {

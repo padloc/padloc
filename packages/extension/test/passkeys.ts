@@ -257,6 +257,45 @@ suite("Website passkey credentials", () => {
         }
     });
 
+    test("conditional sign-in rechecks the exact RP, selected account, vault access and unlock after sync", async () => {
+        const { passkey } = await generatePasskey({ rpId: "login.example", userHandle: "AQ", userName: "user" });
+        const vault = Object.assign(new Vault(), { id: "vault" });
+        vault.items.update(new VaultItem({ id: "item", name: "Login", passkeys: [passkey] }));
+        let unlock = "first";
+        let sync = () => {};
+        const app = {
+            vaults: [vault],
+            account: { id: "account", locked: false, mainVault: { id: "vault" }, passkeyLastUsed: new Map() },
+            syncVault: async () => {
+                sync();
+                return vault;
+            },
+        } as unknown as App;
+        const provider = new PasskeyProvider(
+            {} as any,
+            app,
+            (fn) => fn(),
+            async () => unlock
+        );
+        const origin = "https://login.example";
+        const request = { operation: "get" as const, challenge: "AQID", allowCredentials: [], rpId: "login.example" };
+        const [choice] = provider.conditionalChoices(origin, request);
+        assert.equal(choice.name, "user");
+        assert.deepEqual(provider.conditionalChoices("https://sub.login.example", request), []);
+        assert.deepEqual(provider.conditionalChoices(origin, { ...request, allowCredentials: ["BA"] }), []);
+        const sign = () => provider.approveConditional(origin, request, choice.key, "first", () => true);
+        assert.equal((await sign())?.assertion.id, passkey.credentialId);
+        sync = () => {
+            unlock = "second";
+        };
+        assert.equal(await sign(), undefined);
+        unlock = "first";
+        sync = () => {
+            app.vaults.splice(0);
+        };
+        assert.equal(await sign(), undefined);
+    });
+
     test("matches credentials individually within a single item and respects RP and credential filters", () => {
         const rpId = "example.test";
         const item = new VaultItem({

@@ -2248,6 +2248,18 @@
     "Ενεργοποίηση σήματος"
   ],
   [
+    "Autofill",
+    "Αυτόματη συμπλήρωση"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Εμφάνιση του Padloc στα πεδία σύνδεσης"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Το εικονίδιο ανοίγει το Padloc. Επιλέξτε λογαριασμό στο αναδυόμενο παράθυρο του προγράμματος περιήγησης για συμπλήρωση των πεδίων."
+  ],
+  [
     "Please enter your current password!",
     "Εισαγάγετε τον τρέχοντα κωδικό πρόσβασής σας!"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Ιστότοπος"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Η φόρμα συμπληρώθηκε εν μέρει. Ελέγξτε τη σελίδα πριν συνεχίσετε."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Η σελίδα άλλαξε ή το αίτημα έληξε. Ανοίξτε ξανά το Padloc για νέα προσπάθεια."
+  ],
+  [
+    "Sign in to",
+    "Σύνδεση στο"
+  ],
+  [
+    "Search accounts",
+    "Αναζήτηση λογαριασμών"
+  ],
+  [
+    "Use passkey",
+    "Χρήση κλειδιού πρόσβασης"
+  ],
+  [
+    "Fill code",
+    "Συμπλήρωση κωδικού"
+  ],
+  [
+    "Fill username",
+    "Συμπλήρωση ονόματος χρήστη"
+  ],
+  [
+    "Fill password",
+    "Συμπλήρωση συνθηματικού"
+  ],
+  [
+    "Fill login",
+    "Συμπλήρωση στοιχείων σύνδεσης"
+  ],
+  [
+    "No matching accounts",
+    "Δεν βρέθηκαν λογαριασμοί"
+  ],
+  [
+    "Show the icon on this site",
+    "Εμφάνιση εικονιδίου σε αυτόν τον ιστότοπο"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Απόκρυψη εδώ μέχρι την επανεκκίνηση του προγράμματος περιήγησης"
+  ],
+  [
+    "Browse vaults",
+    "Περιήγηση στα θησαυροφυλάκια"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

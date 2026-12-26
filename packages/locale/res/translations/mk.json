@@ -2248,6 +2248,18 @@
     "Вклучи беџ"
   ],
   [
+    "Autofill",
+    "Автоматско пополнување"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Прикажи Padloc во полињата за најава"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Иконата го отвора Padloc. Изберете сметка во скокачкиот прозорец на прелистувачот за да ги пополните полињата."
+  ],
+  [
     "Please enter your current password!",
     "Ве молиме внесете ја тековната лозинка!"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Веб-локација"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Формуларот е делумно пополнет. Проверете ја страницата пред да продолжите."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Страницата е изменета или барањето истече. Отворете го Padloc повторно и обидете се пак."
+  ],
+  [
+    "Sign in to",
+    "Најава на"
+  ],
+  [
+    "Search accounts",
+    "Пребарај сметки"
+  ],
+  [
+    "Use passkey",
+    "Користи клуч за пристап"
+  ],
+  [
+    "Fill code",
+    "Внеси код"
+  ],
+  [
+    "Fill username",
+    "Внеси корисничко име"
+  ],
+  [
+    "Fill password",
+    "Внеси лозинка"
+  ],
+  [
+    "Fill login",
+    "Внеси податоци за најава"
+  ],
+  [
+    "No matching accounts",
+    "Нема соодветни сметки"
+  ],
+  [
+    "Show the icon on this site",
+    "Прикажи ја иконата на оваа страница"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Скриј ја иконата тука до рестартирање на прелистувачот"
+  ],
+  [
+    "Browse vaults",
+    "Прегледај ги трезорите"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

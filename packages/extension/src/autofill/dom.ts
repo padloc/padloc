@@ -10,15 +10,20 @@ function visible(input: HTMLInputElement) {
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     if (rect.width < 12 || rect.height < 12 || x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false;
+    let opacity = 1,
+        remaining = 100;
     for (let el: Element | null = input; el; el = parentNodeOf(el)) {
+        // Bound slotted ancestry and reject clobbered form properties.
+        if (--remaining < 0 || !(el instanceof Element)) return false;
         const style = getComputedStyle(el);
+        opacity *= Number(style.opacity || 1);
         if (
             el.hasAttribute("inert") ||
             el.getAttribute("aria-hidden") === "true" ||
             el.hasAttribute("hidden") ||
             style.visibility !== "visible" ||
             style.display === "none" ||
-            (style.opacity && Number(style.opacity) < 0.5) ||
+            opacity < 0.5 ||
             (style.filter && style.filter !== "none")
         )
             return false;
@@ -32,7 +37,8 @@ function visible(input: HTMLInputElement) {
     }
 }
 
-function safeForm(form: HTMLFormElement | null) {
+function safeForm(input: HTMLInputElement) {
+    const form = input.form;
     if (!form) return true;
     const safe = (action: string) => {
         try {
@@ -43,7 +49,14 @@ function safeForm(form: HTMLFormElement | null) {
         }
     };
     // Avoid named controls shadowing the form's action and elements properties.
-    if (!safe(form.getAttribute("action") || location.href)) return false;
+    // Named controls in a default GET submission would end up in the URL.
+    const method = form.getAttribute("method")?.toLowerCase();
+    if (
+        !safe(form.getAttribute("action") || location.href) ||
+        method === "get" ||
+        (input.name && method !== "post" && method !== "dialog")
+    )
+        return false;
     const controls: HTMLFormControlsCollection = Object.getOwnPropertyDescriptor(
         HTMLFormElement.prototype,
         "elements"
@@ -51,7 +64,10 @@ function safeForm(form: HTMLFormElement | null) {
     return (
         controls.length <= 200 &&
         Array.from(controls).every(
-            (el) => !el.hasAttribute("formaction") || safe(el.getAttribute("formaction") || location.href)
+            (el) =>
+                (!el.hasAttribute("formmethod") ||
+                    ["post", "dialog"].includes(el.getAttribute("formmethod")!.toLowerCase())) &&
+                (!el.hasAttribute("formaction") || safe(el.getAttribute("formaction") || location.href))
         )
     );
 }
@@ -62,16 +78,21 @@ export function accepts(input: HTMLInputElement, role: Role) {
         input.ownerDocument !== document ||
         input.matches(":disabled") ||
         input.readOnly ||
-        !safeForm(input.form) ||
+        !safeForm(input) ||
         !visible(input)
     )
         return false;
     const hints = (input.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/);
-    if (hints.includes("new-password")) return false;
-    if (role === "password") return input.type === "password" && !hints.includes("one-time-code");
+    if (hints.includes("new-password") || hints.some((token) => token.startsWith("cc-"))) return false;
+    if (role === "password")
+        return input.type === "password" && !hints.includes("one-time-code") && !hints.includes("username");
     if (role === "totp")
         return ["text", "tel", "number", "password"].includes(input.type) && !hints.includes("current-password");
-    return ["email", "text", "tel"].includes(input.type) && !hints.includes("one-time-code");
+    return (
+        ["email", "text", "tel"].includes(input.type) &&
+        !hints.includes("one-time-code") &&
+        !hints.includes("current-password")
+    );
 }
 
 export type Targets = Partial<Record<Role, HTMLInputElement>>;
@@ -139,11 +160,19 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
     const intent = [
         form?.id,
         form?.getAttribute("action"),
-        ...inputs.map((input) => input.name + " " + input.id),
+        ...inputs.map((input) =>
+            [
+                input.name,
+                input.id,
+                input.getAttribute("aria-label"),
+                input.placeholder,
+                input.labels?.[0]?.textContent?.slice(0, 80),
+            ].join(" ")
+        ),
         form?.querySelector("button:not([type]),button[type=submit],input[type=submit]")?.textContent?.slice(0, 80),
     ].join(" ");
     if (
-        /sign[ _-]?up|register|creat(e|ing) (an? )?account|reset|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i.test(
+        /sign[ _-]?up|register|creat(e|ing) (an? )?account|reset|new[ _-]?pass|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i.test(
             intent
         )
     )

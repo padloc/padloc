@@ -40,6 +40,9 @@ export class LoginDialog extends LitElement {
             padding: 18px 18px 10px;
             overflow-wrap: anywhere;
         }
+        h2:focus {
+            outline: none;
+        }
         h2 {
             margin: 4px 0;
             font: inherit;
@@ -158,6 +161,7 @@ export class LoginDialog extends LitElement {
 
     private expire(outcome?: Outcome) {
         clearTimeout(this.timer);
+        this.busy = false;
         this.error =
             outcome === "partial"
                 ? $l("Only part of the form was filled. Check the page before continuing.")
@@ -221,7 +225,9 @@ export class LoginDialog extends LitElement {
                                   ><bdi>${choice.name}</bdi><small><bdi>${choice.description}</bdi></small></span
                               >
                               <span class="action"
-                                  >${choice.action === "totp"
+                                  >${choice.action === "passkey"
+                                      ? $l("Use passkey")
+                                      : choice.action === "totp"
                                       ? $l("Fill code")
                                       : choice.action === "username"
                                       ? $l("Fill username")

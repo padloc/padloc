@@ -22,6 +22,28 @@ Load `packages/extension/dist` as an unpacked extension in
 `chrome://extensions`. Retain the extension's signing key and ID when
 distributing updates.
 
+### Sign-in autofill
+
+Grant the extension access to the site and reload existing tabs. Open Padloc
+from the toolbar or the extension shortcut. On a recognized sign-in form, choose
+an account to fill the displayed step. The arrow keys move between accounts,
+Enter chooses one and Escape returns to the vault. Padloc never submits the
+form. For split sign-ins, invoke Padloc again at each step.
+
+Enable **Settings → Extension → Show Padloc on sign-in fields** for a shortcut
+beside focused fields on browsers that can open the popup. Hide it on an
+individual site from the picker until the next browser restart. The icon cannot
+read the account list or authorize a fill.
+
+Password and code filling requires a top-level HTTPS page with an exact origin
+in a saved URL field. A bare host implies HTTPS. Add multiple URLs for separate
+sign-in origins. Wildcards and www aliases are for discovery only. Manual
+context-menu filling uses the same checks and supports username, email, password
+and one-time code fields. A reload, lock or replaced form requires a fresh
+selection. Filling from a shared vault requires a successful vault refresh.
+Named form controls require a non-GET submission method to keep credentials out
+of URLs.
+
 ### Website passkey prototype
 
 Build against a local or test Padloc server from the same checkout. Website
@@ -58,9 +80,12 @@ members. Using a passkey leaves the vault and item history unchanged.
 
 An item can hold multiple passkeys. Edit the item to remove a single passkey,
 then save. Removing a passkey from Padloc does not revoke it on the website. Use
-an encrypted Padloc export to back it up. Use another provider for conditional
-autofill, cross-origin frames, parent domain RP IDs, or unsupported WebAuthn
-options.
+an encrypted Padloc export to back it up. On an HTTPS site with an active
+conditional WebAuthn request and a username field marked with the trailing
+`webauthn` autocomplete token, open Padloc and select **Use passkey**. The
+browser's own conditional request stays available until a provider succeeds or
+the site cancels. Use another provider for cross-origin frames, parent domain RP
+IDs or unsupported WebAuthn options.
 
 Padloc offers registration when the server advertises `passkeys` in
 `AuthInfo.serverCapabilities`. Otherwise the browser handles registration. Once

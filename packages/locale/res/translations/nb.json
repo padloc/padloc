@@ -2248,6 +2248,18 @@
     "Vis merke"
   ],
   [
+    "Autofill",
+    "Autoutfylling"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Vis Padloc i innloggingsfelt"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Ikonet åpner Padloc. Velg en konto i nettleserens sprettoppvindu for å fylle ut feltene."
+  ],
+  [
     "Please enter your current password!",
     "Skriv inn gjeldende passord."
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Nettsted"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Bare en del av skjemaet ble fylt ut. Sjekk siden før du fortsetter."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Siden er endret eller forespørselen er utløpt. Åpne Padloc på nytt for å prøve igjen."
+  ],
+  [
+    "Sign in to",
+    "Logg inn på"
+  ],
+  [
+    "Search accounts",
+    "Søk etter kontoer"
+  ],
+  [
+    "Use passkey",
+    "Bruk passnøkkel"
+  ],
+  [
+    "Fill code",
+    "Fyll inn kode"
+  ],
+  [
+    "Fill username",
+    "Fyll inn brukernavn"
+  ],
+  [
+    "Fill password",
+    "Fyll inn passord"
+  ],
+  [
+    "Fill login",
+    "Fyll inn innloggingsdata"
+  ],
+  [
+    "No matching accounts",
+    "Ingen samsvarende kontoer"
+  ],
+  [
+    "Show the icon on this site",
+    "Vis ikonet på dette nettstedet"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Skjul ikonet her til nettleseren startes på nytt"
+  ],
+  [
+    "Browse vaults",
+    "Bla gjennom hvelv"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

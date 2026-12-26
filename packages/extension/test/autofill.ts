@@ -28,6 +28,7 @@ describe("autofill document", () => {
     beforeEach(() => {
         dom = new JSDOM('<form><input type="password"></form>', { url: "https://example.com/login" });
         for (const key of [
+            "Element",
             "document",
             "location",
             "HTMLFormElement",
@@ -94,6 +95,15 @@ describe("autofill document", () => {
         const first = document.querySelector("input")!;
         first.focus();
         assert.equal(detectLogin()?.username, first);
+    });
+    it("keeps named credentials out of GET submissions and rejects unsafe submit overrides", () => {
+        document.body.innerHTML =
+            '<form><input name="user"><input type="password" name="password"><button>Sign in</button></form>';
+        assert.equal(detectLogin(), undefined);
+        document.querySelector("form")!.method = "post";
+        assert.ok(detectLogin()?.password);
+        document.querySelector("button")!.setAttribute("formmethod", "get");
+        assert.equal(detectLogin(), undefined);
     });
     it("discovers late open shadow forms and stops at an obscured host", () => {
         document.body.innerHTML = "<div></div>";

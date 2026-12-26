@@ -2248,6 +2248,18 @@
     "Показывать счётчик"
   ],
   [
+    "Autofill",
+    "Автозаполнение"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Показывать Padloc в полях входа"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Значок открывает Padloc. Чтобы заполнить поля, выберите аккаунт во всплывающем окне браузера."
+  ],
+  [
     "Please enter your current password!",
     "Введите текущий пароль!"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Сайт"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Форма заполнена частично. Проверьте страницу, прежде чем продолжить."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Страница изменилась или время запроса истекло. Снова откройте Padloc и повторите попытку."
+  ],
+  [
+    "Sign in to",
+    "Вход на сайт"
+  ],
+  [
+    "Search accounts",
+    "Поиск аккаунтов"
+  ],
+  [
+    "Use passkey",
+    "Использовать ключ доступа"
+  ],
+  [
+    "Fill code",
+    "Вставить код"
+  ],
+  [
+    "Fill username",
+    "Вставить имя пользователя"
+  ],
+  [
+    "Fill password",
+    "Вставить пароль"
+  ],
+  [
+    "Fill login",
+    "Вставить данные для входа"
+  ],
+  [
+    "No matching accounts",
+    "Нет подходящих аккаунтов"
+  ],
+  [
+    "Show the icon on this site",
+    "Показывать значок на этом сайте"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Скрыть значок здесь до перезапуска браузера"
+  ],
+  [
+    "Browse vaults",
+    "Открыть хранилища"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

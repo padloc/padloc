@@ -2248,6 +2248,18 @@
     "Ativar emblema"
   ],
   [
+    "Autofill",
+    "Preenchimento automático"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Mostrar Padloc nos campos de login"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "O ícone abre o Padloc. Escolha uma conta na janela do navegador para preencher os campos."
+  ],
+  [
     "Please enter your current password!",
     "Introduza a sua palavra-passe atual."
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Site"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "O formulário foi preenchido apenas em parte. Confira a página antes de continuar."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "A página mudou ou a solicitação expirou. Abra o Padloc novamente para tentar de novo."
+  ],
+  [
+    "Sign in to",
+    "Entrar em"
+  ],
+  [
+    "Search accounts",
+    "Pesquisar contas"
+  ],
+  [
+    "Use passkey",
+    "Usar chave de acesso"
+  ],
+  [
+    "Fill code",
+    "Preencher código"
+  ],
+  [
+    "Fill username",
+    "Preencher nome de usuário"
+  ],
+  [
+    "Fill password",
+    "Preencher senha"
+  ],
+  [
+    "Fill login",
+    "Preencher login"
+  ],
+  [
+    "No matching accounts",
+    "Nenhuma conta correspondente"
+  ],
+  [
+    "Show the icon on this site",
+    "Mostrar o ícone neste site"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Ocultar o ícone aqui até reiniciar o navegador"
+  ],
+  [
+    "Browse vaults",
+    "Explorar cofres"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

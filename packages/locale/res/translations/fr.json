@@ -2248,6 +2248,18 @@
     "Activer la pastille"
   ],
   [
+    "Autofill",
+    "Remplissage automatique"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Afficher Padloc dans les champs de connexion"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "L’icône ouvre Padloc. Choisissez un compte dans la fenêtre du navigateur pour remplir les champs."
+  ],
+  [
     "Please enter your current password!",
     "Veuillez entrer votre mot de passe actuel !"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Site web"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Le formulaire est partiellement rempli. Vérifiez la page avant de continuer."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "La page a changé ou la demande a expiré. Rouvrez Padloc pour réessayer."
+  ],
+  [
+    "Sign in to",
+    "Se connecter à"
+  ],
+  [
+    "Search accounts",
+    "Rechercher des comptes"
+  ],
+  [
+    "Use passkey",
+    "Utiliser une clé d’accès"
+  ],
+  [
+    "Fill code",
+    "Insérer le code"
+  ],
+  [
+    "Fill username",
+    "Insérer le nom d’utilisateur"
+  ],
+  [
+    "Fill password",
+    "Insérer le mot de passe"
+  ],
+  [
+    "Fill login",
+    "Remplir les identifiants"
+  ],
+  [
+    "No matching accounts",
+    "Aucun compte correspondant"
+  ],
+  [
+    "Show the icon on this site",
+    "Afficher l’icône sur ce site"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Masquer l’icône ici jusqu’au redémarrage du navigateur"
+  ],
+  [
+    "Browse vaults",
+    "Parcourir les coffres"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

@@ -2248,6 +2248,18 @@
     "Abilita badge"
   ],
   [
+    "Autofill",
+    "Compilazione automatica"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Mostra Padloc nei campi di accesso"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "L’icona apre Padloc. Scegli un account nella finestra del browser per compilare i campi."
+  ],
+  [
     "Please enter your current password!",
     "Inserisci la tua password attuale!"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Sito web"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Il modulo è stato compilato solo in parte. Controlla la pagina prima di continuare."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "La pagina è cambiata o la richiesta è scaduta. Riapri Padloc per riprovare."
+  ],
+  [
+    "Sign in to",
+    "Accedi a"
+  ],
+  [
+    "Search accounts",
+    "Cerca account"
+  ],
+  [
+    "Use passkey",
+    "Usa passkey"
+  ],
+  [
+    "Fill code",
+    "Inserisci codice"
+  ],
+  [
+    "Fill username",
+    "Inserisci nome utente"
+  ],
+  [
+    "Fill password",
+    "Inserisci password"
+  ],
+  [
+    "Fill login",
+    "Inserisci credenziali"
+  ],
+  [
+    "No matching accounts",
+    "Nessun account corrispondente"
+  ],
+  [
+    "Show the icon on this site",
+    "Mostra l’icona su questo sito"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Nascondi l’icona qui fino al riavvio del browser"
+  ],
+  [
+    "Browse vaults",
+    "Sfoglia casseforti"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

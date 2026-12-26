@@ -2248,6 +2248,18 @@
     ""
   ],
   [
+    "Autofill",
+    ""
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    ""
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    ""
+  ],
+  [
     "Please enter your current password!",
     ""
   ],
@@ -2937,6 +2949,58 @@
   ],
   [
     "Website",
+    ""
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    ""
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    ""
+  ],
+  [
+    "Sign in to",
+    ""
+  ],
+  [
+    "Search accounts",
+    ""
+  ],
+  [
+    "Use passkey",
+    ""
+  ],
+  [
+    "Fill code",
+    ""
+  ],
+  [
+    "Fill username",
+    ""
+  ],
+  [
+    "Fill password",
+    ""
+  ],
+  [
+    "Fill login",
+    ""
+  ],
+  [
+    "No matching accounts",
+    ""
+  ],
+  [
+    "Show the icon on this site",
+    ""
+  ],
+  [
+    "Hide the icon here until browser restart",
+    ""
+  ],
+  [
+    "Browse vaults",
     ""
   ],
   [

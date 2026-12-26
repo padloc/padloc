@@ -1,3 +1,4 @@
+import type { PasskeyProvider } from "../passkeys/provider";
 import browser, { Runtime } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
 import { loginFields } from "@padloc/core/src/autofill";
@@ -6,18 +7,36 @@ import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
 import { Choice, Outcome, pickerPort, Values } from "./protocol";
 
-interface Candidate extends Choice {
-    itemId: string;
-    vaultId: string;
-    updated: number;
-    revision: string;
-    used: number;
+type Candidate = (Choice & { used: number }) &
+    (
+        | {
+              action: "passkey";
+              key: string;
+          }
+        | {
+              action: FillSession["action"];
+              itemId: string;
+              vaultId: string;
+              updated: number;
+              revision: string;
+          }
+    );
+
+// Shared access may have changed since the site menu was built. A cached
+// shared vault alone cannot authorize release when the server is unreachable.
+export async function refreshLoginVault(app: App, id: string) {
+    const vault = passkeyVaults(app).find((v) => v.id === id);
+    if (!vault) return false;
+    if (!vault.org) return true;
+    const refreshed = await app.syncVault({ id });
+    return !!refreshed && !refreshed.error;
 }
 
 export class LoginPicker {
     constructor(
         private app: App,
         private transport: FillTransport,
+        private passkeys: PasskeyProvider,
         private run: <T>(fn: () => Promise<T>) => Promise<T>,
         private restore: () => Promise<UnlockState | null>
     ) {}
@@ -100,12 +119,45 @@ export class LoginPicker {
                 });
             }
         }
-        return choices.sort((a, b) => b.used - a.used || a.name.localeCompare(b.name));
+        if (target.request) {
+            for (const choice of this.passkeys.conditionalChoices(target.origin, target.request)) {
+                choices.push({ ...choice, action: "passkey", id: crypto.randomUUID() });
+            }
+        }
+        return choices.sort(
+            (a, b) =>
+                Number(b.action === "passkey") - Number(a.action === "passkey") ||
+                b.used - a.used ||
+                a.name.localeCompare(b.name)
+        );
     }
 
     private async fill(target: FillSession, unlockId: string, ref: Candidate): Promise<Outcome> {
         const unlock = await this.restore();
         if (!unlock || unlock.unlockId !== unlockId) return "changed";
+        if (ref.action === "passkey") {
+            if (!target.request) return "changed";
+            const result = await this.passkeys.approveConditional(
+                target.origin,
+                target.request,
+                ref.key,
+                unlockId,
+                () => target.active
+            );
+            if (!result) return "changed";
+            const outcome = await target.deliver({ assertion: result.assertion }, unlock.expiresAt, () =>
+                isValidUnlockState(unlock, this.app.account?.id)
+            );
+            if (outcome === "filled") {
+                await this.app.updateLastUsed(result.item, result.credentialId).catch(() => {});
+                // An account sync must not keep successful sign-in UI waiting.
+                void this.run(async () => {
+                    if ((await this.restore())?.unlockId === unlockId) await this.app.syncAccount();
+                }).catch(() => {});
+            }
+            return outcome;
+        }
+        if (!target.active || !(await refreshLoginVault(this.app, ref.vaultId))) return "changed";
         const lookup = () =>
             passkeyVaults(this.app)
                 .find((v) => v.id === ref.vaultId && v.revision === ref.revision)
@@ -121,11 +173,11 @@ export class LoginPicker {
         if ((ref.action === "login" || ref.action === "password") && fields.password)
             values.password = fields.password.value;
         const outcome = await target.deliver(
-            values,
+            { values },
             unlock.expiresAt,
             () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id)
         );
-        if (outcome === "filled") await this.app.updateLastUsed(item);
+        if (outcome === "filled") await this.app.updateLastUsed(item).catch(() => {});
         return outcome;
     }
 }

@@ -9,7 +9,7 @@ export interface Choice {
     id: string;
     name: string;
     description: string;
-    action: import("@padloc/core/src/autofill").LoginAction;
+    action: import("@padloc/core/src/autofill").LoginAction | "passkey";
 }
 export interface Suggestions {
     origin: string;

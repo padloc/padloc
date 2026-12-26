@@ -2248,6 +2248,18 @@
     "Zähler aktivieren"
   ],
   [
+    "Autofill",
+    "Automatisch ausfüllen"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Padloc in Anmeldefeldern anzeigen"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "Das Symbol öffnet Padloc. Wähle im Browser-Popup ein Konto aus, um die Felder auszufüllen."
+  ],
+  [
     "Please enter your current password!",
     "Bitte gib dein aktuelles Passwort ein!"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Website"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Das Formular wurde nur teilweise ausgefüllt. Prüfe die Seite, bevor du fortfährst."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Die Seite hat sich geändert oder die Anfrage ist abgelaufen. Öffne Padloc erneut, um es noch einmal zu versuchen."
+  ],
+  [
+    "Sign in to",
+    "Anmelden bei"
+  ],
+  [
+    "Search accounts",
+    "Konten suchen"
+  ],
+  [
+    "Use passkey",
+    "Passkey verwenden"
+  ],
+  [
+    "Fill code",
+    "Code einfügen"
+  ],
+  [
+    "Fill username",
+    "Benutzernamen einfügen"
+  ],
+  [
+    "Fill password",
+    "Passwort einfügen"
+  ],
+  [
+    "Fill login",
+    "Anmeldedaten einfügen"
+  ],
+  [
+    "No matching accounts",
+    "Keine passenden Konten"
+  ],
+  [
+    "Show the icon on this site",
+    "Symbol auf dieser Website anzeigen"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Symbol hier bis zum Browserneustart ausblenden"
+  ],
+  [
+    "Browse vaults",
+    "Tresore durchsuchen"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

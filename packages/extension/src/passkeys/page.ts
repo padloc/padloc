@@ -53,7 +53,10 @@ function assertionRequest(options?: CredentialRequestOptions): PasskeyRequest | 
     const key = options?.publicKey;
     if (
         !key ||
-        (options?.mediation && options.mediation !== "optional" && options.mediation !== "required") ||
+        (options?.mediation &&
+            options.mediation !== "optional" &&
+            options.mediation !== "required" &&
+            options.mediation !== "conditional") ||
         hasUnsupportedExtensions(key.extensions)
     ) {
         return null;
@@ -133,7 +136,8 @@ function defineProperties<T extends object>(target: T, properties: Record<string
 function askExtension(
     request: PasskeyRequest,
     signal: AbortSignal | undefined,
-    timeout: number | undefined
+    timeout: number | undefined,
+    conditional = false
 ): Promise<CeremonyResult> {
     return new Promise((resolve, reject) => {
         signal?.throwIfAborted();
@@ -162,15 +166,65 @@ function askExtension(
             cleanup();
             resolve(event.data.result);
         };
-        const timer = window.setTimeout(() => {
-            cleanup();
-            cancel();
-            reject(new DOMException("Passkey request timed out.", "NotAllowedError"));
-        }, Math.min(timeout || ceremonyTimeout, ceremonyTimeout));
+        const timer = conditional
+            ? undefined
+            : window.setTimeout(() => {
+                  cleanup();
+                  cancel();
+                  reject(new DOMException("Passkey request timed out.", "NotAllowedError"));
+              }, Math.min(timeout || ceremonyTimeout, ceremonyTimeout));
         window.addEventListener("message", onMessage);
         signal?.addEventListener("abort", abort, { once: true });
-        window.postMessage({ channel: pageChannel, id, type: "request", request }, targetOrigin);
+        window.postMessage(
+            { channel: pageChannel, id, type: conditional ? "conditional" : "request", request },
+            targetOrigin
+        );
     });
+}
+
+// Keep the browser's own conditional UI running. A Padloc miss or bridge
+// failure must never resolve the site's promise ahead of a native credential.
+async function conditionalGet(
+    options: CredentialRequestOptions,
+    native: (options: CredentialRequestOptions) => Promise<Credential | null>
+) {
+    let request: PasskeyRequest | null;
+    try {
+        request = assertionRequest(options);
+    } catch {
+        return native(options);
+    }
+    if (
+        !request ||
+        !isPasskeyRequest(request) ||
+        !relyingParty(location.origin, request.rpId) ||
+        location.protocol !== "https:"
+    )
+        return native(options);
+    options.signal?.throwIfAborted();
+    const controller = new AbortController();
+    const abort = () => controller.abort(options.signal?.reason);
+    options.signal?.addEventListener("abort", abort, { once: true });
+    try {
+        const browserResult = native({
+            ...options,
+            publicKey: options.publicKey,
+            mediation: "conditional",
+            signal: controller.signal,
+        });
+        const padloc = askExtension(request, controller.signal, undefined, true).then(
+            (result) => {
+                if (result.status !== "success" || !("signature" in result.credential)) return browserResult;
+                controller.signal.throwIfAborted();
+                return makeCredential(result.credential);
+            },
+            () => browserResult
+        );
+        return await Promise.race([browserResult, padloc]);
+    } finally {
+        options.signal?.removeEventListener("abort", abort);
+        controller.abort();
+    }
 }
 
 async function handleRequest(
@@ -225,6 +279,8 @@ if (
             : native();
     };
     credentials.get = function (options) {
+        if (this === credentials && options?.mediation === "conditional" && options.publicKey)
+            return conditionalGet(options, (opts) => nativeGet.call(this, opts));
         const native = () => nativeGet.call(this, options);
         return this === credentials
             ? handleRequest(() => assertionRequest(options), native, options?.signal, options?.publicKey?.timeout)

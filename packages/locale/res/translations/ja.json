@@ -2248,6 +2248,18 @@
     "バッジを有効にする"
   ],
   [
+    "Autofill",
+    "自動入力"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "ログイン欄に Padloc を表示"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "アイコンを押すと Padloc が開きます。ブラウザのポップアップでアカウントを選択すると入力されます。"
+  ],
+  [
     "Please enter your current password!",
     "現在のパスワードを入力してください。"
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "ウェブサイト"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "フォームの一部のみ入力されました。続行する前にページを確認してください。"
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "ページが変更されたか、リクエストが期限切れになりました。Padloc を開き直して再試行してください。"
+  ],
+  [
+    "Sign in to",
+    "ログイン先"
+  ],
+  [
+    "Search accounts",
+    "アカウントを検索"
+  ],
+  [
+    "Use passkey",
+    "パスキーを使用"
+  ],
+  [
+    "Fill code",
+    "コードを入力"
+  ],
+  [
+    "Fill username",
+    "ユーザー名を入力"
+  ],
+  [
+    "Fill password",
+    "パスワードを入力"
+  ],
+  [
+    "Fill login",
+    "ログイン情報を入力"
+  ],
+  [
+    "No matching accounts",
+    "一致するアカウントがありません"
+  ],
+  [
+    "Show the icon on this site",
+    "このサイトでアイコンを表示"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "ブラウザを再起動するまでこのサイトでアイコンを非表示"
+  ],
+  [
+    "Browse vaults",
+    "保管庫を見る"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",

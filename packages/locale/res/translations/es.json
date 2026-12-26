@@ -2248,6 +2248,18 @@
     "Activar indicador"
   ],
   [
+    "Autofill",
+    "Autorrelleno"
+  ],
+  [
+    "Show Padloc on sign-in fields",
+    "Mostrar Padloc en los campos de acceso"
+  ],
+  [
+    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
+    "El icono abre Padloc. Elige una cuenta en la ventana emergente del navegador para rellenar los campos."
+  ],
+  [
     "Please enter your current password!",
     "Introduce tu contraseña actual."
   ],
@@ -2938,6 +2950,58 @@
   [
     "Website",
     "Sitio web"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Solo se rellenó una parte del formulario. Revisa la página antes de continuar."
+  ],
+  [
+    "The page changed or the request expired. Reopen Padloc to try again.",
+    "La página cambió o la solicitud caducó. Vuelve a abrir Padloc para intentarlo de nuevo."
+  ],
+  [
+    "Sign in to",
+    "Iniciar sesión en"
+  ],
+  [
+    "Search accounts",
+    "Buscar cuentas"
+  ],
+  [
+    "Use passkey",
+    "Usar clave de acceso"
+  ],
+  [
+    "Fill code",
+    "Rellenar código"
+  ],
+  [
+    "Fill username",
+    "Rellenar nombre de usuario"
+  ],
+  [
+    "Fill password",
+    "Rellenar contraseña"
+  ],
+  [
+    "Fill login",
+    "Rellenar credenciales"
+  ],
+  [
+    "No matching accounts",
+    "No hay cuentas coincidentes"
+  ],
+  [
+    "Show the icon on this site",
+    "Mostrar el icono en este sitio"
+  ],
+  [
+    "Hide the icon here until browser restart",
+    "Ocultar el icono aquí hasta reiniciar el navegador"
+  ],
+  [
+    "Browse vaults",
+    "Explorar bóvedas"
   ],
   [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
