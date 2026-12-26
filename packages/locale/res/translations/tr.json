@@ -656,6 +656,26 @@
     "Ekler ve geçiş anahtarları dahil edilmez. İçe aktarılan kayıtları kontrol ettikten sonra şifrelenmemiş dışa aktarma dosyasını silin."
   ],
   [
+    "Show Preview",
+    "Önizlemeyi göster"
+  ],
+  [
+    "Import Preview",
+    "İçe aktarma önizlemesi"
+  ],
+  [
+    "Select Items",
+    "Öğeleri seç"
+  ],
+  [
+    "Select All",
+    "Tümünü seç"
+  ],
+  [
+    "Deselect All",
+    "Tüm seçimleri kaldır"
+  ],
+  [
     "Import",
     "İçe aktar"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "{0} Kaydı İçe Aktar"
+  ],
+  [
+    "Back",
+    "Geri"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Bu kayıtta alan yok."
+  ],
+  [
+    "Excluded from import",
+    "İçe aktarma dışında bırakıldı"
   ],
   [
     "Your search did not match any items.",

@@ -656,6 +656,26 @@
     "Liitteitä ja pääsyavaimia ei tuoda. Kun olet tarkistanut tuodut tietueet, poista salaamaton vientitiedosto."
   ],
   [
+    "Show Preview",
+    "Näytä esikatselu"
+  ],
+  [
+    "Import Preview",
+    "Tuonnin esikatselu"
+  ],
+  [
+    "Select Items",
+    "Valitse kohteet"
+  ],
+  [
+    "Select All",
+    "Valitse kaikki"
+  ],
+  [
+    "Deselect All",
+    "Poista valinnat"
+  ],
+  [
     "Import",
     "Tuo"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "Tuo {0} tietuetta"
+  ],
+  [
+    "Back",
+    "Takaisin"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Tässä tietueessa ei ole kenttiä."
+  ],
+  [
+    "Excluded from import",
+    "Jätetään pois tuonnista"
   ],
   [
     "Your search did not match any items.",

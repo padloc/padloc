@@ -656,6 +656,26 @@
     "Anhänge und Passkeys werden nicht importiert. Lösche den unverschlüsselten Export, nachdem du die importierten Einträge überprüft hast."
   ],
   [
+    "Show Preview",
+    "Vorschau anzeigen"
+  ],
+  [
+    "Import Preview",
+    "Importvorschau"
+  ],
+  [
+    "Select Items",
+    "Einträge auswählen"
+  ],
+  [
+    "Select All",
+    "Alle auswählen"
+  ],
+  [
+    "Deselect All",
+    "Alle abwählen"
+  ],
+  [
     "Import",
     "Importieren"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "{0} Einträge importieren"
+  ],
+  [
+    "Back",
+    "Zurück"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Dieser Eintrag hat keine Felder."
+  ],
+  [
+    "Excluded from import",
+    "Vom Import ausgeschlossen"
   ],
   [
     "Your search did not match any items.",

@@ -29,7 +29,7 @@ describe("Import data", () => {
                 .and("have.prop", "label", "Choose file");
             cy.get(".file-row pl-button pl-icon[icon=edit]").should("be.visible");
             choose("name,url,username,password\nWrong,https://wrong.test,user,skip", "chrome.csv");
-            cy.contains("pl-button", "Import 1 Item").should("be.visible");
+            cy.contains("pl-button", "Show Preview").should("not.have.attr", "disabled");
             choose('{"encrypted":true,"items":[]}', "encrypted.json");
             cy.get('[role="alert"]').should("be.visible");
             cy.get("footer pl-button.primary").should("have.attr", "disabled");
@@ -68,12 +68,66 @@ describe("Import data", () => {
             cy.contains("Show sample values").click();
             cy.get(".sample-values").should("not.exist");
             column("Name").find("select").should("not.contain.text", "Doe, Ada");
+            const preview = () => cy.contains("pl-button", "Show Preview").click();
+            const row = (name: string) => cy.get(`pl-virtual-list .cell .list-item[aria-label="${name}"]`);
+            const multiSelect = () => cy.get('header pl-button[title="Select Items"]');
+            const item = (name: string) => row(name).find("pl-vault-item-list-item");
+            preview();
+            cy.get("header").should("not.contain.text", "custom.csv");
+            multiSelect().find('pl-icon[icon="list-check"]').should("be.visible");
+            cy.get('header pl-button[title="Deselect All"]').should("not.be.visible");
+            row("Doe, Ada").should("have.attr", "role", "listitem");
+            item("Doe, Ada").shadow().find("pl-item-icon").should("be.visible");
+            row("Doe, Ada").click("left");
+            cy.contains("pl-button", "Import 2 Items").should("be.visible");
+            multiSelect().click();
+            multiSelect().shadow().find("button").should("have.attr", "aria-pressed", "true");
+            row("Doe, Ada").should("have.attr", "role", "checkbox");
+            row("Doe, Ada").should("have.attr", "aria-checked", "true");
+            cy.get('header pl-button pl-icon[icon="checkall"]').should("be.visible");
+            cy.get('header pl-button[title="Deselect All"]').click();
+            cy.get("footer pl-button.primary").should("have.attr", "disabled");
+            cy.get('header pl-button[title="Select All"]').click();
+            item("ada").should("have.css", "opacity", "1");
+            row("ada").click("left");
+            item("ada").should("have.css", "opacity", "0.5");
+            item("ada").shadow().find('pl-icon[icon="checkbox-unchecked"]').should("be.visible");
+            multiSelect().click();
+            multiSelect().should("not.have.attr", "toggled");
+            cy.get('header pl-button[title="Select All"]').should("not.be.visible");
+            row("ada").should("not.have.attr", "aria-checked");
+            row("ada").should("have.attr", "aria-description", "Excluded from import");
+            item("ada").shadow().find('pl-icon[icon="remove"]').should("be.visible");
+            item("Doe, Ada").shadow().find("pl-item-icon").should("be.visible");
+            item("ada").should("have.css", "opacity", "0.5");
+            item("Doe, Ada").should("have.css", "opacity", "1");
+            row("ada").click("left");
+            cy.contains("pl-button", "Import 1 Item").should("be.visible");
+            multiSelect().click();
+            row("ada").should("have.attr", "aria-checked", "false");
+            cy.contains("pl-button", "Back").click();
+            preview();
+            row("ada").should("have.attr", "aria-checked", "false");
+            cy.contains("pl-button", "Back").click();
             choose(
-                "Name,Url,MatchUrl,Login,Pwd,Note,Folder\nExample,https://example.test,,alice,private-value,hello,Home",
+                "Name,Url,MatchUrl,Login,Pwd,Note,Folder\nExample,https://example.test,,alice,private-value,hello,Home\nSkip,https://skip.test,,bob,other,,Work",
                 "roboform.csv"
             );
             cy.get("#formatSelect").should("have.prop", "value").its("value").should("equal", "roboform");
-            cy.get("footer pl-button.primary").click();
+            preview();
+            multiSelect().should("not.have.attr", "toggled");
+            cy.contains("pl-button", "Import 2 Items").should("be.visible");
+            const password = () => item("Example").shadow().contains(".item-field", "Password");
+            password()
+                .should("not.contain.text", "private-value")
+                .trigger("pointerenter", { pointerType: "mouse", force: true });
+            password().should("contain.text", "private-value").trigger("pointerleave", { force: true });
+            password().should("not.contain.text", "private-value");
+            multiSelect().click();
+            row("Skip").click("left");
+            multiSelect().click();
+            cy.window().then(({ app }) => expect(app.mainVault!.items.size).to.equal(0));
+            cy.contains("pl-button", "Import 1 Item").click();
         });
         cy.contains("Import Complete").should("be.visible");
         cy.window().then(async (window) => {

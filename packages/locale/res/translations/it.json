@@ -656,6 +656,26 @@
     "Gli allegati e le passkey sono esclusi. Dopo aver verificato gli elementi importati, elimina il file di esportazione non crittografato."
   ],
   [
+    "Show Preview",
+    "Mostra anteprima"
+  ],
+  [
+    "Import Preview",
+    "Anteprima importazione"
+  ],
+  [
+    "Select Items",
+    "Seleziona elementi"
+  ],
+  [
+    "Select All",
+    "Seleziona tutto"
+  ],
+  [
+    "Deselect All",
+    "Deseleziona tutto"
+  ],
+  [
     "Import",
     "Importa"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "Importa {0} elementi"
+  ],
+  [
+    "Back",
+    "Indietro"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Questo elemento non ha campi."
+  ],
+  [
+    "Excluded from import",
+    "Escluso dall’importazione"
   ],
   [
     "Your search did not match any items.",

@@ -1,6 +1,6 @@
 import { optionRow, vaultOption } from "./select-options";
 import { Vault } from "@padloc/core/src/vault";
-import { FIELD_DEFS, FieldType } from "@padloc/core/src/item";
+import { FIELD_DEFS, FieldType, VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import * as imp from "../lib/import";
 import { prompt, alert } from "../lib/dialog";
@@ -8,9 +8,11 @@ import { app } from "../globals";
 import { Select } from "./select";
 import { Input } from "./input";
 import { Dialog } from "./dialog";
+import { vaultItemRow, vaultItemRowStyles } from "./items-list";
 import { inputLabel } from "../styles/mixins";
 import "./button";
 import "./toggle-button";
+import "./virtual-list";
 import { customElement, query, state } from "lit/decorators.js";
 import { html, css, nothing } from "lit";
 
@@ -28,14 +30,29 @@ export class ImportDialog extends Dialog<File, void> {
     @state() private _columns: imp.ImportCSVColumn[] = [];
     @state() private _header = true;
     @state() private _showValues = false;
+    @state() private _preview?: { items: VaultItem[]; vault: Vault };
+    @state() private _multiSelect = false;
+    // CSV mapping generates fresh IDs. Track exclusions by source row across Back and Show Preview.
+    private _excluded = new Set<number>();
     private _request = 0;
     private _detected?: imp.ImportFormat;
 
     static styles = [
         ...Dialog.styles,
+        vaultItemRowStyles,
         css`
             :host {
                 --pl-dialog-max-width: 34em;
+            }
+            .preview-header {
+                padding: var(--spacing);
+                padding-left: calc(2 * var(--spacing));
+            }
+            pl-virtual-list {
+                display: block;
+                position: relative;
+                min-height: 0;
+                border-bottom: 1px solid var(--border-color);
             }
             .file-label {
                 ${inputLabel}
@@ -113,8 +130,10 @@ export class ImportDialog extends Dialog<File, void> {
         const count = manual ? data.rows!.length - Number(this._header) : data?.items.length || 0;
         const vaults = app.vaults.filter((vault) => app.isEditable(vault));
         return html`
-            ${this.renderHeader($l("Import Data"), "import")}
-            <div class="dialog-body">
+            ${this._preview
+                ? this._renderPreview(this._preview.items, this._preview.vault)
+                : this.renderHeader($l("Import Data"), "import")}
+            <div class="dialog-body" ?hidden=${!!this._preview}>
                 <div class="padded dialog-fields vertical layout">
                     <div>
                         <label class="file-label tiny" for="importFile">${$l("Select File")}</label>
@@ -170,11 +189,81 @@ export class ImportDialog extends Dialog<File, void> {
                         : nothing}
                 </div>
             </div>
+            ${this._preview
+                ? nothing
+                : html`
+                      <footer class="dialog-actions horizontal evenly stretching spacing layout">
+                          <pl-button
+                              @click=${this._showPreview}
+                              class="primary"
+                              ?disabled=${!count || !vaults.length || this.loading}
+                          >
+                              ${$l("Show Preview")}
+                          </pl-button>
+                          <pl-button class="transparent" @click=${this.dismiss}>${$l("Cancel")}</pl-button>
+                      </footer>
+                  `}
+        `;
+    }
+
+    private _renderPreview(items: VaultItem[], vault: Vault) {
+        const count = items.length - this._excluded.size;
+        const title = $l("Import Preview");
+        const multiSelectLabel = $l("Select Items");
+        const selectionLabel = this._excluded.size ? $l("Select All") : $l("Deselect All");
+        return html`
+            <header class="dialog-header preview-header horizontal center-aligning layout">
+                <div class="large semibold stretch horizontal layout center-aligning half-spacing">
+                    <pl-icon class="title-icon" icon="show"></pl-icon>
+                    <span>${title}</span>
+                </div>
+                <pl-button
+                    ?hidden=${!this._multiSelect}
+                    class="transparent"
+                    .label=${selectionLabel}
+                    title=${selectionLabel}
+                    @click=${() => {
+                        if (this._excluded.size) this._excluded.clear();
+                        else this._excluded = new Set(items.keys());
+                        this.requestUpdate();
+                    }}
+                >
+                    <pl-icon icon="checkall"></pl-icon>
+                </pl-button>
+                <pl-button
+                    class="transparent"
+                    .label=${multiSelectLabel}
+                    title=${multiSelectLabel}
+                    .toggled=${this._multiSelect}
+                    @click=${() => (this._multiSelect = !this._multiSelect)}
+                >
+                    <pl-icon icon="list-check"></pl-icon>
+                </pl-button>
+            </header>
+            <pl-virtual-list
+                role=${this._multiSelect ? "group" : "list"}
+                aria-label=${title}
+                itemSelector=".list-item"
+                style="height: ${Math.min(items.length, 5) * 6.5}em"
+                .data=${items}
+                .renderItem=${(item: VaultItem, index: number) =>
+                    vaultItemRow(
+                        { item, vault },
+                        () => {
+                            if (this._excluded.has(index)) this._excluded.delete(index);
+                            else this._excluded.add(index);
+                            this.requestUpdate();
+                        },
+                        { preview: true, multiSelect: this._multiSelect, selected: !this._excluded.has(index) }
+                    )}
+            ></pl-virtual-list>
             <footer class="dialog-actions horizontal evenly stretching spacing layout">
-                <pl-button @click=${this._import} class="primary" ?disabled=${!count || !vaults.length || this.loading}>
+                <pl-button @click=${this._import} class="primary" ?disabled=${!count || this.loading}>
                     ${!count ? $l("Import") : count === 1 ? $l("Import 1 Item") : $l("Import {0} Items", String(count))}
                 </pl-button>
-                <pl-button class="transparent" @click=${this.dismiss}>${$l("Cancel")}</pl-button>
+                <pl-button class="transparent" @click=${() => (this._preview = undefined)} ?disabled=${this.loading}>
+                    ${$l("Back")}
+                </pl-button>
             </footer>
         `;
     }
@@ -293,11 +382,13 @@ export class ImportDialog extends Dialog<File, void> {
     }
 
     private _resetColumns(header: boolean) {
+        if (header !== this._header) this._excluded.clear();
         this._header = header;
         this._columns = imp.csvColumns(this._data!.rows!, header);
     }
 
     private async _changeFormat(format: imp.CSVFormat) {
+        this._excluded.clear();
         const rows = this._data!.rows!;
         const request = ++this._request;
         this._error = "";
@@ -327,6 +418,8 @@ export class ImportDialog extends Dialog<File, void> {
 
     protected done() {
         ++this._request;
+        this._preview = undefined;
+        this._excluded.clear();
         this._data = undefined;
         this._columns = [];
         this._fileName = "";
@@ -343,6 +436,8 @@ export class ImportDialog extends Dialog<File, void> {
 
     private async _load(file: File) {
         const request = ++this._request;
+        this._multiSelect = false;
+        this._excluded.clear();
         this._fileName = file.name;
         this._data = undefined;
         this._columns = [];
@@ -395,15 +490,30 @@ export class ImportDialog extends Dialog<File, void> {
         }
     }
 
-    private async _import() {
+    private async _showPreview() {
         const vault = this._vaultSelect.value;
         const data = this._data;
-        if (!vault || !data || this.loading) return;
-        this.loading = this.preventDismiss = true;
+        if (!vault || !data || this.loading || this._preview) return;
+        const request = ++this._request;
+        this.loading = true;
         try {
             const items =
                 data.format === imp.CSV ? await imp.mapCSV(data.rows!, this._columns, this._header) : data.items;
-            if (!items.length) return;
+            if (request === this._request && items.length) this._preview = { items, vault };
+        } catch (error) {
+            if (request === this._request) await alert(error.message, { type: "warning" });
+        } finally {
+            if (request === this._request) this.loading = false;
+        }
+    }
+
+    private async _import() {
+        if (!this._preview || this.loading) return;
+        const { vault } = this._preview;
+        const items = this._preview.items.filter((_, index) => !this._excluded.has(index));
+        if (!items.length) return;
+        this.loading = this.preventDismiss = true;
+        try {
             await app.addItems(items, vault);
             this.done();
             alert($l("Successfully imported {0} items.", String(items.length)), {

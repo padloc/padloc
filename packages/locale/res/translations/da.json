@@ -656,6 +656,26 @@
     "Vedhæftede filer og adgangsnøgler importeres ikke. Slet den ukrypterede eksport, når du har kontrolleret de importerede elementer."
   ],
   [
+    "Show Preview",
+    "Vis eksempel"
+  ],
+  [
+    "Import Preview",
+    "Forhåndsvisning af import"
+  ],
+  [
+    "Select Items",
+    "Vælg elementer"
+  ],
+  [
+    "Select All",
+    "Vælg alle"
+  ],
+  [
+    "Deselect All",
+    "Fravælg alle"
+  ],
+  [
     "Import",
     "Importér"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "Importér {0} elementer"
+  ],
+  [
+    "Back",
+    "Tilbage"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Dette element har ingen felter."
+  ],
+  [
+    "Excluded from import",
+    "Udeladt fra import"
   ],
   [
     "Your search did not match any items.",

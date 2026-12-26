@@ -20,6 +20,7 @@ import "./icon";
 import "./start";
 import "./org-view";
 import "./settings";
+import "./import-dialog";
 import "./generator-view";
 import { inviteActions, inviteCountStyles } from "./invite-actions";
 import "./invite-recipient-dialog";

@@ -656,6 +656,26 @@
     "不會匯入附件和通行密鑰。確認匯入的項目後，請刪除未加密的匯出檔案。"
   ],
   [
+    "Show Preview",
+    "顯示預覽"
+  ],
+  [
+    "Import Preview",
+    "匯入預覽"
+  ],
+  [
+    "Select Items",
+    "選取項目"
+  ],
+  [
+    "Select All",
+    "全選"
+  ],
+  [
+    "Deselect All",
+    "取消全選"
+  ],
+  [
     "Import",
     "匯入"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "匯入 {0} 個項目"
+  ],
+  [
+    "Back",
+    "返回"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "此項目沒有欄位。"
+  ],
+  [
+    "Excluded from import",
+    "已從匯入中排除"
   ],
   [
     "Your search did not match any items.",

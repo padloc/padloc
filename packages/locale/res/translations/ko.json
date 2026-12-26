@@ -656,6 +656,26 @@
     "첨부 파일과 패스키는 제외됩니다. 가져온 항목을 확인한 후 암호화되지 않은 내보내기 파일을 삭제하세요."
   ],
   [
+    "Show Preview",
+    "미리보기 표시"
+  ],
+  [
+    "Import Preview",
+    "가져오기 미리보기"
+  ],
+  [
+    "Select Items",
+    "항목 선택"
+  ],
+  [
+    "Select All",
+    "모두 선택"
+  ],
+  [
+    "Deselect All",
+    "모두 선택 해제"
+  ],
+  [
     "Import",
     "가져오기"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "항목 {0}개 가져오기"
+  ],
+  [
+    "Back",
+    "뒤로"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "이 항목에는 필드가 없습니다."
+  ],
+  [
+    "Excluded from import",
+    "가져오기에서 제외됨"
   ],
   [
     "Your search did not match any items.",

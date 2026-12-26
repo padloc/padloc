@@ -656,6 +656,26 @@
     "不会导入附件和通行密钥。确认导入的项目后，请删除未加密的导出文件。"
   ],
   [
+    "Show Preview",
+    "显示预览"
+  ],
+  [
+    "Import Preview",
+    "导入预览"
+  ],
+  [
+    "Select Items",
+    "选择项目"
+  ],
+  [
+    "Select All",
+    "全选"
+  ],
+  [
+    "Deselect All",
+    "取消全选"
+  ],
+  [
     "Import",
     "导入"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "导入 {0} 个项目"
+  ],
+  [
+    "Back",
+    "返回"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "此项目没有字段。"
+  ],
+  [
+    "Excluded from import",
+    "已从导入中排除"
   ],
   [
     "Your search did not match any items.",

@@ -656,6 +656,26 @@
     "Přílohy a přístupové klíče se neimportují. Po kontrole importovaných položek nešifrovaný export smažte."
   ],
   [
+    "Show Preview",
+    "Zobrazit náhled"
+  ],
+  [
+    "Import Preview",
+    "Náhled importu"
+  ],
+  [
+    "Select Items",
+    "Vybrat položky"
+  ],
+  [
+    "Select All",
+    "Vybrat vše"
+  ],
+  [
+    "Deselect All",
+    "Zrušit výběr"
+  ],
+  [
     "Import",
     "Importovat"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "Importovat položky ({0})"
+  ],
+  [
+    "Back",
+    "Zpět"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Tato položka nemá žádná pole."
+  ],
+  [
+    "Excluded from import",
+    "Vyloučeno z importu"
   ],
   [
     "Your search did not match any items.",

@@ -656,6 +656,26 @@
     "Załączniki i klucze dostępu są pomijane. Po sprawdzeniu zaimportowanych elementów usuń niezaszyfrowany plik eksportu."
   ],
   [
+    "Show Preview",
+    "Pokaż podgląd"
+  ],
+  [
+    "Import Preview",
+    "Podgląd importu"
+  ],
+  [
+    "Select Items",
+    "Wybierz elementy"
+  ],
+  [
+    "Select All",
+    "Zaznacz wszystko"
+  ],
+  [
+    "Deselect All",
+    "Odznacz wszystko"
+  ],
+  [
     "Import",
     "Importuj"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "Importuj elementy: {0}"
+  ],
+  [
+    "Back",
+    "Wstecz"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Ten element nie ma pól."
+  ],
+  [
+    "Excluded from import",
+    "Wykluczono z importu"
   ],
   [
     "Your search did not match any items.",

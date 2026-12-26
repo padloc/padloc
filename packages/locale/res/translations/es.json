@@ -656,6 +656,26 @@
     "Se excluyen los archivos adjuntos y las claves de acceso. Tras revisar los elementos importados, elimina la exportación sin cifrar."
   ],
   [
+    "Show Preview",
+    "Ver vista previa"
+  ],
+  [
+    "Import Preview",
+    "Vista previa de importación"
+  ],
+  [
+    "Select Items",
+    "Seleccionar elementos"
+  ],
+  [
+    "Select All",
+    "Seleccionar todo"
+  ],
+  [
+    "Deselect All",
+    "Deseleccionar todo"
+  ],
+  [
     "Import",
     "Importar"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "Importar {0} elementos"
+  ],
+  [
+    "Back",
+    "Atrás"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Este elemento no tiene campos."
+  ],
+  [
+    "Excluded from import",
+    "Se excluye de la importación"
   ],
   [
     "Your search did not match any items.",

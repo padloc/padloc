@@ -656,6 +656,26 @@
     "Bilagor och passnycklar importeras inte. Radera den okrypterade exporten när du har kontrollerat de importerade posterna."
   ],
   [
+    "Show Preview",
+    "Förhandsvisa"
+  ],
+  [
+    "Import Preview",
+    "Förhandsgranska import"
+  ],
+  [
+    "Select Items",
+    "Välj objekt"
+  ],
+  [
+    "Select All",
+    "Markera alla"
+  ],
+  [
+    "Deselect All",
+    "Avmarkera alla"
+  ],
+  [
     "Import",
     "Importera"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "Importera {0} poster"
+  ],
+  [
+    "Back",
+    "Tillbaka"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "Den här posten har inga fält."
+  ],
+  [
+    "Excluded from import",
+    "Undantas från importen"
   ],
   [
     "Your search did not match any items.",

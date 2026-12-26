@@ -16,6 +16,9 @@ export class ItemIcon extends LitElement {
     @property()
     favicon?: string;
 
+    @property({ type: Boolean })
+    disableFavicon = false;
+
     @state()
     private _icon: string;
 
@@ -39,7 +42,7 @@ export class ItemIcon extends LitElement {
 
     async updated(changes: Map<string, unknown>) {
         if (changes.has("favicon")) this._favIcon = this.favicon;
-        if (!changes.has("item")) {
+        if (!changes.has("item") && !changes.has("disableFavicon")) {
             return;
         }
 
@@ -58,7 +61,9 @@ export class ItemIcon extends LitElement {
 
         const faviconUrl = url?.startsWith("*.") ? url.replace("*.", "") : url;
         const favIcon =
-            app.settings.favicons && faviconUrl ? `https://icons.duckduckgo.com/ip3/${faviconUrl}.ico` : undefined;
+            !this.disableFavicon && app.settings.favicons && faviconUrl
+                ? `https://icons.duckduckgo.com/ip3/${faviconUrl}.ico`
+                : undefined;
 
         const fieldTypes = new Set(item.fields.map((f) => f.type));
 

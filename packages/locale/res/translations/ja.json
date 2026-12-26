@@ -656,6 +656,26 @@
     "添付ファイルとパスキーは対象外です。インポートしたアイテムを確認したら、暗号化されていないエクスポートファイルを削除してください。"
   ],
   [
+    "Show Preview",
+    "プレビューを表示"
+  ],
+  [
+    "Import Preview",
+    "インポートのプレビュー"
+  ],
+  [
+    "Select Items",
+    "アイテムを選択"
+  ],
+  [
+    "Select All",
+    "すべて選択"
+  ],
+  [
+    "Deselect All",
+    "選択をすべて解除"
+  ],
+  [
     "Import",
     "インポート"
   ],
@@ -666,6 +686,10 @@
   [
     "Import {0} Items",
     "{0}件のアイテムをインポート"
+  ],
+  [
+    "Back",
+    "戻る"
   ],
   [
     "Generates rotating codes",
@@ -1102,6 +1126,10 @@
   [
     "This item has no fields.",
     "このアイテムにはフィールドがありません。"
+  ],
+  [
+    "Excluded from import",
+    "インポート対象外"
   ],
   [
     "Your search did not match any items.",

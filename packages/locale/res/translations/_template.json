@@ -656,6 +656,26 @@
     ""
   ],
   [
+    "Show Preview",
+    ""
+  ],
+  [
+    "Import Preview",
+    ""
+  ],
+  [
+    "Select Items",
+    ""
+  ],
+  [
+    "Select All",
+    ""
+  ],
+  [
+    "Deselect All",
+    ""
+  ],
+  [
     "Import",
     ""
   ],
@@ -665,6 +685,10 @@
   ],
   [
     "Import {0} Items",
+    ""
+  ],
+  [
+    "Back",
     ""
   ],
   [
@@ -1101,6 +1125,10 @@
   ],
   [
     "This item has no fields.",
+    ""
+  ],
+  [
+    "Excluded from import",
     ""
   ],
   [
