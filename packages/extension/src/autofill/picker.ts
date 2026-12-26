@@ -81,7 +81,9 @@ export class LoginPicker {
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
                     const selected = candidates.find((c) => c.id === id);
-                    void this.run(async () => (selected && !closed ? this.fill(target, unlockId, selected) : "changed"))
+                    void this.run(async () =>
+                        selected && !closed ? this.fill(target, unlockId, selected, port) : "changed"
+                    )
                         .catch(() => "changed")
                         .then((result) => {
                             if (!closed) port.postMessage({ result });
@@ -140,7 +142,7 @@ export class LoginPicker {
         );
     }
 
-    private async fill(target: FillSession, unlockId: string, ref: Candidate): Promise<Outcome> {
+    private async fill(target: FillSession, unlockId: string, ref: Candidate, picker: Runtime.Port): Promise<Outcome> {
         const unlock = await this.restore();
         if (!unlock || unlock.unlockId !== unlockId) return "changed";
         if (ref.action === "passkey") {
@@ -153,8 +155,11 @@ export class LoginPicker {
                 () => target.active
             );
             if (!result) return "changed";
-            const outcome = await target.deliver({ assertion: result.assertion }, unlock.expiresAt, () =>
-                isValidUnlockState(unlock, this.app.account?.id)
+            const outcome = await target.deliver(
+                { assertion: result.assertion },
+                unlock.expiresAt,
+                () => isValidUnlockState(unlock, this.app.account?.id),
+                picker
             );
             if (outcome === "filled") {
                 await this.app.updateLastUsed(result.item, result.credentialId).catch(() => {});
@@ -184,7 +189,8 @@ export class LoginPicker {
         const outcome = await target.deliver(
             { values, passwordOnly: target.action === "login" && ref.action === "password" },
             unlock.expiresAt,
-            () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id)
+            () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id),
+            picker
         );
         if (outcome === "filled") await this.app.updateLastUsed(item).catch(() => {});
         return outcome;

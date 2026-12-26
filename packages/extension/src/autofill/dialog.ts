@@ -2,7 +2,7 @@ import { translate as $l } from "@padloc/locale/src/translate";
 import { LitElement, html, css, nothing } from "lit";
 import { customElement, state, query } from "lit/decorators.js";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
-import { pickerPort, Choice, Suggestions, lifetime, Outcome } from "./protocol";
+import { pickerPort, Choice, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
 
 // Keep identities, account counts and every approval inside the browser popup.
 @customElement("pl-login-picker")
@@ -131,14 +131,32 @@ export class LoginDialog extends LitElement {
 
     connect(unlockId: string, tab: Tabs.Tab) {
         const port = (this.port = browser.runtime.connect({ name: pickerPort }));
+        window.addEventListener("blur", this.lostFocus);
         port.onDisconnect.addListener(() => {
             if (!this.isConnected) return;
             if (this.details) this.expire();
             else this.remove();
         });
         port.onMessage.addListener(async (message) => {
-            const data = message as Suggestions | { result: Outcome };
+            const data = message as Suggestions | FocusCheck | { result: Outcome };
             if (!this.isConnected) return;
+            if ("focusToken" in data) {
+                // Only this toolbar view can attest to focus. Check it after the
+                // asynchronous tab lookup, including after a shared-vault refresh.
+                const [current] = await browser.tabs.query({ active: true, currentWindow: true });
+                if (!this.isConnected) return;
+                const focused =
+                    this.busy &&
+                    this.dialog.open &&
+                    current?.id === tab.id &&
+                    current?.windowId === tab.windowId &&
+                    current?.url === tab.url &&
+                    browser.extension.getViews({ type: "popup" }).includes(window) &&
+                    document.visibilityState === "visible" &&
+                    document.hasFocus();
+                port.postMessage({ focusToken: data.focusToken, focused });
+                return;
+            }
             if ("result" in data) {
                 if (data.result === "filled") window.close();
                 else this.expire(data.result);
@@ -157,7 +175,12 @@ export class LoginDialog extends LitElement {
         port.postMessage({ unlockId, tabId: tab.id, url: tab.url });
     }
 
+    private lostFocus = () => {
+        if (this.busy) this.remove();
+    };
+
     disconnectedCallback() {
+        window.removeEventListener("blur", this.lostFocus);
         clearTimeout(this.timer);
         this.port?.disconnect();
         super.disconnectedCallback();
@@ -180,7 +203,7 @@ export class LoginDialog extends LitElement {
     }
 
     private choose(e: MouseEvent, choice: Choice) {
-        if (!e.isTrusted || this.busy || this.error || !this.dialog.open) return;
+        if (!e.isTrusted || !document.hasFocus() || this.busy || this.error || !this.dialog.open) return;
         this.busy = true;
         this.port?.postMessage(choice.id);
     }

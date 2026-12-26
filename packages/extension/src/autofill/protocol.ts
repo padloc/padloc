@@ -7,6 +7,10 @@ export type Values = Partial<Record<Role, string>>;
 export type Outcome = "filled" | "changed" | "partial";
 
 export const pickerPort = "padloc-login-picker";
+export interface FocusCheck {
+    focusToken: string;
+}
+
 export interface Choice {
     id: string;
     name: string;

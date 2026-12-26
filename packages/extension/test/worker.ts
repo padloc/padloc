@@ -125,6 +125,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         },
         windows: {
             get: async () => ({ focused: true }),
+            getLastFocused: async () => ({ id: tab.windowId }),
             remove: async (_id: number) => {},
             update: async (_id: number, _options: unknown) => ({}),
         },
@@ -352,6 +353,12 @@ describe("built MV3 worker lifecycle", function () {
         const click = (frameId = 0) =>
             worker.browser.contextMenus.onClicked.emit({ menuItemId, frameId, pageUrl: tab.url }, tab);
         click(2);
+        const getWindow = worker.browser.windows.get;
+        worker.browser.windows.get = async () => ({ focused: false });
+        click();
+        await flush();
+        assert.equal(worker.fills.length, 0, "a context menu cannot vouch for window focus");
+        worker.browser.windows.get = getWindow;
         const get = worker.browser.tabs.get;
         worker.browser.tabs.get = async () => ({ ...tab, active: false });
         click();
@@ -427,6 +434,71 @@ describe("built MV3 worker lifecycle", function () {
             assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { password: "legacy-secret" });
         } finally {
             tab.url = previous;
+        }
+    });
+
+    it("requires a fresh reply from the original picker when the toolbar popup owns focus", async () => {
+        const { windows, tabs, runtime } = worker.browser;
+        const saved = { ...windows };
+        const tab = await tabs.get();
+        const originalUrl = tab.url;
+        windows.get = async () => ({ focused: false });
+        try {
+            for (const scenario of [
+                "focused",
+                "unfocused",
+                "wrong-token",
+                "disconnected",
+                "navigated",
+                "other-window",
+                "suspended",
+                "timeout",
+            ]) {
+                const onMessage = event(),
+                    onDisconnect = event(),
+                    messages: any[] = [];
+                const before = worker.fills.length;
+                tab.url = "https://example.org/login";
+                windows.getLastFocused = async () => ({ id: scenario === "other-window" ? 9 : tab.windowId });
+                runtime.onConnect.emit({
+                    name: "padloc-login-picker",
+                    sender: { id: runtime.id, url: runtime.getURL("popup.html") },
+                    onMessage,
+                    onDisconnect,
+                    postMessage: (message: any) => {
+                        messages.push(message);
+                        if (!message.focusToken || scenario === "timeout") return;
+                        if (scenario === "disconnected") onDisconnect.emit();
+                        if (scenario === "navigated") tab.url += "?changed";
+                        if (scenario === "suspended") clock.now += 2000;
+                        onMessage.emit({
+                            focusToken: scenario === "wrong-token" ? "stale" : message.focusToken,
+                            focused: scenario !== "unfocused",
+                        });
+                    },
+                    disconnect: () => onDisconnect.emit(),
+                });
+                onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
+                await flush();
+                onMessage.emit(messages[0].choices[0].id);
+                await flush();
+                const challenge = messages.find((m) => m.focusToken);
+                const chromium = browserTarget === "chromium";
+                assert.equal(!!challenge, chromium && scenario !== "other-window", scenario);
+                if (challenge) assert.deepEqual(Object.keys(challenge), ["focusToken"]);
+                assert.equal(onMessage.listeners.length, 0);
+                assert.doesNotMatch(JSON.stringify(messages), /private text|legacy-secret/);
+                if (scenario === "focused" && chromium) {
+                    assert.equal(messages[messages.length - 1].result, "filled");
+                    assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { password: "legacy-secret" });
+                } else if (scenario !== "disconnected" || !chromium) {
+                    assert.equal(messages[messages.length - 1].result, "changed", scenario);
+                }
+                assert.equal(worker.fills.length, before, scenario);
+            }
+        } finally {
+            tab.url = originalUrl;
+            Object.assign(windows, saved);
         }
     });
 
