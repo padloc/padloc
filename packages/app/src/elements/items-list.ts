@@ -47,11 +47,14 @@ export interface ItemAction {
     highlight?: () => () => void;
 }
 
+// Use the item itself for Fill Login so only one matching row is highlighted.
+type FillTarget = Field | VaultItem;
+
 export interface ItemActions {
     login?: ItemAction;
     passkeys: ItemAction[];
     fields: Map<Field, ItemAction>;
-    suggested?: Field;
+    suggested?: FillTarget;
 }
 
 // The extension owns the short-lived fill session. Keep it out of persisted
@@ -119,17 +122,17 @@ export class VaultItemListItem extends LitElement {
     actions?: ItemActions;
 
     @property({ attribute: false })
-    highlighted?: Field;
+    highlighted?: FillTarget;
 
     @property({ attribute: false })
-    preview?: (field?: Field | "login") => void;
+    preview?: (field?: FillTarget) => void;
 
     @state()
     private _revealedField?: Field;
 
     private _clearHighlight?: () => void;
 
-    private _startPreview(event: PointerEvent, field: Field | "login", action?: ItemAction) {
+    private _startPreview(event: PointerEvent, field: FillTarget, action?: ItemAction) {
         if (!this.activeTab) return;
         this.preview?.(field);
         if (action?.highlight && event.isTrusted && event.pointerType === "mouse") {
@@ -688,13 +691,14 @@ export class VaultItemListItem extends LitElement {
                         ? html`<button
                               type="button"
                               class="item-field fill-login hover click"
-                              data-hover-flag
+                              ?data-highlighted=${this.highlighted === item}
                               title=${login.label}
                               aria-label=${[login.label, item.name].filter(Boolean).join(" · ")}
-                              @pointerenter=${(e: PointerEvent) => this._startPreview(e, "login", login)}
+                              @pointerenter=${(e: PointerEvent) => this._startPreview(e, item, login)}
                               @pointerleave=${this._endPreview}
                               @pointercancel=${this._endPreview}
-                              @focus=${() => this.preview?.("login")}
+                              @focus=${() => this.preview?.(item)}
+                              @blur=${() => this.preview?.()}
                               @keydown=${(e: KeyboardEvent) => e.stopPropagation()}
                               @click=${(e: MouseEvent) => {
                                   e.stopPropagation();
@@ -702,7 +706,7 @@ export class VaultItemListItem extends LitElement {
                                   login.run(e);
                               }}
                           >
-                              ${flag($l("Click to fill"))}
+                              ${this.highlighted === item ? flag($l("Click to fill")) : nothing}
                               <span class="item-field-label">
                                   <pl-icon icon="login" class="inline"></pl-icon>
                                   <span class="ellipsis">${login.label}</span>
@@ -900,8 +904,8 @@ export function vaultItemRow(
         auditType?: AuditType;
         activeTab?: boolean;
         actions?: ItemActions;
-        highlighted?: Field;
-        preview?: (field?: Field | "login") => void;
+        highlighted?: FillTarget;
+        preview?: (field?: FillTarget) => void;
     } = {}
 ) {
     const readOnly = importPreview && !multiSelect;
@@ -961,7 +965,7 @@ export class ItemsList extends StateMixin(LitElement) {
     activeTabActions?: ActiveTabActions;
 
     @state()
-    private _previewField?: Field;
+    private _previewField?: FillTarget;
 
     @state()
     private _suggestionDismissed = false;
@@ -977,16 +981,19 @@ export class ItemsList extends StateMixin(LitElement) {
     private get _suggestedField() {
         const rows = this._actions?.rows;
         if (!rows) return;
+        let fallback: FillTarget | undefined;
         for (const { item } of this._listItems) {
             const suggested = rows.get(item)?.suggested;
-            if (suggested) return suggested;
+            if (suggested === item) return item;
+            fallback ??= suggested;
         }
+        return fallback;
     }
 
-    private _preview = (field?: Field | "login") => {
+    private _preview = (field?: FillTarget) => {
         if (!this._actions) return;
         if (field && field !== this._suggestedField) this._suggestionDismissed = true;
-        this._previewField = field === "login" ? undefined : field;
+        this._previewField = field;
     };
 
     @state()
@@ -1592,7 +1599,7 @@ export class ItemsList extends StateMixin(LitElement) {
         return items;
     }
 
-    private _renderItem(li: ListItem, highlighted?: Field) {
+    private _renderItem(li: ListItem, highlighted?: FillTarget) {
         const { item } = li;
         const selected = this.multiSelect ? this._multiSelect.has(item.id) : item.id === this.selected;
 

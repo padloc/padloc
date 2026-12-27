@@ -41,8 +41,10 @@ export function listActions(
                 if (highlight) button.highlight = () => highlight(role);
                 return button;
             };
-            if (role === "login") row.login = fill($l("Fill Login"));
-            else if (ref.index !== undefined) {
+            if (role === "login") {
+                row.login = fill($l("Fill Login"));
+                if (data.focused) row.suggested = item;
+            } else if (ref.index !== undefined) {
                 const field = item.fields[ref.index];
                 const label =
                     ref.action === "password"
@@ -54,6 +56,7 @@ export function listActions(
                         : $l("Fill username");
                 row.fields.set(field, fill(label));
                 if (
+                    row.suggested !== item &&
                     !option.manualText &&
                     ref.action === data.focused &&
                     (!row.suggested || field.type === FieldType.Username)

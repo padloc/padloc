@@ -122,18 +122,19 @@ describe("active tab list", () => {
         return { app, item, data };
     }
 
-    it("suggests the focused role and holds separate choices for duplicate labels and a full login", () => {
+    it("suggests the full login from either input while keeping individual choices", () => {
         const { app, item, data } = fixture();
         const calls: string[] = [];
         const row = listActions(app, data, (_, id) => calls.push(id)).rows.get(item)!;
-        assert.equal(row.suggested, item.fields[1]);
+        assert.equal(row.suggested, item);
         assert.equal(row.fields.size, 3);
         assert.ok(row.login);
         assert.equal(row.passkeys.length, 0);
-        assert.equal(
-            listActions(app, { ...data, focused: "password" }, () => {}).rows.get(item)?.suggested,
-            item.fields[3]
-        );
+        assert.equal(listActions(app, { ...data, focused: "password" }, () => {}).rows.get(item)?.suggested, item);
+        const reversed = { ...data, bindings: [...data.bindings].reverse() };
+        assert.equal(listActions(app, reversed, () => {}).rows.get(item)?.suggested, item);
+        const partial = { ...data, bindings: data.bindings.slice(1) };
+        assert.equal(listActions(app, partial, () => {}).rows.get(item)?.suggested, item.fields[1]);
         assert.equal(listActions(app, { ...data, focused: undefined }, () => {}).rows.get(item)?.suggested, undefined);
         assert.deepEqual(calls, []);
         row.fields.get(item.fields[2])!.run({} as MouseEvent);
@@ -161,7 +162,7 @@ describe("active tab list", () => {
     it("prefers a populated username and falls back to email for suggestions, pairs and password labels", () => {
         const { app, item, data } = fixture();
         const [, username, email] = item.fields;
-        const row = () => listActions(app, data, () => {}).rows.get(item)!;
+        const row = () => listActions(app, { ...data, action: "username" }, () => {}).rows.get(item)!;
         for (const preferred of [username, email]) {
             assert.equal(row().suggested, preferred);
             assert.ok(row().fields.has(email));
