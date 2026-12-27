@@ -47,7 +47,8 @@ export interface ItemAction {
 }
 
 export interface ItemActions {
-    buttons: ItemAction[];
+    login?: ItemAction;
+    passkeys: ItemAction[];
     fields: Map<Field, ItemAction>;
     suggested?: Field;
 }
@@ -120,12 +121,26 @@ export class VaultItemListItem extends LitElement {
     highlighted?: Field;
 
     @property({ attribute: false })
-    preview?: (field?: Field) => void;
+    preview?: (field?: Field | "login") => void;
 
     @state()
     private _revealedField?: Field;
 
     private _clearHighlight?: () => void;
+
+    private _startPreview(event: PointerEvent, field: Field | "login", action?: ItemAction) {
+        if (!this.activeTab) return;
+        this.preview?.(field);
+        if (action?.highlight && event.isTrusted && event.pointerType === "mouse") {
+            this._clearHighlight?.();
+            this._clearHighlight = action.highlight();
+        }
+    }
+
+    private _endPreview() {
+        this._endHover();
+        if (this.activeTab) this.preview?.();
+    }
 
     private _endHover() {
         this._clearHighlight?.();
@@ -150,7 +165,7 @@ export class VaultItemListItem extends LitElement {
     private _scroller: HTMLDivElement;
 
     @queryAll(".item-field")
-    private _fields: NodeListOf<HTMLDivElement>;
+    private _fields: NodeListOf<HTMLElement>;
 
     @query(".move-left-button")
     private _moveLeftButton: Button;
@@ -402,6 +417,15 @@ export class VaultItemListItem extends LitElement {
                 max-width: 43%;
             }
 
+            .item-fields[data-active-tab] .item-action {
+                flex: 0 0 auto;
+                min-width: 0;
+                border: var(--button-primary-border-width) var(--button-primary-border-style)
+                    var(--button-primary-border-color);
+                color: var(--button-primary-color);
+                background: var(--button-primary-background);
+            }
+
             .item-field:not(:last-child) {
                 margin-right: var(--items-list-field-spacing, var(--spacing));
             }
@@ -579,7 +603,7 @@ export class VaultItemListItem extends LitElement {
                           <strong>${until(formatDateFromNow(expiredAt))}.</strong>
                       </div>`
                     : nothing}
-                ${this.actions?.buttons.map(
+                ${this.actions?.passkeys.map(
                     (action) => html`
                         <button
                             class="item-action hover click ellipsis"
@@ -594,7 +618,7 @@ export class VaultItemListItem extends LitElement {
                         </button>
                     `
                 )}
-                ${(this.actions?.buttons.length ? [] : tags).map(
+                ${(this.actions?.passkeys.length ? [] : tags).map(
                     (tag) => html`
                         <div
                             class="tiny tag ${tag.warning ? "warning" : ""} ${tag.color ? "colored" : ""} ellipsis"
@@ -614,6 +638,7 @@ export class VaultItemListItem extends LitElement {
 
     private _renderFields() {
         const { item, vault } = this;
+        const login = this.actions?.login;
         return html`
             <div class="field-strip">
                 <pl-button
@@ -639,6 +664,27 @@ export class VaultItemListItem extends LitElement {
                     ?can-scroll-right=${this._canScrollRight}
                     @scroll=${this._scroll}
                 >
+                    ${login
+                        ? html`<button
+                              type="button"
+                              class="item-field item-action hover click ellipsis"
+                              title=${login.label}
+                              aria-label=${[login.label, item.name].filter(Boolean).join(" · ")}
+                              @pointerenter=${(e: PointerEvent) => this._startPreview(e, "login", login)}
+                              @pointerleave=${this._endPreview}
+                              @pointercancel=${this._endPreview}
+                              @focus=${() => this.preview?.("login")}
+                              @keydown=${(e: KeyboardEvent) => e.stopPropagation()}
+                              @click=${(e: MouseEvent) => {
+                                  e.stopPropagation();
+                                  this._endHover();
+                                  login.run(e);
+                              }}
+                          >
+                              <pl-icon icon="login" class="inline"></pl-icon>
+                              ${login.label}
+                          </button>`
+                        : nothing}
                     ${item.fields.map((f: Field, i: number) => {
                         const action = this.actions?.fields.get(f);
                         const highlight = !!action && this.highlighted === f;
@@ -667,25 +713,15 @@ export class VaultItemListItem extends LitElement {
                                     (result) => result.type === this.auditType && result.fieldIndex === i
                                 )}
                                 @pointerenter=${(e: PointerEvent) => {
-                                    if (this.activeTab) this.preview?.(f);
-                                    if (action?.highlight && e.isTrusted && e.pointerType === "mouse") {
-                                        this._clearHighlight?.();
-                                        this._clearHighlight = action.highlight();
-                                    }
+                                    this._startPreview(e, f, action);
                                     if (this.revealOnHover && f.def.mask && e.pointerType === "mouse" && e.isTrusted)
                                         void fieldHover.start(
                                             this,
                                             (visible) => (this._revealedField = visible ? f : undefined)
                                         );
                                 }}
-                                @pointerleave=${() => {
-                                    this._endHover();
-                                    if (this.activeTab) this.preview?.();
-                                }}
-                                @pointercancel=${() => {
-                                    this._endHover();
-                                    this.preview?.();
-                                }}
+                                @pointerleave=${this._endPreview}
+                                @pointercancel=${this._endPreview}
                                 @click=${(e: MouseEvent) => {
                                     if (!action) {
                                         // An expired or ineligible suggestion must never copy a
@@ -845,7 +881,7 @@ export function vaultItemRow(
         activeTab?: boolean;
         actions?: ItemActions;
         highlighted?: Field;
-        preview?: (field?: Field) => void;
+        preview?: (field?: Field | "login") => void;
     } = {}
 ) {
     const readOnly = importPreview && !multiSelect;
@@ -927,10 +963,10 @@ export class ItemsList extends StateMixin(LitElement) {
         }
     }
 
-    private _preview = (field?: Field) => {
+    private _preview = (field?: Field | "login") => {
         if (!this._actions) return;
         if (field && field !== this._suggestedField) this._suggestionDismissed = true;
-        this._previewField = field;
+        this._previewField = field === "login" ? undefined : field;
     };
 
     @state()

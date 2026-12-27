@@ -2,7 +2,8 @@ import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { html, nothing } from "lit";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { chromiumSidePanel as chromium } from "./autofill/side-panel";
-import { Role, fieldPort, FieldFocus, isFieldFocus, sidebarPath } from "./autofill/protocol";
+import type { LoginAction } from "@padloc/core/src/autofill";
+import { fieldPort, FieldFocus, isFieldFocus, sidebarPath } from "./autofill/protocol";
 
 export const isSidebar = location.pathname === "/" + sidebarPath;
 let windowId: number | undefined;
@@ -85,7 +86,7 @@ export class Sidebar {
         else if (info.url || info.status === "complete") void this.refresh();
     };
 
-    highlight(token: string, role?: Role) {
+    highlight(token: string, role?: LoginAction) {
         try {
             this.connection?.postMessage({ token, role });
         } catch {

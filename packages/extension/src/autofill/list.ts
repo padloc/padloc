@@ -1,8 +1,9 @@
 import type { App } from "@padloc/core/src/app";
+import type { LoginAction } from "@padloc/core/src/autofill";
 import { FieldType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import type { ActiveTabActions, ItemAction, ItemActions } from "@padloc/app/src/elements/items-list";
-import { Role, Suggestions } from "./protocol";
+import { Suggestions } from "./protocol";
 import { loginOptions } from "./options";
 
 // Never associate a button by username, label or position in the sorted list.
@@ -11,14 +12,14 @@ export function listActions(
     app: Pick<App, "getVault">,
     data: Suggestions,
     choose: (event: MouseEvent | KeyboardEvent, id: string) => void,
-    highlight?: (role: Role) => () => void
+    highlight?: (role: LoginAction) => () => void
 ): ActiveTabActions {
     const result: ActiveTabActions = { rows: new Map(), additionalItems: [] };
     for (const ref of data.bindings || []) {
         const vault = app.getVault(ref.vaultId);
         const item = vault?.items.get(ref.itemId);
         if (!vault || !item || item.updated.getTime() !== ref.updated) continue;
-        const row: ItemActions = result.rows.get(item) || { buttons: [], fields: new Map() };
+        const row: ItemActions = result.rows.get(item) || { passkeys: [], fields: new Map() };
         const action = (label: string): ItemAction => ({
             label,
             run: (event) => {
@@ -27,14 +28,20 @@ export function listActions(
         });
         if (ref.action === "passkey") {
             if (!item.passkeys.some((key) => key.userName === ref.passkeyName)) continue;
-            row.buttons.push(action([$l("Use passkey"), ref.passkeyName].join(" · ")));
+            row.passkeys.push(action([$l("Use passkey"), ref.passkeyName].join(" · ")));
             result.additionalItems.push({ item, vault });
         } else {
             const option = loginOptions(item, data.origin, data.action, data.focused === "username").find(
                 (entry) => entry.action === ref.action && entry.index === ref.index
             );
             if (!option) continue;
-            if (ref.action === "login") row.buttons.push(action($l("Fill login")));
+            const role = ref.action;
+            const fill = (label: string) => {
+                const button = action(label);
+                if (highlight) button.highlight = () => highlight(role);
+                return button;
+            };
+            if (role === "login") row.login = fill($l("Fill login"));
             else if (ref.index !== undefined) {
                 const field = item.fields[ref.index];
                 const label =
@@ -45,10 +52,7 @@ export function listActions(
                         : data.action === "email"
                         ? $l("Fill email")
                         : $l("Fill username");
-                const fieldAction = action(label);
-                const role = ref.action;
-                if (highlight) fieldAction.highlight = () => highlight(role);
-                row.fields.set(field, fieldAction);
+                row.fields.set(field, fill(label));
                 if (
                     !option.manualText &&
                     ref.action === data.focused &&

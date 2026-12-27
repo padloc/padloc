@@ -30,7 +30,7 @@ function activeField() {
 // Send a field type and a random reference, never a selector or input value.
 export class SidebarTarget {
     private stop?: () => void;
-    private outline?: Animation;
+    private outlines: Animation[] = [];
     private current?: {
         token: string;
         field: HTMLInputElement;
@@ -41,8 +41,8 @@ export class SidebarTarget {
     };
 
     private clearOutline() {
-        this.outline?.cancel();
-        this.outline = undefined;
+        for (const outline of this.outlines) outline.cancel();
+        this.outlines = [];
     }
 
     // Visual hint only. Animate the original input without changing its
@@ -60,27 +60,29 @@ export class SidebarTarget {
         this.clearOutline();
         const role = "role" in message ? message.role : undefined;
         if (
-            (role !== "username" && role !== "password" && role !== "totp") ||
+            (role !== "username" && role !== "password" && role !== "totp" && role !== "login") ||
             original.claimed ||
             original.field !== activeField() ||
             original.url !== location.href ||
             document.visibilityState !== "visible"
         )
             return;
-        const input = original.targets[role];
         const targets = detectLogin(original.field);
         if (
-            !input ||
             !targets ||
             targets.username !== original.targets.username ||
             targets.password !== original.targets.password ||
             targets.totp !== original.targets.totp
         )
             return;
-        // Email steps often clip their input tightly inside a styled wrapper.
-        const clipped = input.parentElement && getComputedStyle(input.parentElement).overflow !== "visible";
-        const ring = { outline: "3px solid #20998c", outlineOffset: clipped ? "-3px" : "2px" };
-        this.outline = input.animate([ring, ring], 5000);
+        const inputs = role === "login" ? [targets.username, targets.password] : [targets[role]];
+        if (!inputs.every((input): input is HTMLInputElement => !!input)) return;
+        for (const input of inputs) {
+            // Email steps often clip their input tightly inside a styled wrapper.
+            const clipped = input.parentElement && getComputedStyle(input.parentElement).overflow !== "visible";
+            const ring = { outline: "3px solid #20998c", outlineOffset: clipped ? "-3px" : "2px" };
+            this.outlines.push(input.animate([ring, ring], 5000));
+        }
     }
 
     watch(port: Runtime.Port) {

@@ -64,6 +64,7 @@ for a site until the next browser restart.
 
 **Highlight matching inputs on hover** is off by default. When enabled, hovering
 a fillable sidebar field briefly outlines the corresponding input on the page.
+Hover over **Fill login** at the start of the field list to preview both inputs.
 The site can observe this effect and infer that a matching field exists.
 Hovering never fills a value or moves focus.
 

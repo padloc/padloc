@@ -128,7 +128,8 @@ describe("active tab list", () => {
         const row = listActions(app, data, (_, id) => calls.push(id)).rows.get(item)!;
         assert.equal(row.suggested, item.fields[1]);
         assert.equal(row.fields.size, 3);
-        assert.equal(row.buttons.length, 1);
+        assert.ok(row.login);
+        assert.equal(row.passkeys.length, 0);
         assert.equal(
             listActions(app, { ...data, focused: "password" }, () => {}).rows.get(item)?.suggested,
             item.fields[3]
@@ -136,7 +137,7 @@ describe("active tab list", () => {
         assert.equal(listActions(app, { ...data, focused: undefined }, () => {}).rows.get(item)?.suggested, undefined);
         assert.deepEqual(calls, []);
         row.fields.get(item.fields[2])!.run({} as MouseEvent);
-        row.buttons[0].run({} as MouseEvent);
+        row.login!.run({} as MouseEvent);
         assert.deepEqual(calls, ["email", "pair"]);
     });
 
@@ -146,14 +147,15 @@ describe("active tab list", () => {
         const roles: string[] = [];
         const disabled = listActions(app, data, fail).rows.get(item)!;
         assert.equal(disabled.fields.get(item.fields[1])!.highlight, undefined);
+        assert.equal(disabled.login!.highlight, undefined);
         const row = listActions(app, data, fail, (role) => {
             roles.push(role);
             return () => roles.push("clear");
         }).rows.get(item)!;
         assert.deepEqual(roles, []);
-        assert.equal(row.buttons[0].highlight, undefined);
+        row.login!.highlight!()();
         for (const index of [1, 2, 3]) row.fields.get(item.fields[index])!.highlight!()();
-        assert.deepEqual(roles, ["username", "clear", "username", "clear", "password", "clear"]);
+        assert.deepEqual(roles, ["login", "clear", "username", "clear", "username", "clear", "password", "clear"]);
     });
 
     it("prefers a populated username and falls back to email for suggestions, pairs and password labels", () => {
@@ -179,6 +181,7 @@ describe("active tab list", () => {
             }
         ).rows.get(item)!;
         assert.equal(emailStep.suggested, email);
+        assert.equal(emailStep.login, undefined);
         assert.equal(emailStep.fields.size, 1);
         emailStep.fields.get(email)!.highlight!()();
         assert.deepEqual(roles, ["username"]);
@@ -194,7 +197,7 @@ describe("active tab list", () => {
             assert.equal(listActions(app, { ...data, bindings }, fail).rows.size, 0);
         }
         item.updated = new Date(0);
-        row.buttons[0].run({} as MouseEvent);
+        row.login!.run({} as MouseEvent);
     });
 });
 
@@ -366,6 +369,45 @@ describe("autofill document", () => {
             assert.deepEqual(effects, reason === "replace" || reason === "unsafe" ? [] : ["password", "clear"]);
             if (reason === "replace") name.nextElementSibling!.replaceWith(password);
         }
+    });
+
+    it("previews both login inputs together, clears both and never previews a partial or replaced pair", () => {
+        document.body.innerHTML =
+            '<form><input autocomplete="username"><input type="password"></form><form><input autocomplete="one-time-code"></form>';
+        const [name, password, code] = Array.from(document.querySelectorAll("input"));
+        const outlined = new Set<HTMLInputElement>();
+        for (const input of [name, password, code]) {
+            input.animate = () => {
+                outlined.add(input);
+                return {
+                    cancel: () => {
+                        outlined.delete(input);
+                    },
+                } as Animation;
+            };
+        }
+        password.focus();
+        const { messages, preview, disconnect } = observeSidebar();
+        const { token } = messages[0];
+        preview({ token, role: "login" });
+        assert.deepEqual([...outlined], [name, password]);
+        assert.equal(document.activeElement, password);
+        assert.equal(name.value, "");
+        assert.equal(password.value, "");
+        preview({ token, role: "username" });
+        assert.deepEqual([...outlined], [name]);
+        preview({ token, role: "login" });
+        preview({ token });
+        assert.equal(outlined.size, 0);
+        name.replaceWith(name.cloneNode());
+        preview({ token, role: "login" });
+        assert.equal(outlined.size, 0);
+        disconnect();
+        code.focus();
+        const single = observeSidebar();
+        single.preview({ token: single.messages[0].token, role: "login" });
+        assert.equal(outlined.size, 0);
+        single.disconnect();
     });
 
     it("withdraws sidebar consent on disconnect or a focus change between the two writes", () => {

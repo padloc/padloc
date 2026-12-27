@@ -1,10 +1,11 @@
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
+import type { LoginAction } from "@padloc/core/src/autofill";
 import type { ActiveTabActions } from "@padloc/app/src/elements/items-list";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { alert } from "@padloc/app/src/lib/dialog";
 import { listActions } from "./list";
-import { Role, sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
+import { sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
 
 // Bind one list to a single browser document. Releasing the list invalidates
 // even a previously rendered button with an outstanding shared-vault refresh.
@@ -38,7 +39,7 @@ export class ListSession {
         private show: (actions?: ActiveTabActions) => void,
         private current: () => boolean,
         private refresh: () => void,
-        private highlight?: (role: Role) => () => void
+        private highlight?: (role: LoginAction) => () => void
     ) {
         const port = (this.port = browser.runtime.connect({ name: field ? sidebarPort : pickerPort }));
         window.addEventListener("blur", this.lostFocus);
