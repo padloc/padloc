@@ -77,6 +77,18 @@ a fallback if the sidebar cannot open. On Firefox 149 and newer, the icon opens
 the popup, where **Open in sidebar** is available. The website never hosts the
 account picker.
 
+With the field icon enabled, press **Alt+Enter** (**⌥↵** on Mac) in an empty
+sign-in field to fill just that field. Padloc advances to the password or, at
+the end of the form, to a single visible submit button when available.
+**Alt+Shift+Enter** (**⌥⇧↵**) fills an empty username and password pair. Neither
+shortcut submits the form. Tab and Shift+Tab keep their normal behavior.
+
+The shortcuts require one unambiguous exact-origin login and an unlocked vault.
+When a choice or unlock is needed, Padloc opens its browser UI without replaying
+the shortcut. Plain text, one-time codes and passkeys require their normal
+explicit selection. Hints slide out from the icon on empty fields when there's
+room. They describe the form independently of vault contents.
+
 **Highlight matching inputs on hover** is off by default. When enabled, hovering
 a fillable field in the popup or sidebar briefly outlines its input on the page.
 Hover over **Fill Login** at the start of the field list to preview both inputs.

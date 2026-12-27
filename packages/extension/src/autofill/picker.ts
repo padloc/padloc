@@ -1,5 +1,7 @@
+import { FieldType } from "@padloc/core/src/item";
 import type { PasskeyProvider } from "../passkeys/provider";
-import browser, { Runtime } from "webextension-polyfill";
+import type { ShortcutAction } from "./shortcut";
+import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
 import { loginOrigin } from "@padloc/core/src/autofill";
 import { loginOptions, Option } from "./options";
@@ -246,6 +248,48 @@ export class LoginPicker {
                 });
         };
         port.onMessage.addListener(start);
+    }
+
+    // A keyboard gesture selects a role, never an item ID supplied by the page.
+    // Resolve only one exact-origin account. Ambiguity goes to the normal list.
+    async shortcut(tab: Tabs.Tab, token: string, action: ShortcutAction) {
+        const unlock = await this.restore();
+        if (!unlock) return "choose";
+        const target = await this.transport.prepare(tab, undefined, undefined, token);
+        if (!target) return "changed";
+        try {
+            if (
+                (target.focused !== "username" && target.focused !== "password") ||
+                (action === "login" ? target.action !== "login" : action !== target.focused)
+            )
+                return "changed";
+            const { refs } = this.candidates(
+                { origin: target.origin, action: target.action, request: undefined },
+                false
+            );
+            const candidates = Array.from(refs.values());
+            const first = candidates[0];
+            if (!first || candidates.some((ref) => ref.itemId !== first.itemId || ref.vaultId !== first.vaultId))
+                return "choose";
+            const matches = candidates.filter((ref) => ref.action === action);
+            // A typed username takes precedence over an extra contact email,
+            // just as it does when the full login is selected.
+            const item = this.app.getVault(first.vaultId)?.items.get(first.itemId);
+            const usernames =
+                action === "username"
+                    ? matches.filter(
+                          (ref) =>
+                              ref.action === "username" &&
+                              ref.index !== undefined &&
+                              item?.fields[ref.index]?.type === FieldType.Username
+                      )
+                    : [];
+            const choices = usernames.length ? usernames : matches;
+            if (choices.length !== 1) return "choose";
+            return await this.fill(target, unlock.unlockId, choices[0]);
+        } finally {
+            target.close();
+        }
     }
 
     private bindings(refs: Map<string, Candidate>): ItemBinding[] {

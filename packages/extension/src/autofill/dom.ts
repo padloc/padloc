@@ -5,7 +5,7 @@ function parentNodeOf(el: Element) {
     return el.assignedSlot || el.parentElement || (root instanceof ShadowRoot ? root.host : null);
 }
 
-function visible(input: HTMLInputElement) {
+export function visible(input: HTMLElement) {
     const rect = input.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
@@ -31,7 +31,8 @@ function visible(input: HTMLInputElement) {
     let el: Element = input;
     for (;;) {
         const root = el.getRootNode() as Document | ShadowRoot;
-        if (root.elementFromPoint?.(x, y) !== el) return false;
+        const hit = root.elementFromPoint?.(x, y);
+        if (hit !== el && !(el === input && input.localName === "button" && hit && input.contains(hit))) return false;
         if (!(root instanceof ShadowRoot)) return root === document;
         el = root.host;
     }

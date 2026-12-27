@@ -7,6 +7,7 @@ import type { Runtime } from "webextension-polyfill";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
 import { Vault } from "@padloc/core/src/vault";
 import { listActions } from "../src/autofill/list";
+import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
 import { prepare, detectLogin, passwordUrlRisk } from "../src/autofill/dom";
 
@@ -294,6 +295,125 @@ describe("autofill document", () => {
         } as unknown as Runtime.Port);
         return { target, messages, disconnect, preview };
     }
+
+    function shortcutFixture() {
+        Object.defineProperty(document, "visibilityState", { value: "visible", configurable: true });
+        document.body.innerHTML =
+            '<form method="post"><input autocomplete="username"><input type="password"><button type="submit">Sign in</button></form>';
+        const [user, password] = Array.from(document.querySelectorAll("input"));
+        const submit = document.querySelector("button")!;
+        submit.getBoundingClientRect = () => ({ top: 80, left: 0, width: 150, height: 32 } as DOMRect);
+        document.elementFromPoint = (_, y) => (y >= 80 ? submit : y >= 40 ? password : user);
+        user.focus();
+        const target = new ShortcutTarget();
+        const requests: string[] = [];
+        const chosen: HTMLInputElement[] = [];
+        let result!: (value: string) => void;
+        let token = "";
+        const press = (overrides = {}) => {
+            let prevented = false;
+            target.keydown(
+                {
+                    key: "Enter",
+                    altKey: true,
+                    shiftKey: false,
+                    cancelable: true,
+                    isTrusted: true,
+                    getModifierState: () => false,
+                    composedPath: () => [document.activeElement],
+                    preventDefault: () => {
+                        prevented = true;
+                    },
+                    stopImmediatePropagation: () => {},
+                    ...overrides,
+                } as unknown as KeyboardEvent,
+                (reference, action) => {
+                    token = reference;
+                    requests.push(action);
+                    return new Promise((resolve) => {
+                        result = resolve;
+                    });
+                },
+                (field) => chosen.push(field)
+            );
+            return prevented;
+        };
+        return {
+            user,
+            password,
+            submit,
+            requests,
+            chosen,
+            press,
+            claim: () => target.claim(token),
+            finish: (value: string) => result(value),
+        };
+    }
+
+    it("advances from the username to the password and then the submit control without submitting", () => {
+        const { user, password, submit, requests, press, claim } = shortcutFixture();
+        let submitted = false;
+        user.form!.onsubmit = () => {
+            submitted = true;
+            return false;
+        };
+        assert.ok(press());
+        assert.equal(claim()!.write({ username: "test" }, "username"), "filled");
+        assert.equal(claim(), undefined);
+        assert.equal(document.activeElement, password);
+        assert.equal(password.value, "");
+        assert.ok(press());
+        assert.equal(claim()!.write({ password: "example" }, "password"), "filled");
+        assert.equal(document.activeElement, submit);
+        assert.ok(press({ repeat: true, altKey: false }), "holding Enter cannot submit after focus advances");
+        assert.equal(press({ altKey: false }), false, "a fresh Enter works normally");
+        assert.deepEqual(requests, ["username", "password"]);
+        assert.equal(submitted, false);
+        assert.equal(user.value, "test");
+    });
+
+    it("requires a trusted Alt+Enter chord and keeps a whole login distinct from an individual field", () => {
+        const { user, password, requests, press, claim } = shortcutFixture();
+        for (const other of [
+            { key: "Tab" },
+            { isTrusted: false },
+            { ctrlKey: true },
+            { metaKey: true },
+            { altKey: false },
+            { isComposing: true },
+            { repeat: true },
+            { getModifierState: () => true },
+        ])
+            assert.equal(press(other), false);
+        assert.deepEqual(requests, []);
+        press();
+        assert.equal(claim()!.write({ username: "u", password: "p" }), "changed");
+        press({ shiftKey: true });
+        assert.equal(claim()!.write({ username: "u", password: "p" }), "filled");
+        assert.deepEqual([user.value, password.value], ["u", "p"]);
+        press();
+        press({ shiftKey: true });
+        assert.deepEqual(requests, ["username", "login"]);
+    });
+
+    it("abandons a shortcut if focus, input, form or selection changes while the worker is looking up the item", async () => {
+        for (const reason of ["blur", "edit", "replacement", "escape", "choose"]) {
+            const { user, password, press, claim, finish, chosen } = shortcutFixture();
+            press();
+            const target = claim()!;
+            if (reason === "blur") password.focus();
+            if (reason === "edit") user.value = "typed";
+            if (reason === "replacement") password.replaceWith(password.cloneNode());
+            if (reason === "escape") window.dispatchEvent(new Event("keydown"));
+            if (reason === "choose") {
+                finish("choose");
+                await Promise.resolve();
+                assert.deepEqual(chosen, [user]);
+            } else assert.equal(target.write({ username: "u" }, "username"), "changed", reason);
+            assert.equal(user.value, reason === "edit" ? "typed" : "");
+            assert.equal(password.value, "");
+        }
+    });
 
     it("enables manual text only on the recognized, focused POST username", () => {
         document.body.innerHTML = '<form method="post"><input autocomplete="username"><input type="password"></form>';

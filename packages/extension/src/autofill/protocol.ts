@@ -14,6 +14,8 @@ export function isPreviewRole(role: unknown): role is LoginAction {
 export interface LauncherLabels {
     visibility: "always" | "focus";
     open: string;
+    fieldLabel: string;
+    loginLabel: string;
     password: string;
 }
 

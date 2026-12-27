@@ -21,7 +21,7 @@ export class FillTransport {
         for (const session of this.sessions) session.close();
     }
 
-    async prepare(tab: Tabs.Tab, role?: Role, sidebarToken?: string) {
+    async prepare(tab: Tabs.Tab, role?: Role, sidebarToken?: string, shortcutToken?: string) {
         const { id, url, windowId } = tab;
         if (windowId === undefined || id === undefined || !url || !url.startsWith("https://") || !tab.active) return;
         const origin = loginOrigin(url);
@@ -100,12 +100,14 @@ export class FillTransport {
             this.probes.set(name, finish);
             // This probe has no secrets. Only the responding document's own port
             // can receive values, even if a navigation reuses the same frame ID.
-            void browser.tabs.sendMessage(id, { type: "prepareFill", token, role, sidebarToken }, { frameId: 0 }).then(
-                (ok) => {
-                    if (!ok) finish();
-                },
-                () => finish()
-            );
+            void browser.tabs
+                .sendMessage(id, { type: "prepareFill", token, role, sidebarToken, shortcutToken }, { frameId: 0 })
+                .then(
+                    (ok) => {
+                        if (!ok) finish();
+                    },
+                    () => finish()
+                );
         });
     }
 }

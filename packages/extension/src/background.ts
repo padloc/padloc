@@ -1,3 +1,4 @@
+import type { ShortcutAction } from "./autofill/shortcut";
 import { chromiumSidePanel } from "./autofill/side-panel";
 import { LoginPicker, refreshLoginVault } from "./autofill/picker";
 import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
@@ -73,8 +74,20 @@ class ExtensionBackground {
                 msg &&
                 typeof msg === "object" &&
                 "type" in msg &&
-                (msg.type === "inlineLabel" || msg.type === "openFromField")
+                (msg.type === "inlineLabel" || msg.type === "openFromField" || msg.type === "fillShortcut")
             ) {
+                if (msg.type === "fillShortcut") {
+                    if (
+                        !("token" in msg) ||
+                        typeof msg.token !== "string" ||
+                        msg.token.length !== 36 ||
+                        !("action" in msg) ||
+                        (msg.action !== "username" && msg.action !== "password" && msg.action !== "login")
+                    )
+                        return;
+                    const shortcut = { token: msg.token, action: msg.action } as const;
+                    return this._run(() => this._inline(sender, "fillShortcut", shortcut)).catch(() => false);
+                }
                 return this._inline(sender, msg.type).catch(() => false);
             }
             const sidebar = this._isSidebar(sender);
@@ -178,7 +191,11 @@ class ExtensionBackground {
             .catch(() => this._reportError());
     }
 
-    private async _inline(sender: Runtime.MessageSender, operation: string) {
+    private async _inline(
+        sender: Runtime.MessageSender,
+        operation: string,
+        shortcut?: { token: string; action: ShortcutAction }
+    ) {
         const { tab, url } = sender;
         const { origin, documentId, documentLifecycle } = sender as Runtime.MessageSender & {
             origin?: string;
@@ -226,10 +243,24 @@ class ExtensionBackground {
             const { version } = await browser.runtime.getBrowserInfo();
             if (!(parseInt(version, 10) >= 149)) return false;
         }
+        if (shortcut) {
+            if (!tab.active || tab.url !== url || tab.windowId === undefined) return false;
+            const active = await browser.tabs.get(tab.id);
+            if (
+                !active.active ||
+                active.url !== url ||
+                active.windowId !== tab.windowId ||
+                !(await browser.windows.get(tab.windowId)).focused
+            )
+                return false;
+            return this._picker.shortcut(active, shortcut.token, shortcut.action);
+        }
         if (operation === "inlineLabel") {
             if (useSidebar && documentId) this._launcherDocuments.set(tab.id, documentId);
             return {
                 visibility: extensionInline,
+                fieldLabel: $l("Field"),
+                loginLabel: $l("Login"),
                 open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
                 password: $l("This form may put your password in the URL."),
             } satisfies LauncherLabels;

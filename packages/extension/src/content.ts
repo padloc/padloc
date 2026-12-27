@@ -1,4 +1,5 @@
 import { observeConditional } from "./passkeys/conditional";
+import { ShortcutTarget } from "./autofill/shortcut";
 import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
 import { SidebarTarget, loginStep, focusedRole, allowsText } from "./autofill/sidebar-target";
@@ -8,7 +9,8 @@ import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/pro
 
 function install() {
     const sidebar = new SidebarTarget();
-    const refreshLauncher = installInlineLauncher(sidebar);
+    const shortcuts = new ShortcutTarget();
+    const refreshLauncher = installInlineLauncher(sidebar, shortcuts);
     if (process.env.PL_EXTENSION_BROWSER !== "safari") {
         browser.runtime.onConnect.addListener((port) => {
             if (port.name !== fieldPort) return;
@@ -51,6 +53,8 @@ function install() {
         if (sender.id !== browser.runtime.id || sender.tab) return;
         if (data?.type === "refreshLauncher") return refreshLauncher();
         if (data?.type !== "prepareFill" || typeof data.token !== "string") return;
+        const shortcut = data.shortcutToken ? shortcuts.claim(data.shortcutToken) : undefined;
+        if (data.shortcutToken && (!shortcut || data.sidebarToken || data.role)) return Promise.resolve(false);
         const panel = data.sidebarToken ? sidebar.claim(data.sidebarToken) : undefined;
         if (data.inlineToken || (data.sidebarToken && (!panel || data.role))) return Promise.resolve(false);
         cancel?.();
@@ -60,8 +64,8 @@ function install() {
         if (!current()) return Promise.resolve(false);
         const role: Role | undefined = data.role;
         if (role && (!context || context.url !== url || Date.now() >= context.until)) return Promise.resolve(false);
-        const targets = role ? { [role]: context!.input } : panel?.targets || detectLogin();
-        const write = panel?.write || (targets && prepare(targets, !role));
+        const targets = role ? { [role]: context!.input } : shortcut?.targets || panel?.targets || detectLogin();
+        const write = shortcut?.write || panel?.write || (targets && prepare(targets, !role));
         context = undefined;
         if (!targets || !write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
@@ -73,11 +77,11 @@ function install() {
             // Explicit field replacement doesn't extend conditional passkey eligibility.
             return login?.username === user && !(login.password || user).value;
         };
-        const pending = !role && !panel && eligible() ? conditional.pending : undefined;
+        const pending = !role && !panel && !shortcut && eligible() ? conditional.pending : undefined;
         port.postMessage({
             action,
             focused: focusedRole(targets),
-            allowText: !role && allowsText(targets),
+            allowText: !role && !shortcut && allowsText(targets),
             request: pending?.request,
         });
         const highlight = new InputHighlight();
@@ -101,7 +105,8 @@ function install() {
             if (cancel !== close) return;
             // A preview never consumes or extends the one-shot fill request.
             if (msg && typeof msg === "object" && "preview" in msg) {
-                if (!panel && !role && current() && Date.now() < until) highlight.show(targets, msg.preview);
+                if (!panel && !role && !shortcut && current() && Date.now() < until)
+                    highlight.show(targets, msg.preview);
                 else clearHighlight();
                 return;
             }
@@ -109,6 +114,7 @@ function install() {
             const valid =
                 current() &&
                 (!panel || (!msg.assertion && panel.valid())) &&
+                (!shortcut || (!msg.assertion && !msg.manualText)) &&
                 (!msg.manualText || (!role && allowsText(targets))) &&
                 Date.now() < Math.min(until, msg.expires);
             const result = !valid

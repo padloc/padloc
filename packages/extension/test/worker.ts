@@ -71,6 +71,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         injections: any[] = [];
     const tab = { id: 1, windowId: 2, active: true, url: "https://example.com/login" };
     let action = "login";
+    let focused = "username";
     let allowText = false;
     let request: unknown;
     let badge = "";
@@ -130,7 +131,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
                     },
                     disconnect: () => {},
                 });
-                onMessage.emit({ action: msg.role || action, focused: "username", allowText, request });
+                onMessage.emit({ action: msg.role || action, focused, allowText, request });
                 return true;
             },
         },
@@ -207,6 +208,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         setRequest: (value: unknown) => (request = value),
         setManualText: (allowed: boolean) => (allowText = allowed),
         setAction: (value: string) => (action = value),
+        setFocused: (value: string) => (focused = value),
         get badge() {
             return badge;
         },
@@ -244,6 +246,7 @@ describe("built MV3 worker lifecycle", function () {
                 new Field({ type: FieldType.Username, name: "Username", value: "test-login" }),
                 new Field({ type: FieldType.Password, name: "Password", value: "test-only-secret" }),
                 new Field({ type: FieldType.Url, name: "URL", value: "https://example.com" }),
+                new Field({ type: FieldType.Url, name: "URL", value: "https://multiple.example" }),
                 new Field({ type: FieldType.Totp, name: "Code", value: "JBSWY3DPEHPK3PXP" }),
             ],
         });
@@ -265,6 +268,7 @@ describe("built MV3 worker lifecycle", function () {
                 new Field({ type: FieldType.Email, name: "Email", value: "demo@example.test" }),
                 new Field({ type: FieldType.Password, name: "Password", value: "email-secret" }),
                 new Field({ type: FieldType.Url, name: "URL", value: "https://email.example" }),
+                new Field({ type: FieldType.Url, name: "URL", value: "https://multiple.example" }),
             ],
         });
         vault.items.update(emailLogin);
@@ -841,7 +845,13 @@ describe("built MV3 worker lifecycle", function () {
         const labels = await label();
         if (isSafari) assert.equal(labels, false);
         else {
-            assert.deepEqual(Object.keys(labels).sort(), ["open", "password", "visibility"]);
+            assert.deepEqual(Object.keys(labels).sort(), [
+                "fieldLabel",
+                "loginLabel",
+                "open",
+                "password",
+                "visibility",
+            ]);
             assert.equal(labels.visibility, "focus");
             assert.equal(labels.open, "Open Padloc");
             assert.match(labels.password, /password.*URL/);
@@ -945,6 +955,64 @@ describe("built MV3 worker lifecycle", function () {
             await worker.message({ type: "state-changed" });
         }
     });
+    it("limits page shortcuts to one account, the exact focused role and an active top document", async function () {
+        if (isSafari) return;
+        const tab = await worker.browser.tabs.get();
+        const original = tab.url;
+        const sender = () => ({
+            id: worker.browser.runtime.id,
+            tab,
+            frameId: 0,
+            url: tab.url,
+            origin: new URL(tab.url).origin,
+            documentId: "top-document",
+        });
+        const press = (action: string, extra = {}) =>
+            worker.message({ type: "fillShortcut", action, token: crypto.randomUUID() }, { ...sender(), ...extra });
+        const before = worker.fills.length;
+        try {
+            assert.equal(await press("username"), "filled");
+            assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { username: "test-login" });
+            assert.equal(await press("password"), "changed");
+            worker.setFocused("password");
+            assert.equal(await press("password"), "filled");
+            assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { password: "test-only-secret" });
+            assert.equal(await press("login"), "filled");
+            assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), {
+                username: "test-login",
+                password: "test-only-secret",
+            });
+            assert.equal(await press("totp"), undefined);
+            assert.equal(await press("login", { frameId: 1 }), undefined);
+            assert.equal(await press("login", { origin: "https://other.example" }), false);
+            assert.equal(await press("login", { tab: { ...tab, active: false } }), false);
+            session["mute:https://example.com"] = true;
+            assert.equal(await press("login"), false);
+            delete session["mute:https://example.com"];
+            tab.url = "https://multiple.example/login";
+            assert.equal(await press("login"), "choose");
+            assert.equal(await press("password"), "choose");
+            worker.setFocused("username");
+            assert.equal(await press("username"), "choose");
+            tab.url = "https://example.org/login";
+            worker.setManualText(true);
+            assert.equal(await press("username"), "choose");
+            assert.equal(await press("login"), "choose");
+            tab.url = "https://email.example/login";
+            worker.setAction("email");
+            assert.equal(await press("login"), "changed");
+            assert.equal(await press("username"), "filled");
+            assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { username: "demo@example.test" });
+            assert.equal(worker.fills.length, before);
+        } finally {
+            delete session["mute:https://example.com"];
+            worker.setFocused("username");
+            worker.setAction("login");
+            worker.setManualText(false);
+            tab.url = original;
+        }
+    });
+
     it("shows an empty picker without accepting a selection when no origin matches", async () => {
         const tab = await worker.browser.tabs.get();
         const previous = tab.url;
@@ -1294,7 +1362,15 @@ describe(`${browserTarget} MV3 package`, () => {
             onMessage: event(),
             sendMessage: async (msg: { type: string }) => {
                 requests.push(msg.type);
-                return mode !== "never" && { visibility: mode, open: "Open Padloc", password: "Warning" };
+                return (
+                    mode !== "never" && {
+                        visibility: mode,
+                        open: "Open Padloc",
+                        password: "Warning",
+                        fieldLabel: "Field",
+                        loginLabel: "Login",
+                    }
+                );
             },
         };
         Object.assign(window, {
@@ -1326,6 +1402,19 @@ describe(`${browserTarget} MV3 package`, () => {
             const top = Array.from(document.querySelectorAll("input")).indexOf(this) * 40;
             return { left: 0, right: 150, top, bottom: top + 32, width: 150, height: 32 } as DOMRect;
         };
+        const roots = new WeakMap<Element, ShadowRoot>();
+        const attach = window.Element.prototype.attachShadow;
+        window.Element.prototype.attachShadow = function (options) {
+            const shadow = attach.call(this, options);
+            roots.set(this, shadow);
+            return shadow;
+        };
+        const hint = () => roots.get(icons()[0])!.querySelector("kbd")!.parentElement!.parentElement!;
+        Object.defineProperty(window.HTMLSpanElement.prototype, "offsetWidth", {
+            get() {
+                return 64;
+            },
+        });
         const icons = () => document.querySelectorAll<HTMLSpanElement>("html > span");
         const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
         const refresh = (visibility: string) => {
@@ -1356,6 +1445,18 @@ describe(`${browserTarget} MV3 package`, () => {
             await wait();
             assert.equal(icons().length, 1);
             assert.equal(icons()[0].style.top, "3px");
+            assert.equal(hint().style.display, "flex");
+            assert.equal(hint().style.right, "22px", "expand to the left of the inset button");
+            assert.equal(hint().querySelectorAll("kbd").length, 2);
+            assert.equal(hint().style.pointerEvents, "none");
+            user.dispatchEvent(
+                new window.KeyboardEvent("keydown", { key: "Enter", altKey: true, cancelable: true, bubbles: true })
+            );
+            assert.ok(!requests.includes("fillShortcut"), "a website cannot synthesize a shortcut");
+            user.value = "typing";
+            user.dispatchEvent(new window.Event("input"));
+            assert.equal(hint().style.display, "none");
+            user.value = "";
             user.style.direction = "rtl";
             await wait();
             assert.equal(icons()[0].style.left, "6px");
@@ -1368,6 +1469,8 @@ describe(`${browserTarget} MV3 package`, () => {
             form.append(reveal);
             await wait();
             assert.equal(icons()[0].style.left, "154px", "move outside if even just the warning would collide");
+            assert.equal(hint().style.left, "42px", "expand to the right past the warning");
+            assert.equal(hint().style.display, "flex");
             form.append(adjacent);
             await wait();
             assert.equal(

@@ -1,11 +1,12 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { detectLogin, loginForms, passwordUrlRisk } from "./dom";
+import { shortcutAction, ShortcutTarget } from "./shortcut";
 import type { SidebarTarget } from "./sidebar-target";
 import type { LauncherLabels } from "./protocol";
 
 // The launcher knows nothing about vault matches and cannot authorize a fill.
-export function installInlineLauncher(sidebar: SidebarTarget) {
+export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: ShortcutTarget) {
     let labels: LauncherLabels | false = false;
     let generation = 0;
     let timer: number | undefined;
@@ -119,6 +120,19 @@ export function installInlineLauncher(sidebar: SidebarTarget) {
         labels = false;
         clear();
     };
+    window.addEventListener(
+        "keydown",
+        (event) => {
+            shortcuts.keydown(
+                event,
+                labels
+                    ? (token, action) => browser.runtime.sendMessage({ type: "fillShortcut", token, action })
+                    : undefined,
+                open
+            );
+        },
+        true
+    );
     window.addEventListener("pagehide", dismiss, true);
     window.addEventListener("pageshow", (event) => {
         if (event.persisted) void refresh();
@@ -207,6 +221,60 @@ function show(
     icon.setAttribute("aria-hidden", "true");
     button.append(icon);
     root.append(button);
+    const hints = document.createElement("span");
+    hints.setAttribute("aria-hidden", "true");
+    hints.style.cssText =
+        "position:absolute;top:2px;height:22px;display:none;align-items:center;gap:8px;white-space:nowrap;pointer-events:none;user-select:none;z-index:-1;box-sizing:border-box;font:500 11px/1 system-ui;color:#186d68;background:#f1fbfa;border:1px solid #9ed5d1;border-radius:6px;direction:ltr";
+    const mac = /Mac/.test(navigator.platform);
+    const keyHint = (label: string, keys: string) => {
+        const part = document.createElement("span");
+        const kbd = document.createElement("kbd");
+        kbd.style.cssText = "font:600 12px/1 system-ui;margin-inline-start:4px";
+        kbd.textContent = keys;
+        part.append(label, kbd);
+        hints.append(part);
+        return part;
+    };
+    keyHint(labels.fieldLabel, mac ? "⌥↵" : "Alt+↵");
+    const full = keyHint(labels.loginLabel, mac ? "⌥⇧↵" : "Alt+⇧+↵");
+    root.prepend(hints);
+    const hideHints = () => {
+        hints.style.display = "none";
+    };
+    let lastInside: boolean | undefined;
+    const positionHints = (inside: boolean, left: number, top: number, width: number) => {
+        if (field.value || !document.hasFocus() || !field.matches(":focus")) return hideHints();
+        const targets = detectLogin(field);
+        if (!targets || !shortcutAction(targets, field, false)) return hideHints();
+        full.hidden = !shortcutAction(targets, field, true);
+        const entering = lastInside !== inside || hints.style.display === "none";
+        const gap = width - 26;
+        hints.style.padding = inside ? "0 10px 0 7px" : "0 7px 0 10px";
+        hints.style.right = inside ? 22 + gap + "px" : "auto";
+        hints.style.left = inside ? "auto" : 22 + gap + "px";
+        hints.style.display = "flex";
+        const size = hints.offsetWidth;
+        const x = inside ? left - size + 4 : left + width - 4;
+        if (
+            (inside && x < field.getBoundingClientRect().left + 14) ||
+            !fits(x, top, size, host, inside ? field : undefined)
+        )
+            return hideHints();
+        lastInside = inside;
+        if (entering && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+            hints.animate?.(
+                [
+                    {
+                        clipPath: inside ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)",
+                        transform: "translateX(" + (inside ? 10 : -10) + "px)",
+                        opacity: 0,
+                    },
+                    { clipPath: "inset(0)", transform: "translateX(0)", opacity: 1 },
+                ],
+                { duration: 170, easing: "ease-out" }
+            );
+        }
+    };
     const warning = document.createElement("span");
     // Use the browser's hover tooltip so no warning text overlays the form by default.
     warning.textContent = "⚠︎";
@@ -256,6 +324,7 @@ function show(
         if (host.style.left !== left + offset + "px") host.style.setProperty("left", left + offset + "px", "important");
         if (host.style.top !== top + "px") host.style.setProperty("top", top + "px", "important");
         if (warning.isConnected) warning.style.left = (warningFirst ? -20 : 28) + "px";
+        positionHints(inside, left, top, width);
     };
     document.documentElement.append(host);
     const observer = new ResizeObserver(position);
@@ -283,6 +352,8 @@ function show(
             ],
         });
     }
+    field.addEventListener("input", position);
+    field.addEventListener("blur", hideHints);
     window.addEventListener("resize", position);
     window.addEventListener("scroll", position, true);
     position();
@@ -293,6 +364,8 @@ function show(
             host.remove();
             observer.disconnect();
             changes.disconnect();
+            field.removeEventListener("input", position);
+            field.removeEventListener("blur", hideHints);
             window.removeEventListener("resize", position);
             window.removeEventListener("scroll", position, true);
         },
