@@ -2,6 +2,7 @@ import { observeConditional } from "./passkeys/conditional";
 import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
 import { SidebarTarget, loginStep, focusedRole, allowsText } from "./autofill/sidebar-target";
+import { InputHighlight } from "./autofill/highlight";
 import { prepare, detectLogin } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 
@@ -83,6 +84,9 @@ function install() {
             allowText: !role && allowsText(targets),
             request: pending?.request,
         });
+        const highlight = new InputHighlight();
+        const clearHighlight = () => highlight.clear();
+        document.addEventListener("visibilitychange", clearHighlight);
         const until = Date.now() + lifetime;
         const close = () => {
             cleanup();
@@ -91,12 +95,20 @@ function install() {
         const timer = setTimeout(close, lifetime);
         const cleanup = () => {
             clearTimeout(timer);
+            document.removeEventListener("visibilitychange", clearHighlight);
+            clearHighlight();
             if (cancel === close) cancel = undefined;
         };
         cancel = close;
         port.onDisconnect.addListener(cleanup);
         port.onMessage.addListener((msg: any) => {
             if (cancel !== close) return;
+            // A preview never consumes or extends the one-shot fill request.
+            if (msg && typeof msg === "object" && "preview" in msg) {
+                if (!panel && !role && current() && Date.now() < until) highlight.show(targets, msg.preview);
+                else clearHighlight();
+                return;
+            }
             cleanup();
             const valid =
                 current() &&

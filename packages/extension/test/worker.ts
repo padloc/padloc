@@ -1,7 +1,8 @@
 import { strict as assert } from "assert";
 import { existsSync, readFileSync } from "fs";
 import { resolve } from "path";
-import { runInNewContext } from "vm";
+import { runInContext, runInNewContext } from "vm";
+import { JSDOM } from "jsdom";
 import { Account, UnlockedAccount } from "@padloc/core/src/account";
 import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
 import { ceremonyPort } from "../src/passkeys/protocol";
@@ -66,6 +67,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
     const menus = new Map<string, any>();
     const notifications: any[] = [],
         fills: any[] = [],
+        previews: any[] = [],
         injections: any[] = [];
     const tab = { id: 1, windowId: 2, active: true, url: "https://example.com/login" };
     let action = "login";
@@ -118,6 +120,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
                     onDisconnect: event(),
                     onMessage,
                     postMessage: (data: any) => {
+                        if ("preview" in data) return previews.push(data);
                         fills.push(data.values || data.assertion);
                         onMessage.emit("filled");
                     },
@@ -194,6 +197,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         menus,
         notifications,
         fills,
+        previews,
         injections,
         errors,
         setRequest: (value: unknown) => (request = value),
@@ -543,6 +547,72 @@ describe("built MV3 worker lifecycle", function () {
             username: "test-login",
             password: "test-only-secret",
         });
+    });
+
+    it("previews only opted-in popup roles without consuming a choice or prolonging unlock", async () => {
+        const { runtime, tabs } = worker.browser;
+        const tab = await tabs.get();
+        const onMessage = event(),
+            onDisconnect = event(),
+            messages: any[] = [];
+        const before = worker.fills.length;
+        const lastActivity = session[unlockStateKey].lastActivity;
+        runtime.onConnect.emit({
+            name: "padloc-login-picker",
+            sender: { id: runtime.id, url: runtime.getURL("popup.html") },
+            onMessage,
+            onDisconnect,
+            postMessage: (msg: unknown) => messages.push(msg),
+            disconnect: () => onDisconnect.emit(),
+        });
+        onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
+        await flush();
+        const preview = (role: unknown) => onMessage.emit({ preview: role });
+        preview("login");
+        await flush();
+        assert.equal(worker.previews.length, 0);
+        local[stateKey].settings.extensionHighlight = true;
+        await worker.message({ type: "state-changed" });
+        try {
+            for (const role of ["passkey", "totp", "constructor", messages[0].choices[0].id]) {
+                preview(role);
+                await flush();
+            }
+            tab.active = false;
+            preview("username");
+            await flush();
+            tab.active = true;
+            assert.equal(worker.previews.length, 0);
+            preview("username");
+            preview(null);
+            await flush();
+            for (const role of ["login", "password", null]) {
+                preview(role);
+                await flush();
+            }
+            assert.deepEqual(JSON.parse(JSON.stringify(worker.previews)), [
+                { preview: null },
+                { preview: "login" },
+                { preview: "password" },
+                { preview: null },
+            ]);
+            assert.equal(session[unlockStateKey].lastActivity, lastActivity);
+            assert.equal(worker.fills.length, before);
+            assert.equal(messages.length, 1);
+            onMessage.emit(messages[0].choices[0].id);
+            await flush();
+            assert.equal(messages[1].result, "filled");
+            assert.equal(worker.fills.length, before + 1);
+            worker.fills.pop();
+            preview("username");
+            await flush();
+            assert.equal(worker.previews.length, 4);
+        } finally {
+            tab.active = true;
+            onDisconnect.emit();
+            local[stateKey].settings.extensionHighlight = false;
+            await worker.message({ type: "state-changed" });
+        }
     });
 
     it("offers a password-only choice for a pair without exposing the plain-text identifier", async () => {
@@ -1148,6 +1218,84 @@ describe("built MV3 worker lifecycle", function () {
 });
 
 describe(`${browserTarget} MV3 package`, () => {
+    it("binds popup previews to the probed inputs even when no field has focus", async () => {
+        const dom = new JSDOM('<form><input name="user"><input type="password" name="password"></form>', {
+            url: "https://example.com/login",
+            runScripts: "outside-only",
+            pretendToBeVisual: true,
+        });
+        const { window } = dom;
+        const { document } = window;
+        const inputs = Array.from(document.querySelectorAll("input"));
+        const outlined = new Set<HTMLInputElement>();
+        const port = {
+            onMessage: event(),
+            onDisconnect: event(),
+            postMessage: (msg: unknown) => replies.push(msg),
+            disconnect: () => {},
+        };
+        const replies: any[] = [];
+        const runtime = {
+            id: "padloc-test",
+            onConnect: event(),
+            onMessage: event(),
+            connect: () => port,
+            sendMessage: async () => false,
+        };
+        Object.assign(window, { chrome: { runtime }, browser: { runtime }, isSecureContext: true });
+        document.elementFromPoint = (_, y) => document.querySelectorAll("input")[Math.floor(y / 40)];
+        window.HTMLInputElement.prototype.getBoundingClientRect = function () {
+            return {
+                left: 0,
+                top: Array.from(document.querySelectorAll("input")).indexOf(this) * 40,
+                width: 150,
+                height: 32,
+            } as DOMRect;
+        };
+        window.HTMLInputElement.prototype.animate = function () {
+            outlined.add(this);
+            return { cancel: () => outlined.delete(this) } as unknown as Animation;
+        };
+        try {
+            runInContext(readFileSync(resolve(buildDirectory, "content.js"), "utf8"), dom.getInternalVMContext());
+            const prepare = () =>
+                runtime.onMessage.listeners[0]({ type: "prepareFill", token: "probe" }, { id: runtime.id });
+            assert.equal(await prepare(), true);
+            const preview = (role: string | null) => port.onMessage.emit({ preview: role });
+            preview("login");
+            assert.deepEqual([...outlined], inputs);
+            preview("password");
+            assert.deepEqual([...outlined], [inputs[1]]);
+            preview(null);
+            assert.equal(outlined.size, 0);
+            assert.equal(document.activeElement, document.body);
+            assert.deepEqual(
+                inputs.map((input) => input.value),
+                ["", ""]
+            );
+            assert.equal(replies.length, 1);
+            preview("username");
+            port.onMessage.emit({ values: { username: "test", password: "example" }, expires: Date.now() + 1000 });
+            assert.equal(outlined.size, 0);
+            assert.equal(replies[1], "filled");
+            assert.equal(await prepare(), true);
+            preview("login");
+            assert.equal(outlined.size, 2);
+            inputs[1].replaceWith(inputs[1].cloneNode());
+            preview("login");
+            assert.equal(outlined.size, 0);
+            assert.equal(await prepare(), true);
+            preview("password");
+            assert.equal(outlined.size, 1);
+            port.onDisconnect.emit();
+            assert.equal(outlined.size, 0);
+            preview("password");
+            assert.equal(outlined.size, 0);
+        } finally {
+            window.close();
+        }
+    });
+
     it("keeps the page credential hooks available and delegates ordinary requests to the browser", async () => {
         const create = async () => "native create";
         const get = async () => "native get";

@@ -15,6 +15,7 @@ export class ListSession {
     private closed = false;
     private busy = false;
     private shown = false;
+    private previewing = false;
     private suggestions?: Suggestions;
 
     // Sync may replace decrypted item objects while a list is already open.
@@ -25,7 +26,7 @@ export class ListSession {
             this.app,
             this.suggestions,
             this.choose,
-            this.field && this.app.settings.extensionHighlight ? this.highlight : undefined
+            this.app.settings.extensionHighlight ? (this.field ? this.highlight : this.popupHighlight) : undefined
         );
         this.shown = !!actions.rows.size;
         this.show(actions);
@@ -102,6 +103,27 @@ export class ListSession {
         }
     };
 
+    private popupHighlight = (role: LoginAction) => {
+        if (
+            !this.closed &&
+            !this.busy &&
+            this.current() &&
+            this.app.settings.extensionHighlight &&
+            document.hasFocus() &&
+            document.visibilityState === "visible"
+        ) {
+            this.previewing = true;
+            this.port.postMessage({ preview: role });
+        }
+        return this.clearPreview;
+    };
+
+    private clearPreview = () => {
+        if (!this.previewing || this.closed) return;
+        this.previewing = false;
+        this.port.postMessage({ preview: null });
+    };
+
     private choose = (event: MouseEvent | KeyboardEvent, id: string) => {
         if (
             !event.isTrusted ||
@@ -112,11 +134,13 @@ export class ListSession {
             document.visibilityState !== "visible"
         )
             return;
+        this.clearPreview();
         this.busy = true;
         this.port.postMessage(id);
     };
 
     private lostFocus = () => {
+        this.clearPreview();
         if (this.busy) this.close();
     };
 

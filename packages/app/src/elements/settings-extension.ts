@@ -119,21 +119,19 @@ export class SettingsExtension extends StateMixin(LitElement) {
                               `
                             : null}
                     </section>
-                    ${process.env.PL_EXTENSION_BROWSER !== "safari"
-                        ? html` <section class="vertically-margined">
-                              <pl-toggle-button
-                                  id="highlightButton"
-                                  .active=${this.state.settings.extensionHighlight}
-                                  .label=${$l("Highlight matching inputs on hover")}
-                                  reverse
-                              ></pl-toggle-button>
-                              <p class="padded small subtle">
-                                  ${$l(
-                                      "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field."
-                                  )}
-                              </p>
-                          </section>`
-                        : null}
+                    <section class="vertically-margined">
+                        <pl-toggle-button
+                            id="highlightButton"
+                            .active=${this.state.settings.extensionHighlight}
+                            .label=${$l("Highlight matching inputs on hover")}
+                            reverse
+                        ></pl-toggle-button>
+                        <p class="padded small subtle">
+                            ${$l(
+                                "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field."
+                            )}
+                        </p>
+                    </section>
                 </pl-scroller>
             </div>
         `;

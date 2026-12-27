@@ -1,3 +1,4 @@
+import { InputHighlight } from "./highlight";
 import type { Runtime } from "webextension-polyfill";
 import { detectLogin, isPostForm, prepare, Targets } from "./dom";
 import { FieldFocus, LoginStep, Role } from "./protocol";
@@ -32,7 +33,7 @@ function activeField() {
 // Send a field type and a random reference, never a selector or input value.
 export class SidebarTarget {
     private stop?: () => void;
-    private outlines: Animation[] = [];
+    private highlight = new InputHighlight();
     private current?: {
         token: string;
         field: HTMLInputElement;
@@ -42,13 +43,6 @@ export class SidebarTarget {
         write: NonNullable<ReturnType<typeof prepare>>;
     };
 
-    private clearOutline() {
-        for (const outline of this.outlines) outline.cancel();
-        this.outlines = [];
-    }
-
-    // Visual hint only. Animate the original input without changing its
-    // attributes, value, focus or layout. The page can observe the effect.
     private preview(message: unknown) {
         const original = this.current;
         if (
@@ -59,32 +53,9 @@ export class SidebarTarget {
             message.token !== original.token
         )
             return;
-        this.clearOutline();
-        const role = "role" in message ? message.role : undefined;
-        if (
-            (role !== "username" && role !== "password" && role !== "totp" && role !== "login") ||
-            original.claimed ||
-            original.field !== activeField() ||
-            original.url !== location.href ||
-            document.visibilityState !== "visible"
-        )
-            return;
-        const targets = detectLogin(original.field);
-        if (
-            !targets ||
-            targets.username !== original.targets.username ||
-            targets.password !== original.targets.password ||
-            targets.totp !== original.targets.totp
-        )
-            return;
-        const inputs = role === "login" ? [targets.username, targets.password] : [targets[role]];
-        if (!inputs.every((input): input is HTMLInputElement => !!input)) return;
-        for (const input of inputs) {
-            // Email steps often clip their input tightly inside a styled wrapper.
-            const clipped = input.parentElement && getComputedStyle(input.parentElement).overflow !== "visible";
-            const ring = { outline: "3px solid #20998c", outlineOffset: clipped ? "-3px" : "2px" };
-            this.outlines.push(input.animate([ring, ring], 5000));
-        }
+        if (original.claimed || original.field !== activeField() || original.url !== location.href)
+            return this.highlight.clear();
+        this.highlight.show(original.targets, "role" in message ? message.role : undefined, original.field);
     }
 
     watch(port: Runtime.Port) {
@@ -94,7 +65,7 @@ export class SidebarTarget {
         let timer: number | undefined;
         const stop = () => {
             if (signal.aborted) return;
-            this.clearOutline();
+            this.highlight.clear();
             events.abort();
             clearTimeout(timer);
             this.current = undefined;
@@ -140,7 +111,7 @@ export class SidebarTarget {
             // Moving focus to the browser UI leaves the same input active in
             // the document. Allow the focus transition to settle first.
             if (event.type === "focusout" && !document.hasFocus()) return;
-            this.clearOutline();
+            this.highlight.clear();
             this.current = undefined;
             clearTimeout(timer);
             timer = window.setTimeout(update, event.type === "input" ? 150 : 20);
@@ -162,7 +133,7 @@ export class SidebarTarget {
             original.url !== location.href
         )
             return;
-        this.clearOutline();
+        this.highlight.clear();
         original.claimed = true;
         return {
             targets: original.targets,

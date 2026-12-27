@@ -1,7 +1,7 @@
 import { AssertionResponse, isPasskeyRequest, passkeyOrigin, PasskeyRequest, relyingParty } from "../passkeys/protocol";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { fillPort, lifetime, LoginStep, Outcome, Role, Values } from "./protocol";
-import { loginOrigin } from "@padloc/core/src/autofill";
+import { LoginAction, loginOrigin } from "@padloc/core/src/autofill";
 
 export class FillTransport {
     private probes = new Map<string, (port?: Runtime.Port) => void>();
@@ -145,6 +145,10 @@ export class FillSession {
         this.remove();
         this.result?.("changed");
         this.port.disconnect();
+    }
+
+    preview(role: LoginAction | null) {
+        if (this.active && !this.result) this.port.postMessage({ preview: role });
     }
 
     private async hasFocus(picker?: Runtime.Port) {

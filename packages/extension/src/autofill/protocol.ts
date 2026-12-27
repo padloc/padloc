@@ -7,6 +7,10 @@ export type LoginStep = LoginAction | "email";
 export type Values = Partial<Record<Role, string>>;
 export type Outcome = "filled" | "changed" | "partial";
 
+export function isPreviewRole(role: unknown): role is LoginAction {
+    return role === "username" || role === "password" || role === "totp" || role === "login";
+}
+
 export interface LauncherLabels {
     open: string;
     password: string;

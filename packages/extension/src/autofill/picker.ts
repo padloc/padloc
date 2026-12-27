@@ -14,6 +14,7 @@ import {
     sidebarPath,
     FieldFocus,
     isFieldFocus,
+    isPreviewRole,
     ItemBinding,
     Suggestions,
     Values,
@@ -102,7 +103,32 @@ export class LoginPicker {
                     port.postMessage({ origin: target.origin, action: target.action, choices: [] });
                     return true;
                 }
+                const roles = new Set(Array.from(refs.values(), (ref) => ref.action));
+                let generation = 0;
                 const choose = (id: unknown) => {
+                    const version = ++generation;
+                    if (id && typeof id === "object" && "preview" in id) {
+                        const role = id.preview;
+                        if (role === null) return target.preview(null);
+                        if (!isPreviewRole(role) || !roles.has(role) || !this.app.settings.extensionHighlight) return;
+                        void this.run(async () => {
+                            if (closed || version !== generation || !target.active) return;
+                            const state = await this.restore();
+                            if (state?.unlockId !== unlockId) return;
+                            const active = await browser.tabs.get(target.tabId);
+                            if (
+                                !closed &&
+                                version === generation &&
+                                this.app.settings.extensionHighlight &&
+                                isValidUnlockState(state, this.app.account?.id) &&
+                                active.active &&
+                                active.windowId === tab.windowId &&
+                                active.url === tab.url
+                            )
+                                target.preview(role);
+                        }).catch(() => {});
+                        return;
+                    }
                     port.onMessage.removeListener(choose);
                     const selected = typeof id === "string" ? refs.get(id) : undefined;
                     void this.run(async () =>
