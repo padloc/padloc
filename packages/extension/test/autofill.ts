@@ -297,7 +297,7 @@ describe("autofill document", () => {
         assert.equal(allowsText(targets), false);
     });
 
-    it("offers a full login before focus without suggesting or releasing individual fields", () => {
+    it("previews either field or the full pair before focus without suggesting a field", () => {
         document.body.innerHTML = '<form method="post"><input autocomplete="username"><input type="password"></form>';
         const [name, password] = Array.from(document.querySelectorAll("input"));
         const outlined = new Set<HTMLInputElement>();
@@ -311,6 +311,10 @@ describe("autofill document", () => {
         const { token } = messages[0];
         assert.deepEqual(messages, [{ token, action: "login" }]);
         preview({ token, role: "password" });
+        assert.deepEqual([...outlined], [password]);
+        preview({ token, role: "username" });
+        assert.deepEqual([...outlined], [name]);
+        preview({ token, role: "totp" });
         assert.equal(outlined.size, 0);
         preview({ token, role: "login" });
         assert.deepEqual([...outlined], [name, password]);
@@ -318,26 +322,73 @@ describe("autofill document", () => {
         const choice = target.claim(token)!;
         assert.equal(outlined.size, 0);
         assert.equal(target.claim(token), undefined);
-        assert.equal(choice.write({ password: "example" }, "password"), "changed");
-        assert.equal(password.value, "");
         assert.equal(choice.write({ username: "test", password: "example" }), "filled");
         assert.deepEqual([name.value, password.value], ["test", "example"]);
         disconnect();
     });
 
-    it("withholds the unfocused button on single steps, ambiguous forms and stale targets", () => {
-        const pair = '<form><input autocomplete="username"><input type="password"></form>';
-        for (const markup of [
-            pair + pair,
-            '<form><input type="password" autocomplete="current-password"></form>',
-            '<form><input autocomplete="username"></form>',
-            '<form><input autocomplete="one-time-code"></form>',
-        ]) {
-            document.body.innerHTML = markup;
-            const view = observeSidebar();
-            assert.deepEqual(view.messages, [null]);
-            view.disconnect();
+    it("fills just the chosen field before focus and checks both original controls", () => {
+        for (const role of ["username", "password"] as const) {
+            for (const stale of [false, true]) {
+                document.body.innerHTML =
+                    '<form method="post"><input autocomplete="username"><input type="password"></form>';
+                const [name, password] = Array.from(document.querySelectorAll("input"));
+                const other = role === "username" ? password : name;
+                other.value = "original";
+                const { target, messages, disconnect } = observeSidebar();
+                assert.equal(messages[0].allowText, undefined);
+                const choice = target.claim(messages[0].token)!;
+                if (stale) other.value = "changed";
+                assert.equal(choice.write({ [role]: "selected" }, role), stale ? "changed" : "filled");
+                assert.equal(other.value, stale ? "changed" : "original");
+                assert.equal((role === "username" ? name : password).value, stale ? "" : "selected");
+                assert.equal(document.activeElement, document.body);
+                disconnect();
+            }
         }
+    });
+
+    it("offers a single compatible step before focus without relaxing email or target validation", () => {
+        for (const [markup, action, role, value] of [
+            ['type="password" autocomplete="current-password"', "password", "password", "secret"],
+            ['autocomplete="username"', "username", "username", "name"],
+            ['type="email" autocomplete="username"', "email", "username", "test@example.com"],
+            ['autocomplete="one-time-code"', "totp", "totp", "123456"],
+        ] as const) {
+            document.body.innerHTML = `<form><input ${markup}></form>`;
+            const input = document.querySelector("input")!;
+            const { messages, target, disconnect } = observeSidebar();
+            const { token } = messages[0];
+            assert.deepEqual(messages, [{ token, action }]);
+            const choice = target.claim(token)!;
+            if (action === "email") assert.equal(choice.write({ username: "invalid" }), "changed");
+            assert.equal(choice.write({ [role]: value }), "filled");
+            assert.equal(input.value, value);
+            disconnect();
+            const stale = observeSidebar();
+            input.replaceWith(input.cloneNode());
+            assert.equal(stale.target.claim(stale.messages[0].token), undefined);
+            stale.disconnect();
+        }
+    });
+
+    it("requires focus to disambiguate forms and rejects stale targets", () => {
+        const pair = '<form><input autocomplete="username"><input type="password"></form>';
+        document.body.innerHTML = pair + pair;
+        const ambiguous = observeSidebar();
+        assert.deepEqual(ambiguous.messages, [null]);
+        ambiguous.disconnect();
+        const inputs = document.querySelectorAll("input");
+        inputs[2].focus();
+        const selected = observeSidebar();
+        assert.equal(selected.messages[0].focused, "username");
+        assert.equal(
+            selected.target.claim(selected.messages[0].token)!.write({ password: "example" }, "password"),
+            "filled"
+        );
+        assert.equal(inputs[1].value, "");
+        assert.equal(inputs[3].value, "example");
+        selected.disconnect();
         for (const reason of ["replacement", "ambiguity", "focus", "values"]) {
             document.body.innerHTML = pair;
             const { messages, target, disconnect } = observeSidebar();

@@ -34,7 +34,7 @@ export const sidebarPath = "sidebar.html";
 export interface FieldFocus {
     token: string;
     action: LoginStep;
-    // Without a focused input only a complete login can be offered.
+    // Omitted when the page has one unambiguous sign-in step and no input has focus.
     focused?: Role;
     allowText?: boolean;
 }
@@ -44,7 +44,7 @@ export function isFieldFocus(data: unknown): data is FieldFocus {
     if (field.allowText && (field.focused !== "username" || field.action === "email")) return false;
     switch (field.focused) {
         case undefined:
-            return field.action === "login";
+            return isPreviewRole(field.action) || field.action === "email";
         case "username":
             return ["username", "email", "login"].includes(field.action);
         case "password":

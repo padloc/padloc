@@ -1,4 +1,4 @@
-import { detectLogin, Targets } from "./dom";
+import { detectLogin, sameTargets, Targets } from "./dom";
 import { isPreviewRole } from "./protocol";
 
 // Visual hints are observable by the page. Only animate the controls the
@@ -14,15 +14,8 @@ export class InputHighlight {
     show(original: Targets, role: unknown, anchor?: HTMLInputElement) {
         this.clear();
         if (!isPreviewRole(role) || document.visibilityState !== "visible") return;
-        const targets = detectLogin(anchor);
-        if (
-            !targets ||
-            targets.username !== original.username ||
-            targets.password !== original.password ||
-            targets.totp !== original.totp
-        )
-            return;
-        const inputs = role === "login" ? [targets.username, targets.password] : [targets[role]];
+        if (!sameTargets(original, detectLogin(anchor))) return;
+        const inputs = role === "login" ? [original.username, original.password] : [original[role]];
         if (!inputs.every((input): input is HTMLInputElement => !!input)) return;
         for (const input of inputs) {
             // Email steps often clip their input tightly inside a styled wrapper.

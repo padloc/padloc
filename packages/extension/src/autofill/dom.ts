@@ -177,6 +177,15 @@ export function accepts(input: HTMLInputElement, role: Role, emailStep = false) 
 
 export type Targets = Partial<Record<Role, HTMLInputElement>>;
 
+export function sameTargets(original: Targets, current?: Targets) {
+    return (
+        !!current &&
+        current.username === original.username &&
+        current.password === original.password &&
+        current.totp === original.totp
+    );
+}
+
 export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputElement, approved?: () => boolean) {
     const fields = (Object.keys(targets) as Role[]).map((role) => {
         const input = targets[role]!;

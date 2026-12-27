@@ -1,7 +1,7 @@
 import { InputHighlight } from "./highlight";
 import type { Runtime } from "webextension-polyfill";
-import { detectLogin, isPostForm, prepare, Targets } from "./dom";
-import { FieldFocus, LoginStep, Role, Values } from "./protocol";
+import { detectLogin, isPostForm, prepare, sameTargets, Targets } from "./dom";
+import { FieldFocus, LoginStep, Role } from "./protocol";
 
 export function loginStep(targets: Targets): LoginStep {
     if (targets.username && targets.password) return "login";
@@ -56,7 +56,6 @@ export class SidebarTarget {
         if (original.claimed || original.field !== activeField() || original.url !== location.href)
             return this.highlight.clear();
         const role = "role" in message ? message.role : undefined;
-        if (!original.field && role !== "login") return this.highlight.clear();
         this.highlight.show(original.targets, role, original.field);
     }
 
@@ -90,7 +89,7 @@ export class SidebarTarget {
             const url = location.href;
             const write =
                 targets &&
-                (field ? focused : targets.username && targets.password) &&
+                (!field || focused) &&
                 prepare(
                     targets,
                     true,
@@ -164,17 +163,12 @@ export class SidebarTarget {
             original.url !== location.href
         )
             return;
-        if (!original.field) {
-            const pair = detectLogin();
-            if (!pair || pair.username !== original.targets.username || pair.password !== original.targets.password)
-                return;
-        }
+        if (!original.field && !sameTargets(original.targets, detectLogin())) return;
         this.highlight.clear();
         original.claimed = true;
         return {
             targets: original.targets,
-            write: (values: Values, only?: "username" | "password") =>
-                !original.field && only ? "changed" : original.write(values, only),
+            write: original.write,
             valid: () =>
                 this.current === original && original.field === activeField() && original.url === location.href,
         };
