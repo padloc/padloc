@@ -8,7 +8,7 @@ import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
 import { Vault } from "@padloc/core/src/vault";
 import { listActions } from "../src/autofill/list";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
-import { prepare, detectLogin, urlRisk } from "../src/autofill/dom";
+import { prepare, detectLogin, passwordUrlRisk } from "../src/autofill/dom";
 
 describe("autofill destination", () => {
     it("requires explicit HTTPS origins and preserves non-default ports", () => {
@@ -650,38 +650,40 @@ describe("autofill document", () => {
             assert.equal(detectLogin(), undefined);
         }
     });
-    it("warns only when native submission can put a named secret into the URL", () => {
+    it("warns only on a password input that native submission could put into the URL", () => {
         document.body.innerHTML = `<form id="login"><input name="user"><input type="password" name="password"></form>
             <button type="submit" form="login">Continue</button>`;
         const form = document.querySelector("form")!;
         const button = document.querySelector("button")!;
         const pair = detectLogin()!;
-        assert.equal(urlRisk(pair), "password");
-        assert.equal(urlRisk({ username: pair.username }), undefined);
+        assert.equal(passwordUrlRisk(pair.password!), true);
+        assert.equal(passwordUrlRisk(pair.username!), false);
         pair.password!.removeAttribute("name");
-        assert.equal(urlRisk(pair), undefined);
+        assert.equal(passwordUrlRisk(pair.password!), false);
         pair.password!.name = "secret";
         for (const method of ["get", "GET", "invalid", ""]) {
             form.setAttribute("method", method);
-            assert.equal(urlRisk(pair), "password");
+            assert.equal(passwordUrlRisk(pair.password!), true);
         }
         for (const method of ["post", "POST", "dialog"]) {
             form.setAttribute("method", method);
-            assert.equal(urlRisk(pair), undefined);
+            assert.equal(passwordUrlRisk(pair.password!), false);
         }
         button.setAttribute("formmethod", "get");
-        assert.equal(urlRisk(pair), "password");
+        assert.equal(passwordUrlRisk(pair.password!), true);
         button.disabled = true;
-        assert.equal(urlRisk(pair), undefined);
+        assert.equal(passwordUrlRisk(pair.password!), false);
         button.remove();
         form.insertAdjacentHTML("afterend", '<input form="login" type="image" formmethod="get">');
-        assert.equal(urlRisk(pair), "password");
+        assert.equal(passwordUrlRisk(pair.password!), true);
         document.querySelector('input[type="image"]')!.setAttribute("formaction", "https://other.example");
         assert.equal(detectLogin(), undefined);
         document.body.innerHTML = '<form><input name="code" autocomplete="one-time-code"></form>';
-        assert.equal(urlRisk(detectLogin()!), "totp");
+        assert.equal(passwordUrlRisk(detectLogin()!.totp!), false);
+        document.querySelector("input")!.type = "password";
+        assert.equal(passwordUrlRisk(detectLogin()!.totp!), false);
         document.body.innerHTML = '<input name="password" type="password" autocomplete="current-password">';
-        assert.equal(urlRisk(detectLogin()!), undefined);
+        assert.equal(passwordUrlRisk(detectLogin()!.password!), false);
     });
     it("offers only an email through the picker on Booking.com's methodless username step", () => {
         document.body.innerHTML = `<form class="nw-signin" novalidate>
@@ -698,7 +700,7 @@ describe("autofill document", () => {
         username.focus();
         const targets = detectLogin()!;
         assert.deepEqual(targets, { username });
-        assert.equal(urlRisk(targets), undefined);
+        assert.equal(passwordUrlRisk(username), false);
         assert.ok(prepare({ username }));
         assert.equal(prepare({ password: placeholder }), undefined);
         const values = { username: "test@example.com" };
@@ -801,7 +803,7 @@ describe("autofill document", () => {
         const { target, messages, disconnect } = observeSidebar();
         assert.equal(messages[0].action, "login");
         assert.equal(messages[0].allowText, undefined);
-        assert.equal(urlRisk(detectLogin()!), "password");
+        assert.equal(passwordUrlRisk(password), true);
         const choice = target.claim(messages[0].token)!;
         assert.equal(choice.write({ username: "test@example.com", password: "secret" }), "filled");
         assert.equal(username.value, "test@example.com");

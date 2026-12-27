@@ -10,7 +10,6 @@ export type Outcome = "filled" | "changed" | "partial";
 export interface LauncherLabels {
     open: string;
     password: string;
-    totp: string;
 }
 
 // Only a single email address can be offered for an email-only step.

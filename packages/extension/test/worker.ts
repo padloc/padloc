@@ -729,10 +729,9 @@ describe("built MV3 worker lifecycle", function () {
         const labels = await label();
         if (isSafari) assert.equal(labels, false);
         else {
-            assert.deepEqual(Object.keys(labels).sort(), ["open", "password", "totp"]);
+            assert.deepEqual(Object.keys(labels).sort(), ["open", "password"]);
             assert.equal(labels.open, "Open Padloc");
             assert.match(labels.password, /password.*URL/);
-            assert.match(labels.totp, /one-time code.*URL/);
         }
         assert.equal(await worker.message({ type: "inlineLabel" }, { ...sender, frameId: 1 }), undefined);
         assert.equal(

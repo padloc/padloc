@@ -1,6 +1,6 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
-import { detectLogin, Targets, urlRisk } from "./dom";
+import { detectLogin, passwordUrlRisk } from "./dom";
 import type { LauncherLabels } from "./protocol";
 
 // The launcher knows nothing about vault matches and cannot authorize a fill.
@@ -44,7 +44,7 @@ export function installInlineLauncher() {
                 if (!labels || !labels.open || generation !== id || !field.matches(":focus")) return;
                 const targets = detectLogin(field);
                 if (!targets || !Object.values(targets).includes(field)) return;
-                dismiss = show(field, targets, labels, hide, open);
+                dismiss = show(field, labels, hide, open);
             } catch {
                 /* The extension may have been reloaded. */
             }
@@ -53,13 +53,7 @@ export function installInlineLauncher() {
     );
 }
 
-function show(
-    field: HTMLInputElement,
-    targets: Targets,
-    labels: LauncherLabels,
-    hide: () => void,
-    open: (el: HTMLInputElement) => void
-) {
+function show(field: HTMLInputElement, labels: LauncherLabels, hide: () => void, open: (el: HTMLInputElement) => void) {
     const host = document.createElement("span");
     host.style.cssText =
         "all:initial!important;position:fixed!important;z-index:2147483647!important;width:26px!important;height:26px!important;";
@@ -80,21 +74,18 @@ function show(
     button.append(icon);
     root.append(button);
     const warning = document.createElement("span");
-    warning.id = "url-warning";
-    warning.setAttribute("role", "status");
+    // Use the browser's hover tooltip so no warning text overlays the form by default.
+    warning.textContent = "⚠︎";
+    warning.title = labels.password;
+    warning.setAttribute("role", "img");
+    warning.setAttribute("aria-label", labels.password);
     warning.style.cssText =
-        "position:fixed;pointer-events:none;box-sizing:border-box;width:max-content;max-width:min(212px,calc(100vw - 16px));padding:4px 8px;border-radius:7px;border:1px solid #d59b37;background:#fff2cf;color:#603900;font:500 12px/1.25 system-ui;text-align:start;overflow-wrap:anywhere;box-shadow:0 2px 6px #0002";
+        "position:absolute;top:4px;display:grid;place-items:center;box-sizing:border-box;width:18px;height:18px;cursor:help;border-radius:50%;border:1px solid #d59b37;background:#fff2cf;color:#603900;font:600 13px/1 system-ui;user-select:none";
+    warning.addEventListener("mousedown", (e) => e.preventDefault());
     const updateWarning = () => {
-        const risk = urlRisk(targets);
-        if (risk && !warning.isConnected) {
-            warning.textContent = "⚠ " + labels[risk];
-            warning.dir = "auto";
-            root.append(warning);
-            button.setAttribute("aria-describedby", warning.id);
-        } else if (!risk) {
-            warning.remove();
-            button.removeAttribute("aria-describedby");
-        }
+        if (passwordUrlRisk(field)) {
+            if (!warning.parentNode) root.append(warning);
+        } else warning.remove();
     };
     updateWarning();
     button.addEventListener("mousedown", (e) => e.preventDefault());
@@ -111,37 +102,26 @@ function show(
         if (!field.isConnected || rect.width < 85 || rect.height < 16 || rect.top < 0 || rect.bottom > innerHeight)
             return hide();
         const rtl = getComputedStyle(field).direction === "rtl";
-        const outside = rtl ? rect.left - 30 : rect.right + 4;
+        const width = warning.isConnected ? 46 : 26;
+        const outside = rtl ? rect.left - width - 4 : rect.right + 4;
         const top = Math.max(0, rect.top + (rect.height - 26) / 2);
-        const neighbor = document.elementFromPoint(outside + 13, top + 13);
+        const clear = (x: number) =>
+            !document.elementFromPoint(x, top + 13)?.closest("button,a,input,select,textarea,[role=button]");
         const room =
-            outside >= 0 &&
-            outside + 26 <= innerWidth &&
-            !neighbor?.closest("button,a,input,select,textarea,[role=button]");
+            outside >= 0 && outside + width <= innerWidth && clear(outside + 13) && clear(outside + width - 13);
         if (!room && rect.height < 26) return hide();
-        const left = room ? outside : rtl ? rect.left + 6 : rect.right - 32;
-        if (left < 0 || left + 26 > innerWidth) return hide();
-        host.style.setProperty("left", left + "px", "important");
+        const left = room ? outside : rtl ? rect.left + 6 : rect.right - width - 6;
+        if (left < 0 || left + width > innerWidth) return hide();
+        // Keep the launcher closest to the field edge. On narrow inputs keep
+        // the warning clear of the center used for hit-testing before a fill.
+        const warningFirst = room ? rtl : !rtl;
+        const offset = warningFirst ? width - 26 : 0;
+        host.style.setProperty("left", left + offset + "px", "important");
         host.style.setProperty("top", top + "px", "important");
         if (warning.isConnected) {
-            const { width, height } = warning.getBoundingClientRect();
-            const right = Math.max(left + 26, rect.right) + 6;
-            const before = Math.min(left, rect.left) - width - 6;
-            // Stay inside the field's column when there is room beside its
-            // label. Adjacent columns can contain other sign-in options.
-            const above = rect.width >= width + 160 && rect.top >= height + 8;
-            const fitsRight = !above && right + width <= innerWidth - 8;
-            const fitsLeft = !above && before >= 8;
-            const x =
-                fitsRight && (!rtl || !fitsLeft) ? right : fitsLeft ? before : rtl ? rect.left : rect.right - width;
-            const y =
-                fitsRight || fitsLeft
-                    ? top + 13 - height / 2
-                    : rect.top >= height + 8
-                    ? rect.top - height - 4
-                    : rect.bottom + 6;
-            warning.style.left = Math.max(8, Math.min(x, innerWidth - width - 8)) + "px";
-            warning.style.top = Math.max(4, Math.min(y, innerHeight - height - 4)) + "px";
+            const compact = !room && rect.width <= 104;
+            warning.style.left = (warningFirst ? -20 : 28) + "px";
+            warning.style.top = !compact ? "4px" : top >= 10 ? "-10px" : "18px";
         }
     };
     document.documentElement.append(host);
@@ -151,11 +131,11 @@ function show(
         updateWarning();
         position();
     });
-    if (field.form && (targets.password || targets.totp)) {
+    if (field.form && field.type === "password") {
         changes.observe(field.form, {
             subtree: true,
             childList: true,
-            attributeFilter: ["method", "formmethod", "name", "type", "disabled", "form"],
+            attributeFilter: ["method", "formmethod", "name", "type", "disabled", "form", "autocomplete"],
         });
     }
     window.addEventListener("resize", position);

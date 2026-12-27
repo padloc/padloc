@@ -195,7 +195,6 @@ class ExtensionBackground {
             return {
                 open: sidebar && documentId ? $l("Open in sidebar") : $l("Open Padloc"),
                 password: $l("This form may put your password in the URL."),
-                totp: $l("This form may put your one-time code in the URL."),
             } satisfies LauncherLabels;
         }
         // Also handles cold worker restarts after the launcher was rendered.
