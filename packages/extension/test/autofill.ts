@@ -459,12 +459,39 @@ describe("autofill document", () => {
             if (reason === "replaced") password.replaceWith(password.cloneNode());
             if (reason === "interrupted") window.dispatchEvent(new Event("pointerdown"));
             if (reason === "navigated") window.history.pushState({}, "", "/other");
-            const { disconnect } = observeSidebar(sidebar);
+            const { disconnect, messages } = observeSidebar(sidebar);
+            assert.equal(
+                messages.filter((message) => message?.type === "showSuggestions").length,
+                reason === "opened" ? 1 : 0,
+                reason
+            );
             disconnect();
             observeSidebar(sidebar).disconnect();
             assert.equal(attempts, reason === "opened" ? 1 : 0, reason);
             assert.deepEqual([user.value, password.value], ["", ""]);
         }
+    });
+
+    it("requests suggestions in an open sidebar only on an explicit launch, even if the page keeps focus", async () => {
+        document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
+        const [user, password] = Array.from(document.querySelectorAll("input"));
+        user.focus();
+        const { target, messages, disconnect } = observeSidebar();
+        const requests = () => messages.filter((message) => message?.type === "showSuggestions");
+        password.focus();
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        assert.deepEqual(requests(), []);
+        assert.equal(document.hasFocus(), true);
+        window.requestAnimationFrame = (fn) => {
+            fn(0);
+            return 1;
+        };
+        target.restoreAfterOpen(password, detectLogin(password)!, Promise.resolve("sidebar"));
+        await Promise.resolve();
+        assert.deepEqual(requests(), [{ type: "showSuggestions" }]);
+        assert.equal(document.activeElement, password);
+        assert.equal(target.claim(messages[1].token)?.valid(), true);
+        disconnect();
     });
 
     it("clears the automatic suggestion when the sidebar takes focus without invalidating the click", () => {

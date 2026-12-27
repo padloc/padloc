@@ -64,7 +64,7 @@ export class Sidebar {
     private closed = false;
 
     constructor(
-        private onTab: (tab: Tabs.Tab) => void,
+        private onTab: (tab: Tabs.Tab, showSuggestions?: boolean) => void,
         private onField: (tab?: Tabs.Tab, field?: FieldFocus) => void,
         private onPageFocus: (token: string, focused: boolean) => void
     ) {}
@@ -114,6 +114,10 @@ export class Sidebar {
         const port = (this.connection = browser.tabs.connect(tab.id, { frameId: 0, name: fieldPort }));
         port.onMessage.addListener((field) => {
             if (port !== this.connection) return;
+            if (field && typeof field === "object" && "type" in field && field.type === "showSuggestions") {
+                this.onTab(tab, true);
+                return;
+            }
             if (
                 field &&
                 typeof field === "object" &&

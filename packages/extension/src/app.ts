@@ -52,11 +52,15 @@ export class ExtensionApp extends App {
         this._listSession = undefined;
     }
 
-    private _showMatches() {
+    private _showMatches(explicit = false) {
         // Never interrupt edits, multi-select or a dialog in progress.
         if (/\/(edit|new)$/.test(this.router.path) || this._items?.selecting || this.classList.contains("dialog-open"))
             return;
-        if (this._matchingItems.length) this.router.go("items", { host: "true" }, true);
+        if (explicit) {
+            this._closeMenu();
+            if (this.router.path === "items") this._items?.cancelSearch();
+        }
+        if (explicit || this._matchingItems.length) this.router.go("items", { host: "true" }, true);
         else if (this.router.params.host) this.router.go("items", {}, true);
     }
 
@@ -112,13 +116,13 @@ export class ExtensionApp extends App {
         this._stopSidebar();
         let previous: Tabs.Tab | undefined;
         const sidebar = (this._sidebar = new Sidebar(
-            (tab) => {
-                // A field update should never pull the user out of another view.
-                if (previous && previous.id === tab.id && previous.url === tab.url) return;
+            (tab, explicit) => {
+                if (this._unlockId !== id || this.app.state.locked) return;
+                if (!explicit && previous && previous.id === tab.id && previous.url === tab.url) return;
                 previous = tab;
                 const url = tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined;
                 this.app.state.context.browser = { url };
-                this._showMatches();
+                this._showMatches(explicit);
                 this.app.publish();
             },
             (tab, field) => {

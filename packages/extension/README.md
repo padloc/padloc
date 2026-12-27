@@ -69,9 +69,13 @@ next browser restart. Icon visibility is independent of saved accounts and vault
 lock state.
 
 In Chromium, the icon opens the sidebar by default. Choose **Open popup** to use
-the toolbar popup instead. The popup also serves as a fallback if the sidebar
-cannot open. On Firefox 149 and newer, the icon opens the popup, where **Open in
-sidebar** is available. The website never hosts the account picker.
+the toolbar popup instead. Clicking the icon while the sidebar is already open
+returns to the site's matching items unless you're editing, selecting multiple
+items or using a dialog. Moving between inputs alone leaves your current view in
+place. The popup shows fill flags on hover or keyboard focus and also serves as
+a fallback if the sidebar cannot open. On Firefox 149 and newer, the icon opens
+the popup, where **Open in sidebar** is available. The website never hosts the
+account picker.
 
 **Highlight matching inputs on hover** is off by default. When enabled, hovering
 a fillable field in the popup or sidebar briefly outlines its input on the page.

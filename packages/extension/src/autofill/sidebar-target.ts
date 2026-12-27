@@ -34,6 +34,7 @@ function activeField() {
 export class SidebarTarget {
     private stop?: () => void;
     private pendingFocus?: () => void;
+    private showSuggestions?: () => void;
 
     // Only the unlocked sidebar connects. A popup, lock screen or later unlock
     // must not redirect keyboard input back into the page.
@@ -54,7 +55,11 @@ export class SidebarTarget {
                 location.href === url &&
                 activeField() === field &&
                 sameTargets(targets, detectLogin(field));
-            if (!this.stop || document.hasFocus() || !unchanged()) return;
+            if (!this.showSuggestions || !unchanged()) return;
+            // Navigate only for a successful, explicit launcher click. Ordinary
+            // focus updates must leave other views in the sidebar alone.
+            this.showSuggestions();
+            if (document.hasFocus()) return;
             // Chrome can keep the input active while moving keyboard focus into
             // the panel. Request focus once, without reactivating a tab or window.
             window.focus();
@@ -108,9 +113,11 @@ export class SidebarTarget {
             clearTimeout(timer);
             this.current = undefined;
             this.stop = undefined;
+            this.showSuggestions = undefined;
             port.disconnect();
         };
         this.stop = stop;
+        this.showSuggestions = () => port.postMessage({ type: "showSuggestions" });
         this.pendingFocus?.();
         port.onDisconnect.addListener(stop);
         port.onMessage.addListener((message) => {

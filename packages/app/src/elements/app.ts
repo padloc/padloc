@@ -741,9 +741,9 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         this._menuOpen = !this._menuOpen;
     }
 
-    _closeMenu(e: MouseEvent) {
+    _closeMenu(e?: MouseEvent) {
         this._menuOpen = false;
-        e.preventDefault();
+        e?.preventDefault();
     }
 
     _dialogOpen(e: CustomEvent) {
