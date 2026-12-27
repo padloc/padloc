@@ -43,6 +43,7 @@ export interface ListItem {
 export interface ItemAction {
     label: string;
     run: (event: MouseEvent | KeyboardEvent) => void;
+    highlight?: () => () => void;
 }
 
 export interface ItemActions {
@@ -124,12 +125,16 @@ export class VaultItemListItem extends LitElement {
     @state()
     private _revealedField?: Field;
 
-    private _maskField() {
+    private _clearHighlight?: () => void;
+
+    private _endHover() {
+        this._clearHighlight?.();
+        this._clearHighlight = undefined;
         fieldHover.end(this);
     }
 
     willUpdate(changes: Map<string, unknown>) {
-        if (changes.has("item") || changes.has("showFields") || changes.has("revealOnHover")) this._maskField();
+        if (changes.has("item") || changes.has("showFields") || changes.has("revealOnHover")) this._endHover();
     }
 
     @state()
@@ -164,7 +169,7 @@ export class VaultItemListItem extends LitElement {
     }
 
     disconnectedCallback() {
-        this._maskField();
+        this._endHover();
         this._fieldResize.disconnect();
         super.disconnectedCallback();
     }
@@ -663,6 +668,10 @@ export class VaultItemListItem extends LitElement {
                                 )}
                                 @pointerenter=${(e: PointerEvent) => {
                                     if (this.activeTab) this.preview?.(f);
+                                    if (action?.highlight && e.isTrusted && e.pointerType === "mouse") {
+                                        this._clearHighlight?.();
+                                        this._clearHighlight = action.highlight();
+                                    }
                                     if (this.revealOnHover && f.def.mask && e.pointerType === "mouse" && e.isTrusted)
                                         void fieldHover.start(
                                             this,
@@ -670,11 +679,11 @@ export class VaultItemListItem extends LitElement {
                                         );
                                 }}
                                 @pointerleave=${() => {
-                                    this._maskField();
+                                    this._endHover();
                                     if (this.activeTab) this.preview?.();
                                 }}
                                 @pointercancel=${() => {
-                                    this._maskField();
+                                    this._endHover();
                                     this.preview?.();
                                 }}
                                 @click=${(e: MouseEvent) => {
@@ -685,6 +694,7 @@ export class VaultItemListItem extends LitElement {
                                         return this._copyField({ vault, item }, i, e);
                                     }
                                     e.stopPropagation();
+                                    this._endHover();
                                     action.run(e);
                                 }}
                                 draggable=${this.importPreview ? "false" : "true"}

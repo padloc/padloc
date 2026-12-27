@@ -2264,12 +2264,8 @@
     "Mostra Padloc nei campi di accesso"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Scegli gli account accanto ai campi di accesso"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Lo sblocco e le passkey si aprono sempre nella finestra a comparsa del browser."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Nascondi l’icona qui fino al riavvio del browser"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Sito web"
   ],
   [
-    "Fill password",
-    "Inserisci password"
-  ],
-  [
-    "Fill username",
-    "Inserisci nome utente"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Il modulo è stato compilato solo in parte. Controlla la pagina prima di continuare."
   ],
@@ -2992,28 +2988,28 @@
     "La pagina è cambiata o la richiesta è scaduta. Riapri Padloc per riprovare."
   ],
   [
-    "Open Padloc",
-    "Apri Padloc"
-  ],
-  [
     "Use passkey",
     "Usa passkey"
-  ],
-  [
-    "Search accounts",
-    "Cerca account"
-  ],
-  [
-    "Fill email",
-    "Inserisci email"
   ],
   [
     "Fill login",
     "Inserisci credenziali"
   ],
   [
+    "Fill password",
+    "Inserisci password"
+  ],
+  [
     "Fill code",
     "Inserisci codice"
+  ],
+  [
+    "Fill email",
+    "Inserisci email"
+  ],
+  [
+    "Fill username",
+    "Inserisci nome utente"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Apri Padloc per vedere gli archivi condivisi con te."
   ],
   [
+    "Open Padloc",
+    "Apri Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Se hai effettuato tu questa operazione, non devi fare nulla."
   ],
@@ -3776,6 +3776,10 @@
     "Impossibile avviare lo sblocco biometrico."
   ],
   [
+    "Open in sidebar",
+    "Apri nella barra laterale"
+  ],
+  [
     "Please Log In",
     "Accedi"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Elementi corrispondenti: {0} (sblocca per visualizzarli)"
-  ],
-  [
-    "Open in sidebar",
-    "Apri nella barra laterale"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

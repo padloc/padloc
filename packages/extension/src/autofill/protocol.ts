@@ -18,8 +18,6 @@ export function isLoginEmail(value: string | undefined) {
     );
 }
 
-export const framePort = "padloc-inline-picker";
-export const framePath = "inline.html";
 export const pickerPort = "padloc-login-picker";
 export const sidebarPort = "padloc-sidebar-picker";
 export const fieldPort = "padloc-sidebar-field";
@@ -61,8 +59,7 @@ export interface Choice {
     fields?: FieldChoice[];
     action: LoginAction | "passkey";
 }
-// Private to the unlocked popup/sidebar. Never include these references in the
-// suggestions sent to a web-accessible picker frame.
+// Only send item bindings to the unlocked popup or sidebar.
 export interface ItemBinding {
     id: string;
     itemId: string;
@@ -79,8 +76,4 @@ export interface Suggestions {
     origin: string;
     action: LoginStep;
     choices: Choice[];
-    inline?: boolean;
-    hasPasskey?: boolean;
-    locale?: string;
-    expires?: number;
 }

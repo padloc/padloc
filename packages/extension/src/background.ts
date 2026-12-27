@@ -1,3 +1,4 @@
+import { chromiumSidePanel } from "./autofill/side-panel";
 import { LoginPicker, refreshLoginVault } from "./autofill/picker";
 import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
@@ -51,6 +52,7 @@ class ExtensionBackground {
             unlockId: string;
         }
     >();
+    private _launcherDocuments = new Map<number, string>();
     private _darkIcon = false;
     private _queue: Promise<unknown> = Promise.resolve();
     private _ready: Promise<void>;
@@ -71,7 +73,7 @@ class ExtensionBackground {
                 msg &&
                 typeof msg === "object" &&
                 "type" in msg &&
-                (msg.type === "inlineLabel" || msg.type === "openInlinePicker" || msg.type === "beginInline")
+                (msg.type === "inlineLabel" || msg.type === "openFromField")
             ) {
                 return this._inline(sender, msg.type).catch(() => false);
             }
@@ -102,6 +104,11 @@ class ExtensionBackground {
                 }).then((pending) => (pending ? this._biometricHandoff.reopen(pending) : false));
             }
             return this._run(() => this._handleMessage(msg, sender));
+        });
+        browser.tabs.onRemoved.addListener((id) => this._launcherDocuments.delete(id));
+        browser.storage.onChanged.addListener((changes, area) => {
+            if (area === "session" && Object.keys(changes).some((key) => key.startsWith("mute:")))
+                this._launcherDocuments.clear();
         });
         browser.tabs.onUpdated.addListener(() => this._refresh());
         browser.tabs.onActivated.addListener(() => {
@@ -140,32 +147,68 @@ class ExtensionBackground {
     }
 
     private async _inline(sender: Runtime.MessageSender, operation: string) {
-        await this._ready;
-        if (!this.app.settings.extensionInline || !browser.action.openPopup || !sender.url?.startsWith("https://"))
+        const { tab, url } = sender;
+        const { origin, documentId, documentLifecycle } = sender as Runtime.MessageSender & {
+            origin?: string;
+            documentId?: string;
+            documentLifecycle?: string;
+        };
+        if (
+            !tab ||
+            tab.id === undefined ||
+            !url?.startsWith("https://") ||
+            !origin ||
+            loginOrigin(url) !== origin ||
+            (documentLifecycle && documentLifecycle !== "active")
+        )
             return false;
-        const origin = loginOrigin(sender.url);
-        if (!origin || origin !== (sender as { origin?: string }).origin || sender.tab?.id === undefined) return false;
+        const sidebar = process.env.PL_EXTENSION_BROWSER === "chromium" ? chromiumSidePanel : undefined;
+        if (operation === "openFromField") {
+            if (!tab.active || tab.url !== url || tab.windowId === undefined) return false;
+            // Do not await storage or tab queries here. Chrome needs the original
+            // gesture. Only a document cleared to show the icon can use it.
+            if (
+                sidebar &&
+                documentId &&
+                this._launcherDocuments.get(tab.id) === documentId &&
+                this.app.settings.extensionInline
+            ) {
+                this._launcherDocuments.delete(tab.id);
+                try {
+                    await sidebar.open({ windowId: tab.windowId });
+                    return true;
+                } catch {
+                    // A disabled panel or a lost gesture can still use the popup.
+                }
+            }
+        }
+        await this._ready;
+        if (!this.app.settings.extensionInline || (!sidebar && !browser.action.openPopup)) return false;
         const key = "mute:" + origin;
         if ((await browser.storage.session.get(key))[key]) return false;
         if (process.env.PL_EXTENSION_BROWSER === "firefox") {
             const { version } = await browser.runtime.getBrowserInfo();
             if (!(parseInt(version, 10) >= 149)) return false;
         }
-        if (operation === "inlineLabel") return $l("Open Padloc");
-        const tab = await browser.tabs.get(sender.tab.id);
+        if (operation === "inlineLabel") {
+            if (sidebar && documentId) {
+                this._launcherDocuments.set(tab.id, documentId);
+                return $l("Open in sidebar");
+            }
+            return $l("Open Padloc");
+        }
+        // Also handles cold worker restarts after the launcher was rendered.
+        const active = await browser.tabs.get(tab.id);
         if (
-            !tab.active ||
-            tab.url !== sender.url ||
-            tab.windowId === undefined ||
-            !(await browser.windows.get(tab.windowId)).focused
+            !browser.action.openPopup ||
+            !active.active ||
+            active.url !== url ||
+            active.windowId === undefined ||
+            active.windowId !== tab.windowId ||
+            !(await browser.windows.get(active.windowId)).focused
         )
             return false;
-        if (operation === "beginInline") {
-            if (process.env.PL_EXTENSION_BROWSER !== "chromium" || !this.app.settings.extensionInlinePicker)
-                return false;
-            return this._run(() => this._picker.grant(tab, sender));
-        }
-        await browser.action.openPopup({ windowId: tab.windowId });
+        await browser.action.openPopup({ windowId: active.windowId });
         return true;
     }
 

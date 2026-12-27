@@ -6,7 +6,7 @@ import { prepare, detectLogin } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 
 function install() {
-    const launcher = installInlineLauncher();
+    installInlineLauncher();
     const sidebar = new SidebarTarget();
     if (process.env.PL_EXTENSION_BROWSER !== "safari") {
         browser.runtime.onConnect.addListener((port) => {
@@ -55,10 +55,7 @@ function install() {
         )
             return;
         const panel = data.sidebarToken ? sidebar.claim(data.sidebarToken) : undefined;
-        if (data.sidebarToken && (!panel || data.role || data.inlineToken)) return Promise.resolve(false);
-        const inline = data.inlineToken ? launcher.claim(data.inlineToken) : undefined;
-        if (data.inlineToken && (!inline || data.role)) return Promise.resolve(false);
-        if (!inline) launcher.dismiss();
+        if (data.inlineToken || (data.sidebarToken && (!panel || data.role))) return Promise.resolve(false);
         cancel?.();
         const url = location.href;
         const current = () =>
@@ -66,8 +63,8 @@ function install() {
         if (!current()) return Promise.resolve(false);
         const role: Role | undefined = data.role;
         if (role && (!context || context.url !== url || Date.now() >= context.until)) return Promise.resolve(false);
-        const targets = role ? { [role]: context!.input } : panel?.targets || inline?.targets || detectLogin();
-        const write = panel?.write || (targets && prepare(targets, !role, inline?.field, inline?.approved));
+        const targets = role ? { [role]: context!.input } : panel?.targets || detectLogin();
+        const write = panel?.write || (targets && prepare(targets, !role));
         context = undefined;
         if (!targets || !write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
@@ -81,7 +78,7 @@ function install() {
         port.postMessage({
             action,
             focused: focusedRole(targets),
-            allowText: !role && !inline && allowsText(targets),
+            allowText: !role && allowsText(targets),
             request: pending?.request,
         });
         const until = Date.now() + lifetime;
@@ -101,9 +98,8 @@ function install() {
             cleanup();
             const valid =
                 current() &&
-                (!inline || (!msg.assertion && inline.approved())) &&
                 (!panel || (!msg.assertion && panel.valid())) &&
-                (!msg.manualText || (!inline && !role && allowsText(targets))) &&
+                (!msg.manualText || (!role && allowsText(targets))) &&
                 Date.now() < Math.min(until, msg.expires);
             const result = !valid
                 ? "changed"

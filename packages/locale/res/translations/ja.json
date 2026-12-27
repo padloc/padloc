@@ -2264,12 +2264,8 @@
     "ログイン欄に Padloc を表示"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "ログイン欄の横でアカウントを選択"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "ロック解除とパスキーは常にブラウザのポップアップで開きます。"
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "ブラウザを再起動するまでこのサイトでアイコンを非表示"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "ウェブサイト"
   ],
   [
-    "Fill password",
-    "パスワードを入力"
-  ],
-  [
-    "Fill username",
-    "ユーザー名を入力"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "フォームの一部のみ入力されました。続行する前にページを確認してください。"
   ],
@@ -2992,28 +2988,28 @@
     "ページが変更されたか、リクエストが期限切れになりました。Padloc を開き直して再試行してください。"
   ],
   [
-    "Open Padloc",
-    "Padloc を開く"
-  ],
-  [
     "Use passkey",
     "パスキーを使用"
-  ],
-  [
-    "Search accounts",
-    "アカウントを検索"
-  ],
-  [
-    "Fill email",
-    "メールアドレスを入力"
   ],
   [
     "Fill login",
     "ログイン情報を入力"
   ],
   [
+    "Fill password",
+    "パスワードを入力"
+  ],
+  [
     "Fill code",
     "コードを入力"
+  ],
+  [
+    "Fill email",
+    "メールアドレスを入力"
+  ],
+  [
+    "Fill username",
+    "ユーザー名を入力"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Padloc を開いて、共有された保管庫を確認してください。"
   ],
   [
+    "Open Padloc",
+    "Padloc を開く"
+  ],
+  [
     "If this was you, no action is needed.",
     "ご自身の操作であれば、対応は不要です。"
   ],
@@ -3776,6 +3776,10 @@
     "生体認証によるロック解除を開始できませんでした。"
   ],
   [
+    "Open in sidebar",
+    "サイドバーで開く"
+  ],
+  [
     "Please Log In",
     "ログインしてください"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "一致するアイテム：{0} 件（表示するにはロックを解除）"
-  ],
-  [
-    "Open in sidebar",
-    "サイドバーで開く"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

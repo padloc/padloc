@@ -1,5 +1,5 @@
 import type { PasskeyProvider } from "../passkeys/provider";
-import browser, { Runtime, Tabs } from "webextension-polyfill";
+import browser, { Runtime } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
 import { loginOrigin } from "@padloc/core/src/autofill";
 import { loginOptions, Option } from "./options";
@@ -8,9 +8,6 @@ import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
 import {
     Choice,
-    framePath,
-    framePort,
-    lifetime,
     Outcome,
     pickerPort,
     sidebarPort,
@@ -22,14 +19,6 @@ import {
     Values,
 } from "./protocol";
 
-interface Grant {
-    token: string;
-    documentId: string;
-    url: string;
-    windowId: number;
-    unlockId: string;
-    until: number;
-}
 type Candidate = (Choice & { used: number }) &
     (
         | {
@@ -69,59 +58,18 @@ export class LoginPicker {
         private restore: () => Promise<UnlockState | null>
     ) {}
 
-    private grants = new Map<number, Grant>();
-
     cancel() {
-        this.grants.clear();
         this.transport.cancel();
-    }
-
-    // Issued only to the isolated top-frame launcher. Never put this token in
-    // the page, the iframe URL, or a message addressed to the page.
-    async grant(tab: Tabs.Tab, sender: Runtime.MessageSender) {
-        const { documentId, documentLifecycle } = sender as Runtime.MessageSender & {
-            documentId?: string;
-            documentLifecycle?: string;
-        };
-        const { id, url, windowId } = tab;
-        if (!documentId || documentLifecycle !== "active" || id === undefined || !url || windowId === undefined)
-            return false;
-        const unlock = await this.restore();
-        if (!unlock || !this.app.settings.extensionInlinePicker || !this.app.settings.extensionInline) return false;
-        const grant: Grant = {
-            token: crypto.randomUUID(),
-            documentId,
-            url,
-            windowId,
-            unlockId: unlock.unlockId,
-            until: Date.now() + 5000,
-        };
-        this.grants.set(id, grant);
-        setTimeout(() => {
-            if (this.grants.get(id) === grant) this.grants.delete(id);
-        }, 5000);
-        return grant.token;
     }
 
     connect(port: Runtime.Port) {
         if (port.name === sidebarPort) return this.connectSidebar(port);
-        const frame = port.name === framePort;
-        if (!frame && port.name !== pickerPort) return;
-        const sender = port.sender as
-            | (Runtime.MessageSender & { origin?: string; documentLifecycle?: string })
-            | undefined;
-        const path = browser.runtime.getURL(framePath);
+        if (port.name !== pickerPort) return;
+        const sender = port.sender;
         if (
             sender?.id !== browser.runtime.id ||
-            (frame
-                ? process.env.PL_EXTENSION_BROWSER !== "chromium" ||
-                  !sender.tab ||
-                  !sender.frameId ||
-                  sender.frameId < 1 ||
-                  sender.url !== path ||
-                  sender.origin !== browser.runtime.getURL("").replace(/\/$/, "") ||
-                  sender.documentLifecycle !== "active"
-                : sender.tab || sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html"))
+            sender.tab ||
+            sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html")
         ) {
             port.disconnect();
             return;
@@ -136,57 +84,29 @@ export class LoginPicker {
         const start = (data: any) => {
             port.onMessage.removeListener(start);
             void this.run(async () => {
-                const tabId = frame ? sender.tab?.id : data?.tabId;
-                const grant = frame ? this.grants.get(tabId) : undefined;
-                if (frame) {
-                    if (
-                        !grant ||
-                        grant.token !== data?.token ||
-                        grant.until <= Date.now() ||
-                        grant.url !== sender.tab?.url ||
-                        grant.windowId !== sender.tab?.windowId ||
-                        !this.app.settings.extensionInline ||
-                        !this.app.settings.extensionInlinePicker
-                    )
-                        return;
-                    this.grants.delete(tabId);
-                }
                 const unlock = await this.restore();
-                if (!unlock || unlock.unlockId !== (frame ? grant?.unlockId : data?.unlockId) || closed) return;
+                if (!unlock || unlock.unlockId !== data?.unlockId || closed) return;
                 const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
-                if (!tab || tab.id !== tabId || tab.url !== (frame ? grant?.url : data?.url)) return;
-                if (grant && (tab.windowId !== grant.windowId || !(await browser.windows.get(grant.windowId)).focused))
-                    return;
-                session = await this.transport.prepare(tab, undefined, grant);
+                if (!tab || tab.id !== data.tabId || tab.url !== data.url) return;
+                session = await this.transport.prepare(tab);
                 if (!session || closed) {
                     session?.close();
                     return;
                 }
                 const target = session;
                 const unlockId = unlock.unlockId;
-                const { choices, refs, hasPasskey } = this.candidates(target, frame, !frame && target.allowText);
-                if (!refs.size && !frame) {
+                const { choices, refs } = this.candidates(target, target.allowText);
+                if (!refs.size) {
                     target.close();
                     if (!this.app.settings.extensionInline) return;
-                    port.postMessage({ origin: target.origin, action: target.action, inline: true, choices: [] });
+                    port.postMessage({ origin: target.origin, action: target.action, choices: [] });
                     return true;
                 }
-                let choosing = false;
-                if (frame)
-                    target.onClose = () => {
-                        if (!closed && !choosing) port.disconnect();
-                    };
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
-                    choosing = true;
                     const selected = typeof id === "string" ? refs.get(id) : undefined;
                     void this.run(async () =>
-                        selected &&
-                        !closed &&
-                        target.active &&
-                        (!frame || (this.app.settings.extensionInline && this.app.settings.extensionInlinePicker))
-                            ? this.fill(target, unlockId, selected, frame ? undefined : port)
-                            : "changed"
+                        selected && !closed && target.active ? this.fill(target, unlockId, selected, port) : "changed"
                     )
                         .catch(() => "changed")
                         .then((result) => {
@@ -197,13 +117,10 @@ export class LoginPicker {
                 port.onMessage.addListener(choose);
                 const suggestions: Suggestions = {
                     origin: target.origin,
-                    inline: this.app.settings.extensionInline,
                     action: target.action,
                     choices,
-                    ...(!frame && { bindings: this.bindings(refs), focused: target.focused }),
-                    hasPasskey,
-                    locale: this.app.state.device.locale,
-                    expires: Math.min(Date.now() + lifetime, unlock.expiresAt ?? Infinity),
+                    bindings: this.bindings(refs),
+                    focused: target.focused,
                 };
                 port.postMessage(suggestions);
                 return true;
@@ -266,7 +183,6 @@ export class LoginPicker {
                 if (!(await active())) return false;
                 const { choices, refs } = this.candidates(
                     { origin, action: field.action, request: undefined },
-                    true,
                     field.allowText === true
                 );
                 const choose = (id: unknown) => {
@@ -277,7 +193,7 @@ export class LoginPicker {
                             return "changed";
                         const tab = await active();
                         if (!tab || !(await browser.windows.get(windowId)).focused || closed) return "changed";
-                        session = await this.transport.prepare(tab, undefined, undefined, field.token);
+                        session = await this.transport.prepare(tab, undefined, field.token);
                         if (closed || !session || session.origin !== origin || session.action !== field.action)
                             return "changed";
                         return this.fill(session, unlockId, ref);
@@ -317,7 +233,7 @@ export class LoginPicker {
         }));
     }
 
-    private candidates(target: Pick<FillSession, "origin" | "action" | "request">, frame: boolean, allowText: boolean) {
+    private candidates(target: Pick<FillSession, "origin" | "action" | "request">, allowText: boolean) {
         const rows: Candidate[] = [];
         const refs = new Map<string, Candidate>();
         for (const vault of passkeyVaults(this.app)) {
@@ -344,7 +260,7 @@ export class LoginPicker {
                     };
                     refs.set(ref.id, ref);
                     // Manual text choices only get a private field binding, never a
-                    // suggestion, identifier, or button in the embedded picker.
+                    // suggestion or identifier.
                     if (option.manualText) continue;
                     if (primary && action !== "login" && label) {
                         const text =
@@ -358,12 +274,11 @@ export class LoginPicker {
             }
         }
         const keys = target.request ? this.passkeys.conditionalChoices(target.origin, target.request) : [];
-        if (!frame)
-            for (const choice of keys) {
-                const ref: Candidate = { ...choice, action: "passkey", id: crypto.randomUUID() };
-                refs.set(ref.id, ref);
-                rows.push(ref);
-            }
+        for (const choice of keys) {
+            const ref: Candidate = { ...choice, action: "passkey", id: crypto.randomUUID() };
+            refs.set(ref.id, ref);
+            rows.push(ref);
+        }
         rows.sort(
             (a, b) =>
                 Number(b.action === "passkey") - Number(a.action === "passkey") ||
@@ -377,7 +292,7 @@ export class LoginPicker {
             action,
             fields,
         }));
-        return { choices, refs, hasPasskey: keys.length > 0 };
+        return { choices, refs };
     }
 
     private async fill(target: FillSession, unlockId: string, ref: Candidate, picker?: Runtime.Port): Promise<Outcome> {

@@ -83,7 +83,8 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
                 notifications.push(msg);
             },
         },
-        storage: { local: storageArea(local), session: storageArea(session) },
+        storage: { local: storageArea(local), session: storageArea(session), onChanged: event() },
+        sidePanel: { open: async (_options: { windowId: number }) => {} },
         alarms: {
             onAlarm: event(),
             clear: async (name: string) => alarms.delete(name),
@@ -92,6 +93,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
             },
         },
         tabs: {
+            onRemoved: event(),
             onUpdated: event(),
             onActivated: event(),
             query: async () => [tab],
@@ -736,119 +738,73 @@ describe("built MV3 worker lifecycle", function () {
         delete session["mute:" + sender.origin];
     });
 
-    it("authenticates inline sessions and only delivers the chosen login or field", async function () {
-        if (browserTarget !== "chromium") return this.skip();
-        const tab = await worker.browser.tabs.get();
-        const runtime = worker.browser.runtime;
+    it("opens only browser UI for a trusted field launcher and preserves Chrome activation", async () => {
+        const { runtime, tabs, sidePanel, action } = worker.browser;
+        const tab = await tabs.get();
         const top = {
             id: runtime.id,
+            tab,
+            frameId: 0,
             documentId: "top-document",
             documentLifecycle: "active",
-            frameId: 0,
-            tab,
             url: tab.url,
             origin: new URL(tab.url).origin,
         };
-        const frame = {
-            ...top,
-            frameId: 7,
-            documentId: "frame",
-            origin: runtime.getURL("").slice(0, -1),
-            url: runtime.getURL("inline.html"),
+        const open = (source = top) => worker.message({ type: "openFromField" }, source);
+        const label = () => worker.message({ type: "inlineLabel" }, top);
+        const panels: number[] = [];
+        let popups = 0;
+        const original = action.openPopup,
+            originalPanel = sidePanel.open;
+        const fills = worker.fills.length;
+        const before = session[unlockStateKey].lastActivity;
+        sidePanel.open = async ({ windowId }) => {
+            panels.push(windowId);
         };
-        const grant = (source = top) => worker.message({ type: "beginInline" }, source);
-        const connect = async (token: string, sender = frame) => {
-            const onMessage = event(),
-                onDisconnect = event(),
-                messages: any[] = [];
-            let closed = false;
-            runtime.onConnect.emit({
-                name: "padloc-inline-picker",
-                sender,
-                onMessage,
-                onDisconnect,
-                postMessage: (msg: unknown) => messages.push(msg),
-                disconnect: () => {
-                    closed = true;
-                    onDisconnect.emit();
-                },
-            });
-            onMessage.emit({ token });
-            await flush();
-            return {
-                onMessage,
-                messages,
-                onDisconnect,
-                get closed() {
-                    return closed;
-                },
+        if (!isSafari)
+            action.openPopup = async () => {
+                popups++;
             };
-        };
-        assert.equal(await grant(), false, "second opt-in required");
-        local[stateKey].settings.extensionInlinePicker = true;
-        await worker.message({ type: "state-changed" });
-        assert.equal(await grant({ ...top, frameId: 2 }), undefined);
-        const once = await grant();
-        assert.equal(typeof once, "string");
-        assert.ok((await connect("unguessed")).closed);
-        assert.ok((await connect(once, { ...frame, url: runtime.getURL("inline.html#other") })).closed);
-        assert.ok((await connect(once, { ...frame, origin: top.origin })).closed);
-        assert.ok((await connect(once, { ...frame, frameId: 0 })).closed);
-        assert.ok((await connect(once, { ...frame, tab: { ...tab, id: 22 } })).closed);
-        const opened = await connect(once);
-        assert.equal(opened.messages[0].choices.length, 1);
-        assert.ok((await connect(once)).closed, "cannot replay grant");
-        opened.onDisconnect.emit();
-        assert.ok((await connect(await grant({ ...top, documentId: "previous" }))).closed);
-        const expired = await grant();
-        clock.now += 5001;
-        assert.ok((await connect(expired)).closed);
-        clock.now -= 5001;
-        worker.setRequest({ operation: "get", challenge: "AQID", rpId: "example.com", allowCredentials: [] });
         try {
-            for (const action of ["username", "password", "login", "disconnect", "unknown", "inactive"]) {
-                const before = worker.fills.length;
-                const view = await connect(await grant());
-                const data = view.messages[0];
-                assert.equal(data.hasPasskey, true);
-                assert.equal(data.choices.length, 1);
-                const [login] = data.choices;
-                assert.equal(login.action, "login");
-                assert.equal(login.fields.length, 2);
-                assert.doesNotMatch(
-                    JSON.stringify(data),
-                    /test-only-secret|JBSWY|Example key|unlockId|masterKey|test-vault|test-item/
-                );
-                const id = login.fields.find((f: any) => f.action === action)?.id || login.id;
-                if (action === "disconnect") view.onDisconnect.emit();
-                if (action === "inactive") tab.active = false;
-                view.onMessage.emit(action === "unknown" ? "other" : id);
-                view.onMessage.emit(login.id);
-                await flush();
-                tab.active = true;
-                if (["disconnect", "unknown", "inactive"].includes(action)) {
-                    assert.equal(worker.fills.length, before);
-                } else {
-                    assert.equal(view.messages[1].result, "filled");
-                    assert.equal(worker.fills.length, before + 1);
-                    const values = JSON.parse(JSON.stringify(worker.fills.pop()));
-                    const username = "test-login",
-                        password = "test-only-secret";
-                    assert.deepEqual(
-                        values,
-                        action === "login"
-                            ? { username, password }
-                            : action === "username"
-                            ? { username }
-                            : { password }
-                    );
-                }
+            assert.equal(await worker.message({ type: "beginInline" }, top), undefined);
+            const chrome = browserTarget === "chromium";
+            assert.equal(await label(), isSafari ? false : chrome ? "Open in sidebar" : "Open Padloc");
+            for (const bad of [
+                { ...top, frameId: 2 },
+                { ...top, id: "other" },
+                { ...top, documentLifecycle: "prerender" },
+                { ...top, origin: "https://other.example" },
+                { ...top, tab: { ...tab, active: false } },
+                { ...top, url: top.url + "/different" },
+            ]) {
+                assert.ok(!(await open(bad)));
             }
+            assert.equal(popups + panels.length, 0);
+            const opened = open();
+            assert.deepEqual(panels, chrome ? [tab.windowId] : [], "panel requested before the first await");
+            assert.equal(await opened, !isSafari);
+            assert.equal(popups, browserTarget === "firefox" ? 1 : 0);
+            if (chrome) {
+                sidePanel.open = async () => {
+                    throw new Error("disabled");
+                };
+                await label();
+                assert.equal(await open(), true);
+                assert.equal(popups, 1);
+                await label();
+                const key = "mute:" + top.origin;
+                session[key] = true;
+                worker.browser.storage.onChanged.emit({ [key]: { newValue: true } }, "session");
+                assert.equal(await open(), false);
+                delete session[key];
+                assert.equal(popups, 1);
+                assert.equal(panels.length, 1);
+            }
+            assert.equal(worker.fills.length, fills);
+            assert.equal(session[unlockStateKey].lastActivity, before);
         } finally {
-            worker.setRequest(undefined);
-            tab.active = true;
-            local[stateKey].settings.extensionInlinePicker = false;
-            await worker.message({ type: "state-changed" });
+            action.openPopup = original;
+            sidePanel.open = originalPanel;
         }
     });
     it("shows an empty picker without accepting a selection when no origin matches", async () => {
@@ -1294,13 +1250,8 @@ describe(`${browserTarget} MV3 package`, () => {
         assert.ok(manifest.permissions.includes("scripting"));
         assert.ok(manifest.content_security_policy.extension_pages.includes("frame-src 'self' blob:"));
         const resources = manifest.web_accessible_resources.flatMap((group: any) => group.resources);
-        if (browserTarget === "chromium") {
-            assert.deepEqual(manifest.web_accessible_resources[1], {
-                resources: ["inline.html"],
-                matches: ["https://*/*"],
-            });
-            assert.ok(existsSync(resolve(directory, "inline.js")));
-        } else assert.ok(!resources.includes("inline.html"));
+        assert.ok(!resources.includes("inline.html"));
+        assert.ok(!existsSync(resolve(directory, "inline.js")));
         if (!isSafari) {
             assert.match(readFileSync(resolve(directory, "sidebar.html"), "utf8"), /popup\.js/);
         }

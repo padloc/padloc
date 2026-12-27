@@ -1,14 +1,10 @@
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { html, nothing } from "lit";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { fieldPort, FieldFocus, isFieldFocus, sidebarPath } from "./autofill/protocol";
+import { chromiumSidePanel as chromium } from "./autofill/side-panel";
+import { Role, fieldPort, FieldFocus, isFieldFocus, sidebarPath } from "./autofill/protocol";
 
 export const isSidebar = location.pathname === "/" + sidebarPath;
-const chromium = (
-    globalThis as typeof globalThis & {
-        chrome?: { sidePanel?: { open(options: { windowId: number }): Promise<void> } };
-    }
-).chrome?.sidePanel;
 let windowId: number | undefined;
 if (!isSidebar && chromium) {
     // Capture this window before the click. Awaiting a query inside the
@@ -88,6 +84,14 @@ export class Sidebar {
         if (info.status === "loading") this.clear();
         else if (info.url || info.status === "complete") void this.refresh();
     };
+
+    highlight(token: string, role?: Role) {
+        try {
+            this.connection?.postMessage({ token, role });
+        } catch {
+            // The original document may already be gone.
+        }
+    }
 
     private clear() {
         this.generation++;

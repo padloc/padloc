@@ -52,19 +52,16 @@ choose a **Text** field in the matching list. Padloc never suggests plain text
 or includes it in a full login.
 
 Enable **Settings → Extension → Show Padloc on sign-in fields** for a shortcut
-beside focused fields on browsers that can open the popup. On Chromium, also
-enable **Choose accounts beside sign-in fields** to open an extension-owned
-picker next to the form. Select the account to fill a full login or a button
-underneath to fill just that field. Only compatible fields are offered. Press
-Escape to dismiss. Use **Settings → Extension** to hide the icon for a site
-until the next browser restart.
+beside focused fields. Clicking the icon opens the sidebar in Chromium. If it
+cannot open, Padloc falls back to the toolbar popup. On Firefox 149 and newer,
+the icon opens the popup, where **Open in sidebar** is available. The website
+never hosts the account picker. Use **Settings → Extension** to hide the icon
+for a site until the next browser restart.
 
-The inline picker is optional because the page can influence the placement of
-embedded UI. The launcher checks visibility and position, and the worker binds
-each request to a short-lived, single-use grant for the original tab and
-document. Unlocking and passkey approval stay in the browser popup. Padloc also
-uses that popup when the inline picker cannot open safely. Keep the second
-setting off to always choose in the toolbar popup.
+**Highlight matching inputs on hover** is off by default. When enabled, hovering
+a fillable sidebar field briefly outlines the corresponding input on the page.
+The site can observe this effect and infer that a matching field exists.
+Hovering never fills a value or moves focus.
 
 Password and code filling requires a top-level HTTPS page with an exact origin
 in a saved URL field. A bare host implies HTTPS. Add multiple URLs for separate

@@ -30,6 +30,7 @@ function activeField() {
 // Send a field type and a random reference, never a selector or input value.
 export class SidebarTarget {
     private stop?: () => void;
+    private outline?: Animation;
     private current?: {
         token: string;
         field: HTMLInputElement;
@@ -39,6 +40,47 @@ export class SidebarTarget {
         write: NonNullable<ReturnType<typeof prepare>>;
     };
 
+    private clearOutline() {
+        this.outline?.cancel();
+        this.outline = undefined;
+    }
+
+    // Visual hint only. Animate the original input without changing its
+    // attributes, value, focus or layout. The page can observe the effect.
+    private preview(message: unknown) {
+        const original = this.current;
+        if (
+            !original ||
+            !message ||
+            typeof message !== "object" ||
+            !("token" in message) ||
+            message.token !== original.token
+        )
+            return;
+        this.clearOutline();
+        const role = "role" in message ? message.role : undefined;
+        if (
+            (role !== "username" && role !== "password" && role !== "totp") ||
+            original.claimed ||
+            original.field !== activeField() ||
+            original.url !== location.href ||
+            document.visibilityState !== "visible"
+        )
+            return;
+        const input = original.targets[role];
+        const targets = detectLogin(original.field);
+        if (
+            !input ||
+            !targets ||
+            targets.username !== original.targets.username ||
+            targets.password !== original.targets.password ||
+            targets.totp !== original.targets.totp
+        )
+            return;
+        const ring = { outline: "3px solid #20998c", outlineOffset: "2px" };
+        this.outline = input.animate([ring, ring], 5000);
+    }
+
     watch(port: Runtime.Port) {
         this.stop?.();
         const events = new AbortController();
@@ -46,6 +88,7 @@ export class SidebarTarget {
         let timer: number | undefined;
         const stop = () => {
             if (signal.aborted) return;
+            this.clearOutline();
             events.abort();
             clearTimeout(timer);
             this.current = undefined;
@@ -54,6 +97,9 @@ export class SidebarTarget {
         };
         this.stop = stop;
         port.onDisconnect.addListener(stop);
+        port.onMessage.addListener((message) => {
+            if (!signal.aborted) this.preview(message);
+        });
         const update = () => {
             if (signal.aborted) return;
             const field = activeField();
@@ -88,6 +134,7 @@ export class SidebarTarget {
             // Moving focus to the browser UI leaves the same input active in
             // the document. Allow the focus transition to settle first.
             if (event.type === "focusout" && !document.hasFocus()) return;
+            this.clearOutline();
             this.current = undefined;
             clearTimeout(timer);
             timer = window.setTimeout(update, event.type === "input" ? 150 : 20);
@@ -109,6 +156,7 @@ export class SidebarTarget {
             original.url !== location.href
         )
             return;
+        this.clearOutline();
         original.claimed = true;
         return {
             targets: original.targets,

@@ -4,7 +4,7 @@ import type { ActiveTabActions } from "@padloc/app/src/elements/items-list";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { alert } from "@padloc/app/src/lib/dialog";
 import { listActions } from "./list";
-import { sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
+import { Role, sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
 
 // Bind one list to a single browser document. Releasing the list invalidates
 // even a previously rendered button with an outstanding shared-vault refresh.
@@ -20,7 +20,12 @@ export class ListSession {
     // Rebind only the same item versions, without asking for another fill.
     rebind() {
         if (this.closed || !this.suggestions || this.app.state.locked) return;
-        const actions = listActions(this.app, this.suggestions, this.choose);
+        const actions = listActions(
+            this.app,
+            this.suggestions,
+            this.choose,
+            this.field && this.app.settings.extensionHighlight ? this.highlight : undefined
+        );
         this.shown = !!actions.rows.size;
         this.show(actions);
     }
@@ -32,7 +37,8 @@ export class ListSession {
         private field: FieldFocus | undefined,
         private show: (actions?: ActiveTabActions) => void,
         private current: () => boolean,
-        private refresh: () => void
+        private refresh: () => void,
+        private highlight?: (role: Role) => () => void
     ) {
         const port = (this.port = browser.runtime.connect({ name: field ? sidebarPort : pickerPort }));
         window.addEventListener("blur", this.lostFocus);

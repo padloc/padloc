@@ -2,7 +2,6 @@ import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
-import { placement, unchanged } from "../src/autofill/placement";
 import { loginOptions } from "../src/autofill/options";
 import type { Runtime } from "webextension-polyfill";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
@@ -141,6 +140,22 @@ describe("active tab list", () => {
         assert.deepEqual(calls, ["email", "pair"]);
     });
 
+    it("only previews explicitly hovered field roles, without choosing an account", () => {
+        const { app, item, data } = fixture();
+        const fail = () => assert.fail("hover must not select a login");
+        const roles: string[] = [];
+        const disabled = listActions(app, data, fail).rows.get(item)!;
+        assert.equal(disabled.fields.get(item.fields[1])!.highlight, undefined);
+        const row = listActions(app, data, fail, (role) => {
+            roles.push(role);
+            return () => roles.push("clear");
+        }).rows.get(item)!;
+        assert.deepEqual(roles, []);
+        assert.equal(row.buttons[0].highlight, undefined);
+        for (const index of [1, 2, 3]) row.fields.get(item.fields[index])!.highlight!()();
+        assert.deepEqual(roles, ["username", "clear", "username", "clear", "password", "clear"]);
+    });
+
     it("never enables fields for related hosts, other vaults or stale item versions", () => {
         const { app, item, data } = fixture();
         const fail = () => assert.fail("stale choice");
@@ -155,7 +170,7 @@ describe("active tab list", () => {
     });
 });
 
-describe("inline login picker", () => {
+describe("login options", () => {
     it("only offers compatible typed fields and never guesses a pair between duplicate passwords", () => {
         const origin = "https://example.com";
         const item = new VaultItem({
@@ -181,17 +196,6 @@ describe("inline login picker", () => {
         item.fields.push(new Field({ type: FieldType.Password, name: "Additional", value: "secret2" }));
         assert.deepEqual(fields("login"), [1, 2, 4, 6]);
         assert.deepEqual(loginOptions(item, "https://other.example", "login"), []);
-    });
-    it("keeps the picker outside every selected field and rejects clipped or cramped layouts", () => {
-        const field = { left: 300, right: 600, top: 60, bottom: 100 };
-        const second = { ...field, top: 120, bottom: 160 };
-        assert.ok(placement([field, second], 800, 600)!.top > second.bottom);
-        const above = placement([{ ...field, top: 450, bottom: 490 }], 800, 500)!;
-        assert.ok(above.top + above.height < 450);
-        assert.equal(placement([field], 280, 700), undefined);
-        assert.equal(placement([field], 640, 180), undefined);
-        assert.equal(placement([{ ...field, left: -1 }], 800, 600), undefined);
-        assert.ok(!unchanged(field, { ...field, top: 71 }));
     });
 });
 
@@ -238,12 +242,14 @@ describe("autofill document", () => {
         const target = new SidebarTarget();
         const messages: any[] = [];
         let disconnect!: () => void;
+        let preview!: (message: unknown) => void;
         target.watch({
+            onMessage: { addListener: (listener: typeof preview) => (preview = listener) },
             postMessage: (msg: unknown) => messages.push(msg),
             onDisconnect: { addListener: (listener: () => void) => (disconnect = listener) },
             disconnect: () => {},
         } as unknown as Runtime.Port);
-        return { target, messages, disconnect };
+        return { target, messages, disconnect, preview };
     }
 
     it("enables manual text only on the recognized, focused POST username", () => {
@@ -286,6 +292,52 @@ describe("autofill document", () => {
         await new Promise((resolve) => setTimeout(resolve, 45));
         assert.equal(messages[messages.length - 1], null);
         disconnect();
+    });
+
+    it("outlines only the originally bound control and clears it on leave, focus change, selection and disconnect", () => {
+        document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
+        const [name, password] = Array.from(document.querySelectorAll("input"));
+        name.focus();
+        const effects: string[] = [];
+        for (const input of [name, password]) {
+            input.animate = () => {
+                effects.push(input.type);
+                return {
+                    cancel: () => {
+                        effects.push("clear");
+                    },
+                } as Animation;
+            };
+        }
+        const { target, messages, disconnect, preview } = observeSidebar();
+        const { token } = messages[0];
+        preview({ token: "stale", role: "password" });
+        preview({ token, role: "totp" });
+        preview({ token, role: "constructor" });
+        assert.deepEqual(effects, []);
+        preview({ token, role: "password" });
+        assert.equal(document.activeElement, name);
+        assert.equal(password.value, "");
+        assert.deepEqual(effects, ["password"]);
+        preview({ token });
+        preview({ token, role: "username" });
+        assert.ok(target.claim(token));
+        preview({ token, role: "username" });
+        assert.deepEqual(effects, ["password", "clear", "text", "clear"]);
+        disconnect();
+        for (const reason of ["blur", "disconnect", "replace", "unsafe"]) {
+            effects.length = 0;
+            name.focus();
+            const next = observeSidebar();
+            const message = { token: next.messages[0].token, role: "password" };
+            if (reason === "replace") password.replaceWith(password.cloneNode());
+            if (reason === "unsafe") name.form!.action = "https://other.example";
+            next.preview(message);
+            if (reason === "blur") password.focus();
+            next.disconnect();
+            assert.deepEqual(effects, reason === "replace" || reason === "unsafe" ? [] : ["password", "clear"]);
+            if (reason === "replace") name.nextElementSibling!.replaceWith(password);
+        }
     });
 
     it("withdraws sidebar consent on disconnect or a focus change between the two writes", () => {

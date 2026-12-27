@@ -2264,12 +2264,8 @@
     "Näytä Padloc kirjautumiskentissä"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Valitse tili kirjautumiskentän vierestä"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Lukituksen avaus ja pääsyavaimet avautuvat aina selaimen ponnahdusikkunassa."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Piilota kuvake täällä selaimen uudelleenkäynnistykseen asti"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Verkkosivusto"
   ],
   [
-    "Fill password",
-    "Täytä salasana"
-  ],
-  [
-    "Fill username",
-    "Täytä käyttäjätunnus"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Lomake täytettiin vain osittain. Tarkista sivu ennen jatkamista."
   ],
@@ -2992,28 +2988,28 @@
     "Sivu muuttui tai pyyntö vanheni. Avaa Padloc uudelleen ja yritä uudestaan."
   ],
   [
-    "Open Padloc",
-    "Avaa Padloc"
-  ],
-  [
     "Use passkey",
     "Käytä pääsyavainta"
-  ],
-  [
-    "Search accounts",
-    "Hae tilejä"
-  ],
-  [
-    "Fill email",
-    "Täytä sähköpostiosoite"
   ],
   [
     "Fill login",
     "Täytä kirjautumistiedot"
   ],
   [
+    "Fill password",
+    "Täytä salasana"
+  ],
+  [
     "Fill code",
     "Täytä koodi"
+  ],
+  [
+    "Fill email",
+    "Täytä sähköpostiosoite"
+  ],
+  [
+    "Fill username",
+    "Täytä käyttäjätunnus"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Avaa Padloc, niin näet kanssasi jaetut holvit."
   ],
   [
+    "Open Padloc",
+    "Avaa Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Jos kyse oli omasta kirjautumisestasi, sinun ei tarvitse tehdä mitään."
   ],
@@ -3776,6 +3776,10 @@
     "Biometristä lukituksen avausta ei voitu käynnistää."
   ],
   [
+    "Open in sidebar",
+    "Avaa sivupalkissa"
+  ],
+  [
     "Please Log In",
     "Kirjaudu sisään"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Vastaavia tietueita: {0} (näet ne avaamalla lukituksen)"
-  ],
-  [
-    "Open in sidebar",
-    "Avaa sivupalkissa"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

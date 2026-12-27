@@ -2,30 +2,15 @@ import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { detectLogin } from "./dom";
 
-import { mountSurface, openPopup, Surface } from "./surface";
-
 // The launcher knows nothing about vault matches and cannot authorize a fill.
 export function installInlineLauncher() {
     let dismiss: (() => void) | undefined;
     let generation = 0;
-    let surface: Surface | undefined;
-    const open = async (field: HTMLInputElement, label: string) => {
-        const targets = detectLogin();
-        if (!targets || !Object.values(targets).includes(field)) return;
+    const open = (field: HTMLInputElement) => {
+        if (!Object.values(detectLogin(field) || {}).includes(field)) return;
         hide();
-        surface?.close();
-        surface = undefined;
-        const id = generation;
-        if (process.env.PL_EXTENSION_BROWSER === "chromium") {
-            try {
-                const token = await browser.runtime.sendMessage({ type: "beginInline" });
-                if (generation !== id || !field.matches(":focus") || !document.hasFocus()) return;
-                if (typeof token === "string" && token) surface = mountSurface(field, targets, token, label);
-            } catch {
-                /* Unsupported visibility tracking or a blocked frame. */
-            }
-        }
-        if (!surface) await openPopup();
+        // Preserve the click's user activation through the message to Chrome.
+        void browser.runtime.sendMessage({ type: "openFromField" }).catch(() => {});
     };
     const hide = () => {
         generation++;
@@ -70,21 +55,9 @@ export function installInlineLauncher() {
         },
         true
     );
-    return {
-        claim: (token: string) => surface?.claim(token),
-        dismiss: () => {
-            surface?.close();
-            surface = undefined;
-        },
-    };
 }
 
-function show(
-    field: HTMLInputElement,
-    label: string,
-    hide: () => void,
-    open: (el: HTMLInputElement, label: string) => Promise<void>
-) {
+function show(field: HTMLInputElement, label: string, hide: () => void, open: (el: HTMLInputElement) => void) {
     const host = document.createElement("span");
     host.style.cssText =
         "all:initial!important;position:fixed!important;z-index:2147483647!important;width:26px!important;height:26px!important;";
@@ -93,7 +66,7 @@ function show(
     button.type = "button";
     button.title = label;
     button.setAttribute("aria-label", label);
-    // Keep normal tab order. The extension's browser shortcut opens the same picker.
+    // Keep normal tab order. The toolbar shortcut is available to keyboard users.
     button.tabIndex = -1;
     button.style.cssText =
         "display:grid;place-items:center;cursor:pointer;background:white;width:26px;height:26px;border-radius:8px;border:1px solid #292d3429;padding:0;box-shadow:0 1px 5px #0002";
@@ -105,13 +78,13 @@ function show(
     button.append(icon);
     root.append(button);
     button.addEventListener("mousedown", (e) => e.preventDefault());
-    button.addEventListener("click", async (e) => {
+    button.addEventListener("click", (e) => {
         if (!e.isTrusted || !field.matches(":focus") || !document.hasFocus() || !host.isConnected) return;
         e.preventDefault();
         e.stopPropagation();
         const rect = button.getBoundingClientRect();
         if (document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== host) return;
-        await open(field, label);
+        open(field);
     });
     const position = () => {
         const rect = field.getBoundingClientRect();

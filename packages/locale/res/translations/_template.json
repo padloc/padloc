@@ -2264,11 +2264,7 @@
     ""
   ],
   [
-    "Choose accounts beside sign-in fields",
-    ""
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
     ""
   ],
   [
@@ -2281,6 +2277,14 @@
   ],
   [
     "Hide the icon here until browser restart",
+    ""
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
     ""
   ],
   [
@@ -2976,14 +2980,6 @@
     ""
   ],
   [
-    "Fill password",
-    ""
-  ],
-  [
-    "Fill username",
-    ""
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     ""
   ],
@@ -2992,19 +2988,7 @@
     ""
   ],
   [
-    "Open Padloc",
-    ""
-  ],
-  [
     "Use passkey",
-    ""
-  ],
-  [
-    "Search accounts",
-    ""
-  ],
-  [
-    "Fill email",
     ""
   ],
   [
@@ -3012,7 +2996,19 @@
     ""
   ],
   [
+    "Fill password",
+    ""
+  ],
+  [
     "Fill code",
+    ""
+  ],
+  [
+    "Fill email",
+    ""
+  ],
+  [
+    "Fill username",
     ""
   ],
   [
@@ -3504,6 +3500,10 @@
     ""
   ],
   [
+    "Open Padloc",
+    ""
+  ],
+  [
     "If this was you, no action is needed.",
     ""
   ],
@@ -3776,6 +3776,10 @@
     ""
   ],
   [
+    "Open in sidebar",
+    ""
+  ],
+  [
     "Please Log In",
     ""
   ],
@@ -3785,10 +3789,6 @@
   ],
   [
     "Matching items: {0} (unlock to view)",
-    ""
-  ],
-  [
-    "Open in sidebar",
     ""
   ],
   [

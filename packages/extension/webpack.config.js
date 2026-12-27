@@ -27,7 +27,6 @@ const ui = {
     entry: {
         ...(browserTarget === "chromium" ? { "icon-theme": resolve(__dirname, "src/icon-theme-document.ts") } : {}),
         popup: resolve(__dirname, "src/popup.ts"),
-        ...(browserTarget === "chromium" ? { inline: resolve(__dirname, "src/autofill/frame.ts") } : {}),
         content: resolve(__dirname, "src/content.ts"),
         "passkey-page": resolve(__dirname, "src/passkeys/page.ts"),
         "passkey-bridge": resolve(__dirname, "src/passkeys/bridge.ts"),
@@ -91,11 +90,6 @@ const ui = {
         new CleanWebpackPlugin(),
         ...(browserTarget === "chromium"
             ? [
-                  new HtmlWebpackPlugin({
-                      filename: "inline.html",
-                      chunks: ["inline"],
-                      template: resolve(__dirname, "src/autofill/frame.html"),
-                  }),
                   new HtmlWebpackPlugin({
                       filename: "icon-theme.html",
                       chunks: ["icon-theme"],

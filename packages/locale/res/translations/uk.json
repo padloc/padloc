@@ -2264,12 +2264,8 @@
     "Показувати Padloc у полях входу"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Вибирати облікові записи поруч із полями входу"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Розблокування та ключі доступу завжди відкриваються в спливному вікні браузера."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Приховати піктограму тут до перезапуску браузера"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Сайт"
   ],
   [
-    "Fill password",
-    "Вставити пароль"
-  ],
-  [
-    "Fill username",
-    "Вставити ім’я користувача"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Форму заповнено частково. Перевірте сторінку, перш ніж продовжити."
   ],
@@ -2992,28 +2988,28 @@
     "Сторінка змінилася або час запиту минув. Відкрийте Padloc ще раз і повторіть спробу."
   ],
   [
-    "Open Padloc",
-    "Відкрити Padloc"
-  ],
-  [
     "Use passkey",
     "Використати ключ доступу"
-  ],
-  [
-    "Search accounts",
-    "Пошук облікових записів"
-  ],
-  [
-    "Fill email",
-    "Вставити електронну адресу"
   ],
   [
     "Fill login",
     "Вставити дані для входу"
   ],
   [
+    "Fill password",
+    "Вставити пароль"
+  ],
+  [
     "Fill code",
     "Вставити код"
+  ],
+  [
+    "Fill email",
+    "Вставити електронну адресу"
+  ],
+  [
+    "Fill username",
+    "Вставити ім’я користувача"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Відкрийте Padloc, щоб побачити сховища, до яких вам надали доступ."
   ],
   [
+    "Open Padloc",
+    "Відкрити Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Якщо це були ви, нічого робити не потрібно."
   ],
@@ -3776,6 +3776,10 @@
     "Не вдалося розпочати біометричне розблокування."
   ],
   [
+    "Open in sidebar",
+    "Відкрити на бічній панелі"
+  ],
+  [
     "Please Log In",
     "Увійдіть"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Відповідні записи: {0} (розблокуйте застосунок для перегляду)"
-  ],
-  [
-    "Open in sidebar",
-    "Відкрити на бічній панелі"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

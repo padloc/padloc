@@ -2264,12 +2264,8 @@
     "Mostrar Padloc en los campos de acceso"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Elegir cuentas junto a los campos de inicio de sesión"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "El desbloqueo y las llaves de acceso siempre se abren en la ventana emergente del navegador."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Ocultar el icono aquí hasta reiniciar el navegador"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Sitio web"
   ],
   [
-    "Fill password",
-    "Rellenar contraseña"
-  ],
-  [
-    "Fill username",
-    "Rellenar nombre de usuario"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Solo se rellenó una parte del formulario. Revisa la página antes de continuar."
   ],
@@ -2992,28 +2988,28 @@
     "La página cambió o la solicitud caducó. Vuelve a abrir Padloc para intentarlo de nuevo."
   ],
   [
-    "Open Padloc",
-    "Abrir Padloc"
-  ],
-  [
     "Use passkey",
     "Usar clave de acceso"
-  ],
-  [
-    "Search accounts",
-    "Buscar cuentas"
-  ],
-  [
-    "Fill email",
-    "Rellenar correo electrónico"
   ],
   [
     "Fill login",
     "Rellenar credenciales"
   ],
   [
+    "Fill password",
+    "Rellenar contraseña"
+  ],
+  [
     "Fill code",
     "Rellenar código"
+  ],
+  [
+    "Fill email",
+    "Rellenar correo electrónico"
+  ],
+  [
+    "Fill username",
+    "Rellenar nombre de usuario"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Abre Padloc para ver los almacenes que han compartido contigo."
   ],
   [
+    "Open Padloc",
+    "Abrir Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Si has sido tú, no tienes que hacer nada."
   ],
@@ -3776,6 +3776,10 @@
     "No se pudo iniciar el desbloqueo biométrico."
   ],
   [
+    "Open in sidebar",
+    "Abrir en la barra lateral"
+  ],
+  [
     "Please Log In",
     "Inicia sesión"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Elementos coincidentes: {0} (desbloquea para verlos)"
-  ],
-  [
-    "Open in sidebar",
-    "Abrir en la barra lateral"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

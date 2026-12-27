@@ -2264,12 +2264,8 @@
     "Показывать Padloc в полях входа"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Выбирать аккаунт рядом с полями входа"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Разблокировка и ключи доступа всегда открываются во всплывающем окне браузера."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Скрыть значок здесь до перезапуска браузера"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Сайт"
   ],
   [
-    "Fill password",
-    "Вставить пароль"
-  ],
-  [
-    "Fill username",
-    "Вставить имя пользователя"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Форма заполнена частично. Проверьте страницу, прежде чем продолжить."
   ],
@@ -2992,28 +2988,28 @@
     "Страница изменилась или время запроса истекло. Снова откройте Padloc и повторите попытку."
   ],
   [
-    "Open Padloc",
-    "Открыть Padloc"
-  ],
-  [
     "Use passkey",
     "Использовать ключ доступа"
-  ],
-  [
-    "Search accounts",
-    "Поиск аккаунтов"
-  ],
-  [
-    "Fill email",
-    "Вставить адрес почты"
   ],
   [
     "Fill login",
     "Вставить данные для входа"
   ],
   [
+    "Fill password",
+    "Вставить пароль"
+  ],
+  [
     "Fill code",
     "Вставить код"
+  ],
+  [
+    "Fill email",
+    "Вставить адрес почты"
+  ],
+  [
+    "Fill username",
+    "Вставить имя пользователя"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Откройте Padloc, чтобы увидеть хранилища, к которым вам предоставили доступ."
   ],
   [
+    "Open Padloc",
+    "Открыть Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Если это были вы, ничего делать не нужно."
   ],
@@ -3776,6 +3776,10 @@
     "Не удалось запустить биометрическую разблокировку."
   ],
   [
+    "Open in sidebar",
+    "Открыть на боковой панели"
+  ],
+  [
     "Please Log In",
     "Войдите в аккаунт"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Подходящие записи: {0} (разблокируйте приложение для просмотра)"
-  ],
-  [
-    "Open in sidebar",
-    "Открыть на боковой панели"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

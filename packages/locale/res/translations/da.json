@@ -2264,12 +2264,8 @@
     "Vis Padloc i loginfelter"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Vælg konti ved loginfelterne"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Oplåsning og adgangsnøgler åbnes altid i browserens pop op-vindue."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Skjul ikonet her, indtil browseren genstartes"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Websted"
   ],
   [
-    "Fill password",
-    "Udfyld adgangskode"
-  ],
-  [
-    "Fill username",
-    "Udfyld brugernavn"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Kun en del af formularen blev udfyldt. Tjek siden, før du fortsætter."
   ],
@@ -2992,28 +2988,28 @@
     "Siden er ændret, eller anmodningen er udløbet. Åbn Padloc igen for at prøve igen."
   ],
   [
-    "Open Padloc",
-    "Åbn Padloc"
-  ],
-  [
     "Use passkey",
     "Brug adgangsnøgle"
-  ],
-  [
-    "Search accounts",
-    "Søg efter konti"
-  ],
-  [
-    "Fill email",
-    "Udfyld mailadresse"
   ],
   [
     "Fill login",
     "Udfyld login"
   ],
   [
+    "Fill password",
+    "Udfyld adgangskode"
+  ],
+  [
     "Fill code",
     "Udfyld kode"
+  ],
+  [
+    "Fill email",
+    "Udfyld mailadresse"
+  ],
+  [
+    "Fill username",
+    "Udfyld brugernavn"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Åbn Padloc for at se de bokse, der er delt med dig."
   ],
   [
+    "Open Padloc",
+    "Åbn Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Hvis det var dig, behøver du ikke gøre noget."
   ],
@@ -3776,6 +3776,10 @@
     "Kunne ikke starte biometrisk oplåsning."
   ],
   [
+    "Open in sidebar",
+    "Åbn i sidepanelet"
+  ],
+  [
     "Please Log In",
     "Log ind"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Matchende elementer: {0} (lås op for at se dem)"
-  ],
-  [
-    "Open in sidebar",
-    "Åbn i sidepanelet"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

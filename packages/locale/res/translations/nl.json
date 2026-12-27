@@ -2264,12 +2264,8 @@
     "Padloc tonen bij inlogvelden"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Accounts kiezen naast aanmeldvelden"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Ontgrendelen en toegangssleutels worden altijd geopend in de browserpop-up."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Pictogram hier verbergen tot de browser opnieuw start"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Website"
   ],
   [
-    "Fill password",
-    "Wachtwoord invullen"
-  ],
-  [
-    "Fill username",
-    "Gebruikersnaam invullen"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Het formulier is deels ingevuld. Controleer de pagina voordat je verdergaat."
   ],
@@ -2992,28 +2988,28 @@
     "De pagina is gewijzigd of het verzoek is verlopen. Open Padloc opnieuw en probeer het nog eens."
   ],
   [
-    "Open Padloc",
-    "Padloc openen"
-  ],
-  [
     "Use passkey",
     "Passkey gebruiken"
-  ],
-  [
-    "Search accounts",
-    "Accounts zoeken"
-  ],
-  [
-    "Fill email",
-    "E-mailadres invullen"
   ],
   [
     "Fill login",
     "Inloggegevens invullen"
   ],
   [
+    "Fill password",
+    "Wachtwoord invullen"
+  ],
+  [
     "Fill code",
     "Code invullen"
+  ],
+  [
+    "Fill email",
+    "E-mailadres invullen"
+  ],
+  [
+    "Fill username",
+    "Gebruikersnaam invullen"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Open Padloc om de kluizen te bekijken die met je zijn gedeeld."
   ],
   [
+    "Open Padloc",
+    "Padloc openen"
+  ],
+  [
     "If this was you, no action is needed.",
     "Als jij dit was, hoef je niets te doen."
   ],
@@ -3776,6 +3776,10 @@
     "Kan de biometrische ontgrendeling niet starten."
   ],
   [
+    "Open in sidebar",
+    "Openen in zijbalk"
+  ],
+  [
     "Please Log In",
     "Meld je aan"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Gevonden items: {0} (ontgrendel om ze te bekijken)"
-  ],
-  [
-    "Open in sidebar",
-    "Openen in zijbalk"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

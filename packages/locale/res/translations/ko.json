@@ -2264,12 +2264,8 @@
     "로그인 입력란에 Padloc 표시"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "로그인 필드 옆에서 계정 선택"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "잠금 해제와 패스키는 항상 브라우저 팝업에서 열립니다."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "브라우저를 다시 시작할 때까지 여기서 아이콘 숨기기"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "웹사이트"
   ],
   [
-    "Fill password",
-    "비밀번호 입력"
-  ],
-  [
-    "Fill username",
-    "사용자 이름 입력"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "양식이 일부만 채워졌습니다. 계속하기 전에 페이지를 확인하세요."
   ],
@@ -2992,28 +2988,28 @@
     "페이지가 변경되었거나 요청이 만료되었습니다. Padloc을 다시 열고 시도하세요."
   ],
   [
-    "Open Padloc",
-    "Padloc 열기"
-  ],
-  [
     "Use passkey",
     "패스키 사용"
-  ],
-  [
-    "Search accounts",
-    "계정 검색"
-  ],
-  [
-    "Fill email",
-    "이메일 입력"
   ],
   [
     "Fill login",
     "로그인 정보 입력"
   ],
   [
+    "Fill password",
+    "비밀번호 입력"
+  ],
+  [
     "Fill code",
     "코드 입력"
+  ],
+  [
+    "Fill email",
+    "이메일 입력"
+  ],
+  [
+    "Fill username",
+    "사용자 이름 입력"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Padloc을 열어 공유받은 보관함을 확인하세요."
   ],
   [
+    "Open Padloc",
+    "Padloc 열기"
+  ],
+  [
     "If this was you, no action is needed.",
     "본인이 직접 하셨다면 별도의 조치가 필요하지 않습니다."
   ],
@@ -3776,6 +3776,10 @@
     "생체 인증 잠금 해제를 시작하지 못했습니다."
   ],
   [
+    "Open in sidebar",
+    "사이드바에서 열기"
+  ],
+  [
     "Please Log In",
     "로그인하세요"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "일치하는 항목: {0}개(보려면 잠금 해제)"
-  ],
-  [
-    "Open in sidebar",
-    "사이드바에서 열기"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

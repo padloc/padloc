@@ -2264,12 +2264,8 @@
     "Giriş alanlarında Padloc’u göster"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Oturum açma alanlarının yanında hesap seç"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Kilit açma ve geçiş anahtarları her zaman tarayıcının açılır penceresinde açılır."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Tarayıcı yeniden başlatılana kadar simgeyi burada gizle"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Web Sitesi"
   ],
   [
-    "Fill password",
-    "Parolayı doldur"
-  ],
-  [
-    "Fill username",
-    "Kullanıcı adını doldur"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Form kısmen dolduruldu. Devam etmeden önce sayfayı kontrol edin."
   ],
@@ -2992,28 +2988,28 @@
     "Sayfa değişti veya isteğin süresi doldu. Tekrar denemek için Padloc’u yeniden açın."
   ],
   [
-    "Open Padloc",
-    "Padloc’u aç"
-  ],
-  [
     "Use passkey",
     "Geçiş anahtarı kullan"
-  ],
-  [
-    "Search accounts",
-    "Hesaplarda ara"
-  ],
-  [
-    "Fill email",
-    "E-postayı doldur"
   ],
   [
     "Fill login",
     "Giriş bilgilerini doldur"
   ],
   [
+    "Fill password",
+    "Parolayı doldur"
+  ],
+  [
     "Fill code",
     "Kodu doldur"
+  ],
+  [
+    "Fill email",
+    "E-postayı doldur"
+  ],
+  [
+    "Fill username",
+    "Kullanıcı adını doldur"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Sizinle paylaşılan kasaları görmek için Padloc’u açın."
   ],
   [
+    "Open Padloc",
+    "Padloc’u aç"
+  ],
+  [
     "If this was you, no action is needed.",
     "Bu işlemi siz yaptıysanız bir şey yapmanız gerekmez."
   ],
@@ -3776,6 +3776,10 @@
     "Biyometrik kilit açma başlatılamadı."
   ],
   [
+    "Open in sidebar",
+    "Kenar çubuğunda aç"
+  ],
+  [
     "Please Log In",
     "Lütfen giriş yapın"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Eşleşen kayıt sayısı: {0} (görüntülemek için kilidi açın)"
-  ],
-  [
-    "Open in sidebar",
-    "Kenar çubuğunda aç"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

@@ -90,7 +90,20 @@ export class ExtensionApp extends App {
                 if (this._listSession !== session || this._unlockId !== id || this.app.state.locked) return;
                 if (field) void this._sidebar?.refresh();
                 else if (this.router.params.host) this._connectList(id, tab);
-            }
+            },
+            field
+                ? (role) => {
+                      let active = true;
+                      void this._checkSidebar().then((valid) => {
+                          if (valid && active && this._listSession === session && this.app.settings.extensionHighlight)
+                              this._sidebar?.highlight(field.token, role);
+                      });
+                      return () => {
+                          active = false;
+                          this._sidebar?.highlight(field.token);
+                      };
+                  }
+                : undefined
         );
         this._listSession = session;
     }

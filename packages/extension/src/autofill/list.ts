@@ -2,7 +2,7 @@ import type { App } from "@padloc/core/src/app";
 import { FieldType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import type { ActiveTabActions, ItemAction, ItemActions } from "@padloc/app/src/elements/items-list";
-import { Suggestions } from "./protocol";
+import { Role, Suggestions } from "./protocol";
 import { loginOptions } from "./options";
 
 // Never associate a button by username, label or position in the sorted list.
@@ -10,7 +10,8 @@ import { loginOptions } from "./options";
 export function listActions(
     app: Pick<App, "getVault">,
     data: Suggestions,
-    choose: (event: MouseEvent | KeyboardEvent, id: string) => void
+    choose: (event: MouseEvent | KeyboardEvent, id: string) => void,
+    highlight?: (role: Role) => () => void
 ): ActiveTabActions {
     const result: ActiveTabActions = { rows: new Map(), additionalItems: [] };
     for (const ref of data.bindings || []) {
@@ -44,7 +45,10 @@ export function listActions(
                         : data.action === "email"
                         ? $l("Fill email")
                         : $l("Fill username");
-                row.fields.set(field, action(label));
+                const fieldAction = action(label);
+                const role = ref.action;
+                if (highlight) fieldAction.highlight = () => highlight(role);
+                row.fields.set(field, fieldAction);
                 if (
                     !option.manualText &&
                     ref.action === data.focused &&

@@ -2264,12 +2264,8 @@
     "Прикажи Padloc во полињата за најава"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Избери сметка до полињата за најава"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Отклучувањето и клучевите за пристап секогаш се отвораат во скокачкиот прозорец на прелистувачот."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Скриј ја иконата тука до рестартирање на прелистувачот"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Веб-локација"
   ],
   [
-    "Fill password",
-    "Внеси лозинка"
-  ],
-  [
-    "Fill username",
-    "Внеси корисничко име"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Формуларот е делумно пополнет. Проверете ја страницата пред да продолжите."
   ],
@@ -2992,28 +2988,28 @@
     "Страницата е изменета или барањето истече. Отворете го Padloc повторно и обидете се пак."
   ],
   [
-    "Open Padloc",
-    "Отвори Padloc"
-  ],
-  [
     "Use passkey",
     "Користи клуч за пристап"
-  ],
-  [
-    "Search accounts",
-    "Пребарај сметки"
-  ],
-  [
-    "Fill email",
-    "Внеси е-адреса"
   ],
   [
     "Fill login",
     "Внеси податоци за најава"
   ],
   [
+    "Fill password",
+    "Внеси лозинка"
+  ],
+  [
     "Fill code",
     "Внеси код"
+  ],
+  [
+    "Fill email",
+    "Внеси е-адреса"
+  ],
+  [
+    "Fill username",
+    "Внеси корисничко име"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Отворете го Padloc за да ги видите сефовите споделени со вас."
   ],
   [
+    "Open Padloc",
+    "Отвори Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Ако тоа бевте вие, не треба да правите ништо."
   ],
@@ -3776,6 +3776,10 @@
     "Не може да се започне биометриско отклучување."
   ],
   [
+    "Open in sidebar",
+    "Отвори во страничната лента"
+  ],
+  [
     "Please Log In",
     "Најавете се"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Соодветни ставки: {0} (отклучете ја апликацијата за да ги видите)"
-  ],
-  [
-    "Open in sidebar",
-    "Отвори во страничната лента"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

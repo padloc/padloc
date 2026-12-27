@@ -2264,12 +2264,8 @@
     "在登录字段中显示 Padloc"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "在登录字段旁选择账户"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "解锁和通行密钥始终在浏览器弹出窗口中打开。"
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "在此网站隐藏图标，直到浏览器重启"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "网站"
   ],
   [
-    "Fill password",
-    "填充密码"
-  ],
-  [
-    "Fill username",
-    "填充用户名"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "表单仅部分填充。请检查页面后再继续。"
   ],
@@ -2992,28 +2988,28 @@
     "页面已更改或请求已过期。请重新打开 Padloc 再试。"
   ],
   [
-    "Open Padloc",
-    "打开 Padloc"
-  ],
-  [
     "Use passkey",
     "使用通行密钥"
-  ],
-  [
-    "Search accounts",
-    "搜索账户"
-  ],
-  [
-    "Fill email",
-    "填充邮箱地址"
   ],
   [
     "Fill login",
     "填充登录信息"
   ],
   [
+    "Fill password",
+    "填充密码"
+  ],
+  [
     "Fill code",
     "填充验证码"
+  ],
+  [
+    "Fill email",
+    "填充邮箱地址"
+  ],
+  [
+    "Fill username",
+    "填充用户名"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "打开 Padloc 即可查看与您共享的密码库。"
   ],
   [
+    "Open Padloc",
+    "打开 Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "如果是您本人操作，则无需采取任何措施。"
   ],
@@ -3776,6 +3776,10 @@
     "无法启动生物识别解锁。"
   ],
   [
+    "Open in sidebar",
+    "在侧边栏中打开"
+  ],
+  [
     "Please Log In",
     "请登录"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "匹配项目：{0} 个（解锁后查看）"
-  ],
-  [
-    "Open in sidebar",
-    "在侧边栏中打开"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

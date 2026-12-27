@@ -2264,12 +2264,8 @@
     "Εμφάνιση του Padloc στα πεδία σύνδεσης"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Επιλογή λογαριασμών δίπλα στα πεδία σύνδεσης"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Το ξεκλείδωμα και τα κλειδιά πρόσβασης ανοίγουν πάντα στο αναδυόμενο παράθυρο του προγράμματος περιήγησης."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Απόκρυψη εδώ μέχρι την επανεκκίνηση του προγράμματος περιήγησης"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Ιστότοπος"
   ],
   [
-    "Fill password",
-    "Συμπλήρωση συνθηματικού"
-  ],
-  [
-    "Fill username",
-    "Συμπλήρωση ονόματος χρήστη"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Η φόρμα συμπληρώθηκε εν μέρει. Ελέγξτε τη σελίδα πριν συνεχίσετε."
   ],
@@ -2992,28 +2988,28 @@
     "Η σελίδα άλλαξε ή το αίτημα έληξε. Ανοίξτε ξανά το Padloc για νέα προσπάθεια."
   ],
   [
-    "Open Padloc",
-    "Άνοιγμα Padloc"
-  ],
-  [
     "Use passkey",
     "Χρήση κλειδιού πρόσβασης"
-  ],
-  [
-    "Search accounts",
-    "Αναζήτηση λογαριασμών"
-  ],
-  [
-    "Fill email",
-    "Συμπλήρωση email"
   ],
   [
     "Fill login",
     "Συμπλήρωση στοιχείων σύνδεσης"
   ],
   [
+    "Fill password",
+    "Συμπλήρωση συνθηματικού"
+  ],
+  [
     "Fill code",
     "Συμπλήρωση κωδικού"
+  ],
+  [
+    "Fill email",
+    "Συμπλήρωση email"
+  ],
+  [
+    "Fill username",
+    "Συμπλήρωση ονόματος χρήστη"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Ανοίξτε το Padloc για να δείτε τα θησαυροφυλάκια που μοιράστηκαν μαζί σας."
   ],
   [
+    "Open Padloc",
+    "Άνοιγμα Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Αν ήσασταν εσείς, δεν χρειάζεται να κάνετε τίποτα."
   ],
@@ -3776,6 +3776,10 @@
     "Δεν ήταν δυνατή η έναρξη του βιομετρικού ξεκλειδώματος."
   ],
   [
+    "Open in sidebar",
+    "Άνοιγμα στην πλαϊνή γραμμή"
+  ],
+  [
     "Please Log In",
     "Συνδεθείτε"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Στοιχεία που ταιριάζουν: {0} (ξεκλειδώστε την εφαρμογή για προβολή)"
-  ],
-  [
-    "Open in sidebar",
-    "Άνοιγμα στην πλαϊνή γραμμή"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

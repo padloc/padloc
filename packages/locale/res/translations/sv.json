@@ -2264,12 +2264,8 @@
     "Visa Padloc i inloggningsfält"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "Välj konton intill inloggningsfälten"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "Upplåsning och nycklar öppnas alltid i webbläsarens popupfönster."
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "Dölj ikonen här tills webbläsaren startas om"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "Webbplats"
   ],
   [
-    "Fill password",
-    "Fyll i lösenord"
-  ],
-  [
-    "Fill username",
-    "Fyll i användarnamn"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "Bara en del av formuläret fylldes i. Kontrollera sidan innan du fortsätter."
   ],
@@ -2992,28 +2988,28 @@
     "Sidan har ändrats eller begäran har löpt ut. Öppna Padloc igen och försök på nytt."
   ],
   [
-    "Open Padloc",
-    "Öppna Padloc"
-  ],
-  [
     "Use passkey",
     "Använd nyckel"
-  ],
-  [
-    "Search accounts",
-    "Sök konton"
-  ],
-  [
-    "Fill email",
-    "Fyll i e-postadress"
   ],
   [
     "Fill login",
     "Fyll i inloggningsuppgifter"
   ],
   [
+    "Fill password",
+    "Fyll i lösenord"
+  ],
+  [
     "Fill code",
     "Fyll i kod"
+  ],
+  [
+    "Fill email",
+    "Fyll i e-postadress"
+  ],
+  [
+    "Fill username",
+    "Fyll i användarnamn"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "Öppna Padloc för att se valven som har delats med dig."
   ],
   [
+    "Open Padloc",
+    "Öppna Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "Om det var du behöver du inte göra något."
   ],
@@ -3776,6 +3776,10 @@
     "Det gick inte att starta biometrisk upplåsning."
   ],
   [
+    "Open in sidebar",
+    "Öppna i sidofältet"
+  ],
+  [
     "Please Log In",
     "Logga in"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Matchande poster: {0} (lås upp för att visa dem)"
-  ],
-  [
-    "Open in sidebar",
-    "Öppna i sidofältet"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

@@ -2264,12 +2264,8 @@
     "在登入欄位顯示 Padloc"
   ],
   [
-    "Choose accounts beside sign-in fields",
-    "在登入欄位旁選擇帳號"
-  ],
-  [
-    "Unlocking and passkeys always open in the browser popup.",
-    "解鎖和通行密鑰一律在瀏覽器的彈出式視窗中開啟。"
+    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    ""
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -2282,6 +2278,14 @@
   [
     "Hide the icon here until browser restart",
     "在此網站隱藏圖示，直到重新啟動瀏覽器"
+  ],
+  [
+    "Highlight matching inputs on hover",
+    ""
+  ],
+  [
+    "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Please enter your current password!",
@@ -2976,14 +2980,6 @@
     "網站"
   ],
   [
-    "Fill password",
-    "填入密碼"
-  ],
-  [
-    "Fill username",
-    "填入使用者名稱"
-  ],
-  [
     "Only part of the form was filled. Check the page before continuing.",
     "表單只填寫了一部分。請先檢查頁面再繼續。"
   ],
@@ -2992,28 +2988,28 @@
     "頁面已變更或要求已過期。請重新開啟 Padloc 再試一次。"
   ],
   [
-    "Open Padloc",
-    "開啟 Padloc"
-  ],
-  [
     "Use passkey",
     "使用通行密鑰"
-  ],
-  [
-    "Search accounts",
-    "搜尋帳號"
-  ],
-  [
-    "Fill email",
-    "填入電子郵件地址"
   ],
   [
     "Fill login",
     "填入登入資訊"
   ],
   [
+    "Fill password",
+    "填入密碼"
+  ],
+  [
     "Fill code",
     "填入驗證碼"
+  ],
+  [
+    "Fill email",
+    "填入電子郵件地址"
+  ],
+  [
+    "Fill username",
+    "填入使用者名稱"
   ],
   [
     "One-Time Password",
@@ -3504,6 +3500,10 @@
     "開啟 Padloc 即可查看與您共享的密碼庫。"
   ],
   [
+    "Open Padloc",
+    "開啟 Padloc"
+  ],
+  [
     "If this was you, no action is needed.",
     "如果這是您本人的操作，就不需要採取任何行動。"
   ],
@@ -3776,6 +3776,10 @@
     "無法啟動生物辨識解鎖。"
   ],
   [
+    "Open in sidebar",
+    "在側邊欄開啟"
+  ],
+  [
     "Please Log In",
     "請登入"
   ],
@@ -3786,10 +3790,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "符合的項目：{0} 個（解鎖後即可查看）"
-  ],
-  [
-    "Open in sidebar",
-    "在側邊欄開啟"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

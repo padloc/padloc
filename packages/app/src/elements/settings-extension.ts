@@ -21,8 +21,8 @@ export class SettingsExtension extends StateMixin(LitElement) {
     @query("#inlineButton")
     private _inlineButton: ToggleButton;
 
-    @query("#pickerButton")
-    private _pickerButton?: ToggleButton;
+    @query("#highlightButton")
+    private _highlightButton?: ToggleButton;
 
     @state()
     private _site?: { origin: string; muted: boolean };
@@ -49,7 +49,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
     private _updateSettings() {
         this.app.setSettings({
             extensionInline: this._inlineButton.active,
-            extensionInlinePicker: this._pickerButton?.active ?? this.state.settings.extensionInlinePicker,
+            extensionHighlight: this._highlightButton?.active ?? this.state.settings.extensionHighlight,
             extensionBadge: this._badgeButton.active,
         });
     }
@@ -98,23 +98,13 @@ export class SettingsExtension extends StateMixin(LitElement) {
                             .label=${$l("Show Padloc on sign-in fields")}
                             reverse
                         ></pl-toggle-button>
-                        ${process.env.PL_EXTENSION_BROWSER === "chromium" && this.state.settings.extensionInline
-                            ? html`<pl-toggle-button
-                                  id="pickerButton"
-                                  .active=${this.state.settings.extensionInlinePicker}
-                                  .label=${$l("Choose accounts beside sign-in fields")}
-                                  reverse
-                              ></pl-toggle-button>`
-                            : null}
-                        ${process.env.PL_EXTENSION_BROWSER === "chromium" &&
-                        this.state.settings.extensionInline &&
-                        this.state.settings.extensionInlinePicker
-                            ? html`<p class="padded small subtle">
-                                  ${$l("Unlocking and passkeys always open in the browser popup.")}
-                              </p>`
-                            : html`<p class="padded small subtle">
-                                  ${$l("The icon opens Padloc. Choose an account in the browser popup to fill it.")}
-                              </p>`}
+                        <p class="padded small subtle">
+                            ${process.env.PL_EXTENSION_BROWSER === "chromium"
+                                ? $l(
+                                      "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead."
+                                  )
+                                : $l("The icon opens Padloc. Choose an account in the browser popup to fill it.")}
+                        </p>
                         ${this.state.settings.extensionInline && this._site
                             ? html`
                                   <pl-button
@@ -129,6 +119,21 @@ export class SettingsExtension extends StateMixin(LitElement) {
                               `
                             : null}
                     </section>
+                    ${process.env.PL_EXTENSION_BROWSER !== "safari"
+                        ? html` <section class="vertically-margined">
+                              <pl-toggle-button
+                                  id="highlightButton"
+                                  .active=${this.state.settings.extensionHighlight}
+                                  .label=${$l("Highlight matching inputs on hover")}
+                                  reverse
+                              ></pl-toggle-button>
+                              <p class="padded small subtle">
+                                  ${$l(
+                                      "Hover over a field in the sidebar to outline its input on the page. Websites can detect the highlight and infer that you have a matching field."
+                                  )}
+                              </p>
+                          </section>`
+                        : null}
                 </pl-scroller>
             </div>
         `;
