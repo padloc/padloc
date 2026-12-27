@@ -296,6 +296,7 @@ export class VaultItemListItem extends LitElement {
                 position: relative;
                 display: flex;
                 overflow-x: auto;
+                overflow-y: hidden;
                 -webkit-overflow-scrolling: touch;
                 scroll-behavior: smooth;
                 pointer-events: auto;
