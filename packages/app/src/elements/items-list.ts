@@ -355,14 +355,13 @@ export class VaultItemListItem extends LitElement {
 
             .item-field[data-highlighted] {
                 isolation: isolate;
-                border-color: var(--color-highlight);
             }
 
             .item-field[data-highlighted] .item-field-label {
                 box-sizing: border-box;
                 height: 100%;
                 border-radius: inherit;
-                box-shadow: inset 0 0 0 1.5px var(--color-highlight);
+                box-shadow: inset 0 0 0 var(--button-primary-border-width) var(--button-primary-border-color);
                 background: color-mix(in srgb, var(--color-highlight) 9%, var(--color-background));
             }
 
@@ -420,10 +419,19 @@ export class VaultItemListItem extends LitElement {
             .item-fields[data-active-tab] .item-action {
                 flex: 0 0 auto;
                 min-width: 0;
-                border: var(--button-primary-border-width) var(--button-primary-border-style)
-                    var(--button-primary-border-color);
+                border: var(--button-primary-border-width) var(--button-primary-border-style) transparent;
+                color: var(--button-transparent-color);
+                background: transparent;
+            }
+
+            .item-fields[data-active-tab] .item-action:is([data-form-focused], :hover, :focus-visible) {
+                border-color: var(--button-primary-border-color);
                 color: var(--button-primary-color);
                 background: var(--button-primary-background);
+            }
+
+            .item-fields .item-action > pl-icon {
+                margin-inline-end: 0.3em;
             }
 
             .item-field:not(:last-child) {
@@ -668,6 +676,7 @@ export class VaultItemListItem extends LitElement {
                         ? html`<button
                               type="button"
                               class="item-field item-action hover click ellipsis"
+                              ?data-form-focused=${!!this.actions?.suggested}
                               title=${login.label}
                               aria-label=${[login.label, item.name].filter(Boolean).join(" · ")}
                               @pointerenter=${(e: PointerEvent) => this._startPreview(e, "login", login)}
