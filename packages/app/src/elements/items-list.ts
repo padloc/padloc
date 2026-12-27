@@ -24,6 +24,7 @@ import "./button";
 import { customElement, property, query, queryAll, state } from "lit/decorators.js";
 import { css, html, LitElement, nothing } from "lit";
 import { cache } from "lit/directives/cache.js";
+import { keyed } from "lit-html/directives/keyed.js";
 import { Button } from "./button";
 import "./item-icon";
 import { iconForAudit, noItemsTextForAudit, titleTextForAudit } from "../lib/audit";
@@ -245,8 +246,8 @@ export class VaultItemListItem extends LitElement {
             return;
         }
 
+        const fieldEl = e.currentTarget as HTMLElement;
         setClipboard(await field.transform(), `${item.name} / ${field.name}`);
-        const fieldEl = e.target as HTMLElement;
         fieldEl.classList.add("copied");
         setTimeout(() => fieldEl.classList.remove("copied"), 1000);
         app.updateLastUsed(item);
@@ -353,11 +354,11 @@ export class VaultItemListItem extends LitElement {
                 min-width: min(9em, 60%);
             }
 
-            .item-field[data-highlighted] {
+            .item-field:is([data-highlighted], .fill-login:hover) {
                 isolation: isolate;
             }
 
-            .item-field[data-highlighted] .item-field-label {
+            .item-field:is([data-highlighted], .fill-login:hover) .item-field-label {
                 box-sizing: border-box;
                 height: 100%;
                 border-radius: inherit;
@@ -416,21 +417,30 @@ export class VaultItemListItem extends LitElement {
                 max-width: 43%;
             }
 
-            .item-fields[data-active-tab] .item-action {
+            .item-fields[data-active-tab] .fill-login {
                 flex: 0 0 auto;
                 min-width: 0;
-                border: var(--button-primary-border-width) var(--button-primary-border-style) transparent;
-                color: var(--button-transparent-color);
+                max-width: 43%;
+                border: 0;
                 background: transparent;
-            }
-
-            .item-fields[data-active-tab] .item-action:is([data-form-focused], :hover, :focus-visible) {
-                border-color: var(--button-primary-border-color);
                 color: var(--button-primary-color);
+                font-weight: var(--button-primary-font-weight);
             }
 
-            .item-fields .item-action > pl-icon {
-                margin-inline-end: 0.3em;
+            .fill-login:not(:hover) .fill-flag {
+                display: none;
+            }
+
+            .fill-login .item-field-label {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.55em;
+                padding-inline: 0.7em;
+            }
+
+            .fill-login pl-icon {
+                flex: none;
             }
 
             .item-field:not(:last-child) {
@@ -646,6 +656,7 @@ export class VaultItemListItem extends LitElement {
     private _renderFields() {
         const { item, vault } = this;
         const login = this.actions?.login;
+        const flag = html`<span aria-hidden="true" class="fill-flag uppercase ellipsis">${$l("Click to fill")}</span>`;
         return html`
             <div class="field-strip">
                 <pl-button
@@ -674,8 +685,7 @@ export class VaultItemListItem extends LitElement {
                     ${login
                         ? html`<button
                               type="button"
-                              class="item-field item-action ellipsis"
-                              ?data-form-focused=${!!this.actions?.suggested}
+                              class="item-field fill-login hover click"
                               title=${login.label}
                               aria-label=${[login.label, item.name].filter(Boolean).join(" · ")}
                               @pointerenter=${(e: PointerEvent) => this._startPreview(e, "login", login)}
@@ -689,14 +699,17 @@ export class VaultItemListItem extends LitElement {
                                   login.run(e);
                               }}
                           >
-                              <pl-icon icon="login" class="inline"></pl-icon>
-                              ${login.label}
+                              ${flag}
+                              <span class="item-field-label">
+                                  <pl-icon icon="login" class="inline"></pl-icon>
+                                  <span class="ellipsis">${login.label}</span>
+                              </span>
                           </button>`
                         : nothing}
                     ${item.fields.map((f: Field, i: number) => {
                         const action = this.actions?.fields.get(f);
                         const highlight = !!action && this.highlighted === f;
-                        return html`
+                        const field = html`
                             <div
                                 class="item-field hover click"
                                 ?data-highlighted=${highlight}
@@ -731,12 +744,7 @@ export class VaultItemListItem extends LitElement {
                                 @pointerleave=${this._endPreview}
                                 @pointercancel=${this._endPreview}
                                 @click=${(e: MouseEvent) => {
-                                    if (!action) {
-                                        // An expired or ineligible suggestion must never copy a
-                                        // value to the clipboard. Let the row open the item.
-                                        if (this.activeTab) return;
-                                        return this._copyField({ vault, item }, i, e);
-                                    }
+                                    if (!action) return this._copyField({ vault, item }, i, e);
                                     e.stopPropagation();
                                     this._endHover();
                                     action.run(e);
@@ -746,11 +754,7 @@ export class VaultItemListItem extends LitElement {
                                     ? nothing
                                     : (e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
                             >
-                                ${highlight
-                                    ? html`<span aria-hidden="true" class="fill-flag uppercase ellipsis"
-                                          >${$l("Click to fill")}</span
-                                      >`
-                                    : nothing}
+                                ${highlight ? flag : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="${f.icon}"></pl-icon>
@@ -770,6 +774,9 @@ export class VaultItemListItem extends LitElement {
                                 </div>
                             </div>
                         `;
+                        // If a suggestion expires during a press, replace the target so
+                        // releasing the pointer cannot turn a fill into a clipboard copy.
+                        return this.activeTab ? keyed(!!action, field) : field;
                     })}
                     ${item.attachments.map(
                         (a) => html`

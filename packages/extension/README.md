@@ -26,12 +26,14 @@ distributing updates.
 
 Grant the extension access to the site and reload existing tabs. The toolbar
 popup opens the vault list for the active site when there are matches. This view
-shows fields even when they are hidden in other lists. Choose **Fill login** for
+shows fields even when they are hidden in other lists. Choose **Fill Login** for
 a pair, or select an individual field marked **Click to fill**. Selecting a
 field replaces only that input, even if it already contains a value. Choosing
-**Fill login** can replace both inputs. Padloc checks that the original inputs
+**Fill Login** can replace both inputs. Padloc checks that the original inputs
 and their values still match the suggestion before writing. For split sign-ins,
-choose a field at each step. Padloc never submits the form.
+choose a field at each step. Fields without a fill action retain their normal
+behavior, such as copying a value or opening a note. Padloc never submits the
+form.
 
 In Chrome, Edge and Firefox, **Open in sidebar** keeps the full Padloc app
 beside the page. It is the last button in the popup's bottom navigation, or at
@@ -64,7 +66,7 @@ for a site until the next browser restart.
 
 **Highlight matching inputs on hover** is off by default. When enabled, hovering
 a fillable field in the popup or sidebar briefly outlines its input on the page.
-Hover over **Fill login** at the start of the field list to preview both inputs.
+Hover over **Fill Login** at the start of the field list to preview both inputs.
 The site can observe this effect and infer that a matching field exists.
 Hovering never fills a value or moves focus.
 

@@ -41,7 +41,7 @@ export function listActions(
                 if (highlight) button.highlight = () => highlight(role);
                 return button;
             };
-            if (role === "login") row.login = fill($l("Fill login"));
+            if (role === "login") row.login = fill($l("Fill Login"));
             else if (ref.index !== undefined) {
                 const field = item.fields[ref.index];
                 const label =
