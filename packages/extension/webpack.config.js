@@ -9,9 +9,17 @@ const { version } = require("./package.json");
 
 const serverUrl = process.env.PL_SERVER_URL || `http://0.0.0.0:${process.env.PL_SERVER_PORT || 3000}`;
 const browserTarget = process.env.PL_EXTENSION_BROWSER || "chromium";
+const inlinePicker = process.env.PL_EXTENSION_INLINE_PICKER === "1";
+if (
+    inlinePicker &&
+    (browserTarget !== "chromium" || !["127.0.0.1", "localhost", "[::1]"].includes(new URL(serverUrl).hostname))
+) {
+    throw new Error("The experimental inline picker requires Chromium and a local test server.");
+}
 const browserManifest = createManifest({
     browserTarget,
     serverUrl,
+    inlinePicker,
     firefoxId: process.env.PL_WEB_EXTENSION_FIREFOX_ID,
     webauthnRpId: process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID,
 });
@@ -26,6 +34,7 @@ const ui = {
     name: "ui",
     entry: {
         ...(browserTarget === "chromium" ? { "icon-theme": resolve(__dirname, "src/icon-theme-document.ts") } : {}),
+        ...(inlinePicker ? { inline: resolve(__dirname, "src/autofill/frame.ts") } : {}),
         popup: resolve(__dirname, "src/popup.ts"),
         content: resolve(__dirname, "src/content.ts"),
         "passkey-page": resolve(__dirname, "src/passkeys/page.ts"),
@@ -76,6 +85,7 @@ const ui = {
             PL_GEOIP_ATTRIBUTION_URL: "",
             PL_APP_NAME: name,
             PL_EXTENSION_BROWSER: browserTarget,
+            PL_EXTENSION_INLINE_PICKER: "0",
             PL_WEB_EXTENSION_FIREFOX_ID: process.env.PL_WEB_EXTENSION_FIREFOX_ID || "",
             PL_SERVER_URL: serverUrl,
             PL_BILLING_ENABLED: null,
@@ -88,6 +98,15 @@ const ui = {
             PL_TERMS_OF_SERVICE: terms_of_service,
         }),
         new CleanWebpackPlugin(),
+        ...(inlinePicker
+            ? [
+                  new HtmlWebpackPlugin({
+                      filename: "inline.html",
+                      chunks: ["inline"],
+                      template: resolve(__dirname, "src/autofill/frame.html"),
+                  }),
+              ]
+            : []),
         ...(browserTarget === "chromium"
             ? [
                   new HtmlWebpackPlugin({

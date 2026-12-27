@@ -22,6 +22,14 @@ Load `packages/extension/dist` as an unpacked extension in
 `chrome://extensions`. Retain the extension's signing key and ID when
 distributing updates.
 
+For a local Chromium experiment, set `PL_EXTENSION_INLINE_PICKER=1` and use a
+loopback `PL_SERVER_URL` when building. Use a synthetic vault. With the icon
+enabled, focusing a recognized input can display matching item names in an
+extension frame. A site can trigger focus and observe the picker's presence. The
+picker requires a separate click for **Fill Field** or **Fill Login**. If it
+cannot fit or verify visibility, use the regular icon or toolbar. Standard
+builds omit the frame.
+
 ### Sign-in autofill
 
 Grant the extension access to the site and reload existing tabs. The toolbar

@@ -3036,6 +3036,10 @@
     "Einmalpasswort"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc konnte die Anfrage nicht abschließen. Prüfe, ob der Tresor synchronisiert werden kann, oder wähle einen anderen Anbieter."
   ],

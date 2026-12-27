@@ -3036,6 +3036,10 @@
     "Hasło jednorazowe"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc nie może zrealizować żądania. Sprawdź, czy sejf może się synchronizować, lub wybierz innego dostawcę."
   ],

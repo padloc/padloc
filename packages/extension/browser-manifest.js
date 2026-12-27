@@ -1,6 +1,6 @@
 const manifest = require("./src/manifest.json");
 
-function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
+function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId, inlinePicker }) {
     if (!["chromium", "firefox", "safari"].includes(browserTarget)) {
         throw new Error("PL_EXTENSION_BROWSER must be chromium, firefox or safari");
     }
@@ -22,6 +22,12 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
     };
     if (browserTarget === "chromium") {
         result.permissions = [...manifest.permissions, "offscreen", "sidePanel"];
+        if (inlinePicker) {
+            result.web_accessible_resources = [
+                ...manifest.web_accessible_resources,
+                { resources: ["inline.html"], matches: ["https://*/*"] },
+            ];
+        }
         result.side_panel = { default_path: "sidebar.html" };
     } else {
         delete result.minimum_chrome_version;

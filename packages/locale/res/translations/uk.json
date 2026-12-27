@@ -3036,6 +3036,10 @@
     "Одноразовий пароль"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc не вдалося виконати запит. Перевірте, чи можна синхронізувати сховище, або виберіть іншого постачальника."
   ],

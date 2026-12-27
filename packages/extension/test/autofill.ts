@@ -2,6 +2,7 @@ import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
+import { placement, unchanged } from "../src/autofill/placement";
 import { loginOptions } from "../src/autofill/options";
 import type { Runtime } from "webextension-polyfill";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
@@ -10,6 +11,32 @@ import { listActions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
 import { prepare, detectLogin } from "../src/autofill/dom";
+
+describe("inline picker placement", () => {
+    const username = { left: 20, top: 200, right: 320, bottom: 240 };
+    const password = { ...username, top: 290, bottom: 330 };
+    const button = { left: 288, top: 207, right: 314, bottom: 233 };
+    it("expands beside the icon on wide pages and above or below the pair on narrow pages", () => {
+        const pair = [username, password];
+        const right = placement(pair, button, 920, 620, true)!;
+        assert.ok(right.left > username.right);
+        assert.ok(right.top <= button.top);
+        const above = placement(pair, button, 380, 620, true)!;
+        assert.ok(above.top + above.height < username.top);
+        assert.ok(above.left >= 0 && above.left + above.width <= 380);
+        const below = placement(pair, { ...button, top: 297, bottom: 323 }, 380, 620, false)!;
+        assert.ok(below.top > password.bottom && below.top + below.height <= 620);
+        assert.ok(below.height < above.height);
+    });
+    it("requires a completely visible, stationary rectangle", () => {
+        assert.equal(placement([username], button, 280, 620, false), undefined);
+        assert.equal(placement([username, password], button, 365, 340, true)!.height, 186);
+        assert.equal(placement([{ ...username, top: -1 }], button, 900, 620, false), undefined);
+        assert.equal(placement([{ ...username, top: 2, bottom: 238 }], button, 360, 245, false), undefined);
+        assert.ok(unchanged(button, button));
+        assert.ok(!unchanged(button, { ...button, left: button.left + 1 }));
+    });
+});
 
 describe("autofill destination", () => {
     it("requires explicit HTTPS origins and preserves non-default ports", () => {

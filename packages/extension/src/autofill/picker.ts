@@ -1,15 +1,21 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { FieldType } from "@padloc/core/src/item";
 import type { PasskeyProvider } from "../passkeys/provider";
 import type { ShortcutAction } from "./shortcut";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
-import { loginOrigin } from "@padloc/core/src/autofill";
+import { loginOrigin, matchesLogin } from "@padloc/core/src/autofill";
 import { loginOptions, Option } from "./options";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
 import {
     Choice,
+    framePort,
+    framePath,
+    InlineData,
+    InlineRow,
+    lifetime,
     Outcome,
     pickerPort,
     sidebarPort,
@@ -61,11 +67,47 @@ export class LoginPicker {
         private restore: () => Promise<UnlockState | null>
     ) {}
 
+    private grants = new Map<
+        number,
+        { token: string; documentId: string; url: string; windowId: number; unlockId: string; until: number }
+    >();
+
+    async grant(tab: Tabs.Tab, documentId: string) {
+        const { id, url, windowId } = tab;
+        if (id === undefined || !url || windowId === undefined) return false;
+        const unlock = await this.restore();
+        const origin = loginOrigin(url);
+        if (
+            !unlock ||
+            !origin ||
+            !passkeyVaults(this.app).some((vault) => {
+                for (const item of vault.items) if (matchesLogin(item, origin)) return true;
+                return false;
+            })
+        )
+            return false;
+        const grant = {
+            token: crypto.randomUUID(),
+            documentId,
+            url,
+            windowId,
+            unlockId: unlock.unlockId,
+            until: Date.now() + 5000,
+        };
+        this.grants.set(id, grant);
+        setTimeout(() => {
+            if (this.grants.get(id) === grant) this.grants.delete(id);
+        }, 5000);
+        return grant.token;
+    }
+
     cancel() {
+        this.grants.clear();
         this.transport.cancel();
     }
 
     connect(port: Runtime.Port) {
+        if (process.env.PL_EXTENSION_INLINE_PICKER === "1" && port.name === framePort) return this.connectFrame(port);
         if (port.name === sidebarPort) return this.connectSidebar(port);
         if (port.name !== pickerPort) return;
         const sender = port.sender;
@@ -164,6 +206,134 @@ export class LoginPicker {
         port.onMessage.addListener(start);
     }
 
+    // Send only item names and opaque actions to the authenticated extension
+    // frame. Keep the rest of each record, including usernames, in the worker.
+    private inlineRows(target: FillSession) {
+        const { refs } = this.candidates({ origin: target.origin, action: target.action, request: undefined }, false);
+        const groups = new Map<string, Candidate[]>();
+        for (const ref of refs.values()) {
+            const key = JSON.stringify([ref.vaultId, ref.itemId]);
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key)!.push(ref);
+        }
+        const rows: InlineRow[] = [];
+        const allowed = new Map<string, Candidate>();
+        const sorted = Array.from(groups.values()).sort((a, b) => b[0].used - a[0].used);
+        for (const group of sorted) {
+            const first = group[0];
+            const item = this.app.getVault(first.vaultId)?.items.get(first.itemId);
+            if (!item) continue;
+            const fields = group.filter((ref) => ref.action === target.focused);
+            const usernames = fields.filter(
+                (ref) =>
+                    ref.action === "username" &&
+                    ref.index !== undefined &&
+                    item.fields[ref.index].type === FieldType.Username
+            );
+            const choices = usernames.length ? usernames : fields;
+            // Keep ambiguous fields in the extension's full matching list.
+            if (choices.length !== 1) continue;
+            const field = choices[0];
+            const login = group.find((ref) => ref.action === "login");
+            allowed.set(field.id, field);
+            if (login) allowed.set(login.id, login);
+            rows.push({ name: item.name, field: field.id, login: login?.id });
+        }
+        return { rows, allowed };
+    }
+
+    private connectFrame(port: Runtime.Port) {
+        const sender = port.sender as
+            | (Runtime.MessageSender & { origin?: string; documentLifecycle?: string })
+            | undefined;
+        const id = sender?.tab?.id;
+        if (
+            id === undefined ||
+            sender?.id !== browser.runtime.id ||
+            !sender.frameId ||
+            sender.frameId < 1 ||
+            sender.url !== browser.runtime.getURL(framePath) ||
+            sender.origin !== browser.runtime.getURL("").slice(0, -1) ||
+            sender.documentLifecycle !== "active"
+        )
+            return port.disconnect();
+        let closed = false;
+        let session: FillSession | undefined;
+        const close = () => {
+            if (closed) return;
+            closed = true;
+            session?.close();
+            port.disconnect();
+        };
+        port.onDisconnect.addListener(close);
+        const start = (data: unknown) => {
+            port.onMessage.removeListener(start);
+            void this.run(async () => {
+                const grant = this.grants.get(id);
+                if (
+                    !grant ||
+                    !data ||
+                    typeof data !== "object" ||
+                    !("token" in data) ||
+                    grant.token !== data.token ||
+                    grant.until <= Date.now() ||
+                    sender.tab?.url !== grant.url ||
+                    sender.tab.windowId !== grant.windowId
+                )
+                    return;
+                this.grants.delete(id);
+                const active = async () => {
+                    const tab = await browser.tabs.get(id);
+                    if (
+                        closed ||
+                        !tab.active ||
+                        tab.url !== grant.url ||
+                        tab.windowId !== grant.windowId ||
+                        this.app.settings.extensionInline === "never" ||
+                        !(await browser.windows.get(grant.windowId)).focused
+                    )
+                        return;
+                    const key = "mute:" + loginOrigin(grant.url);
+                    if (!(await browser.storage.session.get(key))[key]) return tab;
+                };
+                const unlock = await this.restore();
+                if (unlock?.unlockId !== grant.unlockId) return;
+                const tab = await active();
+                if (!tab || closed) return;
+                const target = await this.transport.prepare(tab, { inline: grant });
+                session = target;
+                if (!target || !target.focused || !target.active || closed) {
+                    target?.close();
+                    return;
+                }
+                target.onClose = close;
+                const { rows, allowed } = this.inlineRows(target);
+                if (!rows.length) return;
+                const choose = (key: unknown) => {
+                    port.onMessage.removeListener(choose);
+                    const ref = typeof key === "string" && allowed.get(key);
+                    if (!ref) return close();
+                    void this.run(async () => {
+                        if ((await active()) && !closed && target.active) await this.fill(target, grant.unlockId, ref);
+                    }).then(close, close);
+                };
+                port.onMessage.addListener(choose);
+                port.postMessage({
+                    origin: target.origin,
+                    rows,
+                    fieldLabel: $l("Fill Field"),
+                    loginLabel: $l("Fill Login"),
+                    closeLabel: $l("Close"),
+                    expires: Math.min(Date.now() + lifetime, unlock.expiresAt ?? Infinity),
+                } satisfies InlineData);
+                return true;
+            }).then((shown) => {
+                if (!shown) close();
+            }, close);
+        };
+        port.onMessage.addListener(start);
+    }
+
     // A sidebar can stay open indefinitely. Display safe metadata now and
     // prepare a fresh, document-bound fill only on explicit selection.
     private connectSidebar(port: Runtime.Port) {
@@ -221,7 +391,7 @@ export class LoginPicker {
                             return "changed";
                         const tab = await active();
                         if (!tab || !(await browser.windows.get(windowId)).focused || closed) return "changed";
-                        session = await this.transport.prepare(tab, undefined, field.token);
+                        session = await this.transport.prepare(tab, { sidebarToken: field.token });
                         if (closed || !session || session.origin !== origin || session.action !== field.action)
                             return "changed";
                         return this.fill(session, unlockId, ref);
@@ -271,7 +441,7 @@ export class LoginPicker {
         const origin = tab.url && loginOrigin(tab.url);
         if (!origin || !(await this.shortcutsEnabled(origin))) return "changed";
         if (!unlock) return "choose";
-        const target = await this.transport.prepare(tab, undefined, undefined, token);
+        const target = await this.transport.prepare(tab, { shortcutToken: token });
         if (!target) return "changed";
         try {
             if (

@@ -21,7 +21,16 @@ export class FillTransport {
         for (const session of this.sessions) session.close();
     }
 
-    async prepare(tab: Tabs.Tab, role?: Role, sidebarToken?: string, shortcutToken?: string) {
+    async prepare(
+        tab: Tabs.Tab,
+        options: {
+            role?: Role;
+            sidebarToken?: string;
+            shortcutToken?: string;
+            inline?: { token: string; documentId: string };
+        } = {}
+    ) {
+        const { role, sidebarToken, shortcutToken, inline } = options;
         const { id, url, windowId } = tab;
         if (windowId === undefined || id === undefined || !url || !url.startsWith("https://") || !tab.active) return;
         const origin = loginOrigin(url);
@@ -35,7 +44,7 @@ export class FillTransport {
                 if (!this.probes.delete(name)) return;
                 clearTimeout(timer);
                 const sender = port?.sender as
-                    | (Runtime.MessageSender & { documentLifecycle?: string; origin?: string })
+                    | (Runtime.MessageSender & { documentId?: string; documentLifecycle?: string; origin?: string })
                     | undefined;
                 if (
                     !port ||
@@ -43,6 +52,7 @@ export class FillTransport {
                     sender.tab?.id !== id ||
                     sender.tab.windowId !== windowId ||
                     sender.frameId !== 0 ||
+                    (inline && sender.documentId !== inline.documentId) ||
                     sender.url !== url ||
                     sender.origin !== origin ||
                     (sender.documentLifecycle !== undefined && sender.documentLifecycle !== "active")
@@ -101,7 +111,11 @@ export class FillTransport {
             // This probe has no secrets. Only the responding document's own port
             // can receive values, even if a navigation reuses the same frame ID.
             void browser.tabs
-                .sendMessage(id, { type: "prepareFill", token, role, sidebarToken, shortcutToken }, { frameId: 0 })
+                .sendMessage(
+                    id,
+                    { type: "prepareFill", token, role, sidebarToken, shortcutToken, inlineToken: inline?.token },
+                    { frameId: 0 }
+                )
                 .then(
                     (ok) => {
                         if (!ok) finish();
@@ -116,6 +130,7 @@ export class FillSession {
     private expires = Date.now() + lifetime;
     private timer = setTimeout(() => this.close(), lifetime);
     private closed = false;
+    onClose?: () => void;
     private result?: (outcome: Outcome) => void;
     constructor(
         private port: Runtime.Port,
@@ -145,6 +160,7 @@ export class FillSession {
         this.closed = true;
         clearTimeout(this.timer);
         this.remove();
+        this.onClose?.();
         this.result?.("changed");
         this.port.disconnect();
     }

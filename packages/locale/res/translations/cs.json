@@ -3036,6 +3036,10 @@
     "Jednorázové heslo"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc nemohl požadavek dokončit. Zkontrolujte, zda lze trezor synchronizovat, nebo zvolte jiného poskytovatele."
   ],

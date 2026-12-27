@@ -3036,6 +3036,10 @@
     "일회용 비밀번호"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc에서 요청을 완료할 수 없습니다. 보관함을 동기화할 수 있는지 확인하거나 다른 제공업체를 선택하세요."
   ],

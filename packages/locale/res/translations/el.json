@@ -3036,6 +3036,10 @@
     "Κωδικός μίας χρήσης"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Το Padloc δεν μπόρεσε να ολοκληρώσει το αίτημα. Ελέγξτε αν μπορεί να συγχρονιστεί το θησαυροφυλάκιο ή επιλέξτε άλλον πάροχο."
   ],

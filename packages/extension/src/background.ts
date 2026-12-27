@@ -74,8 +74,13 @@ class ExtensionBackground {
                 msg &&
                 typeof msg === "object" &&
                 "type" in msg &&
-                (msg.type === "inlineLabel" || msg.type === "openFromField" || msg.type === "fillShortcut")
+                (msg.type === "inlineLabel" ||
+                    msg.type === "openFromField" ||
+                    msg.type === "fillShortcut" ||
+                    (process.env.PL_EXTENSION_INLINE_PICKER === "1" && msg.type === "beginInline"))
             ) {
+                if (msg.type === "beginInline")
+                    return this._run(() => this._inline(sender, "beginInline")).catch(() => false);
                 if (msg.type === "fillShortcut") {
                     if (
                         !("token" in msg) ||
@@ -243,7 +248,7 @@ class ExtensionBackground {
             const { version } = await browser.runtime.getBrowserInfo();
             if (!(parseInt(version, 10) >= 149)) return false;
         }
-        if (shortcut) {
+        if (shortcut || operation === "beginInline") {
             if (!tab.active || tab.url !== url || tab.windowId === undefined) return false;
             const active = await browser.tabs.get(tab.id);
             if (
@@ -253,6 +258,10 @@ class ExtensionBackground {
                 !(await browser.windows.get(tab.windowId)).focused
             )
                 return false;
+            if (!shortcut) {
+                if (!documentId || documentLifecycle !== "active") return false;
+                return this._picker.grant(active, documentId);
+            }
             return this._picker.shortcut(active, shortcut.token, shortcut.action);
         }
         if (operation === "inlineLabel") {
@@ -465,7 +474,7 @@ class ExtensionBackground {
     private async _contextMenuClicked(menuItemId: string, tab: Tabs.Tab) {
         const ref = this._fields.get(menuItemId);
         if (!ref || (await this._restoreUnlockState())?.unlockId !== ref.unlockId) return;
-        const session = await this._fills.prepare(tab, ref.role);
+        const session = await this._fills.prepare(tab, { role: ref.role });
         if (!session) return;
         try {
             if (!(await refreshLoginVault(this.app, ref.vaultId))) return;

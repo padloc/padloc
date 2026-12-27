@@ -20,6 +20,7 @@ if (Number(process.versions.node.split(".")[0]) < 18) {
 }
 const browserTarget = process.env.PL_EXTENSION_BROWSER || "chromium";
 const isSafari = browserTarget === "safari";
+const inlinePicker = browserTarget === "chromium" && existsSync(resolve(__dirname, "../dist/inline.html"));
 const extensionScheme = isSafari
     ? "safari-web-extension"
     : browserTarget === "firefox"
@@ -895,7 +896,7 @@ describe("built MV3 worker lifecycle", function () {
                 popups++;
             };
         try {
-            assert.equal(await worker.message({ type: "beginInline" }, top), undefined);
+            if (!inlinePicker) assert.equal(await worker.message({ type: "beginInline" }, top), undefined);
             const chrome = browserTarget === "chromium";
             const labels = await label();
             if (isSafari) assert.equal(labels, false);
@@ -955,6 +956,124 @@ describe("built MV3 worker lifecycle", function () {
             await worker.message({ type: "state-changed" });
         }
     });
+    it("authenticates inline sessions and only delivers the chosen login or field", async function () {
+        if (!inlinePicker) return;
+        const tab = await worker.browser.tabs.get();
+        const runtime = worker.browser.runtime;
+        const top = {
+            id: runtime.id,
+            documentId: "top-document",
+            documentLifecycle: "active",
+            frameId: 0,
+            tab,
+            url: tab.url,
+            origin: new URL(tab.url).origin,
+        };
+        const frame = {
+            ...top,
+            frameId: 7,
+            documentId: "frame",
+            origin: runtime.getURL("").slice(0, -1),
+            url: runtime.getURL("inline.html"),
+        };
+        const grant = (source = top) => worker.message({ type: "beginInline" }, source);
+        const connect = async (token: string, sender = frame) => {
+            const onMessage = event(),
+                onDisconnect = event(),
+                messages: any[] = [];
+            let closed = false;
+            runtime.onConnect.emit({
+                name: "padloc-inline-picker",
+                sender,
+                onMessage,
+                onDisconnect,
+                postMessage: (msg: unknown) => messages.push(msg),
+                disconnect: () => {
+                    closed = true;
+                    onDisconnect.emit();
+                },
+            });
+            onMessage.emit({ token });
+            await flush();
+            return {
+                onMessage,
+                messages,
+                onDisconnect,
+                get closed() {
+                    return closed;
+                },
+            };
+        };
+        assert.equal(await grant({ ...top, frameId: 2 }), undefined);
+        const once = await grant();
+        assert.equal(typeof once, "string");
+        assert.ok((await connect("unguessed")).closed);
+        assert.ok((await connect(once, { ...frame, url: runtime.getURL("inline.html#other") })).closed);
+        assert.ok((await connect(once, { ...frame, origin: top.origin })).closed);
+        assert.ok((await connect(once, { ...frame, frameId: 0 })).closed);
+        assert.ok((await connect(once, { ...frame, tab: { ...tab, id: 22 } })).closed);
+        const opened = await connect(once);
+        assert.equal(opened.messages[0].rows.length, 1);
+        assert.equal(opened.messages[0].rows[0].name, "Example Login");
+        assert.doesNotMatch(
+            JSON.stringify(opened.messages),
+            /test-login|test-only-secret|JBSWY|unlockId|masterKey|test-vault|test-item/
+        );
+        assert.ok((await connect(once)).closed, "cannot replay grant");
+        opened.onDisconnect.emit();
+        assert.ok((await connect(await grant({ ...top, documentId: "previous" }))).closed);
+        const expired = await grant();
+        clock.now += 5001;
+        assert.ok((await connect(expired)).closed);
+        clock.now -= 5001;
+        const before = worker.fills.length;
+        const activity = session[unlockStateKey].lastActivity;
+        for (const action of ["username", "password", "login", "inactive", "unknown", "disconnect"]) {
+            worker.setFocused(action === "password" ? "password" : "username");
+            const view = await connect(await grant());
+            const row = view.messages[0].rows[0];
+            assert.ok(row.field && row.login && row.field !== row.login);
+            assert.equal(worker.fills.length, before);
+            assert.equal(session[unlockStateKey].lastActivity, activity);
+            if (action === "inactive") tab.active = false;
+            if (action === "disconnect") view.onDisconnect.emit();
+            view.onMessage.emit(action === "unknown" ? "other" : action === "login" ? row.login : row.field);
+            view.onMessage.emit(row.login);
+            await flush();
+            tab.active = true;
+            if (["username", "password", "login"].includes(action)) {
+                assert.equal(worker.fills.length, before + 1);
+                assert.deepEqual(
+                    Object.keys(worker.fills.pop()),
+                    action === "login" ? ["username", "password"] : [action]
+                );
+            }
+            assert.equal(worker.fills.length, before);
+        }
+        const original = tab.url;
+        try {
+            tab.url = top.url = "https://example.org/login";
+            top.origin = "https://example.org";
+            worker.setFocused("username");
+            worker.setManualText(true);
+            assert.ok((await connect(await grant())).closed);
+            worker.setFocused("password");
+            const password = await connect(await grant());
+            assert.equal(password.messages[0].rows[0].name, "Legacy login");
+            assert.equal(password.messages[0].rows[0].login, undefined);
+            password.onDisconnect.emit();
+            tab.url = top.url = "https://multiple.example/login";
+            top.origin = "https://multiple.example";
+            const multiple = await connect(await grant());
+            assert.equal(multiple.messages[0].rows.length, 2);
+            multiple.onDisconnect.emit();
+        } finally {
+            tab.url = original;
+            worker.setFocused("username");
+            worker.setManualText(false);
+        }
+    });
+
     it("limits page shortcuts to one account, the exact focused role and an active top document", async function () {
         if (isSafari) return;
         const tab = await worker.browser.tabs.get();
@@ -1731,8 +1850,16 @@ describe(`${browserTarget} MV3 package`, () => {
         assert.ok(manifest.permissions.includes("scripting"));
         assert.ok(manifest.content_security_policy.extension_pages.includes("frame-src 'self' blob:"));
         const resources = manifest.web_accessible_resources.flatMap((group: any) => group.resources);
-        assert.ok(!resources.includes("inline.html"));
-        assert.ok(!existsSync(resolve(directory, "inline.js")));
+        assert.equal(resources.includes("inline.html"), inlinePicker);
+        assert.equal(existsSync(resolve(directory, "inline.js")), inlinePicker);
+        if (inlinePicker)
+            assert.deepEqual(
+                manifest.web_accessible_resources.find((g: any) => g.resources.includes("inline.html")),
+                {
+                    resources: ["inline.html"],
+                    matches: ["https://*/*"],
+                }
+            );
         if (!isSafari) {
             assert.match(readFileSync(resolve(directory, "sidebar.html"), "utf8"), /popup\.js/);
         }

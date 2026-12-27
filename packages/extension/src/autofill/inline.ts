@@ -1,6 +1,7 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
-import { detectLogin, loginForms } from "./dom";
+import { mountSurface, Surface } from "./surface";
+import { detectLogin, loginForms, sameTargets } from "./dom";
 import { shortcutAction, ShortcutTarget } from "./shortcut";
 import type { SidebarTarget } from "./sidebar-target";
 import type { LauncherLabels } from "./protocol";
@@ -9,6 +10,43 @@ import type { LauncherLabels } from "./protocol";
 export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: ShortcutTarget) {
     let labels: LauncherLabels | false = false;
     let generation = 0;
+    let surface: Surface | undefined;
+    let attempted: HTMLInputElement | undefined;
+    const closePicker = () => {
+        surface?.close();
+        surface = undefined;
+    };
+    const expand = async (field: HTMLInputElement, icon: HTMLElement, multiple: boolean) => {
+        if (
+            attempted === field ||
+            !document.hasFocus() ||
+            !field.matches(":focus") ||
+            !icon.getBoundingClientRect().width
+        )
+            return;
+        const targets = detectLogin(field);
+        if (!targets) return;
+        const value = field.value;
+        attempted = field;
+        closePicker();
+        try {
+            const token = await browser.runtime.sendMessage({ type: "beginInline" });
+            if (
+                typeof token !== "string" ||
+                attempted !== field ||
+                value !== field.value ||
+                !icon.isConnected ||
+                !icon.getBoundingClientRect().width ||
+                !sameTargets(targets, detectLogin(field))
+            )
+                return;
+            surface = mountSurface(field, targets, token, icon, multiple, () => {
+                surface = undefined;
+            });
+        } catch {
+            // A blocked frame leaves the regular launcher available.
+        }
+    };
     let timer: number | undefined;
     const buttons = new Map<HTMLInputElement, ReturnType<typeof show>>();
     const changes = new MutationObserver((records) => {
@@ -75,6 +113,9 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
             const button = buttons.get(field);
             if (button) button.update(labels.shortcuts);
             else buttons.set(field, show(field, labels, open, refresh));
+            if (process.env.PL_EXTENSION_INLINE_PICKER === "1") {
+                void expand(field, buttons.get(field)!.host, !labels.shortcuts);
+            }
         }
         if (labels.visibility === "always") {
             changes.observe(document, {
@@ -111,6 +152,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         if (id !== generation) return;
         if (!next || !next.open || !labels || next.visibility !== labels.visibility || next.open !== labels.open)
             clear();
+        if (!next) closePicker();
         labels = next;
         clearTimeout(timer);
         update();
@@ -145,11 +187,21 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     };
     window.addEventListener("blur", blur);
     window.addEventListener("focus", refresh);
-    document.addEventListener("focusout", blur, true);
+    document.addEventListener(
+        "focusout",
+        () => {
+            attempted = undefined;
+            blur();
+        },
+        true
+    );
     document.addEventListener(
         "keydown",
         (event) => {
-            if (event.key === "Escape") dismiss();
+            if (event.key === "Escape") {
+                if (surface) closePicker();
+                else dismiss();
+            }
         },
         true
     );
@@ -167,7 +219,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     );
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh, { once: true });
     else void refresh();
-    return refresh;
+    return { refresh, closePicker, claim: (token: string) => surface?.claim(token) };
 }
 
 // Ignore our own overlay when checking for controls under the launcher or hints.
@@ -325,6 +377,7 @@ function show(
     window.addEventListener("scroll", position, true);
     position();
     return {
+        host,
         update: (enabled: boolean) => {
             shortcutsEnabled = enabled;
             position();

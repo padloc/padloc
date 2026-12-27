@@ -3036,6 +3036,10 @@
     "Engangspassord"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc kunne ikke fullføre forespørselen. Kontroller at hvelvet kan synkroniseres, eller velg en annen leverandør."
   ],

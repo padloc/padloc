@@ -1,5 +1,20 @@
 import type { LoginAction } from "@padloc/core/src/autofill";
 
+export const framePort = "padloc-inline-picker";
+export const framePath = "inline.html";
+export interface InlineRow {
+    name: string;
+    field: string;
+    login?: string;
+}
+export interface InlineData {
+    origin: string;
+    expires: number;
+    rows: InlineRow[];
+    fieldLabel: string;
+    loginLabel: string;
+    closeLabel: string;
+}
 export const fillPort = "padloc-fill:";
 export const lifetime = 30000;
 export type Role = "password" | "username" | "totp";

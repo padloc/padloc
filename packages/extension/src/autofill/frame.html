@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>Padloc</title>
+        <style>
+            @font-face {
+                font-family: Nunito;
+                src: url("Nunito-600.woff2");
+                font-weight: 600;
+            }
+            :root {
+                color-scheme: light dark;
+                --paper: #fff;
+                --ink: #212a33;
+                --muted: #526371;
+                --line: #e1e7eb;
+                --hover: #f0f5f6;
+                --tint: #e5f7f5;
+                --border: #a4d9d4;
+                --teal: #076f68;
+                --strong: #cff0ec;
+                font: 600 13px/1.2 Nunito, system-ui, sans-serif;
+                user-select: none;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --paper: #222830;
+                    --ink: #fafbfd;
+                    --muted: #bdc9d2;
+                    --line: #39434c;
+                    --hover: #343d46;
+                    --tint: #193e3e;
+                    --border: #396963;
+                    --teal: #8de5db;
+                    --strong: #265651;
+                }
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                overflow: hidden;
+                background: transparent;
+            }
+            main {
+                height: 100vh;
+                background: var(--paper);
+                color: var(--ink);
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                overflow: hidden;
+            }
+            header {
+                height: 38px;
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                padding: 0 7px 0 12px;
+                color: var(--muted);
+                border-bottom: 1px solid var(--line);
+                background: linear-gradient(110deg, var(--tint), var(--paper) 85%);
+            }
+            header svg {
+                width: 18px;
+                height: 18px;
+                flex: none;
+            }
+            header span {
+                flex: 1;
+                font-size: 12px;
+            }
+            header span,
+            bdi {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            section {
+                max-height: calc(100vh - 42px);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                scrollbar-width: thin;
+            }
+            article {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                height: 72px;
+                gap: 5px 8px;
+                padding: 8px 12px;
+                grid-template-rows: 19px 31px;
+            }
+            article + article {
+                border-top: 1px solid var(--line);
+            }
+            bdi {
+                grid-column: 1 / -1;
+                font-size: 15px;
+            }
+            button {
+                font: inherit;
+                color: inherit;
+                background: transparent;
+                border-radius: 8px;
+                cursor: pointer;
+                border: 1px solid var(--line);
+                transition: background 100ms, transform 100ms;
+            }
+            button:hover,
+            button:focus-visible {
+                background: var(--hover);
+            }
+            button:active {
+                transform: scale(0.97);
+            }
+            button:focus-visible {
+                outline: 2px solid var(--teal);
+            }
+            button:only-of-type {
+                grid-column: 1 / -1;
+            }
+            article button:last-child {
+                background: var(--tint);
+                color: var(--teal);
+                border-color: var(--border);
+            }
+            article button:last-child:hover {
+                background: var(--strong);
+            }
+            #close {
+                font: 18px/1 system-ui;
+                width: 26px;
+                height: 26px;
+                border: none;
+                padding: 0;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                button {
+                    transition: none;
+                    transform: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main hidden>
+            <header><span></span><button id="close" type="button">×</button></header>
+            <section></section>
+        </main>
+    </body>
+</html>
