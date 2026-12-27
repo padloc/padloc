@@ -427,7 +427,6 @@ export class VaultItemListItem extends LitElement {
             .item-fields[data-active-tab] .item-action:is([data-form-focused], :hover, :focus-visible) {
                 border-color: var(--button-primary-border-color);
                 color: var(--button-primary-color);
-                background: var(--button-primary-background);
             }
 
             .item-fields .item-action > pl-icon {
@@ -675,7 +674,7 @@ export class VaultItemListItem extends LitElement {
                     ${login
                         ? html`<button
                               type="button"
-                              class="item-field item-action hover click ellipsis"
+                              class="item-field item-action ellipsis"
                               ?data-form-focused=${!!this.actions?.suggested}
                               title=${login.label}
                               aria-label=${[login.label, item.name].filter(Boolean).join(" · ")}
