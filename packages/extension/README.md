@@ -37,10 +37,12 @@ form.
 
 In Chrome, Edge and Firefox, **Open in sidebar** keeps the full Padloc app
 beside the page. It is the last button in the popup's bottom navigation, or at
-the top right before unlocking. The sidebar follows the active tab. Focus a
-supported sign-in input to highlight a suggested field. Hover or tab to another
-compatible field to preview that choice. Use the item title to open the item as
-usual. Website passkey approval stays in the popup.
+the top right before unlocking. The sidebar follows the active tab. When Padloc
+finds one unambiguous username and password pair, **Fill Login** is available
+before either field has focus. Fields that copy to the clipboard show **Click to
+copy** on hover. Focus a supported sign-in input to highlight a suggested field.
+Hover or tab to another compatible field to preview that choice. Use the item
+title to open the item as usual. Website passkey approval stays in the popup.
 
 Changing tabs or navigating invalidates the previous field selection. The
 sidebar shares the extension's unlock session. Website focus changes and

@@ -209,7 +209,8 @@ export class LoginPicker {
                 if (!(await active())) return false;
                 const { choices, refs } = this.candidates(
                     { origin, action: field.action, request: undefined },
-                    field.allowText === true
+                    field.allowText === true,
+                    field.focused === undefined
                 );
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
@@ -259,7 +260,11 @@ export class LoginPicker {
         }));
     }
 
-    private candidates(target: Pick<FillSession, "origin" | "action" | "request">, allowText: boolean) {
+    private candidates(
+        target: Pick<FillSession, "origin" | "action" | "request">,
+        allowText: boolean,
+        fullLoginOnly = false
+    ) {
         const rows: Candidate[] = [];
         const refs = new Map<string, Candidate>();
         for (const vault of passkeyVaults(this.app)) {
@@ -269,6 +274,7 @@ export class LoginPicker {
                 let primary: Candidate | undefined;
                 for (const option of options) {
                     const { username, action, index, label } = option;
+                    if (fullLoginOnly && action !== "login") continue;
                     const ref: Candidate = {
                         id: crypto.randomUUID(),
                         action,

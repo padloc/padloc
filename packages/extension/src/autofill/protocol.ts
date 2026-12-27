@@ -34,7 +34,8 @@ export const sidebarPath = "sidebar.html";
 export interface FieldFocus {
     token: string;
     action: LoginStep;
-    focused: Role;
+    // Without a focused input only a complete login can be offered.
+    focused?: Role;
     allowText?: boolean;
 }
 export function isFieldFocus(data: unknown): data is FieldFocus {
@@ -42,6 +43,8 @@ export function isFieldFocus(data: unknown): data is FieldFocus {
     if (!field || typeof field.token !== "string" || !field.token || !field.action) return false;
     if (field.allowText && (field.focused !== "username" || field.action === "email")) return false;
     switch (field.focused) {
+        case undefined:
+            return field.action === "login";
         case "username":
             return ["username", "email", "login"].includes(field.action);
         case "password":

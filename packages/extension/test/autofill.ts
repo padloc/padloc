@@ -297,6 +297,87 @@ describe("autofill document", () => {
         assert.equal(allowsText(targets), false);
     });
 
+    it("offers a full login before focus without suggesting or releasing individual fields", () => {
+        document.body.innerHTML = '<form method="post"><input autocomplete="username"><input type="password"></form>';
+        const [name, password] = Array.from(document.querySelectorAll("input"));
+        const outlined = new Set<HTMLInputElement>();
+        for (const input of [name, password]) {
+            input.animate = () => {
+                outlined.add(input);
+                return { cancel: () => outlined.delete(input) } as unknown as Animation;
+            };
+        }
+        const { target, messages, preview, disconnect } = observeSidebar();
+        const { token } = messages[0];
+        assert.deepEqual(messages, [{ token, action: "login" }]);
+        preview({ token, role: "password" });
+        assert.equal(outlined.size, 0);
+        preview({ token, role: "login" });
+        assert.deepEqual([...outlined], [name, password]);
+        assert.equal(document.activeElement, document.body);
+        const choice = target.claim(token)!;
+        assert.equal(outlined.size, 0);
+        assert.equal(target.claim(token), undefined);
+        assert.equal(choice.write({ password: "example" }, "password"), "changed");
+        assert.equal(password.value, "");
+        assert.equal(choice.write({ username: "test", password: "example" }), "filled");
+        assert.deepEqual([name.value, password.value], ["test", "example"]);
+        disconnect();
+    });
+
+    it("withholds the unfocused button on single steps, ambiguous forms and stale targets", () => {
+        const pair = '<form><input autocomplete="username"><input type="password"></form>';
+        for (const markup of [
+            pair + pair,
+            '<form><input type="password" autocomplete="current-password"></form>',
+            '<form><input autocomplete="username"></form>',
+            '<form><input autocomplete="one-time-code"></form>',
+        ]) {
+            document.body.innerHTML = markup;
+            const view = observeSidebar();
+            assert.deepEqual(view.messages, [null]);
+            view.disconnect();
+        }
+        for (const reason of ["replacement", "ambiguity", "focus", "values"]) {
+            document.body.innerHTML = pair;
+            const { messages, target, disconnect } = observeSidebar();
+            const { token } = messages[0];
+            const name = document.querySelector("input")!;
+            if (reason === "replacement") name.replaceWith(name.cloneNode());
+            if (reason === "ambiguity") document.body.insertAdjacentHTML("beforeend", pair);
+            if (reason === "focus") name.focus();
+            if (reason === "values") {
+                name.value = "changed";
+                assert.equal(target.claim(token)!.write({ username: "test", password: "example" }), "changed");
+            } else assert.equal(target.claim(token), undefined, reason);
+            assert.equal(document.querySelector<HTMLInputElement>('input[type="password"]')!.value, "");
+            disconnect();
+        }
+    });
+
+    it("tracks a late login dialog, focus and blur, and stops watching on disconnect", async () => {
+        document.body.innerHTML = "";
+        const { messages, target, disconnect } = observeSidebar();
+        assert.deepEqual([...messages], [null]);
+        document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
+        await new Promise((resolve) => setTimeout(resolve, 140));
+        const login = messages[messages.length - 1];
+        assert.equal(login.action, "login");
+        const name = document.querySelector("input")!;
+        name.focus();
+        assert.equal(target.claim(login.token), undefined);
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        assert.equal(messages[messages.length - 1].focused, "username");
+        name.blur();
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        assert.deepEqual(Object.keys(messages[messages.length - 1]).sort(), ["action", "token"]);
+        const count = messages.length;
+        disconnect();
+        document.body.innerHTML = "";
+        await new Promise((resolve) => setTimeout(resolve, 140));
+        assert.equal(messages.length, count);
+    });
+
     it("observes only the focused field for sidebar suggestions and revokes existing references", async () => {
         document.body.innerHTML =
             '<form><input autocomplete="username"><input type="password"></form><input type="search">';

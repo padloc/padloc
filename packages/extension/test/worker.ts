@@ -464,6 +464,8 @@ describe("built MV3 worker lifecycle", function () {
             { url: "https://other.example/" },
             { unlockId: "stale" },
             { field: { ...field, focused: "totp" } },
+            { field: { token: field.token, action: "password" } },
+            { field: { token: field.token, action: "login", allowText: true } },
         ]) {
             assert.ok((await start(sender, params)).closed);
         }
@@ -476,6 +478,22 @@ describe("built MV3 worker lifecycle", function () {
         };
         const before = worker.fills.length;
         try {
+            const unfocused = await start(sender, { field: { token: field.token, action: "login" } });
+            const offer = unfocused.messages[0];
+            assert.equal(offer.focused, undefined);
+            assert.equal(offer.bindings.length, 1);
+            assert.equal(offer.bindings[0].action, "login");
+            assert.equal(offer.choices[0].fields, undefined);
+            assert.equal(probes, 0);
+            unfocused.onMessage.emit(offer.bindings[0].id);
+            await flush();
+            assert.equal(probes, 1);
+            assert.equal(unfocused.messages[1].result, "filled");
+            assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), {
+                username: "test-login",
+                password: "test-only-secret",
+            });
+            probes = 0;
             for (const step of ["disconnected", "inactive", "unknown", "wrong-step", "fill"]) {
                 const view = await start();
                 const data = view.messages[0];
