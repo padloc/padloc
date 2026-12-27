@@ -142,6 +142,18 @@ describe("active tab list", () => {
         assert.deepEqual(calls, ["email", "pair"]);
     });
 
+    it("keeps all deliberate choices available when the page loses keyboard focus", () => {
+        const { app, item, data } = fixture();
+        const calls: string[] = [];
+        const row = listActions(app, data, (_, id) => calls.push(id), undefined, false).rows.get(item)!;
+        assert.equal(row.suggested, undefined);
+        assert.equal(row.fields.size, 3);
+        row.login!.run({} as MouseEvent);
+        assert.deepEqual(calls, ["pair"]);
+        const single = listActions(app, { ...data, action: "username" }, () => {}, undefined, false);
+        assert.equal(single.rows.get(item)?.suggested, undefined);
+    });
+
     it("only previews explicitly hovered field roles, without choosing an account", () => {
         const { app, item, data } = fixture();
         const fail = () => assert.fail("hover must not select a login");
@@ -269,9 +281,8 @@ describe("autofill document", () => {
             value ? Object.defineProperty(globalThis, key, value) : Reflect.deleteProperty(globalThis, key)
         );
     });
-    function observeSidebar() {
+    function observeSidebar(target = new SidebarTarget()) {
         Object.defineProperty(document, "visibilityState", { value: "visible", configurable: true });
-        const target = new SidebarTarget();
         const messages: any[] = [];
         let disconnect!: () => void;
         let preview!: (message: unknown) => void;
@@ -428,6 +439,54 @@ describe("autofill document", () => {
         document.body.innerHTML = "";
         await new Promise((resolve) => setTimeout(resolve, 140));
         assert.equal(messages.length, count);
+    });
+
+    it("requests focus once for the original field only after a successful sidebar launch", async () => {
+        for (const reason of ["opened", "popup", "changed", "replaced", "interrupted", "navigated"]) {
+            document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
+            const [user, password] = Array.from(document.querySelectorAll("input"));
+            user.focus();
+            let attempts = 0;
+            document.hasFocus = () => false;
+            window.focus = () => {
+                attempts++;
+            };
+            const sidebar = new SidebarTarget();
+            sidebar.restoreAfterOpen(user, detectLogin(user)!, Promise.resolve(reason === "popup" ? true : "sidebar"));
+            await Promise.resolve();
+            assert.equal(attempts, 0, "wait for the unlocked panel");
+            if (reason === "changed") password.focus();
+            if (reason === "replaced") password.replaceWith(password.cloneNode());
+            if (reason === "interrupted") window.dispatchEvent(new Event("pointerdown"));
+            if (reason === "navigated") window.history.pushState({}, "", "/other");
+            const { disconnect } = observeSidebar(sidebar);
+            disconnect();
+            observeSidebar(sidebar).disconnect();
+            assert.equal(attempts, reason === "opened" ? 1 : 0, reason);
+            assert.deepEqual([user.value, password.value], ["", ""]);
+        }
+    });
+
+    it("clears the automatic suggestion when the sidebar takes focus without invalidating the click", () => {
+        document.body.innerHTML = '<form method="post"><input autocomplete="username"><input type="password"></form>';
+        const name = document.querySelector("input")!;
+        name.focus();
+        let focused = false;
+        document.hasFocus = () => focused;
+        const { target, messages, disconnect } = observeSidebar();
+        const { token } = messages[0];
+        assert.deepEqual(messages[1], { token, pageFocused: false });
+        focused = true;
+        window.dispatchEvent(new Event("focus"));
+        assert.deepEqual(messages[2], { token, pageFocused: true });
+        focused = false;
+        window.dispatchEvent(new Event("blur"));
+        assert.deepEqual(messages[3], { token, pageFocused: false });
+        assert.equal(document.activeElement, name);
+        assert.equal(target.claim(token)?.valid(), true);
+        disconnect();
+        window.dispatchEvent(new Event("focus"));
+        assert.equal(messages.length, 4);
     });
 
     it("observes only the focused field for sidebar suggestions and revokes existing references", async () => {

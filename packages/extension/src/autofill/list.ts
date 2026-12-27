@@ -12,7 +12,8 @@ export function listActions(
     app: Pick<App, "getVault">,
     data: Suggestions,
     choose: (event: MouseEvent | KeyboardEvent, id: string) => void,
-    highlight?: (role: LoginAction) => () => void
+    highlight?: (role: LoginAction) => () => void,
+    pageFocused = true
 ): ActiveTabActions {
     const result: ActiveTabActions = { rows: new Map(), additionalItems: [] };
     for (const ref of data.bindings || []) {
@@ -43,7 +44,7 @@ export function listActions(
             };
             if (role === "login") {
                 row.login = fill($l("Fill Login"));
-                if (data.focused) row.suggested = item;
+                if (pageFocused && data.focused) row.suggested = item;
             } else if (ref.index !== undefined) {
                 const field = item.fields[ref.index];
                 const label =
@@ -56,6 +57,7 @@ export function listActions(
                         : $l("Fill username");
                 row.fields.set(field, fill(label));
                 if (
+                    pageFocused &&
                     row.suggested !== item &&
                     !option.manualText &&
                     ref.action === data.focused &&

@@ -7,8 +7,8 @@ import { prepare, detectLogin } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 
 function install() {
-    const refreshLauncher = installInlineLauncher();
     const sidebar = new SidebarTarget();
+    const refreshLauncher = installInlineLauncher(sidebar);
     if (process.env.PL_EXTENSION_BROWSER !== "safari") {
         browser.runtime.onConnect.addListener((port) => {
             if (port.name !== fieldPort) return;

@@ -209,7 +209,7 @@ class ExtensionBackground {
                 this._launcherDocuments.delete(tab.id);
                 try {
                     await sidebar.open({ windowId: tab.windowId });
-                    return true;
+                    return "sidebar";
                 } catch {
                     // A disabled panel or a lost gesture can still use the popup.
                 }

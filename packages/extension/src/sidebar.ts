@@ -65,7 +65,8 @@ export class Sidebar {
 
     constructor(
         private onTab: (tab: Tabs.Tab) => void,
-        private onField: (tab?: Tabs.Tab, field?: FieldFocus) => void
+        private onField: (tab?: Tabs.Tab, field?: FieldFocus) => void,
+        private onPageFocus: (token: string, focused: boolean) => void
     ) {}
 
     async start() {
@@ -112,7 +113,17 @@ export class Sidebar {
         if (!tab.url?.startsWith("https://")) return;
         const port = (this.connection = browser.tabs.connect(tab.id, { frameId: 0, name: fieldPort }));
         port.onMessage.addListener((field) => {
-            if (port === this.connection) this.onField(tab, isFieldFocus(field) ? field : undefined);
+            if (port !== this.connection) return;
+            if (
+                field &&
+                typeof field === "object" &&
+                "token" in field &&
+                typeof field.token === "string" &&
+                "pageFocused" in field &&
+                typeof field.pageFocused === "boolean"
+            )
+                this.onPageFocus(field.token, field.pageFocused);
+            else this.onField(tab, isFieldFocus(field) ? field : undefined);
         });
         port.onDisconnect.addListener(() => {
             // Pages opened before installation won't have a content script.

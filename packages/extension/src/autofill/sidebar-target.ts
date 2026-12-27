@@ -33,6 +33,42 @@ function activeField() {
 // Send roles and a random reference, never a selector or input value.
 export class SidebarTarget {
     private stop?: () => void;
+    private pendingFocus?: () => void;
+
+    // Only the unlocked sidebar connects. A popup, lock screen or later unlock
+    // must not redirect keyboard input back into the page.
+    restoreAfterOpen(field: HTMLInputElement, targets: Targets, opened: Promise<unknown>) {
+        const url = location.href;
+        const events = new AbortController();
+        const cancel = () => {
+            events.abort();
+            window.clearTimeout(timeout);
+            if (this.pendingFocus === restore) this.pendingFocus = undefined;
+        };
+        const timeout = window.setTimeout(cancel, 1000);
+        const restore = () => {
+            if (events.signal.aborted) return;
+            cancel();
+            const unchanged = () =>
+                document.visibilityState === "visible" &&
+                location.href === url &&
+                activeField() === field &&
+                sameTargets(targets, detectLogin(field));
+            if (!this.stop || document.hasFocus() || !unchanged()) return;
+            // Chrome can keep the input active while moving keyboard focus into
+            // the panel. Request focus once, without reactivating a tab or window.
+            window.focus();
+            if (unchanged()) field.focus({ preventScroll: true });
+        };
+        for (const name of ["pointerdown", "keydown", "pagehide", "visibilitychange"]) {
+            window.addEventListener(name, cancel, { capture: true, signal: events.signal });
+        }
+        opened.then((result) => {
+            if (result !== "sidebar" || events.signal.aborted) return cancel();
+            if (this.stop) window.requestAnimationFrame(restore);
+            else this.pendingFocus = restore;
+        }, cancel);
+    }
     private highlight = new InputHighlight();
     private current?: {
         token: string;
@@ -75,10 +111,23 @@ export class SidebarTarget {
             port.disconnect();
         };
         this.stop = stop;
+        this.pendingFocus?.();
         port.onDisconnect.addListener(stop);
         port.onMessage.addListener((message) => {
             if (!signal.aborted) this.preview(message);
         });
+        // Browser UI focus only changes the visual suggestion. Replacing the
+        // token on blur would cancel a click between pointerdown and click.
+        const pageFocus = () => {
+            const current = this.current;
+            if (current?.field)
+                port.postMessage({
+                    token: current.token,
+                    pageFocused: document.hasFocus() && current.field === activeField(),
+                });
+        };
+        window.addEventListener("blur", pageFocus, { signal });
+        window.addEventListener("focus", pageFocus, { signal });
         const update = () => {
             timer = undefined;
             if (signal.aborted) return;
@@ -111,6 +160,7 @@ export class SidebarTarget {
             if (focused) focus.focused = focused;
             if (allowsText(targets)) focus.allowText = true;
             port.postMessage(focus);
+            if (focused && !document.hasFocus()) pageFocus();
         };
         const schedule = (delay: number) => {
             this.highlight.clear();

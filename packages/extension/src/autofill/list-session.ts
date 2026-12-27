@@ -17,6 +17,13 @@ export class ListSession {
     private shown = false;
     private previewing = false;
     private suggestions?: Suggestions;
+    private pageFocused = true;
+
+    setPageFocus(token: string, focused: boolean) {
+        if (this.field?.token !== token || this.pageFocused === focused) return;
+        this.pageFocused = focused;
+        this.rebind();
+    }
 
     // Sync may replace decrypted item objects while a list is already open.
     // Rebind only the same item versions, without asking for another fill.
@@ -26,7 +33,8 @@ export class ListSession {
             this.app,
             this.suggestions,
             this.choose,
-            this.app.settings.extensionHighlight ? (this.field ? this.highlight : this.popupHighlight) : undefined
+            this.app.settings.extensionHighlight ? (this.field ? this.highlight : this.popupHighlight) : undefined,
+            this.pageFocused
         );
         this.shown = !!actions.rows.size;
         this.show(actions);

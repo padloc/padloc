@@ -1,10 +1,11 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { detectLogin, loginForms, passwordUrlRisk } from "./dom";
+import type { SidebarTarget } from "./sidebar-target";
 import type { LauncherLabels } from "./protocol";
 
 // The launcher knows nothing about vault matches and cannot authorize a fill.
-export function installInlineLauncher() {
+export function installInlineLauncher(sidebar: SidebarTarget) {
     let labels: LauncherLabels | false = false;
     let generation = 0;
     let timer: number | undefined;
@@ -38,15 +39,12 @@ export function installInlineLauncher() {
             if (!Object.values(detectLogin(field) || {}).includes(field)) return;
             field.focus({ preventScroll: true });
         }
-        if (
-            !field.matches(":focus") ||
-            !document.hasFocus() ||
-            !Object.values(detectLogin(field) || {}).includes(field)
-        )
+        const targets = detectLogin(field);
+        if (!field.matches(":focus") || !document.hasFocus() || !targets || !Object.values(targets).includes(field))
             return;
         if (labels.visibility === "focus") clear();
         // Preserve the click's user activation through the message to Chrome.
-        void browser.runtime.sendMessage({ type: "openFromField" }).catch(() => {});
+        sidebar.restoreAfterOpen(field, targets, browser.runtime.sendMessage({ type: "openFromField" }));
     };
 
     const update = () => {

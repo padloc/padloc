@@ -903,7 +903,7 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(popups + panels.length, 0);
             const opened = open();
             assert.deepEqual(panels, chrome ? [tab.windowId] : [], "panel requested before the first await");
-            assert.equal(await opened, !isSafari);
+            assert.equal(await opened, chrome ? "sidebar" : !isSafari);
             assert.equal(popups, browserTarget === "firefox" ? 1 : 0);
             if (chrome) {
                 sidePanel.open = async () => {

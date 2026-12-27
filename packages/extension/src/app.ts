@@ -124,7 +124,8 @@ export class ExtensionApp extends App {
             (tab, field) => {
                 this._listSession?.close();
                 if (field && tab) this._connectList(id, tab, field);
-            }
+            },
+            (token, focused) => this._listSession?.setPageFocus(token, focused)
         ));
         void sidebar.start();
     }
