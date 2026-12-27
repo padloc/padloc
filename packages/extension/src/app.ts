@@ -17,6 +17,7 @@ import type { PasskeyApprovalDialog } from "./passkeys/dialog";
 import { Sidebar, isSidebar, viewButton, extensionView } from "./sidebar";
 import { preferredView, viewKey } from "./view";
 import { pickerOrigin } from "./autofill/options";
+import { offerSetup } from "./autofill/totp-dialog";
 import { ListSession } from "./autofill/list-session";
 import type { FieldFocus, SidebarNavigation } from "./autofill/protocol";
 
@@ -48,6 +49,7 @@ export class ExtensionApp extends App {
     }
 
     private _stopSidebar() {
+        this._savedCode = undefined;
         this._sidebar?.stop();
         this._sidebar = undefined;
         this._listSession?.close();
@@ -98,6 +100,22 @@ export class ExtensionApp extends App {
             field,
             (actions) => {
                 if (this._listSession !== session || !this._items) return;
+                // On return from setup, reveal the saved field once, only if
+                // the fresh list already authorizes a fill for this exact code.
+                const code = this._savedCode;
+                if (actions && code) {
+                    this._savedCode = undefined;
+                    if (code.tabId === tab.id && code.url === tab.url && Date.now() < code.expires) {
+                        for (const [item, row] of actions.rows) {
+                            if (item.id !== code.itemId || item.updated.getTime() !== code.updated) continue;
+                            const field = item.fields[code.index];
+                            if (row.fields.has(field)) {
+                                for (const other of actions.rows.values()) other.suggested = undefined;
+                                row.suggested = field;
+                            }
+                        }
+                    }
+                }
                 this._items.activeTabActions = actions;
                 if (
                     actions?.additionalItems.length &&
@@ -151,6 +169,7 @@ export class ExtensionApp extends App {
                 this.app.state.context.browser = { url };
                 if (!initial || !preservePage || destination) this._showMatches(destination);
                 this.app.publish();
+                void this._offerSetup(id, tab);
             },
             (tab, field) => {
                 this._listSession?.close();
@@ -552,6 +571,29 @@ export class ExtensionApp extends App {
         if (!preservePage || destination) this._showMatches(destination ?? undefined);
         this.app.publish();
         this._connectList(id, tab);
+        void this._offerSetup(id, tab);
+    }
+
+    private _savedCode?: {
+        itemId: string;
+        updated: number;
+        index: number;
+        tabId?: number;
+        url?: string;
+        expires: number;
+    };
+    private async _offerSetup(id: string, tab: Tabs.Tab) {
+        const current = () =>
+            this._unlockId === id &&
+            !this.app.state.locked &&
+            !this._items?.selecting &&
+            !/\/(edit|new)$/.test(this.router.path);
+        const saved = await offerSetup(this.app, tab, id, current);
+        if (!saved) return;
+        this._savedCode = { ...saved, tabId: tab.id, url: tab.url, expires: Date.now() + 5000 };
+        this._showMatches("showSuggestions");
+        if (isSidebar) void this._sidebar?.refresh();
+        else this._connectList(id, tab);
     }
 
     async stateChanged() {

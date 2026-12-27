@@ -46,6 +46,10 @@ export class SidebarTarget {
     private pendingFocus?: () => void;
     private navigate?: (destination: SidebarDestination) => void;
 
+    showSuggestions() {
+        this.navigate?.("showSuggestions");
+    }
+
     get connected() {
         return !!this.stop;
     }

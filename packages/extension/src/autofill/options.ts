@@ -28,16 +28,19 @@ export interface Option {
 
 // Only the local experiment can match Harbor. Keep HTTP out of the
 // shared origin matcher. Only allow the public demo key for the code step.
-function demoOptions(item: VaultItem, origin: string, step: LoginStep): Option[] {
-    if (
-        !item.fields.some(
-            (field) => field.type === FieldType.Url && (field.value === origin || field.value === origin + "/")
-        )
-    )
-        return [];
+export const demoKey = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+export function matchesItem(item: VaultItem, origin: string) {
+    return passkeyDemoOrigin(origin) === origin
+        ? item.fields.some(
+              (field) => field.type === FieldType.Url && (field.value === origin || field.value === origin + "/")
+          )
+        : matchesLogin(item, origin);
+}
+
+function demoOptions(item: VaultItem, step: LoginStep): Option[] {
     if (step === "totp") {
         const index = item.fields.findIndex(
-            (field) => field.type === FieldType.Totp && field.value.toUpperCase() === "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
+            (field) => field.type === FieldType.Totp && field.value.toUpperCase() === demoKey
         );
         if (index < 0) return [];
         const totp = item.fields[index];
@@ -68,8 +71,8 @@ function demoOptions(item: VaultItem, origin: string, step: LoginStep): Option[]
 }
 
 export function loginOptions(item: VaultItem, origin: string, step: LoginStep, allowText = false): Option[] {
-    if (!allowText && passkeyDemoOrigin(origin) === origin) return demoOptions(item, origin, step);
-    if (!matchesLogin(item, origin)) return [];
+    if (!matchesItem(item, origin)) return [];
+    if (passkeyDemoOrigin(origin) === origin) return allowText ? [] : demoOptions(item, step);
     const options: Option[] = [];
     if (step === "login") {
         const pair = loginFields(item, origin, step);

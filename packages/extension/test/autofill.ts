@@ -1,3 +1,8 @@
+import jsQR from "jsqr";
+import sharp from "sharp";
+import { setupCandidate } from "../src/autofill/totp-launcher";
+import { parseSetup, destinations, saveSetup } from "../src/autofill/totp-setup";
+import type { App } from "@padloc/core/src/app";
 import { Passkey } from "@padloc/core/src/passkey";
 import { readFileSync } from "fs";
 import { resolve } from "path";
@@ -355,8 +360,161 @@ describe("login options", () => {
     });
 });
 
+describe("authenticator setup", () => {
+    const origin = "https://example.com";
+    const key = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+    const uri = "otpauth://totp/Harbor%3ADemo?secret=" + key + "&issuer=Harbor";
+
+    it("detects setup graphics, links and marked manual keys without reading their content", () => {
+        const { window } = new JSDOM(
+            '<div><p>Scan with your authenticator app</p><canvas></canvas></div><img alt="Pay by QR"><svg aria-label="TOTP QR"></svg><a href="' +
+                uri +
+                '"></a><code id="setup-key"></code><input autocomplete="one-time-code">'
+        );
+        try {
+            const elements = Array.from(window.document.querySelectorAll<HTMLElement>("canvas,img,svg,a,code,input"));
+            for (const el of elements) {
+                el.getBoundingClientRect = () => ({ width: 155, height: 155 } as DOMRect);
+                Object.defineProperty(el, "textContent", {
+                    get() {
+                        throw Error("unexpected key read");
+                    },
+                });
+            }
+            assert.deepEqual(elements.map(setupCandidate), [true, false, true, true, true, false]);
+        } finally {
+            window.close();
+        }
+    });
+
+    it("rejects ambiguous, unsupported and malformed provisioning data", () => {
+        assert.deepEqual(parseSetup(uri + "&digits=6&period=30&algorithm=SHA1", false, origin), {
+            secret: key,
+            account: "Demo",
+        });
+        assert.equal(parseSetup(key.toLowerCase(), true, origin)?.secret, key);
+        assert.equal(parseSetup("123456", true, origin), undefined);
+        for (const value of [
+            key,
+            uri.replace("totp", "hotp"),
+            uri.replace(key, key + "B"),
+            uri + "&digits=8",
+            uri + "&period=60",
+            uri + "&algorithm=SHA256",
+            uri + "&secret=" + key,
+            uri + "&counter=10",
+            uri.replace("Demo", "%E2%80%AE"),
+            uri.replace("totp/", "totp@evil/"),
+        ]) {
+            assert.equal(parseSetup(value, false, origin), undefined);
+        }
+    });
+
+    it("offers only editable matches, rechecks revisions and never replaces or duplicates codes", async () => {
+        const make = (name: string, host = origin) =>
+            new VaultItem({
+                id: name,
+                name,
+                fields: [
+                    new Field({ type: FieldType.Url, value: host }),
+                    new Field({ type: FieldType.Username, value: name }),
+                ],
+            });
+        const item = make("Demo");
+        const old = new Field({ type: FieldType.Totp, value: "JBSWY3DPEHPK3PXP" });
+        item.fields.push(old);
+        const vault = Object.assign(new Vault(), { id: "personal", name: "My Vault" });
+        vault.items.update(make("Other"), make("Different site", origin + ".test"), item);
+        let editable = true,
+            writes = 0;
+        const app = {
+            account: { mainVault: vault },
+            vaults: [vault],
+            isEditable: () => editable,
+            getAccountFeatures: () => ({ totpField: {} }),
+            getItem: () => ({ item, vault }),
+            updateItem: (_: VaultItem, { fields }: { fields: Field[] }) => {
+                item.fields = fields;
+                writes++;
+            },
+        } as unknown as App;
+        const choices = destinations(app, origin, "Demo");
+        assert.equal(choices[0].name, "Demo");
+        assert.equal(choices[0].description, "Demo · My Vault");
+        assert.deepEqual(
+            choices.map((c) => c.itemId),
+            ["Demo", "Other", undefined]
+        );
+        editable = false;
+        assert.equal(await saveSetup(app, origin, key, choices[0]), false);
+        editable = true;
+        assert.equal(await saveSetup(app, origin, key, { ...choices[0], updated: 0 }), false);
+        assert.deepEqual(await saveSetup(app, origin, key, choices[0]), {
+            itemId: item.id,
+            index: 3,
+            updated: item.updated.getTime(),
+        });
+        assert.deepEqual(await saveSetup(app, origin, key, choices[0]), {
+            itemId: item.id,
+            index: 3,
+            updated: item.updated.getTime(),
+        });
+        assert.equal(writes, 1);
+        assert.equal(item.fields[2], old);
+        assert.equal(item.fields[3].value, key);
+    });
+
+    it("validates the name in Create New Item and keeps the approved site and vault", async () => {
+        const vault = Object.assign(new Vault(), { id: "personal", name: "My Vault" });
+        const app = {
+            account: { mainVault: vault },
+            vaults: [vault],
+            isEditable: () => true,
+            getAccountFeatures: () => ({ totpField: {} }),
+            getItem: (id: string) => ({ item: vault.items.get(id), vault }),
+            createItem: (options: { name: string; fields: Field[]; vault: { id: string } }) => {
+                assert.equal(options.vault.id, vault.id);
+                const item = new VaultItem({ id: "new", name: options.name, fields: options.fields });
+                vault.items.update(item);
+                return item;
+            },
+        } as unknown as App;
+        const [create] = destinations(app, origin, "");
+        assert.equal(create.name, "example.com");
+        assert.equal(await saveSetup(app, origin, key, create, "   "), false);
+        assert.equal(vault.items.size, 0);
+        assert.ok(await saveSetup(app, origin, key, create, "  Work  "));
+        const saved = vault.items.get("new")!;
+        assert.equal(saved.name, "Work");
+        assert.equal(saved.fields[0].value, origin);
+        assert.equal(saved.fields[1].value, key);
+    });
+});
+
 describe("Harbor sign-in demo", () => {
     const load = (file: string) => readFileSync(resolve(__dirname, "../../server/scripts/passkey-demo", file), "utf8");
+
+    it("decodes the rendered QR to the same test key and limits HTTP setup to Harbor", async () => {
+        const { window } = new JSDOM(load("index.html"));
+        const previous = process.env.PL_EXTENSION_INLINE_PICKER;
+        try {
+            const svg = window.document.querySelector("#setup-qr")!.outerHTML;
+            const data = await sharp(Buffer.from(svg)).resize(540, 540).ensureAlpha().raw().toBuffer();
+            const uri = jsQR(new Uint8ClampedArray(data), 540, 540)!.data;
+            const key = window.document.querySelector("#test-key")!.textContent!.trim();
+            const origin = "http://localhost:3219";
+            process.env.PL_EXTENSION_INLINE_PICKER = "0";
+            assert.equal(parseSetup(uri, false, origin), undefined);
+            process.env.PL_EXTENSION_INLINE_PICKER = "1";
+            assert.deepEqual(parseSetup(uri, false, origin), { secret: key, account: "Demo" });
+            assert.equal(parseSetup(uri.replace(key, "JBSWY3DPEHPK3PXP"), false, origin), undefined);
+            assert.equal(parseSetup(uri, false, "http://localhost:3220"), undefined);
+        } finally {
+            if (previous === undefined) delete process.env.PL_EXTENSION_INLINE_PICKER;
+            else process.env.PL_EXTENSION_INLINE_PICKER = previous;
+            window.close();
+        }
+    });
 
     it("checks a six-digit code locally, rejects expired codes and restores passkey autofill", async () => {
         const { window } = new JSDOM(load("index.html"), { url: "http://localhost:3219/", runScripts: "outside-only" });
@@ -387,7 +545,7 @@ describe("Harbor sign-in demo", () => {
             assert.ok(signals[0].aborted);
             assert.equal(password.value, "");
             const code = element("code") as HTMLInputElement;
-            assert.equal(window.document.activeElement, code);
+            assert.equal(window.document.activeElement, element("setup-title"));
             assert.equal(code.autocomplete, "one-time-code");
             assert.deepEqual(Array.from(new window.FormData(code.form!).keys()), []);
             // Six-digit suffix of the SHA-1 test vector at 59 seconds.

@@ -358,12 +358,14 @@ class ExtensionBackground {
                 return {
                     visibility: "always",
                     expand: extensionInline === "click" ? "click" : "focus",
+                    setup: $l("Add Authenticator in Padloc"),
                     shortcuts: !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
                     open: $l("Show autofill options"),
                 } satisfies LauncherLabels;
             }
             return {
                 visibility: extensionInline === "click" ? "always" : extensionInline,
+                setup: $l("Add Authenticator in Padloc"),
                 shortcuts: !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
                 open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
             } satisfies LauncherLabels;

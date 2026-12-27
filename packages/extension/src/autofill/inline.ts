@@ -2,12 +2,27 @@ import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { mountSurface, Surface } from "./surface";
 import { detectLogin, loginForms, sameTargets } from "./dom";
+import { TotpLauncher } from "./totp-launcher";
 import type { ShortcutTarget } from "./shortcut";
 import type { SidebarTarget } from "./sidebar-target";
 import type { LauncherLabels, SidebarDestination } from "./protocol";
 
 // The launcher gets a shortcut availability flag, never account data or a count.
 export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: ShortcutTarget) {
+    const setup = new TotpLauncher(
+        createButton,
+        fits,
+        () => {
+            closePicker();
+            void browser.runtime
+                .sendMessage({ type: "openFromField" })
+                .then((view) => {
+                    if (view === "sidebar") sidebar.showSuggestions();
+                })
+                .catch(() => {});
+        },
+        () => void refresh()
+    );
     let labels: LauncherLabels | false = false;
     let generation = 0;
     let surface: Surface | undefined;
@@ -188,6 +203,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         )
             clear();
         labels = next;
+        setup.enable(labels && labels.setup);
         clearTimeout(timer);
         update();
     };
@@ -257,7 +273,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     );
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh, { once: true });
     else void refresh();
-    return { refresh, closePicker, claim: (token: string) => surface?.claim(token) };
+    return { setup, refresh, closePicker, claim: (token: string) => surface?.claim(token) };
 }
 
 // Ignore our own overlay when checking for controls under the launcher.
@@ -285,20 +301,15 @@ function fits(left: number, top: number, width: number, host: HTMLElement, field
     return true;
 }
 
-function show(
-    field: HTMLInputElement,
-    labels: LauncherLabels,
-    open: (el: HTMLInputElement) => void,
-    refresh: () => void
-) {
+function createButton(label: string) {
     const host = document.createElement("span");
     host.style.cssText =
         "all:initial!important;position:fixed!important;z-index:2147483647!important;width:26px!important;height:26px!important;overflow:visible!important;margin:0!important;padding:0!important;border:none!important;";
     const root = host.attachShadow({ mode: "closed" });
     const button = document.createElement("button");
     button.type = "button";
-    button.title = labels.open;
-    button.setAttribute("aria-label", labels.open);
+    button.title = label;
+    button.setAttribute("aria-label", label);
     // Keep normal tab order. The toolbar shortcut is available to keyboard users.
     button.tabIndex = -1;
     button.style.cssText =
@@ -310,6 +321,16 @@ function show(
     icon.setAttribute("aria-hidden", "true");
     button.append(icon);
     root.append(button);
+    return { host, button };
+}
+
+function show(
+    field: HTMLInputElement,
+    labels: LauncherLabels,
+    open: (el: HTMLInputElement) => void,
+    refresh: () => void
+) {
+    const { host, button } = createButton(labels.open);
     const width = 26;
     button.addEventListener("mousedown", (e) => e.preventDefault());
     // Refresh the document grant if Chrome has suspended the worker since page load.

@@ -4,8 +4,7 @@ import { optionRow } from "@padloc/app/src/elements/select-options";
 import { Input } from "@padloc/app/src/elements/input";
 import { Select } from "@padloc/app/src/elements/select";
 import "@padloc/app/src/elements/button";
-import "@padloc/app/src/elements/drawer";
-import "@padloc/app/src/elements/item-icon";
+import { credentialStyles, credentialPrompt, itemOption, createItemOption, newItemFields } from "../credential-dialog";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { css, html, nothing } from "lit";
 import { customElement, query, state } from "lit/decorators.js";
@@ -49,13 +48,8 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
 
     static styles = [
         ...Dialog.styles,
+        credentialStyles,
         css`
-            .site,
-            .account {
-                overflow-wrap: anywhere;
-                unicode-bidi: isolate;
-            }
-
             .saved-item {
                 color: var(--passkey-color);
             }
@@ -150,27 +144,14 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                     (other) => other.id !== id && other.name === name && other.description === description
                 );
             const subtitle = duplicate ? [description, formatDateTime(created!)].join(" · ") : description;
+            if (create) return itemOption(id, name, subtitle, icon, details.favicon);
             return {
                 value: id,
                 label: [name, subtitle].filter(Boolean).join(" · "),
-                content: optionRow(
-                    create
-                        ? html`<pl-item-icon
-                              style="align-self: flex-start"
-                              aria-hidden="true"
-                              icon=${icon}
-                              favicon=${details.favicon || nothing}
-                          ></pl-item-icon>`
-                        : "passkey",
-                    name,
-                    subtitle
-                ),
+                content: optionRow("passkey", name, subtitle),
             };
         });
-        if (create) {
-            const label = $l("Create New Item");
-            options.push({ value: "", label, content: optionRow("add", label) });
-        }
+        if (create) options.push(createItemOption(""));
         return options;
     }
 
@@ -212,27 +193,15 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
             ${this.renderHeader(create ? $l("Save Passkey") : $l("Sign In"), "passkey")}
             <div class="dialog-body">
                 <div class="padded vertical layout dialog-fields">
-                    <div class="horizontally-margined vertical spacing layout">
-                        <div>
-                            ${create
-                                ? $l("Save passkey in Padloc?")
-                                : canApprove
-                                ? $l("Use passkey to sign in?")
-                                : $l("No matching passkeys in Padloc.")}
-                        </div>
-                        <div class="small subtle bottom-margined vertical half-spacing layout">
-                            <div class="horizontal half-spacing center-aligning layout">
-                                <pl-icon icon="web"></pl-icon>
-                                <bdi class="site stretch" dir="ltr">${new URL(details.origin).hostname}</bdi>
-                            </div>
-                            ${userName
-                                ? html`<div class="horizontal half-spacing center-aligning layout">
-                                      <pl-icon icon="user"></pl-icon>
-                                      <bdi class="account stretch" dir="auto">${userName}</bdi>
-                                  </div>`
-                                : nothing}
-                        </div>
-                    </div>
+                    ${credentialPrompt(
+                        create
+                            ? $l("Save passkey in Padloc?")
+                            : canApprove
+                            ? $l("Use passkey to sign in?")
+                            : $l("No matching passkeys in Padloc."),
+                        new URL(details.origin).hostname,
+                        userName
+                    )}
                     ${create || details.choices.length > 1 || details.choices[0]?.shared
                         ? html`<div class="vertical layout">
                               <pl-select
@@ -243,28 +212,20 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                                   @change=${() => (this._selectedIndex = this._account!.selectedIndex)}
                               ></pl-select>
                               ${create && details.itemName
-                                  ? html`<pl-drawer ?collapsed=${!showName} ?inert=${!showName}
-                                        ><div style="padding-top: var(--spacing)">
-                                            <pl-input
-                                                id="itemName"
-                                                .label=${$l("Name")}
-                                                .placeholder=${$l("Enter Item Name")}
-                                                .value=${details.itemName}
-                                                required
-                                                pattern=".*\\S.*"
-                                                ?disabled=${this._busy}
-                                            ></pl-input>
-                                            ${details.vaults && (details.vaults.length > 1 || details.vaults[0]?.shared)
-                                                ? html`<pl-select
-                                                      id="vault"
-                                                      .label=${$l("Target Vault")}
-                                                      .options=${details.vaults}
-                                                      .selectedIndex=${this._vaultIndex}
-                                                      @change=${() => (this._vaultIndex = this._vault!.selectedIndex)}
-                                                  ></pl-select>`
-                                                : nothing}
-                                        </div></pl-drawer
-                                    >`
+                                  ? newItemFields(
+                                        showName,
+                                        details.itemName,
+                                        this._busy,
+                                        details.vaults && (details.vaults.length > 1 || details.vaults[0]?.shared)
+                                            ? html`<pl-select
+                                                  id="vault"
+                                                  .label=${$l("Target Vault")}
+                                                  .options=${details.vaults}
+                                                  .selectedIndex=${this._vaultIndex}
+                                                  @change=${() => (this._vaultIndex = this._vault!.selectedIndex)}
+                                              ></pl-select>`
+                                            : undefined
+                                    )
                                   : nothing}
                           </div>`
                         : nothing}

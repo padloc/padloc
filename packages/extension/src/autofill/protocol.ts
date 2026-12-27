@@ -59,6 +59,7 @@ export interface LauncherLabels {
     expand?: "click" | "focus";
     shortcuts: boolean;
     open: string;
+    setup: string;
 }
 
 // Only a single email address can be offered for an email-only step.

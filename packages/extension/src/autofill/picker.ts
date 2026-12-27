@@ -396,7 +396,7 @@ export class LoginPicker {
                               createLabel: $l("Create Item"),
                               browseLabel: $l("Browse Items"),
                           }
-                        : { ...common, locked: true, openLabel: $l("Unlock Padloc") };
+                        : { ...common, locked: true, openLabel: $l("Unlock") };
                     port.postMessage(view);
                     return true;
                 }

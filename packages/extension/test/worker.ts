@@ -1030,7 +1030,9 @@ describe("built MV3 worker lifecycle", function () {
         else {
             assert.deepEqual(
                 Object.keys(labels).sort(),
-                inlinePicker ? ["expand", "open", "shortcuts", "visibility"] : ["open", "shortcuts", "visibility"]
+                inlinePicker
+                    ? ["expand", "open", "setup", "shortcuts", "visibility"]
+                    : ["open", "setup", "shortcuts", "visibility"]
             );
             assert.equal(labels.shortcuts, true);
             assert.equal(labels.visibility, inlinePicker ? "always" : "focus");
@@ -1642,7 +1644,7 @@ describe("built MV3 worker lifecycle", function () {
                         ? {
                               ...common,
                               locked: true,
-                              openLabel: "Unlock Padloc",
+                              openLabel: "Unlock",
                           }
                         : key === "empty"
                         ? {
@@ -1675,8 +1677,9 @@ describe("built MV3 worker lifecycle", function () {
                         'main.locked pl-watercolor[start][compact][animate][aria-hidden="true"]'
                     );
                     assert.equal(blooms?.shadowRoot?.querySelectorAll(".bloom:not(.pigment)").length, 3);
+                    assert.ok(doc.querySelector("main.locked #logo")?.shadowRoot?.querySelector("svg mask"));
                     assert.ok(doc.querySelector("main.locked header > #close:only-child"));
-                    assert.equal(doc.querySelector("#unlock.primary")!.textContent, "Unlock Padloc");
+                    assert.equal(doc.querySelector("#unlock.primary")!.textContent, "Unlock");
                     assert.equal(doc.querySelector("#unlock pl-icon")!.getAttribute("icon"), "unlock");
                     assert.equal(doc.querySelector("input, pl-select, section, kbd"), null);
                     now = 400;
@@ -1950,7 +1953,7 @@ describe("built MV3 worker lifecycle", function () {
                 assert.deepEqual(view, {
                     origin,
                     locked: true,
-                    openLabel: "Unlock Padloc",
+                    openLabel: "Unlock",
                     closeLabel: "Close",
                 });
                 onMessage.emit("login");
@@ -2505,6 +2508,83 @@ describe(`${browserTarget} MV3 package`, () => {
             await wait(160);
             assert.equal(icons().length, 0);
             assert.deepEqual([user.value, password.value], ["", ""]);
+        } finally {
+            window.close();
+        }
+    });
+
+    it("requires a real setup click, a trusted view and an unchanged one-use source", async () => {
+        const url = "https://example.com/secure";
+        const dom = new JSDOM('<code id="setup-key">JBSWY3DPEHPK3PXP</code>', {
+            url,
+            runScripts: "outside-only",
+            pretendToBeVisual: true,
+        });
+        const { window } = dom;
+        const { document } = window;
+        const key = document.querySelector("code")!;
+        const requests: unknown[] = [];
+        const runtime = {
+            id: "test",
+            getURL: (path: string) => extensionScheme + "://test/" + path,
+            onConnect: event(),
+            onMessage: event(),
+            sendMessage: async (message: any) => {
+                requests.push(message);
+                return message.type === "inlineLabel"
+                    ? { open: "Login", visibility: "always", setup: "Add Authenticator" }
+                    : true;
+            },
+        };
+        const sender = { id: runtime.id, url: runtime.getURL("sidebar.html") };
+        Object.assign(window, { chrome: { runtime }, browser: { runtime }, isSecureContext: true });
+        Object.defineProperty(window, "crypto", { value: webcrypto });
+        Object.assign(window.navigator, { userActivation: { isActive: true } });
+        const host = () => document.querySelector<HTMLSpanElement>("html > span")!;
+        document.hasFocus = () => true;
+        document.elementFromPoint = (x) => (x > 150 ? host() : key);
+        document.elementsFromPoint = () => [document.body];
+        window.HTMLElement.prototype.getBoundingClientRect = function () {
+            return this === key
+                ? ({ left: 0, right: 150, width: 150, height: 26, top: 0, bottom: 26 } as DOMRect)
+                : ({ left: 156, right: 182, width: 26, height: 26, top: 0, bottom: 26 } as DOMRect);
+        };
+        let trigger: (event: any) => void;
+        const add = window.HTMLButtonElement.prototype.addEventListener;
+        window.HTMLButtonElement.prototype.addEventListener = function (name: string, handler: any, options?: any) {
+            if (name === "click") trigger = handler;
+            add.call(this, name, handler, options);
+        };
+        try {
+            runInContext(readFileSync(resolve(buildDirectory, "content.js"), "utf8"), dom.getInternalVMContext());
+            await new Promise((resolve) => setTimeout(resolve, 240));
+            assert.ok(host());
+            const send = runtime.onMessage.listeners[0];
+            const read = { type: "readTotpSetup", url };
+            trigger!({ isTrusted: false });
+            assert.equal(await send(read, sender), undefined);
+            const click = () => trigger!({ isTrusted: true, preventDefault() {}, stopPropagation() {} });
+            click();
+            assert.equal(await send(read, { ...sender, tab: { id: 5 } }), undefined);
+            assert.equal(await send(read, { ...sender, url: runtime.getURL("inline.html") }), undefined);
+            assert.equal(await send({ ...read, url: url + "2" }, sender), undefined);
+            const setup = await send(read, sender);
+            assert.equal(setup.value, key.textContent);
+            assert.equal(setup.manual, true);
+            assert.equal(await send(read, sender), undefined);
+            const confirm = (token: string) => send({ type: "confirmTotpSetup", url, token }, sender);
+            key.textContent = "A different key";
+            assert.equal(await confirm(setup.token), false);
+            key.textContent = setup.value;
+            click();
+            const next = await send(read, { ...sender, url: runtime.getURL("popup.html#/items") });
+            assert.equal(await confirm(setup.token), false);
+            assert.equal(await confirm(next.token), true);
+            assert.equal(await confirm(next.token), false);
+            click();
+            window.dispatchEvent(new window.Event("pagehide"));
+            assert.equal(await send(read, sender), undefined);
+            assert.ok(!JSON.stringify(requests).includes(setup.value));
         } finally {
             window.close();
         }

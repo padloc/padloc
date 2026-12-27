@@ -10,7 +10,7 @@ function parentNodeOf(el: Element) {
     return el.assignedSlot || el.parentElement || (root instanceof ShadowRoot ? root.host : null);
 }
 
-export function visible(input: HTMLElement) {
+export function visible(input: HTMLElement | SVGSVGElement) {
     const rect = input.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
@@ -37,7 +37,16 @@ export function visible(input: HTMLElement) {
     for (;;) {
         const root = el.getRootNode() as Document | ShadowRoot;
         const hit = root.elementFromPoint?.(x, y);
-        if (hit !== el && !(el === input && input.localName === "button" && hit && input.contains(hit))) return false;
+        if (
+            hit !== el &&
+            !(
+                el === input &&
+                (input.localName === "button" || input.localName === "svg" || input.localName === "a") &&
+                hit &&
+                input.contains(hit)
+            )
+        )
+            return false;
         if (!(root instanceof ShadowRoot)) return root === document;
         el = root.host;
     }

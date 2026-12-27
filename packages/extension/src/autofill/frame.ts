@@ -1,3 +1,4 @@
+import logoDraw from "!!raw-loader!assets/logo-draw.svg";
 import { html } from "lit";
 import { Button } from "@padloc/app/src/elements/button";
 import { Select } from "@padloc/app/src/elements/select";
@@ -179,7 +180,14 @@ function start(event: MessageEvent) {
             main.prepend(blooms);
             const unlock = action(data.openLabel, "unlock", "primary").el;
             unlock.id = "unlock";
-            main.append(unlock);
+            // Reuse the start screen drawing without loading app state in this frame.
+            const logo = document.createElement("span");
+            logo.id = "logo";
+            const svg = new DOMParser().parseFromString(logoDraw, "image/svg+xml").documentElement;
+            svg.setAttribute("width", "144");
+            svg.setAttribute("height", "48");
+            logo.attachShadow({ mode: "open" }).append(svg);
+            main.append(logo, unlock);
             bind(unlock, "", "unlock");
             channel.postMessage("ready");
             return;

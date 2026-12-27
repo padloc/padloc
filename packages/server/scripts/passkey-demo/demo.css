@@ -172,7 +172,15 @@ input + label {
 #setup-code p {
     margin-bottom: 10px;
 }
+#setup-qr {
+    display: block;
+    width: min(180px, 75%);
+    margin: 0 auto 12px;
+    border: 1px solid #d5e5e3;
+    border-radius: 12px;
+}
 #test-key {
+    display: block;
     font-size: 14px;
     overflow-wrap: anywhere;
     user-select: all;

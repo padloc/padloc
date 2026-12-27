@@ -55,6 +55,16 @@ function install(demo: boolean) {
     );
     browser.runtime.onMessage.addListener((data: any, sender: Runtime.MessageSender) => {
         if (sender.id !== browser.runtime.id || sender.tab) return;
+        if (data?.type === "readTotpSetup" || data?.type === "confirmTotpSetup") {
+            const view = sender.url?.split("#")[0];
+            if (view !== browser.runtime.getURL("popup.html") && view !== browser.runtime.getURL(sidebarPath)) return;
+            if (demo && !passkeyDemoOrigin(location.href)) return;
+            return Promise.resolve(
+                data.type === "readTotpSetup"
+                    ? launcher.setup.read(data.url)
+                    : launcher.setup.confirm(data.url, data.token)
+            );
+        }
         if (data?.type === "refreshLauncher") return launcher.refresh();
         if (data?.type !== "prepareFill" || typeof data.token !== "string") return;
         if ([data.role, data.shortcutToken, data.sidebarToken, data.inlineToken].filter(Boolean).length > 1)

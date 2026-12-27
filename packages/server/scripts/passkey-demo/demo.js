@@ -87,7 +87,7 @@ testCode.onclick = () => {
     reset();
     clearFields();
     codeStep(true);
-    code.focus();
+    document.querySelector("#setup-title").focus();
 };
 document.querySelector("#back").onclick = () => start();
 
