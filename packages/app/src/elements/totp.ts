@@ -32,6 +32,7 @@ export class TOTPElement extends LitElement {
         css`
             :host {
                 display: flex;
+                visibility: var(--totp-visibility, inherit);
                 align-items: center;
                 user-select: text;
                 -webkit-user-select: text;

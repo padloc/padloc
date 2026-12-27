@@ -40,7 +40,8 @@ usual. Website passkey approval stays in the popup.
 Changing tabs or navigating invalidates the previous field selection. The
 sidebar shares the extension's unlock session. Website focus changes and
 suggestion updates do not extend the auto-lock timer. Close the sidebar or lock
-Padloc before sharing your screen, since account names can stay visible.
+Padloc before sharing your screen, since account names and one-time codes stay
+visible while the page has focus.
 
 For a full login, store the identifier in a **Username** or **Email Address**
 field and the password in a **Password** field. Padloc uses the field type,

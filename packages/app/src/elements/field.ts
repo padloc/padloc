@@ -536,7 +536,7 @@ export class FieldElement extends LitElement {
 
                     <div
                         class="field-value"
-                        ?data-sensitive=${this.field.type === FieldType.Totp ||
+                        ?data-sensitive=${(this.editing && this.field.type === FieldType.Totp) ||
                         (this._fieldDef.mask && (this.editing || !this._masked))}
                     >
                         ${this.editing ? this._renderEditValue() : this._renderDisplayValue()}

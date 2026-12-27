@@ -461,10 +461,6 @@ export class VaultItemListItem extends LitElement {
                 vertical-align: middle;
             }
 
-            .item-field-value[data-sensitive] {
-                visibility: var(--sensitive-field-visibility, inherit);
-            }
-
             .move-left-button,
             .move-right-button {
                 position: absolute;
@@ -707,11 +703,7 @@ export class VaultItemListItem extends LitElement {
                                         ${f.name || $l("Unnamed")}
                                     </div>
                                     ${f.type === "totp"
-                                        ? html`<pl-totp
-                                              data-sensitive
-                                              class="item-field-value"
-                                              .secret=${f.value}
-                                          ></pl-totp>`
+                                        ? html`<pl-totp class="item-field-value" .secret=${f.value}></pl-totp>`
                                         : f.value
                                         ? html` <div class="item-field-value">
                                               ${f.format(this._revealedField !== f)}

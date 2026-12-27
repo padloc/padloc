@@ -278,19 +278,26 @@ export class ExtensionApp extends App {
         const valid = await browser.runtime.sendMessage({ type: "validateUnlock", unlockId: id }).catch(() => false);
         if (!valid && this._unlockId === id) await this._lockPopup();
         if (!valid || this._unlockId !== id || this.app.state.locked || document.hidden) return false;
+        // Codes stay readable while the user types them into the focused page.
+        this.style.removeProperty("--totp-visibility");
         if (document.hasFocus()) this.style.removeProperty("--sensitive-field-visibility");
         return true;
     };
 
-    private _conceal = () => {
+    private _concealSecrets = () => {
         this.style.setProperty("--sensitive-field-visibility", "hidden");
     };
+
+    private _concealSidebar() {
+        this._concealSecrets();
+        this.style.setProperty("--totp-visibility", "hidden");
+    }
 
     private _visibilityChanged = () => {
         if (isSidebar) {
             if (document.visibilityState === "hidden") {
                 fieldHover.end();
-                this._conceal();
+                this._concealSidebar();
                 this._stopSidebar();
             } else
                 void this._checkSidebar().then(() => {
@@ -312,8 +319,8 @@ export class ExtensionApp extends App {
         document.addEventListener("visibilitychange", this._visibilityChanged);
         if (isSidebar) {
             fieldHover.validate = this._checkSidebar;
-            this._conceal();
-            window.addEventListener("blur", this._conceal);
+            this._concealSidebar();
+            window.addEventListener("blur", this._concealSecrets);
             window.addEventListener("focus", this._checkSidebar);
         }
         super.connectedCallback();
@@ -330,12 +337,13 @@ export class ExtensionApp extends App {
             fieldHover.validate = undefined;
         }
         window.removeEventListener("focus", this._checkSidebar);
-        window.removeEventListener("blur", this._conceal);
+        window.removeEventListener("blur", this._concealSecrets);
         this._stopSidebar();
         super.disconnectedCallback();
     }
 
     private async _lockPopup() {
+        if (isSidebar) this._concealSidebar();
         fieldHover.end();
         this._stopSidebar();
         this._unlockEpoch++;
@@ -533,6 +541,7 @@ export class ExtensionApp extends App {
     }
 
     _locked() {
+        if (isSidebar) this._concealSidebar();
         fieldHover.end();
         this._stopSidebar();
         this._unlockEpoch++;
