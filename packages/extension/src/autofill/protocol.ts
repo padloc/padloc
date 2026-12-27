@@ -7,7 +7,13 @@ export type LoginStep = LoginAction | "email";
 export type Values = Partial<Record<Role, string>>;
 export type Outcome = "filled" | "changed" | "partial";
 
-// Only a single email address can be offered for a methodless email step.
+export interface LauncherLabels {
+    open: string;
+    password: string;
+    totp: string;
+}
+
+// Only a single email address can be offered for an email-only step.
 // Check in both the picker and the document, without importing vault code there.
 export function isLoginEmail(value: string | undefined) {
     return (

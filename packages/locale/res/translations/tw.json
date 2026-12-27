@@ -3780,6 +3780,14 @@
     "在側邊欄開啟"
   ],
   [
+    "This form may put your password in the URL.",
+    ""
+  ],
+  [
+    "This form may put your one-time code in the URL.",
+    ""
+  ],
+  [
     "Please Log In",
     "請登入"
   ],

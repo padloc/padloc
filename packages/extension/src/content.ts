@@ -68,7 +68,7 @@ function install() {
         context = undefined;
         if (!targets || !write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
-        const action = loginStep(targets);
+        const action = role || loginStep(targets);
         const user = targets?.username;
         const eligible = () => {
             if (!user || !/(?:^|\s)webauthn\s*$/i.test(user.getAttribute("autocomplete") || "")) return false;

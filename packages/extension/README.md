@@ -74,12 +74,16 @@ sign-in origins. Wildcards and www aliases are for discovery only. Manual
 context-menu filling uses the same checks and supports username, email, password
 and one-time code fields. A reload, lock or replaced form requires a fresh
 selection. Filling from a shared vault requires a successful vault refresh.
-Named controls require a non-GET submission method, with one exception for
-email-first sign-ins. If the form omits both method and action, the picker can
-offer **Fill email** for a single visible email input marked
-`autocomplete="username"` with an optional trailing `webauthn` token. Only an
-email address can be filled. If the site's JavaScript fails, a native form
-submission may put that address in the URL. Explicit GET forms remain blocked.
+
+Padloc verifies that form and submit button destinations use the same HTTPS
+origin as the page. The site controls submission. Padloc leaves the form's
+method unchanged, including when a JavaScript login omits it. If the browser
+submits a form using GET, named fields can appear in the URL, browser history
+and server logs. With the field icon enabled, Padloc warns beside the focused
+input when the form could submit a named password or one-time code this way. The
+warning is advisory and does not block filling. An email-only step offers only
+an email address. The manual **Text** override requires POST without a
+conflicting submit button method.
 
 ### Website passkey prototype
 

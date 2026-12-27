@@ -3,7 +3,7 @@ import { LoginPicker, refreshLoginVault } from "./autofill/picker";
 import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { FillTransport } from "./autofill/transport";
-import { Role, sidebarPath } from "./autofill/protocol";
+import { LauncherLabels, Role, sidebarPath } from "./autofill/protocol";
 import { manualRole } from "./autofill/options";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { toolbarIcon, watchIconTheme } from "./icon-theme";
@@ -191,11 +191,12 @@ class ExtensionBackground {
             if (!(parseInt(version, 10) >= 149)) return false;
         }
         if (operation === "inlineLabel") {
-            if (sidebar && documentId) {
-                this._launcherDocuments.set(tab.id, documentId);
-                return $l("Open in sidebar");
-            }
-            return $l("Open Padloc");
+            if (sidebar && documentId) this._launcherDocuments.set(tab.id, documentId);
+            return {
+                open: sidebar && documentId ? $l("Open in sidebar") : $l("Open Padloc"),
+                password: $l("This form may put your password in the URL."),
+                totp: $l("This form may put your one-time code in the URL."),
+            } satisfies LauncherLabels;
         }
         // Also handles cold worker restarts after the launcher was rendered.
         const active = await browser.tabs.get(tab.id);

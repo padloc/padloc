@@ -1,10 +1,10 @@
 import type { Runtime } from "webextension-polyfill";
-import { detectLogin, isImplicitEmailStep, prepare, Targets } from "./dom";
+import { detectLogin, isPostForm, prepare, Targets } from "./dom";
 import { FieldFocus, LoginStep, Role } from "./protocol";
 
 export function loginStep(targets: Targets): LoginStep {
     if (targets.username && targets.password) return "login";
-    if (targets.username) return isImplicitEmailStep(targets.username) ? "email" : "username";
+    if (targets.username) return targets.username.type === "email" ? "email" : "username";
     return targets.password ? "password" : "totp";
 }
 
@@ -12,11 +12,13 @@ export function focusedRole(targets: Targets, field = activeField()) {
     return field && (Object.keys(targets) as Role[]).find((role) => targets[role] === field);
 }
 
-// Plain text is a manual override only. It never uses the methodless email
-// exception, and a password focus cannot authorize a different destination.
+// A password focus cannot authorize a different destination.
 export function allowsText(targets: Targets) {
     return (
-        focusedRole(targets) === "username" && targets.username?.form?.getAttribute("method")?.toLowerCase() === "post"
+        !!targets.username &&
+        focusedRole(targets) === "username" &&
+        loginStep(targets) !== "email" &&
+        isPostForm(targets.username)
     );
 }
 

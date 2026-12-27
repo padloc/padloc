@@ -3780,6 +3780,14 @@
     "In der Seitenleiste öffnen"
   ],
   [
+    "This form may put your password in the URL.",
+    ""
+  ],
+  [
+    "This form may put your one-time code in the URL.",
+    ""
+  ],
+  [
     "Please Log In",
     "Bitte anmelden"
   ],

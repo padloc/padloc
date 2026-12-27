@@ -713,7 +713,7 @@ describe("built MV3 worker lifecycle", function () {
         worker.setAction("login");
     });
 
-    it("exposes only the opt-in launcher label, independent of stored matches and unlock activity", async () => {
+    it("exposes only opt-in launcher labels, independent of stored matches and unlock activity", async () => {
         const sender = {
             id: "padloc-test",
             tab: { id: 1 },
@@ -726,7 +726,14 @@ describe("built MV3 worker lifecycle", function () {
         assert.equal(await label(), false);
         local[stateKey].settings.extensionInline = true;
         await worker.message({ type: "state-changed" });
-        assert.equal(await label(), isSafari ? false : "Open Padloc");
+        const labels = await label();
+        if (isSafari) assert.equal(labels, false);
+        else {
+            assert.deepEqual(Object.keys(labels).sort(), ["open", "password", "totp"]);
+            assert.equal(labels.open, "Open Padloc");
+            assert.match(labels.password, /password.*URL/);
+            assert.match(labels.totp, /one-time code.*URL/);
+        }
         assert.equal(await worker.message({ type: "inlineLabel" }, { ...sender, frameId: 1 }), undefined);
         assert.equal(
             await worker.message({ type: "inlineLabel" }, { ...sender, origin: "https://other.example" }),
@@ -768,7 +775,9 @@ describe("built MV3 worker lifecycle", function () {
         try {
             assert.equal(await worker.message({ type: "beginInline" }, top), undefined);
             const chrome = browserTarget === "chromium";
-            assert.equal(await label(), isSafari ? false : chrome ? "Open in sidebar" : "Open Padloc");
+            const labels = await label();
+            if (isSafari) assert.equal(labels, false);
+            else assert.equal(labels.open, chrome ? "Open in sidebar" : "Open Padloc");
             for (const bad of [
                 { ...top, frameId: 2 },
                 { ...top, id: "other" },

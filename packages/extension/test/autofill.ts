@@ -8,7 +8,7 @@ import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
 import { Vault } from "@padloc/core/src/vault";
 import { listActions } from "../src/autofill/list";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
-import { prepare, detectLogin } from "../src/autofill/dom";
+import { prepare, detectLogin, urlRisk } from "../src/autofill/dom";
 
 describe("autofill destination", () => {
     it("requires explicit HTTPS origins and preserves non-default ports", () => {
@@ -626,14 +626,62 @@ describe("autofill document", () => {
         first.focus();
         assert.equal(detectLogin()?.username, first);
     });
-    it("keeps named credentials out of GET submissions and rejects unsafe submit overrides", () => {
-        document.body.innerHTML =
-            '<form><input name="user"><input type="password" name="password"><button>Sign in</button></form>';
+    it("leaves submission to the site but checks the form and every submit destination", () => {
+        for (const method of ["", "get", "post", "dialog", "invalid"]) {
+            document.body.innerHTML = `<form id="login"><input name="user"><input type="password" name="password"></form>
+                <button form="login" formmethod="get" formaction="/session">Sign in</button>`;
+            const form = document.querySelector("form")!;
+            if (method) form.setAttribute("method", method);
+            const button = document.querySelector("button")!;
+            const values = { username: "test", password: "secret" };
+            const targets = detectLogin()!;
+            targets.username!.focus();
+            assert.equal(allowsText(targets), false);
+            const write = prepare(targets, true)!;
+            button.setAttribute("formaction", "https://other.example");
+            assert.equal(detectLogin(), undefined);
+            assert.equal(write(values), "changed");
+            assert.equal(targets.password!.value, "");
+            button.setAttribute("formaction", "/session");
+            assert.equal(prepare(detectLogin()!, true)!(values), "filled");
+            assert.equal(form.getAttribute("method"), method || null);
+            assert.equal(button.getAttribute("formmethod"), "get");
+            form.action = "https://other.example";
+            assert.equal(detectLogin(), undefined);
+        }
+    });
+    it("warns only when native submission can put a named secret into the URL", () => {
+        document.body.innerHTML = `<form id="login"><input name="user"><input type="password" name="password"></form>
+            <button type="submit" form="login">Continue</button>`;
+        const form = document.querySelector("form")!;
+        const button = document.querySelector("button")!;
+        const pair = detectLogin()!;
+        assert.equal(urlRisk(pair), "password");
+        assert.equal(urlRisk({ username: pair.username }), undefined);
+        pair.password!.removeAttribute("name");
+        assert.equal(urlRisk(pair), undefined);
+        pair.password!.name = "secret";
+        for (const method of ["get", "GET", "invalid", ""]) {
+            form.setAttribute("method", method);
+            assert.equal(urlRisk(pair), "password");
+        }
+        for (const method of ["post", "POST", "dialog"]) {
+            form.setAttribute("method", method);
+            assert.equal(urlRisk(pair), undefined);
+        }
+        button.setAttribute("formmethod", "get");
+        assert.equal(urlRisk(pair), "password");
+        button.disabled = true;
+        assert.equal(urlRisk(pair), undefined);
+        button.remove();
+        form.insertAdjacentHTML("afterend", '<input form="login" type="image" formmethod="get">');
+        assert.equal(urlRisk(pair), "password");
+        document.querySelector('input[type="image"]')!.setAttribute("formaction", "https://other.example");
         assert.equal(detectLogin(), undefined);
-        document.querySelector("form")!.method = "post";
-        assert.ok(detectLogin()?.password);
-        document.querySelector("button")!.setAttribute("formmethod", "get");
-        assert.equal(detectLogin(), undefined);
+        document.body.innerHTML = '<form><input name="code" autocomplete="one-time-code"></form>';
+        assert.equal(urlRisk(detectLogin()!), "totp");
+        document.body.innerHTML = '<input name="password" type="password" autocomplete="current-password">';
+        assert.equal(urlRisk(detectLogin()!), undefined);
     });
     it("offers only an email through the picker on Booking.com's methodless username step", () => {
         document.body.innerHTML = `<form class="nw-signin" novalidate>
@@ -650,7 +698,8 @@ describe("autofill document", () => {
         username.focus();
         const targets = detectLogin()!;
         assert.deepEqual(targets, { username });
-        assert.equal(prepare({ username }), undefined);
+        assert.equal(urlRisk(targets), undefined);
+        assert.ok(prepare({ username }));
         assert.equal(prepare({ password: placeholder }), undefined);
         const values = { username: "test@example.com" };
         document.addEventListener("submit", () => assert.fail("submitted"));
@@ -727,24 +776,38 @@ describe("autofill document", () => {
         password.value = "existing";
         assert.equal(detectLogin(), undefined);
         password.value = "";
-        remember.setAttribute("formmethod", "get");
+        remember.setAttribute("formaction", "https://other.example");
         assert.equal(detectLogin(), undefined);
-        remember.removeAttribute("formmethod");
+        remember.removeAttribute("formaction");
         assert.equal(prepare(detectLogin()!, true)!({ username: "handle" }), "changed");
         assert.equal(prepare(detectLogin()!, true)!(values), "filled");
         assert.equal(password.value, "");
         assert.equal(remember.checked, false);
     });
-    it("blocks a Discord-style implicit GET login even with explicit credential hints", () => {
+    it("offers a Discord-style login with an omitted method without submitting or modifying the form", () => {
         document.body.innerHTML = `<form>
             <input name="email" autocomplete="username webauthn">
             <input type="password" name="password" autocomplete="current-password">
             <button type="submit">Log In</button>
         </form>`;
         const [username, password] = Array.from(document.querySelectorAll("input"));
-        assert.equal(detectLogin(username), undefined);
-        assert.equal(detectLogin(password), undefined);
-        assert.equal(prepare({ password }), undefined);
+        username.focus();
+        const form = username.form!;
+        const original = form.outerHTML;
+        document.addEventListener("submit", () => assert.fail("submitted"));
+        assert.deepEqual(detectLogin(username), { username, password });
+        assert.deepEqual(detectLogin(password), { username, password });
+        assert.ok(prepare({ password }));
+        const { target, messages, disconnect } = observeSidebar();
+        assert.equal(messages[0].action, "login");
+        assert.equal(messages[0].allowText, undefined);
+        assert.equal(urlRisk(detectLogin()!), "password");
+        const choice = target.claim(messages[0].token)!;
+        assert.equal(choice.write({ username: "test@example.com", password: "secret" }), "filled");
+        assert.equal(username.value, "test@example.com");
+        assert.equal(password.value, "secret");
+        assert.equal(form.outerHTML, original);
+        disconnect();
     });
     it("rechecks the original email step when the form changes while the picker is open", () => {
         document.body.innerHTML = '<form><input type="email" name="user" autocomplete="username"></form>';
@@ -755,7 +818,7 @@ describe("autofill document", () => {
             () => form.setAttribute("action", "/signin"),
             () => form.setAttribute("method", "get"),
             () => username.setAttribute("multiple", ""),
-            () => form.insertAdjacentHTML("beforeend", '<button formmethod="get">Continue</button>'),
+            () => form.insertAdjacentHTML("beforeend", '<button formaction="https://other.example">Continue</button>'),
             () => form.insertAdjacentHTML("beforeend", '<input type="password">'),
         ]) {
             const fill = prepare(detectLogin()!, true)!;
@@ -772,31 +835,25 @@ describe("autofill document", () => {
         assert.equal(fill(values), "changed");
         assert.equal(username.value, "");
     });
-    it("requires a single explicit email username before allowing an omitted method", () => {
-        for (const attributes of [
-            'type="email"',
-            'type="email" autocomplete="email"',
-            'type="email" autocomplete="username" multiple',
-            'type="email" autocomplete="username one-time-code"',
-            'type="text" autocomplete="username"',
-            'type="password" autocomplete="current-password"',
-            'type="tel" autocomplete="one-time-code"',
+    it("recognizes split login steps independently of the submission method", () => {
+        for (const [attributes, role] of [
+            ['type="email"', "username"],
+            ['type="email" autocomplete="email"', "username"],
+            ['type="email" autocomplete="username" multiple', ""],
+            ['type="email" autocomplete="username one-time-code"', ""],
+            ['type="text" autocomplete="username"', "username"],
+            ['type="password" autocomplete="current-password"', "password"],
+            ['type="tel" autocomplete="one-time-code"', "totp"],
         ]) {
             document.body.innerHTML = `<form><input name="user" ${attributes}><button>Sign in</button></form>`;
-            assert.equal(detectLogin(), undefined, attributes);
+            assert.equal(Object.keys(detectLogin() || {}).join(), role, attributes);
         }
     });
     it("rejects unsafe destinations and ambiguous fields even on an explicit email sign-in step", () => {
         for (const [form, extra] of [
-            ['method="get"', ""],
-            ['method="invalid"', ""],
             ['action="https://other.example"', ""],
             ['action="http://example.com"', ""],
-            ['action="/signin"', ""],
-            ["", '<button formmethod="get">Continue</button>'],
-            ["", '<button formaction="/session">Continue</button>'],
             ["", '<button formaction="https://other.example">Continue</button>'],
-            ["", '<input type="password" name="password" autocomplete="current-password">'],
             ["", '<input name="account" autocomplete="username">'],
             ["", '<input type="search">'],
             ["", '<textarea name="message"></textarea>'],

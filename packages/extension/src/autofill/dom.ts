@@ -37,16 +37,10 @@ function visible(input: HTMLInputElement) {
     }
 }
 
-// A JS-driven email step can omit both method and action. The browser's
-// fallback is GET, so only allow a single, explicitly marked account email
-// after a picker choice. Never apply this to context menus or login pairs.
-export function isImplicitEmailStep(input: HTMLInputElement) {
-    const form = input.form;
-    return !!(
-        form &&
-        !form.hasAttribute("method") &&
-        !form.hasAttribute("action") &&
-        input.name &&
+// A clipped companion is only safe to ignore beside an explicitly marked
+// account email. A visible pair is handled by the normal login path.
+function isAccountEmail(input: HTMLInputElement) {
+    return (
         input.type === "email" &&
         !input.multiple &&
         /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i.test(input.getAttribute("autocomplete")?.trim() || "")
@@ -89,6 +83,46 @@ function isClippedPassword(el: Element) {
     return rect.width === 0 && rect.height === 0 && style.display !== "contents" && style.overflow === "hidden";
 }
 
+function formControls(form: HTMLFormElement) {
+    // The native getter avoids controls named "elements". Image submitters
+    // are omitted from this collection but can also override method and URL.
+    const controls: HTMLFormControlsCollection = Object.getOwnPropertyDescriptor(
+        HTMLFormElement.prototype,
+        "elements"
+    )!.get!.call(form);
+    if (controls.length > 200) return;
+    const root = form.getRootNode() as Document | ShadowRoot;
+    const images = root.querySelectorAll<HTMLInputElement>('input[type="image"]');
+    if (images.length > 200) return;
+    return [...Array.from(controls), ...Array.from(images).filter((image) => image.form === form)];
+}
+
+// Arbitrary text is a separate manual override and still requires a POST form.
+export function isPostForm(input: HTMLInputElement) {
+    const form = input.form;
+    if (form?.getAttribute("method")?.toLowerCase() !== "post") return false;
+    return !!formControls(form)?.every(
+        (el) => !el.hasAttribute("formmethod") || el.getAttribute("formmethod")?.toLowerCase() === "post"
+    );
+}
+
+// Only named controls are serialized into a native GET. Missing or invalid
+// methods default to GET, even if a site normally intercepts submission.
+export function urlRisk(targets: Targets): "password" | "totp" | undefined {
+    const role = targets.password ? "password" : "totp";
+    const field = targets[role];
+    if (!field?.name || !field.form) return;
+    const usesGet = (method: string | null) => !["post", "dialog"].includes(method?.toLowerCase() || "");
+    if (usesGet(field.form.getAttribute("method"))) return role;
+    const override = formControls(field.form)?.some(
+        (el) =>
+            el.matches(":enabled[formmethod]") &&
+            ["submit", "image"].includes((el as HTMLButtonElement | HTMLInputElement).type) &&
+            usesGet(el.getAttribute("formmethod"))
+    );
+    return override ? role : undefined;
+}
+
 function safeForm(input: HTMLInputElement, emailStep: boolean) {
     const form = input.form;
     if (!form) return true;
@@ -100,38 +134,22 @@ function safeForm(input: HTMLInputElement, emailStep: boolean) {
             return false;
         }
     };
-    // Avoid named controls shadowing the form's action and elements properties.
-    // Named controls in a default GET submission would end up in the URL.
-    const method = form.getAttribute("method")?.toLowerCase();
-    if (
-        !safe(form.getAttribute("action") || location.href) ||
-        method === "get" ||
-        (input.name && method !== "post" && method !== "dialog" && !emailStep)
-    )
-        return false;
-    const controls: HTMLFormControlsCollection = Object.getOwnPropertyDescriptor(
-        HTMLFormElement.prototype,
-        "elements"
-    )!.get!.call(form);
-    if (controls.length > 200) return false;
-    return Array.from(controls).every((el) => {
-        const method = el.getAttribute("formmethod");
+    // The site owns submission. Check every possible destination independently
+    // of the method, including submit buttons associated from outside the form.
+    if (!safe(form.getAttribute("action") || location.href)) return false;
+    const controls = formControls(form);
+    if (!controls) return false;
+    return controls.every((el) => {
         const action = el.getAttribute("formaction");
-        if (emailStep) {
-            // Count other editable controls too, including ones the login scanner skips.
-            return (
-                method === null &&
-                action === null &&
-                (el === input ||
-                    isClippedPassword(el) ||
-                    el.matches(
-                        'button,fieldset,input[type="hidden"],input[type="submit"],input[type="button"],input[type="checkbox"]'
-                    ))
-            );
-        }
+        if (action !== null && !safe(action || location.href)) return false;
+        // Count other editable controls too, including ones the login scanner skips.
         return (
-            (method === null || ["post", "dialog"].includes(method.toLowerCase())) &&
-            (action === null || safe(action || location.href))
+            !emailStep ||
+            el === input ||
+            isClippedPassword(el) ||
+            el.matches(
+                'button,fieldset,input[type="hidden"],input[type="submit"],input[type="image"],input[type="button"],input[type="checkbox"]'
+            )
         );
     });
 }
@@ -142,7 +160,7 @@ export function accepts(input: HTMLInputElement, role: Role, emailStep = false) 
         input.ownerDocument !== document ||
         input.matches(":disabled") ||
         input.readOnly ||
-        (emailStep && (role !== "username" || !isImplicitEmailStep(input))) ||
+        (input.type === "email" && input.multiple) ||
         !safeForm(input, emailStep) ||
         !visible(input)
     )
@@ -169,14 +187,18 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
             role,
             input,
             form: input.form,
+            action: input.form?.getAttribute("action"),
+            method: input.form?.getAttribute("method"),
             type: input.type,
             name: input.name,
             hint: input.getAttribute("autocomplete"),
         };
     });
-    const emailStep = automatic && fields.length === 1 && !!targets.username && isImplicitEmailStep(targets.username);
-    const valid = ({ input, role, form, type, name, hint }: (typeof fields)[number]) =>
+    const emailStep = automatic && fields.length === 1 && targets.username?.type === "email";
+    const valid = ({ input, role, form, action, method, type, name, hint }: (typeof fields)[number]) =>
         input.form === form &&
+        form?.getAttribute("action") === action &&
+        form?.getAttribute("method") === method &&
         input.type === type &&
         input.name === name &&
         input.getAttribute("autocomplete") === hint &&
@@ -198,7 +220,12 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
                 !values[only])
         )
             return "changed";
-        if (emailStep && (!isLoginEmail(values.username) || Object.keys(values).length !== 1)) return "changed";
+        if (
+            targets.username?.type === "email" &&
+            !targets.password &&
+            (!isLoginEmail(values.username) || Object.keys(values).length !== 1)
+        )
+            return "changed";
         const selected = only ? fields.filter(({ role }) => role === only) : fields;
         const ready = (field: (typeof fields)[number]) => {
             const { role, input } = field;
@@ -253,7 +280,7 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
     if (!inputs.length || inputs.some((input) => hints(input).includes("new-password"))) return;
     let fields = inputs;
     if (inputs.length === 2) {
-        const email = inputs.find(isImplicitEmailStep);
+        const email = inputs.find(isAccountEmail);
         if (email && inputs.some(isClippedPassword)) fields = [email];
     } else if (inputs.length > 2) {
         // Ignore hidden anti-bot text boxes only alongside an explicit sign-in pair.
@@ -297,7 +324,7 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
     if (tokens.includes("current-password") && accepts(first, "password")) return { password: first };
     if (
         (tokens.includes("username") || (first.type === "email" && /sign[ _-]?in|log[ _-]?in/i.test(intent))) &&
-        accepts(first, "username", isImplicitEmailStep(first))
+        accepts(first, "username", first.type === "email")
     )
         return { username: first };
     return;
