@@ -354,11 +354,11 @@ export class VaultItemListItem extends LitElement {
                 min-width: min(9em, 60%);
             }
 
-            .item-field:is([data-highlighted], .fill-login:hover) {
+            .item-field:is([data-highlighted], [data-hover-flag]:hover) {
                 isolation: isolate;
             }
 
-            .item-field:is([data-highlighted], .fill-login:hover) .item-field-label {
+            .item-field:is([data-highlighted], [data-hover-flag]:hover) .item-field-label {
                 box-sizing: border-box;
                 height: 100%;
                 border-radius: inherit;
@@ -427,7 +427,8 @@ export class VaultItemListItem extends LitElement {
                 font-weight: var(--button-primary-font-weight);
             }
 
-            .fill-login:not(:hover) .fill-flag {
+            .item-field[data-hover-flag]:not(:hover) .fill-flag,
+            .item-field.copied .fill-flag {
                 display: none;
             }
 
@@ -656,7 +657,8 @@ export class VaultItemListItem extends LitElement {
     private _renderFields() {
         const { item, vault } = this;
         const login = this.actions?.login;
-        const flag = html`<span aria-hidden="true" class="fill-flag uppercase ellipsis">${$l("Click to fill")}</span>`;
+        const flag = (label: string) =>
+            html`<span aria-hidden="true" class="fill-flag uppercase ellipsis">${label}</span>`;
         return html`
             <div class="field-strip">
                 <pl-button
@@ -686,6 +688,7 @@ export class VaultItemListItem extends LitElement {
                         ? html`<button
                               type="button"
                               class="item-field fill-login hover click"
+                              data-hover-flag
                               title=${login.label}
                               aria-label=${[login.label, item.name].filter(Boolean).join(" · ")}
                               @pointerenter=${(e: PointerEvent) => this._startPreview(e, "login", login)}
@@ -699,7 +702,7 @@ export class VaultItemListItem extends LitElement {
                                   login.run(e);
                               }}
                           >
-                              ${flag}
+                              ${flag($l("Click to fill"))}
                               <span class="item-field-label">
                                   <pl-icon icon="login" class="inline"></pl-icon>
                                   <span class="ellipsis">${login.label}</span>
@@ -709,10 +712,12 @@ export class VaultItemListItem extends LitElement {
                     ${item.fields.map((f: Field, i: number) => {
                         const action = this.actions?.fields.get(f);
                         const highlight = !!action && this.highlighted === f;
+                        const copy = this.activeTab && !action && f.type !== FieldType.Note;
                         const field = html`
                             <div
                                 class="item-field hover click"
                                 ?data-highlighted=${highlight}
+                                ?data-hover-flag=${copy}
                                 role=${action ? "button" : nothing}
                                 tabindex=${action ? 0 : nothing}
                                 aria-label=${action
@@ -754,7 +759,7 @@ export class VaultItemListItem extends LitElement {
                                     ? nothing
                                     : (e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
                             >
-                                ${highlight ? flag : nothing}
+                                ${highlight ? flag($l("Click to fill")) : copy ? flag($l("Click to copy")) : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="${f.icon}"></pl-icon>
