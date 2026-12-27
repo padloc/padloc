@@ -34,7 +34,9 @@ export class ListSession {
             this.suggestions,
             this.choose,
             this.app.settings.extensionHighlight ? (this.field ? this.highlight : this.popupHighlight) : undefined,
-            this.pageFocused
+            // The popup owns keyboard focus. Its probe can identify the last
+            // active input for a fill, but only the sidebar observes live focus.
+            !!this.field && this.pageFocused
         );
         this.shown = !!actions.rows.size;
         this.show(actions);
