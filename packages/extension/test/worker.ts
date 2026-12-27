@@ -849,14 +849,12 @@ describe("built MV3 worker lifecycle", function () {
                 "fieldLabel",
                 "loginLabel",
                 "open",
-                "password",
                 "shortcuts",
                 "visibility",
             ]);
             assert.equal(labels.shortcuts, true);
             assert.equal(labels.visibility, "focus");
             assert.equal(labels.open, "Open Padloc");
-            assert.match(labels.password, /password.*URL/);
         }
         assert.equal(await worker.message({ type: "inlineLabel" }, { ...sender, frameId: 1 }), undefined);
         assert.equal(
@@ -1401,7 +1399,6 @@ describe(`${browserTarget} MV3 package`, () => {
                         visibility: mode,
                         shortcuts,
                         open: "Open Padloc",
-                        password: "Warning",
                         fieldLabel: "Field",
                         loginLabel: "Login",
                     }
@@ -1429,7 +1426,7 @@ describe(`${browserTarget} MV3 package`, () => {
                 if (icon.style.display !== "none" && x >= left && x < left + 26 && y >= top && y < top + 26)
                     stack.push(icon);
             }
-            if (reveal.isConnected && x >= 100 && x < 113 && y >= 40) stack.push(reveal);
+            if (reveal.isConnected && x >= 120 && x < 136 && y >= 40) stack.push(reveal);
             if (adjacent.isConnected && x >= 150) stack.push(adjacent);
             return [...stack, document.elementFromPoint(x, y)!];
         };
@@ -1509,10 +1506,12 @@ describe(`${browserTarget} MV3 package`, () => {
             assert.equal(icons()[0].style.top, "43px");
             const form = password.form!;
             assert.equal(icons()[0].style.left, "118px");
+            assert.equal(roots.get(icons()[0])!.querySelector('[role="img"]'), null);
+            assert.equal(hint().style.right, "22px", "align hints with the button on a methodless form");
             form.append(reveal);
             await wait();
-            assert.equal(icons()[0].style.left, "154px", "move outside if even just the warning would collide");
-            assert.equal(hint().style.left, "42px", "expand to the right past the warning");
+            assert.equal(icons()[0].style.left, "154px", "move outside to avoid the password reveal button");
+            assert.equal(hint().style.left, "22px", "expand to the right of the outside button");
             assert.equal(hint().style.display, "flex");
             form.append(adjacent);
             await wait();
@@ -1521,11 +1520,10 @@ describe(`${browserTarget} MV3 package`, () => {
                 "none",
                 "keep adjacent controls usable when both spots are occupied"
             );
-            form.method = "post";
+            reveal.remove();
             await wait();
             assert.equal(icons()[0].style.display, "");
-            assert.equal(icons()[0].style.left, "118px", "move back inside when the warning is no longer needed");
-            reveal.remove();
+            assert.equal(icons()[0].style.left, "118px", "move back inside once the button fits");
             adjacent.remove();
             password.blur();
             assert.equal(icons().length, 0);

@@ -263,7 +263,6 @@ class ExtensionBackground {
                 fieldLabel: $l("Field"),
                 loginLabel: $l("Login"),
                 open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
-                password: $l("This form may put your password in the URL."),
             } satisfies LauncherLabels;
         }
         // Also handles cold worker restarts after the launcher was rendered.

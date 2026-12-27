@@ -107,20 +107,6 @@ export function isPostForm(input: HTMLInputElement) {
     );
 }
 
-// Only named controls are serialized into a native GET. Missing or invalid
-// methods default to GET, even if a site normally intercepts submission.
-export function passwordUrlRisk(field: HTMLInputElement): boolean {
-    if (field.type !== "password" || hints(field).includes("one-time-code") || !field.name || !field.form) return false;
-    const usesGet = (method: string | null) => !["post", "dialog"].includes(method?.toLowerCase() || "");
-    if (usesGet(field.form.getAttribute("method"))) return true;
-    return !!formControls(field.form)?.some(
-        (el) =>
-            el.matches(":enabled[formmethod]") &&
-            ["submit", "image"].includes((el as HTMLButtonElement | HTMLInputElement).type) &&
-            usesGet(el.getAttribute("formmethod"))
-    );
-}
-
 function safeForm(input: HTMLInputElement, emailStep: boolean) {
     const form = input.form;
     if (!form) return true;

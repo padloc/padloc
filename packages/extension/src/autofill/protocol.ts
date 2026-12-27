@@ -17,7 +17,6 @@ export interface LauncherLabels {
     open: string;
     fieldLabel: string;
     loginLabel: string;
-    password: string;
 }
 
 // Only a single email address can be offered for an email-only step.

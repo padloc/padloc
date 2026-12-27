@@ -1,6 +1,6 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
-import { detectLogin, loginForms, passwordUrlRisk } from "./dom";
+import { detectLogin, loginForms } from "./dom";
 import { shortcutAction, ShortcutTarget } from "./shortcut";
 import type { SidebarTarget } from "./sidebar-target";
 import type { LauncherLabels } from "./protocol";
@@ -170,8 +170,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     return refresh;
 }
 
-// Sample both the launcher and the optional warning. Ignore only our own
-// overlay so it doesn't force itself outside on the next layout change.
+// Ignore our own overlay when checking for controls under the launcher or hints.
 function fits(left: number, top: number, width: number, host: HTMLElement, field?: HTMLInputElement) {
     if (left < 0 || left + width > innerWidth || top + 26 > innerHeight) return false;
     for (const x of [left + 4, left + width / 2, left + width - 4]) {
@@ -243,16 +242,16 @@ function show(
     };
     let lastInside: boolean | undefined;
     let shortcutsEnabled = labels.shortcuts;
-    const positionHints = (inside: boolean, left: number, top: number, width: number) => {
+    const width = 26;
+    const positionHints = (inside: boolean, left: number, top: number) => {
         if (!shortcutsEnabled || field.value || !document.hasFocus() || !field.matches(":focus")) return hideHints();
         const targets = detectLogin(field);
         if (!targets || !shortcutAction(targets, field, false)) return hideHints();
         full.hidden = !shortcutAction(targets, field, true);
         const entering = lastInside !== inside || hints.style.display === "none";
-        const gap = width - 26;
         hints.style.padding = inside ? "0 10px 0 7px" : "0 7px 0 10px";
-        hints.style.right = inside ? 22 + gap + "px" : "auto";
-        hints.style.left = inside ? "auto" : 22 + gap + "px";
+        hints.style.right = inside ? "22px" : "auto";
+        hints.style.left = inside ? "auto" : "22px";
         hints.style.display = "flex";
         const size = hints.offsetWidth;
         const x = inside ? left - size + 4 : left + width - 4;
@@ -276,21 +275,6 @@ function show(
             );
         }
     };
-    const warning = document.createElement("span");
-    // Use the browser's hover tooltip so no warning text overlays the form by default.
-    warning.textContent = "⚠︎";
-    warning.title = labels.password;
-    warning.setAttribute("role", "img");
-    warning.setAttribute("aria-label", labels.password);
-    warning.style.cssText =
-        "position:absolute;top:4px;display:grid;place-items:center;box-sizing:border-box;width:18px;height:18px;cursor:help;border-radius:50%;border:1px solid #d59b37;background:#fff2cf;color:#603900;font:600 13px/1 system-ui;user-select:none";
-    warning.addEventListener("mousedown", (e) => e.preventDefault());
-    const updateWarning = () => {
-        if (passwordUrlRisk(field)) {
-            if (!warning.parentNode) root.append(warning);
-        } else warning.remove();
-    };
-    updateWarning();
     button.addEventListener("mousedown", (e) => e.preventDefault());
     // Refresh the document grant if Chrome has suspended the worker since page load.
     button.addEventListener("pointerenter", (e) => {
@@ -312,45 +296,27 @@ function show(
         if (!field.isConnected || rect.width < 85 || rect.height < 16 || rect.top < 0 || rect.bottom > innerHeight)
             return hide();
         const rtl = getComputedStyle(field).direction === "rtl";
-        const width = warning.isConnected ? 46 : 26;
         const top = Math.max(0, rect.top + (rect.height - 26) / 2);
         const inset = rtl ? rect.left + 6 : rect.right - width - 6;
         // Keep the center clear for the visibility check immediately before a fill.
         const inside = rect.height >= 26 && rect.width / 2 > width + 6 && fits(inset, top, width, host, field);
         const left = inside ? inset : rtl ? rect.left - width - 4 : rect.right + 4;
         if (!inside && !fits(left, top, width, host)) return hide();
-        const warningFirst = inside ? !rtl : rtl;
-        const offset = warningFirst ? width - 26 : 0;
         if (host.style.display === "none") host.style.removeProperty("display");
-        if (host.style.left !== left + offset + "px") host.style.setProperty("left", left + offset + "px", "important");
+        if (host.style.left !== left + "px") host.style.setProperty("left", left + "px", "important");
         if (host.style.top !== top + "px") host.style.setProperty("top", top + "px", "important");
-        if (warning.isConnected) warning.style.left = (warningFirst ? -20 : 28) + "px";
-        positionHints(inside, left, top, width);
+        positionHints(inside, left, top);
     };
     document.documentElement.append(host);
     const observer = new ResizeObserver(position);
     observer.observe(field);
-    const changes = new MutationObserver(() => {
-        updateWarning();
-        position();
-    });
+    const changes = new MutationObserver(position);
     const container = field.form || field.parentElement;
     if (container) {
         changes.observe(container, {
             subtree: true,
             childList: true,
-            attributeFilter: [
-                "method",
-                "formmethod",
-                "name",
-                "type",
-                "disabled",
-                "form",
-                "autocomplete",
-                "class",
-                "style",
-                "hidden",
-            ],
+            attributeFilter: ["name", "type", "disabled", "form", "autocomplete", "class", "style", "hidden"],
         });
     }
     field.addEventListener("input", position);

@@ -106,11 +106,8 @@ Padloc verifies that form and submit button destinations use the same HTTPS
 origin as the page. The site controls submission. Padloc leaves the form's
 method unchanged, including when a JavaScript login omits it. If the browser
 submits a form using GET, named fields can appear in the URL, browser history
-and server logs. With the field icon enabled, a warning icon appears beside
-Padloc only when the focused password field could be submitted this way. Hover
-over the warning icon for details. The warning does not block filling. An
-email-only step offers only an email address. The manual **Text** override
-requires POST without a conflicting submit button method.
+and server logs. An email-only step offers only an email address. The manual
+**Text** override requires POST without a conflicting submit button method.
 
 ### Website passkey prototype
 
