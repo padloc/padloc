@@ -5,7 +5,7 @@ import { shortcutAction, ShortcutTarget } from "./shortcut";
 import type { SidebarTarget } from "./sidebar-target";
 import type { LauncherLabels } from "./protocol";
 
-// The launcher knows nothing about vault matches and cannot authorize a fill.
+// The launcher gets a shortcut availability flag, never account data or a count.
 export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: ShortcutTarget) {
     let labels: LauncherLabels | false = false;
     let generation = 0;
@@ -73,7 +73,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         }
         for (const field of fields) {
             const button = buttons.get(field);
-            if (button) button.position();
+            if (button) button.update(labels.shortcuts);
             else buttons.set(field, show(field, labels, open, refresh));
         }
         if (labels.visibility === "always") {
@@ -125,7 +125,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         (event) => {
             shortcuts.keydown(
                 event,
-                labels
+                labels && labels.shortcuts
                     ? (token, action) => browser.runtime.sendMessage({ type: "fillShortcut", token, action })
                     : undefined,
                 open
@@ -242,8 +242,9 @@ function show(
         hints.style.display = "none";
     };
     let lastInside: boolean | undefined;
+    let shortcutsEnabled = labels.shortcuts;
     const positionHints = (inside: boolean, left: number, top: number, width: number) => {
-        if (field.value || !document.hasFocus() || !field.matches(":focus")) return hideHints();
+        if (!shortcutsEnabled || field.value || !document.hasFocus() || !field.matches(":focus")) return hideHints();
         const targets = detectLogin(field);
         if (!targets || !shortcutAction(targets, field, false)) return hideHints();
         full.hidden = !shortcutAction(targets, field, true);
@@ -358,7 +359,10 @@ function show(
     window.addEventListener("scroll", position, true);
     position();
     return {
-        position,
+        update: (enabled: boolean) => {
+            shortcutsEnabled = enabled;
+            position();
+        },
         connected: () => host.isConnected,
         remove: () => {
             host.remove();

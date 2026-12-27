@@ -310,7 +310,7 @@ describe("autofill document", () => {
         const chosen: HTMLInputElement[] = [];
         let result!: (value: string) => void;
         let token = "";
-        const press = (overrides = {}) => {
+        const press = (overrides = {}, enabled = true) => {
             let prevented = false;
             target.keydown(
                 {
@@ -327,13 +327,15 @@ describe("autofill document", () => {
                     stopImmediatePropagation: () => {},
                     ...overrides,
                 } as unknown as KeyboardEvent,
-                (reference, action) => {
-                    token = reference;
-                    requests.push(action);
-                    return new Promise((resolve) => {
-                        result = resolve;
-                    });
-                },
+                !enabled
+                    ? undefined
+                    : (reference, action) => {
+                          token = reference;
+                          requests.push(action);
+                          return new Promise((resolve) => {
+                              result = resolve;
+                          });
+                      },
                 (field) => chosen.push(field)
             );
             return prevented;
@@ -349,6 +351,14 @@ describe("autofill document", () => {
             finish: (value: string) => result(value),
         };
     }
+
+    it("leaves both shortcuts untouched when disabled for multiple logins", () => {
+        const { press, requests, chosen } = shortcutFixture();
+        assert.equal(press({}, false), false);
+        assert.equal(press({ shiftKey: true }, false), false);
+        assert.deepEqual(requests, []);
+        assert.deepEqual(chosen, []);
+    });
 
     it("advances from the username to the password and then the submit control without submitting", () => {
         const { user, password, submit, requests, press, claim } = shortcutFixture();

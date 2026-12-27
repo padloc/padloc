@@ -817,7 +817,7 @@ describe("built MV3 worker lifecycle", function () {
         worker.setAction("login");
     });
 
-    it("defaults to focus, honors legacy settings and mutes, and exposes no matches or unlock activity", async () => {
+    it("honors icon preferences and mutes without exposing login details or extending the unlock", async () => {
         const sender = {
             id: "padloc-test",
             tab: { id: 1 },
@@ -850,8 +850,10 @@ describe("built MV3 worker lifecycle", function () {
                 "loginLabel",
                 "open",
                 "password",
+                "shortcuts",
                 "visibility",
             ]);
+            assert.equal(labels.shortcuts, true);
             assert.equal(labels.visibility, "focus");
             assert.equal(labels.open, "Open Padloc");
             assert.match(labels.password, /password.*URL/);
@@ -990,11 +992,17 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(await press("login"), false);
             delete session["mute:https://example.com"];
             tab.url = "https://multiple.example/login";
-            assert.equal(await press("login"), "choose");
-            assert.equal(await press("password"), "choose");
+            const label = () => worker.message({ type: "inlineLabel" }, sender());
+            assert.equal((await label()).shortcuts, false);
+            assert.equal(await press("login"), "changed");
+            assert.equal(await press("password"), "changed");
             worker.setFocused("username");
-            assert.equal(await press("username"), "choose");
+            assert.equal(await press("username"), "changed");
+            worker.setAction("email");
+            assert.equal(await press("username"), "changed", "only one of two accounts has an email");
+            worker.setAction("login");
             tab.url = "https://example.org/login";
+            assert.equal((await label()).shortcuts, true);
             worker.setManualText(true);
             assert.equal(await press("username"), "choose");
             assert.equal(await press("login"), "choose");
@@ -1010,6 +1018,31 @@ describe("built MV3 worker lifecycle", function () {
             worker.setAction("login");
             worker.setManualText(false);
             tab.url = original;
+        }
+    });
+
+    it("keeps shortcuts disabled for multiple saved logins while locked", async () => {
+        if (isSafari) return;
+        const locked = startWorker(local, {}, clock);
+        try {
+            const tab = await locked.browser.tabs.get();
+            tab.url = "https://multiple.example/login";
+            const sender = {
+                id: locked.browser.runtime.id,
+                tab,
+                frameId: 0,
+                url: tab.url,
+                origin: new URL(tab.url).origin,
+            };
+            const labels = await locked.message({ type: "inlineLabel" }, sender);
+            assert.equal(labels.shortcuts, false);
+            assert.equal(
+                await locked.message({ type: "fillShortcut", action: "login", token: crypto.randomUUID() }, sender),
+                "changed"
+            );
+            assert.equal(locked.fills.length, 0);
+        } finally {
+            locked.stop();
         }
     });
 
@@ -1355,6 +1388,7 @@ describe(`${browserTarget} MV3 package`, () => {
         const { window } = dom;
         const { document } = window;
         let mode = "always";
+        let shortcuts = true;
         const requests: string[] = [];
         const runtime = {
             id: "padloc-test",
@@ -1365,6 +1399,7 @@ describe(`${browserTarget} MV3 package`, () => {
                 return (
                     mode !== "never" && {
                         visibility: mode,
+                        shortcuts,
                         open: "Open Padloc",
                         password: "Warning",
                         fieldLabel: "Field",
@@ -1453,6 +1488,14 @@ describe(`${browserTarget} MV3 package`, () => {
                 new window.KeyboardEvent("keydown", { key: "Enter", altKey: true, cancelable: true, bubbles: true })
             );
             assert.ok(!requests.includes("fillShortcut"), "a website cannot synthesize a shortcut");
+            const launcher = icons()[0];
+            shortcuts = false;
+            await refresh("focus");
+            assert.equal(icons()[0], launcher, "multiple matches keep the manual launcher");
+            assert.equal(hint().style.display, "none");
+            shortcuts = true;
+            await refresh("focus");
+            assert.equal(hint().style.display, "flex");
             user.value = "typing";
             user.dispatchEvent(new window.Event("input"));
             assert.equal(hint().style.display, "none");

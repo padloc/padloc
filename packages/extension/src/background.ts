@@ -259,6 +259,7 @@ class ExtensionBackground {
             if (useSidebar && documentId) this._launcherDocuments.set(tab.id, documentId);
             return {
                 visibility: extensionInline,
+                shortcuts: await this._picker.shortcutsEnabled(origin),
                 fieldLabel: $l("Field"),
                 loginLabel: $l("Login"),
                 open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
@@ -448,6 +449,7 @@ class ExtensionBackground {
                         await this._unlockStateStore.write(unlockState);
                     }
                 }
+                this._refreshLaunchers();
                 break;
             }
             default:

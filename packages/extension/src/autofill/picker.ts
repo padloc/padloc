@@ -250,10 +250,26 @@ export class LoginPicker {
         port.onMessage.addListener(start);
     }
 
+    // Count items before filtering by form step. An email-only page must not
+    // silently select one account just because another uses a username.
+    async shortcutsEnabled(origin: string) {
+        if (this.app.state.locked) return (await this.app.state.index.matchHost(new URL(origin).host)) <= 1;
+        let found = false;
+        for (const vault of passkeyVaults(this.app)) {
+            for (const item of vault.items) {
+                if (!loginOptions(item, origin, "login").length) continue;
+                if (found) return false;
+                found = true;
+            }
+        }
+        return true;
+    }
+
     // A keyboard gesture selects a role, never an item ID supplied by the page.
-    // Resolve only one exact-origin account. Ambiguity goes to the normal list.
     async shortcut(tab: Tabs.Tab, token: string, action: ShortcutAction) {
         const unlock = await this.restore();
+        const origin = tab.url && loginOrigin(tab.url);
+        if (!origin || !(await this.shortcutsEnabled(origin))) return "changed";
         if (!unlock) return "choose";
         const target = await this.transport.prepare(tab, undefined, undefined, token);
         if (!target) return "changed";
@@ -269,8 +285,9 @@ export class LoginPicker {
             );
             const candidates = Array.from(refs.values());
             const first = candidates[0];
-            if (!first || candidates.some((ref) => ref.itemId !== first.itemId || ref.vaultId !== first.vaultId))
-                return "choose";
+            if (!first) return "choose";
+            if (candidates.some((ref) => ref.itemId !== first.itemId || ref.vaultId !== first.vaultId))
+                return "changed";
             const matches = candidates.filter((ref) => ref.action === action);
             // A typed username takes precedence over an extra contact email,
             // just as it does when the full login is selected.

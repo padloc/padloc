@@ -83,11 +83,11 @@ the end of the form, to a single visible submit button when available.
 **Alt+Shift+Enter** (**⌥⇧↵**) fills an empty username and password pair. Neither
 shortcut submits the form. Tab and Shift+Tab keep their normal behavior.
 
-The shortcuts require one unambiguous exact-origin login and an unlocked vault.
-When a choice or unlock is needed, Padloc opens its browser UI without replaying
-the shortcut. Plain text, one-time codes and passkeys require their normal
-explicit selection. Hints slide out from the icon on empty fields when there's
-room. They describe the form independently of vault contents.
+Direct filling requires one unambiguous exact-origin login and an unlocked
+vault. With multiple matching logins, Padloc hides both hints and leaves the
+shortcuts to the browser. Click the icon to choose an account. Plain text,
+one-time codes and passkeys require explicit selection. Hints slide out from the
+icon on empty fields when there's room.
 
 **Highlight matching inputs on hover** is off by default. When enabled, hovering
 a fillable field in the popup or sidebar briefly outlines its input on the page.
