@@ -3,22 +3,24 @@ import {
     extensionChannel,
     isPasskeyRequest,
     pageChannel,
-    PasskeyRequest,
+    AssertionRequest,
     relyingParty,
 } from "./protocol";
 
 interface Pending {
     id: string;
-    request: Extract<PasskeyRequest, { operation: "get" }>;
+    request: AssertionRequest;
 }
 
-// A conditional request is passive. Retain the public request in the isolated
-// document. Do not query the vault, open a popup or report credential counts.
-export function observeConditional(cancel: () => void) {
+// Do not open a view or respond to the page when a conditional request arrives.
+// An already connected sidebar can refresh its list for the new request.
+export function observeConditional(cancel: () => void, changed: (request?: AssertionRequest) => void) {
     let current: Pending | undefined;
     const clear = () => {
-        if (current) cancel();
+        if (!current) return;
         current = undefined;
+        cancel();
+        changed();
     };
     window.addEventListener("pagehide", clear, true);
     window.addEventListener("message", (event) => {
@@ -48,7 +50,10 @@ export function observeConditional(cancel: () => void) {
         )
             return;
         clear();
-        current = { id: data.id, request: data.request };
+        // Forward only the validated WebAuthn fields, never arbitrary page properties.
+        const { challenge, rpId, userVerification, allowCredentials } = data.request;
+        current = { id: data.id, request: { operation: "get", challenge, rpId, userVerification, allowCredentials } };
+        changed(current.request);
     });
     return {
         get pending() {
@@ -57,6 +62,7 @@ export function observeConditional(cancel: () => void) {
         complete(pending: Pending, credential: AssertionResponse) {
             if (current !== pending) return false;
             current = undefined;
+            changed();
             window.postMessage(
                 { channel: extensionChannel, id: pending.id, result: { status: "success", credential } },
                 location.origin

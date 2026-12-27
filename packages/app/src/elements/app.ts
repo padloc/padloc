@@ -462,8 +462,18 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     cursor: default;
                 }
 
+                @media (hover: hover) {
+                    .phone-nav button:enabled:hover {
+                        background: var(--color-shade-1);
+                    }
+
+                    .phone-nav button[aria-current="page"]:enabled:hover {
+                        background: color-mix(in srgb, var(--accent) 10%, var(--peach));
+                    }
+                }
+
                 .phone-nav button[aria-current="page"],
-                .phone-nav button:active {
+                .phone-nav button:enabled:active {
                     color: var(--accent);
                     background: var(--peach);
                 }
@@ -520,8 +530,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         `,
     ];
 
-    protected _extraNavigationAction(): TemplateResult | typeof nothing {
+    protected _extraNavigationAction(_wide = false): TemplateResult | typeof nothing {
         return nothing;
+    }
+
+    protected _openVaults() {
+        this._closeMenu();
+        this.go("items", {});
     }
 
     private _phoneNav() {
@@ -545,11 +560,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 <button aria-label=${$l("Menu")} aria-expanded=${this._menuOpen} @click=${this._toggleMenu}>
                     <pl-icon icon="menu"></pl-icon>
                 </button>
-                <button
-                    aria-label=${$l("Vaults & Items")}
-                    aria-current=${current("items")}
-                    @click=${() => navigate("items")}
-                >
+                <button aria-label=${$l("Vaults & Items")} aria-current=${current("items")} @click=${this._openVaults}>
                     <pl-icon icon="vaults"></pl-icon>
                 </button>
                 <button
@@ -658,6 +669,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
                 <div class="wrapper">
                     <pl-menu
+                        .extraNavigationAction=${this._extraNavigationAction(true)}
                         ?expanded=${this._menuOpen}
                         @pointerenter=${(e: PointerEvent) => {
                             if (e.pointerType === "mouse") (e.currentTarget as HTMLElement).classList.add("hovering");

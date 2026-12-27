@@ -157,7 +157,10 @@ export class PasskeyProvider {
                 ceremony.popupTimer = setTimeout(() => this._finish(ceremony, { status: "native" }), 8000);
             }
         } finally {
-            await this._browser.action.setPopup({ tabId, popup: "popup.html" }).catch(() => {});
+            // Firefox must resume inheriting the toolbar preference after approval.
+            await this._browser.action
+                .setPopup({ tabId, popup: process.env.PL_EXTENSION_BROWSER === "firefox" ? null : "popup.html" })
+                .catch(() => {});
             this._openingTabs.delete(tabId);
         }
     }

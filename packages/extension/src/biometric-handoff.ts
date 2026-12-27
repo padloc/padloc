@@ -1,3 +1,4 @@
+import { openToolbarPopup } from "./view";
 import type browser from "webextension-polyfill";
 
 const storageKey = "pl_biometricHandoff";
@@ -94,7 +95,7 @@ export class BiometricHandoff {
     async reopen(pending: PendingHandoff) {
         await this._browser.windows.remove(pending.helperWindowId).catch(() => {});
         await this._browser.windows.update(pending.originWindowId, { focused: true });
-        await this._browser.action.openPopup({ windowId: pending.originWindowId });
+        await openToolbarPopup(this._browser, pending.originWindowId);
         return true;
     }
 

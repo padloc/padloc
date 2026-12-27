@@ -88,8 +88,9 @@ export class ItemsView extends Routing(StateMixin(View)) {
         this._list.search();
     }
 
-    cancelSearch() {
-        this._list.cancelSearch();
+    resetList() {
+        if (this.selecting) this._list.cancelMultiSelect();
+        if (this.active) this._list?.cancelSearch();
     }
 
     render() {

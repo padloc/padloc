@@ -1,8 +1,13 @@
 import { passkeyDemoOrigin } from "../passkeys/protocol";
-import { loginFields, loginIdentifiers, matchesLogin } from "@padloc/core/src/autofill";
+import { loginFields, loginIdentifiers, loginOrigin, matchesLogin } from "@padloc/core/src/autofill";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { isLoginEmail, LoginStep, Role } from "./protocol";
+
+// Browser tabs must supply a real URL. Bare hostnames are only for saved fields.
+export function pickerOrigin(url: string) {
+    return url.startsWith("https://") ? loginOrigin(url) : passkeyDemoOrigin(url);
+}
 
 export function manualRole(type: FieldType): Role | undefined {
     if (type === FieldType.Email || type === FieldType.Username) return "username";
@@ -22,14 +27,23 @@ export interface Option {
 }
 
 // Only the local experiment can match Harbor. Keep HTTP out of the
-// shared origin matcher and require a complete, unambiguous test login.
-function demoOptions(item: VaultItem, origin: string): Option[] {
+// shared origin matcher. Only allow the public demo key for the code step.
+function demoOptions(item: VaultItem, origin: string, step: LoginStep): Option[] {
     if (
         !item.fields.some(
             (field) => field.type === FieldType.Url && (field.value === origin || field.value === origin + "/")
         )
     )
         return [];
+    if (step === "totp") {
+        const index = item.fields.findIndex(
+            (field) => field.type === FieldType.Totp && field.value.toUpperCase() === "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
+        );
+        if (index < 0) return [];
+        const totp = item.fields[index];
+        return [{ action: "totp", index, totp, label: totp.name || totp.def.name }];
+    }
+    if (step !== "login") return [];
     const usernames = loginIdentifiers(item);
     const passwords = item.fields.filter((field) => field.type === FieldType.Password && field.value);
     if (usernames.length !== 1 || passwords.length !== 1) return [];
@@ -54,7 +68,7 @@ function demoOptions(item: VaultItem, origin: string): Option[] {
 }
 
 export function loginOptions(item: VaultItem, origin: string, step: LoginStep, allowText = false): Option[] {
-    if (step === "login" && !allowText && passkeyDemoOrigin(origin) === origin) return demoOptions(item, origin);
+    if (!allowText && passkeyDemoOrigin(origin) === origin) return demoOptions(item, origin, step);
     if (!matchesLogin(item, origin)) return [];
     const options: Option[] = [];
     if (step === "login") {

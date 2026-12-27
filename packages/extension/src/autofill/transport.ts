@@ -8,7 +8,8 @@ import {
 } from "../passkeys/protocol";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { fillPort, lifetime, LoginStep, Outcome, Role, Values } from "./protocol";
-import { LoginAction, loginOrigin } from "@padloc/core/src/autofill";
+import type { LoginAction } from "@padloc/core/src/autofill";
+import { pickerOrigin } from "./options";
 
 export class FillTransport {
     private probes = new Map<string, (port?: Runtime.Port) => void>();
@@ -40,8 +41,9 @@ export class FillTransport {
         const { role, sidebarToken, shortcutToken, inline } = options;
         const { id, url, windowId } = tab;
         if (windowId === undefined || id === undefined || !url || !tab.active) return;
-        const origin = url.startsWith("https://") ? loginOrigin(url) : inline && passkeyDemoOrigin(url);
-        if (!origin) return;
+        const origin = pickerOrigin(url);
+        const demo = !!passkeyDemoOrigin(url);
+        if (!origin || (demo && (role || shortcutToken))) return;
         const generation = this.generation;
         const token = crypto.randomUUID();
         const name = fillPort + token;
@@ -98,8 +100,12 @@ export class FillTransport {
                             : undefined;
                     const { focused, allowText } = message as { focused?: Role; allowText?: boolean };
                     if (
-                        passkeyDemoOrigin(origin) &&
-                        (action !== "login" || (focused !== "username" && focused !== "password"))
+                        demo &&
+                        (allowText ||
+                            (action === "totp"
+                                ? focused !== undefined && focused !== "totp"
+                                : action !== "login" ||
+                                  (focused !== undefined && focused !== "username" && focused !== "password")))
                     ) {
                         port.disconnect();
                         resolve(undefined);

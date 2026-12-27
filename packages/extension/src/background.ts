@@ -1,11 +1,12 @@
+import { configureToolbar, openToolbarPopup, preferredView, viewKey, ViewRoute } from "./view";
 import { passkeyDemoOrigin } from "./passkeys/protocol";
 import type { ShortcutAction } from "./autofill/shortcut";
-import { chromiumSidePanel } from "./autofill/side-panel";
+import { chromiumSidePanel, closePanel } from "./autofill/side-panel";
 import { LoginPicker, refreshLoginVault } from "./autofill/picker";
 import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { FillTransport } from "./autofill/transport";
-import { LauncherLabels, Role, sidebarPath } from "./autofill/protocol";
+import { LauncherLabels, Role, sidebarPath, isSidebarDestination, SidebarDestination } from "./autofill/protocol";
 import { manualRole } from "./autofill/options";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { toolbarIcon, watchIconTheme } from "./icon-theme";
@@ -40,8 +41,25 @@ class ExtensionBackground {
         this._fills,
         this._passkeys,
         (fn) => this._run(fn),
-        () => this._restoreUnlockState()
+        () => this._restoreUnlockState(),
+        () => this._view === "popup"
     );
+    private _storedView: unknown;
+    private get _view() {
+        return preferredView(this._storedView, this.app.settings.extensionInlineAction);
+    }
+
+    private _viewRoutes = new Map<number, { sidebar: boolean; unlockId: string; expires: number; route: ViewRoute }>();
+    private _popupDestinations = new Map<
+        number,
+        {
+            url: string;
+            windowId: number;
+            unlockId: string;
+            expires: number;
+            destination: SidebarDestination;
+        }
+    >();
     private _fields = new Map<
         string,
         {
@@ -78,8 +96,7 @@ class ExtensionBackground {
                 (msg.type === "inlineLabel" ||
                     msg.type === "openFromField" ||
                     msg.type === "fillShortcut" ||
-                    (process.env.PL_EXTENSION_INLINE_PICKER === "1" &&
-                        (msg.type === "beginInline" || msg.type === "openInlineSidebar")))
+                    (process.env.PL_EXTENSION_INLINE_PICKER === "1" && msg.type === "beginInline"))
             ) {
                 if (msg.type === "beginInline")
                     return this._run(() => this._inline(sender, "beginInline")).catch(() => false);
@@ -95,6 +112,15 @@ class ExtensionBackground {
                     const shortcut = { token: msg.token, action: msg.action } as const;
                     return this._run(() => this._inline(sender, "fillShortcut", shortcut)).catch(() => false);
                 }
+                if ("destination" in msg && msg.destination !== undefined) {
+                    if (
+                        process.env.PL_EXTENSION_INLINE_PICKER !== "1" ||
+                        msg.type !== "openFromField" ||
+                        !isSidebarDestination(msg.destination)
+                    )
+                        return;
+                    return this._inline(sender, msg.type, undefined, msg.destination).catch(() => false);
+                }
                 return this._inline(sender, msg.type).catch(() => false);
             }
             const sidebar = this._isSidebar(sender);
@@ -105,7 +131,17 @@ class ExtensionBackground {
             ) {
                 return;
             }
-            if (["loggedOut", "locked", "unlocked"].includes(msg.type)) this._picker.cancel();
+            if (msg.type === "switchToPopup") {
+                if (!sidebar || process.env.PL_EXTENSION_BROWSER !== "chromium" || !chromiumSidePanel?.close) return;
+                // The popup requests its unlock state as it loads, so keep
+                // this handoff outside the serialized vault queue.
+                return this._switchToPopup(msg.windowId).catch(() => false);
+            }
+            if (["loggedOut", "locked", "unlocked"].includes(msg.type)) {
+                this._picker.cancel();
+                this._viewRoutes.clear();
+                this._popupDestinations.clear();
+            }
             // popup.html is also a trusted extension page when opened in a
             // browser tab. Content scripts have the host page's sender URL,
             // so the exact extension URL check still excludes them.
@@ -125,12 +161,26 @@ class ExtensionBackground {
             }
             return this._run(() => this._handleMessage(msg, sender));
         });
-        browser.tabs.onRemoved.addListener((id) => this._launcherDocuments.delete(id));
+        if (process.env.PL_EXTENSION_BROWSER === "firefox" && browser.sidebarAction?.open) {
+            browser.action.onClicked.addListener(() => {
+                // Firefox requires this call directly in the toolbar gesture.
+                void browser.sidebarAction.open().catch(() => this._reportError());
+            });
+        }
+        browser.tabs.onRemoved.addListener((id) => {
+            this._launcherDocuments.delete(id);
+            this._popupDestinations.delete(id);
+        });
         browser.storage.onChanged.addListener((changes, area) => {
             if (area === "session" && Object.keys(changes).some((key) => key.startsWith("mute:")))
                 this._refreshLaunchers();
             // The popup may close before its debounced state-changed message.
             if (area !== "local") return;
+            if (changes[viewKey] && changes[viewKey].newValue !== changes[viewKey].oldValue) {
+                this._storedView = changes[viewKey].newValue;
+                void configureToolbar(browser, this._view).catch(() => this._reportError());
+                this._refreshLaunchers();
+            }
             const state = this.app.state;
             const change = changes[`${state.kind}_${state.id}`];
             type StoredState = { settings?: { extensionInline?: unknown; extensionInlineAction?: unknown } };
@@ -146,14 +196,30 @@ class ExtensionBackground {
             this.app.settings.extensionInlineAction = settings.extensionInlineAction;
             this._refreshLaunchers();
         });
-        browser.tabs.onUpdated.addListener(() => this._refresh());
-        browser.tabs.onActivated.addListener(() => {
+        browser.tabs.onUpdated.addListener((id, change, tab) => {
+            if (change?.url || change?.status === "loading") {
+                this._popupDestinations.delete(id);
+                if (tab?.active && tab.windowId !== undefined) this._viewRoutes.delete(tab.windowId);
+            }
+            this._refresh();
+        });
+        browser.tabs.onActivated.addListener((info) => {
+            this._viewRoutes.delete(info.windowId);
+            this._popupDestinations.clear();
             this._picker.cancel();
             this._refresh();
         });
         browser.contextMenus.onClicked.addListener((info: Menus.OnClickData, tab?: Tabs.Tab) => {
             if (info.menuItemId === "openPopup") {
-                void browser.action.openPopup?.();
+                if (
+                    tab?.windowId !== undefined &&
+                    this._view === "sidebar" &&
+                    chromiumSidePanel &&
+                    process.env.PL_EXTENSION_BROWSER === "chromium"
+                )
+                    void chromiumSidePanel.open({ windowId: tab.windowId }).catch(() => this._reportError());
+                else if (tab?.windowId !== undefined && typeof browser.action.openPopup === "function")
+                    void openToolbarPopup(browser, tab.windowId).catch(() => this._reportError());
                 return;
             }
             if (!tab?.active || info.frameId !== 0 || !info.pageUrl || tab.url !== info.pageUrl) return;
@@ -182,6 +248,16 @@ class ExtensionBackground {
         );
     }
 
+    private async _switchToPopup(windowId: number) {
+        await this._ready;
+        if (!(await browser.windows.get(windowId)).focused) return false;
+        await configureToolbar(browser, "popup");
+        await closePanel(windowId);
+        if (!(await browser.windows.get(windowId)).focused) return false;
+        await openToolbarPopup(browser, windowId);
+        return true;
+    }
+
     private _refreshLaunchers() {
         this._launcherDocuments.clear();
         // Background tabs refresh when they become visible. Send no site or vault data.
@@ -189,7 +265,11 @@ class ExtensionBackground {
             .query({ active: true })
             .then((tabs) => {
                 for (const tab of tabs) {
-                    if (tab.id !== undefined && tab.url?.startsWith("https://"))
+                    if (
+                        tab.id !== undefined &&
+                        tab.url &&
+                        (tab.url.startsWith("https://") || passkeyDemoOrigin(tab.url))
+                    )
                         void browser.tabs
                             .sendMessage(tab.id, { type: "refreshLauncher" }, { frameId: 0 })
                             .catch(() => {});
@@ -201,7 +281,8 @@ class ExtensionBackground {
     private async _inline(
         sender: Runtime.MessageSender,
         operation: string,
-        shortcut?: { token: string; action: ShortcutAction }
+        shortcut?: { token: string; action: ShortcutAction },
+        destination?: SidebarDestination
     ) {
         const { tab, url } = sender;
         const { origin, documentId, documentLifecycle } = sender as Runtime.MessageSender & {
@@ -220,19 +301,17 @@ class ExtensionBackground {
         )
             return false;
         const sidebar = process.env.PL_EXTENSION_BROWSER === "chromium" ? chromiumSidePanel : undefined;
-        const sidebarOnly = operation === "openInlineSidebar";
-        if (operation === "openFromField" || sidebarOnly) {
+        if (operation === "openFromField") {
             if (!tab.active || tab.url !== url || tab.windowId === undefined) return false;
             // Do not await storage or tab queries here. Chrome needs the original
             // gesture. Only a document cleared to show the icon can use it.
-            if (
-                sidebar &&
+            const authorized =
                 documentId &&
                 this._launcherDocuments.get(tab.id) === documentId &&
-                this.app.settings.extensionInline !== "never" &&
-                (sidebarOnly || this.app.settings.extensionInlineAction === "sidebar")
-            ) {
-                this._launcherDocuments.delete(tab.id);
+                this.app.settings.extensionInline !== "never";
+            if (destination && !authorized) return false;
+            if (authorized) this._launcherDocuments.delete(tab.id);
+            if (sidebar && authorized && this._view === "sidebar") {
                 try {
                     await sidebar.open({ windowId: tab.windowId });
                     return "sidebar";
@@ -240,11 +319,10 @@ class ExtensionBackground {
                     // A disabled panel or a lost gesture can still use the popup.
                 }
             }
-            if (sidebarOnly) return false;
         }
         await this._ready;
-        const { extensionInline, extensionInlineAction } = this.app.settings;
-        const useSidebar = sidebar && documentId && extensionInlineAction === "sidebar";
+        const { extensionInline } = this.app.settings;
+        const useSidebar = sidebar && documentId && this._view === "sidebar";
         if (
             (extensionInline !== "always" && extensionInline !== "focus" && extensionInline !== "click") ||
             (!useSidebar && !browser.action.openPopup)
@@ -301,8 +379,31 @@ class ExtensionBackground {
             !(await browser.windows.get(active.windowId)).focused
         )
             return false;
-        await browser.action.openPopup({ windowId: active.windowId });
-        return true;
+        const tabId = tab.id;
+        let pending;
+        if (destination) {
+            const unlock = await this._unlockStateStore.read();
+            if (!unlock || !isValidUnlockState(unlock, this.app.account?.id)) return false;
+            pending = {
+                url,
+                windowId: active.windowId,
+                unlockId: unlock.unlockId,
+                expires: Date.now() + 5000,
+                destination,
+            };
+            this._popupDestinations.set(tabId, pending);
+            const link = pending;
+            setTimeout(() => {
+                if (this._popupDestinations.get(tabId) === link) this._popupDestinations.delete(tabId);
+            }, 5000);
+        }
+        try {
+            await openToolbarPopup(browser, active.windowId);
+            return true;
+        } catch {
+            if (this._popupDestinations.get(tabId) === pending) this._popupDestinations.delete(tabId);
+            return false;
+        }
     }
 
     private async _initialize() {
@@ -313,6 +414,8 @@ class ExtensionBackground {
         };
         await sessionStorage.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
         await this.app.load(false);
+        this._storedView = (await browser.storage.local.get(viewKey))[viewKey];
+        await configureToolbar(browser, this._view).catch(() => this._reportError());
     }
 
     private _run<T>(fn: () => Promise<T>): Promise<T> {
@@ -368,6 +471,7 @@ class ExtensionBackground {
     }
 
     private async _lock(includeLockedRequests = true) {
+        this._viewRoutes.clear();
         this._picker.cancel();
         this._passkeys.cancelAll(includeLockedRequests);
         await this._biometricHandoff.cancel();
@@ -451,6 +555,53 @@ class ExtensionBackground {
                     return null;
                 }
                 return { id: unlockState.unlockId, masterKey: unlockState.masterKey };
+            }
+            case "rememberViewRoute":
+            case "takeViewRoute": {
+                const sidebar = this._isSidebar(sender);
+                if (sender.tab || (!sidebar && sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html")))
+                    return;
+                const { windowId, unlockId } = msg;
+                if ((await this._restoreUnlockState())?.unlockId !== unlockId) return;
+                // Only an explicit switch overrides automatic suggestions. Keep
+                // search and item context in memory for the opposite view once.
+                if (msg.type === "rememberViewRoute") {
+                    const route = { path: msg.path, params: msg.params };
+                    const entry = { sidebar: !sidebar, unlockId, route, expires: Date.now() + 5000 };
+                    this._viewRoutes.set(windowId, entry);
+                    setTimeout(() => {
+                        if (this._viewRoutes.get(windowId) === entry) this._viewRoutes.delete(windowId);
+                    }, 5000);
+                    return true;
+                }
+                const entry = this._viewRoutes.get(windowId);
+                if (entry?.sidebar !== sidebar || entry.unlockId !== unlockId) return;
+                this._viewRoutes.delete(windowId);
+                if (entry.expires > Date.now()) return entry.route;
+                return;
+            }
+            case "popupDestination": {
+                if (sender.tab || sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html")) return;
+                const link = this._popupDestinations.get(msg.tabId);
+                if (!link || link.unlockId !== msg.unlockId) return;
+                this._popupDestinations.delete(msg.tabId);
+                const tab = await browser.tabs.get(msg.tabId);
+                const unlock = await this._restoreUnlockState();
+                if (
+                    unlock?.unlockId !== msg.unlockId ||
+                    !tab.active ||
+                    tab.url !== link.url ||
+                    tab.windowId !== link.windowId ||
+                    Date.now() >= link.expires
+                )
+                    return;
+                if (typeof link.destination === "string") return link.destination;
+                const itemId = await this._picker.resolveInlineItem(
+                    msg.tabId,
+                    link.destination.itemToken,
+                    msg.unlockId
+                );
+                return itemId ? { itemId } : undefined;
             }
             case "resolveInlineItem":
                 if (!this._isSidebar(sender)) return null;

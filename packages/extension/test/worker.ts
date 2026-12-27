@@ -72,10 +72,11 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         injections: any[] = [];
     const tab = { id: 1, windowId: 2, active: true, url: "https://example.com/login" };
     let action = "login";
-    let focused = "username";
+    let focused: string | undefined = "username";
     let allowText = false;
     let request: unknown;
     let badge = "";
+    const toolbar: boolean[] = [];
     const browser = {
         runtime: {
             id: "padloc-test",
@@ -88,7 +89,15 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
             },
         },
         storage: { local: storageArea(local), session: storageArea(session), onChanged: event() },
-        sidePanel: { open: async (_options: { windowId: number }) => {} },
+        sidePanel: {
+            open: async (_options: { windowId: number }) => {},
+            close: async (_options: { windowId: number }) => {},
+            onClosed: event(),
+            setPanelBehavior: async ({ openPanelOnActionClick }: { openPanelOnActionClick: boolean }) => {
+                toolbar.push(openPanelOnActionClick);
+            },
+        },
+        sidebarAction: { open: async () => {} },
         alarms: {
             onAlarm: event(),
             clear: async (name: string) => alarms.delete(name),
@@ -150,13 +159,25 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
             },
         },
         action: {
+            onClicked: event(),
+            setPopup: async ({
+                popup,
+                windowId,
+                tabId,
+            }: {
+                popup: string | null;
+                windowId?: number;
+                tabId?: number;
+            }) => {
+                if (windowId === undefined && tabId === undefined) toolbar.push(popup === "");
+            },
             setBadgeText: async ({ text }: { text: string }) => {
                 badge = text;
             },
             setBadgeBackgroundColor: async () => {},
             setIcon: async () => {},
             setTitle: async () => {},
-            openPopup: async () => {},
+            openPopup: async (_options?: { windowId: number }) => {},
         },
         scripting: {
             executeScript: async (details: unknown) => {
@@ -200,6 +221,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
     return {
         browser,
         alarms,
+        toolbar,
         menus,
         notifications,
         fills,
@@ -209,7 +231,7 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         setRequest: (value: unknown) => (request = value),
         setManualText: (allowed: boolean) => (allowText = allowed),
         setAction: (value: string) => (action = value),
-        setFocused: (value: string) => (focused = value),
+        setFocused: (value: string | undefined) => (focused = value),
         get badge() {
             return badge;
         },
@@ -284,6 +306,12 @@ describe("built MV3 worker lifecycle", function () {
                         new Field({ type: FieldType.Url, value: "http://localhost:3219" }),
                         new Field({ type: FieldType.Username, name: "Username", value: userName }),
                         new Field({ type: FieldType.Password, name: "Password", value: "harbor-password" }),
+                        new Field({ type: FieldType.Totp, name: "Other", value: "JBSWY3DPEHPK3PXP" }),
+                        new Field({
+                            type: FieldType.Totp,
+                            name: "Demo code",
+                            value: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+                        }),
                     ],
                 })
             );
@@ -442,6 +470,82 @@ describe("built MV3 worker lifecycle", function () {
         }
     });
 
+    it("limits sidebar and toolbar HTTP fills to the experimental Harbor page", async function () {
+        if (isSafari) return this.skip();
+        const { runtime, tabs } = worker.browser;
+        const tab = await tabs.get();
+        const original = tab.url;
+        const url = "http://localhost:3219/";
+        const before = worker.fills.length;
+        try {
+            for (const sidebar of [true, false]) {
+                const open = async (page: string, focused?: string, action = "login") => {
+                    tab.url = page;
+                    worker.setAction(action);
+                    worker.setFocused(focused);
+                    const onMessage = event(),
+                        onDisconnect = event(),
+                        messages: any[] = [];
+                    runtime.onConnect.emit({
+                        name: sidebar ? "padloc-sidebar-picker" : "padloc-login-picker",
+                        sender: { id: runtime.id, url: runtime.getURL(sidebar ? "sidebar.html" : "popup.html") },
+                        onMessage,
+                        onDisconnect,
+                        postMessage: (message: unknown) => messages.push(message),
+                        disconnect: () => onDisconnect.emit(),
+                    });
+                    onMessage.emit({
+                        tabId: tab.id,
+                        windowId: tab.windowId,
+                        url: page,
+                        unlockId: session[unlockStateKey].unlockId,
+                        field: sidebar ? { token: "harbor-field", action, focused } : undefined,
+                    });
+                    await flush();
+                    return { messages, onMessage, onDisconnect };
+                };
+                for (const other of [url + "other", url + "?query", "http://localhost:3220/", "http://example.com/"]) {
+                    assert.deepEqual((await open(other)).messages, []);
+                }
+                if (!inlinePicker) {
+                    assert.deepEqual((await open(url)).messages, []);
+                    continue;
+                }
+                for (const [focused, action, values] of [
+                    [undefined, "login", { username: "alex@example.test", password: "harbor-password" }],
+                    ["username", "username", { username: "alex@example.test" }],
+                    ["password", "password", { password: "harbor-password" }],
+                ] as const) {
+                    const { messages, onMessage, onDisconnect } = await open(url, focused);
+                    assert.doesNotMatch(JSON.stringify(messages), /harbor-password/);
+                    assert.equal(worker.fills.length, before);
+                    const choice = messages[0].bindings.find((ref: any) => ref.action === action);
+                    assert.equal(choice.itemId, "harbor");
+                    onMessage.emit(choice.id);
+                    await flush();
+                    assert.deepEqual({ ...worker.fills.pop() }, values);
+                    onDisconnect.emit();
+                }
+                const code = await open(url, "totp", "totp");
+                const { bindings } = code.messages[0];
+                assert.equal(bindings.length, 1);
+                assert.equal(bindings[0].action, "totp");
+                assert.equal(bindings[0].index, 4);
+                assert.doesNotMatch(JSON.stringify(code.messages), /harbor-password|GEZDG|JBSWY/);
+                code.onMessage.emit(bindings[0].id);
+                await flush();
+                const values = worker.fills.pop();
+                assert.deepEqual(Object.keys(values), ["totp"]);
+                assert.match(values.totp, /^\d{6}$/);
+                code.onDisconnect.emit();
+            }
+        } finally {
+            tab.url = original;
+            worker.setAction("login");
+            worker.setFocused("username");
+        }
+    });
+
     it("binds sidebar suggestions to the active site and prepares one fill only on selection", async function () {
         if (isSafari) return this.skip();
         const { runtime, tabs } = worker.browser;
@@ -560,6 +664,66 @@ describe("built MV3 worker lifecycle", function () {
             tabs.sendMessage = original;
             worker.setAction("login");
             tab.active = true;
+        }
+    });
+
+    it("signs from the sidebar only for the original, still eligible conditional request", async function () {
+        if (isSafari) return this.skip();
+        const { runtime, tabs } = worker.browser;
+        const tab = await tabs.get();
+        const request = { operation: "get", challenge: "AQID", rpId: "example.com", allowCredentials: [] };
+        const before = worker.fills.length;
+        try {
+            for (const live of [
+                undefined,
+                { ...request, challenge: "BAUG" },
+                { ...request, allowCredentials: ["AQ"] },
+                { ...request, userVerification: "discouraged" },
+                request,
+            ]) {
+                worker.setRequest(live);
+                const onMessage = event(),
+                    onDisconnect = event(),
+                    messages: any[] = [];
+                runtime.onConnect.emit({
+                    name: "padloc-sidebar-picker",
+                    sender: { id: runtime.id, url: runtime.getURL("sidebar.html") },
+                    onMessage,
+                    onDisconnect,
+                    postMessage: (data: unknown) => messages.push(data),
+                    disconnect: () => onDisconnect.emit(),
+                });
+                onMessage.emit({
+                    tabId: tab.id,
+                    windowId: tab.windowId,
+                    url: tab.url,
+                    unlockId: session[unlockStateKey].unlockId,
+                    field: { action: "login", token: "test", request },
+                });
+                await flush();
+                const offer = messages[0];
+                assert.ok(offer.bindings.some((binding: any) => binding.action === "login"));
+                const key = offer.bindings.find((binding: any) => binding.action === "passkey");
+                assert.equal(key.passkeyName, "Example key");
+                assert.doesNotMatch(JSON.stringify(offer), /challenge|credentialId|privateKey|test-only-secret/);
+                assert.equal(worker.fills.length, before);
+                onMessage.emit(key.id);
+                onMessage.emit(key.id);
+                await flush();
+                assert.equal(messages[1].result, live === request ? "filled" : "changed");
+                if (live === request) {
+                    const assertion = worker.fills.pop();
+                    assert.ok(assertion.signature && !assertion.password);
+                    assert.equal(
+                        JSON.parse(Buffer.from(assertion.clientDataJSON, "base64url").toString()).challenge,
+                        request.challenge
+                    );
+                }
+                assert.equal(worker.fills.length, before);
+                onDisconnect.emit();
+            }
+        } finally {
+            worker.setRequest(undefined);
         }
     });
 
@@ -884,6 +1048,109 @@ describe("built MV3 worker lifecycle", function () {
         delete session["mute:" + sender.origin];
     });
 
+    it("restores the toolbar preference and updates it without touching the vault", async () => {
+        if (isSafari) return;
+        const before = JSON.stringify(local[stateKey]);
+        const instance = startWorker({ ...local, openPadlocIn: "sidebar" }, {}, clock);
+        try {
+            await instance.message({ type: "requestMasterKey" });
+            assert.deepEqual(instance.toolbar, [true]);
+            if (browserTarget === "firefox") {
+                let opened = false;
+                instance.browser.sidebarAction.open = async () => {
+                    opened = true;
+                };
+                instance.browser.action.onClicked.emit({});
+                assert.ok(opened);
+            }
+            instance.browser.storage.onChanged.emit({ openPadlocIn: { newValue: "popup" } }, "local");
+            instance.browser.storage.onChanged.emit({ openPadlocIn: { newValue: "sidebar" } }, "local");
+            assert.deepEqual(instance.toolbar, [true, false, true]);
+            assert.equal(JSON.stringify(local[stateKey]), before);
+        } finally {
+            instance.stop();
+        }
+    });
+
+    it("hands a route to the opposite view once within the same window and unlock", async function () {
+        if (isSafari) return this.skip();
+        const { runtime, tabs } = worker.browser;
+        const popup = { id: runtime.id, url: runtime.getURL("popup.html#/items") };
+        const sidebar = { id: runtime.id, url: runtime.getURL("sidebar.html#/settings/extension") };
+        const context = { windowId: 2, unlockId: session[unlockStateKey].unlockId };
+        const route = { path: "items/harbor", params: { search: "harbor", host: "true" } };
+        const save = { type: "rememberViewRoute", ...context, ...route };
+        const take = { type: "takeViewRoute", ...context };
+        const before = JSON.stringify(local);
+        assert.equal(await worker.message(save, { ...popup, tab: { id: 1 } }), undefined);
+        assert.equal(await worker.message(save, { ...popup, url: runtime.getURL("inline.html") }), undefined);
+        assert.equal(await worker.message(save, { ...popup, url: runtime.getURL("popup.html?approval=1") }), undefined);
+        assert.equal(await worker.message(take, sidebar), undefined);
+        for (const [source, target] of [
+            [popup, sidebar],
+            [sidebar, popup],
+        ]) {
+            assert.equal(await worker.message(save, source), true);
+            assert.equal(await worker.message(take, source), undefined);
+            assert.equal(await worker.message({ ...take, windowId: 3 }, target), undefined);
+            assert.equal(await worker.message({ ...take, unlockId: "stale" }, target), undefined);
+            assert.deepEqual(JSON.parse(JSON.stringify(await worker.message(take, target))), route);
+            assert.equal(await worker.message(take, target), undefined);
+        }
+        assert.equal(JSON.stringify(local), before);
+        await worker.message(save, popup);
+        tabs.onActivated.emit({ windowId: 2, tabId: 7 });
+        assert.equal(await worker.message(take, sidebar), undefined);
+        await worker.message(save, popup);
+        clock.now += 5001;
+        try {
+            assert.equal(await worker.message(take, sidebar), undefined);
+        } finally {
+            clock.now -= 5001;
+        }
+    });
+
+    it("opens the popup only after the initiating sidebar window has finished closing", async () => {
+        if (browserTarget !== "chromium") return;
+        const instance = startWorker({ ...local, openPadlocIn: "popup" }, {}, clock);
+        const { runtime, sidePanel, action, windows } = instance.browser;
+        const sender = { id: runtime.id, url: runtime.getURL("sidebar.html#/items") };
+        const message = { type: "switchToPopup", windowId: 42 };
+        const events: string[] = [];
+        try {
+            sidePanel.close = async ({ windowId }) => {
+                events.push("close " + windowId);
+            };
+            action.openPopup = async (options) => {
+                events.push("open " + options?.windowId);
+            };
+            assert.equal(await instance.message(message), undefined);
+            assert.equal(await instance.message(message, { ...sender, tab: { id: 1 } }), undefined);
+            assert.equal(await instance.message({ ...message, windowId: -1 }, sender), undefined);
+            assert.deepEqual(events, []);
+            await instance.message({ type: "requestMasterKey" });
+            const switching = instance.message(message, sender);
+            await new Promise((resolve) => setImmediate(resolve));
+            sidePanel.onClosed.emit({ windowId: 43 });
+            await new Promise((resolve) => setImmediate(resolve));
+            assert.deepEqual(events, ["close 42"]);
+            sidePanel.onClosed.emit({ windowId: 42 });
+            assert.equal(await switching, true);
+            assert.deepEqual(events, ["close 42", "open 42"]);
+            assert.equal(sidePanel.onClosed.listeners.length, 0);
+
+            sidePanel.close = async ({ windowId }) => {
+                windows.get = async () => ({ focused: false });
+                sidePanel.onClosed.emit({ windowId });
+            };
+            assert.equal(await instance.message(message, sender), false);
+            assert.equal(sidePanel.onClosed.listeners.length, 0);
+            assert.deepEqual(events, ["close 42", "open 42"]);
+        } finally {
+            instance.stop();
+        }
+    });
+
     it("opens only browser UI for a trusted field launcher and preserves Chrome activation", async () => {
         const { runtime, tabs, sidePanel, action } = worker.browser;
         const tab = await tabs.get();
@@ -962,19 +1229,31 @@ describe("built MV3 worker lifecycle", function () {
                 assert.equal(popups, 2);
                 assert.equal(panels.length, 1);
                 if (inlinePicker) {
-                    const openSidebar = (source = top) => worker.message({ type: "openInlineSidebar" }, source);
+                    const browse = (source = top) =>
+                        worker.message({ type: "openFromField", destination: "browseItems" }, source);
                     assert.equal(typeof (await worker.message({ type: "beginInline" }, top)), "string");
-                    assert.equal(await openSidebar({ ...top, documentId: "old" }), false);
-                    const opened = openSidebar();
-                    assert.equal(panels.length, 2, "sidebar icon overrides popup preference during activation");
-                    assert.equal(await opened, "sidebar");
-                    assert.equal(await openSidebar(), false, "expired grants never fall back to a popup");
-                    assert.equal(popups, 2);
+                    assert.equal(await browse({ ...top, documentId: "old" }), false);
+                    assert.equal(await browse(), true);
+                    assert.equal(panels.length, 1);
+                    assert.equal(await browse(), false, "expired grants never open a popup");
+                    assert.equal(popups, 3);
+                    const take = {
+                        type: "popupDestination",
+                        tabId: tab.id,
+                        unlockId: session[unlockStateKey].unlockId,
+                    };
+                    assert.equal(await worker.message(take, top), undefined);
+                    assert.equal(
+                        await worker.message(take, { id: runtime.id, url: runtime.getURL("sidebar.html") }),
+                        undefined
+                    );
+                    assert.equal(await worker.message(take), "browseItems");
+                    assert.equal(await worker.message(take), undefined);
                 }
                 local[stateKey].settings.extensionInline = "never";
                 await worker.message({ type: "state-changed" });
                 assert.equal(await open(), false);
-                assert.equal(popups, 2);
+                assert.equal(popups, inlinePicker ? 3 : 2);
             }
             assert.equal(worker.fills.length, fills);
             assert.equal(session[unlockStateKey].lastActivity, before);
@@ -1171,6 +1450,19 @@ describe("built MV3 worker lifecycle", function () {
             single.onMessage.emit(single.messages[0].rows[0].field);
             await flush();
             assert.deepEqual({ ...worker.fills.pop() }, { password: "harbor-password" });
+            worker.setAction("totp");
+            worker.setFocused("totp");
+            const demoCode = await connect(await grant());
+            const { rows } = demoCode.messages[0];
+            assert.equal(rows.length, 1);
+            assert.equal(rows[0].fieldLabel, "Fill Demo code");
+            assert.equal(rows[0].login, undefined);
+            assert.doesNotMatch(JSON.stringify(demoCode.messages), /harbor-password|GEZDG|JBSWY/);
+            demoCode.onMessage.emit(rows[0].field);
+            await flush();
+            const values = worker.fills.pop();
+            assert.deepEqual(Object.keys(values), ["totp"]);
+            assert.match(values.totp, /^\d{6}$/);
             assert.equal(worker.fills.length, before);
             tab.url = top.url = "http://localhost:3219/other";
             assert.equal(await grant(), false);
@@ -1225,6 +1517,28 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(await worker.message(detail, sidebar), "email-login");
             assert.equal(await worker.message(detail, sidebar), null);
             assert.equal(worker.fills.length, before);
+            const preference = (newValue: string) =>
+                worker.browser.storage.onChanged.emit({ openPadlocIn: { newValue } }, "local");
+            preference("popup");
+            try {
+                const details = await connect(await grant());
+                const row = details.messages[0].rows.find((entry: any) => entry.name === "Email login");
+                details.onDisconnect.emit();
+                assert.equal(
+                    await worker.message({ type: "openFromField", destination: { itemToken: row.itemToken } }, top),
+                    true
+                );
+                const take = { type: "popupDestination", tabId: tab.id, unlockId: session[unlockStateKey].unlockId };
+                assert.equal(
+                    await worker.message(take, { id: runtime.id, url: runtime.getURL("popup.html"), tab }),
+                    undefined
+                );
+                assert.equal((await worker.message(take))?.itemId, "email-login");
+                assert.equal(await worker.message(take), undefined);
+                assert.equal(worker.fills.length, before);
+            } finally {
+                preference("sidebar");
+            }
             const staleView = await connect(await grant());
             const staleToken = staleView.messages[0].rows[0].itemToken;
             staleView.onDisconnect.emit();
@@ -1357,6 +1671,10 @@ describe("built MV3 worker lifecycle", function () {
                 channel.onmessage({ data: "reveal" });
                 await new Promise<void>((resolve) => setImmediate(resolve));
                 if (key === "locked") {
+                    const blooms = doc.querySelector(
+                        'main.locked pl-watercolor[start][compact][animate][aria-hidden="true"]'
+                    );
+                    assert.equal(blooms?.shadowRoot?.querySelectorAll(".bloom:not(.pigment)").length, 3);
                     assert.ok(doc.querySelector("main.locked header > #close:only-child"));
                     assert.equal(doc.querySelector("#unlock.primary")!.textContent, "Unlock Padloc");
                     assert.equal(doc.querySelector("#unlock pl-icon")!.getAttribute("icon"), "unlock");

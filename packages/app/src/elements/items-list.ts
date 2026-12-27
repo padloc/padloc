@@ -48,11 +48,11 @@ export interface ItemAction {
 }
 
 // Use the item itself for Fill Login so only one matching row is highlighted.
-type FillTarget = Field | VaultItem;
+type FillTarget = Field | VaultItem | ItemAction;
 
 export interface ItemActions {
     login?: ItemAction;
-    passkeys: ItemAction[];
+    passkeys: (ItemAction & { account: string })[];
     fields: Map<Field, ItemAction>;
     suggested?: FillTarget;
 }
@@ -359,7 +359,8 @@ export class VaultItemListItem extends LitElement {
             }
 
             .item-field:is([data-highlighted], [data-hover-flag]:hover) {
-                isolation: isolate;
+                opacity: 1;
+                z-index: 0;
             }
 
             .item-field:is([data-highlighted], [data-hover-flag]:hover) .item-field-label {
@@ -388,6 +389,21 @@ export class VaultItemListItem extends LitElement {
                 background: linear-gradient(var(--button-primary-background) 0 0), var(--color-background);
             }
 
+            @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+                /* A masked scrollport would isolate the flag from the item header behind it. */
+                .item-fields:has([data-highlighted], [data-hover-flag]:hover) {
+                    -webkit-mask-image: none;
+                    mask-image: none;
+                }
+
+                .fill-flag {
+                    background: linear-gradient(var(--button-primary-background) 0 0),
+                        color-mix(in srgb, var(--color-background) 55%, transparent);
+                    -webkit-backdrop-filter: blur(2px);
+                    backdrop-filter: blur(2px);
+                }
+            }
+
             @media (prefers-reduced-motion: no-preference) {
                 .fill-flag {
                     animation: slide-out 160ms ease-out;
@@ -400,28 +416,12 @@ export class VaultItemListItem extends LitElement {
                 }
             }
 
-            .item-field:focus-visible,
-            .item-action:focus-visible {
+            .item-field:focus-visible {
                 outline: 2px solid var(--color-highlight);
                 outline-offset: -2px;
             }
 
-            .item-action {
-                position: relative;
-                pointer-events: auto;
-                color: var(--color-highlight);
-                background: var(--color-shade-1);
-                border: 0;
-                border-radius: 0.55em;
-                padding: 0.55em 0.7em;
-                cursor: pointer;
-                font: inherit;
-                font-size: var(--font-size-small);
-                font-weight: 600;
-                max-width: 43%;
-            }
-
-            .item-fields[data-active-tab] .fill-login {
+            .item-fields[data-active-tab] .login-action {
                 flex: 0 0 auto;
                 min-width: 0;
                 max-width: 43%;
@@ -436,7 +436,7 @@ export class VaultItemListItem extends LitElement {
                 display: none;
             }
 
-            .fill-login .item-field-label {
+            .login-action .item-field-label {
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -444,7 +444,7 @@ export class VaultItemListItem extends LitElement {
                 padding-inline: 0.7em;
             }
 
-            .fill-login pl-icon {
+            .login-action pl-icon {
                 flex: none;
             }
 
@@ -625,22 +625,7 @@ export class VaultItemListItem extends LitElement {
                           <strong>${until(formatDateFromNow(expiredAt))}.</strong>
                       </div>`
                     : nothing}
-                ${this.actions?.passkeys.map(
-                    (action) => html`
-                        <button
-                            class="item-action hover click ellipsis"
-                            title=${action.label}
-                            @keydown=${(e: KeyboardEvent) => e.stopPropagation()}
-                            @click=${(e: MouseEvent) => {
-                                e.stopPropagation();
-                                action.run(e);
-                            }}
-                        >
-                            ${action.label}
-                        </button>
-                    `
-                )}
-                ${(this.actions?.passkeys.length ? [] : tags).map(
+                ${tags.map(
                     (tag) => html`
                         <div
                             class="tiny tag ${tag.warning ? "warning" : ""} ${tag.color ? "colored" : ""} ellipsis"
@@ -661,8 +646,43 @@ export class VaultItemListItem extends LitElement {
     private _renderFields() {
         const { item, vault } = this;
         const login = this.actions?.login;
+        const passkeys = this.actions?.passkeys || [];
         const flag = (label: string) =>
             html`<span aria-hidden="true" class="fill-flag uppercase ellipsis">${label}</span>`;
+        const renderAction = (action: ItemAction, target: FillTarget, account?: string) => {
+            const passkey = target !== item;
+            const highlighted = this.highlighted === target;
+            const title = [action.label, account].filter(Boolean).join(" · ");
+            return html`<button
+                type="button"
+                class="item-field login-action hover click"
+                ?data-highlighted=${highlighted}
+                title=${title}
+                aria-label=${[title, item.name].filter(Boolean).join(" · ")}
+                @pointerenter=${(e: PointerEvent) => this._startPreview(e, target, action)}
+                @pointerleave=${this._endPreview}
+                @pointercancel=${this._endPreview}
+                @focus=${() => this.preview?.(target)}
+                @blur=${() => this.preview?.()}
+                @keydown=${(e: KeyboardEvent) => e.stopPropagation()}
+                @click=${(e: MouseEvent) => {
+                    e.stopPropagation();
+                    this._endHover();
+                    action.run(e);
+                }}
+            >
+                ${highlighted ? flag(passkey ? $l("Click to Sign In") : $l("Click to fill")) : nothing}
+                <span class="item-field-label">
+                    <pl-icon icon=${passkey ? "passkey" : "login"} class="inline"></pl-icon>
+                    <span class="ellipsis"
+                        >${action.label}
+                        ${account && passkeys.length > 1
+                            ? html`<bdi class="block small ellipsis">${account}</bdi>`
+                            : nothing}
+                    </span>
+                </span>
+            </button>`;
+        };
         return html`
             <div class="field-strip">
                 <pl-button
@@ -688,32 +708,8 @@ export class VaultItemListItem extends LitElement {
                     ?can-scroll-right=${this._canScrollRight}
                     @scroll=${this._scroll}
                 >
-                    ${login
-                        ? html`<button
-                              type="button"
-                              class="item-field fill-login hover click"
-                              ?data-highlighted=${this.highlighted === item}
-                              title=${login.label}
-                              aria-label=${[login.label, item.name].filter(Boolean).join(" · ")}
-                              @pointerenter=${(e: PointerEvent) => this._startPreview(e, item, login)}
-                              @pointerleave=${this._endPreview}
-                              @pointercancel=${this._endPreview}
-                              @focus=${() => this.preview?.(item)}
-                              @blur=${() => this.preview?.()}
-                              @keydown=${(e: KeyboardEvent) => e.stopPropagation()}
-                              @click=${(e: MouseEvent) => {
-                                  e.stopPropagation();
-                                  this._endHover();
-                                  login.run(e);
-                              }}
-                          >
-                              ${this.highlighted === item ? flag($l("Click to fill")) : nothing}
-                              <span class="item-field-label">
-                                  <pl-icon icon="login" class="inline"></pl-icon>
-                                  <span class="ellipsis">${login.label}</span>
-                              </span>
-                          </button>`
-                        : nothing}
+                    ${passkeys.map((key) => renderAction(key, key, key.account))}
+                    ${login ? renderAction(login, item) : nothing}
                     ${item.fields.map((f: Field, i: number) => {
                         const action = this.actions?.fields.get(f);
                         const highlight = !!action && this.highlighted === f;

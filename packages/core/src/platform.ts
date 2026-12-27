@@ -77,6 +77,12 @@ export class StubBiometricKeyStore {
  * Generic interface for various platform APIs
  */
 export interface Platform {
+    /** Available in the extension's main views when the browser supports both. */
+    extensionView?: {
+        preferred: "popup" | "sidebar";
+        open(view: "popup" | "sidebar"): Promise<void>;
+    };
+
     /** Extension-only, scoped to this site and browser session. */
     inlineIconMuted?(origin: string, muted?: boolean): Promise<boolean>;
 

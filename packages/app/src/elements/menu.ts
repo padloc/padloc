@@ -15,7 +15,7 @@ import "./scroller";
 import "./list";
 import "./popover";
 import { customElement, property, state } from "lit/decorators.js";
-import { css, html, LitElement } from "lit";
+import { css, html, LitElement, TemplateResult } from "lit";
 import { formatDateFromNow, formatTheme } from "../lib/util";
 import { until } from "lit/directives/until.js";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
@@ -25,6 +25,9 @@ import { fontWeightWithIcon } from "../styles/mixins";
 @customElement("pl-menu")
 export class Menu extends Routing(StateMixin(LitElement)) {
     readonly routePattern = /^([^\/]+)(?:\/([^\/]+)\/([^\/]+))?/;
+
+    @property({ attribute: false })
+    extraNavigationAction?: TemplateResult;
 
     @property()
     selected: string;
@@ -311,6 +314,10 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                 --button-border-color: transparent;
                 --button-height: calc(var(--rail-width) - 2 * var(--spacing));
                 width: var(--button-height);
+            }
+
+            .menu-footer-action {
+                margin-inline-start: auto;
             }
 
             .invite-button {
@@ -726,7 +733,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                         ? until(formatDateFromNow(app.state.stats.lastSync), "")
                         : $l("Never")}
                 </pl-popover>
-                ${this._renderInvites()}
+                ${this._renderInvites()} ${this.extraNavigationAction}
             </div>
         `;
     }

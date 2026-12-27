@@ -2,6 +2,7 @@ import { html } from "lit";
 import { Button } from "@padloc/app/src/elements/button";
 import { Select } from "@padloc/app/src/elements/select";
 import { PlIcon } from "@padloc/app/src/elements/icon";
+import "@padloc/app/src/elements/watercolor";
 import browser from "webextension-polyfill";
 import { fillKey, FillKey, keyHint } from "./keys";
 import { framePort, InlineData, SidebarDestination } from "./protocol";
@@ -170,6 +171,12 @@ function start(event: MessageEvent) {
             main.className = "locked";
             actions.remove();
             open.remove();
+            const blooms = document.createElement("pl-watercolor");
+            blooms.setAttribute("start", "");
+            blooms.setAttribute("compact", "");
+            blooms.setAttribute("animate", "");
+            blooms.setAttribute("aria-hidden", "true");
+            main.prepend(blooms);
             const unlock = action(data.openLabel, "unlock", "primary").el;
             unlock.id = "unlock";
             main.append(unlock);
@@ -179,7 +186,8 @@ function start(event: MessageEvent) {
         }
         open.label = open.title = data.openLabel;
         if ("emptyLabel" in data) {
-            if (event.data.sidebarOpen) open.remove();
+            if (data.popup) open.querySelector<PlIcon>("pl-icon")!.icon = "popup";
+            if (event.data.sidebarOpen && !data.popup) open.remove();
             else bind(open, "", "showSuggestions");
             const title = document.createElement("bdi");
             title.textContent = title.title = data.emptyLabel;

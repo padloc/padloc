@@ -1,3 +1,4 @@
+import { extensionView } from "./sidebar";
 import { PublicKeyAuthClient } from "@padloc/core/src/auth/public-key";
 import { StartRegisterAuthenticatorResponse, StartAuthRequestResponse } from "@padloc/core/src/api";
 import { StubBiometricKeyStore } from "@padloc/core/src/platform";
@@ -11,6 +12,7 @@ import { ExtensionLocalStorage } from "./storage";
 
 export class ExtensionPlatform extends WebPlatform {
     storage = new ExtensionLocalStorage();
+    extensionView = extensionView;
 
     async inlineIconMuted(origin: string, muted?: boolean): Promise<boolean> {
         const key = "mute:" + origin;

@@ -1,9 +1,10 @@
-import { passkeyDemoOrigin } from "./passkeys/protocol";
+import { pickerOrigin } from "./autofill/options";
 import "@padloc/app/src/elements/icon";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { html, nothing } from "lit";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { chromiumSidePanel as chromium } from "./autofill/side-panel";
+import { createViewSwitcher } from "./view";
+import { chromiumSidePanel } from "./autofill/side-panel";
 import type { LoginAction } from "@padloc/core/src/autofill";
 import {
     fieldPort,
@@ -15,40 +16,39 @@ import {
 } from "./autofill/protocol";
 
 export const isSidebar = location.pathname === "/" + sidebarPath;
-let windowId: number | undefined;
-if (!isSidebar && chromium) {
-    // Capture this window before the click. Awaiting a query inside the
-    // click handler can consume Chrome's user gesture.
-    void browser.windows.getCurrent().then((win) => {
-        windowId = win.id;
-    });
-}
+const current = isSidebar ? "sidebar" : "popup";
+const chromium = process.env.PL_EXTENSION_BROWSER === "chromium" ? chromiumSidePanel : undefined;
+const supported =
+    !location.search &&
+    !!(chromium?.open || (process.env.PL_EXTENSION_BROWSER === "firefox" && browser.sidebarAction?.open));
+export const extensionView = supported
+    ? createViewSwitcher(browser, current, chromium, () => window.close())
+    : undefined;
 
-export function sidebarButton() {
-    if (
-        isSidebar ||
-        location.search ||
-        process.env.PL_EXTENSION_BROWSER === "safari" ||
-        (!chromium && !browser.sidebarAction?.open)
-    )
-        return nothing;
+export function viewButton(wide = false) {
+    if (!extensionView || location.search || (wide && !isSidebar)) return nothing;
+    const label = isSidebar ? $l("Open in popup") : $l("Open in sidebar");
     const open = async (e: MouseEvent) => {
         if (!e.isTrusted) return;
-        const button = e.currentTarget as HTMLButtonElement;
+        const button = e.currentTarget as HTMLElement;
         try {
-            if (chromium) {
-                if (windowId === undefined) return;
-                await chromium.open({ windowId });
-            } else await browser.sidebarAction.open();
-            window.close();
+            await extensionView.open(isSidebar ? "popup" : "sidebar");
         } catch {
-            // Keep the popup usable if sidebar access is disabled.
-            button.textContent = $l("Retry");
+            button.title = $l("Retry");
             button.focus();
         }
     };
-    return html`<button type="button" title=${$l("Open in sidebar")} aria-label=${$l("Open in sidebar")} @click=${open}>
-        <pl-icon icon="sidebar"></pl-icon>
+    if (wide)
+        return html`<pl-button
+            class="menu-footer-button menu-footer-action round wide-only"
+            title=${label}
+            .label=${label}
+            @click=${open}
+        >
+            <pl-icon icon="popup" class="menu-footer-button-icon"></pl-icon>
+        </pl-button>`;
+    return html`<button type="button" title=${label} aria-label=${label} @click=${open}>
+        <pl-icon icon=${isSidebar ? "popup" : "sidebar"}></pl-icon>
     </button>`;
 }
 
@@ -109,7 +109,7 @@ export class Sidebar {
         if (generation !== this.generation || tab?.id === undefined) return;
         this.tabId = tab.id;
         this.onTab(tab);
-        if (!tab.url || (!tab.url.startsWith("https://") && !passkeyDemoOrigin(tab.url))) return;
+        if (!tab.url || !pickerOrigin(tab.url)) return;
         const port = (this.connection = browser.tabs.connect(tab.id, { frameId: 0, name: fieldPort }));
         port.onMessage.addListener((field) => {
             if (port !== this.connection) return;

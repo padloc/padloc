@@ -77,7 +77,15 @@
             .action bdi:has(+ .account) {
                 flex: none;
             }
+            main.locked {
+                position: relative;
+                isolation: isolate;
+            }
             #unlock {
+                --button-primary-background: var(--overlay-background, var(--glass));
+                --button-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 3px 12px rgb(0 0 0 / 10%);
+                border-radius: var(--button-border-radius);
+                backdrop-filter: blur(10px) saturate(145%);
                 position: absolute;
                 left: 50%;
                 top: 50%;
@@ -116,9 +124,7 @@
                 font: inherit;
                 font-size: var(--font-size-small);
                 font-weight: var(--font-weight-semibold);
-                padding: 1px 4px;
-                background: color-mix(in srgb, currentColor 7%, transparent);
-                border-radius: 4px;
+                opacity: 0.6;
             }
         </style>
     </head>

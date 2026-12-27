@@ -1,45 +1,23 @@
-import { pillGroup, pillStyles } from "./pill-group";
+import type { Select } from "./select";
+import "./select";
+import { alert } from "../lib/dialog";
 import type { Settings } from "@padloc/core/src/app";
 import "./button";
 import "./scroller";
-import { css, html, LitElement } from "lit";
+import { html, LitElement } from "lit";
 import { StateMixin } from "../mixins/state";
 import { router } from "../globals";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { getPlatform } from "@padloc/core/src/platform";
-import { customElement, query, state } from "lit/decorators.js";
+import { customElement, state } from "lit/decorators.js";
 import { shared } from "../styles";
-import { ToggleButton } from "./toggle-button";
-import "./popover";
+import type { ToggleButton } from "./toggle-button";
+import "./toggle-button";
 import "./icon";
 
 @customElement("pl-settings-extension")
 export class SettingsExtension extends StateMixin(LitElement) {
-    static styles = [
-        shared,
-        pillStyles,
-        css`
-            .pill-group {
-                width: 100%;
-            }
-            .pill-group > button {
-                flex: 1 1 auto;
-                min-width: 0;
-                justify-content: center;
-                padding-inline: 0.65em;
-            }
-            .pill-group .ellipsis {
-                white-space: normal;
-                overflow-wrap: anywhere;
-            }
-        `,
-    ];
-
-    @query("#badgeButton")
-    private _badgeButton: ToggleButton;
-
-    @query("#highlightButton")
-    private _highlightButton?: ToggleButton;
+    static styles = [shared];
 
     @state()
     private _site?: { origin: string; muted: boolean };
@@ -58,22 +36,23 @@ export class SettingsExtension extends StateMixin(LitElement) {
         if (muted !== undefined && this.state.context.browser?.url === origin) this._site = { origin, muted };
     }
 
-    connectedCallback() {
-        super.connectedCallback();
-        this.addEventListener("change", () => this._updateSettings());
-    }
-
-    private _updateSettings() {
-        this.app.setSettings({
-            extensionHighlight: this._highlightButton?.active ?? this.state.settings.extensionHighlight,
-            extensionBadge: this._badgeButton.active,
-        });
+    private async _changeView(e: Event) {
+        const select = e.currentTarget as Select<"popup" | "sidebar">;
+        const view = getPlatform().extensionView;
+        if (!select.value || !view) return;
+        try {
+            await view.open(select.value);
+        } catch {
+            select.value = view.preferred;
+            await alert($l("Could not switch views. Please try again."), { type: "warning" });
+        }
     }
 
     render() {
         const picker =
             process.env.PL_EXTENSION_BROWSER === "chromium" && process.env.PL_EXTENSION_INLINE_PICKER === "1";
         const mode = this.state.settings.extensionInline;
+        const view = getPlatform().extensionView;
         const label = picker ? $l("Inline button") : $l("Show Padloc on sign-in fields");
         return html`
             <div class="fullbleed vertical layout stretch background">
@@ -90,67 +69,45 @@ export class SettingsExtension extends StateMixin(LitElement) {
                 </header>
 
                 <pl-scroller class="stretch settings-content">
+                    ${view
+                        ? html` <section class="vertically-margined">
+                              <h2 class="padded uppercase semibold section-title">${$l("Open Padloc In")}</h2>
+                              <pl-select
+                                  .accessibleLabel=${$l("Open Padloc In")}
+                                  .options=${[
+                                      { value: "popup", label: $l("Popup") },
+                                      { value: "sidebar", label: $l("Sidebar") },
+                                  ]}
+                                  .value=${view.preferred}
+                                  @change=${this._changeView}
+                              ></pl-select>
+                          </section>`
+                        : null}
                     <section class="vertically-margined">
-                        <h2 class="padded semibold horizontal center-aligning layout">
-                            <div class="uppercase stretch section-title">${$l("Badge")}</div>
-                            <pl-icon icon="info-round" class="subtle"></pl-icon>
-                            <pl-popover trigger="hover" class="small double-padded regular" style="max-width: 20em">
-                                ${$l(
-                                    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect."
-                                )}
-                            </pl-popover>
-                        </h2>
-                        <div class="vertical spacing layout">
-                            <pl-toggle-button
-                                id="badgeButton"
-                                .active=${this.state.settings.extensionBadge}
-                                .label=${$l("Enable Badge")}
-                                reverse
-                            >
-                            </pl-toggle-button>
-                        </div>
-                    </section>
-                    <section class="vertically-margined">
-                        <h2 class="padded semibold uppercase section-title">${$l("Autofill")}</h2>
-                        <div class="padded small semibold">${label}</div>
-                        ${pillGroup<Settings["extensionInline"]>({
-                            label,
-                            className: "small",
-                            options: picker
+                        <h2 class="padded uppercase semibold section-title">${label}</h2>
+                        <pl-select
+                            .accessibleLabel=${label}
+                            .options=${picker
                                 ? [
-                                      { id: "never", name: $l("Hide Button") },
-                                      { id: "click", name: $l("Expand on Click") },
-                                      { id: "focus", name: $l("Expand on Focus") },
+                                      { value: "never", label: $l("Hide Button") },
+                                      { value: "click", label: $l("Expand on Click") },
+                                      { value: "focus", label: $l("Expand on Focus") },
                                   ]
                                 : [
-                                      { id: "always", name: $l("Always") },
-                                      { id: "focus", name: $l("On focus") },
-                                      { id: "never", name: $l("Never") },
-                                  ],
-                            selected:
-                                picker && mode === "always" ? "focus" : !picker && mode === "click" ? "always" : mode,
-                            onSelect: (extensionInline) => this.app.setSettings({ extensionInline }),
-                        })}
-                        ${picker || mode === "never"
-                            ? null
-                            : process.env.PL_EXTENSION_BROWSER === "chromium"
-                            ? html`
-                                  <div class="padded small semibold">${$l("When clicked")}</div>
-                                  ${pillGroup<Settings["extensionInlineAction"]>({
-                                      label: $l("When clicked"),
-                                      className: "small",
-                                      options: [
-                                          { id: "sidebar", name: $l("Open in sidebar") },
-                                          { id: "popup", name: $l("Open popup") },
-                                      ],
-                                      selected: this.state.settings.extensionInlineAction,
-                                      onSelect: (extensionInlineAction) =>
-                                          this.app.setSettings({ extensionInlineAction }),
-                                  })}
-                              `
-                            : html`<p class="padded small subtle">
-                                  ${$l("The icon opens Padloc. Choose an account in the browser popup to fill it.")}
-                              </p>`}
+                                      { value: "always", label: $l("Always") },
+                                      { value: "focus", label: $l("On focus") },
+                                      { value: "never", label: $l("Never") },
+                                  ]}
+                            .value=${picker && mode === "always"
+                                ? "focus"
+                                : !picker && mode === "click"
+                                ? "always"
+                                : mode}
+                            @change=${(e: Event) => {
+                                const extensionInline = (e.currentTarget as Select<Settings["extensionInline"]>).value;
+                                if (extensionInline) void this.app.setSettings({ extensionInline });
+                            }}
+                        ></pl-select>
                         ${this.state.settings.extensionInline !== "never" && this._site
                             ? html`
                                   <pl-button
@@ -166,17 +123,32 @@ export class SettingsExtension extends StateMixin(LitElement) {
                             : null}
                     </section>
                     <section class="vertically-margined">
-                        <pl-toggle-button
-                            id="highlightButton"
-                            .active=${this.state.settings.extensionHighlight}
-                            .label=${$l("Highlight matching inputs on hover")}
-                            reverse
-                        ></pl-toggle-button>
-                        <p class="padded small subtle">
+                        <h2 class="padded uppercase semibold section-title">${$l("Autofill")}</h2>
+                        <div class="padded small subtle">
                             ${$l(
                                 "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field."
                             )}
-                        </p>
+                        </div>
+                        <pl-toggle-button
+                            .active=${this.state.settings.extensionHighlight}
+                            .label=${$l("Highlight matching inputs on hover")}
+                            @change=${(e: Event) =>
+                                this.app.setSettings({ extensionHighlight: (e.currentTarget as ToggleButton).active })}
+                            reverse
+                        ></pl-toggle-button>
+                    </section>
+                    <section class="vertically-margined">
+                        <h2 class="padded uppercase semibold section-title">${$l("Badge")}</h2>
+                        <div class="padded small subtle">
+                            ${$l("Show the number of matching items on the toolbar icon.")}
+                        </div>
+                        <pl-toggle-button
+                            .active=${this.state.settings.extensionBadge}
+                            .label=${$l("Enable Badge")}
+                            @change=${(e: Event) =>
+                                this.app.setSettings({ extensionBadge: (e.currentTarget as ToggleButton).active })}
+                            reverse
+                        ></pl-toggle-button>
                     </section>
                 </pl-scroller>
             </div>

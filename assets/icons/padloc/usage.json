@@ -99,6 +99,7 @@
     "passkey": "packages/app/src/elements/item-view.ts",
     "password": "packages/app/src/elements/password-input.ts",
     "phone": "packages/core/src/item.ts",
+    "popup": "packages/extension/src/sidebar.ts",
     "qrcode": "packages/app/src/elements/field.ts",
     "question": "packages/app/src/elements/alert-dialog.ts",
     "refresh": "packages/app/src/elements/login-signup.ts",

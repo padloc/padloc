@@ -29,6 +29,8 @@ export type PasskeyRequest =
       })
     | (RequestOptions & { operation: "get"; allowCredentials: string[] });
 
+export type AssertionRequest = Extract<PasskeyRequest, { operation: "get" }>;
+
 export interface CredentialResponse {
     id: string;
     clientDataJSON: string;

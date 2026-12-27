@@ -150,7 +150,7 @@ input + label {
     flex: 1;
     background: #d5e5e3;
 }
-#clear {
+.link {
     background: transparent;
     height: auto;
     font-size: 14px;
@@ -158,13 +158,29 @@ input + label {
     width: auto;
     padding: 10px 0 0;
 }
-#clear:hover {
+.link:hover {
     text-decoration: underline;
 }
-#restart {
+.secondary {
     margin-top: 16px;
     background: #e6f4f1;
     color: #08776e;
+}
+.secondary:hover {
+    background: #d3eee9;
+}
+#setup-code p {
+    margin-bottom: 10px;
+}
+#test-key {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+#code {
+    margin-bottom: 16px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
 }
 footer {
     margin: 22px 4px 0;

@@ -1,3 +1,4 @@
+import { Passkey } from "@padloc/core/src/passkey";
 import { readFileSync } from "fs";
 import { resolve } from "path";
 import { strict as assert } from "assert";
@@ -189,6 +190,50 @@ describe("active tab list", () => {
         return { app, item, data };
     }
 
+    it("keeps login and passkey choices separate on one item and distinguishes multiple accounts", () => {
+        const { app, item, data } = fixture();
+        const calls: string[] = [];
+        item.passkeys = ["alex", "sam"].map((userName) => Object.assign(new Passkey(), { userName }));
+        const keys = item.passkeys.map(({ userName }) => ({
+            ...data.bindings[0],
+            id: userName,
+            action: "passkey" as const,
+            passkeyName: userName,
+        }));
+        const result = listActions(app, { ...data, bindings: [...data.bindings, ...keys] }, (_, id) => calls.push(id));
+        const row = result.rows.get(item)!;
+        assert.equal(result.additionalItems.length, 1);
+        assert.equal(row.login?.label, "Fill Login");
+        assert.deepEqual(
+            row.passkeys.map((key) => [key.label, key.account]),
+            [
+                ["Use Passkey", "alex"],
+                ["Use Passkey", "sam"],
+            ]
+        );
+        row.passkeys[1].run({} as MouseEvent);
+        assert.deepEqual(calls, ["sam"]);
+    });
+
+    it("binds the Harbor login and individual fields even when the username has focus", () => {
+        const previous = process.env.PL_EXTENSION_INLINE_PICKER;
+        const { app, item, data } = fixture();
+        const fail = () => assert.fail("Listing actions must not trigger a fill");
+        data.origin = item.fields[0].value = "http://localhost:3219";
+        try {
+            process.env.PL_EXTENSION_INLINE_PICKER = "0";
+            assert.equal(listActions(app, data, fail).rows.size, 0);
+            process.env.PL_EXTENSION_INLINE_PICKER = "1";
+            const row = listActions(app, data, fail).rows.get(item)!;
+            assert.equal(row.suggested, item);
+            assert.ok(row.login);
+            assert.deepEqual([...row.fields.keys()], [item.fields[1], item.fields[3]]);
+        } finally {
+            if (previous === undefined) delete process.env.PL_EXTENSION_INLINE_PICKER;
+            else process.env.PL_EXTENSION_INLINE_PICKER = previous;
+        }
+    });
+
     it("suggests the full login from either input while keeping individual choices", () => {
         const { app, item, data } = fixture();
         const calls: string[] = [];
@@ -310,10 +355,62 @@ describe("login options", () => {
     });
 });
 
-describe("Harbor passkey demo", () => {
+describe("Harbor sign-in demo", () => {
+    const load = (file: string) => readFileSync(resolve(__dirname, "../../server/scripts/passkey-demo", file), "utf8");
+
+    it("checks a six-digit code locally, rejects expired codes and restores passkey autofill", async () => {
+        const { window } = new JSDOM(load("index.html"), { url: "http://localhost:3219/", runScripts: "outside-only" });
+        const requests: string[] = [];
+        const signals: AbortSignal[] = [];
+        const flush = () => new Promise<void>((resolve) => setImmediate(resolve));
+        const element = (id: string) => window.document.getElementById(id)!;
+        try {
+            Object.assign(window, {
+                TextEncoder,
+                crypto: require("crypto").webcrypto,
+                PublicKeyCredential: { parseRequestOptionsFromJSON: (options: unknown) => options },
+                fetch: async (path: string) => {
+                    requests.push(path);
+                    return { ok: true, json: async () => ({ id: 1, publicKey: {} }) };
+                },
+            });
+            Object.defineProperty(window.navigator, "credentials", {
+                value: {
+                    get: ({ signal }: { signal: AbortSignal }) => new Promise(() => signals.push(signal)),
+                },
+            });
+            window.eval(load("demo.js"));
+            await flush();
+            const password = element("password") as HTMLInputElement;
+            password.value = "fictional";
+            element("test-code").click();
+            assert.ok(signals[0].aborted);
+            assert.equal(password.value, "");
+            const code = element("code") as HTMLInputElement;
+            assert.equal(window.document.activeElement, code);
+            assert.equal(code.autocomplete, "one-time-code");
+            assert.deepEqual(Array.from(new window.FormData(code.form!).keys()), []);
+            // Six-digit suffix of the SHA-1 test vector at 59 seconds.
+            code.value = "287082";
+            window.Date.now = () => 59000;
+            const submit = () => code.form!.onsubmit!(new window.Event("submit") as SubmitEvent);
+            await submit();
+            assert.equal(element("code-result").className, "success");
+            window.Date.now = () => 60000;
+            await submit();
+            assert.equal(element("code-result").className, "error");
+            assert.deepEqual(requests, ["/signin"]);
+            element("back").click();
+            await flush();
+            assert.equal(code.value, "");
+            assert.equal(signals.length, 2);
+            assert.ok(!signals[1].aborted);
+        } finally {
+            window.close();
+        }
+    });
+
     it("replaces conditional autofill with an explicit request and restores it on cancellation", async () => {
-        const load = (file: string) =>
-            readFileSync(resolve(__dirname, "../../server/scripts/passkey-demo", file), "utf8");
         const { window } = new JSDOM(load("index.html"), { url: "http://localhost:3219/", runScripts: "outside-only" });
         const requests: {
             mediation: string;
@@ -721,6 +818,38 @@ describe("autofill document", () => {
         assert.equal(messages.length, count);
     });
 
+    it("revokes sidebar choices when the conditional request changes or disappears", async () => {
+        const { user, password } = shortcutFixture();
+        user.autocomplete = "username webauthn";
+        const { target, messages, disconnect } = observeSidebar();
+        const request = { operation: "get" as const, challenge: "AQID", allowCredentials: [] };
+        const latest = () => messages[messages.length - 1];
+        assert.equal(latest().request, undefined);
+        target.setRequest(request);
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        assert.deepEqual(latest().request, request);
+        const first = latest().token;
+        target.setRequest({ ...request });
+        assert.equal(target.claim(first), undefined);
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        const second = latest().token;
+        assert.notEqual(first, second);
+        target.setRequest();
+        assert.equal(target.claim(second), undefined);
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        assert.equal(latest().request, undefined);
+        password.value = "already entered";
+        target.setRequest(request);
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        assert.equal(latest().request, undefined);
+        password.value = "";
+        user.autocomplete = "username";
+        target.setRequest(request);
+        await new Promise((resolve) => setTimeout(resolve, 45));
+        assert.equal(latest().request, undefined);
+        disconnect();
+    });
+
     it("requests focus once for the original field only after a successful sidebar launch", async () => {
         for (const reason of ["opened", "popup", "changed", "replaced", "interrupted", "navigated"]) {
             document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
@@ -1068,8 +1197,10 @@ describe("autofill document", () => {
             assert.deepEqual(loginOptions(item, origin, "login", true), []);
             assert.deepEqual(loginOptions(item, origin, "password"), []);
             assert.equal(supportsPasskeyAutofill(user), true);
+            user.focus();
             const targets = detectLogin(user)!;
             assert.deepEqual(targets, { username: user, password });
+            assert.equal(allowsText(targets), false);
             const write = prepare(targets, true, user)!;
             const form = user.form!;
             form.method = "get";
@@ -1082,8 +1213,27 @@ describe("autofill document", () => {
             assert.equal(write(values), "filled");
             assert.equal(password.value, values.password);
             assert.deepEqual(Array.from(new dom.window.FormData(form).keys()), []);
+            const code = document.querySelector<HTMLInputElement>("#code")!;
+            const key = document.getElementById("test-key")!.textContent!.trim();
+            const totp = new Field({ type: FieldType.Totp, value: key });
+            item.fields.push(totp);
+            assert.equal(loginOptions(item, origin, "totp")[0].totp, totp);
+            totp.value = "JBSWY3DPEHPK3PXP";
+            assert.deepEqual(loginOptions(item, origin, "totp"), []);
+            totp.value = key;
+            form.hidden = true;
+            code.form!.hidden = false;
+            code.focus();
+            assert.deepEqual(detectLogin(), { totp: code });
+            assert.equal(prepare({ totp: code }, true)!({ totp: "012345" }), "filled");
+            assert.equal(code.value, "012345");
+            code.form!.method = "get";
+            assert.equal(detectLogin(code), undefined);
+            code.form!.method = "post";
+            form.hidden = false;
             dom.reconfigure({ url: origin + "/other" });
             assert.equal(detectLogin(user), undefined);
+            assert.equal(detectLogin(code), undefined);
         } finally {
             if (previous === undefined) delete process.env.PL_EXTENSION_INLINE_PICKER;
             else process.env.PL_EXTENSION_INLINE_PICKER = previous;

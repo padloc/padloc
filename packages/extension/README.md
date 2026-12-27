@@ -31,15 +31,14 @@ presence. Only the extension frame receives matching item and field names and
 passkey account labels. With favicons enabled, expanding the picker may request
 the current hostname's icon from DuckDuckGo.
 
-The eye icon opens the selected item's details in the sidebar, even when the
-sidebar is already open. When there is no **Fill Login** action, **Open In
-Padloc** does the same. For an item that supports both methods, the dropdown
-lists the passkey and password separately. Without a compatible item, **Create
-Item** opens the new item dialog and **Browse Items** opens all vaults in the
-sidebar. When locked, the picker offers **Unlock Padloc** regardless of saved
-matches. Unlocking takes place in the extension's sidebar or toolbar popup.
-Filling requires a click or keyboard shortcut. If the picker cannot fit or
-verify visibility, use the toolbar. Standard builds omit the frame.
+The eye icon opens the selected item's details in the preferred view. When there
+is no **Fill Login** action, **Open In Padloc** does the same. For an item that
+supports both methods, the dropdown lists the passkey and password separately.
+Without a compatible item, **Create Item** opens the new item dialog and
+**Browse Items** opens all vaults. When locked, the picker offers **Unlock
+Padloc** regardless of saved matches. Filling requires a click or keyboard
+shortcut. If the picker cannot fit or verify visibility, use the toolbar.
+Standard builds omit the frame.
 
 ### Inline passkey demo
 
@@ -59,10 +58,17 @@ field to the Harbor item. Keep the saved username and exact
 picker and click **Fill Login**. **Clear fields** lets you try the passkey
 again. Harbor never submits the password.
 
-Only the experimental local Chromium build allows inline filling on the demo's
-HTTP origin, at the root path with a same-origin POST form and a single username
-and password. Another local process could serve this address if the demo stops.
-Use only synthetic credentials.
+Choose **Test one-time code** and copy the public test key into a **One-Time
+Password** field on the Harbor item. Fill the code from Padloc, then choose
+**Verify code**. Harbor checks the current 30-second code in the browser. **Back
+to sign-in** starts a fresh passkey request.
+
+Only the experimental local Chromium build allows autofill on the demo's HTTP
+origin through the inline picker, sidebar and toolbar popup. It requires the
+root path and a same-origin POST form. Login fills require a single username and
+password. The separate code step accepts only the public demo key. Another local
+process could serve this address if the demo stops. Use only synthetic
+credentials.
 
 On supported sites, passkey sign-in requires a pending conditional request and a
 username input marked for WebAuthn. **Use Passkey** signs in immediately.
@@ -72,28 +78,37 @@ not trust.
 
 ### Sign-in autofill
 
-Grant the extension access to the site and reload existing tabs. The toolbar
-popup opens the vault list for the active site when there are matches. This view
-shows fields even when they are hidden in other lists. Choose **Fill Login** for
-a pair, or select an individual field marked **Click to fill**. Selecting a
-field replaces only that input, even if it already contains a value. Choosing
-**Fill Login** can replace both inputs. Padloc checks that the original inputs
-and their values still match the suggestion before writing. For split sign-ins,
+In Chrome, Edge and Firefox, **Settings → Extension → Open Padloc In** chooses
+**Popup** or **Sidebar** for the toolbar. Changing the setting opens the chosen
+view. Switching views from the bottom navigation, wide sidebar menu or lock
+screen updates the same browser preference. An explicit switch keeps the current
+page and filters in the same window and unlocked session. Save or cancel pending
+edits before switching views. Chromium uses the previous inline button
+preference (Sidebar by default). Firefox defaults to Popup. Website-initiated
+passkey requests still use the approval popup.
+
+Grant the extension access to the site and reload existing tabs. The Vaults
+button returns to the active site's suggestions when available. This view shows
+fields even when they are hidden in other lists. Choose **Fill Login** for a
+pair, or select an individual field marked **Click to fill**. Selecting a field
+replaces only that input, even if it already contains a value. Choosing **Fill
+Login** can replace both inputs. Padloc checks that the original inputs and
+their values still match the suggestion before writing. For split sign-ins,
 choose a field at each step. Fields without a fill action retain their normal
 behavior, such as copying a value or opening a note. Padloc never submits the
 form.
 
-In Chrome, Edge and Firefox, **Open in sidebar** keeps the full Padloc app
-beside the page. It is the last button in the popup's bottom navigation, or at
-the top right before unlocking. The sidebar follows the active tab. When Padloc
-finds a single sign-in form, you can fill compatible fields before focusing an
-input. **Fill Login** is also available for a username and password pair. If
-several forms match, focus an input to choose the form. Focusing either input
-highlights **Fill Login** when a complete pair is available. Otherwise, Padloc
-suggests the matching field. Fields that copy to the clipboard show **Click to
-copy** on hover. Hover or tab to another compatible field to preview that
-choice. Use the item title to open the item as usual. The sidebar leaves passkey
-approval to the toolbar popup or experimental inline picker.
+The sidebar keeps the full Padloc app beside the page and follows the active
+tab. When Padloc finds a single sign-in form, you can fill compatible fields
+before focusing an input. **Fill Login** is also available for a username and
+password pair. If several forms match, focus an input to choose the form.
+Focusing either input highlights **Fill Login** when a complete pair is
+available. Otherwise, Padloc suggests the matching field. Fields that copy to
+the clipboard show **Click to copy** on hover. Hover or tab to another
+compatible field to preview that choice. Use the item title to open the item as
+usual. When a site offers conditional passkey autofill on a WebAuthn input,
+**Use Passkey** appears beside **Fill Login** for compatible items. Choosing it
+signs in with the selected passkey without filling the password.
 
 Changing tabs or navigating invalidates the previous field selection. The
 sidebar shares the extension's unlock session. Website focus changes and
@@ -116,13 +131,13 @@ fields**, choose **Always** for all recognized visible inputs, **On focus**
 site until the next browser restart. Icon visibility is independent of saved
 accounts and vault lock state.
 
-In Chromium, the icon opens the sidebar by default. Choose **Open popup** to use
-the toolbar popup instead. Clicking the icon while the sidebar is already open
-returns to the site's matching items unless you're editing, selecting multiple
-items or using a dialog. Moving between inputs alone leaves your current view in
-place. The popup shows fill flags on hover or keyboard focus and also serves as
-a fallback if the sidebar cannot open. On Firefox 149 and newer, the icon opens
-the popup, where **Open in sidebar** is available.
+In Chromium, the icon and inline picker follow **Open Padloc In**. Clicking the
+icon while the sidebar is already open returns to the site's matching items
+unless you're editing, selecting multiple items or using a dialog. Moving
+between inputs alone leaves your current view in place. The popup shows fill
+flags on hover or keyboard focus and also serves as a fallback if the sidebar
+cannot open. On Firefox 149 and newer, the icon opens the popup, where **Open in
+sidebar** is available.
 
 With the field icon enabled, press **Alt+Enter** (**⌥↵** on Mac) in an empty
 sign-in field to fill just that field. Padloc advances to the password or, at

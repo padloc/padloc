@@ -1,6 +1,7 @@
+import type { AssertionRequest } from "../passkeys/protocol";
 import { InputHighlight } from "./highlight";
 import type { Runtime } from "webextension-polyfill";
-import { detectLogin, isPostForm, prepare, sameTargets, Targets } from "./dom";
+import { detectLogin, isPostForm, prepare, sameTargets, supportsPasskeyAutofill, Targets } from "./dom";
 import { FieldFocus, LoginStep, Role, SidebarDestination } from "./protocol";
 
 export function loginStep(targets: Targets): LoginStep {
@@ -16,6 +17,7 @@ export function focusedRole(targets: Targets, field = activeField()) {
 // A password focus cannot authorize a different destination.
 export function allowsText(targets: Targets) {
     return (
+        location.protocol === "https:" &&
         !!targets.username &&
         focusedRole(targets) === "username" &&
         loginStep(targets) !== "email" &&
@@ -30,8 +32,16 @@ function activeField() {
 }
 
 // Observe sign-in controls only while an unlocked sidebar is connected.
-// Send roles and a random reference, never a selector or input value.
+// Send roles, an opaque reference and eligible public WebAuthn options only.
 export class SidebarTarget {
+    private request?: AssertionRequest;
+    private refreshRequest?: () => void;
+
+    setRequest(request?: AssertionRequest) {
+        this.request = request;
+        this.refreshRequest?.();
+    }
+
     private stop?: () => void;
     private pendingFocus?: () => void;
     private navigate?: (destination: SidebarDestination) => void;
@@ -122,6 +132,7 @@ export class SidebarTarget {
             clearTimeout(timer);
             this.current = undefined;
             this.stop = undefined;
+            this.refreshRequest = undefined;
             this.navigate = undefined;
             port.disconnect();
         };
@@ -175,6 +186,9 @@ export class SidebarTarget {
             const focus: FieldFocus = { token, action: loginStep(targets) };
             if (focused) focus.focused = focused;
             if (allowsText(targets)) focus.allowText = true;
+            const user = targets.username;
+            if (this.request && user && supportsPasskeyAutofill(user) && !(targets.password || user).value)
+                focus.request = this.request;
             port.postMessage(focus);
             if (focused && !document.hasFocus()) pageFocus();
         };
@@ -184,6 +198,9 @@ export class SidebarTarget {
             clearTimeout(timer);
             timer = window.setTimeout(update, delay);
         };
+        // Revoke the old token immediately, including when a site replaces a
+        // request with one that happens to contain the same challenge.
+        this.refreshRequest = () => schedule(20);
         // Sign-in dialogs can mount after the tab has finished loading. Ignore
         // unrelated mutations and coalesce updates while no input has focus.
         const hasInput = (node: Node) =>

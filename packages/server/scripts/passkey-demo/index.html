@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Harbor · Passkey demo</title>
+        <title>Harbor · Sign-in demo</title>
         <link rel="stylesheet" href="/demo.css" />
         <script type="module" src="/demo.js"></script>
     </head>
@@ -20,21 +20,32 @@
             <article>
                 <section>
                     <div class="step">01 &nbsp; / &nbsp; Set up</div>
-                    <h1>Create a test account</h1>
-                    <p>
-                        Save a passkey in your local Padloc vault. Harbor generates a fictional email address for each
-                        account.
-                    </p>
-                    <button id="register" type="button">Create passkey</button>
-                    <output id="saved"></output>
-                    <p class="note">
-                        To test both methods, add a <strong>Password</strong> field to the same item in Padloc. Use a
-                        fictional password only.
-                    </p>
+                    <div id="setup-login">
+                        <h1>Create a test account</h1>
+                        <p>
+                            Save a passkey in your local Padloc vault. Harbor generates a fictional email address for
+                            each account.
+                        </p>
+                        <button id="register" type="button">Create passkey</button>
+                        <output id="saved"></output>
+                        <p class="note">
+                            To test both methods, add a <strong>Password</strong> field to the same item in Padloc. Use
+                            a fictional password only.
+                        </p>
+                    </div>
+                    <div id="setup-code" hidden>
+                        <h1>Set up a test code</h1>
+                        <p>
+                            Add a <strong>One-Time Password</strong> field to your Harbor item and save this public test
+                            key. Keep the URL set to <strong>http://localhost:3219/</strong>.
+                        </p>
+                        <code id="test-key">GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ</code>
+                        <button type="button" class="link" id="copy-key">Copy test key</button>
+                    </div>
                 </section>
                 <section>
                     <div class="step">02 &nbsp; / &nbsp; Test sign-in</div>
-                    <h2>Sign in</h2>
+                    <h2 id="heading">Sign in</h2>
                     <form id="signin" method="post" action="/" aria-label="Sign in">
                         <button id="passkey" type="button" disabled>
                             <svg
@@ -72,14 +83,32 @@
                             placeholder="Test password"
                             disabled
                         />
-                        <button type="button" id="clear">Clear fields</button>
+                        <button type="button" id="clear" class="link">Clear fields</button>
+                        <button type="button" id="test-code" class="secondary">Test one-time code</button>
+                    </form>
+                    <form id="verify-code" method="post" action="/" aria-label="Verify one-time code" hidden>
+                        <p>Fill the current code from Padloc. It changes every 30 seconds.</p>
+                        <label for="code">One-time code</label>
+                        <input
+                            id="code"
+                            type="text"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            placeholder="6 digits"
+                            required
+                        />
+                        <button type="submit">Verify code</button>
+                        <output id="code-result"></output>
+                        <button type="button" id="back" class="link">Back to sign-in</button>
                     </form>
                     <output id="filled"></output>
                     <output id="status"></output>
-                    <button id="restart" hidden>Try again</button>
+                    <button id="restart" class="secondary" hidden>Try again</button>
                 </section>
             </article>
-            <footer>Password fills stay on this page. Passkey sign-in is verified by the local server.</footer>
+            <footer>Passwords and codes stay on this page. The local server verifies passkey sign-in.</footer>
         </main>
     </body>
 </html>

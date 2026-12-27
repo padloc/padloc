@@ -28,11 +28,15 @@ export function listActions(
             },
         });
         if (ref.action === "passkey") {
-            if (!item.passkeys.some((key) => key.userName === ref.passkeyName)) continue;
-            row.passkeys.push(action([$l("Use passkey"), ref.passkeyName].join(" · ")));
-            result.additionalItems.push({ item, vault });
+            if (!ref.passkeyName || !item.passkeys.some((key) => key.userName === ref.passkeyName)) continue;
+            if (!row.passkeys.length) result.additionalItems.push({ item, vault });
+            row.passkeys.push({ ...action($l("Use Passkey")), account: ref.passkeyName });
         } else {
-            const option = loginOptions(item, data.origin, data.action, data.focused === "username").find(
+            const allowText =
+                data.focused === "username" &&
+                ref.index !== undefined &&
+                item.fields[ref.index]?.type === FieldType.Text;
+            const option = loginOptions(item, data.origin, data.action, allowText).find(
                 (entry) => entry.action === ref.action && entry.index === ref.index
             );
             if (!option) continue;

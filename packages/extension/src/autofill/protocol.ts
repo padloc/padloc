@@ -1,3 +1,4 @@
+import { AssertionRequest, isPasskeyRequest } from "../passkeys/protocol";
 import type { LoginAction } from "@padloc/core/src/autofill";
 
 export const framePort = "padloc-inline-picker";
@@ -39,7 +40,7 @@ export type InlineData = {
     closeLabel: string;
 } & (
     | { locked: true }
-    | { emptyLabel: string; createLabel: string; browseLabel: string }
+    | { emptyLabel: string; createLabel: string; browseLabel: string; popup?: boolean }
     | { rows: InlineRow[]; itemsLabel: string; loginLabel: string; openPadlocLabel: string }
 );
 export const fillPort = "padloc-fill:";
@@ -81,10 +82,18 @@ export interface FieldFocus {
     // Omitted when the page has one unambiguous sign-in step and no input has focus.
     focused?: Role;
     allowText?: boolean;
+    request?: AssertionRequest;
 }
 export function isFieldFocus(data: unknown): data is FieldFocus {
     const field = data as Partial<FieldFocus> | null;
     if (!field || typeof field.token !== "string" || !field.token || !field.action) return false;
+    if (
+        field.request !== undefined &&
+        (!["login", "username", "email"].includes(field.action) ||
+            !isPasskeyRequest(field.request) ||
+            field.request.operation !== "get")
+    )
+        return false;
     if (field.allowText && (field.focused !== "username" || field.action === "email")) return false;
     switch (field.focused) {
         case undefined:

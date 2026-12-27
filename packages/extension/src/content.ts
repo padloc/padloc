@@ -41,7 +41,10 @@ function install(demo: boolean) {
     );
 
     let cancel: (() => void) | undefined;
-    const conditional = observeConditional(() => cancel?.());
+    const conditional = observeConditional(
+        () => cancel?.(),
+        (request) => sidebar.setRequest(request)
+    );
     window.addEventListener(
         "pagehide",
         () => {
@@ -56,7 +59,8 @@ function install(demo: boolean) {
         if (data?.type !== "prepareFill" || typeof data.token !== "string") return;
         if ([data.role, data.shortcutToken, data.sidebarToken, data.inlineToken].filter(Boolean).length > 1)
             return Promise.resolve(false);
-        if (demo && !data.inlineToken) return Promise.resolve(false);
+        if (demo && (data.role || data.shortcutToken || !passkeyDemoOrigin(location.href)))
+            return Promise.resolve(false);
         const inline = data.inlineToken ? launcher.claim(data.inlineToken) : undefined;
         if (data.inlineToken && !inline) return Promise.resolve(false);
         const shortcut = data.shortcutToken ? shortcuts.claim(data.shortcutToken) : undefined;
@@ -74,8 +78,9 @@ function install(demo: boolean) {
         const targets = role
             ? { [role]: context!.input }
             : shortcut?.targets || panel?.targets || inline?.targets || detectLogin();
-        const prepared = !shortcut && !panel && targets && prepare(targets, !role, inline?.field, inline?.approved);
-        const write = shortcut?.write || panel?.write || prepared;
+        const prepared =
+            panel?.write || (!shortcut && targets && prepare(targets, !role, inline?.field, inline?.approved));
+        const write = shortcut?.write || prepared;
         context = undefined;
         if (!targets || !write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
@@ -88,9 +93,7 @@ function install(demo: boolean) {
             return login?.username === user && !(login.password || user).value;
         };
         const pending =
-            !role && !panel && !shortcut && (!inline || inline.field === user) && eligible()
-                ? conditional.pending
-                : undefined;
+            !role && !shortcut && (!inline || inline.field === user) && eligible() ? conditional.pending : undefined;
         port.postMessage({
             action,
             focused: focusedRole(targets),
@@ -131,8 +134,13 @@ function install(demo: boolean) {
                         inline.approved() &&
                         (msg.assertion ? inline.acceptsPasskey() : inline.accepts(msg.values, msg.only)))) &&
                 (!demo ||
-                    (action === "login" && !!inline && (!!msg.assertion || (!!msg.values && !msg.values.totp)))) &&
-                (!panel || (!msg.assertion && panel.valid())) &&
+                    (action === "login" && (!!msg.assertion || (!!msg.values && !msg.values.totp))) ||
+                    (action === "totp" &&
+                        !msg.assertion &&
+                        !msg.only &&
+                        /^\d{6}$/.test(msg.values?.totp) &&
+                        Object.keys(msg.values).length === 1)) &&
+                (!panel || panel.valid()) &&
                 (!shortcut || (!msg.assertion && !msg.manualText)) &&
                 (!msg.manualText || (!role && allowsText(targets))) &&
                 Date.now() < Math.min(until, msg.expires);

@@ -14,7 +14,9 @@ import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import type { PasskeyApprovalDialog } from "./passkeys/dialog";
 
-import { Sidebar, isSidebar, sidebarButton } from "./sidebar";
+import { Sidebar, isSidebar, viewButton, extensionView } from "./sidebar";
+import { preferredView, viewKey } from "./view";
+import { pickerOrigin } from "./autofill/options";
 import { ListSession } from "./autofill/list-session";
 import type { FieldFocus, SidebarNavigation } from "./autofill/protocol";
 
@@ -41,8 +43,8 @@ export class ExtensionApp extends App {
 
     private _listSession?: ListSession;
 
-    protected _extraNavigationAction(): ReturnType<typeof sidebarButton> {
-        return sidebarButton();
+    protected _extraNavigationAction(wide = false): ReturnType<typeof viewButton> {
+        return viewButton(wide);
     }
 
     private _stopSidebar() {
@@ -54,6 +56,19 @@ export class ExtensionApp extends App {
 
     private _browsingAll = false;
 
+    protected _openVaults() {
+        this._closeMenu();
+        this._browsingAll = false;
+        this._items?.resetList();
+        const actions = this._items?.activeTabActions;
+        const matches = this._matchingItems.length || actions?.additionalItems.length;
+        this.go("items", matches ? { host: "true" } : {});
+
+        // A popup probe can expire while browsing another view. The sidebar
+        // keeps its own live subscription to the active document.
+        if (!isSidebar && !actions && this.router.path === "items") void this._offerLogin();
+    }
+
     private _showMatches(destination?: SidebarNavigation) {
         // Never interrupt edits, multi-select or a dialog in progress.
         if (/\/(edit|new)$/.test(this.router.path) || this._items?.selecting || this.classList.contains("dialog-open"))
@@ -61,7 +76,7 @@ export class ExtensionApp extends App {
         this._browsingAll = destination === "browseItems" || destination === "createItem";
         if (destination) {
             this._closeMenu();
-            if (this.router.path === "items") this._items?.cancelSearch();
+            this._items?.resetList();
         }
         if (typeof destination === "object") {
             if (this.app.getItem(destination.itemId))
@@ -75,7 +90,7 @@ export class ExtensionApp extends App {
 
     private _connectList(id: string, tab: Tabs.Tab, field?: FieldFocus) {
         this._listSession?.close();
-        if (this._unlockId !== id || this.app.state.locked || !tab.url?.startsWith("https://")) return;
+        if (this._unlockId !== id || this.app.state.locked || !tab.url || !pickerOrigin(tab.url)) return;
         const session: ListSession = new ListSession(
             this.app,
             id,
@@ -122,7 +137,7 @@ export class ExtensionApp extends App {
         this._listSession = session;
     }
 
-    private _startSidebar(id: string) {
+    private _startSidebar(id: string, preservePage = false) {
         this._stopSidebar();
         let previous: Tabs.Tab | undefined;
         const sidebar = (this._sidebar = new Sidebar(
@@ -130,10 +145,11 @@ export class ExtensionApp extends App {
             (tab, destination) => {
                 if (this._unlockId !== id || this.app.state.locked) return;
                 if (!destination && previous && previous.id === tab.id && previous.url === tab.url) return;
+                const initial = !previous;
                 previous = tab;
                 const url = tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined;
                 this.app.state.context.browser = { url };
-                this._showMatches(destination);
+                if (!initial || !preservePage || destination) this._showMatches(destination);
                 this.app.publish();
             },
             (tab, field) => {
@@ -330,7 +346,7 @@ export class ExtensionApp extends App {
                 this._stopSidebar();
             } else
                 void this._checkSidebar().then(() => {
-                    if (this._unlockId && !this.app.state.locked) this._startSidebar(this._unlockId);
+                    if (this._unlockId && !this.app.state.locked) void this._offerLogin();
                 });
             return;
         }
@@ -421,6 +437,30 @@ export class ExtensionApp extends App {
 
     private async _loadPopup(savedPasskeyId?: string) {
         await super.load();
+        const view = extensionView;
+        if (view) {
+            view.canSwitch = () => {
+                // A view switch destroys the document. Honor the app's normal
+                // unsaved-change guards without passing draft values between views.
+                if (window.dispatchEvent(new Event("beforeunload", { cancelable: true }))) return true;
+                void alert($l("Save or cancel your changes before switching views."), { type: "warning" });
+                return false;
+            };
+            view.getRoute = () => {
+                if (!this._unlockId || this.app.state.locked || location.search) return;
+                const { path, params } = this.router;
+                if (!/^(items|settings|orgs|generator|report|support)(\/|$)/.test(path)) return;
+                return { path, params, unlockId: this._unlockId };
+            };
+            const update = (value: unknown) => {
+                view.preferred = preferredView(value, this.app.settings.extensionInlineAction);
+                this.app.publish();
+            };
+            update((await browser.storage.local.get(viewKey))[viewKey]);
+            browser.storage.onChanged.addListener((changes, area) => {
+                if (area === "local" && changes[viewKey]) update(changes[viewKey].newValue);
+            });
+        }
 
         if (this.app.state.locked) {
             const epoch = this._unlockEpoch;
@@ -441,7 +481,8 @@ export class ExtensionApp extends App {
 
         this.app.state.context.browser = {};
 
-        const routerState = await this._getRouterState();
+        const transferred = !savedPasskeyId && (await this._takeViewRoute());
+        const routerState = transferred || (await this._getRouterState());
         if (savedPasskeyId) {
             this.router.go(`items/${encodeURIComponent(savedPasskeyId)}`, {}, true);
             await this._saveRouterState();
@@ -468,22 +509,47 @@ export class ExtensionApp extends App {
             void this._enableBiometricAuth(new CustomEvent("enable-biometric-auth"));
         }
 
-        if (!savedPasskeyId) void this._offerLogin();
+        if (!savedPasskeyId) void this._offerLogin(!!transferred);
     }
 
-    private async _offerLogin() {
+    private async _takeViewRoute() {
+        const id = this._unlockId;
+        if (!id || !extensionView || location.search || this.app.state.locked) return;
+        const route = await extensionView.takeRoute(id).catch(() => undefined);
+        if (route && id === this._unlockId && !this.app.state.locked) return route;
+    }
+
+    private async _offerLogin(preservePage?: boolean) {
         const id = this._unlockId;
         if (!id || location.search || this.app.state.locked) return;
+        // A browser may show an existing sidebar document instead of loading
+        // a new one. Pick up the switch there as well as on initial load.
+        if (isSidebar && preservePage === undefined) {
+            const route = await this._takeViewRoute();
+            if (id !== this._unlockId || this.app.state.locked) return;
+            if (route) {
+                this.router.go(route.path, route.params, true);
+                preservePage = true;
+            }
+        }
+        if (preservePage) this._browsingAll = !this.router.params.host;
         if (isSidebar) {
             void this._checkSidebar();
-            return this._startSidebar(id);
+            return this._startSidebar(id, preservePage);
         }
         const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
         if (!tab || this._unlockId !== id || this.app.state.locked) return;
         this.app.state.context.browser = {
             url: tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined,
         };
-        this._showMatches();
+        const destination =
+            process.env.PL_EXTENSION_INLINE_PICKER === "1"
+                ? ((await browser.runtime.sendMessage({ type: "popupDestination", tabId: tab.id, unlockId: id })) as
+                      | SidebarNavigation
+                      | undefined)
+                : undefined;
+        if (this._unlockId !== id || this.app.state.locked) return;
+        if (!preservePage || destination) this._showMatches(destination ?? undefined);
         this.app.publish();
         this._connectList(id, tab);
     }

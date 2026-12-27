@@ -7,6 +7,11 @@ const signin = document.querySelector("#signin");
 const restart = document.querySelector("#restart");
 const password = document.querySelector("#password");
 const filled = document.querySelector("#filled");
+const testCode = document.querySelector("#test-code");
+const codeForm = document.querySelector("#verify-code");
+const code = document.querySelector("#code");
+const codeResult = document.querySelector("#code-result");
+const copyKey = document.querySelector("#copy-key");
 
 // Passwords are for testing autofill only. Neither input has a name, so
 // even a native form submission would serialize neither value.
@@ -37,13 +42,63 @@ function show(output, message, style = "") {
 }
 
 let current;
+function codeStep(active) {
+    signin.hidden = document.querySelector("#setup-login").hidden = active;
+    codeForm.hidden = document.querySelector("#setup-code").hidden = !active;
+    document.querySelector("#heading").textContent = active ? "Verify your code" : "Sign in";
+    codeForm.reset();
+    show(codeResult, "");
+    copyKey.textContent = "Copy test key";
+}
+
+copyKey.onclick = async () => {
+    try {
+        await navigator.clipboard.writeText(document.querySelector("#test-key").textContent.trim());
+        copyKey.textContent = "Test key copied";
+    } catch {
+        copyKey.textContent = "Select the key above to copy it";
+    }
+};
+
+// Verify locally with the public test key (Base32 of these 20 ASCII bytes).
+// This exercise never establishes a session or sends a code to the server.
+async function demoCode(time) {
+    const secret = new TextEncoder().encode("12345678901234567890");
+    const key = await crypto.subtle.importKey("raw", secret, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+    const counter = new DataView(new ArrayBuffer(8));
+    counter.setBigUint64(0, BigInt(Math.floor(time / 30000)));
+    const digest = new DataView(await crypto.subtle.sign("HMAC", key, counter));
+    const value = digest.getUint32(digest.getUint8(19) & 15) & 0x7fffffff;
+    return String(value % 1000000).padStart(6, "0");
+}
+
+code.addEventListener("input", () => show(codeResult, ""));
+codeForm.onsubmit = async (event) => {
+    event.preventDefault();
+    const entered = code.value;
+    if (codeForm.hidden || !/^[0-9]{6}$/.test(entered)) return;
+    const expected = await demoCode(Date.now());
+    if (codeForm.hidden || code.value !== entered) return;
+    if (entered === expected) show(codeResult, "Code verified on this device.", "success");
+    else show(codeResult, "Incorrect or expired code. Fill a fresh code and try again.", "error");
+};
+
+testCode.onclick = () => {
+    reset();
+    clearFields();
+    codeStep(true);
+    code.focus();
+};
+document.querySelector("#back").onclick = () => start();
+
 function reset() {
     current?.abort();
     current = undefined;
     register.disabled = false;
     passkey.disabled = field.disabled = password.disabled = true;
     restart.hidden = true;
-    signin.hidden = false;
+    codeStep(false);
+    testCode.disabled = false;
     show(status, "");
 }
 
@@ -58,7 +113,7 @@ async function start(mediation = "conditional", cancelled = false) {
     let timer;
     try {
         if (explicit) {
-            register.disabled = true;
+            register.disabled = testCode.disabled = true;
             show(status, "Waiting for a passkey…");
         }
         const { empty, id, publicKey } = await post("/signin", {}, signal);
@@ -87,7 +142,7 @@ async function start(mediation = "conditional", cancelled = false) {
         const credential = await pending;
         if (signal.aborted) return;
         clearTimeout(timer);
-        register.disabled = passkey.disabled = field.disabled = password.disabled = true;
+        register.disabled = testCode.disabled = passkey.disabled = field.disabled = password.disabled = true;
         clearFields();
         show(status, "Verifying signature…");
         const result = await post("/verify", { id, response: credential.toJSON() }, signal);
@@ -104,7 +159,7 @@ async function start(mediation = "conditional", cancelled = false) {
     } finally {
         clearTimeout(timer);
         if (!signal.aborted) {
-            register.disabled = false;
+            register.disabled = testCode.disabled = false;
             restart.hidden = false;
         }
     }
@@ -114,7 +169,7 @@ passkey.onclick = () => start("required");
 register.onclick = async () => {
     reset();
     clearFields();
-    register.disabled = true;
+    register.disabled = testCode.disabled = true;
     show(saved, "Save the passkey in Padloc to continue.");
     try {
         const { id, publicKey } = await post("/register");

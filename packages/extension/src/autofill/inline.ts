@@ -99,10 +99,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         closePicker();
         if (labels.visibility === "focus") clear();
         // Preserve the click's user activation through the message to Chrome.
-        const opened =
-            destination && sidebar.connected
-                ? Promise.resolve("sidebar")
-                : browser.runtime.sendMessage({ type: destination ? "openInlineSidebar" : "openFromField" });
+        const opened = browser.runtime.sendMessage({ type: "openFromField", destination });
         sidebar.restoreAfterOpen(field, targets, opened, destination);
     };
 

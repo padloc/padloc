@@ -1,6 +1,5 @@
 import { itemIcon } from "@padloc/app/src/lib/item-icon";
 import type { VaultItem } from "@padloc/core/src/item";
-import { passkeyDemoOrigin } from "../passkeys/protocol";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { FieldType } from "@padloc/core/src/item";
 import type { PasskeyProvider } from "../passkeys/provider";
@@ -8,7 +7,7 @@ import type { ShortcutAction } from "./shortcut";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
 import { loginOrigin } from "@padloc/core/src/autofill";
-import { loginOptions, Option } from "./options";
+import { loginOptions, Option, pickerOrigin } from "./options";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
@@ -67,7 +66,8 @@ export class LoginPicker {
         private transport: FillTransport,
         private passkeys: PasskeyProvider,
         private run: <T>(fn: () => Promise<T>) => Promise<T>,
-        private restore: () => Promise<UnlockState | null>
+        private restore: () => Promise<UnlockState | null>,
+        private prefersPopup: () => boolean
     ) {}
 
     private grants = new Map<
@@ -75,8 +75,8 @@ export class LoginPicker {
         { token: string; documentId: string; url: string; windowId: number; unlockId?: string; until: number }
     >();
 
-    // A detail link outlives the frame while Chrome opens the sidebar. Only
-    // the sidebar can redeem it. Never send item IDs or fill actions via the page.
+    // A detail link outlives the frame while Chrome opens the extension.
+    // Never send item IDs or fill actions via the page.
     private details = new Map<
         number,
         {
@@ -112,7 +112,7 @@ export class LoginPicker {
         const { id, url, windowId } = tab;
         if (id === undefined || !url || windowId === undefined) return false;
         const unlock = await this.restore();
-        const origin = loginOrigin(url) || passkeyDemoOrigin(url);
+        const origin = pickerOrigin(url);
         if (!origin || !this.app.account) return false;
         // Mount the same frame whether locked, empty or matched. Only the
         // authenticated extension frame should learn which view to display.
@@ -364,7 +364,7 @@ export class LoginPicker {
                         !(await browser.windows.get(grant.windowId)).focused
                     )
                         return;
-                    const key = "mute:" + (loginOrigin(grant.url) || passkeyDemoOrigin(grant.url));
+                    const key = "mute:" + pickerOrigin(grant.url);
                     if (!(await browser.storage.session.get(key))[key]) return tab;
                 };
                 const unlock = await this.restore();
@@ -390,7 +390,8 @@ export class LoginPicker {
                     const view: InlineData = unlock
                         ? {
                               ...common,
-                              openLabel: $l("Open in sidebar"),
+                              openLabel: this.prefersPopup() ? $l("Open in popup") : $l("Open in sidebar"),
+                              ...(this.prefersPopup() ? { popup: true } : {}),
                               emptyLabel: $l("No matching items found"),
                               createLabel: $l("Create Item"),
                               browseLabel: $l("Browse Items"),
@@ -467,7 +468,7 @@ export class LoginPicker {
             port.onMessage.removeListener(start);
             void this.run(async () => {
                 const { tabId, windowId, url, unlockId, field } = data;
-                const origin = loginOrigin(url);
+                const origin = pickerOrigin(url);
                 if (
                     !origin ||
                     !Number.isInteger(tabId) ||
@@ -483,21 +484,36 @@ export class LoginPicker {
                 };
                 if (!(await active())) return false;
                 const { choices, refs } = this.candidates(
-                    { origin, action: field.action, request: undefined },
+                    { origin, action: field.action, request: field.request },
                     field.allowText === true
                 );
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
                     void this.run(async (): Promise<Outcome> => {
                         const ref = typeof id === "string" && refs.get(id);
-                        if (!ref || ref.action === "passkey" || closed || (await this.restore())?.unlockId !== unlockId)
-                            return "changed";
+                        if (!ref || closed || (await this.restore())?.unlockId !== unlockId) return "changed";
                         const tab = await active();
                         if (!tab || !(await browser.windows.get(windowId)).focused || closed) return "changed";
                         session = await this.transport.prepare(tab, { sidebarToken: field.token });
                         if (closed || !session || session.origin !== origin || session.action !== field.action)
                             return "changed";
-                        return this.fill(session, unlockId, ref);
+                        if (ref.action === "passkey") {
+                            // Only the original document's freshly authenticated port may
+                            // supply the request for signing. The list is a preview only.
+                            const shown = field.request;
+                            const live = session.request;
+                            if (
+                                !shown ||
+                                !live ||
+                                shown.challenge !== live.challenge ||
+                                shown.rpId !== live.rpId ||
+                                shown.userVerification !== live.userVerification ||
+                                shown.allowCredentials.length !== live.allowCredentials.length ||
+                                shown.allowCredentials.some((id, i) => id !== live.allowCredentials[i])
+                            )
+                                return "changed";
+                        }
+                        return this.fill(session, unlockId, ref, "sidebar");
                     })
                         .catch(() => "changed")
                         .then((result) => {
@@ -659,9 +675,9 @@ export class LoginPicker {
         target: FillSession,
         unlockId: string,
         ref: Candidate,
-        source?: Runtime.Port | "inline"
+        source?: Runtime.Port | "inline" | "sidebar"
     ): Promise<Outcome> {
-        const picker = source === "inline" ? undefined : source;
+        const picker = typeof source === "string" ? undefined : source;
         const unlock = await this.restore();
         if (!unlock || unlock.unlockId !== unlockId) return "changed";
         if (ref.action === "passkey") {
