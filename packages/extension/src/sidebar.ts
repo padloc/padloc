@@ -1,3 +1,4 @@
+import { passkeyDemoOrigin } from "./passkeys/protocol";
 import "@padloc/app/src/elements/icon";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { html, nothing } from "lit";
@@ -9,7 +10,7 @@ import {
     FieldFocus,
     isFieldFocus,
     isSidebarDestination,
-    SidebarDestination,
+    SidebarNavigation,
     sidebarPath,
 } from "./autofill/protocol";
 
@@ -61,7 +62,8 @@ export class Sidebar {
     private closed = false;
 
     constructor(
-        private onTab: (tab: Tabs.Tab, destination?: SidebarDestination) => void,
+        private unlockId: string,
+        private onTab: (tab: Tabs.Tab, destination?: SidebarNavigation) => void,
         private onField: (tab?: Tabs.Tab, field?: FieldFocus) => void,
         private onPageFocus: (token: string, focused: boolean) => void
     ) {}
@@ -107,12 +109,27 @@ export class Sidebar {
         if (generation !== this.generation || tab?.id === undefined) return;
         this.tabId = tab.id;
         this.onTab(tab);
-        if (!tab.url?.startsWith("https://")) return;
+        if (!tab.url || (!tab.url.startsWith("https://") && !passkeyDemoOrigin(tab.url))) return;
         const port = (this.connection = browser.tabs.connect(tab.id, { frameId: 0, name: fieldPort }));
         port.onMessage.addListener((field) => {
             if (port !== this.connection) return;
             if (field && typeof field === "object" && "type" in field && isSidebarDestination(field.type)) {
-                this.onTab(tab, field.type);
+                const destination = field.type;
+                if (typeof destination === "string") this.onTab(tab, destination);
+                else {
+                    void browser.runtime
+                        .sendMessage({
+                            type: "resolveInlineItem",
+                            tabId: tab.id,
+                            token: destination.itemToken,
+                            unlockId: this.unlockId,
+                        })
+                        .then((itemId) => {
+                            if (this.connection === port && typeof itemId === "string" && itemId)
+                                this.onTab(tab, { itemId });
+                        })
+                        .catch(() => {});
+                }
                 return;
             }
             if (

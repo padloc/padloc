@@ -10,6 +10,7 @@ export type Message =
     | { type: "activity" | "validateUnlock"; unlockId: string }
     | { type: "unlockStateCleared" }
     | { type: "requestMasterKey" }
+    | { type: "resolveInlineItem"; tabId: number; token: string; unlockId: string }
     | { type: "state-changed" };
 
 export function isMessage(value: unknown): value is Message {
@@ -32,6 +33,13 @@ export function isMessage(value: unknown): value is Message {
             return typeof msg.token === "string";
         case "completeBiometricHandoff":
             return typeof msg.token === "string" && typeof msg.unlockId === "string";
+        case "resolveInlineItem":
+            return (
+                Number.isInteger(msg.tabId) &&
+                typeof msg.token === "string" &&
+                msg.token.length === 36 &&
+                typeof msg.unlockId === "string"
+            );
         case "activity":
         case "validateUnlock":
             return typeof msg.unlockId === "string";

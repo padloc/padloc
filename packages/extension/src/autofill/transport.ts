@@ -1,4 +1,11 @@
-import { AssertionResponse, isPasskeyRequest, passkeyOrigin, PasskeyRequest, relyingParty } from "../passkeys/protocol";
+import {
+    AssertionResponse,
+    passkeyDemoOrigin,
+    isPasskeyRequest,
+    passkeyOrigin,
+    PasskeyRequest,
+    relyingParty,
+} from "../passkeys/protocol";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { fillPort, lifetime, LoginStep, Outcome, Role, Values } from "./protocol";
 import { LoginAction, loginOrigin } from "@padloc/core/src/autofill";
@@ -32,8 +39,8 @@ export class FillTransport {
     ) {
         const { role, sidebarToken, shortcutToken, inline } = options;
         const { id, url, windowId } = tab;
-        if (windowId === undefined || id === undefined || !url || !url.startsWith("https://") || !tab.active) return;
-        const origin = loginOrigin(url);
+        if (windowId === undefined || id === undefined || !url || !tab.active) return;
+        const origin = url.startsWith("https://") ? loginOrigin(url) : inline && passkeyDemoOrigin(url);
         if (!origin) return;
         const generation = this.generation;
         const token = crypto.randomUUID();
@@ -90,6 +97,14 @@ export class FillTransport {
                             ? raw
                             : undefined;
                     const { focused, allowText } = message as { focused?: Role; allowText?: boolean };
+                    if (
+                        passkeyDemoOrigin(origin) &&
+                        (action !== "login" || (focused !== "username" && focused !== "password"))
+                    ) {
+                        port.disconnect();
+                        resolve(undefined);
+                        return;
+                    }
                     const session = new FillSession(
                         port,
                         id,

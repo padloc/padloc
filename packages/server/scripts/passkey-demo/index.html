@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Harbor · Passkey demo</title>
+        <link rel="stylesheet" href="/demo.css" />
+        <script type="module" src="/demo.js"></script>
+    </head>
+    <body>
+        <main>
+            <div class="brand">
+                <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+                    <path d="M21 2 4 25h17Z" fill="#087d75" />
+                    <path d="M24 10v15h12Z" fill="#e5814e" />
+                    <path d="M2 28h36l-7 8H10Z" fill="#153d48" />
+                </svg>
+                Harbor <span>Local sign-in demo</span>
+            </div>
+            <article>
+                <section>
+                    <div class="step">01 &nbsp; / &nbsp; Set up</div>
+                    <h1>Create a test account</h1>
+                    <p>
+                        Save a passkey in your local Padloc vault. Harbor generates a fictional email address for each
+                        account.
+                    </p>
+                    <button id="register" type="button">Create passkey</button>
+                    <output id="saved"></output>
+                    <p class="note">
+                        To test both methods, add a <strong>Password</strong> field to the same item in Padloc. Use a
+                        fictional password only.
+                    </p>
+                </section>
+                <section>
+                    <div class="step">02 &nbsp; / &nbsp; Test sign-in</div>
+                    <h2>Sign in</h2>
+                    <form id="signin" method="post" action="/" aria-label="Sign in">
+                        <button id="passkey" type="button" disabled>
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="21"
+                                height="21"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="8" cy="7" r="4" />
+                                <path d="M1 20v-1a7 7 0 0 1 11-5" />
+                                <circle cx="18" cy="10" r="3" />
+                                <path d="M18 13v8l2-2-2-2 2-2-2-2" />
+                            </svg>
+                            Sign in with passkey
+                        </button>
+                        <div class="divider">or use autofill</div>
+                        <label for="username">Email address</label>
+                        <input
+                            type="email"
+                            id="username"
+                            autocomplete="username webauthn"
+                            placeholder="you@example.test"
+                            disabled
+                        />
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            autocomplete="current-password"
+                            placeholder="Test password"
+                            disabled
+                        />
+                        <button type="button" id="clear">Clear fields</button>
+                    </form>
+                    <output id="filled"></output>
+                    <output id="status"></output>
+                    <button id="restart" hidden>Try again</button>
+                </section>
+            </article>
+            <footer>Password fills stay on this page. Passkey sign-in is verified by the local server.</footer>
+        </main>
+    </body>
+</html>

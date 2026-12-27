@@ -1,3 +1,4 @@
+import { passkeyDemoOrigin } from "./passkeys/protocol";
 import type { ShortcutAction } from "./autofill/shortcut";
 import { chromiumSidePanel } from "./autofill/side-panel";
 import { LoginPicker, refreshLoginVault } from "./autofill/picker";
@@ -211,9 +212,10 @@ class ExtensionBackground {
         if (
             !tab ||
             tab.id === undefined ||
-            !url?.startsWith("https://") ||
+            !url ||
+            (shortcut && passkeyDemoOrigin(url)) ||
             !origin ||
-            loginOrigin(url) !== origin ||
+            (loginOrigin(url) || passkeyDemoOrigin(url)) !== origin ||
             (documentLifecycle && documentLifecycle !== "active")
         )
             return false;
@@ -278,13 +280,13 @@ class ExtensionBackground {
                 return {
                     visibility: "always",
                     expand: extensionInline === "click" ? "click" : "focus",
-                    shortcuts: await this._picker.shortcutsEnabled(origin),
+                    shortcuts: !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
                     open: $l("Show autofill options"),
                 } satisfies LauncherLabels;
             }
             return {
                 visibility: extensionInline === "click" ? "always" : extensionInline,
-                shortcuts: await this._picker.shortcutsEnabled(origin),
+                shortcuts: !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
                 open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
             } satisfies LauncherLabels;
         }
@@ -450,6 +452,9 @@ class ExtensionBackground {
                 }
                 return { id: unlockState.unlockId, masterKey: unlockState.masterKey };
             }
+            case "resolveInlineItem":
+                if (!this._isSidebar(sender)) return null;
+                return this._picker.resolveInlineItem(msg.tabId, msg.token, msg.unlockId);
             case "validateUnlock":
                 return (await this._restoreUnlockState())?.unlockId === msg.unlockId;
             case "activity": {

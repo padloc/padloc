@@ -1,3 +1,4 @@
+import { html } from "lit";
 import { Button } from "@padloc/app/src/elements/button";
 import { Select } from "@padloc/app/src/elements/select";
 import { PlIcon } from "@padloc/app/src/elements/icon";
@@ -50,6 +51,7 @@ function start(event: MessageEvent) {
         (fromPage || document.hasFocus()) &&
         document.visibilityState === "visible";
     type Launch = SidebarDestination | "unlock";
+    let passkeyId: string | undefined;
     const choose = (el: Button, id: string, key?: FillKey, fromPage = false, click?: MouseEvent, launch?: Launch) => {
         if (busy || !active(fromPage) || performance.now() < enabledAt) return;
         const rect = el.getBoundingClientRect();
@@ -58,7 +60,7 @@ function start(event: MessageEvent) {
         if (document.elementFromPoint(x, y) !== el) return finish();
         busy = true;
         pending = { id, fromPage };
-        channel.postMessage({ type: "select", x, y, key, open: launch });
+        channel.postMessage({ type: "select", x, y, key, open: launch, passkey: id === passkeyId || undefined });
     };
     const shortcut = (key: FillKey, fromPage: boolean) => {
         const binding = bindings.get(key);
@@ -103,7 +105,7 @@ function start(event: MessageEvent) {
         text.textContent = text.title = label;
         content.append(icon, text);
         el.append(content);
-        return { el, content };
+        return { el, content, icon };
     };
     const button = (label: string, id: string, name: string, key: FillKey, iconName: string) => {
         const { el, content } = action(label, iconName);
@@ -175,12 +177,10 @@ function start(event: MessageEvent) {
             channel.postMessage("ready");
             return;
         }
-        if (event.data.sidebarOpen) open.remove();
-        else {
-            open.label = open.title = data.openLabel;
-            bind(open, "", "showSuggestions");
-        }
+        open.label = open.title = data.openLabel;
         if ("emptyLabel" in data) {
+            if (event.data.sidebarOpen) open.remove();
+            else bind(open, "", "showSuggestions");
             const title = document.createElement("bdi");
             title.textContent = title.title = data.emptyLabel;
             header.prepend(title);
@@ -193,6 +193,13 @@ function start(event: MessageEvent) {
             return;
         }
         if (!data.rows.length) return finish();
+        open.querySelector<PlIcon>("pl-icon")!.icon = "show";
+        // Bind once and update the navigation token on each selection.
+        const detail = { itemToken: data.rows[0].itemToken };
+        bind(open, "", detail);
+        const badge = document.createElement("span");
+        badge.id = "item-icon";
+        badge.ariaHidden = "true";
         const showItem = (index: number) => {
             if (ended) return;
             if (busy) return finish();
@@ -200,31 +207,70 @@ function start(event: MessageEvent) {
             const row = data.rows[index];
             if (!row) return finish();
             bindings.clear();
-            const field = button(row.fieldLabel, row.field, row.name, "field", row.fieldIcon);
-            const login = row.login && button(data.loginLabel, row.login, row.name, "login", "login");
-            (login || field).classList.add("primary");
-            actions.replaceChildren(field);
-            if (login) {
-                actions.prepend(login);
-                if (!event.data.sidebarOpen && !open.isConnected) header.insertBefore(open, close);
-            } else if (!event.data.sidebarOpen) {
+            const fallback = new PlIcon();
+            fallback.icon = row.icon;
+            badge.replaceChildren(fallback);
+            if (row.favicon) {
+                const image = new Image();
+                image.referrerPolicy = "no-referrer";
+                image.alt = "";
+                image.onload = () => fallback.replaceWith(image);
+                image.src = row.favicon;
+            }
+            passkeyId = undefined;
+            if ("passkey" in row) {
+                passkeyId = row.passkey;
+                const { el, content } = action(row.passkeyLabel, "passkey", "primary");
+                const account = document.createElement("bdi");
+                account.className = "account";
+                account.textContent = account.title = row.account;
+                content.append(account);
+                el.label = [row.passkeyLabel, row.account].join(" · ");
+                bind(el, row.passkey);
+                actions.replaceChildren(el);
+            } else {
+                const field = button(row.fieldLabel, row.field, row.name, "field", row.fieldIcon);
+                const login = row.login && button(data.loginLabel, row.login, row.name, "login", "login");
+                (login || field).classList.add("primary");
+                actions.replaceChildren(field);
+                if (login) actions.prepend(login);
+            }
+            detail.itemToken = row.itemToken;
+            if ("login" in row && row.login) {
+                if (!open.isConnected) header.insertBefore(open, close);
+            } else {
                 open.remove();
-                const launch = action(data.openPadlocLabel, "sidebar").el;
-                launch.id = "open-padloc";
-                bind(launch, "", "showSuggestions");
-                actions.append(launch);
+                const { el, content, icon } = action(data.openPadlocLabel, "arrow-right");
+                content.append(icon);
+                el.id = "open-padloc";
+                bind(el, "", detail);
+                actions.append(el);
             }
         };
         if (data.rows.length === 1) {
             const name = document.createElement("bdi");
             name.textContent = name.title = data.rows[0].name;
-            header.prepend(name);
+            header.prepend(badge, name);
         } else {
             const select = new Select<number>();
             select.className = "transparent slim";
             select.nativePicker = true;
             select.accessibleLabel = data.itemsLabel;
-            select.options = data.rows.map((row, value) => ({ label: row.name, value }));
+            // The native menu stays outside the frame. The selected display
+            // includes the current item's icon under the same click target.
+            select.append(badge);
+            const multiplePasskeys = data.rows.filter((row) => "passkey" in row).length > 1;
+            select.options = data.rows.map((row, value) => {
+                let label = row.methodLabel ? [row.name, row.methodLabel].join(" · ") : row.name;
+                if ("passkey" in row && multiplePasskeys) label += ` (${row.account})`;
+                return {
+                    label,
+                    value,
+                    content: html`<span class="horizontal center-aligning layout"
+                        ><slot></slot><bdi class="ellipsis">${label}</bdi></span
+                    >`,
+                };
+            });
             // Use the index, since different vault items can have the same name.
             select.addEventListener("change", () => showItem(select.selectedIndex));
             header.prepend(select);

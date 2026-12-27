@@ -25,7 +25,7 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId, inl
         if (inlinePicker) {
             result.web_accessible_resources = [
                 ...manifest.web_accessible_resources,
-                { resources: ["inline.html"], matches: ["https://*/*"] },
+                { resources: ["inline.html"], matches: ["https://*/*", "http://localhost/*"] },
             ];
         }
         result.side_panel = { default_path: "sidebar.html" };

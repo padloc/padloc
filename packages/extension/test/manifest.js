@@ -45,7 +45,7 @@ const experiment = createManifest({
 assert.deepEqual(experiment.permissions, chromium.permissions);
 assert.deepEqual(experiment.web_accessible_resources, [
     ...chromium.web_accessible_resources,
-    { resources: ["inline.html"], matches: ["https://*/*"] },
+    { resources: ["inline.html"], matches: ["https://*/*", "http://localhost/*"] },
 ]);
 const firefox = build("firefox");
 assert.deepEqual(chromium.side_panel, { default_path: "sidebar.html" });

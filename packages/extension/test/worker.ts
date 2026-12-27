@@ -273,6 +273,21 @@ describe("built MV3 worker lifecycle", function () {
             ],
         });
         vault.items.update(emailLogin);
+        if (inlinePicker) {
+            const userName = "alex@example.test";
+            vault.items.update(
+                new VaultItem({
+                    id: "harbor",
+                    name: "Harbor Demo",
+                    passkeys: [(await generatePasskey({ rpId: "localhost", userName, userHandle: "Ag" })).passkey],
+                    fields: [
+                        new Field({ type: FieldType.Url, value: "http://localhost:3219" }),
+                        new Field({ type: FieldType.Username, name: "Username", value: userName }),
+                        new Field({ type: FieldType.Password, name: "Password", value: "harbor-password" }),
+                    ],
+                })
+            );
+        }
         await vault.commit();
         account.mainVault = { id: vault.id };
         const state = new AppState();
@@ -1030,6 +1045,8 @@ describe("built MV3 worker lifecycle", function () {
         const opened = await connect(once);
         assert.equal(opened.messages[0].rows.length, 1);
         assert.equal(opened.messages[0].rows[0].name, "Example Login");
+        assert.equal(opened.messages[0].rows[0].icon, "web");
+        assert.equal(opened.messages[0].rows[0].favicon, "https://icons.duckduckgo.com/ip3/example.com.ico");
         assert.doesNotMatch(
             JSON.stringify(opened.messages),
             /test-login|test-only-secret|JBSWY|unlockId|masterKey|test-vault|test-item/
@@ -1067,8 +1084,98 @@ describe("built MV3 worker lifecycle", function () {
             }
             assert.equal(worker.fills.length, before);
         }
+        const request = { operation: "get", challenge: "AQID", rpId: "example.com", allowCredentials: [] };
+        try {
+            for (const [focus, get] of [
+                ["password", request],
+                ["username", { ...request, rpId: "example.org" }],
+                ["username", { ...request, allowCredentials: ["AQ"] }],
+            ] as const) {
+                worker.setFocused(focus);
+                worker.setRequest(get);
+                const view = await connect(await grant());
+                assert.ok(view.messages[0].rows.every((r: any) => !r.passkey));
+                view.onDisconnect.emit();
+            }
+            worker.setRequest(request);
+            for (const cancel of [true, false]) {
+                const view = await connect(await grant());
+                const [key, password] = view.messages[0].rows;
+                assert.equal(key.account, "Example key");
+                assert.equal(key.name, password.name);
+                assert.ok(key.itemToken && key.itemToken !== key.passkey);
+                assert.equal(
+                    await worker.message(
+                        {
+                            type: "resolveInlineItem",
+                            tabId: tab.id,
+                            unlockId: session[unlockStateKey].unlockId,
+                            token: key.itemToken,
+                        },
+                        { id: runtime.id, url: runtime.getURL("sidebar.html") }
+                    ),
+                    "test-item"
+                );
+                assert.ok(key.passkey && !key.field && password.login);
+                assert.doesNotMatch(
+                    JSON.stringify(view.messages),
+                    /test-item|test-vault|credentialId|privateKey|challenge|test-only-secret/
+                );
+                if (cancel) view.onDisconnect.emit();
+                view.onMessage.emit(key.passkey);
+                view.onMessage.emit(password.login);
+                await flush();
+                if (!cancel) {
+                    const assertion = worker.fills.pop();
+                    assert.ok(assertion?.signature && !assertion.password);
+                    assert.equal(
+                        JSON.parse(Buffer.from(assertion.clientDataJSON, "base64url").toString()).challenge,
+                        request.challenge
+                    );
+                }
+                assert.equal(worker.fills.length, before);
+            }
+        } finally {
+            worker.setRequest(undefined);
+        }
         const original = tab.url;
         try {
+            worker.setAction("email");
+            worker.setFocused("username");
+            tab.url = top.url = "http://localhost:3220/";
+            top.origin = "http://localhost:3220";
+            assert.equal(await grant(), false);
+            tab.url = top.url = "http://localhost:3219/";
+            top.origin = "http://localhost:3219";
+            assert.equal((await worker.message({ type: "inlineLabel" }, top)).shortcuts, false);
+            assert.ok((await connect(await grant())).closed);
+            worker.setAction("login");
+            worker.setRequest({ ...request, rpId: "localhost" });
+            const demo = await connect(await grant());
+            const [passkey, login] = demo.messages[0].rows;
+            assert.equal(passkey.name, "Harbor Demo");
+            assert.ok(passkey.passkey && !passkey.login);
+            assert.equal(login.name, passkey.name);
+            assert.equal(passkey.methodLabel, "Passkey");
+            assert.equal(login.methodLabel, "Password");
+            assert.equal(demo.messages[0].openLabel, "View Item");
+            assert.ok(login.login && login.field);
+            assert.doesNotMatch(JSON.stringify(demo.messages), /harbor-password/);
+            demo.onMessage.emit(login.login);
+            await flush();
+            assert.deepEqual({ ...worker.fills.pop() }, { username: "alex@example.test", password: "harbor-password" });
+            worker.setRequest(undefined);
+            worker.setFocused("password");
+            const single = await connect(await grant());
+            assert.equal(single.messages[0].rows.length, 1);
+            single.onMessage.emit(single.messages[0].rows[0].field);
+            await flush();
+            assert.deepEqual({ ...worker.fills.pop() }, { password: "harbor-password" });
+            assert.equal(worker.fills.length, before);
+            tab.url = top.url = "http://localhost:3219/other";
+            assert.equal(await grant(), false);
+            tab.url = top.url = original;
+            top.origin = new URL(original).origin;
             worker.setAction("totp");
             worker.setFocused("totp");
             const code = await connect(await grant());
@@ -1086,7 +1193,7 @@ describe("built MV3 worker lifecycle", function () {
             incompatible.onDisconnect.emit();
             worker.setFocused("password");
             const password = await connect(await grant());
-            assert.equal(password.messages[0].openPadlocLabel, "Open Padloc");
+            assert.equal(password.messages[0].openPadlocLabel, "Open In Padloc");
             assert.equal(password.messages[0].rows[0].name, "Legacy login");
             assert.equal(password.messages[0].rows[0].login, undefined);
             password.onDisconnect.emit();
@@ -1098,11 +1205,31 @@ describe("built MV3 worker lifecycle", function () {
             worker.setFocused("username");
             const accounts = await connect(await grant());
             const email = accounts.messages[0].rows.find((row: any) => row.name === "Email login");
+            const sidebar = { id: runtime.id, url: runtime.getURL("sidebar.html") };
+            const detail = {
+                type: "resolveInlineItem",
+                tabId: tab.id,
+                unlockId: session[unlockStateKey].unlockId,
+                token: email.itemToken,
+            };
+            assert.equal(email.itemToken.length, 36);
+            assert.notEqual(email.itemToken, email.field);
+            assert.equal(await worker.message(detail, top), undefined);
+            assert.equal(await worker.message(detail, frame), undefined);
+            assert.equal(await worker.message({ ...detail, token: email.field }, sidebar), null);
+            assert.equal(await worker.message({ ...detail, unlockId: "expired" }, sidebar), null);
             assert.equal(email.fieldLabel, "Fill Email");
             assert.equal(email.fieldIcon, "email");
             assert.doesNotMatch(JSON.stringify(accounts.messages), /demo@example|test-login/);
             accounts.onDisconnect.emit();
+            assert.equal(await worker.message(detail, sidebar), "email-login");
+            assert.equal(await worker.message(detail, sidebar), null);
+            assert.equal(worker.fills.length, before);
+            const staleView = await connect(await grant());
+            const staleToken = staleView.messages[0].rows[0].itemToken;
+            staleView.onDisconnect.emit();
             tab.url = top.url = "https://unknown.example/login";
+            assert.equal(await worker.message({ ...detail, token: staleToken }, sidebar), null);
             top.origin = "https://unknown.example";
             const empty = await connect(await grant());
             const { expires, ...view } = empty.messages[0];
@@ -1135,9 +1262,19 @@ describe("built MV3 worker lifecycle", function () {
             fieldIcon: "user",
             login: "login1",
         };
-        const work = { name: "Work", field: "field2", fieldLabel: "Fill <Work email>", fieldIcon: "email" };
+        const work = {
+            name: "Work",
+            icon: "login",
+            field: "field2",
+            fieldLabel: "Fill <Work email>",
+            fieldIcon: "email",
+        };
         const other = { ...personal, field: "field3", fieldLabel: "Fill Member ID", login: "login3" };
-        for (const key of ["none", "field", "login", "locked", "empty", "single"]) {
+        const passkey = { name: "Harbor", icon: "web", account: "Alex", passkeyLabel: "Use Passkey", passkey: "pick" };
+        const mixed = { ...passkey, methodLabel: "Passkey" };
+        const second = { ...passkey, account: "Sam", passkey: "second" };
+        const password = { ...personal, name: "Harbor", methodLabel: "Password" };
+        for (const key of ["none", "field", "login", "locked", "empty", "single", "passkey", "multiple", "keysOnly"]) {
             const rows = key === "none" ? [personal] : key === "single" ? [work] : [personal, work, other];
             const dom = new JSDOM(readFileSync(resolve(buildDirectory, "inline.html"), "utf8"), {
                 url: "chrome-extension://padloc-test/inline.html",
@@ -1203,11 +1340,18 @@ describe("built MV3 worker lifecycle", function () {
                           }
                         : {
                               ...common,
-                              rows,
+                              rows:
+                                  key === "passkey"
+                                      ? [mixed, work, password]
+                                      : key === "multiple"
+                                      ? [mixed, { ...second, methodLabel: "Passkey" }, password]
+                                      : key === "keysOnly"
+                                      ? [passkey, second]
+                                      : rows,
                               itemsLabel: "Items",
                               loginLabel: "Fill Login",
-                              openPadlocLabel: "Open Padloc",
-                              openLabel: "Open in sidebar",
+                              openPadlocLabel: "Open In Padloc",
+                              openLabel: "View Item",
                           }
                 );
                 channel.onmessage({ data: "reveal" });
@@ -1223,13 +1367,18 @@ describe("built MV3 worker lifecycle", function () {
                     assert.equal(messages.length, 2);
                     continue;
                 }
-                if (key === "field" || key === "single") {
+                if (["single", "passkey", "multiple", "keysOnly"].includes(key)) {
                     assert.equal(doc.querySelector("#open"), null);
                 } else {
                     assert.ok(doc.querySelector("header #open.transparent + #close"));
-                    const icon = doc.querySelector('#open > pl-icon[icon="sidebar"]');
-                    assert.ok(icon?.shadowRoot?.querySelector("svg rect"));
-                    assert.equal(doc.querySelector("#open")!.getAttribute("title"), "Open in sidebar");
+                    const empty = key === "empty";
+                    const icon = doc.querySelector("#open > pl-icon")!;
+                    assert.equal(icon.getAttribute("icon"), empty ? "sidebar" : "show");
+                    assert.ok(icon.shadowRoot?.querySelector(empty ? "svg rect" : "svg circle"));
+                    assert.equal(
+                        doc.querySelector("#open")!.getAttribute("title"),
+                        empty ? "Open in sidebar" : "View Item"
+                    );
                     doc.querySelector<HTMLElement>("#open")!.click();
                 }
                 doc.querySelector<HTMLElement>("section pl-button")!.click();
@@ -1240,12 +1389,49 @@ describe("built MV3 worker lifecycle", function () {
                     Array.from(doc.querySelectorAll("section pl-button"), (el) =>
                         el.shadowRoot!.querySelector("button")!.getAttribute("aria-label")
                     );
+                if (["passkey", "multiple", "keysOnly"].includes(key)) {
+                    const control = doc.querySelector("header pl-select")!;
+                    const select = control.shadowRoot!.querySelector("select")!;
+                    const labels =
+                        key === "passkey"
+                            ? ["Harbor · Passkey", "Work", "Harbor · Password"]
+                            : key === "multiple"
+                            ? ["Harbor · Passkey (Alex)", "Harbor · Passkey (Sam)", "Harbor · Password"]
+                            : ["Harbor (Alex)", "Harbor (Sam)"];
+                    assert.deepEqual(
+                        Array.from(select.options, (option) => option.textContent?.trim()),
+                        labels
+                    );
+                    assert.ok(select.classList.contains("overlay"));
+                    assert.equal(control.shadowRoot!.querySelector(".fallback bdi")!.textContent, labels[0]);
+                    assert.equal(
+                        control.shadowRoot!.querySelector("slot")!.assignedElements()[0],
+                        control.querySelector("#item-icon")
+                    );
+                    if (key !== "passkey") continue;
+                    assert.deepEqual(actions(), ["Use Passkey · Alex", "Open In Padloc"]);
+                    assert.ok(doc.querySelector('#item-icon pl-icon[icon="web"]'));
+                    assert.equal(doc.querySelector("kbd"), null);
+                    now = 400;
+                    for (const key of ["field", "login"]) {
+                        channel.onmessage({ data: { type: "shortcut", key } });
+                        assert.equal(messages.pop(), "unavailable");
+                    }
+                    select.selectedIndex = 1;
+                    select.dispatchEvent(new win.Event("change"));
+                    await new Promise<void>((resolve) => setImmediate(resolve));
+                    assert.ok(doc.querySelector('pl-select > #item-icon pl-icon[icon="login"]'));
+                    assert.equal(control.shadowRoot!.querySelector(".fallback bdi")!.textContent, "Work");
+                    assert.deepEqual(actions(), ["Fill <Work email> · Work", "Open In Padloc"]);
+                    continue;
+                }
                 if (key === "single") {
-                    assert.deepEqual(actions(), ["Fill <Work email> · Work", "Open Padloc"]);
+                    assert.deepEqual(actions(), ["Fill <Work email> · Work", "Open In Padloc"]);
                     assert.ok(doc.querySelector("section pl-button:first-child.primary"));
                     const launch = doc.querySelector("section #open-padloc:last-child")!;
                     assert.ok(!launch.matches(".primary, .transparent"));
-                    assert.equal(launch.querySelector('pl-icon[icon="sidebar"] + bdi')!.textContent, "Open Padloc");
+                    assert.equal(launch.querySelector("bdi")!.textContent, "Open In Padloc");
+                    assert.ok(launch.querySelector('bdi + pl-icon[icon="arrow-right"]'));
                     assert.equal(launch.querySelector("kbd"), null);
                     assert.equal(launch.hasAttribute("aria-keyshortcuts"), false);
                     continue;
@@ -1298,13 +1484,14 @@ describe("built MV3 worker lifecycle", function () {
                         assert.equal(fieldButton.classList.contains("primary"), !("login" in row));
                         assert.ok(doc.querySelector("section pl-button:first-child.primary"));
                         assert.equal(doc.querySelectorAll("section pl-button.primary").length, 1);
-                        const showOpen = index === 1 && key !== "field";
-                        assert.equal(!!doc.querySelector("header #open + #close"), index !== 1 && key !== "field");
+                        const showOpen = index === 1;
+                        assert.equal(!!doc.querySelector("header #open + #close"), index !== 1);
+                        assert.equal(!!doc.querySelector('header #open > pl-icon[icon="show"]'), index !== 1);
                         assert.equal(!!doc.querySelector("section #open-padloc"), showOpen);
                         assert.equal(doc.querySelector("section pl-button.transparent"), null);
-                        if (showOpen) assert.equal(actions()[1], "Open Padloc");
+                        if (showOpen) assert.equal(actions()[1], "Open In Padloc");
                         assert.equal(actions()[index === 1 ? 0 : 1], row.fieldLabel + " · " + row.name);
-                        assert.equal(actions().length, index === 1 && !showOpen ? 1 : 2);
+                        assert.equal(actions().length, 2);
                         assert.equal(doc.querySelectorAll("kbd").length, index === 1 ? 1 : 2);
                         if (index === 1) {
                             channel.onmessage({ data: { type: "shortcut", key: "login" } });
@@ -2200,7 +2387,7 @@ describe(`${browserTarget} MV3 package`, () => {
                 manifest.web_accessible_resources.find((g: any) => g.resources.includes("inline.html")),
                 {
                     resources: ["inline.html"],
-                    matches: ["https://*/*"],
+                    matches: ["https://*/*", "http://localhost/*"],
                 }
             );
         if (!isSafari) {

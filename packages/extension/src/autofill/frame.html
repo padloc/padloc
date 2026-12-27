@@ -49,7 +49,33 @@
                 text-overflow: ellipsis;
             }
             header pl-select {
+                --select-padding-left: var(--spacing);
                 margin-inline-end: var(--spacing);
+            }
+            header > #item-icon {
+                margin-inline-start: var(--spacing);
+            }
+            pl-select > #item-icon {
+                pointer-events: none;
+                margin-inline-end: 0.5em;
+            }
+            #item-icon {
+                display: flex;
+                flex: none;
+                border-radius: 0.25em;
+                overflow: hidden;
+            }
+            #item-icon > * {
+                width: 1.3em;
+                height: 1.3em;
+            }
+            .account {
+                margin-inline-start: auto;
+                font-size: var(--font-size-small);
+                font-weight: normal;
+            }
+            .action bdi:has(+ .account) {
+                flex: none;
             }
             #unlock {
                 position: absolute;

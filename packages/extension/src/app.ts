@@ -16,7 +16,7 @@ import type { PasskeyApprovalDialog } from "./passkeys/dialog";
 
 import { Sidebar, isSidebar, sidebarButton } from "./sidebar";
 import { ListSession } from "./autofill/list-session";
-import type { FieldFocus, SidebarDestination } from "./autofill/protocol";
+import type { FieldFocus, SidebarNavigation } from "./autofill/protocol";
 
 const notifyStateChanged = debounce(() => {
     browser.runtime.sendMessage({
@@ -54,7 +54,7 @@ export class ExtensionApp extends App {
 
     private _browsingAll = false;
 
-    private _showMatches(destination?: SidebarDestination) {
+    private _showMatches(destination?: SidebarNavigation) {
         // Never interrupt edits, multi-select or a dialog in progress.
         if (/\/(edit|new)$/.test(this.router.path) || this._items?.selecting || this.classList.contains("dialog-open"))
             return;
@@ -63,7 +63,10 @@ export class ExtensionApp extends App {
             this._closeMenu();
             if (this.router.path === "items") this._items?.cancelSearch();
         }
-        if (this._browsingAll) {
+        if (typeof destination === "object") {
+            if (this.app.getItem(destination.itemId))
+                this.router.go(`items/${encodeURIComponent(destination.itemId)}`, {}, true);
+        } else if (this._browsingAll) {
             this.router.go("items", {}, true);
             if (destination === "createItem") void this._newItem();
         } else if (destination || this._matchingItems.length) this.router.go("items", { host: "true" }, true);
@@ -123,6 +126,7 @@ export class ExtensionApp extends App {
         this._stopSidebar();
         let previous: Tabs.Tab | undefined;
         const sidebar = (this._sidebar = new Sidebar(
+            id,
             (tab, destination) => {
                 if (this._unlockId !== id || this.app.state.locked) return;
                 if (!destination && previous && previous.id === tab.id && previous.url === tab.url) return;

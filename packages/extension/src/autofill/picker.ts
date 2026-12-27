@@ -1,3 +1,6 @@
+import { itemIcon } from "@padloc/app/src/lib/item-icon";
+import type { VaultItem } from "@padloc/core/src/item";
+import { passkeyDemoOrigin } from "../passkeys/protocol";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { FieldType } from "@padloc/core/src/item";
 import type { PasskeyProvider } from "../passkeys/provider";
@@ -72,11 +75,44 @@ export class LoginPicker {
         { token: string; documentId: string; url: string; windowId: number; unlockId?: string; until: number }
     >();
 
+    // A detail link outlives the frame while Chrome opens the sidebar. Only
+    // the sidebar can redeem it. Never send item IDs or fill actions via the page.
+    private details = new Map<
+        number,
+        {
+            url: string;
+            windowId: number;
+            unlockId: string;
+            expires: number;
+            items: Map<string, { itemId: string; vaultId: string }>;
+        }
+    >();
+
+    async resolveInlineItem(tabId: number, token: string, unlockId: string) {
+        const link = this.details.get(tabId);
+        const item = link?.items.get(token);
+        if (!link || !item || link.unlockId !== unlockId) return null;
+        const tab = await browser.tabs.get(tabId);
+        const unlock = await this.restore();
+        if (this.details.get(tabId) !== link) return null;
+        this.details.delete(tabId);
+        if (
+            !tab.active ||
+            tab.url !== link.url ||
+            tab.windowId !== link.windowId ||
+            unlock?.unlockId !== unlockId ||
+            Date.now() >= link.expires ||
+            this.app.getItem(item.itemId)?.vault.id !== item.vaultId
+        )
+            return null;
+        return item.itemId;
+    }
+
     async grant(tab: Tabs.Tab, documentId: string) {
         const { id, url, windowId } = tab;
         if (id === undefined || !url || windowId === undefined) return false;
         const unlock = await this.restore();
-        const origin = loginOrigin(url);
+        const origin = loginOrigin(url) || passkeyDemoOrigin(url);
         if (!origin || !this.app.account) return false;
         // Mount the same frame whether locked, empty or matched. Only the
         // authenticated extension frame should learn which view to display.
@@ -88,6 +124,7 @@ export class LoginPicker {
             unlockId: unlock?.unlockId,
             until: Date.now() + 5000,
         };
+        this.details.delete(id);
         this.grants.set(id, grant);
         setTimeout(() => {
             if (this.grants.get(id) === grant) this.grants.delete(id);
@@ -96,6 +133,7 @@ export class LoginPicker {
     }
 
     cancel() {
+        this.details.clear();
         this.grants.clear();
         this.transport.cancel();
     }
@@ -201,19 +239,47 @@ export class LoginPicker {
     }
 
     // Send only display labels, icons and opaque actions to the authenticated
-    // frame. Field values, including usernames, stay in the worker.
+    // frame. Passkey account labels distinguish credentials. Password field values stay in the worker.
     private inlineRows(target: FillSession) {
-        const { refs } = this.candidates({ origin: target.origin, action: target.action, request: undefined }, false);
+        const request = target.focused === "username" ? target.request : undefined;
+        const { refs } = this.candidates({ origin: target.origin, action: target.action, request }, false);
         const groups = new Map<string, Candidate[]>();
-        for (const ref of refs.values()) {
+        const passkeyRows = new Map<string, InlineRow[]>();
+        const rows: InlineRow[] = [];
+        const allowed = new Map<string, Candidate>();
+        // A focus event must never trigger a lookup for another saved site.
+        const host = new URL(target.origin).hostname;
+        const favicons =
+            this.app.settings.favicons &&
+            /^[a-z0-9.-]+\.[a-z]{2,}$/.test(host) &&
+            !/\.(?:local|localhost|internal|test)$/.test(host);
+        const details = new Map<string, { itemId: string; vaultId: string }>();
+        const header = (item: VaultItem, vaultId: string) => {
+            const itemToken = crypto.randomUUID();
+            details.set(itemToken, { itemId: item.id, vaultId });
+            return { itemToken, name: item.name, ...itemIcon(item, favicons, host) };
+        };
+        for (const ref of Array.from(refs.values()).sort((a, b) => b.used - a.used)) {
             const key = JSON.stringify([ref.vaultId, ref.itemId]);
+            if (ref.action === "passkey") {
+                const item = this.app.getVault(ref.vaultId)?.items.get(ref.itemId);
+                if (!item) continue;
+                allowed.set(ref.id, ref);
+                const row: InlineRow = {
+                    ...header(item, ref.vaultId),
+                    passkey: ref.id,
+                    account: ref.name,
+                    passkeyLabel: $l("Use Passkey"),
+                };
+                rows.push(row);
+                if (!passkeyRows.has(key)) passkeyRows.set(key, []);
+                passkeyRows.get(key)!.push(row);
+                continue;
+            }
             if (!groups.has(key)) groups.set(key, []);
             groups.get(key)!.push(ref);
         }
-        const rows: InlineRow[] = [];
-        const allowed = new Map<string, Candidate>();
-        const sorted = Array.from(groups.values()).sort((a, b) => b[0].used - a[0].used);
-        for (const group of sorted) {
+        for (const [key, group] of groups) {
             const first = group[0];
             const item = this.app.getVault(first.vaultId)?.items.get(first.itemId);
             if (!item) continue;
@@ -231,17 +297,20 @@ export class LoginPicker {
             if (field.action === "passkey" || field.index === undefined) continue;
             const source = item.fields[field.index];
             const login = group.find((ref) => ref.action === "login");
+            const keys = login && passkeyRows.get(key);
+            if (keys) for (const row of keys) row.methodLabel = $l("Passkey");
             allowed.set(field.id, field);
             if (login) allowed.set(login.id, login);
             rows.push({
-                name: item.name,
+                ...header(item, first.vaultId),
+                methodLabel: keys ? $l("Password") : undefined,
                 field: field.id,
                 fieldLabel: $l("Fill {0}", source.name.trim() || source.def.name),
                 fieldIcon: source.icon,
                 login: login?.id,
             });
         }
-        return { rows, allowed };
+        return { rows, allowed, details };
     }
 
     private connectFrame(port: Runtime.Port) {
@@ -295,7 +364,7 @@ export class LoginPicker {
                         !(await browser.windows.get(grant.windowId)).focused
                     )
                         return;
-                    const key = "mute:" + loginOrigin(grant.url);
+                    const key = "mute:" + (loginOrigin(grant.url) || passkeyDemoOrigin(grant.url));
                     if (!(await browser.storage.session.get(key))[key]) return tab;
                 };
                 const unlock = await this.restore();
@@ -330,13 +399,25 @@ export class LoginPicker {
                     port.postMessage(view);
                     return true;
                 }
-                const { rows, allowed } = items;
+                const { rows, allowed, details } = items;
+                const link = {
+                    url: grant.url,
+                    windowId: grant.windowId,
+                    unlockId: unlock.unlockId,
+                    expires: common.expires,
+                    items: details,
+                };
+                this.details.set(id, link);
+                setTimeout(() => {
+                    if (this.details.get(id) === link) this.details.delete(id);
+                }, lifetime);
                 const choose = (key: unknown) => {
                     port.onMessage.removeListener(choose);
                     const ref = typeof key === "string" && allowed.get(key);
                     if (!ref) return close();
                     void this.run(async () => {
-                        if ((await active()) && !closed && target.active) await this.fill(target, unlock.unlockId, ref);
+                        if ((await active()) && !closed && target.active)
+                            await this.fill(target, unlock.unlockId, ref, "inline");
                     }).then(close, close);
                 };
                 port.onMessage.addListener(choose);
@@ -344,8 +425,8 @@ export class LoginPicker {
                     ...common,
                     rows,
                     itemsLabel: $l("Items"),
-                    openLabel: $l("Open in sidebar"),
-                    openPadlocLabel: $l("Open Padloc"),
+                    openLabel: $l("View Item"),
+                    openPadlocLabel: $l("Open In Padloc"),
                     loginLabel: $l("Fill Login"),
                 } satisfies InlineData);
                 return true;
@@ -574,17 +655,24 @@ export class LoginPicker {
         return { choices, refs };
     }
 
-    private async fill(target: FillSession, unlockId: string, ref: Candidate, picker?: Runtime.Port): Promise<Outcome> {
+    private async fill(
+        target: FillSession,
+        unlockId: string,
+        ref: Candidate,
+        source?: Runtime.Port | "inline"
+    ): Promise<Outcome> {
+        const picker = source === "inline" ? undefined : source;
         const unlock = await this.restore();
         if (!unlock || unlock.unlockId !== unlockId) return "changed";
         if (ref.action === "passkey") {
-            if (!picker || !target.request) return "changed";
+            if (!source || !target.request || (source === "inline" && target.focused !== "username")) return "changed";
             const result = await this.passkeys.approveConditional(
                 target.origin,
                 target.request,
                 ref.key,
                 unlockId,
-                () => target.active
+                () => target.active,
+                ref
             );
             if (!result) return "changed";
             const outcome = await target.deliver(

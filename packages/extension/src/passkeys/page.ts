@@ -8,6 +8,7 @@ import {
     pageChannel,
     PasskeyRequest,
     RegistrationResponse,
+    passkeyDemoOrigin,
     relyingParty,
     toBase64Url,
 } from "./protocol";
@@ -198,7 +199,7 @@ async function conditionalGet(
         !request ||
         !isPasskeyRequest(request) ||
         !relyingParty(location.origin, request.rpId) ||
-        location.protocol !== "https:"
+        (location.protocol !== "https:" && !passkeyDemoOrigin(location.origin))
     )
         return native(options);
     options.signal?.throwIfAborted();

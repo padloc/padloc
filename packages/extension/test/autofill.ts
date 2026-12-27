@@ -1,3 +1,5 @@
+import { readFileSync } from "fs";
+import { resolve } from "path";
 import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
@@ -305,6 +307,70 @@ describe("login options", () => {
         item.fields.push(new Field({ type: FieldType.Password, name: "Additional", value: "secret2" }));
         assert.deepEqual(fields("login"), [1, 2, 4, 6]);
         assert.deepEqual(loginOptions(item, "https://other.example", "login"), []);
+    });
+});
+
+describe("Harbor passkey demo", () => {
+    it("replaces conditional autofill with an explicit request and restores it on cancellation", async () => {
+        const load = (file: string) =>
+            readFileSync(resolve(__dirname, "../../server/scripts/passkey-demo", file), "utf8");
+        const { window } = new JSDOM(load("index.html"), { url: "http://localhost:3219/", runScripts: "outside-only" });
+        const requests: {
+            mediation: string;
+            signal: AbortSignal;
+            resolve: (value: unknown) => void;
+            reject: (reason: unknown) => void;
+        }[] = [];
+        const verified: number[] = [];
+        let challenge = 0;
+        const flush = () => new Promise<void>((resolve) => setImmediate(resolve));
+        try {
+            Object.assign(window, {
+                PublicKeyCredential: { parseRequestOptionsFromJSON: (options: unknown) => options },
+                fetch: async (path: string, { body }: { body: string }) => {
+                    if (path === "/signin") return { ok: true, json: async () => ({ id: ++challenge, publicKey: {} }) };
+                    assert.equal(path, "/verify");
+                    verified.push(JSON.parse(body).id);
+                    return { ok: true, json: async () => ({ name: "Alex" }) };
+                },
+            });
+            Object.defineProperty(window.navigator, "credentials", {
+                value: {
+                    get: ({ mediation, signal }: { mediation: string; signal: AbortSignal }) =>
+                        new Promise((resolve, reject) => requests.push({ mediation, signal, resolve, reject })),
+                },
+            });
+            window.eval(load("demo.js"));
+            await flush();
+            const button = window.document.querySelector<HTMLButtonElement>("#passkey")!;
+            const credential = { toJSON: () => ({ id: "test" }) };
+            assert.equal(requests[0].mediation, "conditional");
+            button.click();
+            await flush();
+            assert.ok(requests[0].signal.aborted);
+            assert.equal(requests[1].mediation, "required");
+            assert.ok(button.disabled);
+            requests[0].resolve(credential);
+            requests[1].reject(new window.DOMException("Cancelled", "NotAllowedError"));
+            await flush();
+            assert.equal(requests[2].mediation, "conditional");
+            assert.deepEqual(verified, []);
+            button.click();
+            await flush();
+            assert.equal(requests[3].mediation, "required");
+            requests[3].resolve(credential);
+            await flush();
+            assert.deepEqual(verified, [4]);
+            assert.match(window.document.querySelector("#status")!.textContent!, /Signed in as Alex/);
+            window.document.querySelector<HTMLButtonElement>("#restart")!.click();
+            await flush();
+            assert.equal(requests[4].mediation, "conditional");
+            requests[4].resolve(credential);
+            await flush();
+            assert.deepEqual(verified, [4, 5]);
+        } finally {
+            window.close();
+        }
     });
 });
 
@@ -686,8 +752,8 @@ describe("autofill document", () => {
         }
     });
 
-    it("routes explicit create and browse requests to the unlocked sidebar without taking focus back", async () => {
-        for (const destination of ["createItem", "browseItems"] as const) {
+    it("routes explicit create, browse and item detail requests to the unlocked sidebar without taking focus back", async () => {
+        for (const destination of ["createItem", "browseItems", { itemToken: "a".repeat(36) }] as const) {
             document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
             const field = document.querySelector("input")!;
             field.focus();
@@ -957,6 +1023,86 @@ describe("autofill document", () => {
         name.addEventListener("input", () => (password.value = "page change"));
         assert.equal(choose()(values), "partial");
         assert.equal(password.value, "page change");
+    });
+
+    it("restricts HTTP login fills to the local Harbor form and its exact saved URL", () => {
+        const previous = process.env.PL_EXTENSION_INLINE_PICKER;
+        const origin = "http://localhost:3219";
+        const url = new Field({ type: FieldType.Url, value: origin });
+        const item = new VaultItem({
+            fields: [
+                url,
+                new Field({ type: FieldType.Username, value: "alex@example.test" }),
+                new Field({ type: FieldType.Password, value: "fixture" }),
+            ],
+        });
+        try {
+            dom.reconfigure({ url: origin + "/" });
+            document.body.innerHTML = readFileSync(
+                resolve(__dirname, "../../server/scripts/passkey-demo/index.html"),
+                "utf8"
+            );
+            const [user, password] = Array.from(document.querySelectorAll("input"));
+            user.disabled = password.disabled = false;
+            process.env.PL_EXTENSION_INLINE_PICKER = "0";
+            assert.equal(detectLogin(user), undefined);
+            assert.deepEqual(loginOptions(item, origin, "login"), []);
+            process.env.PL_EXTENSION_INLINE_PICKER = "1";
+            assert.equal(loginOrigin(origin), undefined);
+            assert.equal(loginFields(item, origin, "login"), undefined);
+            assert.deepEqual(
+                loginOptions(item, origin, "login").map((o) => o.action),
+                ["login", "username", "password"]
+            );
+            for (const other of [
+                "localhost:3219",
+                "https://localhost:3219",
+                "http://localhost:3220",
+                origin + "/other",
+                "http://127.0.0.1:3219",
+            ]) {
+                url.value = other;
+                assert.deepEqual(loginOptions(item, origin, "login"), []);
+            }
+            url.value = origin;
+            assert.deepEqual(loginOptions(item, origin, "login", true), []);
+            assert.deepEqual(loginOptions(item, origin, "password"), []);
+            assert.equal(supportsPasskeyAutofill(user), true);
+            const targets = detectLogin(user)!;
+            assert.deepEqual(targets, { username: user, password });
+            const write = prepare(targets, true, user)!;
+            const form = user.form!;
+            form.method = "get";
+            assert.equal(detectLogin(user), undefined);
+            form.method = "post";
+            form.action = "http://localhost:3220/";
+            assert.equal(detectLogin(user), undefined);
+            form.action = "/";
+            const values = { username: "alex@example.test", password: "fixture" };
+            assert.equal(write(values), "filled");
+            assert.equal(password.value, values.password);
+            assert.deepEqual(Array.from(new dom.window.FormData(form).keys()), []);
+            dom.reconfigure({ url: origin + "/other" });
+            assert.equal(detectLogin(user), undefined);
+        } finally {
+            if (previous === undefined) delete process.env.PL_EXTENSION_INLINE_PICKER;
+            else process.env.PL_EXTENSION_INLINE_PICKER = previous;
+        }
+    });
+
+    it("requires the original unedited sign-in step before delivering a passkey", () => {
+        document.body.innerHTML = '<div role="form"><input type="email" autocomplete="username webauthn"></div>';
+        const input = document.querySelector("input")!;
+        const snapshot = prepare(detectLogin(input)!, true, input)!;
+        assert.equal(snapshot.unchanged(), true);
+        input.value = "another@example.test";
+        assert.equal(snapshot.unchanged(), false);
+        input.value = "";
+        input.autocomplete = "username";
+        assert.equal(snapshot.unchanged(), false);
+        input.setAttribute("autocomplete", "username webauthn");
+        input.replaceWith(input.cloneNode());
+        assert.equal(snapshot.unchanged(), false);
     });
 
     it("allows a new selection on populated single-step fields", () => {

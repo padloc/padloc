@@ -2,16 +2,35 @@ import type { LoginAction } from "@padloc/core/src/autofill";
 
 export const framePort = "padloc-inline-picker";
 export const framePath = "inline.html";
-export interface InlineRow {
+export type InlineRow = {
+    itemToken: string;
     name: string;
-    field: string;
-    fieldLabel: string;
-    fieldIcon: string;
-    login?: string;
-}
-export type SidebarDestination = "showSuggestions" | "createItem" | "browseItems";
+    icon: string;
+    favicon?: string;
+    methodLabel?: string;
+} & (
+    | { passkey: string; passkeyLabel: string; account: string }
+    | {
+          field: string;
+          fieldLabel: string;
+          fieldIcon: string;
+          login?: string;
+      }
+);
+type SidebarAction = "showSuggestions" | "createItem" | "browseItems";
+export type SidebarDestination = SidebarAction | { itemToken: string };
+export type SidebarNavigation = SidebarAction | { itemId: string };
 export function isSidebarDestination(value: unknown): value is SidebarDestination {
-    return value === "showSuggestions" || value === "createItem" || value === "browseItems";
+    return (
+        value === "showSuggestions" ||
+        value === "createItem" ||
+        value === "browseItems" ||
+        (!!value &&
+            typeof value === "object" &&
+            "itemToken" in value &&
+            typeof value.itemToken === "string" &&
+            value.itemToken.length === 36)
+    );
 }
 export type InlineData = {
     origin: string;

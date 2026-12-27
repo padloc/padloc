@@ -13,6 +13,7 @@ export interface Surface {
               field: HTMLInputElement;
               targets: Targets;
               approved: () => boolean;
+              acceptsPasskey: () => boolean;
               accepts: (values: Values, only?: "username" | "password") => boolean;
               advance: () => void;
           }
@@ -111,6 +112,7 @@ export function mountSurface(
         ready = false,
         claimed = false;
     let lastPoint: { x: number; y: number } | undefined;
+    let passkey = false;
     let pageKey: FillKey | undefined;
     let action: ShortcutAction | undefined;
     let advance: (() => void) | undefined;
@@ -255,7 +257,17 @@ export function mountSurface(
             if (field.matches(":focus") && intact()) open(field, destination);
             return close();
         }
-        if (data.key !== undefined) {
+        if (data.passkey === true) {
+            if (
+                pageKey ||
+                data.key !== undefined ||
+                field !== targets.username ||
+                !supportsPasskeyAutofill(field) ||
+                !sameTargets(targets, detectLogin(field))
+            )
+                return close();
+            passkey = true;
+        } else if (data.key !== undefined) {
             if (data.key !== "field" && data.key !== "login") return close();
             action = shortcutAction(targets, field, data.key === "login");
             if (!action || !sameTargets(targets, detectLogin(field))) return close();
@@ -336,7 +348,8 @@ export function mountSurface(
                 field,
                 targets,
                 approved,
-                accepts: (values, only) => !action || matchesShortcut(targets, action, values, only),
+                acceptsPasskey: () => passkey && focused() && sameTargets(targets, detectLogin(field)),
+                accepts: (values, only) => !passkey && (!action || matchesShortcut(targets, action, values, only)),
                 advance: () => {
                     if (advance && approved()) advance();
                 },

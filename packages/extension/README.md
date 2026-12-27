@@ -27,14 +27,48 @@ loopback `PL_SERVER_URL` when building. Use a synthetic vault. In **Settings →
 Extension → Inline button**, choose **Hide Button**, **Expand on Click** or
 **Expand on Focus** (default). Both expansion modes show the icon on recognized
 inputs, even before focus. Sites can trigger focus and observe the frame's
-presence. Only the extension frame receives matching item and field names.
+presence. Only the extension frame receives matching item and field names and
+passkey account labels. With favicons enabled, expanding the picker may request
+the current hostname's icon from DuckDuckGo.
 
-The sidebar icon opens the sidebar directly. Without a compatible item, **Create
+The eye icon opens the selected item's details in the sidebar, even when the
+sidebar is already open. When there is no **Fill Login** action, **Open In
+Padloc** does the same. For an item that supports both methods, the dropdown
+lists the passkey and password separately. Without a compatible item, **Create
 Item** opens the new item dialog and **Browse Items** opens all vaults in the
 sidebar. When locked, the picker offers **Unlock Padloc** regardless of saved
 matches. Unlocking takes place in the extension's sidebar or toolbar popup.
 Filling requires a click or keyboard shortcut. If the picker cannot fit or
 verify visibility, use the toolbar. Standard builds omit the frame.
+
+### Inline passkey demo
+
+With the local Chromium experiment and a passkey-capable local Padloc server,
+run `node packages/server/scripts/passkey-demo/server.mjs` and open
+[Harbor](http://localhost:3219/). Unlock the test vault and choose **Create
+passkey**. Save it in Padloc. Choose **Sign in with passkey** to start a
+site-initiated WebAuthn request in the extension popup, or focus **Email
+address** and choose **Use Passkey** to test conditional autofill. Cancelling
+the explicit request restores autofill. Create a second passkey to test
+switching accounts. The server verifies the assertion and keeps registrations in
+memory until it stops. Remove test passkeys from the vault separately.
+
+To test password autofill alongside the passkey, add one fictional **Password**
+field to the Harbor item. Keep the saved username and exact
+`http://localhost:3219` URL. Focus **Email address**, choose **Password** in the
+picker and click **Fill Login**. **Clear fields** lets you try the passkey
+again. Harbor never submits the password.
+
+Only the experimental local Chromium build allows inline filling on the demo's
+HTTP origin, at the root path with a same-origin POST form and a single username
+and password. Another local process could serve this address if the demo stops.
+Use only synthetic credentials.
+
+On supported sites, passkey sign-in requires a pending conditional request and a
+username input marked for WebAuthn. **Use Passkey** signs in immediately.
+Password shortcuts cannot sign in with a passkey. An embedded picker depends on
+page layout and visibility checks, so use the toolbar instead on sites you do
+not trust.
 
 ### Sign-in autofill
 
@@ -58,8 +92,8 @@ several forms match, focus an input to choose the form. Focusing either input
 highlights **Fill Login** when a complete pair is available. Otherwise, Padloc
 suggests the matching field. Fields that copy to the clipboard show **Click to
 copy** on hover. Hover or tab to another compatible field to preview that
-choice. Use the item title to open the item as usual. Website passkey approval
-stays in the popup.
+choice. Use the item title to open the item as usual. The sidebar leaves passkey
+approval to the toolbar popup or experimental inline picker.
 
 Changing tabs or navigating invalidates the previous field selection. The
 sidebar shares the extension's unlock session. Website focus changes and
@@ -108,12 +142,13 @@ Hover over **Fill Login** at the start of the field list to preview both inputs.
 The site can observe this effect and infer that a matching field exists.
 Hovering never fills a value or moves focus.
 
-Password and code filling requires a top-level HTTPS page with an exact origin
-in a saved URL field. A bare host implies HTTPS. Add multiple URLs for separate
-sign-in origins. Wildcards and www aliases are for discovery only. Manual
-context-menu filling uses the same checks and supports username, email, password
-and one-time code fields. A reload, lock or replaced form requires a fresh
-selection. Filling from a shared vault requires a successful vault refresh.
+In standard builds, password and code filling requires a top-level HTTPS page
+with an exact origin in a saved URL field. A bare host implies HTTPS. Add
+multiple URLs for separate sign-in origins. Wildcards and www aliases are for
+discovery only. Manual context-menu filling uses the same checks and supports
+username, email, password and one-time code fields. A reload, lock or replaced
+form requires a fresh selection. Filling from a shared vault requires a
+successful vault refresh.
 
 Padloc verifies that form and submit button destinations use the same HTTPS
 origin as the page. The site controls submission. Padloc leaves the form's

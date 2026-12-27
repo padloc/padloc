@@ -1,3 +1,4 @@
+import { passkeyDemoOrigin } from "../passkeys/protocol";
 import { loginFields, loginIdentifiers, matchesLogin } from "@padloc/core/src/autofill";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -20,7 +21,40 @@ export interface Option {
     label?: string;
 }
 
+// Only the local experiment can match Harbor. Keep HTTP out of the
+// shared origin matcher and require a complete, unambiguous test login.
+function demoOptions(item: VaultItem, origin: string): Option[] {
+    if (
+        !item.fields.some(
+            (field) => field.type === FieldType.Url && (field.value === origin || field.value === origin + "/")
+        )
+    )
+        return [];
+    const usernames = loginIdentifiers(item);
+    const passwords = item.fields.filter((field) => field.type === FieldType.Password && field.value);
+    if (usernames.length !== 1 || passwords.length !== 1) return [];
+    const [username] = usernames;
+    const [password] = passwords;
+    return [
+        { action: "login", username, password },
+        {
+            action: "username",
+            username,
+            index: item.fields.indexOf(username),
+            label: username.name || username.def.name,
+        },
+        {
+            action: "password",
+            username,
+            password,
+            index: item.fields.indexOf(password),
+            label: password.name || password.def.name,
+        },
+    ];
+}
+
 export function loginOptions(item: VaultItem, origin: string, step: LoginStep, allowText = false): Option[] {
+    if (step === "login" && !allowText && passkeyDemoOrigin(origin) === origin) return demoOptions(item, origin);
     if (!matchesLogin(item, origin)) return [];
     const options: Option[] = [];
     if (step === "login") {

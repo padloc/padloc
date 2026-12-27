@@ -1,3 +1,4 @@
+import { passkeyDemoOrigin } from "../passkeys/protocol";
 import { isLoginEmail, Role, Values, Outcome } from "./protocol";
 
 export function supportsPasskeyAutofill(input: HTMLInputElement) {
@@ -113,10 +114,13 @@ export function isPostForm(input: HTMLInputElement) {
 
 function safeForm(input: HTMLInputElement, emailStep: boolean) {
     const form = input.form;
+    const demo = passkeyDemoOrigin(location.href);
+    if (demo && (!form || !isPostForm(input))) return false;
     if (!form) return true;
     const safe = (action: string) => {
         try {
             const url = new URL(action, document.baseURI);
+            if (demo) return url.href === demo + "/";
             return url.protocol === "https:" && url.origin === location.origin && !url.username && !url.password;
         } catch {
             return false;
@@ -205,7 +209,17 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
     // only the values present when the suggestion was prepared.
     const original: Values = {};
     for (const { role, input } of fields) original[role] = input.value;
-    return (values: Values, only?: "username" | "password"): Outcome => {
+    const sameGroup = (expected: Values) => {
+        if (!fields.every(({ role, input }) => input.value === expected[role])) return false;
+        if (!automatic) return true;
+        const current = detectLogin(anchor);
+        return (
+            !!current &&
+            Object.keys(current).length === fields.length &&
+            fields.every((field) => current[field.role] === field.input && valid(field))
+        );
+    };
+    const write = (values: Values, only?: "username" | "password"): Outcome => {
         // Partial fills still bind and revalidate both original controls.
         if (
             only !== undefined &&
@@ -230,22 +244,13 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
             return value && valid(field) && (input.maxLength < 0 || value.length <= input.maxLength);
         };
         const expected = { ...original };
-        const sameGroup = () => {
-            if (!fields.every(({ role, input }) => input.value === expected[role])) return false;
-            if (!automatic) return true;
-            const current = detectLogin(anchor);
-            return (
-                current &&
-                Object.keys(current).length === fields.length &&
-                fields.every((field) => current[field.role] === field.input && valid(field))
-            );
-        };
-        if (!sameGroup() || !selected.every(ready)) return "changed";
+        if (!sameGroup(expected) || !selected.every(ready)) return "changed";
         let written = false;
         for (const field of selected) {
             // A site can move a field or change focus synchronously in its
             // username input handler. Check the picker again before each write.
-            if (!sameGroup() || !ready(field) || (approved && !approved())) return written ? "partial" : "changed";
+            if (!sameGroup(expected) || !ready(field) || (approved && !approved()))
+                return written ? "partial" : "changed";
             const { input, role } = field;
             const value = values[role]!;
             if (input.value === value) continue;
@@ -258,6 +263,7 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
         }
         return "filled";
     };
+    return Object.assign(write, { unchanged: () => sameGroup(original) });
 }
 
 function hints(input: HTMLInputElement) {

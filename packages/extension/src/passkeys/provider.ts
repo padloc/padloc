@@ -15,6 +15,7 @@ import {
     ceremonyTimeout,
     isPasskeyRequest,
     PasskeyRequest,
+    passkeyDemoOrigin,
     relyingParty,
     passkeyOrigin,
 } from "./protocol";
@@ -184,7 +185,9 @@ export class PasskeyProvider {
 
     private _conditionalMatches(origin: string, request: Extract<PasskeyRequest, { operation: "get" }>) {
         const rpId = relyingParty(origin, request.rpId);
-        return rpId && origin.startsWith("https://") ? this._matches({ rpId, request }) : [];
+        return rpId && (origin.startsWith("https://") || passkeyDemoOrigin(origin))
+            ? this._matches({ rpId, request })
+            : [];
     }
 
     conditionalChoices(origin: string, request: Extract<PasskeyRequest, { operation: "get" }>) {
@@ -204,12 +207,19 @@ export class PasskeyProvider {
         request: Extract<PasskeyRequest, { operation: "get" }>,
         key: string,
         unlockId: string,
-        active: () => boolean
+        active: () => boolean,
+        expected?: { updated: number; name: string }
     ) {
         const accountId = this._app.account?.id;
         const current = async () =>
             accountId && (await this._getUnlockId()) === unlockId && this._app.account?.id === accountId && active();
-        const lookup = () => this._conditionalMatches(origin, request).find((match) => match.id === key);
+        const lookup = () =>
+            this._conditionalMatches(origin, request).find(
+                (match) =>
+                    match.id === key &&
+                    (!expected ||
+                        (match.item.updated.getTime() === expected.updated && match.passkey.userName === expected.name))
+            );
         const initial = lookup();
         if (!initial || !(await current())) return;
         // Apply the same refresh and unlock checks as an explicit assertion.

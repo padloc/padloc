@@ -1,5 +1,6 @@
 import "./icon";
-import { FieldType, VaultItem } from "@padloc/core/src/item";
+import { itemIcon } from "../lib/item-icon";
+import type { VaultItem } from "@padloc/core/src/item";
 import { LitElement, html, css } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { app } from "../globals";
@@ -51,38 +52,9 @@ export class ItemIcon extends LitElement {
             return;
         }
 
-        let url = item.fields.find((f) => f.type === FieldType.Url)?.value;
-
-        if (url) {
-            try {
-                url = new URL(url).hostname;
-            } catch (e) {}
-        }
-
-        const faviconUrl = url?.startsWith("*.") ? url.replace("*.", "") : url;
-        const favIcon =
-            !this.disableFavicon && app.settings.favicons && faviconUrl
-                ? `https://icons.duckduckgo.com/ip3/${faviconUrl}.ico`
-                : undefined;
-
-        const fieldTypes = new Set(item.fields.map((f) => f.type));
-
-        const icon =
-            item.icon ||
-            (fieldTypes.has(FieldType.Url)
-                ? "web"
-                : fieldTypes.has(FieldType.Credit)
-                ? "credit"
-                : fieldTypes.has(FieldType.Username) && fieldTypes.has(FieldType.Password)
-                ? "login"
-                : fieldTypes.has(FieldType.Email) && fieldTypes.has(FieldType.Password)
-                ? "email"
-                : fieldTypes.has(FieldType.Password) || fieldTypes.has(FieldType.Pin)
-                ? "lock"
-                : "note");
-
+        const { icon, favicon } = itemIcon(item, !this.disableFavicon && app.settings.favicons);
         this._icon = icon;
-        this._favIcon = favIcon;
+        this._favIcon = favicon;
     }
 
     render() {

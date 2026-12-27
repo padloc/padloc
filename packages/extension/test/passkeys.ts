@@ -283,7 +283,16 @@ suite("Website passkey credentials", () => {
         assert.equal(choice.name, "user");
         assert.deepEqual(provider.conditionalChoices("https://sub.login.example", request), []);
         assert.deepEqual(provider.conditionalChoices(origin, { ...request, allowCredentials: ["BA"] }), []);
-        const sign = () => provider.approveConditional(origin, request, choice.key, "first", () => true);
+        const sign = () => provider.approveConditional(origin, request, choice.key, "first", () => true, choice);
+        for (const stale of [
+            { ...choice, updated: choice.updated + 1 },
+            { ...choice, name: "different" },
+        ]) {
+            assert.equal(
+                await provider.approveConditional(origin, request, choice.key, "first", () => true, stale),
+                undefined
+            );
+        }
         assert.equal((await sign())?.assertion.id, passkey.credentialId);
         sync = () => {
             unlock = "second";

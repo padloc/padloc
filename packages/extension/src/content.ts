@@ -1,3 +1,4 @@
+import { passkeyDemoOrigin } from "./passkeys/protocol";
 import { observeConditional } from "./passkeys/conditional";
 import { ShortcutTarget } from "./autofill/shortcut";
 import { installInlineLauncher } from "./autofill/inline";
@@ -7,7 +8,7 @@ import { InputHighlight } from "./autofill/highlight";
 import { prepare, detectLogin, supportsPasskeyAutofill } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 
-function install() {
+function install(demo: boolean) {
     const sidebar = new SidebarTarget();
     const shortcuts = new ShortcutTarget();
     const launcher = installInlineLauncher(sidebar, shortcuts);
@@ -55,6 +56,7 @@ function install() {
         if (data?.type !== "prepareFill" || typeof data.token !== "string") return;
         if ([data.role, data.shortcutToken, data.sidebarToken, data.inlineToken].filter(Boolean).length > 1)
             return Promise.resolve(false);
+        if (demo && !data.inlineToken) return Promise.resolve(false);
         const inline = data.inlineToken ? launcher.claim(data.inlineToken) : undefined;
         if (data.inlineToken && !inline) return Promise.resolve(false);
         const shortcut = data.shortcutToken ? shortcuts.claim(data.shortcutToken) : undefined;
@@ -72,8 +74,8 @@ function install() {
         const targets = role
             ? { [role]: context!.input }
             : shortcut?.targets || panel?.targets || inline?.targets || detectLogin();
-        const write =
-            shortcut?.write || panel?.write || (targets && prepare(targets, !role, inline?.field, inline?.approved));
+        const prepared = !shortcut && !panel && targets && prepare(targets, !role, inline?.field, inline?.approved);
+        const write = shortcut?.write || panel?.write || prepared;
         context = undefined;
         if (!targets || !write) return Promise.resolve(false);
         const port = browser.runtime.connect({ name: fillPort + data.token });
@@ -81,11 +83,14 @@ function install() {
         const user = targets?.username;
         const eligible = () => {
             if (!user || !supportsPasskeyAutofill(user)) return false;
-            const login = detectLogin();
+            const login = detectLogin(inline?.field);
             // Explicit field replacement doesn't extend conditional passkey eligibility.
             return login?.username === user && !(login.password || user).value;
         };
-        const pending = !role && !panel && !shortcut && !inline && eligible() ? conditional.pending : undefined;
+        const pending =
+            !role && !panel && !shortcut && (!inline || inline.field === user) && eligible()
+                ? conditional.pending
+                : undefined;
         port.postMessage({
             action,
             focused: focusedRole(targets),
@@ -122,7 +127,11 @@ function install() {
             const valid =
                 current() &&
                 (!inline ||
-                    (!msg.assertion && !msg.manualText && inline.approved() && inline.accepts(msg.values, msg.only))) &&
+                    (!msg.manualText &&
+                        inline.approved() &&
+                        (msg.assertion ? inline.acceptsPasskey() : inline.accepts(msg.values, msg.only)))) &&
+                (!demo ||
+                    (action === "login" && !!inline && (!!msg.assertion || (!!msg.values && !msg.values.totp)))) &&
                 (!panel || (!msg.assertion && panel.valid())) &&
                 (!shortcut || (!msg.assertion && !msg.manualText)) &&
                 (!msg.manualText || (!role && allowsText(targets))) &&
@@ -130,15 +139,20 @@ function install() {
             const result = !valid
                 ? "changed"
                 : msg.assertion
-                ? pending && eligible() && conditional.complete(pending, msg.assertion)
+                ? pending &&
+                  prepared &&
+                  prepared.unchanged() &&
+                  eligible() &&
+                  conditional.complete(pending, msg.assertion)
                     ? "filled"
                     : "changed"
                 : write(msg.values, msg.only);
             port.postMessage(result);
-            if (result === "filled") inline?.advance();
+            if (result === "filled" && !msg.assertion) inline?.advance();
         });
         return Promise.resolve(true);
     });
 }
 
-if (window === window.top && location.protocol === "https:" && self.isSecureContext) install();
+const demo = !!passkeyDemoOrigin(location.href);
+if (window === window.top && (location.protocol === "https:" || demo) && self.isSecureContext) install(demo);
