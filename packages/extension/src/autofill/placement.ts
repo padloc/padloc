@@ -1,14 +1,8 @@
 type Bounds = Pick<DOMRect, "left" | "right" | "top" | "bottom">;
 
-// Keep the picker next to the button without covering any destination. Size
-// the list for one or multiple matches without exposing the exact count.
-export function placement(
-    rects: Bounds[],
-    button: Bounds,
-    viewportWidth: number,
-    viewportHeight: number,
-    multiple: boolean
-) {
+// A single header and action row, independent of how many items match.
+export function placement(rects: Bounds[], button: Bounds, viewportWidth: number, viewportHeight: number) {
+    const height = 94;
     const gap = 6;
     const left = Math.min(button.left, ...rects.map((r) => r.left));
     const top = Math.min(button.top, ...rects.map((r) => r.top));
@@ -21,35 +15,32 @@ export function placement(
     const align = (start: number, end: number, length: number, viewport: number, reverse: boolean) =>
         Math.min(Math.max(gap, reverse ? end - length : start), viewport - gap - length);
     const x = align(button.left, button.right, width, viewportWidth, cx > (left + right) / 2);
-    for (let rows = multiple ? 2 : 1; rows > 0; rows--) {
-        const height = 42 + rows * 72;
-        if (height + 2 * gap > viewportHeight) continue;
-        const y = align(button.top, button.bottom, height, viewportHeight, button.top + height > viewportHeight - gap);
-        const options = [
-            { left: x, top: bottom + gap },
-            { left: x, top: top - height - gap },
-            { left: right + gap, top: y },
-            { left: left - width - gap, top: y },
-        ].filter(
+    if (height + 2 * gap > viewportHeight) return;
+    const y = align(button.top, button.bottom, height, viewportHeight, button.top + height > viewportHeight - gap);
+    const options = [
+        { left: x, top: bottom + gap },
+        { left: x, top: top - height - gap },
+        { left: right + gap, top: y },
+        { left: left - width - gap, top: y },
+    ].filter(
+        (p) =>
+            p.left >= gap &&
+            p.top >= gap &&
+            p.left + width <= viewportWidth - gap &&
+            p.top + height <= viewportHeight - gap
+    );
+    const distance = (p: (typeof options)[number]) =>
+        Math.hypot(Math.max(p.left - cx, 0, cx - p.left - width), Math.max(p.top - cy, 0, cy - p.top - height));
+    // Never stretch the button across another field to reach a distant edge.
+    const best = options
+        .filter(
             (p) =>
-                p.left >= gap &&
-                p.top >= gap &&
-                p.left + width <= viewportWidth - gap &&
-                p.top + height <= viewportHeight - gap
-        );
-        const distance = (p: (typeof options)[number]) =>
-            Math.hypot(Math.max(p.left - cx, 0, cx - p.left - width), Math.max(p.top - cy, 0, cy - p.top - height));
-        // Never stretch the button across another field to reach a distant edge.
-        const best = options
-            .filter(
-                (p) =>
-                    distance(p) <= 64 &&
-                    ((p.left <= button.left && p.left + width >= button.right) ||
-                        (p.top <= button.top && p.top + height >= button.bottom))
-            )
-            .sort((a, b) => distance(a) - distance(b))[0];
-        if (best) return { ...best, width, height };
-    }
+                distance(p) <= 64 &&
+                ((p.left <= button.left && p.left + width >= button.right) ||
+                    (p.top <= button.top && p.top + height >= button.bottom))
+        )
+        .sort((a, b) => distance(a) - distance(b))[0];
+    if (best) return { ...best, width, height };
 }
 
 export function unchanged(a: Bounds, b: Bounds) {

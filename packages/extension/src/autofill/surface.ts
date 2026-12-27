@@ -16,7 +16,6 @@ export function mountSurface(
     targets: Targets,
     token: string,
     button: HTMLButtonElement,
-    multiple: boolean,
     onClose: () => void
 ): Surface | undefined {
     if (
@@ -31,7 +30,7 @@ export function mountSurface(
     const root = button.getRootNode() as ShadowRoot;
     const host = root.host as HTMLElement;
     const anchor = button.getBoundingClientRect();
-    const pos = placement(rects, anchor, document.documentElement.clientWidth, innerHeight, multiple);
+    const pos = placement(rects, anchor, document.documentElement.clientWidth, innerHeight);
     if (
         !pos ||
         Math.abs(anchor.width - 26) >= 1 ||

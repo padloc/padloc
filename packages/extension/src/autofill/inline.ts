@@ -16,7 +16,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         surface?.close();
         surface = undefined;
     };
-    const expand = async (field: HTMLInputElement, icon: HTMLButtonElement, multiple: boolean) => {
+    const expand = async (field: HTMLInputElement, icon: HTMLButtonElement) => {
         if (
             attempted === field ||
             !document.hasFocus() ||
@@ -40,7 +40,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
                 !sameTargets(targets, detectLogin(field))
             )
                 return;
-            surface = mountSurface(field, targets, token, icon, multiple, () => {
+            surface = mountSurface(field, targets, token, icon, () => {
                 surface = undefined;
                 if (labels && labels.visibility === "focus" && !field.matches(":focus")) {
                     buttons.get(field)?.remove();
@@ -122,7 +122,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
             if (button) button.update(labels.shortcuts);
             else buttons.set(field, show(field, labels, open, refresh));
             if (process.env.PL_EXTENSION_INLINE_PICKER === "1") {
-                void expand(field, buttons.get(field)!.button, !labels.shortcuts);
+                void expand(field, buttons.get(field)!.button);
             }
         }
         if (labels.visibility === "always") {

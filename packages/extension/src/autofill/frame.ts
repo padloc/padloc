@@ -18,8 +18,9 @@ function start(event: MessageEvent) {
     const channel = event.ports[0];
     const port = browser.runtime.connect({ name: framePort });
     const main = document.querySelector("main")!;
-    const list = document.querySelector("section")!;
-    const close = document.querySelector("button")!;
+    const header = document.querySelector("header")!;
+    const actions = document.querySelector("section")!;
+    const close = document.querySelector<HTMLButtonElement>("#close")!;
     let ended = false;
     let busy = false;
     let pending: string | undefined;
@@ -30,7 +31,7 @@ function start(event: MessageEvent) {
         if (ended) return;
         ended = true;
         main.hidden = true;
-        list.replaceChildren();
+        main.replaceChildren();
         channel.postMessage("close");
         port.disconnect();
     };
@@ -96,15 +97,27 @@ function start(event: MessageEvent) {
         expires = data.expires;
         setTimeout(finish, expires - Date.now());
         close.setAttribute("aria-label", data.closeLabel);
-        document.querySelector("header span")!.textContent = new URL(data.origin).host;
-        for (const row of data.rows) {
-            const item = document.createElement("article");
+        const showItem = (index: number) => {
+            if (ended || busy) return;
+            pressed = undefined;
+            const row = data.rows[index];
+            if (!row) return finish();
+            actions.replaceChildren(button(data.fieldLabel, row.field, row.name));
+            if (row.login) actions.append(button(data.loginLabel, row.login, row.name));
+        };
+        if (data.rows.length === 1) {
             const name = document.createElement("bdi");
-            name.textContent = row.name;
-            item.append(name, button(data.fieldLabel, row.field, row.name));
-            if (row.login) item.append(button(data.loginLabel, row.login, row.name));
-            list.append(item);
+            name.textContent = name.title = data.rows[0].name;
+            header.prepend(name);
+        } else {
+            const select = document.createElement("select");
+            select.setAttribute("aria-label", data.itemsLabel);
+            for (const row of data.rows) select.add(new Option(row.name));
+            // Use the index, since different vault items can have the same name.
+            select.addEventListener("change", () => showItem(select.selectedIndex));
+            header.prepend(select);
         }
+        showItem(0);
         // Wait for the top frame to start expanding the actual field button.
         channel.postMessage("ready");
     });

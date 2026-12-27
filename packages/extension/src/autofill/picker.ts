@@ -321,6 +321,7 @@ export class LoginPicker {
                 port.postMessage({
                     origin: target.origin,
                     rows,
+                    itemsLabel: $l("Items"),
                     fieldLabel: $l("Fill Field"),
                     loginLabel: $l("Fill Login"),
                     closeLabel: $l("Close"),

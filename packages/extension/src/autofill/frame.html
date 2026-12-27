@@ -10,6 +10,7 @@
                 font-weight: 600;
             }
             :root {
+                color-scheme: light dark;
                 --paper: #fff;
                 --ink: #212a33;
                 --muted: #526371;
@@ -52,44 +53,43 @@
                 overflow: hidden;
             }
             header {
-                height: 38px;
+                height: 42px;
                 display: flex;
                 align-items: center;
                 gap: 7px;
-                padding: 0 7px 0 12px;
-                color: var(--muted);
+                padding: 0 7px;
                 border-bottom: 1px solid var(--line);
             }
-            header span {
-                flex: 1;
-                font-size: 12px;
-            }
-            header span,
+            select,
             bdi {
+                flex: 1;
+                min-width: 0;
+                font: inherit;
+                font-size: 15px;
+                padding-inline: 5px;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
+            select {
+                color: inherit;
+                background: transparent;
+                border: none;
+                border-radius: 7px;
+                height: 30px;
+                cursor: pointer;
+            }
+            option {
+                background: var(--paper);
+                color: var(--ink);
+            }
             section {
-                max-height: calc(100vh - 42px);
-                overflow-y: auto;
-                overscroll-behavior: contain;
-                scrollbar-width: thin;
-            }
-            article {
                 display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                height: 72px;
-                gap: 5px 8px;
-                padding: 8px 12px;
-                grid-template-rows: 19px 31px;
-            }
-            article + article {
-                border-top: 1px solid var(--line);
-            }
-            bdi {
-                grid-column: 1 / -1;
-                font-size: 15px;
+                grid-auto-flow: column;
+                grid-auto-columns: minmax(0, 1fr);
+                height: calc(100% - 42px);
+                gap: 8px;
+                padding: 9px 12px;
             }
             button {
                 font: inherit;
@@ -100,6 +100,7 @@
                 border: 1px solid var(--line);
                 transition: background 100ms, transform 100ms;
             }
+            select:hover,
             button:hover,
             button:focus-visible {
                 background: var(--hover);
@@ -107,21 +108,20 @@
             button:active {
                 transform: scale(0.97);
             }
+            select:focus-visible,
             button:focus-visible {
                 outline: 2px solid var(--teal);
             }
-            button:only-of-type {
-                grid-column: 1 / -1;
-            }
-            article button:last-child {
+            section button:last-child {
                 background: var(--tint);
                 color: var(--teal);
                 border-color: var(--border);
             }
-            article button:last-child:hover {
+            section button:last-child:hover {
                 background: var(--strong);
             }
             #close {
+                color: var(--muted);
                 font: 18px/1 system-ui;
                 width: 26px;
                 height: 26px;
@@ -138,7 +138,7 @@
     </head>
     <body>
         <main hidden>
-            <header><span></span><button id="close" type="button">×</button></header>
+            <header><button id="close" type="button">×</button></header>
             <section></section>
         </main>
     </body>

@@ -11,6 +11,7 @@ export interface InlineData {
     origin: string;
     expires: number;
     rows: InlineRow[];
+    itemsLabel: string;
     fieldLabel: string;
     loginLabel: string;
     closeLabel: string;

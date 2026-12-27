@@ -18,15 +18,15 @@ describe("inline picker placement", () => {
     const button = { left: 288, top: 207, right: 314, bottom: 233 };
     it("expands beside the icon on wide pages and above or below the pair on narrow pages", () => {
         const pair = [username, password];
-        const right = placement(pair, button, 920, 620, true)!;
+        const right = placement(pair, button, 920, 620)!;
         assert.ok(right.left > username.right);
         assert.ok(right.top <= button.top);
-        const above = placement(pair, button, 380, 620, true)!;
+        const above = placement(pair, button, 380, 620)!;
         assert.ok(above.top + above.height < username.top);
         assert.ok(above.left >= 0 && above.left + above.width <= 380);
-        const below = placement(pair, { ...button, top: 297, bottom: 323 }, 380, 620, false)!;
+        const below = placement(pair, { ...button, top: 297, bottom: 323 }, 380, 620)!;
         assert.ok(below.top > password.bottom && below.top + below.height <= 620);
-        assert.ok(below.height < above.height);
+        assert.equal(below.height, above.height);
     });
     it("grows one continuous outline from the 26px button in all four directions", () => {
         for (const panel of [
@@ -53,10 +53,10 @@ describe("inline picker placement", () => {
         }
     });
     it("requires a completely visible, stationary rectangle", () => {
-        assert.equal(placement([username], button, 280, 620, false), undefined);
-        assert.equal(placement([username, password], button, 365, 340, true)!.height, 186);
-        assert.equal(placement([{ ...username, top: -1 }], button, 900, 620, false), undefined);
-        assert.equal(placement([{ ...username, top: 2, bottom: 238 }], button, 360, 245, false), undefined);
+        assert.equal(placement([username], button, 280, 620), undefined);
+        assert.equal(placement([username, password], button, 365, 340)!.height, 94);
+        assert.equal(placement([{ ...username, top: -1 }], button, 900, 620), undefined);
+        assert.equal(placement([{ ...username, top: 2, bottom: 238 }], button, 360, 245), undefined);
         assert.ok(unchanged(button, button));
         assert.ok(!unchanged(button, { ...button, left: button.left + 1 }));
     });

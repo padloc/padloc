@@ -1074,6 +1074,82 @@ describe("built MV3 worker lifecycle", function () {
         }
     });
 
+    it("shows one inline item and switches its actions without requesting a fill", function () {
+        if (!inlinePicker) return;
+        const origin = "https://example.com";
+        const personal = { name: "<Personal>", field: "field1", login: "login1" };
+        const work = { name: "Work", field: "field2" };
+        for (const rows of [[personal], [personal, work, { ...work, name: personal.name }]]) {
+            const dom = new JSDOM(readFileSync(resolve(buildDirectory, "inline.html"), "utf8"), {
+                runScripts: "outside-only",
+                pretendToBeVisual: true,
+            });
+            const win = dom.window;
+            const doc = win.document;
+            const onMessage = event();
+            const messages: unknown[] = [];
+            const postMessage = (data: unknown) => messages.push(data);
+            const runtime = {
+                id: "padloc-test",
+                connect: () => ({ onMessage, onDisconnect: event(), postMessage, disconnect() {} }),
+            };
+            const parent = {} as typeof win;
+            dom.reconfigure({ windowTop: parent });
+            Object.defineProperty(win, "parent", { value: parent });
+            Object.assign(win, { browser: { runtime }, chrome: { runtime }, matchMedia: () => ({ matches: true }) });
+            const listen = win.addEventListener.bind(win);
+            let start: (event: unknown) => void;
+            win.addEventListener = (name: string, handler: any) =>
+                name === "message" ? (start = handler) : listen(name, handler);
+            try {
+                runInContext(readFileSync(resolve(buildDirectory, "inline.js"), "utf8"), dom.getInternalVMContext());
+                const channel = { postMessage, onmessage: undefined as any };
+                start!({
+                    isTrusted: true,
+                    source: parent,
+                    origin,
+                    ports: [channel],
+                    data: { type: "padloc-inline", token: "test" },
+                });
+                onMessage.emit({
+                    origin,
+                    rows,
+                    expires: Date.now() + 30000,
+                    itemsLabel: "Items",
+                    fieldLabel: "Field",
+                    loginLabel: "Login",
+                    closeLabel: "Close",
+                });
+                channel.onmessage({ data: "reveal" });
+                const actions = () =>
+                    Array.from(doc.querySelectorAll("section button"), (el) => el.getAttribute("aria-label"));
+                assert.deepEqual(actions(), ["Field · <Personal>", "Login · <Personal>"]);
+                const select = doc.querySelector<HTMLSelectElement>("header select");
+                if (rows.length === 1) {
+                    assert.equal(select, null);
+                    assert.equal(doc.querySelector("header bdi")!.textContent, personal.name);
+                } else {
+                    assert.ok(select);
+                    assert.equal(select.selectedIndex, 0);
+                    assert.equal(select.options.length, rows.length);
+                    for (const index of [1, 2, 0]) {
+                        select.selectedIndex = index;
+                        select.dispatchEvent(new win.Event("change"));
+                        assert.equal(actions()[0], "Field · " + rows[index].name);
+                        assert.equal(actions().length, index === 0 ? 2 : 1);
+                    }
+                }
+                doc.querySelector<HTMLButtonElement>("section button")!.click();
+                assert.equal(messages.length, 2);
+                assert.equal(messages[1], "ready");
+                doc.querySelector<HTMLButtonElement>("#close")!.click();
+                assert.equal(doc.querySelector("main")!.childElementCount, 0);
+            } finally {
+                win.close();
+            }
+        }
+    });
+
     it("limits page shortcuts to one account, the exact focused role and an active top document", async function () {
         if (isSafari) return;
         const tab = await worker.browser.tabs.get();
