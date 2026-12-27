@@ -2268,8 +2268,24 @@
     "Padloc tonen bij inlogvelden"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Altijd"
+  ],
+  [
+    "On focus",
+    "Bij focus"
+  ],
+  [
+    "When clicked",
+    "Bij klikken"
+  ],
+  [
+    "Open in sidebar",
+    "Openen in zijbalk"
+  ],
+  [
+    "Open popup",
+    "Pop-up openen"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Kan de biometrische ontgrendeling niet starten."
-  ],
-  [
-    "Open in sidebar",
-    "Openen in zijbalk"
   ],
   [
     "This form may put your password in the URL.",

@@ -2268,8 +2268,24 @@
     "ログイン欄に Padloc を表示"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "常に表示"
+  ],
+  [
+    "On focus",
+    "フォーカス時"
+  ],
+  [
+    "When clicked",
+    "クリック時の動作"
+  ],
+  [
+    "Open in sidebar",
+    "サイドバーで開く"
+  ],
+  [
+    "Open popup",
+    "ポップアップを開く"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "生体認証によるロック解除を開始できませんでした。"
-  ],
-  [
-    "Open in sidebar",
-    "サイドバーで開く"
   ],
   [
     "This form may put your password in the URL.",

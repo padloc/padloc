@@ -76,10 +76,17 @@ export class Settings extends Serializable {
     favicons = true;
     /** Enable badge on web extension icon */
     extensionBadge = true;
-    extensionInline = false;
+    extensionInline: "always" | "focus" | "never" = "focus";
+    extensionInlineAction: "sidebar" | "popup" = "sidebar";
     extensionHighlight = false;
     /** Unmask Fields on hover */
     unmaskFieldsOnHover = true;
+
+    protected _fromRaw(raw: any) {
+        super._fromRaw(raw);
+        // Keep the previous toggle's behavior, including an explicit opt-out.
+        if (typeof raw.extensionInline === "boolean") this.extensionInline = raw.extensionInline ? "focus" : "never";
+    }
 }
 
 export interface HashedItem {

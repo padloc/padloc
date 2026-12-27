@@ -2268,8 +2268,24 @@
     "在登入欄位顯示 Padloc"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "一律顯示"
+  ],
+  [
+    "On focus",
+    "取得焦點時"
+  ],
+  [
+    "When clicked",
+    "點擊時"
+  ],
+  [
+    "Open in sidebar",
+    "在側邊欄開啟"
+  ],
+  [
+    "Open popup",
+    "開啟彈出視窗"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "無法啟動生物辨識解鎖。"
-  ],
-  [
-    "Open in sidebar",
-    "在側邊欄開啟"
   ],
   [
     "This form may put your password in the URL.",

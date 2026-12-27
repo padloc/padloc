@@ -336,9 +336,9 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
     return;
 }
 
-// Scan only on demand. A new request sees the latest SPA view. Never resume
-// a previous decision on newly mounted nodes, even if they look identical.
-export function detectLogin(anchor?: HTMLInputElement): Targets | undefined {
+// The launcher may show several forms. Fill requests always run a fresh
+// scan and must resolve a single group through detectLogin below.
+export function* loginForms(): Generator<Targets> {
     const groups = new Map<Element, HTMLInputElement[]>();
     let budget = 5000,
         controls = 0;
@@ -367,14 +367,21 @@ export function detectLogin(anchor?: HTMLInputElement): Targets | undefined {
         return true;
     }
     if (!collect(document, 0)) return;
-    let focus = anchor || document.activeElement;
-    while (focus?.shadowRoot?.activeElement) focus = focus.shadowRoot.activeElement;
-    const matches: Targets[] = [];
     for (const group of groups.values()) {
         const match = classify(group);
-        if (!match) continue;
-        if (group.some((input) => input === focus)) return match;
-        matches.push(match);
+        if (match) yield match;
     }
-    return !anchor && matches.length === 1 ? matches[0] : undefined;
+}
+
+export function detectLogin(anchor?: HTMLInputElement): Targets | undefined {
+    let focus = anchor || document.activeElement;
+    while (focus?.shadowRoot?.activeElement) focus = focus.shadowRoot.activeElement;
+    let single: Targets | undefined;
+    let count = 0;
+    for (const match of loginForms()) {
+        if (Object.values(match).some((input) => input === focus)) return match;
+        single = match;
+        count++;
+    }
+    return !anchor && count === 1 ? single : undefined;
 }

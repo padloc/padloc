@@ -2268,8 +2268,24 @@
     "Прикажи Padloc во полињата за најава"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Секогаш"
+  ],
+  [
+    "On focus",
+    "При фокус"
+  ],
+  [
+    "When clicked",
+    "При клик"
+  ],
+  [
+    "Open in sidebar",
+    "Отвори во страничната лента"
+  ],
+  [
+    "Open popup",
+    "Отвори скокачки прозорец"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Не може да се започне биометриско отклучување."
-  ],
-  [
-    "Open in sidebar",
-    "Отвори во страничната лента"
   ],
   [
     "This form may put your password in the URL.",

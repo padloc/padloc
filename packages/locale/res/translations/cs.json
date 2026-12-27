@@ -2268,8 +2268,24 @@
     "Zobrazovat Padloc v přihlašovacích polích"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Vždy"
+  ],
+  [
+    "On focus",
+    "Při zaměření"
+  ],
+  [
+    "When clicked",
+    "Po kliknutí"
+  ],
+  [
+    "Open in sidebar",
+    "Otevřít v postranním panelu"
+  ],
+  [
+    "Open popup",
+    "Otevřít okno"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Biometrické odemykání se nepodařilo spustit."
-  ],
-  [
-    "Open in sidebar",
-    "Otevřít v postranním panelu"
   ],
   [
     "This form may put your password in the URL.",

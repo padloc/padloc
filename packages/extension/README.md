@@ -40,11 +40,12 @@ beside the page. It is the last button in the popup's bottom navigation, or at
 the top right before unlocking. The sidebar follows the active tab. When Padloc
 finds a single sign-in form, you can fill compatible fields before focusing an
 input. **Fill Login** is also available for a username and password pair. If
-several forms match, focus an input to choose the form. Focus also highlights
-the suggested field. Fields that copy to the clipboard show **Click to copy** on
-hover. Hover or tab to another compatible field to preview that choice. Use the
-item title to open the item as usual. Website passkey approval stays in the
-popup.
+several forms match, focus an input to choose the form. Focusing either input
+highlights **Fill Login** when a complete pair is available. Otherwise, Padloc
+suggests the matching field. Fields that copy to the clipboard show **Click to
+copy** on hover. Hover or tab to another compatible field to preview that
+choice. Use the item title to open the item as usual. Website passkey approval
+stays in the popup.
 
 Changing tabs or navigating invalidates the previous field selection. The
 sidebar shares the extension's unlock session. Website focus changes and
@@ -61,12 +62,16 @@ input on a safe POST form has focus, you can explicitly choose a **Text** field
 in the matching list. Padloc never suggests plain text or includes it in a full
 login.
 
-Enable **Settings → Extension → Show Padloc on sign-in fields** for a shortcut
-beside focused fields. Clicking the icon opens the sidebar in Chromium. If it
-cannot open, Padloc falls back to the toolbar popup. On Firefox 149 and newer,
-the icon opens the popup, where **Open in sidebar** is available. The website
-never hosts the account picker. Use **Settings → Extension** to hide the icon
-for a site until the next browser restart.
+Under **Settings → Extension → Show Padloc on sign-in fields**, choose
+**Always** for all recognized visible inputs, **On focus** (default) for the
+focused input, or **Never**. You can also hide the icon for a site until the
+next browser restart. Icon visibility is independent of saved accounts and vault
+lock state.
+
+In Chromium, the icon opens the sidebar by default. Choose **Open popup** to use
+the toolbar popup instead. The popup also serves as a fallback if the sidebar
+cannot open. On Firefox 149 and newer, the icon opens the popup, where **Open in
+sidebar** is available. The website never hosts the account picker.
 
 **Highlight matching inputs on hover** is off by default. When enabled, hovering
 a fillable field in the popup or sidebar briefly outlines its input on the page.

@@ -2268,8 +2268,24 @@
     "Εμφάνιση του Padloc στα πεδία σύνδεσης"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Πάντα"
+  ],
+  [
+    "On focus",
+    "Σε εστίαση"
+  ],
+  [
+    "When clicked",
+    "Με κλικ"
+  ],
+  [
+    "Open in sidebar",
+    "Άνοιγμα στην πλαϊνή γραμμή"
+  ],
+  [
+    "Open popup",
+    "Άνοιγμα αναδυόμενου"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Δεν ήταν δυνατή η έναρξη του βιομετρικού ξεκλειδώματος."
-  ],
-  [
-    "Open in sidebar",
-    "Άνοιγμα στην πλαϊνή γραμμή"
   ],
   [
     "This form may put your password in the URL.",

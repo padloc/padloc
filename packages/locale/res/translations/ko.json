@@ -2268,8 +2268,24 @@
     "로그인 입력란에 Padloc 표시"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "항상"
+  ],
+  [
+    "On focus",
+    "포커스 시"
+  ],
+  [
+    "When clicked",
+    "클릭 시"
+  ],
+  [
+    "Open in sidebar",
+    "사이드바에서 열기"
+  ],
+  [
+    "Open popup",
+    "팝업 열기"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "생체 인증 잠금 해제를 시작하지 못했습니다."
-  ],
-  [
-    "Open in sidebar",
-    "사이드바에서 열기"
   ],
   [
     "This form may put your password in the URL.",

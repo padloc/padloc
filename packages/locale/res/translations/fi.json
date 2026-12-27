@@ -2268,8 +2268,24 @@
     "Näytä Padloc kirjautumiskentissä"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Aina"
+  ],
+  [
+    "On focus",
+    "Kohdistettaessa"
+  ],
+  [
+    "When clicked",
+    "Napsautettaessa"
+  ],
+  [
+    "Open in sidebar",
+    "Avaa sivupalkissa"
+  ],
+  [
+    "Open popup",
+    "Avaa ponnahdusikkuna"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Biometristä lukituksen avausta ei voitu käynnistää."
-  ],
-  [
-    "Open in sidebar",
-    "Avaa sivupalkissa"
   ],
   [
     "This form may put your password in the URL.",

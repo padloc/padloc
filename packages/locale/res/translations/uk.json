@@ -2268,8 +2268,24 @@
     "Показувати Padloc у полях входу"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Завжди"
+  ],
+  [
+    "On focus",
+    "У фокусі"
+  ],
+  [
+    "When clicked",
+    "Після натискання"
+  ],
+  [
+    "Open in sidebar",
+    "Відкрити на бічній панелі"
+  ],
+  [
+    "Open popup",
+    "Відкрити спливне вікно"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Не вдалося розпочати біометричне розблокування."
-  ],
-  [
-    "Open in sidebar",
-    "Відкрити на бічній панелі"
   ],
   [
     "This form may put your password in the URL.",

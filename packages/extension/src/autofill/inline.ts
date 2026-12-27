@@ -1,59 +1,169 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
-import { detectLogin, passwordUrlRisk } from "./dom";
+import { detectLogin, loginForms, passwordUrlRisk } from "./dom";
 import type { LauncherLabels } from "./protocol";
 
 // The launcher knows nothing about vault matches and cannot authorize a fill.
 export function installInlineLauncher() {
-    let dismiss: (() => void) | undefined;
+    let labels: LauncherLabels | false = false;
     let generation = 0;
+    let timer: number | undefined;
+    const buttons = new Map<HTMLInputElement, ReturnType<typeof show>>();
+    const changes = new MutationObserver((records) => {
+        if (timer !== undefined) return;
+        // Ignore unrelated animations on pages with no detected controls.
+        if (
+            buttons.size ||
+            records.some(
+                ({ type, target }) =>
+                    type === "childList" ||
+                    (target instanceof Element && (target.matches("input") || target.querySelector("input")))
+            )
+        )
+            schedule();
+    });
+    const clear = () => {
+        changes.disconnect();
+        clearTimeout(timer);
+        timer = undefined;
+        for (const button of buttons.values()) button.remove();
+        buttons.clear();
+    };
+
     const open = (field: HTMLInputElement) => {
-        if (!Object.values(detectLogin(field) || {}).includes(field)) return;
-        hide();
+        if (!labels || !buttons.has(field)) return;
+        // An always-visible icon can be clicked before focus, even on a page
+        // with several forms. Bind to that field and check for focus redirects.
+        if (!field.matches(":focus") && labels.visibility === "always") {
+            if (!Object.values(detectLogin(field) || {}).includes(field)) return;
+            field.focus({ preventScroll: true });
+        }
+        if (
+            !field.matches(":focus") ||
+            !document.hasFocus() ||
+            !Object.values(detectLogin(field) || {}).includes(field)
+        )
+            return;
+        if (labels.visibility === "focus") clear();
         // Preserve the click's user activation through the message to Chrome.
         void browser.runtime.sendMessage({ type: "openFromField" }).catch(() => {});
     };
-    const hide = () => {
-        generation++;
-        dismiss?.();
-        dismiss = undefined;
+
+    const update = () => {
+        timer = undefined;
+        if (!labels || document.visibilityState !== "visible") return clear();
+        const fields = new Set<HTMLInputElement>();
+        if (labels.visibility === "always") {
+            for (const targets of loginForms()) {
+                for (const field of Object.values(targets)) fields.add(field);
+            }
+        } else if (document.hasFocus()) {
+            let field = document.activeElement;
+            while (field?.shadowRoot?.activeElement) field = field.shadowRoot.activeElement;
+            if (field instanceof HTMLInputElement && Object.values(detectLogin(field) || {}).includes(field))
+                fields.add(field);
+        }
+
+        // Do not observe our own DOM writes or recreate icons under the pointer.
+        changes.disconnect();
+        for (const [field, button] of buttons) {
+            if (!fields.has(field) || !button.connected()) {
+                button.remove();
+                buttons.delete(field);
+            }
+        }
+        for (const field of fields) {
+            const button = buttons.get(field);
+            if (button) button.position();
+            else buttons.set(field, show(field, labels, open, refresh));
+        }
+        if (labels.visibility === "always") {
+            changes.observe(document, {
+                subtree: true,
+                childList: true,
+                attributeFilter: [
+                    "type",
+                    "autocomplete",
+                    "form",
+                    "action",
+                    "formaction",
+                    "disabled",
+                    "readonly",
+                    "hidden",
+                    "aria-hidden",
+                    "class",
+                    "style",
+                ],
+            });
+        }
     };
-    window.addEventListener("pagehide", hide, true);
-    window.addEventListener("blur", hide);
-    document.addEventListener("focusout", hide, true);
+    const schedule = () => {
+        if (labels && labels.visibility === "always" && timer === undefined) timer = window.setTimeout(update, 100);
+    };
+    const refresh = async () => {
+        const id = ++generation;
+        let next: LauncherLabels | false = false;
+        try {
+            if (document.visibilityState === "visible")
+                next = await browser.runtime.sendMessage({ type: "inlineLabel" });
+        } catch {
+            // The extension may have been reloaded.
+        }
+        if (id !== generation) return;
+        if (!next || !next.open || !labels || next.visibility !== labels.visibility || next.open !== labels.open)
+            clear();
+        labels = next;
+        clearTimeout(timer);
+        update();
+    };
+    const dismiss = () => {
+        generation++;
+        labels = false;
+        clear();
+    };
+    window.addEventListener("pagehide", dismiss, true);
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) void refresh();
+    });
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("scroll", schedule, true);
+    window.addEventListener("resize", schedule);
+    const blur = () => {
+        if (labels && labels.visibility === "focus") dismiss();
+    };
+    window.addEventListener("blur", blur);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("focusout", blur, true);
     document.addEventListener(
         "keydown",
         (event) => {
-            if (event.key === "Escape") hide();
+            if (event.key === "Escape") dismiss();
         },
         true
     );
     document.addEventListener(
         "focusin",
-        async (event) => {
-            hide();
+        (event) => {
             const field = event.composedPath()[0];
             if (
-                !(field instanceof HTMLInputElement) ||
-                !["text", "email", "tel", "password", "number"].includes(field.type)
+                field instanceof HTMLInputElement &&
+                ["text", "email", "tel", "password", "number"].includes(field.type)
             )
-                return;
-            const id = generation;
-            try {
-                const labels: LauncherLabels | false = await browser.runtime.sendMessage({ type: "inlineLabel" });
-                if (!labels || !labels.open || generation !== id || !field.matches(":focus")) return;
-                const targets = detectLogin(field);
-                if (!targets || !Object.values(targets).includes(field)) return;
-                dismiss = show(field, labels, hide, open);
-            } catch {
-                /* The extension may have been reloaded. */
-            }
+                void refresh();
         },
         true
     );
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh, { once: true });
+    else void refresh();
+    return refresh;
 }
 
-function show(field: HTMLInputElement, labels: LauncherLabels, hide: () => void, open: (el: HTMLInputElement) => void) {
+function show(
+    field: HTMLInputElement,
+    labels: LauncherLabels,
+    open: (el: HTMLInputElement) => void,
+    refresh: () => void
+) {
     const host = document.createElement("span");
     host.style.cssText =
         "all:initial!important;position:fixed!important;z-index:2147483647!important;width:26px!important;height:26px!important;";
@@ -89,14 +199,19 @@ function show(field: HTMLInputElement, labels: LauncherLabels, hide: () => void,
     };
     updateWarning();
     button.addEventListener("mousedown", (e) => e.preventDefault());
+    // Refresh the document grant if Chrome has suspended the worker since page load.
+    button.addEventListener("pointerenter", (e) => {
+        if (e.isTrusted) refresh();
+    });
     button.addEventListener("click", (e) => {
-        if (!e.isTrusted || !field.matches(":focus") || !document.hasFocus() || !host.isConnected) return;
+        if (!e.isTrusted || !document.hasFocus() || !host.isConnected) return;
         e.preventDefault();
         e.stopPropagation();
         const rect = button.getBoundingClientRect();
         if (document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== host) return;
         open(field);
     });
+    const hide = () => host.style.setProperty("display", "none", "important");
     const position = () => {
         const rect = field.getBoundingClientRect();
         if (!field.isConnected || rect.width < 85 || rect.height < 16 || rect.top < 0 || rect.bottom > innerHeight)
@@ -116,8 +231,9 @@ function show(field: HTMLInputElement, labels: LauncherLabels, hide: () => void,
         // the warning clear of the center used for hit-testing before a fill.
         const warningFirst = room ? rtl : !rtl;
         const offset = warningFirst ? width - 26 : 0;
-        host.style.setProperty("left", left + offset + "px", "important");
-        host.style.setProperty("top", top + "px", "important");
+        if (host.style.display === "none") host.style.removeProperty("display");
+        if (host.style.left !== left + offset + "px") host.style.setProperty("left", left + offset + "px", "important");
+        if (host.style.top !== top + "px") host.style.setProperty("top", top + "px", "important");
         if (warning.isConnected) {
             const compact = !room && rect.width <= 104;
             warning.style.left = (warningFirst ? -20 : 28) + "px";
@@ -140,13 +256,16 @@ function show(field: HTMLInputElement, labels: LauncherLabels, hide: () => void,
     }
     window.addEventListener("resize", position);
     window.addEventListener("scroll", position, true);
-    const frame = requestAnimationFrame(position);
-    return () => {
-        cancelAnimationFrame(frame);
-        host.remove();
-        observer.disconnect();
-        changes.disconnect();
-        window.removeEventListener("resize", position);
-        window.removeEventListener("scroll", position, true);
+    position();
+    return {
+        position,
+        connected: () => host.isConnected,
+        remove: () => {
+            host.remove();
+            observer.disconnect();
+            changes.disconnect();
+            window.removeEventListener("resize", position);
+            window.removeEventListener("scroll", position, true);
+        },
     };
 }

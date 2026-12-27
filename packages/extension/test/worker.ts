@@ -103,6 +103,10 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
             sendMessage: async (id: number, msg: any, options: any) => {
                 assert.equal(id, 1);
                 assert.equal(options.frameId, 0);
+                if (msg.type === "refreshLauncher") {
+                    notifications.push(msg);
+                    return;
+                }
                 assert.equal(msg.type, "prepareFill");
                 assert.equal(msg.values, undefined);
                 const onMessage = event();
@@ -809,7 +813,7 @@ describe("built MV3 worker lifecycle", function () {
         worker.setAction("login");
     });
 
-    it("exposes only opt-in launcher labels, independent of stored matches and unlock activity", async () => {
+    it("defaults to focus, honors legacy settings and mutes, and exposes no matches or unlock activity", async () => {
         const sender = {
             id: "padloc-test",
             tab: { id: 1 },
@@ -819,13 +823,26 @@ describe("built MV3 worker lifecycle", function () {
         };
         const label = () => worker.message({ type: "inlineLabel" }, sender);
         const previous = session[unlockStateKey].lastActivity;
-        assert.equal(await label(), false);
+        assert.equal((await label())?.visibility, isSafari ? undefined : "focus");
+        for (const [setting, visibility] of [
+            [false, undefined],
+            ["always", "always"],
+            ["never", undefined],
+        ] as const) {
+            const oldValue = { settings: { ...local[stateKey].settings } };
+            const count = worker.notifications.length;
+            local[stateKey].settings.extensionInline = setting;
+            worker.browser.storage.onChanged.emit({ [stateKey]: { oldValue, newValue: local[stateKey] } }, "local");
+            assert.equal((await label())?.visibility, isSafari ? undefined : visibility);
+            assert.ok(worker.notifications.slice(count).some((msg) => msg.type === "refreshLauncher"));
+        }
         local[stateKey].settings.extensionInline = true;
         await worker.message({ type: "state-changed" });
         const labels = await label();
         if (isSafari) assert.equal(labels, false);
         else {
-            assert.deepEqual(Object.keys(labels).sort(), ["open", "password"]);
+            assert.deepEqual(Object.keys(labels).sort(), ["open", "password", "visibility"]);
+            assert.equal(labels.visibility, "focus");
             assert.equal(labels.open, "Open Padloc");
             assert.match(labels.password, /password.*URL/);
         }
@@ -903,12 +920,29 @@ describe("built MV3 worker lifecycle", function () {
                 delete session[key];
                 assert.equal(popups, 1);
                 assert.equal(panels.length, 1);
+                sidePanel.open = async ({ windowId }) => {
+                    panels.push(windowId);
+                };
+                await label();
+                local[stateKey].settings.extensionInlineAction = "popup";
+                await worker.message({ type: "state-changed" });
+                assert.equal((await label()).open, "Open Padloc");
+                assert.equal(await open(), true);
+                assert.equal(popups, 2);
+                assert.equal(panels.length, 1);
+                local[stateKey].settings.extensionInline = "never";
+                await worker.message({ type: "state-changed" });
+                assert.equal(await open(), false);
+                assert.equal(popups, 2);
             }
             assert.equal(worker.fills.length, fills);
             assert.equal(session[unlockStateKey].lastActivity, before);
         } finally {
             action.openPopup = original;
             sidePanel.open = originalPanel;
+            local[stateKey].settings.extensionInline = "focus";
+            local[stateKey].settings.extensionInlineAction = "sidebar";
+            await worker.message({ type: "state-changed" });
         }
     });
     it("shows an empty picker without accepting a selection when no origin matches", async () => {
@@ -1244,6 +1278,90 @@ describe("built MV3 worker lifecycle", function () {
 });
 
 describe(`${browserTarget} MV3 package`, () => {
+    it("updates inline icons on focus, preference changes and late form replacement without filling", async () => {
+        const dom = new JSDOM("<body></body>", {
+            url: "https://example.com/login",
+            runScripts: "outside-only",
+            pretendToBeVisual: true,
+        });
+        const { window } = dom;
+        const { document } = window;
+        let mode = "always";
+        const requests: string[] = [];
+        const runtime = {
+            id: "padloc-test",
+            onConnect: event(),
+            onMessage: event(),
+            sendMessage: async (msg: { type: string }) => {
+                requests.push(msg.type);
+                return mode !== "never" && { visibility: mode, open: "Open Padloc", password: "Warning" };
+            },
+        };
+        Object.assign(window, {
+            chrome: { runtime },
+            browser: { runtime },
+            isSecureContext: true,
+            ResizeObserver: class {
+                observe() {}
+                disconnect() {}
+            },
+        });
+        document.elementFromPoint = (x, y) =>
+            x < 150 ? document.querySelectorAll("input")[Math.floor(y / 40)] : document.body;
+        window.HTMLInputElement.prototype.getBoundingClientRect = function () {
+            const top = Array.from(document.querySelectorAll("input")).indexOf(this) * 40;
+            return { left: 0, right: 150, top, bottom: top + 32, width: 150, height: 32 } as DOMRect;
+        };
+        const icons = () => document.querySelectorAll<HTMLSpanElement>("html > span");
+        const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
+        const refresh = (visibility: string) => {
+            mode = visibility;
+            return runtime.onMessage.listeners[0]({ type: "refreshLauncher" }, { id: runtime.id });
+        };
+        try {
+            runInContext(readFileSync(resolve(buildDirectory, "content.js"), "utf8"), dom.getInternalVMContext());
+            await wait();
+            const pair = '<form><input name="user"><input type="password" name="password"></form>';
+            document.body.innerHTML = pair + pair;
+            await wait(160);
+            assert.equal(icons().length, 4);
+            assert.equal(document.activeElement, document.body);
+            const first = icons()[0];
+            await refresh("always");
+            assert.equal(icons()[0], first);
+            document.body.innerHTML = pair;
+            await wait(160);
+            assert.equal(icons().length, 2);
+            assert.equal(first.isConnected, false);
+            await refresh("focus");
+            assert.equal(icons().length, 0);
+            const [user, password] = Array.from(document.querySelectorAll("input"));
+            user.focus();
+            await wait();
+            assert.equal(icons().length, 1);
+            assert.equal(icons()[0].style.top, "3px");
+            password.focus();
+            await wait();
+            assert.equal(icons().length, 1);
+            assert.equal(icons()[0].style.top, "43px");
+            password.blur();
+            assert.equal(icons().length, 0);
+            await refresh("never");
+            user.focus();
+            await wait();
+            assert.equal(icons().length, 0);
+            await refresh("always");
+            assert.equal(icons().length, 2);
+            document.querySelector("form")!.action = "https://other.example";
+            await wait(160);
+            assert.equal(icons().length, 0);
+            assert.deepEqual([user.value, password.value], ["", ""]);
+            assert.deepEqual([...new Set(requests)], ["inlineLabel"]);
+        } finally {
+            window.close();
+        }
+    });
+
     it("binds popup previews to the probed inputs even when no field has focus", async () => {
         const dom = new JSDOM('<form><input name="user"><input type="password" name="password"></form>', {
             url: "https://example.com/login",

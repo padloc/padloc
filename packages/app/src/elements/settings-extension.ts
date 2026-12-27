@@ -1,6 +1,8 @@
+import { pillGroup, pillStyles } from "./pill-group";
+import type { Settings } from "@padloc/core/src/app";
 import "./button";
 import "./scroller";
-import { html, LitElement } from "lit";
+import { css, html, LitElement } from "lit";
 import { StateMixin } from "../mixins/state";
 import { router } from "../globals";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -13,13 +15,28 @@ import "./icon";
 
 @customElement("pl-settings-extension")
 export class SettingsExtension extends StateMixin(LitElement) {
-    static styles = [shared];
+    static styles = [
+        shared,
+        pillStyles,
+        css`
+            .pill-group {
+                width: 100%;
+            }
+            .pill-group > button {
+                flex: 1 1 auto;
+                min-width: 0;
+                justify-content: center;
+                padding-inline: 0.65em;
+            }
+            .pill-group .ellipsis {
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+        `,
+    ];
 
     @query("#badgeButton")
     private _badgeButton: ToggleButton;
-
-    @query("#inlineButton")
-    private _inlineButton: ToggleButton;
 
     @query("#highlightButton")
     private _highlightButton?: ToggleButton;
@@ -48,7 +65,6 @@ export class SettingsExtension extends StateMixin(LitElement) {
 
     private _updateSettings() {
         this.app.setSettings({
-            extensionInline: this._inlineButton.active,
             extensionHighlight: this._highlightButton?.active ?? this.state.settings.extensionHighlight,
             extensionBadge: this._badgeButton.active,
         });
@@ -92,20 +108,39 @@ export class SettingsExtension extends StateMixin(LitElement) {
                     </section>
                     <section class="vertically-margined">
                         <h2 class="padded semibold uppercase section-title">${$l("Autofill")}</h2>
-                        <pl-toggle-button
-                            id="inlineButton"
-                            .active=${this.state.settings.extensionInline}
-                            .label=${$l("Show Padloc on sign-in fields")}
-                            reverse
-                        ></pl-toggle-button>
-                        <p class="padded small subtle">
-                            ${process.env.PL_EXTENSION_BROWSER === "chromium"
-                                ? $l(
-                                      "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead."
-                                  )
-                                : $l("The icon opens Padloc. Choose an account in the browser popup to fill it.")}
-                        </p>
-                        ${this.state.settings.extensionInline && this._site
+                        <div class="padded small semibold">${$l("Show Padloc on sign-in fields")}</div>
+                        ${pillGroup<Settings["extensionInline"]>({
+                            label: $l("Show Padloc on sign-in fields"),
+                            className: "small",
+                            options: [
+                                { id: "always", name: $l("Always") },
+                                { id: "focus", name: $l("On focus") },
+                                { id: "never", name: $l("Never") },
+                            ],
+                            selected: this.state.settings.extensionInline,
+                            onSelect: (extensionInline) => this.app.setSettings({ extensionInline }),
+                        })}
+                        ${this.state.settings.extensionInline === "never"
+                            ? null
+                            : process.env.PL_EXTENSION_BROWSER === "chromium"
+                            ? html`
+                                  <div class="padded small semibold">${$l("When clicked")}</div>
+                                  ${pillGroup<Settings["extensionInlineAction"]>({
+                                      label: $l("When clicked"),
+                                      className: "small",
+                                      options: [
+                                          { id: "sidebar", name: $l("Open in sidebar") },
+                                          { id: "popup", name: $l("Open popup") },
+                                      ],
+                                      selected: this.state.settings.extensionInlineAction,
+                                      onSelect: (extensionInlineAction) =>
+                                          this.app.setSettings({ extensionInlineAction }),
+                                  })}
+                              `
+                            : html`<p class="padded small subtle">
+                                  ${$l("The icon opens Padloc. Choose an account in the browser popup to fill it.")}
+                              </p>`}
+                        ${this.state.settings.extensionInline !== "never" && this._site
                             ? html`
                                   <pl-button
                                       class="slim transparent"

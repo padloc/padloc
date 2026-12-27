@@ -2268,8 +2268,24 @@
     "Afficher Padloc dans les champs de connexion"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Toujours"
+  ],
+  [
+    "On focus",
+    "Au focus"
+  ],
+  [
+    "When clicked",
+    "Au clic"
+  ],
+  [
+    "Open in sidebar",
+    "Ouvrir dans la barre latérale"
+  ],
+  [
+    "Open popup",
+    "Ouvrir la fenêtre"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Impossible de lancer le déverrouillage biométrique."
-  ],
-  [
-    "Open in sidebar",
-    "Ouvrir dans la barre latérale"
   ],
   [
     "This form may put your password in the URL.",

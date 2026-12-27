@@ -99,7 +99,7 @@ export class LoginPicker {
                 const { choices, refs } = this.candidates(target, target.allowText);
                 if (!refs.size) {
                     target.close();
-                    if (!this.app.settings.extensionInline) return;
+                    if (this.app.settings.extensionInline === "never") return;
                     port.postMessage({ origin: target.origin, action: target.action, choices: [] });
                     return true;
                 }

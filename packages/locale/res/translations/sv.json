@@ -2268,8 +2268,24 @@
     "Visa Padloc i inloggningsfält"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Alltid"
+  ],
+  [
+    "On focus",
+    "Vid fokus"
+  ],
+  [
+    "When clicked",
+    "Vid klick"
+  ],
+  [
+    "Open in sidebar",
+    "Öppna i sidofältet"
+  ],
+  [
+    "Open popup",
+    "Öppna popup"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Det gick inte att starta biometrisk upplåsning."
-  ],
-  [
-    "Open in sidebar",
-    "Öppna i sidofältet"
   ],
   [
     "This form may put your password in the URL.",

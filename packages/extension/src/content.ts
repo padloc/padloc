@@ -7,7 +7,7 @@ import { prepare, detectLogin } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 
 function install() {
-    installInlineLauncher();
+    const refreshLauncher = installInlineLauncher();
     const sidebar = new SidebarTarget();
     if (process.env.PL_EXTENSION_BROWSER !== "safari") {
         browser.runtime.onConnect.addListener((port) => {
@@ -48,13 +48,9 @@ function install() {
         true
     );
     browser.runtime.onMessage.addListener((data: any, sender: Runtime.MessageSender) => {
-        if (
-            sender.id !== browser.runtime.id ||
-            sender.tab ||
-            data?.type !== "prepareFill" ||
-            typeof data.token !== "string"
-        )
-            return;
+        if (sender.id !== browser.runtime.id || sender.tab) return;
+        if (data?.type === "refreshLauncher") return refreshLauncher();
+        if (data?.type !== "prepareFill" || typeof data.token !== "string") return;
         const panel = data.sidebarToken ? sidebar.claim(data.sidebarToken) : undefined;
         if (data.inlineToken || (data.sidebarToken && (!panel || data.role))) return Promise.resolve(false);
         cancel?.();

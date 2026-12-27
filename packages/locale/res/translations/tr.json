@@ -2268,8 +2268,24 @@
     "Giriş alanlarında Padloc’u göster"
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
-    ""
+    "Always",
+    "Her zaman"
+  ],
+  [
+    "On focus",
+    "Odaklanınca"
+  ],
+  [
+    "When clicked",
+    "Tıklandığında"
+  ],
+  [
+    "Open in sidebar",
+    "Kenar çubuğunda aç"
+  ],
+  [
+    "Open popup",
+    "Açılır pencereyi aç"
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
@@ -3778,10 +3794,6 @@
   [
     "Could not start biometric unlock.",
     "Biyometrik kilit açma başlatılamadı."
-  ],
-  [
-    "Open in sidebar",
-    "Kenar çubuğunda aç"
   ],
   [
     "This form may put your password in the URL.",

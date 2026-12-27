@@ -10,7 +10,7 @@ import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
 import browser, { Menus, Runtime, Tabs } from "webextension-polyfill";
 import { setPlatform } from "@padloc/core/src/platform";
-import { App } from "@padloc/core/src/app";
+import { App, Settings } from "@padloc/core/src/app";
 import { base64ToBytes, bytesToBase64 } from "@padloc/core/src/encoding";
 import { uuid } from "@padloc/core/src/util";
 import { BackgroundPlatform } from "./background-platform";
@@ -108,7 +108,23 @@ class ExtensionBackground {
         browser.tabs.onRemoved.addListener((id) => this._launcherDocuments.delete(id));
         browser.storage.onChanged.addListener((changes, area) => {
             if (area === "session" && Object.keys(changes).some((key) => key.startsWith("mute:")))
-                this._launcherDocuments.clear();
+                this._refreshLaunchers();
+            // The popup may close before its debounced state-changed message.
+            if (area !== "local") return;
+            const state = this.app.state;
+            const change = changes[`${state.kind}_${state.id}`];
+            type StoredState = { settings?: { extensionInline?: unknown; extensionInlineAction?: unknown } };
+            const before = (change?.oldValue as StoredState | undefined)?.settings;
+            const after = (change?.newValue as StoredState | undefined)?.settings;
+            if (
+                before?.extensionInline === after?.extensionInline &&
+                before?.extensionInlineAction === after?.extensionInlineAction
+            )
+                return;
+            const settings = after ? new Settings().fromRaw(after) : new Settings();
+            this.app.settings.extensionInline = settings.extensionInline;
+            this.app.settings.extensionInlineAction = settings.extensionInlineAction;
+            this._refreshLaunchers();
         });
         browser.tabs.onUpdated.addListener(() => this._refresh());
         browser.tabs.onActivated.addListener(() => {
@@ -146,6 +162,22 @@ class ExtensionBackground {
         );
     }
 
+    private _refreshLaunchers() {
+        this._launcherDocuments.clear();
+        // Background tabs refresh when they become visible. Send no site or vault data.
+        void browser.tabs
+            .query({ active: true })
+            .then((tabs) => {
+                for (const tab of tabs) {
+                    if (tab.id !== undefined && tab.url?.startsWith("https://"))
+                        void browser.tabs
+                            .sendMessage(tab.id, { type: "refreshLauncher" }, { frameId: 0 })
+                            .catch(() => {});
+                }
+            })
+            .catch(() => this._reportError());
+    }
+
     private async _inline(sender: Runtime.MessageSender, operation: string) {
         const { tab, url } = sender;
         const { origin, documentId, documentLifecycle } = sender as Runtime.MessageSender & {
@@ -171,7 +203,8 @@ class ExtensionBackground {
                 sidebar &&
                 documentId &&
                 this._launcherDocuments.get(tab.id) === documentId &&
-                this.app.settings.extensionInline
+                this.app.settings.extensionInline !== "never" &&
+                this.app.settings.extensionInlineAction === "sidebar"
             ) {
                 this._launcherDocuments.delete(tab.id);
                 try {
@@ -183,7 +216,10 @@ class ExtensionBackground {
             }
         }
         await this._ready;
-        if (!this.app.settings.extensionInline || (!sidebar && !browser.action.openPopup)) return false;
+        const { extensionInline, extensionInlineAction } = this.app.settings;
+        const useSidebar = sidebar && documentId && extensionInlineAction === "sidebar";
+        if ((extensionInline !== "always" && extensionInline !== "focus") || (!useSidebar && !browser.action.openPopup))
+            return false;
         const key = "mute:" + origin;
         if ((await browser.storage.session.get(key))[key]) return false;
         if (process.env.PL_EXTENSION_BROWSER === "firefox") {
@@ -191,9 +227,10 @@ class ExtensionBackground {
             if (!(parseInt(version, 10) >= 149)) return false;
         }
         if (operation === "inlineLabel") {
-            if (sidebar && documentId) this._launcherDocuments.set(tab.id, documentId);
+            if (useSidebar && documentId) this._launcherDocuments.set(tab.id, documentId);
             return {
-                open: sidebar && documentId ? $l("Open in sidebar") : $l("Open Padloc"),
+                visibility: extensionInline,
+                open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
                 password: $l("This form may put your password in the URL."),
             } satisfies LauncherLabels;
         }

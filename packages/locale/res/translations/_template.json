@@ -2268,7 +2268,23 @@
     ""
   ],
   [
-    "Click the icon to open Padloc in the sidebar. If the sidebar is unavailable, the popup opens instead.",
+    "Always",
+    ""
+  ],
+  [
+    "On focus",
+    ""
+  ],
+  [
+    "When clicked",
+    ""
+  ],
+  [
+    "Open in sidebar",
+    ""
+  ],
+  [
+    "Open popup",
     ""
   ],
   [
@@ -3777,10 +3793,6 @@
   ],
   [
     "Could not start biometric unlock.",
-    ""
-  ],
-  [
-    "Open in sidebar",
     ""
   ],
   [
