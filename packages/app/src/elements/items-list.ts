@@ -262,27 +262,6 @@ export class VaultItemListItem extends LitElement {
                 margin: 0.25em var(--row-inset, 0em) 0 0.5em;
             }
 
-            /* Keep the item identity and full-login action clear of the overlaid flag. */
-            .item-header[data-active-tab] {
-                align-items: flex-start;
-            }
-
-            .item-header[data-active-tab] .large {
-                min-height: 1.8em;
-            }
-
-            .item-header[data-active-tab] .item-title {
-                display: flex;
-                align-items: baseline;
-                gap: 0.45em;
-            }
-
-            .item-header[data-active-tab] .vault-label {
-                order: 1;
-                max-width: 45%;
-                ${mixins.ellipsis()}
-            }
-
             .field-strip {
                 position: relative;
                 display: flow-root;
@@ -330,7 +309,8 @@ export class VaultItemListItem extends LitElement {
                 cursor: pointer;
                 position: relative;
                 flex: 1;
-                border-radius: 0.5em;
+                --field-radius: 0.5em;
+                border-radius: var(--field-radius);
                 max-width: calc(60%);
                 opacity: 0.999;
                 font-size: var(--font-size-small);
@@ -354,25 +334,34 @@ export class VaultItemListItem extends LitElement {
             }
 
             .item-field[data-highlighted] {
+                isolation: isolate;
                 border-color: var(--color-highlight);
+            }
+
+            .item-field[data-highlighted] .item-field-label {
+                box-sizing: border-box;
+                height: 100%;
+                border-radius: inherit;
                 box-shadow: inset 0 0 0 1.5px var(--color-highlight);
-                background: color-mix(in srgb, var(--color-highlight) 9%, transparent);
+                background: color-mix(in srgb, var(--color-highlight) 9%, var(--color-background));
             }
 
             .fill-flag {
                 position: absolute;
-                bottom: 100%;
-                left: 0.2em;
-                box-sizing: border-box;
-                width: 100%;
-                padding: 0.1em 0.6em;
-                border-radius: 0.55em 0.55em 0 0;
+                z-index: -1;
+                inset-inline: 0;
+                /* Continue behind the field as far as the bottom of its top corners. */
+                bottom: calc(100% - var(--field-radius));
+                padding: 0.2em 0.6em calc(0.2em + var(--field-radius));
+                border-radius: var(--field-radius) var(--field-radius) 0 0;
+                border: var(--button-primary-border-width) var(--button-primary-border-style)
+                    var(--button-primary-border-color);
+                border-bottom: 0;
                 text-align: center;
-                font-size: 0.85em;
-                font-weight: 600;
-                line-height: 1.3;
-                background: var(--color-highlight);
-                color: var(--color-background);
+                font-weight: var(--button-primary-font-weight);
+                line-height: 1.2;
+                color: var(--button-primary-color);
+                background: linear-gradient(var(--button-primary-background) 0 0), var(--color-background);
             }
 
             @media (prefers-reduced-motion: no-preference) {
@@ -384,11 +373,6 @@ export class VaultItemListItem extends LitElement {
             @keyframes slide-out {
                 from {
                     transform: translateY(100%);
-                    clip-path: inset(0 0 100% 0);
-                }
-                to {
-                    transform: translateY(0);
-                    clip-path: inset(0);
                 }
             }
 
@@ -405,8 +389,7 @@ export class VaultItemListItem extends LitElement {
                 background: var(--color-shade-1);
                 border: 0;
                 border-radius: 0.55em;
-                margin-top: -0.3em;
-                padding: 0.25em 0.7em;
+                padding: 0.55em 0.7em;
                 cursor: pointer;
                 font: inherit;
                 font-size: var(--font-size-small);
@@ -581,11 +564,11 @@ export class VaultItemListItem extends LitElement {
         }
 
         return html`
-            <div class="item-header spacing center-aligning horizontal layout" ?data-active-tab=${this.activeTab}>
+            <div class="item-header spacing center-aligning horizontal layout">
                 <div class="large">${this._renderIcon()}</div>
 
-                <div class="item-title stretch collapse left-half-margined">
-                    <div class="vault-label tiny">${vaultLabel(vault)}</div>
+                <div class="stretch collapse left-half-margined">
+                    <div class="tiny">${vaultLabel(vault)}</div>
                     <div class="ellipsis semibold" ?disabled=${!item.name}>${item.name || $l("New Item")}</div>
                 </div>
 
@@ -714,7 +697,7 @@ export class VaultItemListItem extends LitElement {
                                     : (e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
                             >
                                 ${highlight
-                                    ? html`<span aria-hidden="true" class="fill-flag ellipsis"
+                                    ? html`<span aria-hidden="true" class="fill-flag uppercase ellipsis"
                                           >${$l("Click to fill")}</span
                                       >`
                                     : nothing}
