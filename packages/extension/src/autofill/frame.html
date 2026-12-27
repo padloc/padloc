@@ -10,7 +10,6 @@
                 font-weight: 600;
             }
             :root {
-                color-scheme: light dark;
                 --paper: #fff;
                 --ink: #212a33;
                 --muted: #526371;
@@ -48,8 +47,8 @@
                 height: 100vh;
                 background: var(--paper);
                 color: var(--ink);
-                border: 1px solid var(--line);
-                border-radius: 14px;
+                padding: 1px;
+                border-radius: 13px;
                 overflow: hidden;
             }
             header {
@@ -60,12 +59,6 @@
                 padding: 0 7px 0 12px;
                 color: var(--muted);
                 border-bottom: 1px solid var(--line);
-                background: linear-gradient(110deg, var(--tint), var(--paper) 85%);
-            }
-            header svg {
-                width: 18px;
-                height: 18px;
-                flex: none;
             }
             header span {
                 flex: 1;

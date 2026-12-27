@@ -2,7 +2,7 @@ import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
-import { placement, unchanged } from "../src/autofill/placement";
+import { outline, placement, unchanged } from "../src/autofill/placement";
 import { loginOptions } from "../src/autofill/options";
 import type { Runtime } from "webextension-polyfill";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
@@ -27,6 +27,30 @@ describe("inline picker placement", () => {
         const below = placement(pair, { ...button, top: 297, bottom: 323 }, 380, 620, false)!;
         assert.ok(below.top > password.bottom && below.top + below.height <= 620);
         assert.ok(below.height < above.height);
+    });
+    it("grows one continuous outline from the 26px button in all four directions", () => {
+        for (const panel of [
+            { left: 326, top: 207, right: 658, bottom: 321 },
+            { left: -50, top: 119, right: 282, bottom: 233 },
+            { left: 6, top: 246, right: 338, bottom: 360 },
+            { left: 6, top: 80, right: 338, bottom: 194 },
+        ]) {
+            for (const progress of [0, 0.25, 0.75, 1]) {
+                const d = outline(button, panel, progress);
+                assert.equal(d.match(/M/g)?.length, 1);
+                assert.equal(d.match(/Z/g)?.length, 1);
+                assert.doesNotMatch(d, /NaN|Infinity/);
+                const points = Array.from(d.matchAll(/(-?[0-9.]+) (-?[0-9.]+)/g), ([, x, y]) => [Number(x), Number(y)]);
+                for (const [axis, low, high] of [
+                    [0, "left", "right"],
+                    [1, "top", "bottom"],
+                ] as const) {
+                    const values = points.map((pair) => pair[axis]);
+                    assert.equal(Math.min(...values), Math.min(0, panel[low] - button[low]) * progress || 0);
+                    assert.equal(Math.max(...values), 26 + Math.max(0, panel[high] - button[high]) * progress);
+                }
+            }
+        }
     });
     it("requires a completely visible, stationary rectangle", () => {
         assert.equal(placement([username], button, 280, 620, false), undefined);

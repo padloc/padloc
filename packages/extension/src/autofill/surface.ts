@@ -1,9 +1,10 @@
 import browser from "webextension-polyfill";
 import { detectLogin, sameTargets, Targets } from "./dom";
 import { framePath, lifetime } from "./protocol";
-import { placement, unchanged } from "./placement";
+import { outline, placement, unchanged } from "./placement";
 
 export interface Surface {
+    host: HTMLElement;
     claim(token: string): { field: HTMLInputElement; targets: Targets; approved: () => boolean } | undefined;
     close(): void;
 }
@@ -14,7 +15,7 @@ export function mountSurface(
     field: HTMLInputElement,
     targets: Targets,
     token: string,
-    button: HTMLElement,
+    button: HTMLButtonElement,
     multiple: boolean,
     onClose: () => void
 ): Surface | undefined {
@@ -27,26 +28,61 @@ export function mountSurface(
         return;
     const inputs = Object.values(targets) as HTMLInputElement[];
     const rects = inputs.map((el) => el.getBoundingClientRect());
+    const root = button.getRootNode() as ShadowRoot;
+    const host = root.host as HTMLElement;
     const anchor = button.getBoundingClientRect();
     const pos = placement(rects, anchor, document.documentElement.clientWidth, innerHeight, multiple);
-    if (!pos || !field.matches(":focus") || !document.hasFocus()) return;
+    if (
+        !pos ||
+        Math.abs(anchor.width - 26) >= 1 ||
+        Math.abs(anchor.height - 26) >= 1 ||
+        !field.matches(":focus") ||
+        !document.hasFocus()
+    )
+        return;
     const bounds = { ...pos, right: pos.left + pos.width, bottom: pos.top + pos.height };
     const url = location.href;
-    const host = document.createElement("div");
-    host.popover = "manual";
-    host.style.cssText =
-        "all:initial!important;display:block!important;position:fixed!important;inset:auto!important;margin:0!important;padding:0!important;border:none!important;pointer-events:auto!important;background:transparent!important;border-radius:14px!important;";
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-        host.style.setProperty("transition", "box-shadow 130ms ease-out 90ms", "important");
-    for (const [key, value] of Object.entries(pos)) host.style.setProperty(key, value + "px", "important");
-    const root = host.attachShadow({ mode: "closed" });
+    // Promote the existing launcher, including its click target and icon.
+    // The credentials UI remains in a stationary, separately verified frame.
+    const paper = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    paper.style.cssText =
+        "position:absolute;left:0;top:0;width:26px;height:26px;overflow:visible;pointer-events:none;z-index:-1";
+    paper.setAttribute("aria-hidden", "true");
+    shape.setAttribute("fill", dark ? "#222830" : "#fff");
+    shape.setAttribute("stroke", dark ? "#495361" : "#d5dfe2");
+    shape.setAttribute("style", "filter:drop-shadow(0 3px 8px #16223724)");
+    paper.append(shape);
+    const original = button.style.cssText;
+    const mark = button.querySelector("path")!;
+    const expand = () => {
+        button.style.background = "transparent";
+        button.style.borderColor = "transparent";
+        button.style.boxShadow = "none";
+        if (dark) mark.style.fill = "white";
+        root.insertBefore(paper, button);
+        const start = performance.now();
+        const draw = () => {
+            if (signal.aborted) return;
+            const elapsed = Math.min(1, (performance.now() - start) / 220);
+            shape.setAttribute("d", outline(anchor, bounds, reduced ? 1 : 1 - Math.pow(1 - elapsed, 3)));
+            if (!reduced && elapsed < 1) requestAnimationFrame(draw);
+        };
+        draw();
+    };
     const frame = document.createElement("iframe");
     frame.title = "Padloc";
     frame.tabIndex = -1;
     frame.referrerPolicy = "no-referrer";
-    frame.style.cssText = "display:block;width:100%;height:100%;border:none;border-radius:14px;background:transparent;";
+    frame.style.cssText = "position:absolute;display:block;border:none;border-radius:13px;background:transparent;";
+    frame.style.left = pos.left - anchor.left + "px";
+    frame.style.top = pos.top - anchor.top + "px";
+    frame.style.width = pos.width + "px";
+    frame.style.height = pos.height + "px";
     frame.src = browser.runtime.getURL(framePath);
-    root.append(frame);
+
     const channel = new MessageChannel();
     const events = new AbortController();
     const { signal } = events;
@@ -69,7 +105,11 @@ export function mountSurface(
         channel.port1.close();
         channel.port2.close();
         cancelAnimationFrame(animation);
-        host.remove();
+        frame.remove();
+        paper.remove();
+        button.style.cssText = original;
+        mark.style.removeProperty("fill");
+        host.removeAttribute("popover");
         onClose();
     };
     const focused = () => document.activeElement === host && root.activeElement === frame;
@@ -91,6 +131,7 @@ export function mountSurface(
         const box = frame.getBoundingClientRect();
         const style = getComputedStyle(host);
         if (
+            !unchanged(button.getBoundingClientRect(), anchor) ||
             !unchanged(box, bounds) ||
             box.left < 0 ||
             box.top < 0 ||
@@ -127,8 +168,6 @@ export function mountSurface(
             {
                 type: "padloc-inline",
                 token,
-                x: anchor.left + anchor.width / 2 - pos.left,
-                y: anchor.top + anchor.height / 2 - pos.top,
             },
             new URL(frame.src).origin,
             [channel.port2]
@@ -154,7 +193,8 @@ export function mountSurface(
             clearTimeout(startup);
             ready = true;
             armTime = performance.now() + 250;
-            host.style.setProperty("box-shadow", "0 6px 24px #16223726, 0 2px 6px #16223714", "important");
+            expand();
+            channel.port1.postMessage("reveal");
             return;
         }
         if (
@@ -190,7 +230,13 @@ export function mountSurface(
     };
     window.addEventListener("pagehide", close, { signal });
     document.addEventListener("visibilitychange", close, { signal });
-    document.addEventListener("pointerdown", close, { signal, capture: true });
+    document.addEventListener(
+        "pointerdown",
+        (e) => {
+            if (e.target !== host) close();
+        },
+        { signal, capture: true }
+    );
     document.addEventListener(
         "keydown",
         (e) => {
@@ -208,7 +254,8 @@ export function mountSurface(
     window.addEventListener("resize", close, { signal });
     window.addEventListener("scroll", close, { signal, capture: true });
     try {
-        document.documentElement.append(host);
+        host.popover = "manual";
+        root.append(frame);
         host.showPopover();
         observer.observe(frame);
         animation = requestAnimationFrame(watch);
@@ -217,6 +264,7 @@ export function mountSurface(
         return;
     }
     return {
+        host,
         close,
         claim(id) {
             if (token !== id || !connected || claimed || !visible || !intact()) return;

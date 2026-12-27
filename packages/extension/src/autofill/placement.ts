@@ -18,11 +18,13 @@ export function placement(
     if (width < 278 || left < 0 || top < 0 || right > viewportWidth || bottom > viewportHeight) return;
     const cx = (button.left + button.right) / 2;
     const cy = (button.top + button.bottom) / 2;
-    const x = Math.min(Math.max(gap, cx - (cx > (left + right) / 2 ? width - 20 : 20)), viewportWidth - gap - width);
+    const align = (start: number, end: number, length: number, viewport: number, reverse: boolean) =>
+        Math.min(Math.max(gap, reverse ? end - length : start), viewport - gap - length);
+    const x = align(button.left, button.right, width, viewportWidth, cx > (left + right) / 2);
     for (let rows = multiple ? 2 : 1; rows > 0; rows--) {
         const height = 42 + rows * 72;
         if (height + 2 * gap > viewportHeight) continue;
-        const y = Math.max(gap, Math.min(viewportHeight - gap - height, cy - 20));
+        const y = align(button.top, button.bottom, height, viewportHeight, button.top + height > viewportHeight - gap);
         const options = [
             { left: x, top: bottom + gap },
             { left: x, top: top - height - gap },
@@ -37,7 +39,15 @@ export function placement(
         );
         const distance = (p: (typeof options)[number]) =>
             Math.hypot(Math.max(p.left - cx, 0, cx - p.left - width), Math.max(p.top - cy, 0, cy - p.top - height));
-        const best = options.sort((a, b) => distance(a) - distance(b))[0];
+        // Never stretch the button across another field to reach a distant edge.
+        const best = options
+            .filter(
+                (p) =>
+                    distance(p) <= 64 &&
+                    ((p.left <= button.left && p.left + width >= button.right) ||
+                        (p.top <= button.top && p.top + height >= button.bottom))
+            )
+            .sort((a, b) => distance(a) - distance(b))[0];
         if (best) return { ...best, width, height };
     }
 }
@@ -48,5 +58,58 @@ export function unchanged(a: Bounds, b: Bounds) {
         Math.abs(a.top - b.top) < 1 &&
         Math.abs(a.right - b.right) < 1 &&
         Math.abs(a.bottom - b.bottom) < 1
+    );
+}
+
+// Draw a single rounded contour from the stationary button around the picker.
+// Work along the expansion axis, then reflect/transpose for the other sides.
+export function outline(anchor: Bounds, panel: Bounds, progress: number) {
+    const horizontal = panel.left >= anchor.right || panel.right <= anchor.left;
+    const reverse = horizontal ? panel.right <= anchor.left : panel.bottom <= anchor.top;
+    const size = 26;
+    const near = horizontal
+        ? reverse
+            ? anchor.right - panel.right
+            : panel.left - anchor.left
+        : reverse
+        ? anchor.bottom - panel.bottom
+        : panel.top - anchor.top;
+    const span = horizontal ? panel.right - panel.left : panel.bottom - panel.top;
+    const start = horizontal ? panel.top - anchor.top : panel.left - anchor.left;
+    const end = horizontal ? panel.bottom - anchor.bottom : panel.right - anchor.right;
+    const from = (a: number, b: number) => a + (b - a) * progress;
+    const join = from(size / 2, near);
+    const far = from(size, near + span);
+    const upper = from(0, start);
+    const lower = from(size, size + end);
+    const radius = from(8, 14);
+    const point = (x: number, y: number) => {
+        const u = reverse ? size - x : x;
+        return horizontal ? u + " " + y : y + " " + u;
+    };
+    const line = (x: number, y: number) => "L" + point(x, y);
+    const curve = (x: number, y: number, toX: number, toY: number) => "Q" + point(x, y) + " " + point(toX, toY);
+    // Ease the two inside corners out of the flat edge of the closed button.
+    const a = Math.min(8, -upper / 2);
+    const b = Math.min(8, (lower - size) / 2);
+    return (
+        "M" +
+        point(0, 8) +
+        curve(0, 0, 8, 0) +
+        line(join - a, 0) +
+        curve(join, 0, join, -a) +
+        line(join, upper + a) +
+        curve(join, upper, join + a, upper) +
+        line(far - radius, upper) +
+        curve(far, upper, far, upper + radius) +
+        line(far, lower - radius) +
+        curve(far, lower, far - radius, lower) +
+        line(join + b, lower) +
+        curve(join, lower, join, lower - b) +
+        line(join, size + b) +
+        curve(join, size, join - b, size) +
+        line(8, size) +
+        curve(0, size, 0, size - 8) +
+        "Z"
     );
 }

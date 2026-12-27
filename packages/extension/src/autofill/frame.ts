@@ -1,5 +1,4 @@
 import browser from "webextension-polyfill";
-import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { framePort, InlineData } from "./protocol";
 
 // This web-accessible shell stays blank until both the private channel and
@@ -66,6 +65,19 @@ function start(event: MessageEvent) {
         return el;
     };
     channel.onmessage = ({ data }) => {
+        if (data === "reveal" && expires && !ended && main.hidden) {
+            main.hidden = false;
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                main.animate([{ opacity: 0 }, { opacity: 1 }], {
+                    delay: 145,
+                    duration: 100,
+                    fill: "backwards",
+                    easing: "ease-out",
+                });
+            }
+            enabledAt = performance.now() + 275;
+            return;
+        }
         if (data !== "approved" || !pending || !active()) return finish();
         port.postMessage(pending);
         pending = undefined;
@@ -85,9 +97,6 @@ function start(event: MessageEvent) {
         setTimeout(finish, expires - Date.now());
         close.setAttribute("aria-label", data.closeLabel);
         document.querySelector("header span")!.textContent = new URL(data.origin).host;
-        const icon = new DOMParser().parseFromString(appIcon, "image/svg+xml").documentElement;
-        icon.setAttribute("aria-hidden", "true");
-        document.querySelector("header")!.prepend(icon);
         for (const row of data.rows) {
             const item = document.createElement("article");
             const name = document.createElement("bdi");
@@ -96,22 +105,8 @@ function start(event: MessageEvent) {
             if (row.login) item.append(button(data.loginLabel, row.login, row.name));
             list.append(item);
         }
-        main.hidden = false;
-        // Animate the contents, keeping the checked frame stationary and the
-        // original input focused. Ignore clicks until the reveal has settled.
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            main.style.transformOrigin = event.data.x + "px " + event.data.y + "px";
-            main.animate(
-                [
-                    { transform: "scale(.08)", opacity: 0, borderRadius: "30px" },
-                    { transform: "scale(.98)", opacity: 1, offset: 0.77 },
-                    { transform: "scale(1)", opacity: 1, borderRadius: "14px" },
-                ],
-                { duration: 225, easing: "cubic-bezier(.22,.82,.22,1)" }
-            );
-        }
+        // Wait for the top frame to start expanding the actual field button.
         channel.postMessage("ready");
-        enabledAt = performance.now() + 275;
     });
     port.postMessage({ token: event.data.token });
 }

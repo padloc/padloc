@@ -16,7 +16,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         surface?.close();
         surface = undefined;
     };
-    const expand = async (field: HTMLInputElement, icon: HTMLElement, multiple: boolean) => {
+    const expand = async (field: HTMLInputElement, icon: HTMLButtonElement, multiple: boolean) => {
         if (
             attempted === field ||
             !document.hasFocus() ||
@@ -42,6 +42,10 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
                 return;
             surface = mountSurface(field, targets, token, icon, multiple, () => {
                 surface = undefined;
+                if (labels && labels.visibility === "focus" && !field.matches(":focus")) {
+                    buttons.get(field)?.remove();
+                    buttons.delete(field);
+                }
             });
         } catch {
             // A blocked frame leaves the regular launcher available.
@@ -63,6 +67,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
             schedule();
     });
     const clear = () => {
+        closePicker();
         changes.disconnect();
         clearTimeout(timer);
         timer = undefined;
@@ -81,6 +86,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         const targets = detectLogin(field);
         if (!field.matches(":focus") || !document.hasFocus() || !targets || !Object.values(targets).includes(field))
             return;
+        closePicker();
         if (labels.visibility === "focus") clear();
         // Preserve the click's user activation through the message to Chrome.
         sidebar.restoreAfterOpen(field, targets, browser.runtime.sendMessage({ type: "openFromField" }));
@@ -89,6 +95,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     const update = () => {
         timer = undefined;
         if (!labels || document.visibilityState !== "visible") return clear();
+        if (surface && document.activeElement === surface.host) return;
         const fields = new Set<HTMLInputElement>();
         if (labels.visibility === "always") {
             for (const targets of loginForms()) {
@@ -105,6 +112,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         changes.disconnect();
         for (const [field, button] of buttons) {
             if (!fields.has(field) || !button.connected()) {
+                if (surface?.host === button.host) closePicker();
                 button.remove();
                 buttons.delete(field);
             }
@@ -114,7 +122,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
             if (button) button.update(labels.shortcuts);
             else buttons.set(field, show(field, labels, open, refresh));
             if (process.env.PL_EXTENSION_INLINE_PICKER === "1") {
-                void expand(field, buttons.get(field)!.host, !labels.shortcuts);
+                void expand(field, buttons.get(field)!.button, !labels.shortcuts);
             }
         }
         if (labels.visibility === "always") {
@@ -152,7 +160,6 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         if (id !== generation) return;
         if (!next || !next.open || !labels || next.visibility !== labels.visibility || next.open !== labels.open)
             clear();
-        if (!next) closePicker();
         labels = next;
         clearTimeout(timer);
         update();
@@ -183,6 +190,9 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     window.addEventListener("scroll", schedule, true);
     window.addEventListener("resize", schedule);
     const blur = () => {
+        // Focus may move from the page into the picker. Let the surface
+        // check that transition before removing the button it lives in.
+        if (surface) return;
         if (labels && labels.visibility === "focus") dismiss();
     };
     window.addEventListener("blur", blur);
@@ -255,7 +265,7 @@ function show(
 ) {
     const host = document.createElement("span");
     host.style.cssText =
-        "all:initial!important;position:fixed!important;z-index:2147483647!important;width:26px!important;height:26px!important;";
+        "all:initial!important;position:fixed!important;z-index:2147483647!important;width:26px!important;height:26px!important;overflow:visible!important;margin:0!important;padding:0!important;border:none!important;";
     const root = host.attachShadow({ mode: "closed" });
     const button = document.createElement("button");
     button.type = "button";
@@ -378,6 +388,7 @@ function show(
     position();
     return {
         host,
+        button,
         update: (enabled: boolean) => {
             shortcutsEnabled = enabled;
             position();
