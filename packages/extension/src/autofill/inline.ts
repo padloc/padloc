@@ -158,6 +158,32 @@ export function installInlineLauncher() {
     return refresh;
 }
 
+// Sample both the launcher and the optional warning. Ignore only our own
+// overlay so it doesn't force itself outside on the next layout change.
+function fits(left: number, top: number, width: number, host: HTMLElement, field?: HTMLInputElement) {
+    if (left < 0 || left + width > innerWidth || top + 26 > innerHeight) return false;
+    for (const x of [left + 4, left + width / 2, left + width - 4]) {
+        for (const y of [top + 5, top + 13, top + 21]) {
+            let hit = document.elementsFromPoint(x, y).find((el) => el !== host);
+            for (let depth = 0; hit?.shadowRoot && depth < 10; depth++) {
+                const inner = hit.shadowRoot.elementFromPoint(x, y);
+                if (!inner || inner === hit) break;
+                hit = inner;
+            }
+            if (
+                field
+                    ? hit !== field
+                    : !hit ||
+                      hit.closest(
+                          "button,a,input,select,textarea,[role=button],[tabindex]:not([tabindex='-1']),iframe,img,video"
+                      )
+            )
+                return false;
+        }
+    }
+    return true;
+}
+
 function show(
     field: HTMLInputElement,
     labels: LauncherLabels,
@@ -211,34 +237,27 @@ function show(
         if (document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== host) return;
         open(field);
     });
-    const hide = () => host.style.setProperty("display", "none", "important");
+    const hide = () => {
+        if (host.style.display !== "none") host.style.setProperty("display", "none", "important");
+    };
     const position = () => {
         const rect = field.getBoundingClientRect();
         if (!field.isConnected || rect.width < 85 || rect.height < 16 || rect.top < 0 || rect.bottom > innerHeight)
             return hide();
         const rtl = getComputedStyle(field).direction === "rtl";
         const width = warning.isConnected ? 46 : 26;
-        const outside = rtl ? rect.left - width - 4 : rect.right + 4;
         const top = Math.max(0, rect.top + (rect.height - 26) / 2);
-        const clear = (x: number) =>
-            !document.elementFromPoint(x, top + 13)?.closest("button,a,input,select,textarea,[role=button]");
-        const room =
-            outside >= 0 && outside + width <= innerWidth && clear(outside + 13) && clear(outside + width - 13);
-        if (!room && rect.height < 26) return hide();
-        const left = room ? outside : rtl ? rect.left + 6 : rect.right - width - 6;
-        if (left < 0 || left + width > innerWidth) return hide();
-        // Keep the launcher closest to the field edge. On narrow inputs keep
-        // the warning clear of the center used for hit-testing before a fill.
-        const warningFirst = room ? rtl : !rtl;
+        const inset = rtl ? rect.left + 6 : rect.right - width - 6;
+        // Keep the center clear for the visibility check immediately before a fill.
+        const inside = rect.height >= 26 && rect.width / 2 > width + 6 && fits(inset, top, width, host, field);
+        const left = inside ? inset : rtl ? rect.left - width - 4 : rect.right + 4;
+        if (!inside && !fits(left, top, width, host)) return hide();
+        const warningFirst = inside ? !rtl : rtl;
         const offset = warningFirst ? width - 26 : 0;
         if (host.style.display === "none") host.style.removeProperty("display");
         if (host.style.left !== left + offset + "px") host.style.setProperty("left", left + offset + "px", "important");
         if (host.style.top !== top + "px") host.style.setProperty("top", top + "px", "important");
-        if (warning.isConnected) {
-            const compact = !room && rect.width <= 104;
-            warning.style.left = (warningFirst ? -20 : 28) + "px";
-            warning.style.top = !compact ? "4px" : top >= 10 ? "-10px" : "18px";
-        }
+        if (warning.isConnected) warning.style.left = (warningFirst ? -20 : 28) + "px";
     };
     document.documentElement.append(host);
     const observer = new ResizeObserver(position);
@@ -247,11 +266,23 @@ function show(
         updateWarning();
         position();
     });
-    if (field.form && field.type === "password") {
-        changes.observe(field.form, {
+    const container = field.form || field.parentElement;
+    if (container) {
+        changes.observe(container, {
             subtree: true,
             childList: true,
-            attributeFilter: ["method", "formmethod", "name", "type", "disabled", "form", "autocomplete"],
+            attributeFilter: [
+                "method",
+                "formmethod",
+                "name",
+                "type",
+                "disabled",
+                "form",
+                "autocomplete",
+                "class",
+                "style",
+                "hidden",
+            ],
         });
     }
     window.addEventListener("resize", position);

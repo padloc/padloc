@@ -1308,6 +1308,20 @@ describe(`${browserTarget} MV3 package`, () => {
         });
         document.elementFromPoint = (x, y) =>
             x < 150 ? document.querySelectorAll("input")[Math.floor(y / 40)] : document.body;
+        const reveal = document.createElement("button");
+        const adjacent = document.createElement("a");
+        document.elementsFromPoint = (x, y) => {
+            const stack: Element[] = [];
+            for (const icon of Array.from(icons())) {
+                const left = parseFloat(icon.style.left);
+                const top = parseFloat(icon.style.top);
+                if (icon.style.display !== "none" && x >= left && x < left + 26 && y >= top && y < top + 26)
+                    stack.push(icon);
+            }
+            if (reveal.isConnected && x >= 100 && x < 113 && y >= 40) stack.push(reveal);
+            if (adjacent.isConnected && x >= 150) stack.push(adjacent);
+            return [...stack, document.elementFromPoint(x, y)!];
+        };
         window.HTMLInputElement.prototype.getBoundingClientRect = function () {
             const top = Array.from(document.querySelectorAll("input")).indexOf(this) * 40;
             return { left: 0, right: 150, top, bottom: top + 32, width: 150, height: 32 } as DOMRect;
@@ -1327,8 +1341,10 @@ describe(`${browserTarget} MV3 package`, () => {
             assert.equal(icons().length, 4);
             assert.equal(document.activeElement, document.body);
             const first = icons()[0];
+            assert.equal(first.style.left, "118px", "prefer the inside trailing edge");
             await refresh("always");
             assert.equal(icons()[0], first);
+            assert.equal(first.style.left, "118px", "ignore the existing icon when rechecking placement");
             document.body.innerHTML = pair;
             await wait(160);
             assert.equal(icons().length, 2);
@@ -1340,10 +1356,31 @@ describe(`${browserTarget} MV3 package`, () => {
             await wait();
             assert.equal(icons().length, 1);
             assert.equal(icons()[0].style.top, "3px");
+            user.style.direction = "rtl";
+            await wait();
+            assert.equal(icons()[0].style.left, "6px");
             password.focus();
             await wait();
             assert.equal(icons().length, 1);
             assert.equal(icons()[0].style.top, "43px");
+            const form = password.form!;
+            assert.equal(icons()[0].style.left, "118px");
+            form.append(reveal);
+            await wait();
+            assert.equal(icons()[0].style.left, "154px", "move outside if even just the warning would collide");
+            form.append(adjacent);
+            await wait();
+            assert.equal(
+                icons()[0].style.display,
+                "none",
+                "keep adjacent controls usable when both spots are occupied"
+            );
+            form.method = "post";
+            await wait();
+            assert.equal(icons()[0].style.display, "");
+            assert.equal(icons()[0].style.left, "118px", "move back inside when the warning is no longer needed");
+            reveal.remove();
+            adjacent.remove();
             password.blur();
             assert.equal(icons().length, 0);
             await refresh("never");
