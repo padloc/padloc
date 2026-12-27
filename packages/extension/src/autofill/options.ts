@@ -1,4 +1,4 @@
-import { loginFields, matchesLogin } from "@padloc/core/src/autofill";
+import { loginFields, loginIdentifiers, matchesLogin } from "@padloc/core/src/autofill";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { isLoginEmail, LoginStep, Role } from "./protocol";
@@ -28,7 +28,7 @@ export function loginOptions(item: VaultItem, origin: string, step: LoginStep, a
         if (pair?.action === "login")
             options.push({ action: "login", username: pair.username, password: pair.password });
     }
-    const username = item.fields.filter((f) => f.value && manualRole(f.type) === "username");
+    const identifiers = loginIdentifiers(item);
     item.fields.forEach((field, index) => {
         if (allowText && field.type === FieldType.Text && field.value && (step === "login" || step === "username")) {
             options.push({ action: "username", index, username: field, manualText: true });
@@ -46,7 +46,7 @@ export function loginOptions(item: VaultItem, origin: string, step: LoginStep, a
             action,
             index,
             label,
-            username: action === "username" ? field : username.length === 1 ? username[0] : undefined,
+            username: action === "username" ? field : identifiers.length === 1 ? identifiers[0] : undefined,
             password: action === "password" ? field : undefined,
             totp: action === "totp" ? field : undefined,
         });

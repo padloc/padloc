@@ -77,7 +77,9 @@ export class SidebarTarget {
             targets.totp !== original.targets.totp
         )
             return;
-        const ring = { outline: "3px solid #20998c", outlineOffset: "2px" };
+        // Email steps often clip their input tightly inside a styled wrapper.
+        const clipped = input.parentElement && getComputedStyle(input.parentElement).overflow !== "visible";
+        const ring = { outline: "3px solid #20998c", outlineOffset: clipped ? "-3px" : "2px" };
         this.outline = input.animate([ring, ring], 5000);
     }
 

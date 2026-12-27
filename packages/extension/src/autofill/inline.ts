@@ -109,7 +109,6 @@ function show(field: HTMLInputElement, label: string, hide: () => void, open: (e
     observer.observe(field);
     window.addEventListener("resize", position);
     window.addEventListener("scroll", position, true);
-    field.addEventListener("input", hide);
     const frame = requestAnimationFrame(position);
     return () => {
         cancelAnimationFrame(frame);
@@ -117,6 +116,5 @@ function show(field: HTMLInputElement, label: string, hide: () => void, open: (e
         observer.disconnect();
         window.removeEventListener("resize", position);
         window.removeEventListener("scroll", position, true);
-        field.removeEventListener("input", hide);
     };
 }

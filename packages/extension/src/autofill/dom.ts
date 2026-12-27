@@ -53,29 +53,40 @@ export function isImplicitEmailStep(input: HTMLInputElement) {
     );
 }
 
-// Some email-first forms prepend a clipped password control. Never target it,
+// Some email-first forms include a clipped password control. Never target it,
 // and stop recognizing the email step if the control becomes interactive.
 function isClippedPassword(el: Element) {
     if (
         !(el instanceof HTMLInputElement) ||
         el.type !== "password" ||
         el.getAttribute("autocomplete") !== "current-password" ||
-        el.getAttribute("aria-hidden") !== "true" ||
-        el.tabIndex !== -1 ||
         el.value ||
         !el.parentElement
     )
         return false;
+    const inputStyle = getComputedStyle(el);
+    if (["fixed", "absolute"].includes(inputStyle.position)) return false;
+    // A later step can be mounted inside a collapsed, invisible section.
+    // Visibility alone isn't sufficient to ignore a password input.
+    if (inputStyle.visibility === "hidden") {
+        let parent: Element | null = el.parentElement;
+        for (let depth = 0; parent && parent !== el.form && depth < 6; depth++, parent = parent.parentElement) {
+            const style = getComputedStyle(parent);
+            if (
+                style.visibility === "hidden" &&
+                style.opacity === "0" &&
+                style.overflow === "hidden" &&
+                style.display !== "contents" &&
+                parent.getBoundingClientRect().height === 0
+            )
+                return true;
+        }
+    }
+    if (el.getAttribute("aria-hidden") !== "true" || el.tabIndex !== -1) return false;
     const box = el.parentElement;
     const rect = box.getBoundingClientRect();
     const style = getComputedStyle(box);
-    return (
-        rect.width === 0 &&
-        rect.height === 0 &&
-        style.display !== "contents" &&
-        style.overflow === "hidden" &&
-        !["fixed", "absolute"].includes(getComputedStyle(el).position)
-    );
+    return rect.width === 0 && rect.height === 0 && style.display !== "contents" && style.overflow === "hidden";
 }
 
 function safeForm(input: HTMLInputElement, emailStep: boolean) {
@@ -113,7 +124,9 @@ function safeForm(input: HTMLInputElement, emailStep: boolean) {
                 action === null &&
                 (el === input ||
                     isClippedPassword(el) ||
-                    el.matches('button,fieldset,input[type="hidden"],input[type="submit"],input[type="button"]'))
+                    el.matches(
+                        'button,fieldset,input[type="hidden"],input[type="submit"],input[type="button"],input[type="checkbox"]'
+                    ))
             );
         }
         return (
@@ -169,7 +182,10 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
         input.getAttribute("autocomplete") === hint &&
         accepts(input, role, emailStep);
     if (!fields.length || !fields.every(valid)) return;
-    const originalUsername = targets.username?.value;
+    // Keep this snapshot in the isolated document. A selection can replace
+    // only the values present when the suggestion was prepared.
+    const original: Values = {};
+    for (const { role, input } of fields) original[role] = input.value;
     return (values: Values, only?: "username" | "password"): Outcome => {
         // Partial fills still bind and revalidate both original controls.
         if (
@@ -187,20 +203,16 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
         const ready = (field: (typeof fields)[number]) => {
             const { role, input } = field;
             const value = values[role];
-            return (
-                value &&
-                valid(field) &&
-                (!input.value || (role === "username" && input.value === value)) &&
-                (input.maxLength < 0 || value.length <= input.maxLength)
-            );
+            return value && valid(field) && (input.maxLength < 0 || value.length <= input.maxLength);
         };
+        const expected = { ...original };
         const sameGroup = () => {
+            if (!fields.every(({ role, input }) => input.value === expected[role])) return false;
             if (!automatic) return true;
             const current = detectLogin(anchor);
             return (
                 current &&
                 Object.keys(current).length === fields.length &&
-                (!only || targets.username!.value === originalUsername) &&
                 fields.every((field) => current[field.role] === field.input && valid(field))
             );
         };
@@ -211,15 +223,16 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
             // username input handler. Check the picker again before each write.
             if (!sameGroup() || !ready(field) || (approved && !approved())) return written ? "partial" : "changed";
             const { input, role } = field;
-            if (input.value) continue;
             const value = values[role]!;
+            if (input.value === value) continue;
             Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
+            expected[role] = value;
             written = true;
             input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
             input.dispatchEvent(new Event("change", { bubbles: true }));
             if (!input.isConnected || input.value !== value) return "partial";
         }
-        return written ? "filled" : "changed";
+        return "filled";
     };
 }
 
@@ -239,8 +252,9 @@ function isHiddenTextField(input: HTMLInputElement) {
 function classify(inputs: HTMLInputElement[]): Targets | undefined {
     if (!inputs.length || inputs.some((input) => hints(input).includes("new-password"))) return;
     let fields = inputs;
-    if (inputs.length === 2 && isImplicitEmailStep(inputs[1]) && isClippedPassword(inputs[0])) {
-        fields = [inputs[1]];
+    if (inputs.length === 2) {
+        const email = inputs.find(isImplicitEmailStep);
+        if (email && inputs.some(isClippedPassword)) fields = [email];
     } else if (inputs.length > 2) {
         // Ignore hidden anti-bot text boxes only alongside an explicit sign-in pair.
         // Recheck on every detection, including immediately before each write.
@@ -275,12 +289,10 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
     )
         return;
     if (second) {
-        if (!second.value && accepts(first, "username") && accepts(second, "password"))
-            return { username: first, password: second };
+        if (accepts(first, "username") && accepts(second, "password")) return { username: first, password: second };
         return;
     }
     const tokens = hints(first);
-    if (first.value) return;
     if (tokens.includes("one-time-code") && accepts(first, "totp")) return { totp: first };
     if (tokens.includes("current-password") && accepts(first, "password")) return { password: first };
     if (

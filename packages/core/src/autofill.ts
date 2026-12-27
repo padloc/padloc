@@ -21,13 +21,19 @@ export function matchesLogin(item: VaultItem, origin: string) {
 
 export type LoginAction = "login" | "password" | "username" | "totp";
 
+// Prefer explicit usernames. Keep multiple candidates ambiguous so callers
+// can offer individual fields without guessing which account to fill.
+export function loginIdentifiers(item: VaultItem) {
+    const names = item.fields.filter((field) => field.type === FieldType.Username && field.value);
+    return names.length ? names : item.fields.filter((field) => field.type === FieldType.Email && field.value);
+}
+
 // Candidate projection is independent of the browser DOM. Ambiguous credentials
 // remain available through explicit manual field selection.
 export function loginFields(item: VaultItem, origin: string, action: LoginAction) {
     if (!matchesLogin(item, origin)) return;
     const fields = (type: FieldType) => item.fields.filter((field) => field.type === type && field.value);
-    const names = fields(FieldType.Username);
-    const identifiers = names.length ? names : fields(FieldType.Email);
+    const identifiers = loginIdentifiers(item);
     const passwords = fields(FieldType.Password);
     const codes = fields(FieldType.Totp);
     const username = identifiers.length === 1 ? identifiers[0] : undefined;

@@ -156,6 +156,34 @@ describe("active tab list", () => {
         assert.deepEqual(roles, ["username", "clear", "username", "clear", "password", "clear"]);
     });
 
+    it("prefers a populated username and falls back to email for suggestions, pairs and password labels", () => {
+        const { app, item, data } = fixture();
+        const [, username, email] = item.fields;
+        const row = () => listActions(app, data, () => {}).rows.get(item)!;
+        for (const preferred of [username, email]) {
+            assert.equal(row().suggested, preferred);
+            assert.ok(row().fields.has(email));
+            const options = loginOptions(item, origin, "login");
+            assert.equal(options.find((o) => o.action === "login")?.username, preferred);
+            assert.equal(options.find((o) => o.action === "password")?.username, preferred);
+            username.value = "";
+        }
+        const roles: string[] = [];
+        const emailStep = listActions(
+            app,
+            { ...data, action: "email" },
+            () => {},
+            (role) => {
+                roles.push(role);
+                return () => {};
+            }
+        ).rows.get(item)!;
+        assert.equal(emailStep.suggested, email);
+        assert.equal(emailStep.fields.size, 1);
+        emailStep.fields.get(email)!.highlight!()();
+        assert.deepEqual(roles, ["username"]);
+    });
+
     it("never enables fields for related hosts, other vaults or stale item versions", () => {
         const { app, item, data } = fixture();
         const fail = () => assert.fail("stale choice");
@@ -380,14 +408,72 @@ describe("autofill document", () => {
         const values = { username: "test@example.com", password: "secret" };
         assert.equal(prepare(targets)!(values), "filled");
         assert.equal(events, 2);
+        const stale = prepare(targets)!;
         targets.username!.value = "other";
         targets.password!.value = "";
-        assert.equal(prepare(targets)!(values), "changed");
+        assert.equal(stale(values), "changed");
         assert.equal(targets.password!.value, "");
         targets.username!.value = "";
         targets.username!.addEventListener("input", () => targets.password!.replaceWith(targets.password!.cloneNode()));
         assert.equal(prepare(targets)!(values), "partial");
         assert.equal(targets.password!.value, "");
+    });
+    it("allows explicit field and login replacements without resubmitting or rewriting identical values", () => {
+        document.body.innerHTML = '<form method="post"><input autocomplete="username"><input type="password"></form>';
+        const [name, password] = Array.from(document.querySelectorAll("input"));
+        name.value = "previous";
+        password.value = "previous password";
+        password.focus();
+        const events: EventTarget[] = [];
+        document.addEventListener("input", (event) => events.push(event.target!));
+        document.addEventListener("submit", () => assert.fail("submitted"));
+        const { messages, target, disconnect } = observeSidebar();
+        assert.equal(messages[0].action, "login");
+        assert.ok(!JSON.stringify(messages).includes("previous"));
+        assert.equal(target.claim(messages[0].token)!.write({ password: "new" }, "password"), "filled");
+        assert.equal(name.value, "previous");
+        assert.equal(password.value, "new");
+        disconnect();
+        const choose = () => prepare(detectLogin()!, true)!;
+        assert.equal(choose()({ username: "new user" }, "username"), "filled");
+        assert.equal(name.value, "new user");
+        assert.equal(password.value, "new");
+        const values = { username: "different", password: "different password" };
+        assert.equal(choose()(values), "filled");
+        assert.equal(name.value, values.username);
+        assert.equal(password.value, values.password);
+        assert.equal(choose()(values), "filled");
+        assert.deepEqual(events, [password, name, name, password]);
+    });
+
+    it("rejects stale replacements and never overwrites a password changed by the username event", () => {
+        document.body.innerHTML = '<form><input value="old"><input type="password" value="old password"></form>';
+        const [name, password] = Array.from(document.querySelectorAll("input"));
+        const values = { username: "next", password: "next password" };
+        const choose = () => prepare(detectLogin()!, true)!;
+        const stale = choose();
+        password.value = "edited";
+        assert.equal(stale(values), "changed");
+        assert.equal(stale({ username: "next" }, "username"), "changed");
+        assert.equal(stale({ password: "next password" }, "password"), "changed");
+        assert.equal(name.value, "old");
+        assert.equal(password.value, "edited");
+        name.addEventListener("input", () => (password.value = "page change"));
+        assert.equal(choose()(values), "partial");
+        assert.equal(password.value, "page change");
+    });
+
+    it("allows a new selection on populated single-step fields", () => {
+        for (const [markup, role, value] of [
+            ['autocomplete="username"', "username", "new"],
+            ['type="password" autocomplete="current-password"', "password", "secret"],
+            ['autocomplete="one-time-code"', "totp", "123456"],
+        ] as const) {
+            document.body.innerHTML = `<form><input ${markup} value="old"></form>`;
+            const input = document.querySelector("input")!;
+            assert.equal(prepare(detectLogin()!, true)!({ [role]: value }), "filled");
+            assert.equal(input.value, value);
+        }
     });
     it("stops a full login if the picker loses approval during the username event", () => {
         document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
@@ -553,7 +639,70 @@ describe("autofill document", () => {
         assert.equal(prepare(targets, true)!(values), "filled");
         assert.equal(username.value, values.username);
         assert.equal(placeholder.value, "");
+        assert.deepEqual(detectLogin(), { username });
+        const { messages, preview, disconnect } = observeSidebar();
+        let outlined = false;
+        username.animate = () => {
+            outlined = true;
+            return { cancel() {} } as Animation;
+        };
+        preview({ token: messages[0].token, role: "username" });
+        assert.ok(outlined);
+        disconnect();
+        assert.equal(prepare(detectLogin()!, true)!({ username: "other@example.com" }), "filled");
+        assert.equal(username.value, "other@example.com");
+    });
+    it("limits a collapsed Atlassian-style step to the email and invalidates it on expansion", () => {
+        document.body.innerHTML = `<form id="form-login">
+            <div style="overflow:hidden"><input type="email" name="username" autocomplete="username"></div>
+            <section style="visibility:hidden;opacity:0;overflow:hidden;height:0">
+                <div><input type="password" name="password" autocomplete="current-password"></div>
+                <button type="button">Show</button>
+            </section>
+            <input type="checkbox" name="remember"><button type="submit">Continue</button>
+        </form>`;
+        const [username, password, remember] = Array.from(document.querySelectorAll("input"));
+        const section = document.querySelector("section")!;
+        const rect = section.getBoundingClientRect();
+        section.getBoundingClientRect = () => ({ ...rect, height: 0 });
+        username.focus();
+        assert.deepEqual(detectLogin(), { username });
+        const { messages, preview, disconnect } = observeSidebar();
+        let offset: string | undefined;
+        username.animate = (frames) => {
+            offset = (frames as Keyframe[])[0].outlineOffset as string;
+            return { cancel() {} } as Animation;
+        };
+        preview({ token: messages[0].token, role: "username" });
+        assert.equal(offset, "-3px");
+        disconnect();
+        const values = { username: "test@example.com" };
+        const stale = prepare(detectLogin()!, true)!;
+        section.style.visibility = "visible";
         assert.equal(detectLogin(), undefined);
+        assert.equal(stale(values), "changed");
+        section.style.visibility = "hidden";
+        password.value = "existing";
+        assert.equal(detectLogin(), undefined);
+        password.value = "";
+        remember.setAttribute("formmethod", "get");
+        assert.equal(detectLogin(), undefined);
+        remember.removeAttribute("formmethod");
+        assert.equal(prepare(detectLogin()!, true)!({ username: "handle" }), "changed");
+        assert.equal(prepare(detectLogin()!, true)!(values), "filled");
+        assert.equal(password.value, "");
+        assert.equal(remember.checked, false);
+    });
+    it("blocks a Discord-style implicit GET login even with explicit credential hints", () => {
+        document.body.innerHTML = `<form>
+            <input name="email" autocomplete="username webauthn">
+            <input type="password" name="password" autocomplete="current-password">
+            <button type="submit">Log In</button>
+        </form>`;
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        assert.equal(detectLogin(username), undefined);
+        assert.equal(detectLogin(password), undefined);
+        assert.equal(prepare({ password }), undefined);
     });
     it("rechecks the original email step when the form changes while the picker is open", () => {
         document.body.innerHTML = '<form><input type="email" name="user" autocomplete="username"></form>';

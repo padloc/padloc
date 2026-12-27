@@ -27,8 +27,11 @@ distributing updates.
 Grant the extension access to the site and reload existing tabs. The toolbar
 popup opens the vault list for the active site when there are matches. This view
 shows fields even when they are hidden in other lists. Choose **Fill login** for
-a pair, or select an individual field marked **Click to fill**. For split
-sign-ins, choose a field at each step. Padloc never submits the form.
+a pair, or select an individual field marked **Click to fill**. Selecting a
+field replaces only that input, even if it already contains a value. Choosing
+**Fill login** can replace both inputs. Padloc checks that the original inputs
+and their values still match the suggestion before writing. For split sign-ins,
+choose a field at each step. Padloc never submits the form.
 
 In Chrome, Edge and Firefox, **Open in sidebar** keeps the full Padloc app
 beside the page. It is the last button in the popup's bottom navigation, or at
@@ -43,13 +46,14 @@ suggestion updates do not extend the auto-lock timer. Close the sidebar or lock
 Padloc before sharing your screen, since account names and one-time codes stay
 visible while the page has focus.
 
-For a full login, store the identifier in a **Username** or **Email Address**
-field and the password in a **Password** field. Padloc uses the field type,
-regardless of its label. An item with one password and no such identifier offers
-a password-only fill on a two-field form and leaves the username untouched. When
-a recognized username input on a safe POST form has focus, you can explicitly
-choose a **Text** field in the matching list. Padloc never suggests plain text
-or includes it in a full login.
+For a full login, store the identifier in a **Username** field and the password
+in a **Password** field. If no username has a value, Padloc uses an **Email
+Address** field instead. Padloc uses the field type, regardless of its label. An
+item with one password and no such identifier offers a password-only fill on a
+two-field form and leaves the username untouched. When a recognized username
+input on a safe POST form has focus, you can explicitly choose a **Text** field
+in the matching list. Padloc never suggests plain text or includes it in a full
+login.
 
 Enable **Settings → Extension → Show Padloc on sign-in fields** for a shortcut
 beside focused fields. Clicking the icon opens the sidebar in Chromium. If it

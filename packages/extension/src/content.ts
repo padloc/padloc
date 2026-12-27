@@ -70,10 +70,12 @@ function install() {
         const port = browser.runtime.connect({ name: fillPort + data.token });
         const action = loginStep(targets);
         const user = targets?.username;
-        const eligible = () =>
-            user &&
-            /(?:^|\s)webauthn\s*$/i.test(user.getAttribute("autocomplete") || "") &&
-            detectLogin()?.username === user;
+        const eligible = () => {
+            if (!user || !/(?:^|\s)webauthn\s*$/i.test(user.getAttribute("autocomplete") || "")) return false;
+            const login = detectLogin();
+            // Explicit field replacement doesn't extend conditional passkey eligibility.
+            return login?.username === user && !(login.password || user).value;
+        };
         const pending = !role && !panel && eligible() ? conditional.pending : undefined;
         port.postMessage({
             action,
