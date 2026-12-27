@@ -16,7 +16,7 @@ import type { PasskeyApprovalDialog } from "./passkeys/dialog";
 
 import { Sidebar, isSidebar, sidebarButton } from "./sidebar";
 import { ListSession } from "./autofill/list-session";
-import type { FieldFocus } from "./autofill/protocol";
+import type { FieldFocus, SidebarDestination } from "./autofill/protocol";
 
 const notifyStateChanged = debounce(() => {
     browser.runtime.sendMessage({
@@ -52,15 +52,21 @@ export class ExtensionApp extends App {
         this._listSession = undefined;
     }
 
-    private _showMatches(explicit = false) {
+    private _browsingAll = false;
+
+    private _showMatches(destination?: SidebarDestination) {
         // Never interrupt edits, multi-select or a dialog in progress.
         if (/\/(edit|new)$/.test(this.router.path) || this._items?.selecting || this.classList.contains("dialog-open"))
             return;
-        if (explicit) {
+        this._browsingAll = destination === "browseItems" || destination === "createItem";
+        if (destination) {
             this._closeMenu();
             if (this.router.path === "items") this._items?.cancelSearch();
         }
-        if (explicit || this._matchingItems.length) this.router.go("items", { host: "true" }, true);
+        if (this._browsingAll) {
+            this.router.go("items", {}, true);
+            if (destination === "createItem") void this._newItem();
+        } else if (destination || this._matchingItems.length) this.router.go("items", { host: "true" }, true);
         else if (this.router.params.host) this.router.go("items", {}, true);
     }
 
@@ -77,6 +83,7 @@ export class ExtensionApp extends App {
                 this._items.activeTabActions = actions;
                 if (
                     actions?.additionalItems.length &&
+                    !this._browsingAll &&
                     !this._matchingItems.length &&
                     this.router.path === "items" &&
                     !this.router.params.search
@@ -116,13 +123,13 @@ export class ExtensionApp extends App {
         this._stopSidebar();
         let previous: Tabs.Tab | undefined;
         const sidebar = (this._sidebar = new Sidebar(
-            (tab, explicit) => {
+            (tab, destination) => {
                 if (this._unlockId !== id || this.app.state.locked) return;
-                if (!explicit && previous && previous.id === tab.id && previous.url === tab.url) return;
+                if (!destination && previous && previous.id === tab.id && previous.url === tab.url) return;
                 previous = tab;
                 const url = tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined;
                 this.app.state.context.browser = { url };
-                this._showMatches(explicit);
+                this._showMatches(destination);
                 this.app.publish();
             },
             (tab, field) => {

@@ -1,7 +1,7 @@
 import { InputHighlight } from "./highlight";
 import type { Runtime } from "webextension-polyfill";
 import { detectLogin, isPostForm, prepare, sameTargets, Targets } from "./dom";
-import { FieldFocus, LoginStep, Role } from "./protocol";
+import { FieldFocus, LoginStep, Role, SidebarDestination } from "./protocol";
 
 export function loginStep(targets: Targets): LoginStep {
     if (targets.username && targets.password) return "login";
@@ -34,11 +34,20 @@ function activeField() {
 export class SidebarTarget {
     private stop?: () => void;
     private pendingFocus?: () => void;
-    private showSuggestions?: () => void;
+    private navigate?: (destination: SidebarDestination) => void;
+
+    get connected() {
+        return !!this.stop;
+    }
 
     // Only the unlocked sidebar connects. A popup, lock screen or later unlock
     // must not redirect keyboard input back into the page.
-    restoreAfterOpen(field: HTMLInputElement, targets: Targets, opened: Promise<unknown>) {
+    restoreAfterOpen(
+        field: HTMLInputElement,
+        targets: Targets,
+        opened: Promise<unknown>,
+        destination: SidebarDestination = "showSuggestions"
+    ) {
         const url = location.href;
         const events = new AbortController();
         const cancel = () => {
@@ -46,7 +55,7 @@ export class SidebarTarget {
             window.clearTimeout(timeout);
             if (this.pendingFocus === restore) this.pendingFocus = undefined;
         };
-        const timeout = window.setTimeout(cancel, 1000);
+        const timeout = window.setTimeout(cancel, destination === "showSuggestions" ? 1000 : 5000);
         const restore = () => {
             if (events.signal.aborted) return;
             cancel();
@@ -55,11 +64,11 @@ export class SidebarTarget {
                 location.href === url &&
                 activeField() === field &&
                 sameTargets(targets, detectLogin(field));
-            if (!this.showSuggestions || !unchanged()) return;
+            if (!this.navigate || !unchanged()) return;
             // Navigate only for a successful, explicit launcher click. Ordinary
             // focus updates must leave other views in the sidebar alone.
-            this.showSuggestions();
-            if (document.hasFocus()) return;
+            this.navigate(destination);
+            if (destination !== "showSuggestions" || document.hasFocus()) return;
             // Chrome can keep the input active while moving keyboard focus into
             // the panel. Request focus once, without reactivating a tab or window.
             window.focus();
@@ -113,11 +122,11 @@ export class SidebarTarget {
             clearTimeout(timer);
             this.current = undefined;
             this.stop = undefined;
-            this.showSuggestions = undefined;
+            this.navigate = undefined;
             port.disconnect();
         };
         this.stop = stop;
-        this.showSuggestions = () => port.postMessage({ type: "showSuggestions" });
+        this.navigate = (type) => port.postMessage({ type });
         this.pendingFocus?.();
         port.onDisconnect.addListener(stop);
         port.onMessage.addListener((message) => {

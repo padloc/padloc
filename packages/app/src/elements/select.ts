@@ -30,6 +30,10 @@ export class Select<T = any> extends LitElement {
     @property({ type: Boolean, reflect: true })
     disabled = false;
 
+    // Let the browser draw the menu outside a constrained iframe.
+    @property({ type: Boolean, attribute: "native-picker" })
+    nativePicker = false;
+
     @property({ reflect: true })
     label?: string;
 
@@ -108,8 +112,8 @@ export class Select<T = any> extends LitElement {
                 pointer-events: none;
             }
 
-            select,
-            select::picker(select) {
+            select[data-rich],
+            select[data-rich]::picker(select) {
                 appearance: base-select;
             }
 
@@ -225,7 +229,10 @@ export class Select<T = any> extends LitElement {
     render() {
         const { options, selectedIndex, label, icon } = this;
 
-        const rich = CSS.supports("appearance", "base-select") && CSS.supports("selector(select::picker(select))");
+        const rich =
+            !this.nativePicker &&
+            CSS.supports("appearance", "base-select") &&
+            CSS.supports("selector(select::picker(select))");
         // Native selectedcontent clones the option on selection, but can miss
         // updates to its contents while the selected index stays the same.
         const selected = options[selectedIndex]?.content;
@@ -242,6 +249,7 @@ export class Select<T = any> extends LitElement {
                     id="control"
                     aria-label=${this.accessibleLabel || nothing}
                     class=${fallback ? "tap overlay" : "tap"}
+                    ?data-rich=${rich}
                     ?disabled=${this.disabled}
                     @keydown=${this._onKeyDown}
                     @change=${() => this._changed()}

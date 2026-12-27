@@ -4,7 +4,7 @@ import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
 import { SidebarTarget, loginStep, focusedRole, allowsText } from "./autofill/sidebar-target";
 import { InputHighlight } from "./autofill/highlight";
-import { prepare, detectLogin } from "./autofill/dom";
+import { prepare, detectLogin, supportsPasskeyAutofill } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 
 function install() {
@@ -80,7 +80,7 @@ function install() {
         const action = role || loginStep(targets);
         const user = targets?.username;
         const eligible = () => {
-            if (!user || !/(?:^|\s)webauthn\s*$/i.test(user.getAttribute("autocomplete") || "")) return false;
+            if (!user || !supportsPasskeyAutofill(user)) return false;
             const login = detectLogin();
             // Explicit field replacement doesn't extend conditional passkey eligibility.
             return login?.username === user && !(login.password || user).value;
@@ -121,7 +121,8 @@ function install() {
             cleanup();
             const valid =
                 current() &&
-                (!inline || (!msg.assertion && !msg.manualText && inline.approved())) &&
+                (!inline ||
+                    (!msg.assertion && !msg.manualText && inline.approved() && inline.accepts(msg.values, msg.only))) &&
                 (!panel || (!msg.assertion && panel.valid())) &&
                 (!shortcut || (!msg.assertion && !msg.manualText)) &&
                 (!msg.manualText || (!role && allowsText(targets))) &&
@@ -134,6 +135,7 @@ function install() {
                     : "changed"
                 : write(msg.values, msg.only);
             port.postMessage(result);
+            if (result === "filled") inline?.advance();
         });
         return Promise.resolve(true);
     });

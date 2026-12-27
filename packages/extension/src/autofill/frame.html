@@ -4,141 +4,104 @@
         <meta charset="utf-8" />
         <title>Padloc</title>
         <style>
-            @font-face {
-                font-family: Nunito;
-                src: url("Nunito-600.woff2");
-                font-weight: 600;
-            }
-            :root {
-                color-scheme: light dark;
-                --paper: #fff;
-                --ink: #212a33;
-                --muted: #526371;
-                --line: #e1e7eb;
-                --hover: #f0f5f6;
-                --tint: #e5f7f5;
-                --border: #a4d9d4;
-                --teal: #076f68;
-                --strong: #cff0ec;
-                font: 600 13px/1.2 Nunito, system-ui, sans-serif;
-                user-select: none;
-            }
-            @media (prefers-color-scheme: dark) {
-                :root {
-                    --paper: #222830;
-                    --ink: #fafbfd;
-                    --muted: #bdc9d2;
-                    --line: #39434c;
-                    --hover: #343d46;
-                    --tint: #193e3e;
-                    --border: #396963;
-                    --teal: #8de5db;
-                    --strong: #265651;
-                }
-            }
-            * {
-                box-sizing: border-box;
-            }
             body {
                 margin: 0;
                 overflow: hidden;
                 background: transparent;
+                color-scheme: light dark;
+                color: var(--color-foreground);
+                font: var(--font-weight-default) 14px/1.2 var(--font-family), var(--font-family-fallback);
+                letter-spacing: var(--letter-spacing);
+                user-select: none;
             }
             main {
+                box-sizing: border-box;
                 height: 100vh;
-                background: var(--paper);
-                color: var(--ink);
-                padding: 1px;
+                padding: 5px 10px 9px;
+                background: var(--color-background);
                 border-radius: 13px;
                 overflow: hidden;
             }
+            main:not([hidden]) {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
             header {
-                height: 42px;
+                flex: 0 0 36px;
                 display: flex;
                 align-items: center;
-                gap: 7px;
-                padding: 0 7px;
-                border-bottom: 1px solid var(--line);
+                justify-content: flex-end;
+                font-size: 15px;
+                font-weight: var(--header-title-weight);
             }
-            select,
-            bdi {
+            pl-select,
+            header bdi {
                 flex: 1;
                 min-width: 0;
-                font: inherit;
-                font-size: 15px;
-                padding-inline: 5px;
+            }
+            header bdi {
+                padding-inline: var(--spacing);
+            }
+            bdi {
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
-            select {
-                color: inherit;
-                background: transparent;
-                border: none;
-                border-radius: 7px;
-                height: 30px;
-                cursor: pointer;
+            header pl-select {
+                margin-inline-end: var(--spacing);
             }
-            option {
-                background: var(--paper);
-                color: var(--ink);
+            #unlock {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: max-content;
+                max-width: calc(100% - 20px);
             }
             section {
+                flex: 1;
                 display: grid;
-                grid-auto-flow: column;
-                grid-auto-columns: minmax(0, 1fr);
-                height: calc(100% - 42px);
-                gap: 8px;
-                padding: 9px 12px;
+                grid-template-columns: minmax(0, 1fr);
+                align-content: center;
+                gap: var(--spacing);
             }
-            button {
+            pl-button > * {
+                pointer-events: none;
+            }
+            .action {
+                display: flex;
+                align-items: center;
+                gap: var(--spacing);
+                width: 100%;
+                min-width: 0;
+                text-align: start;
+            }
+            .action pl-icon {
+                flex: none;
+            }
+            #unlock .action,
+            #open-padloc .action {
+                justify-content: center;
+            }
+            kbd {
+                margin-inline-start: auto;
+                white-space: nowrap;
                 font: inherit;
-                color: inherit;
-                background: transparent;
-                border-radius: 8px;
-                cursor: pointer;
-                border: 1px solid var(--line);
-                transition: background 100ms, transform 100ms;
-            }
-            select:hover,
-            button:hover,
-            button:focus-visible {
-                background: var(--hover);
-            }
-            button:active {
-                transform: scale(0.97);
-            }
-            select:focus-visible,
-            button:focus-visible {
-                outline: 2px solid var(--teal);
-            }
-            section button:last-child {
-                background: var(--tint);
-                color: var(--teal);
-                border-color: var(--border);
-            }
-            section button:last-child:hover {
-                background: var(--strong);
-            }
-            #close {
-                color: var(--muted);
-                font: 18px/1 system-ui;
-                width: 26px;
-                height: 26px;
-                border: none;
-                padding: 0;
-            }
-            @media (prefers-reduced-motion: reduce) {
-                button {
-                    transition: none;
-                    transform: none !important;
-                }
+                font-size: var(--font-size-small);
+                font-weight: var(--font-weight-semibold);
+                padding: 1px 4px;
+                background: color-mix(in srgb, currentColor 7%, transparent);
+                border-radius: 4px;
             }
         </style>
     </head>
     <body>
         <main hidden>
-            <header><button id="close" type="button">×</button></header>
+            <header>
+                <pl-button class="transparent round skinny" id="open"><pl-icon icon="sidebar"></pl-icon></pl-button>
+                <pl-button class="transparent round skinny" id="close"><pl-icon icon="close"></pl-icon></pl-button>
+            </header>
             <section></section>
         </main>
     </body>

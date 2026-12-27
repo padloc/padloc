@@ -5,17 +5,24 @@ export const framePath = "inline.html";
 export interface InlineRow {
     name: string;
     field: string;
+    fieldLabel: string;
+    fieldIcon: string;
     login?: string;
 }
-export interface InlineData {
+export type SidebarDestination = "showSuggestions" | "createItem" | "browseItems";
+export function isSidebarDestination(value: unknown): value is SidebarDestination {
+    return value === "showSuggestions" || value === "createItem" || value === "browseItems";
+}
+export type InlineData = {
     origin: string;
     expires: number;
-    rows: InlineRow[];
-    itemsLabel: string;
-    fieldLabel: string;
-    loginLabel: string;
+    openLabel: string;
     closeLabel: string;
-}
+} & (
+    | { locked: true }
+    | { emptyLabel: string; createLabel: string; browseLabel: string }
+    | { rows: InlineRow[]; itemsLabel: string; loginLabel: string; openPadlocLabel: string }
+);
 export const fillPort = "padloc-fill:";
 export const lifetime = 30000;
 export type Role = "password" | "username" | "totp";
@@ -29,10 +36,9 @@ export function isPreviewRole(role: unknown): role is LoginAction {
 
 export interface LauncherLabels {
     visibility: "always" | "focus";
+    expand?: "click" | "focus";
     shortcuts: boolean;
     open: string;
-    fieldLabel: string;
-    loginLabel: string;
 }
 
 // Only a single email address can be offered for an email-only step.

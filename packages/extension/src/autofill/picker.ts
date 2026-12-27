@@ -4,7 +4,7 @@ import type { PasskeyProvider } from "../passkeys/provider";
 import type { ShortcutAction } from "./shortcut";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
-import { loginOrigin, matchesLogin } from "@padloc/core/src/autofill";
+import { loginOrigin } from "@padloc/core/src/autofill";
 import { loginOptions, Option } from "./options";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
@@ -69,7 +69,7 @@ export class LoginPicker {
 
     private grants = new Map<
         number,
-        { token: string; documentId: string; url: string; windowId: number; unlockId: string; until: number }
+        { token: string; documentId: string; url: string; windowId: number; unlockId?: string; until: number }
     >();
 
     async grant(tab: Tabs.Tab, documentId: string) {
@@ -77,21 +77,15 @@ export class LoginPicker {
         if (id === undefined || !url || windowId === undefined) return false;
         const unlock = await this.restore();
         const origin = loginOrigin(url);
-        if (
-            !unlock ||
-            !origin ||
-            !passkeyVaults(this.app).some((vault) => {
-                for (const item of vault.items) if (matchesLogin(item, origin)) return true;
-                return false;
-            })
-        )
-            return false;
+        if (!origin || !this.app.account) return false;
+        // Mount the same frame whether locked, empty or matched. Only the
+        // authenticated extension frame should learn which view to display.
         const grant = {
             token: crypto.randomUUID(),
             documentId,
             url,
             windowId,
-            unlockId: unlock.unlockId,
+            unlockId: unlock?.unlockId,
             until: Date.now() + 5000,
         };
         this.grants.set(id, grant);
@@ -206,8 +200,8 @@ export class LoginPicker {
         port.onMessage.addListener(start);
     }
 
-    // Send only item names and opaque actions to the authenticated extension
-    // frame. Keep the rest of each record, including usernames, in the worker.
+    // Send only display labels, icons and opaque actions to the authenticated
+    // frame. Field values, including usernames, stay in the worker.
     private inlineRows(target: FillSession) {
         const { refs } = this.candidates({ origin: target.origin, action: target.action, request: undefined }, false);
         const groups = new Map<string, Candidate[]>();
@@ -234,10 +228,18 @@ export class LoginPicker {
             // Keep ambiguous fields in the extension's full matching list.
             if (choices.length !== 1) continue;
             const field = choices[0];
+            if (field.action === "passkey" || field.index === undefined) continue;
+            const source = item.fields[field.index];
             const login = group.find((ref) => ref.action === "login");
             allowed.set(field.id, field);
             if (login) allowed.set(login.id, login);
-            rows.push({ name: item.name, field: field.id, login: login?.id });
+            rows.push({
+                name: item.name,
+                field: field.id,
+                fieldLabel: $l("Fill {0}", source.name.trim() || source.def.name),
+                fieldIcon: source.icon,
+                login: login?.id,
+            });
         }
         return { rows, allowed };
     }
@@ -307,25 +309,44 @@ export class LoginPicker {
                     return;
                 }
                 target.onClose = close;
-                const { rows, allowed } = this.inlineRows(target);
-                if (!rows.length) return;
+                const common = {
+                    origin: target.origin,
+                    closeLabel: $l("Close"),
+                    expires: Math.min(Date.now() + lifetime, unlock?.expiresAt ?? Infinity),
+                };
+                const items = unlock && this.inlineRows(target);
+                if (!unlock || !items?.rows.length) {
+                    // Navigation only. Neither view can submit a fill action.
+                    port.onMessage.addListener(close);
+                    const view: InlineData = unlock
+                        ? {
+                              ...common,
+                              openLabel: $l("Open in sidebar"),
+                              emptyLabel: $l("No matching items found"),
+                              createLabel: $l("Create Item"),
+                              browseLabel: $l("Browse Items"),
+                          }
+                        : { ...common, locked: true, openLabel: $l("Unlock Padloc") };
+                    port.postMessage(view);
+                    return true;
+                }
+                const { rows, allowed } = items;
                 const choose = (key: unknown) => {
                     port.onMessage.removeListener(choose);
                     const ref = typeof key === "string" && allowed.get(key);
                     if (!ref) return close();
                     void this.run(async () => {
-                        if ((await active()) && !closed && target.active) await this.fill(target, grant.unlockId, ref);
+                        if ((await active()) && !closed && target.active) await this.fill(target, unlock.unlockId, ref);
                     }).then(close, close);
                 };
                 port.onMessage.addListener(choose);
                 port.postMessage({
-                    origin: target.origin,
+                    ...common,
                     rows,
                     itemsLabel: $l("Items"),
-                    fieldLabel: $l("Fill Field"),
+                    openLabel: $l("Open in sidebar"),
+                    openPadlocLabel: $l("Open Padloc"),
                     loginLabel: $l("Fill Login"),
-                    closeLabel: $l("Close"),
-                    expires: Math.min(Date.now() + lifetime, unlock.expiresAt ?? Infinity),
                 } satisfies InlineData);
                 return true;
             }).then((shown) => {

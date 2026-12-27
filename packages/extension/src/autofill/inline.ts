@@ -2,9 +2,9 @@ import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { mountSurface, Surface } from "./surface";
 import { detectLogin, loginForms, sameTargets } from "./dom";
-import { shortcutAction, ShortcutTarget } from "./shortcut";
+import type { ShortcutTarget } from "./shortcut";
 import type { SidebarTarget } from "./sidebar-target";
-import type { LauncherLabels } from "./protocol";
+import type { LauncherLabels, SidebarDestination } from "./protocol";
 
 // The launcher gets a shortcut availability flag, never account data or a count.
 export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: ShortcutTarget) {
@@ -12,13 +12,15 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     let generation = 0;
     let surface: Surface | undefined;
     let attempted: HTMLInputElement | undefined;
+    let expansion = 0;
     const closePicker = () => {
+        expansion++;
         surface?.close();
         surface = undefined;
     };
-    const expand = async (field: HTMLInputElement, icon: HTMLButtonElement) => {
+    const expand = async (field: HTMLInputElement, icon: HTMLButtonElement, clicked = false) => {
         if (
-            attempted === field ||
+            (!clicked && attempted === field) ||
             !document.hasFocus() ||
             !field.matches(":focus") ||
             !icon.getBoundingClientRect().width
@@ -29,26 +31,32 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         const value = field.value;
         attempted = field;
         closePicker();
+        const current = expansion;
         try {
             const token = await browser.runtime.sendMessage({ type: "beginInline" });
             if (
-                typeof token !== "string" ||
+                current !== expansion ||
                 attempted !== field ||
+                !document.hasFocus() ||
+                !field.matches(":focus") ||
                 value !== field.value ||
                 !icon.isConnected ||
                 !icon.getBoundingClientRect().width ||
                 !sameTargets(targets, detectLogin(field))
             )
                 return;
-            surface = mountSurface(field, targets, token, icon, () => {
+            if (typeof token !== "string") {
+                if (clicked) open(field);
+                return;
+            }
+            surface = mountSurface(field, targets, token, icon, shortcuts, sidebar.connected, open, () => {
                 surface = undefined;
-                if (labels && labels.visibility === "focus" && !field.matches(":focus")) {
-                    buttons.get(field)?.remove();
-                    buttons.delete(field);
-                }
             });
+            // When there is no safe space for the frame, keep a deliberate
+            // icon click useful. Focus alone never launches browser UI.
+            if (clicked && !surface) open(field);
         } catch {
-            // A blocked frame leaves the regular launcher available.
+            // The extension may have been reloaded while waiting for the grant.
         }
     };
     let timer: number | undefined;
@@ -67,6 +75,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
             schedule();
     });
     const clear = () => {
+        attempted = undefined;
         closePicker();
         changes.disconnect();
         clearTimeout(timer);
@@ -75,7 +84,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         buttons.clear();
     };
 
-    const open = (field: HTMLInputElement) => {
+    const open = (field: HTMLInputElement, destination?: SidebarDestination) => {
         if (!labels || !buttons.has(field)) return;
         // An always-visible icon can be clicked before focus, even on a page
         // with several forms. Bind to that field and check for focus redirects.
@@ -86,10 +95,24 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         const targets = detectLogin(field);
         if (!field.matches(":focus") || !document.hasFocus() || !targets || !Object.values(targets).includes(field))
             return;
+        attempted = field;
         closePicker();
         if (labels.visibility === "focus") clear();
         // Preserve the click's user activation through the message to Chrome.
-        sidebar.restoreAfterOpen(field, targets, browser.runtime.sendMessage({ type: "openFromField" }));
+        const opened =
+            destination && sidebar.connected
+                ? Promise.resolve("sidebar")
+                : browser.runtime.sendMessage({ type: destination ? "openInlineSidebar" : "openFromField" });
+        sidebar.restoreAfterOpen(field, targets, opened, destination);
+    };
+
+    const clickIcon = (field: HTMLInputElement) => {
+        if (process.env.PL_EXTENSION_INLINE_PICKER !== "1" || !labels || !labels.expand) return open(field);
+        const icon = buttons.get(field);
+        if (!icon) return;
+        if (surface?.host === icon.host) return closePicker();
+        if (!field.matches(":focus")) field.focus({ preventScroll: true });
+        void expand(field, icon.button, true);
     };
 
     const update = () => {
@@ -119,9 +142,9 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         }
         for (const field of fields) {
             const button = buttons.get(field);
-            if (button) button.update(labels.shortcuts);
-            else buttons.set(field, show(field, labels, open, refresh));
-            if (process.env.PL_EXTENSION_INLINE_PICKER === "1") {
+            if (button) button.update();
+            else buttons.set(field, show(field, labels, clickIcon, refresh));
+            if (process.env.PL_EXTENSION_INLINE_PICKER === "1" && labels.expand === "focus") {
                 void expand(field, buttons.get(field)!.button);
             }
         }
@@ -158,7 +181,14 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
             // The extension may have been reloaded.
         }
         if (id !== generation) return;
-        if (!next || !next.open || !labels || next.visibility !== labels.visibility || next.open !== labels.open)
+        if (
+            !next ||
+            !next.open ||
+            !labels ||
+            next.visibility !== labels.visibility ||
+            next.expand !== labels.expand ||
+            next.open !== labels.open
+        )
             clear();
         labels = next;
         clearTimeout(timer);
@@ -177,7 +207,8 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
                 labels && labels.shortcuts
                     ? (token, action) => browser.runtime.sendMessage({ type: "fillShortcut", token, action })
                     : undefined,
-                open
+                open,
+                surface?.shortcut
             );
         },
         true
@@ -209,7 +240,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         "keydown",
         (event) => {
             if (event.key === "Escape") {
-                if (surface) closePicker();
+                if (labels && labels.expand) closePicker();
                 else dismiss();
             }
         },
@@ -232,7 +263,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     return { refresh, closePicker, claim: (token: string) => surface?.claim(token) };
 }
 
-// Ignore our own overlay when checking for controls under the launcher or hints.
+// Ignore our own overlay when checking for controls under the launcher.
 function fits(left: number, top: number, width: number, host: HTMLElement, field?: HTMLInputElement) {
     if (left < 0 || left + width > innerWidth || top + 26 > innerHeight) return false;
     for (const x of [left + 4, left + width / 2, left + width - 4]) {
@@ -282,61 +313,7 @@ function show(
     icon.setAttribute("aria-hidden", "true");
     button.append(icon);
     root.append(button);
-    const hints = document.createElement("span");
-    hints.setAttribute("aria-hidden", "true");
-    hints.style.cssText =
-        "position:absolute;top:2px;height:22px;display:none;align-items:center;gap:8px;white-space:nowrap;pointer-events:none;user-select:none;z-index:-1;box-sizing:border-box;font:500 11px/1 system-ui;color:#186d68;background:#f1fbfa;border:1px solid #9ed5d1;border-radius:6px;direction:ltr";
-    const mac = /Mac/.test(navigator.platform);
-    const keyHint = (label: string, keys: string) => {
-        const part = document.createElement("span");
-        const kbd = document.createElement("kbd");
-        kbd.style.cssText = "font:600 12px/1 system-ui;margin-inline-start:4px";
-        kbd.textContent = keys;
-        part.append(label, kbd);
-        hints.append(part);
-        return part;
-    };
-    keyHint(labels.fieldLabel, mac ? "⌥↵" : "Alt+↵");
-    const full = keyHint(labels.loginLabel, mac ? "⌥⇧↵" : "Alt+⇧+↵");
-    root.prepend(hints);
-    const hideHints = () => {
-        hints.style.display = "none";
-    };
-    let lastInside: boolean | undefined;
-    let shortcutsEnabled = labels.shortcuts;
     const width = 26;
-    const positionHints = (inside: boolean, left: number, top: number) => {
-        if (!shortcutsEnabled || field.value || !document.hasFocus() || !field.matches(":focus")) return hideHints();
-        const targets = detectLogin(field);
-        if (!targets || !shortcutAction(targets, field, false)) return hideHints();
-        full.hidden = !shortcutAction(targets, field, true);
-        const entering = lastInside !== inside || hints.style.display === "none";
-        hints.style.padding = inside ? "0 10px 0 7px" : "0 7px 0 10px";
-        hints.style.right = inside ? "22px" : "auto";
-        hints.style.left = inside ? "auto" : "22px";
-        hints.style.display = "flex";
-        const size = hints.offsetWidth;
-        const x = inside ? left - size + 4 : left + width - 4;
-        if (
-            (inside && x < field.getBoundingClientRect().left + 14) ||
-            !fits(x, top, size, host, inside ? field : undefined)
-        )
-            return hideHints();
-        lastInside = inside;
-        if (entering && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-            hints.animate?.(
-                [
-                    {
-                        clipPath: inside ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)",
-                        transform: "translateX(" + (inside ? 10 : -10) + "px)",
-                        opacity: 0,
-                    },
-                    { clipPath: "inset(0)", transform: "translateX(0)", opacity: 1 },
-                ],
-                { duration: 170, easing: "ease-out" }
-            );
-        }
-    };
     button.addEventListener("mousedown", (e) => e.preventDefault());
     // Refresh the document grant if Chrome has suspended the worker since page load.
     button.addEventListener("pointerenter", (e) => {
@@ -367,7 +344,6 @@ function show(
         if (host.style.display === "none") host.style.removeProperty("display");
         if (host.style.left !== left + "px") host.style.setProperty("left", left + "px", "important");
         if (host.style.top !== top + "px") host.style.setProperty("top", top + "px", "important");
-        positionHints(inside, left, top);
     };
     document.documentElement.append(host);
     const observer = new ResizeObserver(position);
@@ -382,24 +358,19 @@ function show(
         });
     }
     field.addEventListener("input", position);
-    field.addEventListener("blur", hideHints);
     window.addEventListener("resize", position);
     window.addEventListener("scroll", position, true);
     position();
     return {
         host,
         button,
-        update: (enabled: boolean) => {
-            shortcutsEnabled = enabled;
-            position();
-        },
+        update: position,
         connected: () => host.isConnected,
         remove: () => {
             host.remove();
             observer.disconnect();
             changes.disconnect();
             field.removeEventListener("input", position);
-            field.removeEventListener("blur", hideHints);
             window.removeEventListener("resize", position);
             window.removeEventListener("scroll", position, true);
         },

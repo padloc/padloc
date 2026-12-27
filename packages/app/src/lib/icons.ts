@@ -247,6 +247,8 @@ export const icons: Record<string, TemplateResult> = {
     <path d="m8 10 7-4M8 14l7 4" />`,
     show: svg`<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
     <circle cx="12" cy="12" r="3" />`,
+    sidebar: svg`<rect x="5" y="6" width="14" height="12" rx="1.5" />
+    <path d="M14 6v12" />`,
     strikethrough: svg`<path d="M18 6C16 1 6 2 6 7c0 3 3 4 6 5M6 18c2 5 12 4 12-1M3 12h18" />`,
     success: svg`<circle cx="12" cy="12" r="9" />
     <path d="m8 12 2.5 2.5L16 9" />`,

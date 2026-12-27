@@ -23,12 +23,18 @@ Load `packages/extension/dist` as an unpacked extension in
 distributing updates.
 
 For a local Chromium experiment, set `PL_EXTENSION_INLINE_PICKER=1` and use a
-loopback `PL_SERVER_URL` when building. Use a synthetic vault. With the icon
-enabled, focusing a recognized input can display matching item names in an
-extension frame. A site can trigger focus and observe the picker's presence. The
-picker requires a separate click for **Fill Field** or **Fill Login**. If it
-cannot fit or verify visibility, use the regular icon or toolbar. Standard
-builds omit the frame.
+loopback `PL_SERVER_URL` when building. Use a synthetic vault. In **Settings →
+Extension → Inline button**, choose **Hide Button**, **Expand on Click** or
+**Expand on Focus** (default). Both expansion modes show the icon on recognized
+inputs, even before focus. Sites can trigger focus and observe the frame's
+presence. Only the extension frame receives matching item and field names.
+
+The sidebar icon opens the sidebar directly. Without a compatible item, **Create
+Item** opens the new item dialog and **Browse Items** opens all vaults in the
+sidebar. When locked, the picker offers **Unlock Padloc** regardless of saved
+matches. Unlocking takes place in the extension's sidebar or toolbar popup.
+Filling requires a click or keyboard shortcut. If the picker cannot fit or
+verify visibility, use the toolbar. Standard builds omit the frame.
 
 ### Sign-in autofill
 
@@ -70,11 +76,11 @@ input on a safe POST form has focus, you can explicitly choose a **Text** field
 in the matching list. Padloc never suggests plain text or includes it in a full
 login.
 
-Under **Settings → Extension → Show Padloc on sign-in fields**, choose
-**Always** for all recognized visible inputs, **On focus** (default) for the
-focused input, or **Never**. You can also hide the icon for a site until the
-next browser restart. Icon visibility is independent of saved accounts and vault
-lock state.
+In standard builds, under **Settings → Extension → Show Padloc on sign-in
+fields**, choose **Always** for all recognized visible inputs, **On focus**
+(default) for the focused input, or **Never**. You can also hide the icon for a
+site until the next browser restart. Icon visibility is independent of saved
+accounts and vault lock state.
 
 In Chromium, the icon opens the sidebar by default. Choose **Open popup** to use
 the toolbar popup instead. Clicking the icon while the sidebar is already open
@@ -82,8 +88,7 @@ returns to the site's matching items unless you're editing, selecting multiple
 items or using a dialog. Moving between inputs alone leaves your current view in
 place. The popup shows fill flags on hover or keyboard focus and also serves as
 a fallback if the sidebar cannot open. On Firefox 149 and newer, the icon opens
-the popup, where **Open in sidebar** is available. The website never hosts the
-account picker.
+the popup, where **Open in sidebar** is available.
 
 With the field icon enabled, press **Alt+Enter** (**⌥↵** on Mac) in an empty
 sign-in field to fill just that field. Padloc advances to the password or, at
@@ -91,11 +96,11 @@ the end of the form, to a single visible submit button when available.
 **Alt+Shift+Enter** (**⌥⇧↵**) fills an empty username and password pair. Neither
 shortcut submits the form. Tab and Shift+Tab keep their normal behavior.
 
-Direct filling requires one unambiguous exact-origin login and an unlocked
-vault. With multiple matching logins, Padloc hides both hints and leaves the
-shortcuts to the browser. Click the icon to choose an account. Plain text,
-one-time codes and passkeys require explicit selection. Hints slide out from the
-icon on empty fields when there's room.
+Keyboard filling requires an unlocked vault and an exact origin match. When
+several logins match, shortcuts work only while the experimental inline picker
+is visible. The shortcuts appear on the corresponding buttons and apply to the
+displayed item. Plain text, one-time codes and passkeys require explicit
+selection.
 
 **Highlight matching inputs on hover** is off by default. When enabled, hovering
 a fillable field in the popup or sidebar briefly outlines its input on the page.

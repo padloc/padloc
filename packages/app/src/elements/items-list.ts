@@ -440,7 +440,7 @@ export class VaultItemListItem extends LitElement {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                gap: 0.55em;
+                gap: var(--spacing);
                 padding-inline: 0.7em;
             }
 

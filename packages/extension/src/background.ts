@@ -77,7 +77,8 @@ class ExtensionBackground {
                 (msg.type === "inlineLabel" ||
                     msg.type === "openFromField" ||
                     msg.type === "fillShortcut" ||
-                    (process.env.PL_EXTENSION_INLINE_PICKER === "1" && msg.type === "beginInline"))
+                    (process.env.PL_EXTENSION_INLINE_PICKER === "1" &&
+                        (msg.type === "beginInline" || msg.type === "openInlineSidebar")))
             ) {
                 if (msg.type === "beginInline")
                     return this._run(() => this._inline(sender, "beginInline")).catch(() => false);
@@ -217,7 +218,8 @@ class ExtensionBackground {
         )
             return false;
         const sidebar = process.env.PL_EXTENSION_BROWSER === "chromium" ? chromiumSidePanel : undefined;
-        if (operation === "openFromField") {
+        const sidebarOnly = operation === "openInlineSidebar";
+        if (operation === "openFromField" || sidebarOnly) {
             if (!tab.active || tab.url !== url || tab.windowId === undefined) return false;
             // Do not await storage or tab queries here. Chrome needs the original
             // gesture. Only a document cleared to show the icon can use it.
@@ -226,7 +228,7 @@ class ExtensionBackground {
                 documentId &&
                 this._launcherDocuments.get(tab.id) === documentId &&
                 this.app.settings.extensionInline !== "never" &&
-                this.app.settings.extensionInlineAction === "sidebar"
+                (sidebarOnly || this.app.settings.extensionInlineAction === "sidebar")
             ) {
                 this._launcherDocuments.delete(tab.id);
                 try {
@@ -236,11 +238,15 @@ class ExtensionBackground {
                     // A disabled panel or a lost gesture can still use the popup.
                 }
             }
+            if (sidebarOnly) return false;
         }
         await this._ready;
         const { extensionInline, extensionInlineAction } = this.app.settings;
         const useSidebar = sidebar && documentId && extensionInlineAction === "sidebar";
-        if ((extensionInline !== "always" && extensionInline !== "focus") || (!useSidebar && !browser.action.openPopup))
+        if (
+            (extensionInline !== "always" && extensionInline !== "focus" && extensionInline !== "click") ||
+            (!useSidebar && !browser.action.openPopup)
+        )
             return false;
         const key = "mute:" + origin;
         if ((await browser.storage.session.get(key))[key]) return false;
@@ -260,17 +266,25 @@ class ExtensionBackground {
                 return false;
             if (!shortcut) {
                 if (!documentId || documentLifecycle !== "active") return false;
-                return this._picker.grant(active, documentId);
+                const token = await this._picker.grant(active, documentId);
+                if (token && sidebar) this._launcherDocuments.set(tab.id, documentId);
+                return token;
             }
             return this._picker.shortcut(active, shortcut.token, shortcut.action);
         }
         if (operation === "inlineLabel") {
             if (useSidebar && documentId) this._launcherDocuments.set(tab.id, documentId);
+            if (process.env.PL_EXTENSION_INLINE_PICKER === "1") {
+                return {
+                    visibility: "always",
+                    expand: extensionInline === "click" ? "click" : "focus",
+                    shortcuts: await this._picker.shortcutsEnabled(origin),
+                    open: $l("Show autofill options"),
+                } satisfies LauncherLabels;
+            }
             return {
-                visibility: extensionInline,
+                visibility: extensionInline === "click" ? "always" : extensionInline,
                 shortcuts: await this._picker.shortcutsEnabled(origin),
-                fieldLabel: $l("Field"),
-                loginLabel: $l("Login"),
                 open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
             } satisfies LauncherLabels;
         }

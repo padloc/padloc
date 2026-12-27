@@ -1,3 +1,4 @@
+import { fillKey, FillKey } from "./keys";
 import { detectLogin, prepare, sameTargets, Targets, visible } from "./dom";
 import type { Outcome, Values } from "./protocol";
 
@@ -22,6 +23,36 @@ function nextControl(targets: Targets, field: HTMLInputElement) {
     if (submits?.length === 1 && submits[0].form === field.form) return submits[0];
 }
 
+export function advanceAfterFill(targets: Targets, field: HTMLInputElement) {
+    const next = nextControl(targets, field);
+    return () => {
+        if (
+            next &&
+            sameTargets(targets, detectLogin(field)) &&
+            nextControl(targets, field) === next &&
+            next.tabIndex >= 0 &&
+            !next.matches(":disabled") &&
+            visible(next)
+        )
+            next.focus({ preventScroll: true });
+    };
+}
+
+export function matchesShortcut(
+    targets: Targets,
+    action: ShortcutAction,
+    values: Values,
+    only?: "username" | "password"
+) {
+    const expected = action === "login" ? ["username", "password"] : [action];
+    return (
+        !!values &&
+        Object.keys(values).length === expected.length &&
+        expected.every((key) => Object.prototype.hasOwnProperty.call(values, key)) &&
+        only === (targets.username && targets.password && action !== "login" ? action : undefined)
+    );
+}
+
 type Request = (token: string, action: ShortcutAction) => Promise<unknown>;
 
 export class ShortcutTarget {
@@ -35,7 +66,17 @@ export class ShortcutTarget {
     };
     private handled = false;
 
-    keydown(event: KeyboardEvent, request: Request | undefined, choose: (field: HTMLInputElement) => void) {
+    suppressRepeats() {
+        this.handled = true;
+        this.pending?.cancel();
+    }
+
+    keydown(
+        event: KeyboardEvent,
+        request: Request | undefined,
+        choose: (field: HTMLInputElement) => void,
+        picker?: (field: HTMLInputElement, key: FillKey) => void
+    ) {
         if (!event.isTrusted || event.key !== "Enter" || event.isComposing || !event.cancelable) return;
         // A held Enter can repeat on the submit button after focus advances,
         // even if Alt has already been released or the icon is now hidden.
@@ -47,15 +88,8 @@ export class ShortcutTarget {
             return;
         }
         this.handled = false;
-        if (
-            !request ||
-            !event.altKey ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.getModifierState("AltGraph") ||
-            event.defaultPrevented
-        )
-            return;
+        const key = fillKey(event);
+        if (!key || (!request && !picker)) return;
         const field = event.composedPath()[0];
         if (
             !(field instanceof HTMLInputElement) ||
@@ -68,9 +102,10 @@ export class ShortcutTarget {
         if (!targets || (targets.username !== field && targets.password !== field)) return;
         event.preventDefault();
         event.stopImmediatePropagation();
-        this.handled = true;
-        this.pending?.cancel();
-        const full = event.shiftKey;
+        this.suppressRepeats();
+        if (picker) return picker(field, key);
+        if (!request) return;
+        const full = key === "login";
         const action = shortcutAction(targets, field, full);
         if (!action) return;
         const token = crypto.randomUUID();
@@ -92,7 +127,7 @@ export class ShortcutTarget {
             field.matches(":focus");
         const write = prepare(targets, true, field, valid);
         if (!write) return cancel();
-        const next = action !== "login" ? nextControl(targets, field) : undefined;
+        const advance = action !== "login" ? advanceAfterFill(targets, field) : undefined;
         for (const name of ["pagehide", "visibilitychange", "blur", "pointerdown", "keydown"]) {
             window.addEventListener(name, cancel, { capture: true, signal: events.signal });
         }
@@ -112,27 +147,9 @@ export class ShortcutTarget {
                 return {
                     targets,
                     write: (values, only) => {
-                        const expected = action === "login" ? ["username", "password"] : [action];
-                        if (
-                            !valid() ||
-                            !values ||
-                            Object.keys(values).length !== expected.length ||
-                            !expected.every((key) => Object.prototype.hasOwnProperty.call(values, key)) ||
-                            only !== (targets.username && targets.password && action !== "login" ? action : undefined)
-                        )
-                            return "changed";
+                        if (!valid() || !matchesShortcut(targets, action, values, only)) return "changed";
                         const result = write(values, only);
-                        if (
-                            result === "filled" &&
-                            next &&
-                            valid() &&
-                            sameTargets(targets, detectLogin(field)) &&
-                            nextControl(targets, field) === next &&
-                            next.tabIndex >= 0 &&
-                            !next.matches(":disabled") &&
-                            visible(next)
-                        )
-                            next.focus({ preventScroll: true });
+                        if (result === "filled" && valid()) advance?.();
                         return result;
                     },
                 };

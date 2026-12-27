@@ -1,9 +1,17 @@
+import "@padloc/app/src/elements/icon";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { html, nothing } from "lit";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { chromiumSidePanel as chromium } from "./autofill/side-panel";
 import type { LoginAction } from "@padloc/core/src/autofill";
-import { fieldPort, FieldFocus, isFieldFocus, sidebarPath } from "./autofill/protocol";
+import {
+    fieldPort,
+    FieldFocus,
+    isFieldFocus,
+    isSidebarDestination,
+    SidebarDestination,
+    sidebarPath,
+} from "./autofill/protocol";
 
 export const isSidebar = location.pathname === "/" + sidebarPath;
 let windowId: number | undefined;
@@ -39,18 +47,7 @@ export function sidebarButton() {
         }
     };
     return html`<button type="button" title=${$l("Open in sidebar")} aria-label=${$l("Open in sidebar")} @click=${open}>
-        <svg
-            width="1.35em"
-            height="1.35em"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-        >
-            <rect x="1.5" y="3" width="17" height="14" rx="3" />
-            <path d="M12.5 3v14" />
-        </svg>
+        <pl-icon icon="sidebar"></pl-icon>
     </button>`;
 }
 
@@ -64,7 +61,7 @@ export class Sidebar {
     private closed = false;
 
     constructor(
-        private onTab: (tab: Tabs.Tab, showSuggestions?: boolean) => void,
+        private onTab: (tab: Tabs.Tab, destination?: SidebarDestination) => void,
         private onField: (tab?: Tabs.Tab, field?: FieldFocus) => void,
         private onPageFocus: (token: string, focused: boolean) => void
     ) {}
@@ -114,8 +111,8 @@ export class Sidebar {
         const port = (this.connection = browser.tabs.connect(tab.id, { frameId: 0, name: fieldPort }));
         port.onMessage.addListener((field) => {
             if (port !== this.connection) return;
-            if (field && typeof field === "object" && "type" in field && field.type === "showSuggestions") {
-                this.onTab(tab, true);
+            if (field && typeof field === "object" && "type" in field && isSidebarDestination(field.type)) {
+                this.onTab(tab, field.type);
                 return;
             }
             if (

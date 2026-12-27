@@ -10,7 +10,7 @@ import { Vault } from "@padloc/core/src/vault";
 import { listActions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
-import { prepare, detectLogin } from "../src/autofill/dom";
+import { prepare, detectLogin, supportsPasskeyAutofill } from "../src/autofill/dom";
 
 describe("inline picker placement", () => {
     const username = { left: 20, top: 200, right: 320, bottom: 240 };
@@ -27,6 +27,18 @@ describe("inline picker placement", () => {
         const below = placement(pair, { ...button, top: 297, bottom: 323 }, 380, 620)!;
         assert.ok(below.top > password.bottom && below.top + below.height <= 620);
         assert.equal(below.height, above.height);
+    });
+    it("prefers above for passkey inputs, then a free side, then below", () => {
+        const above = placement([username], button, 920, 620, true)!;
+        assert.ok(above.top + above.height < username.top);
+        assert.ok(placement([username], button, 380, 620)!.top > username.bottom);
+        const high = { ...username, top: 40, bottom: 80 };
+        const anchor = { ...button, top: 47, bottom: 73 };
+        assert.ok(placement([high], anchor, 920, 620, true)!.left > high.right);
+        assert.ok(placement([high], anchor, 380, 620, true)!.top > high.bottom);
+        assert.equal(placement([high], anchor, 380, 180, true), undefined);
+        const lower = { ...button, top: 297, bottom: 323 };
+        assert.ok(placement([username, password], lower, 380, 620, true)!.top > password.bottom);
     });
     it("grows one continuous outline from the 26px button in all four directions", () => {
         for (const panel of [
@@ -54,7 +66,8 @@ describe("inline picker placement", () => {
     });
     it("requires a completely visible, stationary rectangle", () => {
         assert.equal(placement([username], button, 280, 620), undefined);
-        assert.equal(placement([username, password], button, 365, 340)!.height, 94);
+        assert.equal(placement([username, password], button, 365, 340)!.height, 142);
+        assert.equal(placement([username], button, 365, 340)!.height, 142);
         assert.equal(placement([{ ...username, top: -1 }], button, 900, 620), undefined);
         assert.equal(placement([{ ...username, top: 2, bottom: 238 }], button, 360, 245), undefined);
         assert.ok(unchanged(button, button));
@@ -361,7 +374,7 @@ describe("autofill document", () => {
         const chosen: HTMLInputElement[] = [];
         let result!: (value: string) => void;
         let token = "";
-        const press = (overrides = {}, enabled = true) => {
+        const press = (overrides = {}, enabled = true, picker?: Parameters<ShortcutTarget["keydown"]>[3]) => {
             let prevented = false;
             target.keydown(
                 {
@@ -387,7 +400,8 @@ describe("autofill document", () => {
                               result = resolve;
                           });
                       },
-                (field) => chosen.push(field)
+                (field) => chosen.push(field),
+                picker
             );
             return prevented;
         };
@@ -403,12 +417,31 @@ describe("autofill document", () => {
         };
     }
 
-    it("leaves both shortcuts untouched when disabled for multiple logins", () => {
+    it("leaves both shortcuts untouched for multiple logins without an inline picker", () => {
         const { press, requests, chosen } = shortcutFixture();
         assert.equal(press({}, false), false);
         assert.equal(press({ shiftKey: true }, false), false);
         assert.deepEqual(requests, []);
         assert.deepEqual(chosen, []);
+    });
+
+    it("routes trusted, non-repeating shortcuts to the displayed picker instead of looking up an account", () => {
+        const { press, requests, chosen, user, submit } = shortcutFixture();
+        const keys: string[] = [];
+        const picker = (input: HTMLInputElement, key: string) => {
+            assert.equal(input, user);
+            keys.push(key);
+        };
+        assert.equal(press({ isTrusted: false }, false, picker), false);
+        assert.equal(press({ ctrlKey: true }, false, picker), false);
+        assert.ok(press({}, false, picker));
+        assert.ok(press({ repeat: true }, false, picker));
+        assert.ok(press({ shiftKey: true }, true, picker));
+        assert.deepEqual(keys, ["field", "login"]);
+        assert.deepEqual(requests, []);
+        assert.deepEqual(chosen, []);
+        submit.focus();
+        assert.ok(press({ repeat: true, altKey: false }, false));
     });
 
     it("advances from the username to the password and then the submit control without submitting", () => {
@@ -653,6 +686,25 @@ describe("autofill document", () => {
         }
     });
 
+    it("routes explicit create and browse requests to the unlocked sidebar without taking focus back", async () => {
+        for (const destination of ["createItem", "browseItems"] as const) {
+            document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
+            const field = document.querySelector("input")!;
+            field.focus();
+            document.hasFocus = () => false;
+            window.focus = () => assert.fail("leave focus in the sidebar");
+            const sidebar = new SidebarTarget();
+            sidebar.restoreAfterOpen(field, detectLogin(field)!, Promise.resolve("sidebar"), destination);
+            await Promise.resolve();
+            const { disconnect, messages } = observeSidebar(sidebar);
+            assert.deepEqual(
+                messages.filter((message) => message?.type),
+                [{ type: destination }]
+            );
+            disconnect();
+        }
+    });
+
     it("requests suggestions in an open sidebar only on an explicit launch, even if the page keeps focus", async () => {
         document.body.innerHTML = '<form><input autocomplete="username"><input type="password"></form>';
         const [user, password] = Array.from(document.querySelectorAll("input"));
@@ -704,6 +756,7 @@ describe("autofill document", () => {
         name.value = "private identifier";
         name.focus();
         const { target, messages, disconnect } = observeSidebar();
+        assert.equal(target.connected, true);
         const [first] = messages;
         assert.deepEqual(Object.keys(first).sort(), ["action", "focused", "token"]);
         assert.equal(first.focused, "username");
@@ -723,6 +776,7 @@ describe("autofill document", () => {
         await new Promise((resolve) => setTimeout(resolve, 45));
         assert.equal(messages[messages.length - 1], null);
         disconnect();
+        assert.equal(target.connected, false);
     });
 
     it("outlines only the originally bound control and clears it on leave, focus change, selection and disconnect", () => {
@@ -1056,6 +1110,17 @@ describe("autofill document", () => {
         assert.ok(detectLogin());
         document.querySelector('input[type="image"]')!.setAttribute("formaction", "https://other.example");
         assert.equal(detectLogin(), undefined);
+    });
+    it("recognizes only a trailing webauthn token on the input itself", () => {
+        const input = document.createElement("input");
+        for (const value of ["username webauthn", "section-login username  WebAuthn ", "webauthn"]) {
+            input.setAttribute("autocomplete", value);
+            assert.ok(supportsPasskeyAutofill(input));
+        }
+        for (const value of ["username", "username notwebauthn", "webauthn username", ""]) {
+            input.setAttribute("autocomplete", value);
+            assert.ok(!supportsPasskeyAutofill(input));
+        }
     });
     it("offers only an email through the picker on Booking.com's methodless username step", () => {
         document.body.innerHTML = `<form class="nw-signin" novalidate>

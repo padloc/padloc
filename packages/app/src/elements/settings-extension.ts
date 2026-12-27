@@ -71,6 +71,10 @@ export class SettingsExtension extends StateMixin(LitElement) {
     }
 
     render() {
+        const picker =
+            process.env.PL_EXTENSION_BROWSER === "chromium" && process.env.PL_EXTENSION_INLINE_PICKER === "1";
+        const mode = this.state.settings.extensionInline;
+        const label = picker ? $l("Inline button") : $l("Show Padloc on sign-in fields");
         return html`
             <div class="fullbleed vertical layout stretch background">
                 <header class="padded center-aligning horizontal layout">
@@ -108,19 +112,26 @@ export class SettingsExtension extends StateMixin(LitElement) {
                     </section>
                     <section class="vertically-margined">
                         <h2 class="padded semibold uppercase section-title">${$l("Autofill")}</h2>
-                        <div class="padded small semibold">${$l("Show Padloc on sign-in fields")}</div>
+                        <div class="padded small semibold">${label}</div>
                         ${pillGroup<Settings["extensionInline"]>({
-                            label: $l("Show Padloc on sign-in fields"),
+                            label,
                             className: "small",
-                            options: [
-                                { id: "always", name: $l("Always") },
-                                { id: "focus", name: $l("On focus") },
-                                { id: "never", name: $l("Never") },
-                            ],
-                            selected: this.state.settings.extensionInline,
+                            options: picker
+                                ? [
+                                      { id: "never", name: $l("Hide Button") },
+                                      { id: "click", name: $l("Expand on Click") },
+                                      { id: "focus", name: $l("Expand on Focus") },
+                                  ]
+                                : [
+                                      { id: "always", name: $l("Always") },
+                                      { id: "focus", name: $l("On focus") },
+                                      { id: "never", name: $l("Never") },
+                                  ],
+                            selected:
+                                picker && mode === "always" ? "focus" : !picker && mode === "click" ? "always" : mode,
                             onSelect: (extensionInline) => this.app.setSettings({ extensionInline }),
                         })}
-                        ${this.state.settings.extensionInline === "never"
+                        ${picker || mode === "never"
                             ? null
                             : process.env.PL_EXTENSION_BROWSER === "chromium"
                             ? html`

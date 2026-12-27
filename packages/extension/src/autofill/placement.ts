@@ -1,8 +1,15 @@
 type Bounds = Pick<DOMRect, "left" | "right" | "top" | "bottom">;
 
-// A single header and action row, independent of how many items match.
-export function placement(rects: Bounds[], button: Bounds, viewportWidth: number, viewportHeight: number) {
-    const height = 94;
+// Reserve two actions for every view, including single fields and locked
+// vaults. Frame geometry must reveal nothing about the available actions.
+export function placement(
+    rects: Bounds[],
+    button: Bounds,
+    viewportWidth: number,
+    viewportHeight: number,
+    preferAbove = false
+) {
+    const height = 142;
     const gap = 6;
     const left = Math.min(button.left, ...rects.map((r) => r.left));
     const top = Math.min(button.top, ...rects.map((r) => r.top));
@@ -17,12 +24,9 @@ export function placement(rects: Bounds[], button: Bounds, viewportWidth: number
     const x = align(button.left, button.right, width, viewportWidth, cx > (left + right) / 2);
     if (height + 2 * gap > viewportHeight) return;
     const y = align(button.top, button.bottom, height, viewportHeight, button.top + height > viewportHeight - gap);
-    const options = [
-        { left: x, top: bottom + gap },
-        { left: x, top: top - height - gap },
-        { left: right + gap, top: y },
-        { left: left - width - gap, top: y },
-    ].filter(
+    const below = { left: x, top: bottom + gap };
+    const above = { left: x, top: top - height - gap };
+    const options = [below, above, { left: right + gap, top: y }, { left: left - width - gap, top: y }].filter(
         (p) =>
             p.left >= gap &&
             p.top >= gap &&
@@ -31,6 +35,8 @@ export function placement(rects: Bounds[], button: Bounds, viewportWidth: number
     );
     const distance = (p: (typeof options)[number]) =>
         Math.hypot(Math.max(p.left - cx, 0, cx - p.left - width), Math.max(p.top - cy, 0, cy - p.top - height));
+    // Leave room below passkey inputs for the browser's own suggestions.
+    const priority = (p: typeof above) => (!preferAbove ? 0 : p === above ? -1 : p === below ? 1 : 0);
     // Never stretch the button across another field to reach a distant edge.
     const best = options
         .filter(
@@ -39,7 +45,7 @@ export function placement(rects: Bounds[], button: Bounds, viewportWidth: number
                 ((p.left <= button.left && p.left + width >= button.right) ||
                     (p.top <= button.top && p.top + height >= button.bottom))
         )
-        .sort((a, b) => distance(a) - distance(b))[0];
+        .sort((a, b) => priority(a) - priority(b) || distance(a) - distance(b))[0];
     if (best) return { ...best, width, height };
 }
 

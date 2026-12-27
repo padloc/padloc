@@ -1,11 +1,22 @@
 import browser from "webextension-polyfill";
-import { detectLogin, sameTargets, Targets } from "./dom";
-import { framePath, lifetime } from "./protocol";
+import { detectLogin, sameTargets, supportsPasskeyAutofill, Targets } from "./dom";
+import { framePath, isSidebarDestination, lifetime, SidebarDestination, Values } from "./protocol";
+import type { FillKey } from "./keys";
+import { advanceAfterFill, matchesShortcut, shortcutAction, ShortcutAction, ShortcutTarget } from "./shortcut";
 import { outline, placement, unchanged } from "./placement";
 
 export interface Surface {
     host: HTMLElement;
-    claim(token: string): { field: HTMLInputElement; targets: Targets; approved: () => boolean } | undefined;
+    shortcut(field: HTMLInputElement, key: FillKey): void;
+    claim(token: string):
+        | {
+              field: HTMLInputElement;
+              targets: Targets;
+              approved: () => boolean;
+              accepts: (values: Values, only?: "username" | "password") => boolean;
+              advance: () => void;
+          }
+        | undefined;
     close(): void;
 }
 
@@ -16,6 +27,9 @@ export function mountSurface(
     targets: Targets,
     token: string,
     button: HTMLButtonElement,
+    shortcuts: ShortcutTarget,
+    sidebarOpen: boolean,
+    open: (field: HTMLInputElement, destination?: SidebarDestination) => void,
     onClose: () => void
 ): Surface | undefined {
     if (
@@ -30,7 +44,13 @@ export function mountSurface(
     const root = button.getRootNode() as ShadowRoot;
     const host = root.host as HTMLElement;
     const anchor = button.getBoundingClientRect();
-    const pos = placement(rects, anchor, document.documentElement.clientWidth, innerHeight);
+    const pos = placement(
+        rects,
+        anchor,
+        document.documentElement.clientWidth,
+        innerHeight,
+        supportsPasskeyAutofill(field)
+    );
     if (
         !pos ||
         Math.abs(anchor.width - 26) >= 1 ||
@@ -50,7 +70,7 @@ export function mountSurface(
     paper.style.cssText =
         "position:absolute;left:0;top:0;width:26px;height:26px;overflow:visible;pointer-events:none;z-index:-1";
     paper.setAttribute("aria-hidden", "true");
-    shape.setAttribute("fill", dark ? "#222830" : "#fff");
+    shape.setAttribute("fill", dark ? "#181b22" : "#fff");
     shape.setAttribute("stroke", dark ? "#495361" : "#d5dfe2");
     shape.setAttribute("style", "filter:drop-shadow(0 3px 8px #16223724)");
     paper.append(shape);
@@ -91,6 +111,9 @@ export function mountSurface(
         ready = false,
         claimed = false;
     let lastPoint: { x: number; y: number } | undefined;
+    let pageKey: FillKey | undefined;
+    let action: ShortcutAction | undefined;
+    let advance: (() => void) | undefined;
     let armTime = Infinity;
     let allowedUntil = 0;
     let animation = 0;
@@ -155,7 +178,7 @@ export function mountSurface(
     const approved = () =>
         !!lastPoint &&
         visible &&
-        focused() &&
+        (pageKey ? field.matches(":focus") : focused()) &&
         performance.now() < allowedUntil &&
         intact() &&
         clearAt(lastPoint.x, lastPoint.y);
@@ -167,6 +190,9 @@ export function mountSurface(
             {
                 type: "padloc-inline",
                 token,
+                sidebarOpen,
+                fieldKey: !!shortcutAction(targets, field, false),
+                loginKey: !!shortcutAction(targets, field, true),
             },
             new URL(frame.src).origin,
             [channel.port2]
@@ -186,6 +212,10 @@ export function mountSurface(
     channel.port1.onmessage = ({ data }) => {
         if (signal.aborted) return;
         if (data === "close") return close();
+        if (data === "unavailable" && pageKey && !lastPoint) {
+            pageKey = undefined;
+            return;
+        }
 
         if (data === "ready" && claimed && !ready) {
             if (!visible || !intact()) return close();
@@ -200,7 +230,9 @@ export function mountSurface(
             lastPoint ||
             data?.type !== "select" ||
             !ready ||
-            !focused() ||
+            (pageKey
+                ? !field.matches(":focus") || data.key !== pageKey || performance.now() >= allowedUntil
+                : !focused()) ||
             !visible ||
             performance.now() < armTime ||
             !intact()
@@ -209,8 +241,27 @@ export function mountSurface(
         const box = frame.getBoundingClientRect();
         if (!(data.x > 0 && data.x < box.width && data.y > 0 && data.y < box.height)) return close();
         lastPoint = { x: box.left + data.x, y: box.top + data.y };
-        allowedUntil = performance.now() + 3000;
+        if (!pageKey) allowedUntil = performance.now() + 3000;
         if (!approved()) return close();
+        if (data.open) {
+            const destination = data.open === "unlock" ? undefined : data.open;
+            if (
+                (destination !== undefined && !isSidebarDestination(destination)) ||
+                pageKey ||
+                !sameTargets(targets, detectLogin(field))
+            )
+                return close();
+            field.focus({ preventScroll: true });
+            if (field.matches(":focus") && intact()) open(field, destination);
+            return close();
+        }
+        if (data.key !== undefined) {
+            if (data.key !== "field" && data.key !== "login") return close();
+            action = shortcutAction(targets, field, data.key === "login");
+            if (!action || !sameTargets(targets, detectLogin(field))) return close();
+            shortcuts.suppressRepeats();
+            if (action !== "login") advance = advanceAfterFill(targets, field);
+        }
         channel.port1.postMessage("approved");
     };
     frame.addEventListener(
@@ -265,12 +316,31 @@ export function mountSurface(
     return {
         host,
         close,
+        // Only forward the chord over this picker's private channel. The
+        // selected item and its action IDs never enter the page document.
+        shortcut(input, key) {
+            if (!ready || !visible || lastPoint || pageKey || performance.now() < armTime) return;
+            if (field !== input || !field.matches(":focus") || !intact() || !sameTargets(targets, detectLogin(field)))
+                return close();
+            if (!navigator.userActivation.isActive || !shortcutAction(targets, field, key === "login")) return;
+            pageKey = key;
+            allowedUntil = performance.now() + 3000;
+            channel.port1.postMessage({ type: "shortcut", key });
+        },
         claim(id) {
             if (token !== id || !connected || claimed || !visible || !intact()) return;
             const current = detectLogin(field);
             if (!field.matches(":focus") || !sameTargets(targets, current)) return;
             claimed = true;
-            return { field, targets, approved };
+            return {
+                field,
+                targets,
+                approved,
+                accepts: (values, only) => !action || matchesShortcut(targets, action, values, only),
+                advance: () => {
+                    if (advance && approved()) advance();
+                },
+            };
         },
     };
 }

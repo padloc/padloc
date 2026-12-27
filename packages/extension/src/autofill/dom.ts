@@ -1,5 +1,9 @@
 import { isLoginEmail, Role, Values, Outcome } from "./protocol";
 
+export function supportsPasskeyAutofill(input: HTMLInputElement) {
+    return /(?:^|\s)webauthn\s*$/i.test(input.getAttribute("autocomplete") || "");
+}
+
 function parentNodeOf(el: Element) {
     const root = el.getRootNode();
     return el.assignedSlot || el.parentElement || (root instanceof ShadowRoot ? root.host : null);

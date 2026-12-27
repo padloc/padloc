@@ -76,7 +76,7 @@ export class Settings extends Serializable {
     favicons = true;
     /** Enable badge on web extension icon */
     extensionBadge = true;
-    extensionInline: "always" | "focus" | "never" = "focus";
+    extensionInline: "always" | "focus" | "click" | "never" = "focus";
     extensionInlineAction: "sidebar" | "popup" = "sidebar";
     extensionHighlight = false;
     /** Unmask Fields on hover */
