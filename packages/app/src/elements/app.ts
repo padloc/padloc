@@ -16,6 +16,7 @@ import { Dialog } from "./dialog";
 import { CreateOrgDialog } from "./create-org-dialog";
 import { CreateItemDialog } from "./create-item-dialog";
 import { startFieldDrag } from "../lib/field-drag";
+import { StartupUnlock } from "../lib/startup-unlock";
 import "./icon";
 import "./start";
 import "./org-view";
@@ -91,10 +92,11 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     @query("pl-items")
     protected _items: ItemsView;
 
-    constructor() {
-        super();
-        this.load();
-    }
+    protected readonly _startupUnlock = new StartupUnlock(
+        this.load().then(
+            () => app.state.loggedIn && app.state.locked && app.remembersMasterKey && router.path !== "recover"
+        )
+    );
 
     async load() {
         await app.load();
@@ -662,7 +664,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
             <pl-watercolor aria-hidden="true"></pl-watercolor>
             <div class="main">
-                <pl-start id="startView" active></pl-start>
+                <pl-start id="startView" .startupUnlock=${this._startupUnlock} active></pl-start>
                 ${!app.account || app.state.locked
                     ? html`<div class="start-action">${this._extraNavigationAction()}</div>`
                     : null}
@@ -710,6 +712,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     }
 
     async stateChanged() {
+        if (!app.state.locked) this._startupUnlock.cancel();
         super.stateChanged();
 
         const provisioning = app.getAccountProvisioning();

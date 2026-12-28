@@ -70,11 +70,16 @@ export class PasskeyApprovalDialog extends VerificationDialog {
     }
 
     connect(token: string, showUnlock: () => void, openItem: (id: string) => void) {
+        // The popup's local snapshot is encrypted even when the worker is
+        // unlocked. Only the worker can tell us to prompt for vault unlock.
+        let ready!: (promptForUnlock: boolean) => void;
+        const initial = new Promise<boolean>((resolve) => (ready = resolve));
         this._ownsPopup = true;
         this._openItem = openItem;
         const port = browser.runtime.connect({ name: approvalPortPrefix + token });
         this._port = port;
         port.onDisconnect.addListener(() => {
+            ready(false);
             if (this._port !== port) return;
             this._port = undefined;
             this.done();
@@ -137,10 +142,12 @@ export class PasskeyApprovalDialog extends VerificationDialog {
             } else {
                 this._details = message;
                 this._error = "";
+                ready(message.locked && message.operation === "get" && message.promptForUnlock === true);
                 if (message.locked) showUnlock();
                 else if (!this.open) void this.show();
             }
         });
+        return initial;
     }
 
     disconnectedCallback() {

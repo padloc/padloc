@@ -16,6 +16,7 @@ import { createPasskey, usePasskey } from "../src/passkeys/credential";
 import {
     ApprovalDetails,
     CeremonyResult,
+    activatedCeremonyPort,
     approvalPortPrefix,
     ceremonyPort,
     fromBase64Url,
@@ -174,12 +175,14 @@ suite("Website passkey credentials", () => {
                 ["preferred", "active"],
                 ["discouraged", "active"],
                 ["required", "locked"],
+                ["required", "locked-click"],
                 ["required", "cancel"],
                 ["required", "during"],
                 ["required", "expired"],
                 ["required", "replaced"],
             ]) {
-                let unlockId: string | undefined = session === "locked" ? undefined : "existing";
+                const locked = session === "locked" || session === "locked-click";
+                let unlockId: string | undefined = locked ? undefined : "existing";
                 const sessionMode = session === "session" || session === "mode-changed";
                 let optedIn = sessionMode;
                 let popup = "";
@@ -250,6 +253,7 @@ suite("Website passkey credentials", () => {
                                 return setImmediate(approve);
                             }
                             prompts.push(details.locked);
+                            assert.equal(!!details.promptForUnlock, details.locked && session === "locked-click");
                             if (details.locked)
                                 return setImmediate(() => {
                                     unlockId = "fresh";
@@ -258,7 +262,7 @@ suite("Website passkey credentials", () => {
                             selected = details.choices[0].id;
                             assert.equal(
                                 !!details.verifyBeforeSignIn,
-                                verification === "required" && session !== "locked" && !sessionMode
+                                verification === "required" && !locked && !sessionMode
                             );
                             if (details.verifyBeforeSignIn) {
                                 // A premature approval cannot be replayed once verification completes.
@@ -269,7 +273,7 @@ suite("Website passkey credentials", () => {
                 }
                 const result = await new Promise<CeremonyResult>((resolve) => {
                     const send = port(
-                        ceremonyPort,
+                        session === "locked-click" || session === "active" ? activatedCeremonyPort : ceremonyPort,
                         { tab: { id: 1 }, frameId: 0, origin, documentLifecycle: "active" },
                         resolve
                     );
@@ -277,17 +281,18 @@ suite("Website passkey credentials", () => {
                         operation: "get",
                         challenge: "AQID",
                         allowCredentials: [],
+                        promptForUnlock: true, // A site-supplied flag has no authority.
                         userVerification: verification,
                     });
                 });
-                assert.equal(checks, verification === "required" && session !== "locked" && !sessionMode ? 1 : 0);
+                assert.equal(checks, verification === "required" && !locked && !sessionMode ? 1 : 0);
                 if (["expired", "replaced", "during", "cancel", "mode-changed"].includes(session)) {
                     assert.equal(result.status, "cancel");
                     continue;
                 }
                 assert.ok(clicked);
                 assert.equal(result.status, "success");
-                assert.deepEqual(prompts, session === "locked" ? [true, false] : [false]);
+                assert.deepEqual(prompts, locked ? [true, false] : [false]);
                 assert.equal(
                     fromBase64Url(result.credential.authenticatorData)[32],
                     verification === "required" || (sessionMode && verification === "preferred") ? 0x1d : 0x19

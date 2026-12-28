@@ -4,19 +4,28 @@ import { app, router } from "../globals";
 import { formatInline, isTouch } from "../lib/util";
 import { renderInviteGreeting } from "./invite-templates";
 import { StartForm } from "./start-form";
+import type { StartupUnlock } from "../lib/startup-unlock";
 import { PasswordInput } from "./password-input";
 import { Button } from "./button";
 import { alert, confirm } from "../lib/dialog";
 import "./logo";
-import { customElement, query, state } from "lit/decorators.js";
+import { customElement, property, query, state } from "lit/decorators.js";
 import { css, html } from "lit";
-import { authenticate, getPlatformAuthType, supportsPlatformAuthenticator } from "@padloc/core/src/platform";
+import {
+    startAuthRequest,
+    completeAuthRequest,
+    getPlatformAuthType,
+    supportsPlatformAuthenticator,
+} from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import "./popover";
 
 @customElement("pl-unlock")
 export class Unlock extends StartForm {
     readonly routePattern = /^unlock$/;
+
+    @property({ attribute: false })
+    startupUnlock?: StartupUnlock;
 
     @state()
     private _errorMessage: string;
@@ -51,21 +60,29 @@ export class Unlock extends StartForm {
             setTimeout(() => this._passwordInput.focus(), 100);
         }
 
-        await app.loaded;
+        const supported = supportsPlatformAuthenticator().catch(() => false);
+        setTimeout(async () => {
+            this._bioauthButton.classList.toggle("show", await supported);
+        }, 1000);
+
+        const remembered = app.state.rememberedMasterKey;
         if (
-            app.account &&
-            app.account.locked &&
-            app.remembersMasterKey &&
-            (await supportsPlatformAuthenticator()) &&
-            document.hasFocus() &&
-            !router.history.length
+            remembered &&
+            (await this.startupUnlock?.tryOnce(window, supported)) &&
+            this.isConnected &&
+            this.active &&
+            router.path === "unlock" &&
+            app.account?.locked &&
+            remembered === app.state.rememberedMasterKey &&
+            !this._passwordInput.value
         ) {
             await this._bioAuth();
         }
+    }
 
-        setTimeout(async () => {
-            this._bioauthButton.classList.toggle("show", await supportsPlatformAuthenticator());
-        }, 1000);
+    updated(changes: Map<string, unknown>) {
+        if (changes.get("active") && !this.active) this.startupUnlock?.cancel();
+        super.updated(changes);
     }
 
     static styles = [
@@ -183,7 +200,10 @@ export class Unlock extends StartForm {
                         .placeholder=${$l("Enter master password.")}
                         select-on-focus
                         @enter=${() => this._submit()}
-                        @input=${() => this.requestUpdate()}
+                        @input=${() => {
+                            this.startupUnlock?.cancel();
+                            this.requestUpdate();
+                        }}
                     >
                         ${this._labelIcon("lock")}
                     </pl-password-input>
@@ -216,6 +236,7 @@ export class Unlock extends StartForm {
     }
 
     private async _submit() {
+        this.startupUnlock?.cancel();
         if (this._unlockButton.state === "loading") {
             return;
         }
@@ -289,6 +310,8 @@ export class Unlock extends StartForm {
     }
 
     private async _bioAuth(event?: Event) {
+        if (this._bioauthButton.state === "loading") return;
+        if (event) this.startupUnlock?.cancel();
         // Extension hosts may move the ceremony to a persistent auth window.
         if (
             !this.dispatchEvent(
@@ -301,24 +324,38 @@ export class Unlock extends StartForm {
             )
         )
             return;
-        if (this._bioauthButton.state === "loading") {
-            return;
-        }
-
         this._bioauthButton.start();
 
         try {
             const rememberedMasterKey = app.state.rememberedMasterKey;
             if (rememberedMasterKey) {
+                const current = () =>
+                    this.isConnected &&
+                    this.active &&
+                    router.path === "unlock" &&
+                    app.account?.locked &&
+                    app.state.rememberedMasterKey === rememberedMasterKey &&
+                    (!!event || !this.startupUnlock?.canceled);
                 try {
-                    const { token } = await authenticate({
+                    const request = await startAuthRequest({
                         purpose: AuthPurpose.AccessKeyStore,
                         type: getPlatformAuthType()!,
                         authenticatorId: rememberedMasterKey.authenticatorId,
                     });
+                    // The server round trip can outlast the initial foreground view.
+                    if (!current() || (!event && (document.hidden || !document.hasFocus()))) {
+                        this._bioauthButton.stop();
+                        return;
+                    }
+                    const { token } = await completeAuthRequest(request);
+                    if (!current()) {
+                        this._bioauthButton.stop();
+                        return;
+                    }
                     await app.unlockWithRememberedMasterKey(token);
                 } catch (e) {
                     this._bioauthButton.fail();
+                    if (!event && (!current() || e.name === "NotAllowedError" || e.name === "AbortError")) return;
                     if (e.code === ErrorCode.NOT_FOUND) {
                         this.dispatchEvent(
                             new CustomEvent("enable-biometric-auth", {

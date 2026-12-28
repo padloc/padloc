@@ -1,11 +1,39 @@
 import browser from "webextension-polyfill";
-import { CeremonyResult, ceremonyPort, extensionChannel, isPasskeyRequest, pageChannel } from "./protocol";
+import {
+    CeremonyResult,
+    activatedCeremonyPort,
+    ceremonyPort,
+    extensionChannel,
+    isPasskeyRequest,
+    pageChannel,
+} from "./protocol";
 
 const ports = new Map<string, ReturnType<typeof browser.runtime.connect>>();
+
+// Keep the gesture in the isolated world. A site can send its own pageChannel
+// messages, so never accept an activation flag from the request itself.
+let buttonClickUntil = 0;
+window.addEventListener(
+    "click",
+    (event) => {
+        if (!event.isTrusted) return;
+        const button = event
+            .composedPath()
+            .some(
+                (el) =>
+                    el instanceof Element &&
+                    el.matches('button, input[type="button"], input[type="submit"], [role="button"]')
+            );
+        buttonClickUntil = button && event.button === 0 ? performance.now() + 2000 : 0;
+    },
+    true
+);
+window.addEventListener("blur", () => (buttonClickUntil = 0));
 
 window.addEventListener(
     "pagehide",
     () => {
+        buttonClickUntil = 0;
         for (const port of ports.values()) port.disconnect();
         ports.clear();
     },
@@ -41,7 +69,14 @@ window.addEventListener("message", (event) => {
     }
 
     try {
-        const port = browser.runtime.connect({ name: ceremonyPort });
+        const activated =
+            data.request.operation === "get" &&
+            performance.now() < buttonClickUntil &&
+            navigator.userActivation?.isActive &&
+            document.hasFocus() &&
+            !document.hidden;
+        buttonClickUntil = 0;
+        const port = browser.runtime.connect({ name: activated ? activatedCeremonyPort : ceremonyPort });
         ports.set(id, port);
         port.onMessage.addListener((result) => {
             if (!ports.delete(id)) return;

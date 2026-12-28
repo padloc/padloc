@@ -402,6 +402,7 @@ export class ExtensionApp extends App {
     }
 
     private async _lockPopup() {
+        this._startupUnlock.cancel();
         if (isSidebar) this._concealSidebar();
         fieldHover.end();
         this._stopSidebar();
@@ -423,6 +424,9 @@ export class ExtensionApp extends App {
         await restrictStorageAccess();
         const passkeyApprovalToken = this._passkeyApprovalToken;
         const verifyToken = this._verificationToken;
+        // Firefox's separate authentication window requires an explicit click.
+        if (this._usesFirefoxHandoff || verifyToken || (location.search && !passkeyApprovalToken))
+            this._startupUnlock.cancel();
         if (passkeyApprovalToken || verifyToken) {
             // Read the snapshot without starting a second popup sync. If
             // needed, the existing unlock screen takes over before approval.
@@ -437,11 +441,12 @@ export class ExtensionApp extends App {
             }
             const approval = (this._passkeyApproval = new PasskeyApprovalDialog());
             this.appendChild(approval);
-            approval.connect(
+            const promptForUnlock = await approval.connect(
                 passkeyApprovalToken!,
                 () => this.router.go("unlock", undefined, true),
                 (id) => void this._openSavedPasskey(id)
             );
+            if (!promptForUnlock) this._startupUnlock.cancel();
             return;
         }
         await this._loadPopup();

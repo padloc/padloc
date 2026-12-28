@@ -10,6 +10,7 @@ import {
     SavedItem,
     approvalPortPrefix,
     approvalPopupPath,
+    activatedCeremonyPort,
     CeremonyResult,
     ceremonyPort,
     ceremonyTimeout,
@@ -59,7 +60,7 @@ export class PasskeyProvider {
 
     connect(port: Runtime.Port) {
         if (port.sender?.id !== this._browser.runtime.id) return;
-        if (port.name === ceremonyPort && port.sender.frameId === 0) {
+        if ((port.name === ceremonyPort || port.name === activatedCeremonyPort) && port.sender.frameId === 0) {
             const start = (request: unknown) => {
                 port.onMessage.removeListener(start);
                 this._start(port, request);
@@ -351,6 +352,9 @@ export class PasskeyProvider {
             locked: !unlockId,
             choices: [],
         };
+        if (!unlockId && request.operation === "get" && ceremony.site.name === activatedCeremonyPort) {
+            details.promptForUnlock = true;
+        }
         if (unlockId) {
             if (request.operation === "create") {
                 details.userName = request.userName;

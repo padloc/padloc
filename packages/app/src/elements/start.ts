@@ -2,6 +2,7 @@ import "./watercolor";
 import { shared, mixins } from "../styles";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
+import type { StartupUnlock } from "../lib/startup-unlock";
 import "./unlock";
 import "./recover";
 import "./login-signup";
@@ -14,6 +15,9 @@ export class Start extends Routing(StateMixin(LitElement)) {
 
     @property({ type: Boolean })
     asAdmin = false;
+
+    @property({ attribute: false })
+    startupUnlock?: StartupUnlock;
 
     @state()
     private _page: string;
@@ -51,7 +55,11 @@ export class Start extends Routing(StateMixin(LitElement)) {
                 .asAdmin=${this.asAdmin}
             ></pl-login-signup>
 
-            <pl-unlock class="fullbleed" ?invisible=${this._page !== "unlock"}></pl-unlock>
+            <pl-unlock
+                class="fullbleed"
+                .startupUnlock=${this.startupUnlock}
+                ?invisible=${this._page !== "unlock"}
+            ></pl-unlock>
 
             <pl-recover class="fullbleed" ?invisible=${this._page !== "recover"}></pl-recover>
         `;

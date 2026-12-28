@@ -2,6 +2,7 @@ import type { VerificationMessage } from "./verification-protocol";
 export const pageChannel = "padloc-passkey-page";
 export const extensionChannel = "padloc-passkey-extension";
 export const ceremonyPort = "padloc-passkey-ceremony";
+export const activatedCeremonyPort = "padloc-passkey-activated-ceremony";
 export const approvalPortPrefix = "padloc-passkey-approval:";
 export const approvalPopupParam = "passkey";
 export const ceremonyTimeout = 90_000;
@@ -58,6 +59,7 @@ export interface ApprovalDetails {
     operation: PasskeyRequest["operation"];
     origin: string;
     locked: boolean;
+    promptForUnlock?: boolean;
     verifyBeforeSignIn?: boolean;
     itemName?: string;
     vaults?: { value: string; label: string; shared: boolean }[];

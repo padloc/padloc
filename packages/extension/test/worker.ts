@@ -5,7 +5,7 @@ import { runInContext, runInNewContext } from "vm";
 import { JSDOM } from "jsdom";
 import { Account, UnlockedAccount } from "@padloc/core/src/account";
 import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
-import { ceremonyPort, pageChannel } from "../src/passkeys/protocol";
+import { activatedCeremonyPort, ceremonyPort, pageChannel } from "../src/passkeys/protocol";
 import { AuthInfo } from "@padloc/core/src/api";
 import { AppState } from "@padloc/core/src/app";
 import { Vault } from "@padloc/core/src/vault";
@@ -347,6 +347,66 @@ describe("built MV3 worker lifecycle", function () {
         worker = startWorker(local, session, clock);
     });
     after(() => worker?.stop());
+
+    it("allows one automatic vault prompt per recent trusted button click in the isolated bridge", () => {
+        const listeners: Record<string, (event?: any) => void> = {};
+        const window = { addEventListener: (name: string, fn: () => void) => (listeners[name] = fn) };
+        const origin = "https://example.com";
+        const activation = { isActive: true };
+        let now = 100;
+        const names: string[] = [];
+        class Element {
+            matches() {
+                return true;
+            }
+        }
+        const runtime = {
+            id: "test",
+            connect({ name }: { name: string }) {
+                names.push(name);
+                return { onMessage: event(), onDisconnect: event(), postMessage() {}, disconnect() {} };
+            },
+        };
+        runInNewContext(readFileSync(resolve(buildDirectory, "passkey-bridge.js"), "utf8"), {
+            window,
+            Element,
+            atob,
+            btoa,
+            chrome: { runtime },
+            browser: { runtime },
+            location: { origin },
+            navigator: { userActivation: activation },
+            document: { hasFocus: () => true, hidden: false },
+            performance: { now: () => now },
+        });
+        const click = (isTrusted = true) =>
+            listeners.click({ isTrusted, button: 0, composedPath: () => [new Element()] });
+        const request = () => {
+            const data = {
+                channel: pageChannel,
+                id: webcrypto.randomUUID(),
+                request: { operation: "get", challenge: "AQID", allowCredentials: [], promptForUnlock: true },
+            };
+            for (const type of ["request", "cancel"])
+                listeners.message({ source: window, origin, data: { ...data, type } });
+            return names.pop();
+        };
+        assert.equal(request(), ceremonyPort);
+        click(false);
+        assert.equal(request(), ceremonyPort);
+        click();
+        assert.equal(request(), activatedCeremonyPort);
+        assert.equal(request(), ceremonyPort);
+        click();
+        now += 3000;
+        assert.equal(request(), ceremonyPort);
+        click();
+        listeners.blur();
+        assert.equal(request(), ceremonyPort);
+        click();
+        activation.isActive = false;
+        assert.equal(request(), ceremonyPort);
+    });
 
     it("only requires server support for registration, before prompting for unlock", async () => {
         for (const supported of [false, true]) {

@@ -214,6 +214,13 @@ Otherwise the selected method applies. Preferred or omitted verification adds no
 prompt. The verified flag stays clear when verification is discouraged.
 Verification does not renew the unlock session.
 
+When the vault is locked, a website sign-in can start biometric unlock once if
+the request follows a trusted button click within two seconds and the page still
+has user activation. The click can be unrelated to sign-in. Unlocking does not
+approve the request. Registration and conditional autofill do not start
+automatic vault unlock. Firefox requires an explicit biometric unlock click in
+Padloc.
+
 A website-initiated sign-in starts the device check when matching passkeys are
 available. Select **Sign In** to approve the chosen account. Selecting a passkey
 through autofill already approves that account. The same dialog handles
