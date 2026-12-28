@@ -110,3 +110,57 @@ export function outline(anchor: Bounds, panel: Bounds, progress: number) {
         "Z"
     );
 }
+
+// Ignore our own overlay when checking for controls under the launcher.
+export function fits(left: number, top: number, width: number, host: HTMLElement, field?: HTMLInputElement) {
+    if (left < 0 || left + width > innerWidth || top + 26 > innerHeight) return false;
+    for (const x of [left + 4, left + width / 2, left + width - 4]) {
+        for (const y of [top + 5, top + 13, top + 21]) {
+            let hit = document.elementsFromPoint(x, y).find((el) => el !== host);
+            for (let depth = 0; hit?.shadowRoot && depth < 10; depth++) {
+                const inner = hit.shadowRoot.elementFromPoint(x, y);
+                if (!inner || inner === hit) break;
+                hit = inner;
+            }
+            if (
+                field
+                    ? hit !== field
+                    : !hit ||
+                      hit.closest(
+                          "button,a,input,select,textarea,[role=button],[tabindex]:not([tabindex='-1']),iframe,img,video"
+                      )
+            )
+                return false;
+        }
+    }
+    return true;
+}
+
+// Placement is independent of form detection. A recognized pair may
+// still have only one safe place for an icon.
+export function launcherPlacement(
+    field: HTMLInputElement,
+    host: HTMLElement
+): { left: number; top: number } | { reason: "no-room-for-icon" } {
+    const width = 26;
+    const rect = field.getBoundingClientRect();
+    if (!field.isConnected || rect.width < 85 || rect.height < 16 || rect.top < 0 || rect.bottom > innerHeight)
+        return { reason: "no-room-for-icon" };
+    const rtl = getComputedStyle(field).direction === "rtl";
+    const top = Math.max(0, rect.top + (rect.height - 26) / 2);
+    const inset = rtl ? rect.left + 6 : rect.right - width - 6;
+    // Keep the center clear for the visibility check immediately before a fill.
+    const inside = rect.height >= 26 && rect.width / 2 > width + 6 && fits(inset, top, width, host, field);
+    let left = inside ? inset : rtl ? rect.left - width - 4 : rect.right + 4;
+    if (!inside && !fits(left, top, width, host)) {
+        // A floating label may wrap both the input and a reveal control.
+        // Stay next to the field and never cover the neighboring control.
+        const label = field.closest("label")?.getBoundingClientRect();
+        if (!label || label.top > rect.top || label.bottom < rect.bottom) return { reason: "no-room-for-icon" };
+        const extension = rtl ? rect.left - label.left : label.right - rect.right;
+        if (extension <= 0 || extension > 56) return { reason: "no-room-for-icon" };
+        left = rtl ? label.left - width - 4 : label.right + 4;
+        if (!fits(left, top, width, host)) return { reason: "no-room-for-icon" };
+    }
+    return { left, top };
+}

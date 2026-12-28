@@ -1,0 +1,328 @@
+import {
+    emailAction,
+    EmailContext,
+    Rejection,
+    identifier,
+    LoginFacts,
+    providerChoices,
+    signIn,
+    usernameHint,
+} from "./login-intent";
+
+// An input in a form-associated custom element has no native input.form.
+// Bind it to the outer form for grouping, destination checks and stale writes.
+export function fieldForm(input: HTMLInputElement) {
+    if (input.form) return input.form;
+    const root = input.getRootNode();
+    return root instanceof ShadowRoot ? root.host.closest("form") : null;
+}
+
+// Shared only while examining a single group synchronously. A fresh scan or
+// a write always reads the native form collection again.
+export type ControlLists = Map<HTMLFormElement, Element[]>;
+export function formControls(form: HTMLFormElement, lists?: ControlLists) {
+    const known = lists?.get(form);
+    if (known) return known;
+    // The native getter avoids controls named "elements". Image submitters
+    // are omitted from this collection but can also override method and URL.
+    const controls: HTMLFormControlsCollection = Object.getOwnPropertyDescriptor(
+        HTMLFormElement.prototype,
+        "elements"
+    )!.get!.call(form);
+    if (controls.length > 200) return;
+    const root = form.getRootNode() as Document | ShadowRoot;
+    const images = root.querySelectorAll<HTMLInputElement>('input[type="image"]');
+    if (images.length > 200) return;
+    const all = [...Array.from(controls), ...Array.from(images).filter((image) => image.form === form)];
+    lists?.set(form, all);
+    return all;
+}
+
+// Arbitrary text is a separate manual override and still requires a POST form.
+export function isPostForm(input: HTMLInputElement, lists?: ControlLists) {
+    const form = input.form;
+    if (form?.getAttribute("method")?.toLowerCase() !== "post") return false;
+    return !!formControls(form, lists)?.every(
+        (el) => !el.hasAttribute("formmethod") || el.getAttribute("formmethod")?.toLowerCase() === "post"
+    );
+}
+
+function label(input: HTMLInputElement) {
+    const root = input.getRootNode() as Document | ShadowRoot;
+    const ids = input.getAttribute("aria-labelledby")?.trim().split(/\s+/, 3) || [];
+    const text = (element?: Element | null) => {
+        const raw = element?.textContent || "";
+        const content = raw.slice(0, 80);
+        // A recovery link may share a label with the current password.
+        // Keep plain recovery prompts and any other negative signals intact.
+        if (input.type !== "password" || input.getAttribute("autocomplete") !== "current-password") return content;
+        const link = element?.querySelector("a[href]")?.textContent?.trim();
+        if (!link || !/^forgot (your )?password\??$/i.test(link)) return content;
+        const remaining = raw.replace(link, "").trim();
+        return /^password$/i.test(remaining) ? remaining : content;
+    };
+    return [
+        input.getAttribute("aria-label"),
+        input.placeholder,
+        text(input.labels?.[0]),
+        ...ids.map((id) => text(root.getElementById(id))),
+    ].join(" ");
+}
+
+function promptText(el: HTMLElement) {
+    if (el.closest("[hidden],[inert],[aria-hidden=true]")) return "";
+    if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return "";
+    const style = getComputedStyle(el);
+    if (style.display === "none" || style.visibility !== "visible" || style.opacity === "0") return "";
+    return (el instanceof HTMLInputElement ? el.value : el.innerText ?? el.textContent ?? "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .slice(0, 100);
+}
+
+export function readIdentifier(input: HTMLInputElement, description = label(input), lists?: ControlLists) {
+    const { type, name, id, multiple } = input;
+    const hint = input.getAttribute("autocomplete")?.trim() || "";
+    return identifier({
+        type,
+        name,
+        id,
+        multiple,
+        hint,
+        label: description,
+        nativeForm: !!input.form,
+        post: type === "text" && name === "username" && hint === "email" && isPostForm(input, lists),
+    });
+}
+
+// Stop at the nearest heading or sign-in paragraph. Wider scopes include
+// inner nodes again, so read each prompt at most once in this observation.
+function emailContext(form: HTMLFormElement, input: HTMLInputElement): EmailContext | undefined {
+    if (input.form !== form || !form.contains(input)) return;
+    const buttons = form.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button,input[type=submit]");
+    if (buttons.length > 12) return;
+    const actions = Array.from(buttons)
+        .filter((button) => button.form === form && button.type !== "reset")
+        .map(promptText);
+    const action = emailAction(actions);
+    if (!action) return;
+    const continueWithEmail = action === "continue-with-email";
+    const seen = new Set<HTMLElement>();
+    let node: HTMLElement | null = form;
+    for (let depth = 0; node && node !== document.body && depth <= 4; depth++, node = node.parentElement) {
+        const controls = node.querySelectorAll<HTMLInputElement>(
+            "input:not([type=hidden],[type=submit],[type=button]),textarea,select"
+        );
+        if (controls.length > 12 || Array.from(controls).some((control) => control.form !== form)) return;
+        const candidates = node.querySelectorAll<HTMLElement>("h1,h2,h3,[role=heading],p");
+        if (candidates.length > 12) return;
+        const titles: string[] = [];
+        for (const prompt of Array.from(candidates)) {
+            if (seen.has(prompt)) continue;
+            seen.add(prompt);
+            if (prompt.closest("a,button,nav,footer") || prompt.querySelector("a,button")) continue;
+            // A role attribute must never turn typed data into a login prompt.
+            if (prompt instanceof HTMLInputElement) return;
+            const text = promptText(prompt);
+            if (text && (prompt.localName !== "p" || signIn.test(text))) titles.push(text);
+        }
+        if (titles.length) {
+            const link = continueWithEmail && node.querySelector("a");
+            return { continueWithEmail, titles, back: link ? promptText(link) : "" };
+        }
+        if (node.matches("main,section,dialog,[role=dialog],[role=form]")) return;
+    }
+}
+
+// Without a form only inspect the immediate provider choices around a
+// WebAuthn email field. Never search the entire page for login vocabulary.
+function nearbyProviders(input: HTMLInputElement) {
+    let node = input.parentElement;
+    const labels = new Map<HTMLButtonElement, string>();
+    for (let depth = 0; node && node !== document.body && depth < 6; depth++, node = node.parentElement) {
+        if (
+            node.querySelector("form,textarea,select") ||
+            node.querySelectorAll("input:not([type=hidden])").length !== 1
+        )
+            return false;
+        const buttons = node.querySelectorAll("button");
+        if (buttons.length > 10) return false;
+        for (const button of Array.from(buttons)) {
+            if (button.form || button.hasAttribute("formaction")) return false;
+            if (!labels.has(button)) labels.set(button, button.textContent?.trim().slice(0, 80) || "");
+        }
+        const decision = providerChoices(Array.from(labels.values()));
+        if (decision !== undefined) return decision;
+    }
+    return false;
+}
+
+// A failed hit test alone cannot distinguish a later step from a live field
+// behind a dialog or below the viewport. Only exclude an empty password with
+// evidence of deliberate hiding. Offscreen placement alone is insufficient.
+type PasswordLayout = {
+    emailStep: boolean;
+    current: boolean;
+    named: boolean;
+    skipped: boolean;
+    hidden: boolean;
+    below: boolean;
+};
+
+function collapsedContainer(parent: Element, style: CSSStyleDeclaration, field: PasswordLayout, concealed: boolean) {
+    const { width, height, top } = parent.getBoundingClientRect();
+    const clipped = ["hidden", "clip"].includes(style.overflowY || style.overflow);
+    const transparent = style.opacity === "0";
+    const hidden = field.hidden && style.visibility === "hidden";
+    const skipped = field.skipped && concealed;
+
+    // A later password step can retain its layout inside a hidden row.
+    if (field.emailStep && height === 0 && hidden && (field.current || field.named)) return true;
+    if (field.skipped && field.current && parent.getAttribute("aria-hidden") === "true") {
+        if (style.position === "absolute" && field.emailStep && clipped && width === 1 && height === 1) return true;
+        if (style.position === "fixed" && height === 0 && top >= innerHeight && field.below) return true;
+    }
+
+    // A collapsed full-width row is distinct from a zero-sized helper.
+    if (skipped && height === 0 && (transparent || (clipped && width === 0))) return true;
+    if (!clipped) return false;
+    if (width > 0 && height === 0 && !transparent) return true;
+    return height <= 1 && hidden && (skipped || (height === 0 && transparent));
+}
+
+export function inactivePassword(el: Element, emailStep = false) {
+    if (!(el instanceof HTMLInputElement) || el.type !== "password" || el.value || !el.parentElement) return false;
+    const hint = el.getAttribute("autocomplete")?.trim().toLowerCase() || "";
+    if (!["", "current-password", "password", "off"].includes(hint)) return false;
+    const style = getComputedStyle(el);
+    if (style.display === "none") return hint !== "off" || (!el.name && !el.id);
+    if (style.position === "fixed" || style.position === "absolute") return style.opacity === "0";
+
+    const rect = el.getBoundingClientRect();
+    const field = {
+        emailStep,
+        current: hint === "current-password",
+        named: !hint && el.name === "password",
+        skipped: el.tabIndex === -1,
+        hidden: style.visibility === "hidden",
+        below: rect.top >= innerHeight,
+    };
+    let concealed = el.getAttribute("aria-hidden") === "true";
+    let parent: Element | null = el.parentElement;
+    for (let depth = 0; parent && parent !== el.form && depth < 8; depth++, parent = parent.parentElement) {
+        const container = getComputedStyle(parent);
+        if (container.display === "none") return true;
+        if (container.display === "contents") continue;
+        concealed ||= parent.getAttribute("aria-hidden") === "true";
+        if (field.skipped && concealed && rect.width === 0 && rect.height === 0) return true;
+        if (collapsedContainer(parent, container, field, concealed)) return true;
+    }
+    return false;
+}
+
+// Only exclude a known auxiliary control when deliberately unmounted by CSS.
+// Hidden inputs with user-entered data or an unrelated purpose still count.
+export function inactiveAuxiliary(el: Element) {
+    if (el.localName === "textarea") {
+        const area = el as HTMLTextAreaElement;
+        return (
+            /^(?:g-recaptcha|h-captcha)-response$/.test(area.name) &&
+            !area.value &&
+            !area.hasAttribute("autocomplete") &&
+            getComputedStyle(area).display === "none"
+        );
+    } else if (el instanceof HTMLInputElement) {
+        if (el.type !== "text" || el.value) return false;
+        const hint = el.getAttribute("autocomplete") || "";
+        const captcha = /^captcha(?:[-_]?code)?$/i.test(el.name) && hint === "off";
+        const mirror = usernameHint.test(hint) && el.tabIndex === -1 && el.getAttribute("aria-hidden") === "true";
+        if (!captcha && !mirror) return false;
+    } else if (!el.matches("select") || !/^phone[-_]?code$/i.test(el.getAttribute("name") || "")) return false;
+    let node: Element | null = el;
+    for (let depth = 0; node && depth < 8 && node.localName !== "form"; depth++, node = node.parentElement) {
+        if (getComputedStyle(node).display === "none") return true;
+    }
+    return false;
+}
+
+function hints(input: HTMLInputElement) {
+    return (input.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/);
+}
+
+function isHiddenTextField(input: HTMLInputElement) {
+    return (
+        input.type === "text" &&
+        input.hidden &&
+        !input.hasAttribute("autocomplete") &&
+        getComputedStyle(input).display === "none"
+    );
+}
+
+type Candidates =
+    | {
+          first: HTMLInputElement;
+          second?: HTMLInputElement;
+          helper?: HTMLInputElement;
+          auxiliary: boolean;
+          inactive: Set<Element>;
+      }
+    | Rejection;
+
+// Narrow the group before reading labels or walking any nearby prompts.
+function candidates(inputs: HTMLInputElement[]): Candidates {
+    if (inputs.some((input) => hints(input).includes("new-password"))) return { reason: "new-password" };
+    const inactive = new Set<Element>(inputs.filter(inactiveAuxiliary));
+    let fields = inputs.filter((input) => !inactive.has(input));
+    const auxiliary = inactive.size > 0;
+    if (!fields.length || (auxiliary && fields.length > 2)) return { reason: "ambiguous-fields" };
+    if (fields.length > 2) {
+        fields = fields.filter((input) => !isHiddenTextField(input));
+        if (
+            fields.length !== 2 ||
+            !hints(fields[0]).includes("username") ||
+            !hints(fields[1]).includes("current-password")
+        )
+            return { reason: "ambiguous-fields" };
+    }
+    const emailPair = fields.some((input) => input.type === "email");
+    const helper = fields.length === 2 ? fields.find((input) => inactivePassword(input, emailPair)) : undefined;
+    if (helper) inactive.add(helper);
+    const [first, second] = fields.filter((input) => !inactive.has(input));
+    // A shared outer form must not join unrelated shadow controls into a pair.
+    if (second && first.getRootNode() !== second.getRootNode()) return { reason: "different-roots" };
+
+    return { first, second, helper, auxiliary, inactive };
+}
+
+// One synchronous group observation. Keep all labels, including those of
+// inactive controls, for negative purpose checks. Never snapshot input values.
+export function observeLogin(inputs: HTMLInputElement[]) {
+    const group = candidates(inputs);
+    if ("reason" in group) return group;
+    const { first, second, auxiliary, helper, inactive } = group;
+    const form = fieldForm(first);
+    const labels = inputs.map(label);
+    const lists: ControlLists = new Map();
+    const field = readIdentifier(first, labels[inputs.indexOf(first)], lists);
+    const submit = form?.querySelector("button:not([type]),button[type=submit],input[type=submit]");
+    const single = !second && first.type !== "password" && !field.explicitUsername;
+    const facts: LoginFacts = {
+        first: field,
+        paired: !!second,
+        auxiliary,
+        helper: helper && { name: helper.name, hint: helper.getAttribute("autocomplete")?.trim().toLowerCase() || "" },
+        purpose: [form?.id, form?.getAttribute("action"), ...labels].join(" "),
+        names: inputs.map((input) => [input.id, input.name].join(" ")).join(" "),
+        action: (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80),
+        providers: !form && single && field.providerStep && nearbyProviders(first),
+        form:
+            form && single
+                ? {
+                      heading: form.querySelector("h1,h2,[role=heading]")?.textContent?.trim().slice(0, 80) || "",
+                      submitName: submit?.getAttribute("name") || "",
+                      context: field.emailStep ? emailContext(form, first) : undefined,
+                  }
+                : undefined,
+    };
+    return { first, second, facts, controls: { inactive, lists } };
+}

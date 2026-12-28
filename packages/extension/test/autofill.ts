@@ -11,7 +11,7 @@ import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { loginPair, loginOrigin } from "@padloc/core/src/autofill";
-import { outline, placement, unchanged } from "../src/autofill/placement";
+import { launcherPlacement, outline, placement, unchanged } from "../src/autofill/placement";
 import { loginOptions } from "../src/autofill/options";
 import type { Runtime } from "webextension-polyfill";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
@@ -21,7 +21,10 @@ import { detailActions } from "@padloc/app/src/lib/item-autofill";
 import { canAutofill, listActions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
-import { prepare, detectLogin, supportsPasskeyAutofill } from "../src/autofill/dom";
+import { emailFirstFixtures, loginFixtures } from "./login-fixtures";
+import { observeLogin } from "../src/autofill/login-observation";
+import { classifyLogin } from "../src/autofill/login-intent";
+import { prepare, detectLogin, resolveLogin, scanLoginForms, supportsPasskeyAutofill } from "../src/autofill/dom";
 
 describe("embedded login destinations", () => {
     const page = "https://account.example.co.uk/";
@@ -1789,23 +1792,92 @@ describe("autofill document", () => {
             assert.equal(detectLogin(), undefined, extra);
         }
     });
-    it("resolves one step at a time and ignores ambiguous or unsafe forms", () => {
-        for (const [markup, role] of [
-            ['<input autocomplete="section-a username webauthn">', "username"],
-            ['<input type="password" autocomplete="current-password">', "password"],
-            ['<input type="tel" autocomplete="one-time-code">', "totp"],
-            ['<input type="email">', ""],
-            ['<input><input type="password" autocomplete="new-password">', ""],
-            ['<input><input type="password"><button>Register</button>', ""],
-            ['<input><input type="password"><button formaction="https://other.example">Login</button>', ""],
-            ['<input><input type="password"><input type="password">', ""],
-            ['<input><input type="password" autocomplete="current-password"><input hidden>', ""],
-            ['<input autocomplete="username"><input type="password"><input hidden>', ""],
-        ]) {
-            document.body.innerHTML = "<form>" + markup + "</form>";
-            assert.equal(Object.keys(detectLogin() || {}).join(), role, markup);
-        }
+    for (const [name, html, expected] of loginFixtures) {
+        it("explains the detection result for " + name, () => {
+            document.body.innerHTML = html;
+            const results = Array.from(scanLoginForms());
+            assert.equal(results.length, 1);
+            const [result] = results;
+            if ("reason" in result) {
+                assert.deepEqual(result, { reason: expected });
+                assert.equal(detectLogin(), undefined);
+                return;
+            }
+            assert.equal(result.step, expected);
+            const roles =
+                expected === "login" ? ["username", "password"] : [expected === "email" ? "username" : expected];
+            assert.deepEqual(Object.keys(result.targets), roles);
+            assert.deepEqual(detectLogin(), result.targets);
+        });
+    }
+
+    it("classifies an observation without reading live controls or retaining entered values", () => {
+        document.body.innerHTML =
+            '<main><h1>Sign in</h1><form><label>Email<input type="email" name="user"></label><button>Continue</button></form></main>';
+        const input = document.querySelector("input")!;
+        input.value = "private@example.test";
+        const observation = observeLogin([input]);
+        if ("reason" in observation) assert.fail(observation.reason);
+        const facts = structuredClone(observation.facts);
+        assert.ok(!JSON.stringify(facts).includes(input.value));
+        const write = prepare(detectLogin()!, true)!;
+        document.querySelector("h1")!.textContent = "Newsletter";
+        assert.deepEqual(classifyLogin(facts), { step: "email", isolated: true });
+        assert.deepEqual(Array.from(scanLoginForms()), [{ reason: "no-login-evidence" }]);
+        assert.equal(write({ username: "other@example.test" }), "changed");
+        assert.equal(input.value, "private@example.test");
+    });
+
+    it("reads form controls once per group and rechecks external submitters before writing", () => {
+        document.body.innerHTML = '<form id="login"><input autocomplete="username"><input type="password"></form>';
+        const descriptor = Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, "elements")!;
+        let reads = 0;
+        Object.defineProperty(HTMLFormElement.prototype, "elements", {
+            ...descriptor,
+            get() {
+                reads++;
+                return descriptor.get!.call(this);
+            },
+        });
+        const targets = detectLogin()!;
+        assert.equal(reads, 1);
+        const write = prepare(targets, true)!;
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            '<input type="image" form="login" formaction="https://other.example">'
+        );
+        assert.deepEqual(Array.from(scanLoginForms()), [{ reason: "unsafe-destination" }]);
+        assert.equal(write({ username: "user", password: "secret" }), "changed");
+        assert.equal(targets.username!.value, "");
+        assert.equal(targets.password!.value, "");
+    });
+
+    it("never uses a typed value as a sign-in heading", () => {
+        document.body.innerHTML =
+            '<form><input type="email" role="heading" value="Sign in"><button>Continue</button></form>';
+        assert.deepEqual(Array.from(scanLoginForms()), [{ reason: "no-login-evidence" }]);
+    });
+
+    it("separates a short password field with a reveal button from a rejected login", () => {
+        document.body.innerHTML = '<form><input><input type="password"><button type="button">Reveal</button></form>';
+        const [result] = scanLoginForms();
+        if ("reason" in result) assert.fail(result.reason);
+        assert.equal(result.step, "login");
+        const field = result.targets.password!;
+        const host = document.createElement("span");
+        const reveal = document.querySelector("button")!;
+        field.getBoundingClientRect = () =>
+            ({ left: 0, top: 40, bottom: 62, right: 150, height: 22, width: 150 } as DOMRect);
+        document.elementsFromPoint = (x) => [host, x >= 150 ? reveal : field];
+        assert.deepEqual(launcherPlacement(field, host), { reason: "no-room-for-icon" });
+        assert.deepEqual(detectLogin(), result.targets);
+        document.elementsFromPoint = () => [host, document.body];
+        assert.deepEqual(launcherPlacement(field, host), { left: 154, top: 38 });
+    });
+
+    it("requires focus to choose between recognized forms", () => {
         document.body.innerHTML = '<form><input><input type="password"></form>'.repeat(2);
+        assert.deepEqual(resolveLogin(), { reason: "ambiguous-forms" });
         assert.equal(detectLogin(), undefined);
         const first = document.querySelector("input")!;
         first.focus();
@@ -2113,36 +2185,7 @@ describe("autofill document", () => {
     });
 
     it("requires a local sign-in prompt and an advance action for email-first steps", () => {
-        for (const [prompt, field, action] of [
-            [
-                "<h2>Log in to your account</h2>",
-                '<label>Email Address<input name="username" autocomplete="email"></label>',
-                "Next",
-            ],
-            [
-                "<h1>Log in to Example</h1>",
-                '<label>Email or username<input name="username" autocomplete="email"></label>',
-                "Continue",
-            ],
-            ["<h1>Sign in</h1>", '<input name="email" type="email" autocomplete="email">', "Continue with Email"],
-            ["<p>Sign in</p>", '<input type="email" id="username">', "Continue"],
-            [
-                "<h1>Enter your email address to continue</h1><p>Log in to Example with your account.</p>",
-                '<input type="email" name="email">',
-                "Continue",
-            ],
-            [
-                "<h2>Sign in to Example</h2>",
-                '<label>Email<input name="email" autocomplete="email"></label>',
-                "Continue with email",
-            ],
-            ["<h2>Log in or sign up</h2>", '<input name="accountName" placeholder="Email or Phone">', "Continue"],
-            [
-                "<h1>What’s your email address?</h1><a>Back to login</a>",
-                '<input type="email" autocomplete="off">',
-                "Continue with email",
-            ],
-        ]) {
+        for (const [prompt, field, action] of emailFirstFixtures) {
             document.body.innerHTML = `<main>${prompt}<div><form method="post">${field}<button disabled>${action}</button></form></div>
                 <form><button>Continue with a provider</button></form></main>`;
             const username = document.querySelector("input")!;

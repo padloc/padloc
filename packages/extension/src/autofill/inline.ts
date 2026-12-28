@@ -1,7 +1,8 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { mountSurface, Surface } from "./surface";
-import { containsInput, detectLogin, loginAttributes, loginForms, onLoginAnimationEnd, sameTargets } from "./dom";
+import { containsInput, detectLogin, loginAttributes, scanLoginForms, onLoginAnimationEnd, sameTargets } from "./dom";
+import { fits, launcherPlacement } from "./placement";
 import { TotpLauncher } from "./totp-launcher";
 import type { ShortcutTarget } from "./shortcut";
 import type { SidebarTarget } from "./sidebar-target";
@@ -126,8 +127,9 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         if (surface && document.activeElement === surface.host) return;
         const fields = new Set<HTMLInputElement>();
         if (labels.visibility === "always") {
-            for (const targets of loginForms()) {
-                for (const field of Object.values(targets)) fields.add(field);
+            for (const group of scanLoginForms()) {
+                if ("reason" in group) continue;
+                for (const field of Object.values(group.targets)) fields.add(field);
             }
         } else if (document.hasFocus()) {
             let field = document.activeElement;
@@ -260,31 +262,6 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     return { setup, refresh, closePicker, claim: (token: string) => surface?.claim(token) };
 }
 
-// Ignore our own overlay when checking for controls under the launcher.
-function fits(left: number, top: number, width: number, host: HTMLElement, field?: HTMLInputElement) {
-    if (left < 0 || left + width > innerWidth || top + 26 > innerHeight) return false;
-    for (const x of [left + 4, left + width / 2, left + width - 4]) {
-        for (const y of [top + 5, top + 13, top + 21]) {
-            let hit = document.elementsFromPoint(x, y).find((el) => el !== host);
-            for (let depth = 0; hit?.shadowRoot && depth < 10; depth++) {
-                const inner = hit.shadowRoot.elementFromPoint(x, y);
-                if (!inner || inner === hit) break;
-                hit = inner;
-            }
-            if (
-                field
-                    ? hit !== field
-                    : !hit ||
-                      hit.closest(
-                          "button,a,input,select,textarea,[role=button],[tabindex]:not([tabindex='-1']),iframe,img,video"
-                      )
-            )
-                return false;
-        }
-    }
-    return true;
-}
-
 function createButton(label: string) {
     const host = document.createElement("span");
     host.style.cssText =
@@ -315,7 +292,6 @@ function show(
     refresh: () => void
 ) {
     const { host, button } = createButton(labels.open);
-    const width = 26;
     button.addEventListener("mousedown", (e) => e.preventDefault());
     // Refresh the document grant if Chrome has suspended the worker since page load.
     button.addEventListener("pointerenter", (e) => {
@@ -333,25 +309,9 @@ function show(
         if (host.style.display !== "none") host.style.setProperty("display", "none", "important");
     };
     const position = () => {
-        const rect = field.getBoundingClientRect();
-        if (!field.isConnected || rect.width < 85 || rect.height < 16 || rect.top < 0 || rect.bottom > innerHeight)
-            return hide();
-        const rtl = getComputedStyle(field).direction === "rtl";
-        const top = Math.max(0, rect.top + (rect.height - 26) / 2);
-        const inset = rtl ? rect.left + 6 : rect.right - width - 6;
-        // Keep the center clear for the visibility check immediately before a fill.
-        const inside = rect.height >= 26 && rect.width / 2 > width + 6 && fits(inset, top, width, host, field);
-        let left = inside ? inset : rtl ? rect.left - width - 4 : rect.right + 4;
-        if (!inside && !fits(left, top, width, host)) {
-            // A floating label may wrap both the input and a reveal control.
-            // Stay next to the field and never cover the neighboring control.
-            const label = field.closest("label")?.getBoundingClientRect();
-            if (!label || label.top > rect.top || label.bottom < rect.bottom) return hide();
-            const extension = rtl ? rect.left - label.left : label.right - rect.right;
-            if (extension <= 0 || extension > 56) return hide();
-            left = rtl ? label.left - width - 4 : label.right + 4;
-            if (!fits(left, top, width, host)) return hide();
-        }
+        const placement = launcherPlacement(field, host);
+        if ("reason" in placement) return hide();
+        const { left, top } = placement;
         if (host.style.display === "none") host.style.removeProperty("display");
         if (host.style.left !== left + "px") host.style.setProperty("left", left + "px", "important");
         if (host.style.top !== top + "px") host.style.setProperty("top", top + "px", "important");

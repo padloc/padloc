@@ -4,21 +4,20 @@ import type { Runtime } from "webextension-polyfill";
 import {
     containsInput,
     detectLogin,
-    isAccountIdentifier,
     loginAttributes,
     onLoginAnimationEnd,
-    isPostForm,
     prepare,
+    resolveLogin,
     sameTargets,
     supportsPasskeyAutofill,
     Targets,
 } from "./dom";
-import { emailOnly } from "./login-intent";
+import { readIdentifier, isPostForm } from "./login-observation";
 import { FieldFocus, LoginStep, Role, SidebarDestination } from "./protocol";
 
 export function loginStep(targets: Targets): LoginStep {
     if (targets.username && targets.password) return "login";
-    if (targets.username) return emailOnly(targets.username) ? "email" : "username";
+    if (targets.username) return readIdentifier(targets.username).emailOnly ? "email" : "username";
     return targets.password ? "password" : "totp";
 }
 
@@ -28,14 +27,12 @@ export function focusedRole(targets: Targets, field = activeField()) {
 
 // A password focus cannot authorize a different destination.
 export function allowsText(targets: Targets) {
-    return (
-        location.protocol === "https:" &&
-        !!targets.username &&
-        (!!targets.password || isAccountIdentifier(targets.username)) &&
-        focusedRole(targets) === "username" &&
-        loginStep(targets) !== "email" &&
-        isPostForm(targets.username)
-    );
+    if (location.protocol !== "https:" || !targets.username || focusedRole(targets) !== "username") return false;
+    if (!targets.password) {
+        const { account, emailOnly } = readIdentifier(targets.username);
+        if (!account || emailOnly) return false;
+    }
+    return isPostForm(targets.username);
 }
 
 function activeField() {
@@ -176,15 +173,15 @@ export class SidebarTarget {
             timer = undefined;
             if (signal.aborted) return;
             const field = activeField();
-            // With no anchor, detectLogin accepts exactly one recognized group.
-            const targets = document.visibilityState === "visible" ? detectLogin(field) : undefined;
-            const focused = targets && focusedRole(targets, field);
+            const result = document.visibilityState === "visible" ? resolveLogin(field) : undefined;
+            const match = result && "targets" in result ? result : undefined;
+            const focused = match && focusedRole(match.targets, field);
             const url = location.href;
             const write =
-                targets &&
+                match &&
                 (!field || focused) &&
                 prepare(
-                    targets,
+                    match.targets,
                     true,
                     field,
                     () =>
@@ -193,14 +190,15 @@ export class SidebarTarget {
                         location.href === url &&
                         document.visibilityState === "visible"
                 );
-            if (!targets || !write) {
+            if (!match || !write) {
                 this.current = undefined;
                 port.postMessage(null);
                 return;
             }
+            const { targets, step } = match;
             const token = crypto.randomUUID();
             this.current = { token, field, url, targets, write, claimed: false };
-            const focus: FieldFocus = { token, action: loginStep(targets) };
+            const focus: FieldFocus = { token, action: step };
             if (focused) focus.focused = focused;
             if (allowsText(targets)) focus.allowText = true;
             const user = targets.username;

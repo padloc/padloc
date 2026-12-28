@@ -1,227 +1,177 @@
+import type { LoginStep } from "./protocol";
+
 // These hints identify the purpose of a step. They never authorize a target,
 // exclude a competing control or establish that a form is safe to fill.
 export const usernameHint = /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i;
-export const emailHint = /^(?:section-\S+\s+)?email(?:\s+webauthn)?$/i;
-const signIn = /^(?:sign|log)[ _-]?in\b/i;
+const emailHint = /^(?:section-\S+\s+)?email(?:\s+webauthn)?$/i;
+export const signIn = /^(?:sign|log)[ _-]?in\b/i;
 const registration = /sign[ _-]?up|register|creat(e|ing) (an? )?account/i;
 const otherPurpose = /reset|new[ _-]?pass|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i;
+const unrelated = /newsletter|contact|recover|payment|checkout|billing|invite|coupon|promo|marketing|mailing list/i;
+const advance = /^(?:continue(?: with e-?mail)?|next|(?:log|sign) in(?: with password)?|get a one-time login code)$/i;
 const email = /\be-?mail\b/i;
 const phone = /\b(phone|mobile|tel)\b/i;
 
-function label(input: HTMLInputElement) {
-    const root = input.getRootNode() as Document | ShadowRoot;
-    const ids = input.getAttribute("aria-labelledby")?.trim().split(/\s+/, 3) || [];
-    const text = (element?: Element | null) => {
-        const content = element?.textContent?.slice(0, 80) || "";
-        // A recovery link may share a label with the current password.
-        // Keep plain recovery prompts and any other negative signals intact.
-        if (input.type !== "password" || input.getAttribute("autocomplete") !== "current-password") return content;
-        const link = element?.querySelector("a[href]")?.textContent?.trim();
-        if (!link || !/^forgot (your )?password\??$/i.test(link)) return content;
-        const remaining = element!.textContent!.replace(link, "").trim();
-        return /^password$/i.test(remaining) ? remaining : content;
-    };
-    return [
-        input.getAttribute("aria-label"),
-        input.placeholder,
-        text(input.labels?.[0]),
-        ...ids.map((id) => text(root.getElementById(id))),
-    ].join(" ");
-}
+type FieldFacts = {
+    type: string;
+    name: string;
+    id: string;
+    hint: string;
+    label: string;
+    multiple: boolean;
+    nativeForm: boolean;
+    post: boolean;
+};
 
-function contactField(input: HTMLInputElement) {
-    const hint = input.getAttribute("autocomplete")?.trim() || "";
-    if (input.type !== "text" || !/^(?:off|on|tel(?:-national)?)?$/i.test(hint)) return false;
-    const description = label(input);
-    const name = [input.name, input.id].join(" ").replace(/_/g, " ");
-    return email.test(description) && phone.test(description) && email.test(name) && phone.test(name);
-}
-
-// A text box can accept an address without declaring itself a username.
-// In particular, "username" is sometimes just the field name. Require an
-// address label and keep these steps out of the free-text override.
-function labeledEmail(input: HTMLInputElement) {
-    if (input.type !== "text" || !input.form) return false;
-    const hint = input.getAttribute("autocomplete")?.trim() || "";
-    if (!emailHint.test(hint) && !/^(?:off|on)?$/i.test(hint)) return false;
-    const name = /^(?:e[-_]?mail|user[-_]?name|account[-_]?name)$/i;
-    if (!name.test(input.name) && !name.test(input.id)) return false;
-    return email.test(label(input));
-}
-
-function labeledUsername(input: HTMLInputElement) {
-    return (
-        input.type === "text" &&
-        !input.getAttribute("autocomplete")?.trim() &&
-        input.name === "username" &&
-        /\buser ?name\b/i.test(label(input))
-    );
+function contactField({ type, hint, label, name, id }: FieldFacts) {
+    if (type !== "text" || !/^(?:off|on|tel(?:-national)?)?$/i.test(hint)) return false;
+    const names = [name, id].join(" ").replace(/_/g, " ");
+    return email.test(label) && phone.test(label) && email.test(names) && phone.test(names);
 }
 
 // Require independent account and address signals even alongside an inactive password.
-export function inferredEmail(input: HTMLInputElement) {
-    if (input.type !== "text" || !input.form) return false;
-    const hint = input.getAttribute("autocomplete")?.trim() || "";
+function inferredEmail({ type, nativeForm, hint, name, id, label }: FieldFacts) {
+    if (type !== "text" || !nativeForm) return false;
     const account = /^(?:account|(?:user[-_]?)?login(?:[-_]?id)?)$/i;
-    if (!account.test(input.name) && !account.test(input.id)) return false;
+    if (!account.test(name) && !account.test(id)) return false;
     if (emailHint.test(hint)) return true;
     if (hint && !/^(?:off|on)$/i.test(hint)) return false;
     const address = /^e[-_]?mail$/i;
-    return (address.test(input.id) || address.test(input.name)) && email.test(label(input));
+    return (address.test(id) || address.test(name)) && email.test(label);
 }
 
-// The picker and the final write must agree on which steps only accept email.
-export function emailOnly(input: HTMLInputElement) {
-    return (
-        input.type === "email" ||
-        inferredEmail(input) ||
-        contactField(input) ||
-        (labeledEmail(input) && !labeledUsername(input)) ||
-        (input.type === "text" &&
-            input.name !== "username" &&
-            emailHint.test(input.getAttribute("autocomplete")?.trim() || ""))
-    );
+// Use the same evidence for recognition, sidebar choices and the final write.
+// An address label alone never authorizes the free-text override.
+export function identifier(field: FieldFacts) {
+    const { type, multiple, name, id, label, hint, nativeForm, post } = field;
+    const text = type === "text";
+    const address = type === "email";
+    const username = usernameHint.test(hint);
+    const emailLabel = email.test(label);
+    const emailToken = emailHint.test(hint);
+    const addressHint = emailToken || /^(?:off|on)?$/i.test(hint);
+    const addressName = /^(?:e[-_]?mail|user[-_]?name|account[-_]?name)$/i;
+    const labeled = text && nativeForm && addressHint && emailLabel && (addressName.test(name) || addressName.test(id));
+    const named = text && !hint && name === "username" && /\buser ?name\b/i.test(label);
+    const contact = contactField(field);
+    const inferred = inferredEmail(field);
+    return {
+        type,
+        hint,
+        explicitUsername: username,
+        labeledUsername: named,
+        contact,
+        address: (text || address) && emailToken && emailLabel && /^e-?mail$/i.test(name),
+        account:
+            !multiple &&
+            (address || text) &&
+            (username || inferred || (name === "username" && (address ? emailToken : hint === "email" && post))),
+        emailOnly: address || inferred || contact || (labeled && !named) || (text && name !== "username" && emailToken),
+        emailStep: (address && addressHint) || labeled,
+        providerStep: address && emailLabel && /^email\s+webauthn$/i.test(hint),
+    };
 }
 
-function promptText(el: HTMLElement) {
-    if (el.closest("[hidden],[inert],[aria-hidden=true]")) return "";
-    if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return "";
-    const style = getComputedStyle(el);
-    if (style.display === "none" || style.visibility !== "visible" || style.opacity === "0") return "";
-    return (el instanceof HTMLInputElement ? el.value : el.innerText ?? el.textContent ?? "")
-        .trim()
-        .replace(/\s+/g, " ")
-        .slice(0, 100);
-}
+export type EmailContext = {
+    continueWithEmail: boolean;
+    titles: string[];
+    back: string;
+};
 
-const unrelated = /newsletter|contact|recover|payment|checkout|billing|invite|coupon|promo|marketing|mailing list/i;
-const advance = /^(?:continue(?: with e-?mail)?|next|(?:log|sign) in(?: with password)?|get a one-time login code)$/i;
+export type LoginFacts = {
+    purpose: string;
+    names: string;
+    action: string;
+    first: ReturnType<typeof identifier>;
+    paired: boolean;
+    auxiliary: boolean;
+    helper?: { hint: string; name: string };
+    form?: { heading: string; submitName: string; context?: EmailContext };
+    providers: boolean;
+};
 
-// Require both a login prompt and a compatible action. Many sites render
-// the heading outside the form. Stop at a competing input, a separate region
-// or the nearest heading, even when the URL itself looks like a login.
-function emailFirst(form: HTMLFormElement, input: HTMLInputElement, intent: string) {
-    if (input.form !== form || !form.contains(input) || unrelated.test(intent)) return false;
-    const hint = input.getAttribute("autocomplete")?.trim() || "";
-    if (input.type === "email") {
-        if (!emailHint.test(hint) && !/^(?:off|on)?$/i.test(hint)) return false;
-    } else if (!labeledEmail(input)) return false;
+export type Rejection = {
+    reason:
+        | "new-password"
+        | "ambiguous-fields"
+        | "different-roots"
+        | "other-purpose"
+        | "unconfirmed-helper"
+        | "no-login-evidence";
+};
 
-    const buttons = form.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button,input[type=submit]");
-    if (buttons.length > 12) return false;
-    const actions = Array.from(buttons)
-        .filter((button) => button.form === form && button.type !== "reset")
-        .map(promptText);
+type Recognition = { step: LoginStep; isolated: boolean } | Rejection;
+
+// Stop at the first positive or conflicting provider group.
+export function providerChoices(labels: string[]) {
+    if (labels.some((text) => otherPurpose.test(text) || registration.test(text))) return false;
     if (
-        !actions.some((text) => advance.test(text)) ||
-        actions.some((text) => otherPurpose.test(text) || unrelated.test(text) || registration.test(text))
+        labels.some((text) => /^continue$/i.test(text)) &&
+        labels.some((text) => /^(?:continue|sign in) with \S/i.test(text))
     )
-        return false;
+        return true;
+}
 
-    let node: HTMLElement | null = form;
-    for (let depth = 0; node && node !== document.body && depth <= 4; depth++, node = node.parentElement) {
-        const controls = node.querySelectorAll<HTMLInputElement>(
-            "input:not([type=hidden],[type=submit],[type=button]),textarea,select"
-        );
-        if (controls.length > 12 || Array.from(controls).some((control) => control.form !== form)) return false;
-        const prompts = node.querySelectorAll<HTMLElement>("h1,h2,h3,[role=heading],p");
-        if (prompts.length > 12) return false;
-        let heading = false,
-            login = false,
-            addressTitle = false;
-        for (const prompt of Array.from(prompts)) {
-            if (prompt.closest("a,button,nav,footer") || prompt.querySelector("a,button")) continue;
-            const text = promptText(prompt);
-            if (!text) continue;
-            const title = prompt.localName !== "p";
-            if (!title && !signIn.test(text)) continue;
-            if (
+// Only search for a nearby prompt when there is a compatible action.
+export function emailAction(actions: string[]) {
+    if (!actions.some((text) => advance.test(text))) return;
+    if (actions.some((text) => otherPurpose.test(text) || unrelated.test(text) || registration.test(text))) return;
+    return actions.some((text) => /^continue with e-?mail$/i.test(text)) ? "continue-with-email" : "advance";
+}
+
+function emailFirst({ continueWithEmail, titles, back }: EmailContext) {
+    if (
+        titles.some(
+            (text) =>
                 otherPurpose.test(text) ||
                 unrelated.test(text) ||
                 (registration.test(text) && !/^log in or sign up$/i.test(text))
-            )
-                return false;
-            heading ||= title;
-            addressTitle ||= title && email.test(text);
-            login ||= signIn.test(text);
-        }
-        if (login) return true;
-        if (heading) {
-            // A client-side back control need not navigate to another URL.
-            const back = node.querySelector<HTMLElement>("a");
-            return (
-                addressTitle &&
-                !!back &&
-                actions.some((text) => /^continue with e-?mail$/i.test(text)) &&
-                /^back to (?:login|sign in)$/i.test(promptText(back))
-            );
-        }
-        if (node.matches("main,section,dialog,[role=dialog],[role=form]")) break;
-    }
-    return false;
-}
-
-// Without a form, require WebAuthn and an email hint, plus a nearby choice
-// of sign-in providers. Never use a page-wide search for login vocabulary.
-function providerChoices(input: HTMLInputElement) {
-    if (
-        input.type !== "email" ||
-        !email.test(label(input)) ||
-        !/^email\s+webauthn$/i.test(input.getAttribute("autocomplete")?.trim() || "")
+        )
     )
         return false;
-    let node = input.parentElement;
-    for (let depth = 0; node && node !== document.body && depth < 6; depth++, node = node.parentElement) {
-        if (
-            node.querySelector("form,textarea,select") ||
-            node.querySelectorAll("input:not([type=hidden])").length !== 1
-        )
-            return false;
-        const buttons = Array.from(node.querySelectorAll("button"));
-        if (buttons.length > 10 || buttons.some((button) => button.form || button.hasAttribute("formaction")))
-            return false;
-        const labels = buttons.map((button) => button.textContent?.trim().slice(0, 80) || "");
-        if (labels.some((text) => otherPurpose.test(text) || registration.test(text))) return false;
-        if (
-            labels.some((text) => /^continue$/i.test(text)) &&
-            labels.some((text) => /^(?:continue|sign in) with \S/i.test(text))
-        )
-            return true;
-    }
-    return false;
+    if (titles.some((text) => signIn.test(text))) return true;
+    return continueWithEmail && titles.some((text) => email.test(text)) && /^back to (?:login|sign in)$/i.test(back);
 }
 
-export function formIntent(form: HTMLFormElement | null, inputs: HTMLInputElement[], identifier?: HTMLInputElement) {
-    const submit = form?.querySelector("button:not([type]),button[type=submit],input[type=submit]");
-    const action = (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80);
-    const purpose = [form?.id, form?.getAttribute("action"), ...inputs.map(label)].join(" ");
-    const names = inputs.map((input) => [input.id, input.name].join(" ")).join(" ");
+function formIntent({ purpose, names, action, first, paired, form, providers }: LoginFacts) {
     const intent = [purpose, names, action].join(" ");
     if (otherPurpose.test(intent) || registration.test(purpose)) return;
-    const hint = identifier?.getAttribute("autocomplete")?.trim() || "";
-    const address =
-        identifier &&
-        (identifier.type === "text" || identifier.type === "email") &&
-        emailHint.test(hint) &&
-        email.test(label(identifier)) &&
-        /^e-?mail$/i.test(identifier.name);
-    const combined = address && /^sign up or sign in$/i.test(action) && !registration.test(names);
+    const single = !paired && first.type !== "password";
+    const combined = single && first.address && /^sign up or sign in$/i.test(action) && !registration.test(names);
     if (registration.test(names) || registration.test(action)) {
-        if (!combined && !(identifier && usernameHint.test(hint) && signIn.test(action))) return;
+        if (!combined && !(single && first.explicitUsername && signIn.test(action))) return;
     }
+    if (!single || first.explicitUsername) return { identifier: single };
     const login = /sign[ _-]?in|log[ _-]?in/i.test(intent);
-    if (!identifier || usernameHint.test(hint)) return { identifier: !!identifier };
-    const emailLogin = login && identifier.type === "email";
-    if (!form) return { identifier: emailLogin || providerChoices(identifier) };
+    const emailLogin = login && first.type === "email";
+    if (!form) return { identifier: emailLogin || providers };
 
-    const heading = form.querySelector("h1,h2,[role=heading]")?.textContent?.trim().slice(0, 80) || "";
+    const { heading, submitName, context } = form;
     if (otherPurpose.test(heading) || (registration.test(heading) && !signIn.test(heading) && !combined)) return;
-    const namedLogin = submit?.getAttribute("name") || "";
-    const username = labeledUsername(identifier) && /^sign[ _-]?in$/i.test(namedLogin) && /^next$/i.test(action);
-    const contact = contactField(identifier) && (signIn.test(heading) || login) && /^continue\b/i.test(action);
-    const firstStep = emailFirst(form, identifier, intent);
+    const username = first.labeledUsername && /^sign[ _-]?in$/i.test(submitName) && /^next$/i.test(action);
+    const contact = first.contact && (signIn.test(heading) || login) && /^continue\b/i.test(action);
+    const firstStep = !!context && !unrelated.test(intent) && emailFirst(context);
     return {
-        identifier: emailLogin || username || contact || (address && (login || combined)) || firstStep,
+        identifier: emailLogin || username || contact || (first.address && (login || combined)) || firstStep,
         firstStep,
     };
+}
+
+// A hidden helper may explain a single identifier. It is never a fill target.
+export function classifyLogin(facts: LoginFacts): Recognition {
+    const { first, paired, auxiliary, helper } = facts;
+    if (auxiliary && (paired || !first.emailOnly || (!helper && first.type !== "text")))
+        return { reason: "ambiguous-fields" };
+    const intent = formIntent(facts);
+    if (!intent) return { reason: "other-purpose" };
+    if (helper && !first.account) {
+        const current = helper.hint === "current-password" || (!helper.hint && helper.name === "password");
+        if (first.type !== "email" || !intent.firstStep || !current) return { reason: "unconfirmed-helper" };
+    }
+    if (paired) return { step: "login", isolated: false };
+    const tokens = first.hint.toLowerCase().split(/\s+/);
+    if (tokens.includes("one-time-code")) return { step: "totp", isolated: false };
+    if (tokens.includes("current-password")) return { step: "password", isolated: false };
+    if (!helper && !tokens.includes("username") && !intent.identifier) return { reason: "no-login-evidence" };
+    return { step: first.emailOnly ? "email" : "username", isolated: first.emailOnly || !first.account };
 }
