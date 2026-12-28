@@ -1,5 +1,6 @@
 import { BatchStorage } from "./storage/transaction";
-import { DirectoryStore, migrateDirectories } from "./directory";
+import { DirectoryStore } from "./directory";
+import { migrateDirectories } from "./directory-migration";
 import { ServerExtension, validateCommunityConfig } from "./extensions";
 import { Server } from "@padloc/core/src/server";
 import { setPlatform } from "@padloc/core/src/platform";
@@ -279,12 +280,9 @@ export async function init(
 
     const emailSender = await initEmailSender(config.email);
     const backend = await initDataStorage(config.data);
-    let storage: Storage = backend;
-    if (backend instanceof LevelDBStorage || backend instanceof MemoryStorage) storage = new BatchStorage(backend);
-    if (backend instanceof MongoDBStorage && !(await backend.supportsTransactions())) {
-        if (!dryRun) await backend.recoverBatch();
-        storage = new BatchStorage(backend);
-    }
+    if (backend instanceof MongoDBStorage) await backend.requireTransactions();
+    const storage: Storage =
+        backend instanceof LevelDBStorage || backend instanceof MemoryStorage ? new BatchStorage(backend) : backend;
     const logger = await initLogger(config.logging, extension);
     const attachmentStorage = await initAttachmentStorage(config.attachments);
     const services = extension ? await extension.initialize(storage, { dryRun }) : {};

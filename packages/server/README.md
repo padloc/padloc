@@ -150,7 +150,15 @@ TBD
 
 ### Data Storage
 
-TBD
+With `PL_DATA_BACKEND=mongodb`, both server editions require a MongoDB replica
+set or a sharded cluster for multi-document transactions. Startup and dry runs
+reject standalone MongoDB before migrations or listeners start. This requirement
+also applies when directory sync is disabled. MongoDB used only for logging can
+run standalone.
+
+Keep `PL_DATA_MONGODB_ACKNOWLEDGE_WRITES=true` (the default) so that a new
+transaction can see records saved immediately before it. Acknowledged saves wait
+for majority confirmation.
 
 ### Attachment Storage
 

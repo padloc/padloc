@@ -1,6 +1,8 @@
 import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
-import { DirectoryConfig, migrateDirectories, ScimDirectory } from "../src/directory";
+import { DirectoryConfig, ScimDirectory } from "../src/directory";
+import { migrateDirectories } from "../src/directory-migration";
 import { suite, test } from "mocha";
+import { rejects } from "assert";
 import { assert } from "chai";
 import { Auth, AuthType } from "@padloc/core/src/auth";
 import { Account } from "@padloc/core/src/account";
@@ -110,6 +112,27 @@ suite("Community edition capabilities", () => {
         }
         assert.isFalse((await controller.getDirectorySettings(org.id)).enabled);
         assert.isUndefined((await server.storage.get(Org, org.id)).toRaw().directory);
+    });
+
+    test("rolls back account summaries when a Space rename fails without directory sync", async () => {
+        const { controller, org, server } = await organizationController();
+        const { storage } = server;
+        const owner = await storage.get(Account, "owner");
+        owner.orgs = [org.info];
+        await storage.save(owner);
+        const save = storage.save.bind(storage);
+        storage.save = async (record) => {
+            if (record instanceof Org) {
+                assert.equal((await storage.get(Account, owner.id)).orgs[0].name, "Renamed");
+                throw new Error("Space write failed");
+            }
+            await save(record);
+        };
+        const renamed = await controller.getOrg(org.id);
+        renamed.name = "Renamed";
+        await rejects(controller.updateOrg(renamed), /Space write failed/);
+        assert.equal((await storage.get(Account, owner.id)).orgs[0].name, org.name);
+        assert.equal((await storage.get(Org, org.id)).name, org.name);
     });
 
     test("preserves existing sync during edits and permits revocation without disclosing credentials", async () => {

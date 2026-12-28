@@ -13,7 +13,6 @@ import {
 } from "@padloc/server/src/directory";
 
 import type { ScimUser, ScimGroup } from "./scim";
-import { recordActivity, writeDirectory } from "./directory-writer";
 import { DirectoryChanges, DirectoryConflict } from "./directory";
 
 export class ScimDirectoryService extends DirectoryStore {
@@ -42,50 +41,6 @@ export class ScimDirectoryService extends DirectoryStore {
         config.syncGroups = syncGroups;
         await this.storage.save(config);
         return this.settings(config);
-    }
-
-    // Old servers stored inactive users without suspending their Space
-    // memberships. Replay those lifecycle changes once before accepting traffic.
-    async finishMigration() {
-        for (;;) {
-            const pending = await this.storage.list(ScimDirectory, {
-                query: { path: "pendingDeactivations", value: true },
-                limit: 100,
-            });
-            if (!pending.length) return;
-            for (const { id } of pending) {
-                const conflict = await writeDirectory(this.storage, async () => {
-                    const roster = await readDirectoryRecord(this.storage, ScimDirectory<ScimUser, ScimGroup>, id);
-                    if (!roster?.pendingDeactivations) return;
-                    const config = await readDirectoryRecord(this.storage, DirectoryConfig, id);
-                    const org = await readDirectoryRecord(this.storage, Org, id);
-                    let skipped = false;
-                    if (org && config?.provider === "scim" && config.syncMembers) {
-                        const links = await directoryLinks(this.storage, org);
-                        const changes = new DirectoryChanges(this.storage, org, config, links);
-                        const linked = new Map(links.users.map((u) => [u.id, u]));
-                        for (const user of roster.users) {
-                            if (user.active !== false || !user.id) continue;
-                            const link = linked.get(user.id);
-                            if (!link) continue;
-                            if (org.isOwner(link)) {
-                                skipped = true;
-                                continue;
-                            }
-                            await changes.upsertUser({ id: user.id, email: scimEmail(user), active: false });
-                        }
-                        await changes.save();
-                    }
-                    roster.pendingDeactivations = false;
-                    await this.storage.save(roster);
-                    return skipped;
-                });
-                if (conflict)
-                    await recordActivity(this.storage, id, "Migration", {
-                        error: { detail: "The Space owner cannot be suspended by directory sync." },
-                    });
-            }
-        }
     }
 
     // Scope changes replay all known entries, including resources created

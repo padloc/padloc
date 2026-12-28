@@ -1,6 +1,11 @@
 import { strict as assert } from "assert";
-import { suite, test } from "mocha";
-import { createMongoClient, MongoDBStorageConfig } from "../src/storage/mongodb";
+import { mock } from "node:test";
+import { afterEach, beforeEach, suite, test } from "mocha";
+import { Collection, Db, MongoClient } from "mongodb";
+import { Org } from "@padloc/core/src/org";
+import { PadlocConfig } from "../src/config";
+import { init } from "../src/runtime";
+import { createMongoClient, MongoDBStorage, MongoDBStorageConfig } from "../src/storage/mongodb";
 
 suite("MongoDB client configuration", () => {
     test("keeps the port and authentication database separate", () => {
@@ -25,5 +30,56 @@ suite("MongoDB client configuration", () => {
     test("allows unauthenticated local connections", () => {
         const client = createMongoClient(new MongoDBStorageConfig());
         assert.equal(client.options.credentials, undefined);
+    });
+});
+
+suite("MongoDB server storage", () => {
+    let config: PadlocConfig;
+
+    beforeEach(() => {
+        config = new PadlocConfig();
+        config.data.backend = "mongodb";
+        config.data.mongodb = new MongoDBStorageConfig();
+        config.attachments.backend = "memory";
+        mock.method(MongoClient.prototype, "connect", async () => {});
+    });
+
+    afterEach(() => mock.reset());
+
+    test("rejects standalone data storage even without SCIM and closes the client", async () => {
+        mock.method(Db.prototype, "command", async () => ({ ok: 1 }));
+        const close = mock.method(MongoClient.prototype, "close");
+        await assert.rejects(
+            init(config, undefined, { dryRun: true }),
+            /PL_DATA_BACKEND=mongodb requires .*replica set/
+        );
+        assert.equal(close.mock.callCount(), 1);
+    });
+
+    for (const topology of [{ setName: "rs0" }, { msg: "isdbgrid" }]) {
+        test(`accepts ${topology.setName ? "replica sets" : "sharded clusters"} for data storage`, async () => {
+            const command = mock.method(Db.prototype, "command", async () => ({ ok: 1, ...topology }));
+            const server = await init(config, undefined, { dryRun: true });
+            assert.deepEqual(command.mock.calls[0].arguments[0], { hello: 1 });
+            assert.ok(server.storage instanceof MongoDBStorage);
+        });
+    }
+
+    test("waits for majority acknowledgement before subsequent snapshot reads", async () => {
+        mock.method(Db.prototype, "command", async () => ({ setName: "rs0" }));
+        mock.method(Db.prototype, "listCollections", () => ({ hasNext: async () => true }));
+        const replace = mock.method(Collection.prototype, "replaceOne", async () => {});
+        const { storage } = await init(config, undefined, { dryRun: true });
+        await storage.save(Object.assign(new Org(), { id: "org" }));
+        assert.deepEqual(replace.mock.calls[0].arguments[2]?.writeConcern, { w: "majority" });
+    });
+
+    test("allows standalone MongoDB for logging", async () => {
+        config.data.backend = "memory";
+        config.logging.backend = "mongodb";
+        config.logging.mongodb = new MongoDBStorageConfig();
+        const command = mock.method(Db.prototype, "command", async () => ({ ok: 1 }));
+        await init(config, undefined, { dryRun: true });
+        assert.equal(command.mock.callCount(), 0);
     });
 });

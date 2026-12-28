@@ -5,7 +5,8 @@ import { join } from "path";
 import { suite, test } from "mocha";
 import { Org } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
-import { DirectoryConfig, DirectoryStore, migrateDirectories, ScimDirectory } from "../src/directory";
+import { DirectoryConfig, DirectoryStore, ScimDirectory } from "../src/directory";
+import { migrateDirectories } from "../src/directory-migration";
 import { BatchStorage } from "../src/storage/transaction";
 import { LevelDBStorage, LevelDBStorageConfig } from "../src/storage/leveldb";
 

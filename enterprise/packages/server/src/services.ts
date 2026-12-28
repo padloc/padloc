@@ -9,6 +9,7 @@ import { initDataStorage } from "@padloc/server/src/runtime";
 import { EnterpriseConfig } from "./config";
 import { OauthServer } from "./auth/oauth";
 import { DirectorySync } from "./directory";
+import { finishDirectoryMigration } from "./directory-migration";
 import { ScimServer } from "./scim";
 import { DirectoryProvisioner } from "./provisioning/directory";
 import { OauthProvisioner, OauthProvisionerConfig } from "./provisioning/oauth";
@@ -113,7 +114,7 @@ export class EnterpriseExtension implements ServerExtension {
                 provisioner instanceof DirectoryProvisioner ? provisioner : undefined
             );
             if (!dryRun) {
-                if (services.directory instanceof ScimDirectoryService) await services.directory.finishMigration();
+                if (services.directory instanceof ScimDirectoryService) await finishDirectoryMigration(storage);
                 await startProvisioner?.();
                 for (const provider of providers) {
                     await provider.init();

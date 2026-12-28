@@ -14,16 +14,11 @@ import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Server } from "@padloc/core/src/server";
 import { Session } from "@padloc/core/src/session";
 import { Request } from "@padloc/core/src/transport";
-import {
-    DirectoryActivity,
-    DirectoryConfig,
-    DirectoryLinks,
-    migrateDirectories,
-    ScimDirectory,
-} from "@padloc/server/src/directory";
+import { DirectoryActivity, DirectoryConfig, DirectoryLinks, ScimDirectory } from "@padloc/server/src/directory";
+import { MigratingScimDirectory, migrateDirectories } from "@padloc/server/src/directory-migration";
 import { init } from "@padloc/server/src/runtime";
 import { DirectoryConflict, DirectorySync } from "../src/directory";
-import { ScimDirectoryService } from "../src/directory-service";
+import { finishDirectoryMigration } from "../src/directory-migration";
 import { EnterpriseConfig } from "../src/config";
 import { EnterpriseExtension } from "../src/services";
 import { ScimServer, ScimServerConfig } from "../src/scim";
@@ -178,7 +173,7 @@ suite("Organization SCIM credentials", () => {
         assert.ok(memberId && groupId);
 
         await migrateDirectories(server.storage);
-        await (server.directory as ScimDirectoryService).finishMigration();
+        await finishDirectoryMigration(server.storage);
         const links = await server.storage.get(DirectoryLinks, org.id);
         assert.equal(links.users[0].localId, memberId);
         assert.equal(links.groups[0].localId, groupId);
@@ -210,8 +205,10 @@ suite("Organization SCIM credentials", () => {
         };
         await server.storage.save(policy);
         await migrateDirectories(server.storage);
-        const service = server.directory as ScimDirectoryService;
-        await service.finishMigration();
+        assert.equal((await server.storage.get(MigratingScimDirectory, org.id)).pendingDeactivations, true);
+        assert.ok(!("pendingDeactivations" in (await server.storage.get(ScimDirectory, org.id))));
+        await finishDirectoryMigration(server.storage);
+        assert.equal((await server.storage.get(MigratingScimDirectory, org.id)).pendingDeactivations, undefined);
         const api = controller();
         const migrated = await api.getOrg(org.id);
         assert.ok(migrated.getMember({ accountId: "member" })?.directorySuspended);
@@ -221,7 +218,7 @@ suite("Organization SCIM credentials", () => {
         assert.equal(settings.secretToken, secret);
         assert.equal(settings.recentErrors.length, 1);
         await migrateDirectories(server.storage);
-        await service.finishMigration();
+        await finishDirectoryMigration(server.storage);
         assert.equal((await api.getOrg(org.id)).revision, migrated.revision);
         assert.equal((await api.getDirectorySettings(org.id)).recentErrors.length, 1);
     });

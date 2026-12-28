@@ -81,11 +81,9 @@ before being deactivated or removed. Instance-wide account provisioning requires
 the directory provisioning backend and an explicit
 `PL_PROVISIONING_DIRECTORY_TRUSTED_ORG_IDS` allowlist.
 
-Use PostgreSQL or transactional MongoDB for multiple server processes. LevelDB
-and standalone MongoDB support a single writer process. Standalone MongoDB
-stages changes in `directoryjournal` and replays committed batches before
-startup. If a batch fails after staging, restart the server to recover. Include
-the journal in database backups.
+Use PostgreSQL or a
+[MongoDB replica set or sharded cluster](../../../packages/server/README.md#data-storage)
+for multiple server processes. LevelDB supports a single writer process.
 
 A polling adapter can pass a normalized snapshot to `DirectorySync.reconcile`.
 Mark it complete only after every page has been collected and validated. Only
