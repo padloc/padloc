@@ -29,7 +29,11 @@ export function visible(input: HTMLElement | SVGSVGElement) {
             style.visibility !== "visible" ||
             style.display === "none" ||
             opacity < 0.5 ||
-            (style.filter && style.filter !== "none")
+            // Some fields switch from opacity(0) to this identity filter on focus.
+            // Keep rejecting every other filter, including chains and ancestor filters.
+            (style.filter &&
+                style.filter !== "none" &&
+                !(el === input && el instanceof HTMLInputElement && style.filter === "opacity(1)"))
         )
             return false;
     }
@@ -52,51 +56,121 @@ export function visible(input: HTMLElement | SVGSVGElement) {
     }
 }
 
-// Ignore a password helper only beside an explicitly marked account identifier.
+// Both the inline launcher and sidebar observe these form and layout changes.
+export const loginAttributes = [
+    "type",
+    "id",
+    "name",
+    "autocomplete",
+    "placeholder",
+    "aria-label",
+    "form",
+    "action",
+    "formaction",
+    "method",
+    "formmethod",
+    "disabled",
+    "readonly",
+    "multiple",
+    "tabindex",
+    "hidden",
+    "inert",
+    "aria-hidden",
+    "class",
+    "style",
+];
+
+export function containsInput(node: EventTarget | null) {
+    return node instanceof Element && (node.matches("input") || !!node.querySelector("input"));
+}
+
+// A CSS entrance animation can finish without a DOM mutation. Recheck the
+// actual fields after it settles, never infer visibility from the event.
+export function onLoginAnimationEnd(schedule: () => void, signal?: AbortSignal) {
+    const settled = ({ target }: Event) => {
+        if (containsInput(target)) schedule();
+    };
+    for (const name of ["transitionend", "animationend"]) {
+        document.addEventListener(name, settled, { capture: true, signal });
+    }
+}
+
+const usernameHint = /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i;
+const emailHint = /^(?:section-\S+\s+)?email(?:\s+webauthn)?$/i;
+
+// An inferred account field needs independent evidence of both a login and
+// an email address. Only consider this fallback beside an inactive password.
+function inferredEmail(input: HTMLInputElement) {
+    if (input.type !== "text" || !input.form) return false;
+    const hint = input.getAttribute("autocomplete")?.trim() || "";
+    const account = /^(?:account|(?:user[-_]?)?login(?:[-_]?id)?)$/i;
+    if (!account.test(input.name) && !account.test(input.id)) return false;
+    if (emailHint.test(hint)) return true;
+    if (hint && !/^(?:off|on)$/i.test(hint)) return false;
+    const label = [
+        input.getAttribute("aria-label"),
+        input.placeholder,
+        input.labels?.[0]?.textContent?.slice(0, 80),
+    ].join(" ");
+    const email = /^e[-_]?mail$/i;
+    return (email.test(input.id) || email.test(input.name)) && /\be-?mail\b/i.test(label);
+}
+
+// Use the same restriction for suggestion generation and the final write.
+export function emailOnly(input: HTMLInputElement) {
+    return input.type === "email" || inferredEmail(input);
+}
+
 function isAccountIdentifier(input: HTMLInputElement) {
     if (input.multiple || (input.type !== "email" && input.type !== "text")) return false;
     const hint = input.getAttribute("autocomplete")?.trim() || "";
     return (
-        /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i.test(hint) ||
+        usernameHint.test(hint) ||
         (input.type === "text" && input.name === "username" && hint === "email" && isPostForm(input)) ||
-        (input.type === "email" && input.name === "username" && /^(?:section-\S+\s+)?email\s+webauthn$/i.test(hint))
+        (input.type === "email" && input.name === "username" && emailHint.test(hint)) ||
+        inferredEmail(input)
     );
 }
 
-// Never target the helper. Recheck its state when the user chooses a fill.
-function isPasswordHelper(el: Element) {
+// A failed hit test alone cannot distinguish a later step from a live field
+// behind a dialog or below the viewport. Require evidence of deliberate hiding.
+// Only an empty password can be excluded, never offered as a fill target.
+function inactivePassword(el: Element) {
     if (!(el instanceof HTMLInputElement) || el.type !== "password" || el.value || !el.parentElement) return false;
-    const hint = el.getAttribute("autocomplete");
-    if (hint === "off" && !el.name && !el.id && getComputedStyle(el).display === "none") return true;
-    if (hint !== null && hint !== "current-password") return false;
-    const inputStyle = getComputedStyle(el);
-    if (inputStyle.display === "none") return true;
-    if (!hint || ["fixed", "absolute"].includes(inputStyle.position)) return false;
-    // A later step can be mounted inside a collapsed, invisible section.
-    // Visibility alone isn't sufficient to ignore a password input.
-    if (inputStyle.visibility === "hidden") {
-        let parent: Element | null = el.parentElement;
-        for (let depth = 0; parent && parent !== el.form && depth < 6; depth++, parent = parent.parentElement) {
-            const style = getComputedStyle(parent);
-            if (
-                style.visibility === "hidden" &&
-                style.opacity === "0" &&
-                style.overflow === "hidden" &&
-                style.display !== "contents" &&
-                parent.getBoundingClientRect().height === 0
-            )
-                return true;
-        }
+    const hint = el.getAttribute("autocomplete")?.trim().toLowerCase() || "";
+    if (!["", "current-password", "password", "off"].includes(hint)) return false;
+    const style = getComputedStyle(el);
+    if (style.display === "none") return hint !== "off" || (!el.name && !el.id);
+    // Absolutely positioned, transparent helpers can retain a full-size box.
+    if (style.position === "fixed" || style.position === "absolute") return style.opacity === "0";
+
+    const skipped = el.tabIndex === -1;
+    let concealed = el.getAttribute("aria-hidden") === "true";
+    const rect = el.getBoundingClientRect();
+    let parent: Element | null = el.parentElement;
+    for (let depth = 0; parent && parent !== el.form && depth < 8; depth++, parent = parent.parentElement) {
+        const container = getComputedStyle(parent);
+        if (container.display === "none") return true;
+        if (container.display === "contents") continue;
+        concealed ||= parent.getAttribute("aria-hidden") === "true";
+        if (skipped && concealed && rect.width === 0 && rect.height === 0) return true;
+        const box = parent.getBoundingClientRect();
+        const clipped = ["hidden", "clip"].includes(container.overflowY || container.overflow);
+        if (skipped && concealed && box.height === 0 && (container.opacity === "0" || (clipped && box.width === 0)))
+            return true;
+        if (!clipped) continue;
+        // A collapsed full-width row is distinct from a zero-sized helper:
+        // the latter also requires aria-hidden and removal from the tab order.
+        if (box.width > 0 && box.height === 0 && container.opacity !== "0") return true;
+        if (
+            box.height <= 1 &&
+            container.visibility === "hidden" &&
+            style.visibility === "hidden" &&
+            ((skipped && concealed) || (box.height === 0 && container.opacity === "0"))
+        )
+            return true;
     }
-    if (el.getAttribute("aria-hidden") !== "true" || el.tabIndex !== -1) return false;
-    const box = el.parentElement;
-    const rect = box.getBoundingClientRect();
-    const style = getComputedStyle(box);
-    if (style.display === "contents" || style.overflow !== "hidden") return false;
-    return (
-        (rect.width === 0 && rect.height === 0) ||
-        (rect.height <= 1 && style.visibility === "hidden" && inputStyle.visibility === "hidden")
-    );
+    return false;
 }
 
 function formControls(form: HTMLFormElement) {
@@ -148,7 +222,7 @@ function safeForm(input: HTMLInputElement, emailStep: boolean) {
         return (
             !emailStep ||
             el === input ||
-            isPasswordHelper(el) ||
+            inactivePassword(el) ||
             el.matches(
                 'button,fieldset,input[type="hidden"],input[type="submit"],input[type="image"],input[type="button"],input[type="checkbox"]'
             )
@@ -205,7 +279,7 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
             hint: input.getAttribute("autocomplete"),
         };
     });
-    const emailStep = automatic && fields.length === 1 && targets.username?.type === "email";
+    const emailStep = automatic && fields.length === 1 && !!targets.username && emailOnly(targets.username);
     const valid = ({ input, role, form, action, method, type, name, hint }: (typeof fields)[number]) =>
         input.form === form &&
         form?.getAttribute("action") === action &&
@@ -242,8 +316,9 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
         )
             return "changed";
         if (
-            targets.username?.type === "email" &&
+            targets.username &&
             !targets.password &&
+            (targets.username.type === "email" || emailStep) &&
             (!isLoginEmail(values.username) || Object.keys(values).length !== 1)
         )
             return "changed";
@@ -289,14 +364,42 @@ function isHiddenTextField(input: HTMLInputElement) {
     );
 }
 
+const signIn = /^(?:sign|log)[ _-]?in\b/i;
+const registration = /sign[ _-]?up|register|creat(e|ing) (an? )?account/i;
+const otherPurpose = /reset|new[ _-]?pass|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i;
+
+function formIntent(inputs: HTMLInputElement[], identifier?: HTMLInputElement) {
+    const form = inputs[0].form;
+    const submit = form?.querySelector("button:not([type]),button[type=submit],input[type=submit]");
+    const action = (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80);
+    const purpose = [
+        form?.id,
+        form?.getAttribute("action"),
+        ...inputs.flatMap((input) => [
+            input.getAttribute("aria-label"),
+            input.placeholder,
+            input.labels?.[0]?.textContent?.slice(0, 80),
+        ]),
+    ].join(" ");
+    const names = inputs.map((input) => [input.id, input.name].join(" ")).join(" ");
+    const intent = [purpose, names, action].join(" ");
+    if (otherPurpose.test(intent) || registration.test(purpose)) return;
+    // Some unified account flows use "signup" internally or a combined
+    // "Log in/Register" action. Never override registration on a password step.
+    if (registration.test(names) || registration.test(action)) {
+        const explicit = identifier && usernameHint.test(identifier.getAttribute("autocomplete")?.trim() || "");
+        if (!explicit || !signIn.test(action)) return;
+    }
+    return { login: /sign[ _-]?in|log[ _-]?in/i.test(intent) };
+}
+
 function classify(inputs: HTMLInputElement[]): Targets | undefined {
     if (!inputs.length || inputs.some((input) => hints(input).includes("new-password"))) return;
-    const identifier =
-        inputs.length === 2 && inputs.some(isPasswordHelper) ? inputs.find(isAccountIdentifier) : undefined;
-    let fields = identifier ? [identifier] : inputs;
+
+    // Keep ambiguity checks on the whole group. Never turn a blocked pair into
+    // a single-field fill just because one of the inputs fails accepts().
+    let fields = inputs;
     if (inputs.length > 2) {
-        // Ignore hidden anti-bot text boxes only alongside an explicit sign-in pair.
-        // Recheck on every detection, including immediately before each write.
         fields = inputs.filter((input) => !isHiddenTextField(input));
         if (
             fields.length !== 2 ||
@@ -305,28 +408,14 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
         )
             return;
     }
+    const helper = inputs.length === 2 ? inputs.find(inactivePassword) : undefined;
+    if (helper) {
+        fields = fields.filter((input) => input !== helper);
+        if (!isAccountIdentifier(fields[0])) return;
+    }
     const [first, second] = fields;
-    const form = first.form;
-    const intent = [
-        form?.id,
-        form?.getAttribute("action"),
-        ...inputs.map((input) =>
-            [
-                input.name,
-                input.id,
-                input.getAttribute("aria-label"),
-                input.placeholder,
-                input.labels?.[0]?.textContent?.slice(0, 80),
-            ].join(" ")
-        ),
-        form?.querySelector("button:not([type]),button[type=submit],input[type=submit]")?.textContent?.slice(0, 80),
-    ].join(" ");
-    if (
-        /sign[ _-]?up|register|creat(e|ing) (an? )?account|reset|new[ _-]?pass|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i.test(
-            intent
-        )
-    )
-        return;
+    const intent = formIntent(inputs, !second && first.type !== "password" ? first : undefined);
+    if (!intent) return;
     if (second) {
         if (accepts(first, "username") && accepts(second, "password")) return { username: first, password: second };
         return;
@@ -335,13 +424,10 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
     if (tokens.includes("one-time-code") && accepts(first, "totp")) return { totp: first };
     if (tokens.includes("current-password") && accepts(first, "password")) return { password: first };
     if (
-        (identifier ||
-            tokens.includes("username") ||
-            (first.type === "email" && /sign[ _-]?in|log[ _-]?in/i.test(intent))) &&
-        accepts(first, "username", first.type === "email")
+        (helper || tokens.includes("username") || (first.type === "email" && intent.login)) &&
+        accepts(first, "username", emailOnly(first))
     )
         return { username: first };
-    return;
 }
 
 // The launcher may show several forms. Fill requests always run a fresh

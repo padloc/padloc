@@ -1,12 +1,23 @@
 import type { AssertionRequest } from "../passkeys/protocol";
 import { InputHighlight } from "./highlight";
 import type { Runtime } from "webextension-polyfill";
-import { detectLogin, isPostForm, prepare, sameTargets, supportsPasskeyAutofill, Targets } from "./dom";
+import {
+    containsInput,
+    detectLogin,
+    emailOnly,
+    loginAttributes,
+    onLoginAnimationEnd,
+    isPostForm,
+    prepare,
+    sameTargets,
+    supportsPasskeyAutofill,
+    Targets,
+} from "./dom";
 import { FieldFocus, LoginStep, Role, SidebarDestination } from "./protocol";
 
 export function loginStep(targets: Targets): LoginStep {
     if (targets.username && targets.password) return "login";
-    if (targets.username) return targets.username.type === "email" ? "email" : "username";
+    if (targets.username) return emailOnly(targets.username) ? "email" : "username";
     return targets.password ? "password" : "totp";
 }
 
@@ -204,22 +215,38 @@ export class SidebarTarget {
         // Revoke the old token immediately, including when a site replaces a
         // request with one that happens to contain the same challenge.
         this.refreshRequest = () => schedule(20);
-        // Sign-in dialogs can mount after the tab has finished loading. Ignore
-        // unrelated mutations and coalesce updates while no input has focus.
-        const hasInput = (node: Node) =>
-            node instanceof Element && (node.matches("input") || !!node.querySelector("input"));
+        // A step can appear without moving focus or inserting new inputs.
+        // Keep the token stable across unrelated style changes.
+        const recheck = () => {
+            if (timer !== undefined || document.visibilityState !== "visible") return;
+            timer = window.setTimeout(() => {
+                timer = undefined;
+                if (signal.aborted) return;
+                const current = this.current;
+                if (
+                    current &&
+                    current.field === activeField() &&
+                    current.url === location.href &&
+                    current.write.unchanged()
+                )
+                    return;
+                this.highlight.clear();
+                update();
+            }, 100);
+        };
+        onLoginAnimationEnd(recheck, signal);
         const changes = new window.MutationObserver((records) => {
-            if (timer !== undefined || document.visibilityState !== "visible" || activeField()) return;
+            if (timer !== undefined) return;
             if (
-                !records.some(
-                    ({ addedNodes, removedNodes }) =>
-                        Array.from(addedNodes).some(hasInput) || Array.from(removedNodes).some(hasInput)
+                records.some(({ type, target, addedNodes, removedNodes }) =>
+                    type === "attributes"
+                        ? containsInput(target)
+                        : Array.from(addedNodes).some(containsInput) || Array.from(removedNodes).some(containsInput)
                 )
             )
-                return;
-            schedule(100);
+                recheck();
         });
-        changes.observe(document, { childList: true, subtree: true });
+        changes.observe(document, { childList: true, subtree: true, attributeFilter: loginAttributes });
         const refresh = (event: Event) => {
             // Moving focus to the browser UI leaves the same input active in
             // the document. Allow the focus transition to settle first.

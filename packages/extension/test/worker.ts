@@ -2857,8 +2857,14 @@ describe(`${browserTarget} MV3 package`, () => {
         try {
             runInContext(readFileSync(resolve(buildDirectory, "content.js"), "utf8"), dom.getInternalVMContext());
             await wait();
-            const pair = '<form><input name="user"><input type="password" name="password"></form>';
+            const pair = '<form><input name="user"><label><input type="password" name="password"></label></form>';
+            const hit = document.elementFromPoint;
+            document.elementFromPoint = () => document.body;
             document.body.innerHTML = pair + pair;
+            await wait(160);
+            assert.equal(icons().length, 0, "an animation can temporarily obscure a login");
+            document.elementFromPoint = hit;
+            document.querySelector("form")!.dispatchEvent(new window.Event("animationend"));
             await wait(160);
             assert.equal(icons().length, 4);
             assert.equal(document.activeElement, document.body);
@@ -2912,6 +2918,16 @@ describe(`${browserTarget} MV3 package`, () => {
                 "none",
                 "keep adjacent controls usable when both spots are occupied"
             );
+            const label = password.closest("label")!;
+            label.getBoundingClientRect = () =>
+                ({ left: 0, right: 194, top: 36, bottom: 78, width: 194, height: 42 } as DOMRect);
+            const occupied = document.elementsFromPoint;
+            document.elementsFromPoint = (x, y) => (x >= 194 ? [document.body] : occupied(x, y));
+            label.append(adjacent);
+            await wait();
+            assert.equal(icons()[0].style.left, "198px", "clear a reveal control inside the wrapping label");
+            assert.equal(icons()[0].style.display, "");
+            document.elementsFromPoint = occupied;
             reveal.remove();
             await wait();
             assert.equal(icons()[0].style.display, "");

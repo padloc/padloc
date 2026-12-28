@@ -1,7 +1,7 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { mountSurface, Surface } from "./surface";
-import { detectLogin, loginForms, sameTargets } from "./dom";
+import { containsInput, detectLogin, loginAttributes, loginForms, onLoginAnimationEnd, sameTargets } from "./dom";
 import { TotpLauncher } from "./totp-launcher";
 import type { ShortcutTarget } from "./shortcut";
 import type { SidebarTarget } from "./sidebar-target";
@@ -79,14 +79,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     const changes = new MutationObserver((records) => {
         if (timer !== undefined) return;
         // Ignore unrelated animations on pages with no detected controls.
-        if (
-            buttons.size ||
-            records.some(
-                ({ type, target }) =>
-                    type === "childList" ||
-                    (target instanceof Element && (target.matches("input") || target.querySelector("input")))
-            )
-        )
+        if (buttons.size || records.some(({ type, target }) => type === "childList" || containsInput(target)))
             schedule();
     });
     const clear = () => {
@@ -164,19 +157,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
             changes.observe(document, {
                 subtree: true,
                 childList: true,
-                attributeFilter: [
-                    "type",
-                    "autocomplete",
-                    "form",
-                    "action",
-                    "formaction",
-                    "disabled",
-                    "readonly",
-                    "hidden",
-                    "aria-hidden",
-                    "class",
-                    "style",
-                ],
+                attributeFilter: loginAttributes,
             });
         }
     };
@@ -229,7 +210,9 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     window.addEventListener("pagehide", dismiss, true);
     window.addEventListener("pageshow", (event) => {
         if (event.persisted) void refresh();
+        else schedule();
     });
+    onLoginAnimationEnd(schedule);
     document.addEventListener("visibilitychange", refresh);
     window.addEventListener("scroll", schedule, true);
     window.addEventListener("resize", schedule);
@@ -246,6 +229,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         () => {
             attempted = undefined;
             blur();
+            schedule();
         },
         true
     );
@@ -357,8 +341,17 @@ function show(
         const inset = rtl ? rect.left + 6 : rect.right - width - 6;
         // Keep the center clear for the visibility check immediately before a fill.
         const inside = rect.height >= 26 && rect.width / 2 > width + 6 && fits(inset, top, width, host, field);
-        const left = inside ? inset : rtl ? rect.left - width - 4 : rect.right + 4;
-        if (!inside && !fits(left, top, width, host)) return hide();
+        let left = inside ? inset : rtl ? rect.left - width - 4 : rect.right + 4;
+        if (!inside && !fits(left, top, width, host)) {
+            // A floating label may wrap both the input and a reveal control.
+            // Stay next to the field and never cover the neighboring control.
+            const label = field.closest("label")?.getBoundingClientRect();
+            if (!label || label.top > rect.top || label.bottom < rect.bottom) return hide();
+            const extension = rtl ? rect.left - label.left : label.right - rect.right;
+            if (extension <= 0 || extension > 56) return hide();
+            left = rtl ? label.left - width - 4 : label.right + 4;
+            if (!fits(left, top, width, host)) return hide();
+        }
         if (host.style.display === "none") host.style.removeProperty("display");
         if (host.style.left !== left + "px") host.style.setProperty("left", left + "px", "important");
         if (host.style.top !== top + "px") host.style.setProperty("top", top + "px", "important");

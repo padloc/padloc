@@ -1196,6 +1196,42 @@ describe("autofill document", () => {
         assert.equal(messages.length, count);
     });
 
+    it("rechecks an animated login after it becomes visible without a DOM mutation", async () => {
+        document.body.innerHTML = '<div><input type="email" autocomplete="username"></div>';
+        const user = document.querySelector("input")!;
+        const panel = user.parentElement!;
+        const hit = document.elementFromPoint;
+        document.elementFromPoint = () => panel;
+        const { messages, disconnect } = observeSidebar();
+        assert.deepEqual([...messages], [null]);
+        document.elementFromPoint = hit;
+        panel.dispatchEvent(new Event("animationend"));
+        await new Promise((resolve) => setTimeout(resolve, 140));
+        assert.equal(messages[1].action, "email");
+        disconnect();
+        document.elementFromPoint = () => panel;
+        user.dispatchEvent(new Event("transitionend"));
+        await new Promise((resolve) => setTimeout(resolve, 140));
+        assert.equal(messages.length, 2);
+    });
+
+    it("refreshes sidebar suggestions when a password step expands without a focus change", async () => {
+        document.body.innerHTML =
+            '<form><input autocomplete="username"><input type="password" style="display:none"></form>';
+        const [user, password] = Array.from(document.querySelectorAll("input"));
+        user.focus();
+        const { messages, target, disconnect } = observeSidebar();
+        const first = messages[0];
+        assert.equal(first.action, "username");
+        user.classList.add("focused");
+        await new Promise((resolve) => setTimeout(resolve, 140));
+        assert.equal(messages.length, 1);
+        password.style.display = "block";
+        await new Promise((resolve) => setTimeout(resolve, 140));
+        assert.equal(messages[messages.length - 1].action, "login");
+        assert.equal(target.claim(first.token), undefined);
+        disconnect();
+    });
     it("keeps the pending passkey available after Fill Login and invalidates the old sidebar choice", async () => {
         const { user, password } = shortcutFixture();
         user.autocomplete = "username webauthn";
@@ -1916,6 +1952,144 @@ describe("autofill document", () => {
         assert.equal(prepare(detectLogin()!, true)!(values), "filled");
         assert.equal(password.value, "");
         assert.equal(remember.checked, false);
+    });
+    it("treats a single explicit identifier as a separate step while an empty password is deliberately hidden", () => {
+        for (const [type, control] of [
+            ["email", '<input type="password" aria-hidden="true" tabindex="-1" style="position:fixed;opacity:0">'],
+            [
+                "email",
+                '<div style="opacity:0"><input type="password" autocomplete="current-password" aria-hidden="true" tabindex="-1"></div>',
+            ],
+            ["text", '<input type="password" name="password" style="position:absolute;opacity:0">'],
+            [
+                "text",
+                '<div aria-hidden="true" style="opacity:0;position:fixed;overflow:hidden"><div><input type="password" autocomplete="current-password" tabindex="-1"></div></div>',
+            ],
+        ]) {
+            document.body.innerHTML = `<form method="post"><input type="${type}" autocomplete="username webauthn">${control}</form>`;
+            const [username, password] = Array.from(document.querySelectorAll("input"));
+            const wrapper = document.querySelector("div");
+            if (wrapper) {
+                const rect = wrapper.getBoundingClientRect();
+                wrapper.getBoundingClientRect = () => ({ ...rect, height: 0 });
+            }
+            assert.deepEqual(detectLogin(), { username }, control);
+            assert.equal(detectLogin(password), undefined);
+            assert.equal(prepare({ password }), undefined);
+            const fill = () => prepare(detectLogin()!, true)!;
+            const values = { username: "example@example.test" };
+            assert.equal(fill()(values), "filled");
+            assert.equal(password.value, "");
+            const changed = fill();
+            password.value = "existing";
+            assert.equal(detectLogin(), undefined);
+            assert.equal(changed(values), "changed");
+            password.value = "";
+            const stale = fill();
+            password.removeAttribute("style");
+            password.removeAttribute("aria-hidden");
+            username.after(password);
+            assert.deepEqual(detectLogin(), { username, password });
+            assert.equal(stale({ username: "other@example.test" }), "changed");
+            assert.equal(username.value, values.username);
+        }
+    });
+    it("accepts only an identity opacity filter on a visible input and rechecks it before writing", () => {
+        document.body.innerHTML = '<form><input type="email" autocomplete="username"></form>';
+        const user = document.querySelector("input")!;
+        for (const filter of ["opacity(0)", "opacity(0.9)", "opacity(1) blur(4px)", "blur(1px)"]) {
+            user.style.filter = filter;
+            assert.equal(detectLogin(), undefined);
+        }
+        user.style.filter = "opacity(1)";
+        assert.deepEqual(detectLogin(), { username: user });
+        const write = prepare(detectLogin()!, true)!;
+        user.style.filter = "opacity(0)";
+        assert.equal(write({ username: "test@example.com" }), "changed");
+        assert.equal(user.value, "");
+        user.style.filter = "opacity(1)";
+        user.form!.style.filter = "opacity(0)";
+        assert.equal(detectLogin(), undefined);
+    });
+    it("limits inferred email and phone sign-in steps to an email with corroborating account and password hints", () => {
+        for (const [field, helper] of [
+            [
+                '<input name="userLoginId" autocomplete="email">',
+                '<div style="overflow:hidden"><input type="password" name="password" autocomplete="password"></div>',
+            ],
+            [
+                '<input name="account" id="email" autocomplete="off" aria-label="Enter email or phone number">',
+                '<div aria-hidden="true"><input type="password" name="password" autocomplete="off" tabindex="-1"></div>',
+            ],
+        ]) {
+            document.body.innerHTML = `<form method="post">${field}${helper}</form>`;
+            const [username, password] = Array.from(document.querySelectorAll("input"));
+            const wrapper = password.parentElement!;
+            const box = wrapper.getBoundingClientRect();
+            const rect = password.getBoundingClientRect();
+            wrapper.getBoundingClientRect = () => ({ ...box, height: 0 });
+            password.getBoundingClientRect = () => ({ ...rect, width: 0, height: 0 });
+            username.focus();
+            assert.deepEqual(detectLogin(), { username });
+            const { messages, disconnect } = observeSidebar();
+            assert.equal(messages[0].action, "email");
+            assert.equal(messages[0].allowText, undefined);
+            disconnect();
+            const fill = () => prepare(detectLogin()!, true)!;
+            assert.equal(fill()({ username: "plain text" }), "changed");
+            assert.equal(fill()({ username: "test@example.com", password: "secret" }), "changed");
+            assert.equal(fill()({ username: "test@example.com" }), "filled");
+            assert.equal(password.value, "");
+            const stale = fill();
+            username.name = "contact";
+            assert.equal(detectLogin(), undefined);
+            assert.equal(stale({ username: "other@example.com" }), "changed");
+        }
+    });
+    it("requires a clear sign-in action before ignoring a registration hint on a username-only step", () => {
+        for (const [id, button] of [
+            ["signup_email", "Sign in with email"],
+            ["username", "Log in/Register"],
+        ]) {
+            document.body.innerHTML = `<form id="form-login"><input type="email" id="${id}" autocomplete="username webauthn"><button type="submit">${button}</button></form>`;
+            const username = document.querySelector("input")!;
+            assert.deepEqual(detectLogin(), { username });
+            const write = prepare(detectLogin()!, true)!;
+            document.querySelector("button")!.textContent = "Register";
+            assert.equal(write({ username: "demo@example.com" }), "changed");
+            assert.equal(detectLogin(), undefined);
+            document.querySelector("button")!.textContent = button;
+            username.form!.insertAdjacentHTML("beforeend", '<input type="password" autocomplete="current-password">');
+            assert.equal(detectLogin(), undefined);
+        }
+    });
+    it("rejects ambiguous helpers and keeps reset, payment and registration forms blocked", () => {
+        for (const markup of [
+            '<input type="email" autocomplete="username"><input type="password" autocomplete="new-password" style="opacity:0;position:absolute">',
+            '<input name="account" id="email" autocomplete="off"><input type="password" style="display:none">',
+            '<input autocomplete="email"><input type="password" style="display:none">',
+            '<input autocomplete="username"><input type="password" style="opacity:0">',
+            '<input autocomplete="username"><input type="password" style="position:absolute;opacity:0" autocomplete="one-time-code">',
+            '<input autocomplete="username"><input type="password" style="position:fixed;opacity:0" autocomplete="cc-number">',
+            '<input autocomplete="username"><input type="password" style="position:fixed;opacity:0" formaction="https://other.example">',
+            '<input autocomplete="username"><input type="password" disabled>',
+            '<input id="signup_email" autocomplete="username"><button>Continue</button>',
+            '<input id="signup_email" autocomplete="username"><input type="submit" value="Register">',
+            '<input id="reset" autocomplete="username"><button>Sign in</button>',
+            '<input id="subscribe" autocomplete="username"><button>Sign in</button>',
+        ]) {
+            document.body.innerHTML = `<form>${markup}</form>`;
+            assert.equal(detectLogin(), undefined, markup);
+        }
+        document.body.innerHTML =
+            '<form><input autocomplete="username"><input type="password" autocomplete="current-password"></form>';
+        const password = document.querySelectorAll("input")[1];
+        const rect = password.getBoundingClientRect();
+        password.getBoundingClientRect = () => ({ ...rect, top: innerHeight + 100 });
+        assert.equal(detectLogin(), undefined);
+        password.getBoundingClientRect = () => rect;
+        document.elementFromPoint = (_, y) => (y < 40 ? document.querySelector("input") : document.body);
+        assert.equal(detectLogin(), undefined);
     });
     it("recognizes an explicit username on Docker-style POST steps with an unnamed disabled-autocomplete helper", () => {
         document.body.innerHTML = `<form method="post">
