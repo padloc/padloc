@@ -7,6 +7,7 @@ import { NodePlatform } from "./platform/node";
 import { HTTPReceiver } from "./transport/http";
 import { GeoIP } from "@padloc/core/src/geoip";
 import { DbIpGeoIP, DbIpGeoIPConfig } from "./geoip/dbip";
+import { IP2LocationGeoIP, IP2LocationGeoIPConfig } from "./geoip/ip2location";
 import { MaxMindGeoIP, MaxMindGeoIPConfig } from "./geoip/maxmind";
 import { LevelDBStorage, LevelDBStorageConfig } from "./storage/leveldb";
 import { S3AttachmentStorage } from "./attachments/s3";
@@ -167,6 +168,11 @@ async function initGeoIP(config: GeoIPConfig, dryRun: boolean): Promise<GeoIP | 
         case "dbip":
             config.dbip ??= new DbIpGeoIPConfig();
             return dryRun ? new DbIpGeoIP(config.dbip, attribution) : new DbIpGeoIP(config.dbip, attribution).start();
+        case "ip2location":
+            config.ip2location ??= new IP2LocationGeoIPConfig();
+            return dryRun
+                ? new IP2LocationGeoIP(config.ip2location, attribution)
+                : new IP2LocationGeoIP(config.ip2location, attribution).start();
         default:
             throw new Error(`Invalid GeoIP backend: ${config.backend}`);
     }

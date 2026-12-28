@@ -182,12 +182,13 @@ optional. The backend name identifies the reader, not the data provider.
 | Variable                    | Default             | Purpose                                                                                                   |
 | --------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------- |
 | `PL_GEOIP_ENABLED`          | `true`              | Enable geolocation.                                                                                       |
-| `PL_GEOIP_BACKEND`          | `maxmind`           | Select `maxmind` for a supplied MMDB or `dbip` for DB-IP City Lite.                                       |
+| `PL_GEOIP_BACKEND`          | `maxmind`           | Select `maxmind` for a supplied MMDB, `dbip` for DB-IP City Lite, or `ip2location` for IP2Location.        |
 | `PL_GEOIP_MAXMIND_DB_PATH`  | `./geoip/city.mmdb` | Path to the MMDB file, relative to the server's working directory. Docker defaults to `/geoip/city.mmdb`. |
 | `PL_GEOIP_ATTRIBUTION_TEXT` | empty               | Provider attribution for login emails and client location displays.                                       |
 | `PL_GEOIP_ATTRIBUTION_URL`  | empty               | Link for the attribution text; leave empty for plain text.                                                |
 | `PL_GEOIP_DBIP_DB_PATH`     | `./geoip/city.mmdb` | DB-IP cache file. Docker defaults to `/geoip/city.mmdb`.                                                  |
 | `PL_GEOIP_DBIP_AUTO_UPDATE` | `true`              | Automatically download and activate new monthly DB-IP City Lite editions.                                 |
+| `PL_GEOIP_IP2LOCATION_DB_PATH` | `./geoip/IP2LOCATION-LITE-DB11.MMDB` | IP2Location MMDB file. Docker defaults to `/geoip/IP2LOCATION-LITE-DB11.MMDB`.                  |
 
 The default `maxmind` backend requires a readable MMDB before startup. It never
 downloads files; restart the server after manually replacing its database. For
@@ -209,6 +210,17 @@ updates. Neither backend submits client IPs to an external service. Configure
 provider attribution using the common attribution variables on both server
 runtime and client builds. For DB-IP, use `IP Geolocation by DB-IP` and
 `https://db-ip.com`.
+
+To use IP2Location, set `PL_GEOIP_BACKEND=ip2location` and point
+`PL_GEOIP_IP2LOCATION_DB_PATH` to an IP2Location MMDB database in the GeoLite2
+City or Country layout, such as IP2Location LITE DB11. Like the `maxmind`
+backend, it reads a local file and never downloads one; restart the server after
+replacing the database. To get the LITE database, sign up for a free account
+first at https://www.ip2location.com/register?id=lite, then download it from
+https://download.ip2location.com/lite/. Padloc uses the IP2Location LITE database
+for IP geolocation, so set `PL_GEOIP_ATTRIBUTION_TEXT` to
+`Padloc uses the IP2Location LITE database for IP geolocation` and
+`PL_GEOIP_ATTRIBUTION_URL` to `https://www.ip2location.com`.
 
 ## Development
 
