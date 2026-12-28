@@ -5,7 +5,7 @@ import { Readable } from "stream";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { Org } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
-import { DirectoryConfig, ScimDirectory } from "@padloc/server/src/directory";
+import { ScimConfig, ScimDirectory } from "../src/scim-data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { NodePlatform } from "@padloc/server/src/platform/node";
 import { ScimServer, ScimServerConfig } from "../src/scim";
@@ -23,7 +23,7 @@ suite("SCIM user PATCH", () => {
         for (const id of ["org-a", "org-b"]) {
             const org = new Org();
             org.id = id;
-            await storage.save(Object.assign(new DirectoryConfig(org.id), { secret }));
+            await storage.save(Object.assign(new ScimConfig(org.id), { secret }));
             await storage.save(org);
             await storage.save(
                 new ScimDirectory(id, [{ id: "user", name: { formatted: "Original" }, active: true, meta: {} }])

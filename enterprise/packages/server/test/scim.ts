@@ -3,7 +3,8 @@ import { assert } from "chai";
 import { request, Server } from "http";
 import { AddressInfo } from "net";
 import { Org } from "@padloc/core/src/org";
-import { DirectoryActivity, DirectoryConfig, ScimDirectory } from "@padloc/server/src/directory";
+import { DirectoryActivity } from "@padloc/server/src/directory";
+import { ScimConfig, ScimDirectory } from "../src/scim-data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
@@ -26,7 +27,7 @@ suite("SCIM GET authentication", () => {
         storage = new MemoryStorage();
         org = new Org();
         org.id = "scim-test-org";
-        await storage.save(Object.assign(new DirectoryConfig(org.id), { secret }));
+        await storage.save(Object.assign(new ScimConfig(org.id), { secret }));
         await storage.save(org);
         await storage.save(new ScimDirectory(org.id, [user], [group]));
         scim = new ScimServer(new ScimServerConfig(), storage);
@@ -156,7 +157,7 @@ suite("SCIM GET authentication", () => {
     });
 
     test("rejects reads when SCIM is not configured", async () => {
-        await storage.delete(new DirectoryConfig(org.id));
+        await storage.delete(new ScimConfig(org.id));
         assert.equal((await get("/Users", bytesToBase64(secret))).status, 400);
     });
 

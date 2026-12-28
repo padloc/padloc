@@ -12,8 +12,10 @@ import { Group, Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/sr
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { AccountProvisioning, OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Session } from "@padloc/core/src/session";
+import { getOptional } from "@padloc/core/src/storage";
 import { getIdFromEmail } from "@padloc/core/src/util";
-import { DirectoryConfig, DirectoryLinks, ScimDirectory, readDirectoryRecord } from "@padloc/server/src/directory";
+import { DirectoryLinks, DirectoryStore } from "@padloc/server/src/directory";
+import { ScimConfig, ScimDirectory } from "../src/scim-data";
 import { init } from "@padloc/server/src/runtime";
 import { EnterpriseConfig } from "../src/config";
 import { EnterpriseExtension } from "../src/services";
@@ -111,6 +113,92 @@ suite("Directory writes", () => {
         await send("PATCH", path, active(true));
         assert.ok((await read()).isSuspended({ email }));
     });
+
+    test("Community protects existing entries and can revoke sync before a return to Enterprise", async () => {
+        const { send, read, owner, storage, server, settings, configure } = await setup();
+        const { data } = await send("POST", "Users", user);
+        const group = await send("POST", "Groups", { displayName: "Design", members: [{ value: data.id }] });
+        const enterprise = server.directory;
+        server.directory = new DirectoryStore(storage);
+        const status = await owner.getDirectorySettings("org");
+        assert.ok(status.enabled && status.lastUpdate);
+        assert.equal(status.secretToken, "");
+        assert.equal(status.url, "");
+        assert.equal(status.canRotate, false);
+        assert.equal((await owner.getAuthInfo()).supportsDirectorySync, false);
+        await assert.rejects(configure(), { code: ErrorCode.NOT_SUPPORTED });
+        const protectedSpace = await read();
+        assert.ok(protectedSpace.getMember({ email })?.directoryManaged);
+        assert.ok(protectedSpace.getGroup("Design")?.directoryManaged);
+        protectedSpace.groups[0].members = [];
+        await assert.rejects(owner.updateOrg(protectedSpace), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
+
+        await owner.disableDirectorySync("org");
+        assert.equal((await send("GET", "Users")).status, 400);
+        const draft = await read();
+        assert.ok(!draft.groups[0].directoryManaged && !draft.getMember({ email })!.directoryManaged);
+        draft.groups = [];
+        draft.members = [draft.members[0]];
+        const local = await owner.updateOrg(draft);
+        local.groups.push(new Group({ name: "Design" }));
+        local.members.push(new OrgMember({ email, status: OrgMemberStatus.Provisioned, name: "Local" }));
+        await owner.updateOrg(local);
+
+        server.directory = enterprise;
+        const restored = await configure();
+        assert.notEqual(restored.secretToken, settings.secretToken);
+        const space = await read();
+        assert.ok(!space.getMember({ email })!.directoryManaged);
+        assert.equal(space.getMember({ email })!.name, "Local");
+        assert.ok(!space.getGroup("Design")!.directoryManaged);
+        assert.deepEqual(space.getGroup("Design")!.members, []);
+        const roster = await storage.get(ScimDirectory<any, any>, "org");
+        assert.equal(roster.users[0].id, data.id);
+        assert.equal(roster.groups[0].id, group.data.id);
+    });
+
+    test("edits without a provider preserve identity and prevent a later automatic reactivation", async () => {
+        const { send, read, owner, storage, server } = await setup();
+        const { data } = await send("POST", "Users", { ...user, active: false });
+        const enterprise = server.directory;
+        server.directory = new DirectoryStore(storage);
+        const account = await storage.get(Account, "member");
+        account.email = "moved@example.test";
+        await storage.save(account);
+        const org = await storage.get(Org, "org");
+        await owner.updateMetaData(org);
+        await storage.save(org);
+        const changed = await read();
+        assert.ok(changed.getMember(account)?.directorySuspended);
+        changed.invites.push(new Invite(account.email.toUpperCase()));
+        await assert.rejects(owner.updateOrg(changed), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
+        server.directory = enterprise;
+        assert.equal((await send("PATCH", "Users/" + data.id, active(true))).status, 200);
+        const restored = (await read()).getMember(account)!;
+        assert.ok(restored.directoryManaged && !restored.directorySuspended);
+        assert.equal(restored.status, OrgMemberStatus.Suspended);
+    });
+
+    test("a local suspension in Community supersedes the earlier directory suspension", async () => {
+        const { send, read, owner, storage, server, sync, configure } = await setup();
+        const { data } = await send("POST", "Users", { ...user, active: false });
+        const enterprise = server.directory;
+        server.directory = new DirectoryStore(storage);
+        await owner.disableDirectorySync("org");
+        const draft = await read();
+        draft.getMember({ email })!.status = OrgMemberStatus.Active;
+        const local = await owner.updateOrg(draft);
+        local.getMember({ email })!.status = OrgMemberStatus.Suspended;
+        await owner.updateOrg(local);
+
+        server.directory = enterprise;
+        await configure();
+        await sync.userUpdated({ id: data.id, email, active: true }, "org");
+        const member = (await read()).getMember({ email })!;
+        assert.ok(member.directoryManaged && !member.directorySuspended);
+        assert.equal(member.status, OrgMemberStatus.Suspended);
+    });
+
     test("duplicate delivery records an attempt without advancing successful changes", async () => {
         const { send, owner, read } = await setup();
         const { data } = await send("POST", "Users", user);
@@ -183,7 +271,7 @@ suite("Directory writes", () => {
         assert.equal((await create()).status, 500);
         storage.save = save;
         assert.deepEqual((await read()).groups, []);
-        assert.deepEqual((await readDirectoryRecord(storage, DirectoryLinks, "org"))?.groups || [], []);
+        assert.deepEqual((await getOptional(storage, DirectoryLinks, "org"))?.groups || [], []);
         assert.equal((await create()).status, 201);
     });
     test("overlapping creates preserve both groups, links and roster entries", async () => {
@@ -251,7 +339,7 @@ suite("Directory writes", () => {
         const second = await storage.get(Org, "org");
         second.id = "second";
         await storage.save(second);
-        await storage.save(new DirectoryConfig(second.id));
+        await storage.save(new ScimConfig(second.id));
         const account = await storage.get(Account, "member");
         account.orgs.push(second.info, { id: "unrelated", name: "Unrelated", revision: "original" });
         await storage.save(account);

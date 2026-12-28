@@ -199,6 +199,17 @@ export class MemoryStorage implements Storage {
     }
 }
 
+export async function getOptional<T extends Storable>(storage: Storage, cls: StorableConstructor<T>, id: string) {
+    try {
+        return await storage.get(cls, id);
+    } catch (error) {
+        if (error.code !== ErrorCode.NOT_FOUND) {
+            throw error;
+        }
+        return undefined;
+    }
+}
+
 export function inTransaction<T>(storage: Storage, work: () => Promise<T>): Promise<T> {
     return storage.transaction ? storage.transaction(work) : work();
 }

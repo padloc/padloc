@@ -1,6 +1,13 @@
 import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
-import { DirectoryConfig, ScimDirectory } from "../src/directory";
-import { migrateDirectories } from "../src/directory-migration";
+import {
+    DirectoryConnection,
+    DirectoryData,
+    DirectoryActivity,
+    DirectoryLinks,
+    DirectoryRevision,
+} from "../src/directory";
+import { MigratingScimDirectory } from "../src/directory-migration";
+import { migrateSpaces } from "../src/space-migration";
 import { suite, test } from "mocha";
 import { rejects } from "assert";
 import { assert } from "chai";
@@ -135,6 +142,36 @@ suite("Community edition capabilities", () => {
         assert.equal((await storage.get(Org, org.id)).name, org.name);
     });
 
+    test("status, revocation and cleanup work without knowing the provider's data format", async () => {
+        const { controller, org, server } = await organizationController();
+        const { storage } = server;
+        const config = Object.assign(new DirectoryConnection(org.id), {
+            provider: "other",
+            url: "private",
+            secret: { opaque: true },
+        });
+        await storage.save(config);
+        await storage.save(Object.assign(new DirectoryData(org.id), { payload: "private" }));
+        await storage.save(new DirectoryLinks(org.id));
+        await storage.save(new DirectoryRevision(org.id));
+        const activity = new DirectoryActivity(org.id);
+        activity.lastUpdate = new Date().toISOString();
+        await storage.save(activity);
+        const status = await controller.getDirectorySettings(org.id);
+        assert.equal(status.provider, config.provider);
+        assert.equal(status.lastUpdate, activity.lastUpdate);
+        assert.isEmpty(status.secretToken);
+        assert.isEmpty(status.url);
+        assert.isFalse(status.canRotate);
+        await controller.disableDirectorySync(org.id);
+        await rejects(storage.get(DirectoryConnection, org.id), { code: ErrorCode.NOT_FOUND });
+        assert.isDefined(await storage.get(DirectoryData, org.id));
+        await controller.deleteOrg(org.id);
+        for (const record of [DirectoryData, DirectoryActivity, DirectoryLinks, DirectoryRevision]) {
+            await rejects(storage.get(record, org.id), { code: ErrorCode.NOT_FOUND });
+        }
+    });
+
     test("preserves existing sync during edits and permits revocation without disclosing credentials", async () => {
         const { controller, org, server } = await organizationController();
         const legacy = Object.assign(org, {
@@ -149,7 +186,7 @@ suite("Community edition capabilities", () => {
         await server.storage.save(
             new OrgProvisioning({ orgId: org.id, metaData: { scim: { users: [{ id: "original" }], groups: [] } } })
         );
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         const renamed = await controller.getOrg(org.id);
         renamed.name = "New name";
         await controller.updateOrg(renamed);
@@ -160,9 +197,9 @@ suite("Community edition capabilities", () => {
         assert.isFalse(settings.canRotate);
         await rejects(controller.rotateDirectoryToken(org.id), { code: ErrorCode.NOT_SUPPORTED });
         assert.isFalse(settings.syncGroups);
-        assert.deepEqual((await server.storage.get(DirectoryConfig, org.id)).secret, new Uint8Array([1, 2, 3]));
+        assert.notProperty(await server.storage.get(DirectoryConnection, org.id), "secret");
         await controller.disableDirectorySync(org.id);
         assert.isFalse((await controller.getDirectorySettings(org.id)).enabled);
-        assert.deepEqual((await server.storage.get(ScimDirectory, org.id)).users, [{ id: "original" }]);
+        assert.deepEqual((await server.storage.get(MigratingScimDirectory, org.id)).users, [{ id: "original" }]);
     });
 });

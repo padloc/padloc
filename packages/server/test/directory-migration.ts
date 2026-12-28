@@ -6,8 +6,9 @@ import { suite, test } from "mocha";
 import { Group, Org, OrgMember } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
 import { MemoryStorage } from "@padloc/core/src/storage";
-import { DirectoryConfig, DirectoryStore, ScimDirectory } from "../src/directory";
-import { migrateDirectories } from "../src/directory-migration";
+import { DirectoryStore } from "../src/directory";
+import { MigratingScimDirectory } from "../src/directory-migration";
+import { migrateSpaces, migrateEntryIds } from "../src/space-migration";
 import { BatchStorage } from "../src/storage/transaction";
 import { LevelDBStorage, LevelDBStorageConfig } from "../src/storage/leveldb";
 
@@ -31,11 +32,11 @@ suite("Space ID migration", () => {
             if (value.id === "100") throw new Error("interrupted");
             await save(value);
         };
-        await assert.rejects(migrateDirectories(storage), /interrupted/);
+        await assert.rejects(migrateEntryIds(storage), /interrupted/);
         const first = await storage.get(Org, "000");
         assert.ok(first.members[0].id && first.groups[0].id);
         storage.save = save;
-        await migrateDirectories(storage);
+        await migrateEntryIds(storage);
         assert.equal((await storage.get(Org, "000")).toJSON(), first.toJSON());
         const ids = new Set<string>();
         for (const space of await storage.list(Org)) {
@@ -49,7 +50,7 @@ suite("Space ID migration", () => {
         storage.save = async () => {
             throw new Error("unexpected migration write");
         };
-        await migrateDirectories(storage);
+        await migrateEntryIds(storage);
     });
 });
 
@@ -66,27 +67,29 @@ suite("Directory migration on disk", () => {
                 storage.transaction(async () => {
                     await storage.delete(org);
                     await assert.rejects(storage.get(Org, org.id));
-                    await storage.transaction(async () => storage.save(new ScimDirectory(org.id, [{ id: "orphan" }])));
+                    await storage.transaction(async () =>
+                        storage.save(new MigratingScimDirectory(org.id, [{ id: "orphan" }]))
+                    );
                     throw Error("abort");
                 }),
                 /abort/
             );
             assert.equal((await storage.get(Org, org.id)).name, "before");
-            await assert.rejects(storage.get(ScimDirectory, org.id));
+            await assert.rejects(storage.get(MigratingScimDirectory, org.id));
             await Promise.all(
                 ["a", "b"].map((id) =>
                     storage.transaction(async () => {
                         const current = await storage.get(Org, org.id);
                         current.name += id;
                         await storage.save(current);
-                        await storage.save(new ScimDirectory(org.id, [{ id: current.name }]));
+                        await storage.save(new MigratingScimDirectory(org.id, [{ id: current.name }]));
                     })
                 )
             );
             await db["_db"].close();
             db = new LevelDBStorage(config);
             assert.equal((await db.get(Org, org.id)).name, "beforeab");
-            assert.deepEqual((await db.get(ScimDirectory, org.id)).users, [{ id: "beforeab" }]);
+            assert.deepEqual((await db.get(MigratingScimDirectory, org.id)).users, [{ id: "beforeab" }]);
         } finally {
             await db["_db"].close();
             await rm(dir, { recursive: true, force: true });
@@ -112,13 +115,13 @@ suite("Directory migration on disk", () => {
             const save = db.save.bind(db);
             let rosterWrites = 0;
             db.save = async (value) => {
-                if (value instanceof ScimDirectory) rosterWrites++;
+                if (value instanceof MigratingScimDirectory) rosterWrites++;
                 await save(value);
             };
-            await migrateDirectories(db);
+            await migrateSpaces(db);
             assert.equal(rosterWrites, 1);
-            const record = await db.get(ScimDirectory, "legacy");
-            assert.ok(!(await db["_db"].get("scimdirectory_legacy")).includes("discard"));
+            const record = await db.get(MigratingScimDirectory, "legacy");
+            assert.ok(!(await db["_db"].get("directorydata_legacy")).includes("discard"));
             assert.deepEqual(record.users, [
                 { id: "user", name: { formatted: "Test" }, emails: [{ value: "user@example.test" }] },
             ]);
@@ -126,7 +129,7 @@ suite("Directory migration on disk", () => {
             db.save = async () => {
                 throw Error("unexpected migration write");
             };
-            await migrateDirectories(db);
+            await migrateSpaces(db);
         } finally {
             await db["_db"].close();
             await rm(dir, { recursive: true, force: true });
@@ -160,18 +163,18 @@ suite("Directory migration on disk", () => {
                 if (value.kind === "org") throw new Error("interrupted");
                 await save(value);
             };
-            await assert.rejects(migrateDirectories(db), /interrupted/);
-            assert.deepEqual((await db.get(DirectoryConfig, id)).secret, new Uint8Array([1, 2, 3]));
+            await assert.rejects(migrateSpaces(db), /interrupted/);
+            assert.equal(JSON.parse(await db["_db"].get("directoryconfig_" + id)).secret, "AQID");
             assert.ok((await db["_db"].get("org_test")).includes("AQID"));
             await db["_db"].close();
             db = new LevelDBStorage(config);
-            await migrateDirectories(db);
+            await migrateSpaces(db);
             assert.equal(await db["_db"].get("org_test"), original);
             assert.deepEqual((await db.get(OrgProvisioning, id)).metaData, { billing: "other" });
-            assert.deepEqual((await db.get(ScimDirectory, id)).users, users);
+            assert.deepEqual((await db.get(MigratingScimDirectory, id)).users, users);
             const store = new DirectoryStore(db);
             await store.disable(id);
-            await migrateDirectories(db);
+            await migrateSpaces(db);
             assert.equal((await store.get(id)).enabled, false);
         } finally {
             await db["_db"].close();

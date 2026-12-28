@@ -1,6 +1,6 @@
-import { Storage, inTransaction } from "@padloc/core/src/storage";
+import { getOptional, Storage, inTransaction } from "@padloc/core/src/storage";
 import { ErrorCode } from "@padloc/core/src/error";
-import { DirectoryActivity, DirectoryConnection, readDirectoryRecord } from "@padloc/server/src/directory";
+import { DirectoryActivity, DirectoryConnection } from "@padloc/server/src/directory";
 
 // Replay only buffered directory changes. No socket reads, notifications or
 // other external side effects belong inside the retryable callback.
@@ -32,9 +32,8 @@ export async function recordActivity(storage: Storage, id: string, operation: st
     const write = previous
         .then(() =>
             writeDirectory(storage, async () => {
-                if (!(await readDirectoryRecord(storage, DirectoryConnection, id))) return;
-                const activity =
-                    (await readDirectoryRecord(storage, DirectoryActivity, id)) ?? new DirectoryActivity(id);
+                if (!(await getOptional(storage, DirectoryConnection, id))) return;
+                const activity = (await getOptional(storage, DirectoryActivity, id)) ?? new DirectoryActivity(id);
                 activity.lastAttempt = time;
                 activity.lastOperation = operation;
                 activity.lastOutcome = outcome.error ? "error" : outcome.changed ? "changed" : "unchanged";

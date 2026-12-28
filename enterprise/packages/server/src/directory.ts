@@ -1,25 +1,19 @@
-import {
-    directoryEmailKey,
-    DirectoryConnection,
-    DirectoryLinks,
-    DirectoryRevision,
-    directoryLinks,
-    readDirectoryRecord,
-} from "@padloc/server/src/directory";
+import { DirectoryConnection, DirectoryLinks, DirectoryRevision } from "@padloc/server/src/directory";
 import { Org, OrgMember, OrgMemberStatus, Group } from "@padloc/core/src/org";
 import { Controller } from "@padloc/core/src/server";
-import { getIdFromEmail, uuid } from "@padloc/core/src/util";
+import { emailKey, getIdFromEmail, uuid } from "@padloc/core/src/util";
 import { Auth } from "@padloc/core/src/auth";
 import { Account } from "@padloc/core/src/account";
 import { Err, ErrorCode } from "@padloc/core/src/error";
-import { Storage } from "@padloc/core/src/storage";
+import { getOptional, Storage } from "@padloc/core/src/storage";
 import {
     DirectorySubscriber,
     DirectoryUser,
     DirectoryGroup,
     DirectoryProvider,
     DirectorySnapshot,
-} from "@padloc/core/src/directory";
+} from "./directory-provider";
+import { directoryLinks } from "./directory-links";
 import type { DirectoryAccountPolicy } from "./provisioning/directory";
 import { recordActivity, writeDirectory } from "./directory-writer";
 
@@ -32,10 +26,10 @@ export class DirectoryConflict extends Err {
 // A single, transaction-local view for push events, snapshot imports and
 // scope changes. Provider IDs never appear on client-visible objects.
 export class DirectoryChanges {
-    private readonly members = new Map(this.org.members.map((m) => [directoryEmailKey(m.email), m]));
+    private readonly members = new Map(this.org.members.map((m) => [emailKey(m.email), m]));
     private readonly groups = new Map(this.org.groups.map((g) => [g.name, g]));
     private readonly userLinks = new Map(this.links.users.map((u) => [u.id, u]));
-    private readonly linkedEmails = new Set(this.links.users.map((u) => directoryEmailKey(u.email)));
+    private readonly linkedEmails = new Set(this.links.users.map((u) => emailKey(u.email)));
     private readonly groupLinks = new Map(this.links.groups.map((g) => [g.id, g]));
     private readonly ignoredUsers = new Set(this.links.ignoredUserIds);
     private readonly ignoredGroups = new Set(this.links.ignoredGroupIds);
@@ -51,12 +45,10 @@ export class DirectoryChanges {
     ) {}
 
     private async cancelInvites(email: string) {
-        const ids = new Set(
-            this.org.invites.filter((i) => directoryEmailKey(i.email) === directoryEmailKey(email)).map((i) => i.id)
-        );
+        const ids = new Set(this.org.invites.filter((i) => emailKey(i.email) === emailKey(email)).map((i) => i.id));
         if (!ids.size) return;
         this.org.invites = this.org.invites.filter((i) => !ids.has(i.id));
-        const auth = await readDirectoryRecord(this.storage, Auth, await getIdFromEmail(email));
+        const auth = await getOptional(this.storage, Auth, await getIdFromEmail(email));
         if (auth) {
             auth.invites = auth.invites.filter((i) => !ids.has(i.id));
             await this.storage.save(auth);
@@ -70,9 +62,8 @@ export class DirectoryChanges {
             user.id ?? this.links.users.find((u) => u.email === (previousEmail || user.email))?.id ?? (await uuid());
         if (this.ignoredUsers.has(id)) return;
         let link = this.userLinks.get(id);
-        if (link && directoryEmailKey(link.sourceEmail ?? link.email) !== directoryEmailKey(user.email))
-            throw new DirectoryConflict();
-        const key = directoryEmailKey(link?.email ?? user.email);
+        if (link && emailKey(link.sourceEmail ?? link.email) !== emailKey(user.email)) throw new DirectoryConflict();
+        const key = emailKey(link?.email ?? user.email);
         let member = this.members.get(key);
         const email = member?.email ?? user.email.trim();
         if (!user.active && this.org.isOwner({ email })) throw new DirectoryConflict();
@@ -139,7 +130,7 @@ export class DirectoryChanges {
             return;
         }
         const link = this.userLinks.get(id);
-        const key = directoryEmailKey(link?.email ?? user.email);
+        const key = emailKey(link?.email ?? user.email);
         const member = this.members.get(key);
         const email = member?.email ?? user.email;
         if (this.org.isOwner({ email })) throw new DirectoryConflict();
@@ -150,7 +141,7 @@ export class DirectoryChanges {
                 await this.org.removeMember(member, false);
                 this.members.delete(key);
                 if (member.accountId) {
-                    const account = await readDirectoryRecord(this.storage, Account, member.accountId);
+                    const account = await getOptional(this.storage, Account, member.accountId);
                     if (account) {
                         account.orgs = account.orgs.filter((o) => o.id !== this.org.id);
                         await this.storage.save(account);
@@ -184,7 +175,7 @@ export class DirectoryChanges {
         for (const user of group.members) {
             if (user.id && this.ignoredUsers.has(user.id)) continue;
             const binding = user.id && this.userLinks.get(user.id);
-            const member = this.members.get(directoryEmailKey(binding ? binding.email : user.email));
+            const member = this.members.get(emailKey(binding ? binding.email : user.email));
             if (!member) {
                 if (this.config.syncMembers) throw new DirectoryConflict();
                 continue;
@@ -288,8 +279,7 @@ export class DirectoryChanges {
         }
         if (updateRevision) {
             const marker =
-                (await readDirectoryRecord(this.storage, DirectoryRevision, this.org.id)) ??
-                new DirectoryRevision(this.org.id);
+                (await getOptional(this.storage, DirectoryRevision, this.org.id)) ?? new DirectoryRevision(this.org.id);
             if (!marker.revision || marker.revision !== this.org.revision) marker.baseRevision = this.org.revision;
             this.org.updated = new Date();
             marker.revision = this.org.revision = await uuid();
@@ -312,7 +302,7 @@ export class DirectorySync implements DirectorySubscriber {
     private apply(id: string, change: (changes: DirectoryChanges) => Promise<void> | void, connectionId?: string) {
         const storage = this.controller.server.storage;
         return writeDirectory(storage, async () => {
-            const config = await readDirectoryRecord(storage, DirectoryConnection, id);
+            const config = await getOptional(storage, DirectoryConnection, id);
             if (!config || (connectionId !== undefined && connectionId !== config.connectionId)) return;
             const org = await storage.get(Org, id);
             const changes = new DirectoryChanges(

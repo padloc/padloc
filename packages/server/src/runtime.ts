@@ -1,6 +1,6 @@
 import { BatchStorage } from "./storage/transaction";
 import { DirectoryStore } from "./directory";
-import { migrateDirectories } from "./directory-migration";
+import { migrateSpaces } from "./space-migration";
 import { ServerExtension, validateCommunityConfig } from "./extensions";
 import { Server } from "@padloc/core/src/server";
 import { setPlatform } from "@padloc/core/src/platform";
@@ -323,7 +323,7 @@ export async function init(
     );
 
     if (!dryRun) {
-        await migrateDirectories(storage);
+        await migrateSpaces(storage);
     }
     await services.onServerCreated?.(server);
 

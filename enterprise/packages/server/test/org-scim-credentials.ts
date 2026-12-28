@@ -14,8 +14,10 @@ import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Server } from "@padloc/core/src/server";
 import { Session } from "@padloc/core/src/session";
 import { Request } from "@padloc/core/src/transport";
-import { DirectoryActivity, DirectoryConfig, DirectoryLinks, ScimDirectory } from "@padloc/server/src/directory";
-import { MigratingScimDirectory, migrateDirectories } from "@padloc/server/src/directory-migration";
+import { DirectoryActivity, DirectoryLinks } from "@padloc/server/src/directory";
+import { ScimConfig, ScimDirectory } from "../src/scim-data";
+import { MigratingScimDirectory } from "@padloc/server/src/directory-migration";
+import { migrateSpaces } from "@padloc/server/src/space-migration";
 import { init } from "@padloc/server/src/runtime";
 import { DirectoryConflict, DirectorySync } from "../src/directory";
 import { finishDirectoryMigration } from "../src/directory-migration";
@@ -121,8 +123,8 @@ suite("Organization SCIM credentials", () => {
     });
 
     test("migrates existing tokens, endpoints, preferences, IDs and memberships without changing the org revision", async () => {
-        await migrateDirectories(server.storage);
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
+        await migrateSpaces(server.storage);
         const api = controller();
         const settings = await api.getDirectorySettings(org.id);
         assert.equal(settings.secretToken, secret);
@@ -146,7 +148,7 @@ suite("Organization SCIM credentials", () => {
     test("resumes a partial migration without overwriting newer credentials or directory data", async () => {
         const settings = await controller().updateDirectorySettings(params);
         await server.storage.save(new ScimDirectory(org.id, [{ id: "newer" }]));
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         assert.equal((await controller().getDirectorySettings(org.id)).secretToken, settings.secretToken);
         assert.deepEqual((await server.storage.get(ScimDirectory, org.id)).users, [{ id: "newer" }]);
         assert.deepEqual((await server.storage.get(OrgProvisioning, org.id)).metaData, { other: "preserved" });
@@ -165,14 +167,14 @@ suite("Organization SCIM credentials", () => {
             if (value instanceof DirectoryLinks) throw new Error("interrupted");
             await save(value);
         };
-        await assert.rejects(migrateDirectories(server.storage), /interrupted/);
+        await assert.rejects(migrateSpaces(server.storage), /interrupted/);
         server.storage.save = save;
         const partial = await server.storage.get(Org, org.id);
         const memberId = partial.getMember({ accountId: "member" })?.id;
         const groupId = partial.getGroup("Team")?.id;
         assert.ok(memberId && groupId);
 
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         await finishDirectoryMigration(server.storage);
         const links = await server.storage.get(DirectoryLinks, org.id);
         assert.equal(links.users[0].memberId, memberId);
@@ -181,7 +183,7 @@ suite("Organization SCIM credentials", () => {
     });
 
     test("only the active owner can manage sync, including after suspension", async () => {
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         for (const id of ["admin", "member", "suspended", "operator", "outsider", "owner"]) {
             if (id === "owner") {
                 const stored = await server.storage.get(Org, org.id);
@@ -204,7 +206,7 @@ suite("Organization SCIM credentials", () => {
             groups: [],
         };
         await server.storage.save(policy);
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         assert.equal((await server.storage.get(MigratingScimDirectory, org.id)).pendingDeactivations, true);
         assert.ok(!("pendingDeactivations" in (await server.storage.get(ScimDirectory, org.id))));
         await finishDirectoryMigration(server.storage);
@@ -217,14 +219,14 @@ suite("Organization SCIM credentials", () => {
         assert.equal(settings.connectionId, "scim:org");
         assert.equal(settings.secretToken, secret);
         assert.equal(settings.recentErrors.length, 1);
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         await finishDirectoryMigration(server.storage);
         assert.equal((await api.getOrg(org.id)).revision, migrated.revision);
         assert.equal((await api.getDirectorySettings(org.id)).recentErrors.length, 1);
     });
 
     test("updates preferences, rotates and revokes independently of org edits, keeping the roster", async () => {
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         const api = controller();
         const updated = await api.process(
             Object.assign(new Request(), {
@@ -256,7 +258,7 @@ suite("Organization SCIM credentials", () => {
     });
 
     test("disabled provisioning blocks activation and rotation but permits revocation", async () => {
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         policy.features.directorySync.disabled = true;
         const api = controller();
         await assert.rejects(api.rotateDirectoryToken(org.id), { code: ErrorCode.PROVISIONING_NOT_ALLOWED });
@@ -273,7 +275,7 @@ suite("Organization SCIM credentials", () => {
             new Group({ name: "Local" })
         );
         await server.storage.save(org);
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         await controller().updateDirectorySettings(params);
         return new DirectorySync(server.makeController({ id: "scim" }));
     }
@@ -518,11 +520,11 @@ suite("Organization SCIM credentials", () => {
     });
 
     test("deleting a Space removes directory settings, roster and links", async () => {
-        await migrateDirectories(server.storage);
+        await migrateSpaces(server.storage);
         await server.storage.save(new DirectoryActivity(org.id));
         await controller().deleteOrg(org.id);
         await assert.rejects(server.storage.get(DirectoryActivity, org.id), { code: ErrorCode.NOT_FOUND });
-        await assert.rejects(server.storage.get(DirectoryConfig, org.id), { code: ErrorCode.NOT_FOUND });
+        await assert.rejects(server.storage.get(ScimConfig, org.id), { code: ErrorCode.NOT_FOUND });
         await assert.rejects(server.storage.get(DirectoryLinks, org.id), { code: ErrorCode.NOT_FOUND });
         await assert.rejects(server.storage.get(ScimDirectory, org.id), { code: ErrorCode.NOT_FOUND });
     });

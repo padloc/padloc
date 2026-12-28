@@ -1,7 +1,9 @@
 import { Org } from "@padloc/core/src/org";
-import { Storage } from "@padloc/core/src/storage";
-import { DirectoryConfig, directoryLinks, readDirectoryRecord, scimEmail } from "@padloc/server/src/directory";
+import { getOptional, Storage } from "@padloc/core/src/storage";
+import { DirectoryConnection } from "@padloc/server/src/directory";
 import { MigratingScimDirectory } from "@padloc/server/src/directory-migration";
+import { legacyEmail } from "@padloc/server/src/scim-migration";
+import { directoryLinks } from "./directory-links";
 import { DirectoryChanges } from "./directory";
 import { recordActivity, writeDirectory } from "./directory-writer";
 
@@ -16,10 +18,10 @@ export async function finishDirectoryMigration(storage: Storage) {
         if (!pending.length) return;
         for (const { id } of pending) {
             const conflict = await writeDirectory(storage, async () => {
-                const roster = await readDirectoryRecord(storage, MigratingScimDirectory, id);
+                const roster = await getOptional(storage, MigratingScimDirectory, id);
                 if (!roster?.pendingDeactivations) return;
-                const config = await readDirectoryRecord(storage, DirectoryConfig, id);
-                const org = await readDirectoryRecord(storage, Org, id);
+                const config = await getOptional(storage, DirectoryConnection, id);
+                const org = await getOptional(storage, Org, id);
                 let skipped = false;
                 if (org && config?.provider === "scim" && config.syncMembers) {
                     const links = await directoryLinks(storage, org);
@@ -33,7 +35,7 @@ export async function finishDirectoryMigration(storage: Storage) {
                             skipped = true;
                             continue;
                         }
-                        await changes.upsertUser({ id: user.id, email: scimEmail(user), active: false });
+                        await changes.upsertUser({ id: user.id, email: legacyEmail(user), active: false });
                     }
                     await changes.save();
                 }

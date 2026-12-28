@@ -1,4 +1,36 @@
-// The same projection is used for migration, incoming writes and responses.
+import { AsBytes } from "@padloc/core/src/encoding";
+import { OrgID } from "@padloc/core/src/org";
+import { DirectoryConnection, DirectoryData } from "@padloc/server/src/directory";
+
+export class ScimConfig extends DirectoryConnection {
+    provider = "scim";
+    url = "";
+
+    @AsBytes()
+    secret!: Uint8Array;
+}
+
+export class ScimDirectory<User = unknown, Group = unknown> extends DirectoryData {
+    constructor(id: OrgID = "", public users: User[] = [], public groups: Group[] = []) {
+        super(id);
+    }
+}
+
+interface ScimUserIdentity {
+    active?: boolean;
+    id?: string;
+    userName?: string;
+    emails?: { value: string; primary?: boolean; type?: string }[];
+}
+
+export function scimEmail(user: ScimUserIdentity) {
+    const emails = user.emails;
+    if (!Array.isArray(emails) || !emails.length) {
+        return typeof user.userName === "string" && user.userName.includes("@") ? user.userName : "";
+    }
+    return emails.find((e) => e.primary)?.value || emails.find((e) => e.type === "work")?.value || emails[0].value;
+}
+
 // Never retain arbitrary extensions, write-only attributes or nested objects.
 type Resource = Record<string, unknown>;
 

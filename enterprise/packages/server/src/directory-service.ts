@@ -1,16 +1,11 @@
-import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
+import { DirectorySettings, UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { Org, OrgID } from "@padloc/core/src/org";
 import { getCryptoProvider } from "@padloc/core/src/platform";
-import { Storage } from "@padloc/core/src/storage";
-import {
-    DirectoryConfig,
-    DirectoryStore,
-    directoryLinks,
-    readDirectoryRecord,
-    ScimDirectory,
-    scimEmail,
-} from "@padloc/server/src/directory";
+import { getOptional, Storage } from "@padloc/core/src/storage";
+import { DirectoryConnection, DirectoryStore } from "@padloc/server/src/directory";
+import { directoryLinks } from "./directory-links";
+import { ScimConfig, ScimDirectory, scimEmail } from "./scim-data";
 
 import type { ScimUser, ScimGroup } from "./scim";
 import { DirectoryChanges, DirectoryConflict } from "./directory";
@@ -20,7 +15,12 @@ export class ScimDirectoryService extends DirectoryStore {
         super(storage);
     }
 
-    protected async settings(config: DirectoryConfig) {
+    async get(id: OrgID) {
+        const config = await getOptional(this.storage, ScimConfig, id);
+        return config ? this.scimSettings(config) : new DirectorySettings();
+    }
+
+    private async scimSettings(config: ScimConfig) {
         const settings = await super.settings(config);
         if (config.provider !== "scim") return settings;
         settings.canRotate = true;
@@ -30,9 +30,9 @@ export class ScimDirectoryService extends DirectoryStore {
     }
 
     async update({ orgId, syncMembers, syncGroups }: UpdateDirectorySettingsParams) {
-        let config = await readDirectoryRecord(this.storage, DirectoryConfig, orgId);
+        let config = await getOptional(this.storage, ScimConfig, orgId);
         if (!config) {
-            config = new DirectoryConfig(orgId);
+            config = new ScimConfig(orgId);
             config.secret = await getCryptoProvider().randomBytes(32);
             config.url = `${this.baseUrl.replace(/\/$/, "")}/${orgId}`;
         }
@@ -40,15 +40,15 @@ export class ScimDirectoryService extends DirectoryStore {
         config.syncMembers = syncMembers;
         config.syncGroups = syncGroups;
         await this.storage.save(config);
-        return this.settings(config);
+        return this.scimSettings(config);
     }
 
     // Scope changes replay all known entries, including resources created
     // while their scope was off. Absence from a cached roster is not a delete.
     async reconcile(org: Org) {
-        const config = await readDirectoryRecord(this.storage, DirectoryConfig, org.id);
+        const config = await getOptional(this.storage, DirectoryConnection, org.id);
         if (config?.provider !== "scim") return false;
-        const roster = await readDirectoryRecord(this.storage, ScimDirectory<ScimUser, ScimGroup>, org.id);
+        const roster = await getOptional(this.storage, ScimDirectory<ScimUser, ScimGroup>, org.id);
         if (!roster) return false;
         const changes = new DirectoryChanges(this.storage, org, config, await directoryLinks(this.storage, org));
         await changes.snapshot({
@@ -68,10 +68,10 @@ export class ScimDirectoryService extends DirectoryStore {
     }
 
     async rotate(id: OrgID) {
-        const config = await this.storage.get(DirectoryConfig, id);
+        const config = await this.storage.get(ScimConfig, id);
         if (config.provider !== "scim") throw new DirectoryConflict();
         config.secret = await getCryptoProvider().randomBytes(32);
         await this.storage.save(config);
-        return this.settings(config);
+        return this.scimSettings(config);
     }
 }

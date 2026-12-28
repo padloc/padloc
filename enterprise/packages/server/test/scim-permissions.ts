@@ -5,7 +5,7 @@ import { afterEach, beforeEach, suite, test } from "mocha";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { Org } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
-import { DirectoryConfig, ScimDirectory } from "@padloc/server/src/directory";
+import { ScimConfig, ScimDirectory } from "../src/scim-data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { NodePlatform } from "@padloc/server/src/platform/node";
 import { ScimServer, ScimServerConfig } from "../src/scim";
@@ -38,7 +38,7 @@ suite("SCIM permission matrix", () => {
         ] as const) {
             const org = new Org();
             org.id = orgId;
-            await storage.save(Object.assign(new DirectoryConfig(org.id), { secret }));
+            await storage.save(Object.assign(new ScimConfig(org.id), { secret }));
             await storage.save(org);
             // Both tenants deliberately use the same local resource IDs.
             const users = [{ id: "user", userName: orgId + "@example.test", active: true, meta: {} }];
@@ -73,7 +73,7 @@ suite("SCIM permission matrix", () => {
     async function snapshot(id: string) {
         return JSON.stringify([
             (await storage.get(Org, id)).toRaw(),
-            (await storage.get(DirectoryConfig, id)).toRaw(),
+            (await storage.get(ScimConfig, id)).toRaw(),
             (await storage.get(ScimDirectory, id)).toRaw(),
         ]);
     }
@@ -87,7 +87,7 @@ suite("SCIM permission matrix", () => {
         };
         assert.equal(await read(target), 200);
         const replacement = new Uint8Array(32).fill(4);
-        const config = await storage.get(DirectoryConfig, "target");
+        const config = await storage.get(ScimConfig, "target");
         config.secret = replacement;
         await storage.save(config);
         assert.equal(await read(target), 401);

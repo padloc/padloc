@@ -197,12 +197,14 @@ export function truncate(str: string, len: number) {
     return str.length > len ? str.slice(0, len) + "…" : str;
 }
 
+// Match addresses without changing the address on a signed membership.
+export function emailKey(email: string) {
+    return email.trim().toLocaleLowerCase();
+}
+
 export async function getIdFromEmail(email: string) {
     const id = bytesToHex(
-        await getCryptoProvider().hash(
-            stringToBytes((email || "").trim().toLocaleLowerCase()),
-            new HashParams({ algorithm: "SHA-1" })
-        )
+        await getCryptoProvider().hash(stringToBytes(emailKey(email || "")), new HashParams({ algorithm: "SHA-1" }))
     );
     return id;
 }

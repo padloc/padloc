@@ -55,11 +55,13 @@ settings from Space edits, which older servers can interpret as disabling sync.
 
 Before upgrading, back up the database and stop older server instances sharing
 it. On normal startup, both editions move existing SCIM credentials and
-preferences into `directoryconfig` and users and groups into `scimdirectory`.
-Both records use the Space ID. The migration runs before listeners start and can
-resume after interruption. Dry runs skip it. Existing tenant URLs, tokens and
-resource IDs remain valid. Restoring an older server requires the matching
-pre-upgrade database backup.
+preferences into `directoryconfig` and users and groups into `directorydata`.
+Both records use the Space ID. The provider owns the contents of
+`directorydata`. Community uses the connection status and local membership IDs
+to enforce existing restrictions without interpreting the provider's data. The
+migration runs before listeners start and can resume after interruption. Dry
+runs skip it. Existing tenant URLs, tokens and resource IDs remain valid.
+Restoring an older server requires the matching pre-upgrade database backup.
 
 The first startup also assigns a UUID to each existing Space membership and
 group, including those in Spaces without directory sync. These IDs are
@@ -80,9 +82,10 @@ viewing tokens requires the enterprise SCIM provider.
 A Space has one directory connection. The SCIM adapter supplies stable resource
 IDs and translates requests into directory changes. Local IDs and confirmed
 account IDs keep bindings intact through renames. The server owns these
-bindings. Enabling a scope reapplies its saved roster and preserves local vault
-grants. A local replacement created after unlinking does not inherit the old
-binding.
+bindings. Before applying a directory change, Enterprise resolves them against
+the current Space IDs, including edits made in Community. Enabling a scope
+reapplies its saved roster and preserves local vault grants. A local replacement
+created after unlinking does not inherit the old binding.
 
 Deactivating a user suspends their Space membership and cancels pending
 invitations. Reactivation only reverses a directory suspension. Local

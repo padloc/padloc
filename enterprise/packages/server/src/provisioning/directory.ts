@@ -7,7 +7,7 @@ import {
 import { ConfigParam } from "@padloc/core/src/config";
 import { OrgID } from "@padloc/core/src/org";
 import { Storage } from "@padloc/core/src/storage";
-import { DirectoryProvider, DirectorySubscriber, DirectoryUser } from "@padloc/core/src/directory";
+import { DirectoryProvider, DirectorySubscriber, DirectoryUser } from "../directory-provider";
 
 export class DirectoryProvisionerConfig extends BasicProvisionerConfig {
     @ConfigParam("string[]")

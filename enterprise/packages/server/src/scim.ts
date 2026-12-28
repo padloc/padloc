@@ -1,23 +1,16 @@
 import { isDeepStrictEqual } from "node:util";
-import { Storage } from "@padloc/core/src/storage";
+import { getOptional, Storage } from "@padloc/core/src/storage";
 import { Config, ConfigParam } from "@padloc/core/src/config";
 import { Org, OrgID } from "@padloc/core/src/org";
-import { DirectoryProvider, DirectorySubscriber, DirectoryUser, DirectoryGroup } from "@padloc/core/src/directory";
+import { DirectoryProvider, DirectorySubscriber, DirectoryUser, DirectoryGroup } from "./directory-provider";
 import { IncomingMessage, ServerResponse } from "http";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes } from "@padloc/core/src/encoding";
-import { setPath, uuid } from "@padloc/core/src/util";
+import { emailKey, setPath, uuid } from "@padloc/core/src/util";
 import { createRequestServer, readJsonObject } from "@padloc/server/src/transport/http";
-import { projectUser, projectGroup } from "@padloc/server/src/scim-data";
+import { projectUser, projectGroup, ScimConfig, ScimDirectory, scimEmail } from "./scim-data";
 import { recordActivity, writeDirectory } from "./directory-writer";
 import { DirectoryConflict } from "./directory";
-import {
-    DirectoryConfig,
-    ScimDirectory,
-    readDirectoryRecord,
-    directoryEmailKey,
-    scimEmail,
-} from "@padloc/server/src/directory";
 
 export class ScimServerConfig extends Config {
     @ConfigParam()
@@ -110,7 +103,7 @@ interface ScimGroupPatch {
 type ScimOrg = ScimDirectory<ScimUser, ScimGroup>;
 
 interface ScimWrite {
-    config: DirectoryConfig;
+    config: ScimConfig;
     scimOrg: ScimOrg;
     objectId?: string;
     body?: object;
@@ -156,15 +149,15 @@ export class ScimServer implements DirectoryProvider {
     }
 
     private async _getScimOrg(id: OrgID): Promise<ScimOrg> {
-        const roster = await readDirectoryRecord(this.storage, ScimDirectory<ScimUser, ScimGroup>, id);
+        const roster = await getOptional(this.storage, ScimDirectory<ScimUser, ScimGroup>, id);
         return roster ?? new ScimDirectory(id);
     }
 
     private async _authorize(id: OrgID, token: string, response: ServerResponse) {
-        if (!(await readDirectoryRecord(this.storage, Org, id))) {
+        if (!(await getOptional(this.storage, Org, id))) {
             return this._sendErrorResponse(response, 404, "No Space exists with this ID.");
         }
-        const config = await readDirectoryRecord(this.storage, DirectoryConfig, id);
+        const config = await getOptional(this.storage, ScimConfig, id);
         if (config?.provider !== "scim" || !config.secret?.length) {
             return this._sendErrorResponse(response, 400, "SCIM has not been configured for this org.");
         }
@@ -385,7 +378,7 @@ export class ScimServer implements DirectoryProvider {
 
         const email = scimEmail(newUser);
 
-        if (scimOrg.users.some((user) => directoryEmailKey(scimEmail(user)) === directoryEmailKey(email))) {
+        if (scimOrg.users.some((user) => emailKey(scimEmail(user)) === emailKey(email))) {
             throw new ScimWriteError(409, "A user with this email already exists.");
         }
 
@@ -436,7 +429,7 @@ export class ScimServer implements DirectoryProvider {
         const invalid = this._validateScimUser(userToUpdate, true);
         if (invalid) throw new ScimWriteError(400, invalid);
         userToUpdate = scimOrg.users[index] = projectUser(userToUpdate);
-        if (previousEmail && directoryEmailKey(scimEmail(userToUpdate)) !== directoryEmailKey(previousEmail)) {
+        if (previousEmail && emailKey(scimEmail(userToUpdate)) !== emailKey(previousEmail)) {
             throw new ScimWriteError(400, "Changing the email of an existing directory user is not supported.");
         }
         if (isDeepStrictEqual(original, userToUpdate)) {
@@ -739,16 +732,16 @@ export class ScimServer implements DirectoryProvider {
         });
     }
 
-    private _getUserRef(config: DirectoryConfig, user: ScimUser) {
+    private _getUserRef(config: ScimConfig, user: ScimUser) {
         return `${config.url}/Users/${user.id}`;
     }
 
-    private _getGroupRef(config: DirectoryConfig, group: ScimGroup) {
+    private _getGroupRef(config: ScimConfig, group: ScimGroup) {
         return `${config.url}/Groups/${group.id}`;
     }
 
     private _updateGroupAtPath(
-        config: DirectoryConfig,
+        config: ScimConfig,
         scimOrg: ScimOrg,
         group: ScimGroup,
         operation: ScimGroupPatchOperation["op"],
