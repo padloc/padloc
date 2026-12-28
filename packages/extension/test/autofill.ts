@@ -1994,6 +1994,180 @@ describe("autofill document", () => {
             assert.equal(username.value, values.username);
         }
     });
+    it("requires an explicit sign-in control and a labeled username before inferring a username step", () => {
+        document.body.innerHTML = `<form method="post"><label>Username or email address<input name="username"></label>
+            <button type="submit" name="signin">Next</button></form>`;
+        const username = document.querySelector("input")!;
+        username.focus();
+        const targets = detectLogin()!;
+        assert.deepEqual(targets, { username });
+        assert.equal(allowsText(targets), false);
+        const stale = prepare(targets, true)!;
+        const button = document.querySelector("button")!;
+        button.name = "next";
+        assert.equal(detectLogin(), undefined);
+        assert.equal(stale({ username: "test" }), "changed");
+        button.name = "signin";
+        assert.equal(prepare(detectLogin()!, true)!({ username: "test" }), "filled");
+        username.before(" Reset password ");
+        assert.equal(detectLogin(), undefined);
+    });
+
+    it("limits unified sign-in steps to an email and never treats the hidden mirror as a target", () => {
+        for (const markup of [
+            '<label>Enter your email<input name="email" autocomplete="email"></label><button>Sign up or sign in</button>',
+            '<h1>Log in or sign up</h1><label>Phone number or email<input id="phone-or-email" autocomplete="tel-national"></label><button>Continue</button>',
+            '<div style="display:none"><input name="userName" autocomplete="username" tabindex="-1" aria-hidden="true"></div><label>Phone number or email<input name="Phone number or email (required)" autocomplete="off"></label><button>Continue</button>',
+        ]) {
+            document.body.innerHTML = `<form id="sign-in-form" method="post">${markup}</form>`;
+            const username = document.querySelector("label input") as HTMLInputElement;
+            username.focus();
+            assert.deepEqual(detectLogin(), { username });
+            const { messages, disconnect } = observeSidebar();
+            assert.equal(messages[0].action, "email");
+            assert.equal(messages[0].allowText, undefined);
+            disconnect();
+            const fill = () => prepare(detectLogin()!, true)!;
+            assert.equal(fill()({ username: "handle" }), "changed");
+            assert.equal(fill()({ username: "test@example.com", password: "secret" }), "changed");
+            assert.equal(fill()({ username: "test@example.com" }), "filled");
+            const mirror = document.querySelector<HTMLInputElement>("div input");
+            if (mirror) {
+                assert.equal(mirror.value, "");
+                const stale = fill();
+                mirror.parentElement!.style.display = "block";
+                assert.equal(stale({ username: "other@example.com" }), "changed");
+                assert.equal(detectLogin(), undefined);
+            }
+        }
+    });
+
+    it("requires local sign-in provider choices on a formless email step", () => {
+        document.body.innerHTML = `<main><div><input type="email" name="email" autocomplete="email webauthn"
+            aria-label="Enter phone number or email"></div><button>Continue</button></main>`;
+        const username = document.querySelector("input")!;
+        assert.equal(detectLogin(), undefined);
+        const provider = document.createElement("button");
+        provider.textContent = "Continue with Example";
+        document.body.append(provider);
+        assert.equal(detectLogin(), undefined, "another part of the page cannot supply the hint");
+        document.querySelector("main")!.append(provider);
+        assert.deepEqual(detectLogin(), { username });
+        const write = prepare(detectLogin()!, true)!;
+        provider.setAttribute("formaction", "https://other.example");
+        assert.equal(write({ username: "test@example.com" }), "changed");
+        provider.removeAttribute("formaction");
+        username.after(document.createElement("input"));
+        assert.equal(detectLogin(), undefined);
+    });
+
+    it("ignores only dormant CAPTCHA and phone-code controls on the email step, checking every destination", () => {
+        document.body.innerHTML = `<form method="post">
+            <div style="display:none"><select name="phoneCode"></select></div>
+            <input type="email" autocomplete="username webauthn" name="login_email">
+            <div style="display:none"><input name="captchaCode" autocomplete="off"></div>
+            <button>Next</button><div style="display:none">
+                <input type="password"><input name="captcha" autocomplete="off">
+            </div></form>`;
+        const [username, captcha, password] = Array.from(document.querySelectorAll("input"));
+        assert.deepEqual(detectLogin(), { username });
+        const fill = () => prepare(detectLogin()!, true)!;
+        const values = { username: "test@example.com" };
+        assert.equal(fill()(values), "filled");
+        assert.equal(password.value, "");
+        assert.equal(captcha.value, "");
+        for (const control of [captcha, password, document.querySelector("select")!]) {
+            const stale = fill();
+            control.parentElement!.style.display = "block";
+            assert.equal(stale({ username: "other@example.com" }), "changed");
+            control.parentElement!.style.display = "none";
+            control.setAttribute("formaction", "https://other.example");
+            assert.equal(detectLogin(), undefined);
+            control.removeAttribute("formaction");
+        }
+        captcha.value = "entered";
+        assert.equal(detectLogin(), undefined);
+        captcha.value = "";
+        captcha.name = "other";
+        assert.equal(detectLogin(), undefined);
+    });
+
+    it("requires a concealed, skipped, empty current password under a collapsed offscreen wrapper", () => {
+        document.body.innerHTML = `<form><input type="email" autocomplete="username">
+            <div aria-hidden="true" style="position:fixed"><input type="password" autocomplete="current-password" tabindex="-1"></div></form>`;
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        const wrapper = password.parentElement!;
+        const rect = password.getBoundingClientRect();
+        wrapper.getBoundingClientRect = () => ({ ...rect, top: innerHeight, height: 0 });
+        password.getBoundingClientRect = () => ({ ...rect, top: innerHeight + 24 });
+        assert.deepEqual(detectLogin(), { username });
+        const stale = prepare(detectLogin()!, true)!;
+        password.tabIndex = 0;
+        assert.equal(stale({ username: "test@example.com" }), "changed");
+        password.tabIndex = -1;
+        password.value = "existing";
+        assert.equal(detectLogin(), undefined);
+        password.value = "";
+        wrapper.removeAttribute("aria-hidden");
+        assert.equal(detectLogin(), undefined);
+    });
+
+    it("keeps inferred identifiers out of lookalikes, including login pages declaring a new password", () => {
+        for (const markup of [
+            '<label>Email<input name="email" autocomplete="email"></label><button>Sign up</button>',
+            '<label>Enter your email<input name="email" autocomplete="email"></label><button>Continue</button>',
+            '<label>Phone or email<input id="phone-or-email" autocomplete="tel-national"></label><button>Continue</button>',
+            '<h1>Log in</h1><label>Phone or email<input id="phone-or-email" autocomplete="cc-number"></label><button>Continue</button>',
+            '<label>Enter your email<input type="tel" name="email" autocomplete="email"></label><button>Sign up or sign in</button>',
+            '<h1>Log in</h1><input name="username" autocomplete="webauthn"><input type="password" autocomplete="new-password"><button>Log in</button>',
+            '<label>Username<input name="username"></label><input type="password" style="display:none"><button name="signin">Next</button>',
+            '<input type="email" autocomplete="username"><input type="password"><input name="captcha" autocomplete="off" style="display:none">',
+        ]) {
+            document.body.innerHTML = `<form>${markup}</form>`;
+            assert.equal(detectLogin(), undefined, markup);
+        }
+    });
+
+    it("validates the outer form of a shadow email input at detection and again at fill time", () => {
+        document.body.innerHTML =
+            '<form action="/signin" method="post"><email-field></email-field><button>Sign in</button></form>';
+        const form = document.querySelector("form")!;
+        const host = form.firstElementChild!;
+        const root = host.attachShadow({ mode: "open" });
+        root.innerHTML = '<label>Email address<input name="email" autocomplete="email"></label>';
+        const username = root.querySelector("input")!;
+        username.getBoundingClientRect = () => ({ left: 0, top: 0, width: 140, height: 32 } as DOMRect);
+        document.elementFromPoint = () => host;
+        root.elementFromPoint = () => username;
+        assert.deepEqual(detectLogin(), { username });
+        const write = prepare(detectLogin()!, true)!;
+        form.action = "https://other.example";
+        assert.equal(detectLogin(), undefined);
+        assert.equal(write({ username: "test@example.com" }), "changed");
+        form.action = "/signin";
+        host.setAttribute("disabled", "");
+        assert.equal(detectLogin(), undefined);
+        host.removeAttribute("disabled");
+        form.querySelector("button")!.setAttribute("formaction", "https://other.example");
+        assert.equal(detectLogin(), undefined);
+        form.querySelector("button")!.removeAttribute("formaction");
+        form.insertAdjacentHTML("beforeend", '<input type="password">');
+        assert.equal(detectLogin(), undefined, "a password outside the component cannot turn it into a pair");
+    });
+
+    it("allows a zero blur on the wrapper but blocks real blur and chained filters", () => {
+        document.body.innerHTML =
+            '<form><input name="email" type="email"><div style="filter:blur(0px)"><input type="password"></div></form>';
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        assert.deepEqual(detectLogin(), { username, password });
+        const stale = prepare(detectLogin()!, true)!;
+        for (const filter of ["blur(1px)", "blur(0px) opacity(0)", "opacity(1)"]) {
+            password.parentElement!.style.filter = filter;
+            assert.equal(detectLogin(), undefined);
+            assert.equal(stale({ username: "name", password: "secret" }), "changed");
+            assert.equal(username.value, "");
+        }
+    });
     it("accepts only an identity opacity filter on a visible input and rechecks it before writing", () => {
         document.body.innerHTML = '<form><input type="email" autocomplete="username"></form>';
         const user = document.querySelector("input")!;
@@ -2115,6 +2289,26 @@ describe("autofill document", () => {
         <button type="submit">Log in</button><a href="#">Reset password</a></form>`;
         const [username, password] = Array.from(document.querySelectorAll("input"));
         assert.deepEqual(detectLogin(), { username, password });
+    });
+    it("distinguishes a linked recovery action inside a current-password label from a recovery form", () => {
+        document.body.innerHTML = `<form>
+            <input type="email" name="email" autocomplete="username email">
+            <label for="old-password"><span>Password</span><a href="/forgot">Forgot your password?</a></label>
+            <div style="filter:blur(0px)"><input id="old-password" type="password" autocomplete="current-password"></div>
+            <button type="button">Sign in</button></form>`;
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        assert.deepEqual(detectLogin(), { username, password });
+        const stale = prepare(detectLogin()!, true)!;
+        const link = document.querySelector("a")!;
+        link.removeAttribute("href");
+        assert.equal(detectLogin(), undefined);
+        assert.equal(stale({ username: "test@example.com", password: "secret" }), "changed");
+        link.href = "/forgot";
+        password.form!.action = "/reset-password";
+        assert.equal(detectLogin(), undefined);
+        password.form!.removeAttribute("action");
+        password.autocomplete = "new-password";
+        assert.equal(detectLogin(), undefined);
     });
     it("recognizes Adobe's email step without targeting the one-pixel password helper", () => {
         document.body.innerHTML = `<form id="EmailForm">

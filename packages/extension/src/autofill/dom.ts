@@ -1,3 +1,4 @@
+import { emailHint, emailOnly, formIntent, inferredEmail, usernameHint } from "./login-intent";
 import { passkeyDemoOrigin } from "../passkeys/protocol";
 import { isLoginEmail, Role, Values, Outcome } from "./protocol";
 
@@ -29,10 +30,11 @@ export function visible(input: HTMLElement | SVGSVGElement) {
             style.visibility !== "visible" ||
             style.display === "none" ||
             opacity < 0.5 ||
-            // Some fields switch from opacity(0) to this identity filter on focus.
-            // Keep rejecting every other filter, including chains and ancestor filters.
+            // A zero blur on the field or its wrapper has no visual effect.
+            // Reject filter chains and any opacity filter on an ancestor.
             (style.filter &&
                 style.filter !== "none" &&
+                !(input instanceof HTMLInputElement && style.filter === "blur(0px)") &&
                 !(el === input && el instanceof HTMLInputElement && style.filter === "opacity(1)"))
         )
             return false;
@@ -64,6 +66,7 @@ export const loginAttributes = [
     "autocomplete",
     "placeholder",
     "aria-label",
+    "aria-labelledby",
     "form",
     "action",
     "formaction",
@@ -95,33 +98,7 @@ export function onLoginAnimationEnd(schedule: () => void, signal?: AbortSignal) 
     }
 }
 
-const usernameHint = /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i;
-const emailHint = /^(?:section-\S+\s+)?email(?:\s+webauthn)?$/i;
-
-// An inferred account field needs independent evidence of both a login and
-// an email address. Only consider this fallback beside an inactive password.
-function inferredEmail(input: HTMLInputElement) {
-    if (input.type !== "text" || !input.form) return false;
-    const hint = input.getAttribute("autocomplete")?.trim() || "";
-    const account = /^(?:account|(?:user[-_]?)?login(?:[-_]?id)?)$/i;
-    if (!account.test(input.name) && !account.test(input.id)) return false;
-    if (emailHint.test(hint)) return true;
-    if (hint && !/^(?:off|on)$/i.test(hint)) return false;
-    const label = [
-        input.getAttribute("aria-label"),
-        input.placeholder,
-        input.labels?.[0]?.textContent?.slice(0, 80),
-    ].join(" ");
-    const email = /^e[-_]?mail$/i;
-    return (email.test(input.id) || email.test(input.name)) && /\be-?mail\b/i.test(label);
-}
-
-// Use the same restriction for suggestion generation and the final write.
-export function emailOnly(input: HTMLInputElement) {
-    return input.type === "email" || inferredEmail(input);
-}
-
-function isAccountIdentifier(input: HTMLInputElement) {
+export function isAccountIdentifier(input: HTMLInputElement) {
     if (input.multiple || (input.type !== "email" && input.type !== "text")) return false;
     const hint = input.getAttribute("autocomplete")?.trim() || "";
     return (
@@ -156,6 +133,18 @@ function inactivePassword(el: Element) {
         if (skipped && concealed && rect.width === 0 && rect.height === 0) return true;
         const box = parent.getBoundingClientRect();
         const clipped = ["hidden", "clip"].includes(container.overflowY || container.overflow);
+        // Some credential helpers sit under a zero-height, fixed wrapper
+        // beyond the bottom of the viewport. Being offscreen alone is insufficient.
+        if (
+            skipped &&
+            hint === "current-password" &&
+            parent.getAttribute("aria-hidden") === "true" &&
+            container.position === "fixed" &&
+            box.height === 0 &&
+            box.top >= innerHeight &&
+            rect.top >= innerHeight
+        )
+            return true;
         if (skipped && concealed && box.height === 0 && (container.opacity === "0" || (clipped && box.width === 0)))
             return true;
         if (!clipped) continue;
@@ -171,6 +160,31 @@ function inactivePassword(el: Element) {
             return true;
     }
     return false;
+}
+
+// Only exclude a known auxiliary control when deliberately unmounted by CSS.
+// Hidden inputs with user-entered data or an unrelated purpose still count.
+function inactiveAuxiliary(el: Element) {
+    if (el instanceof HTMLInputElement) {
+        if (el.type !== "text" || el.value) return false;
+        const hint = el.getAttribute("autocomplete") || "";
+        const captcha = /^captcha(?:[-_]?code)?$/i.test(el.name) && hint === "off";
+        const mirror = usernameHint.test(hint) && el.tabIndex === -1 && el.getAttribute("aria-hidden") === "true";
+        if (!captcha && !mirror) return false;
+    } else if (!el.matches("select") || !/^phone[-_]?code$/i.test(el.getAttribute("name") || "")) return false;
+    let node: Element | null = el;
+    for (let depth = 0; node && depth < 8 && node.localName !== "form"; depth++, node = node.parentElement) {
+        if (getComputedStyle(node).display === "none") return true;
+    }
+    return false;
+}
+
+// An input in a form-associated custom element has no native input.form.
+// Bind it to the outer form for grouping, destination checks and stale writes.
+function fieldForm(input: HTMLInputElement) {
+    if (input.form) return input.form;
+    const root = input.getRootNode();
+    return root instanceof ShadowRoot ? root.host.closest("form") : null;
 }
 
 function formControls(form: HTMLFormElement) {
@@ -197,7 +211,10 @@ export function isPostForm(input: HTMLInputElement) {
 }
 
 function safeForm(input: HTMLInputElement, emailStep: boolean) {
-    const form = input.form;
+    const form = fieldForm(input);
+    const root = input.getRootNode();
+    const host = !input.form && root instanceof ShadowRoot ? root.host : undefined;
+    if (host?.matches("[disabled],[readonly],[form],[formaction],:disabled")) return false;
     const demo = passkeyDemoOrigin(location.href);
     if (demo && (!form || !isPostForm(input))) return false;
     if (!form) return true;
@@ -222,7 +239,10 @@ function safeForm(input: HTMLInputElement, emailStep: boolean) {
         return (
             !emailStep ||
             el === input ||
+            el === host ||
             inactivePassword(el) ||
+            inactiveAuxiliary(el) ||
+            (host && el.localName.includes("-") && el.getAttribute("type") === "submit") ||
             el.matches(
                 'button,fieldset,input[type="hidden"],input[type="submit"],input[type="image"],input[type="button"],input[type="checkbox"]'
             )
@@ -268,12 +288,13 @@ export function sameTargets(original: Targets, current?: Targets) {
 export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputElement, approved?: () => boolean) {
     const fields = (Object.keys(targets) as Role[]).map((role) => {
         const input = targets[role]!;
+        const form = fieldForm(input);
         return {
             role,
             input,
-            form: input.form,
-            action: input.form?.getAttribute("action"),
-            method: input.form?.getAttribute("method"),
+            form,
+            action: form?.getAttribute("action"),
+            method: form?.getAttribute("method"),
             type: input.type,
             name: input.name,
             hint: input.getAttribute("autocomplete"),
@@ -281,7 +302,7 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
     });
     const emailStep = automatic && fields.length === 1 && !!targets.username && emailOnly(targets.username);
     const valid = ({ input, role, form, action, method, type, name, hint }: (typeof fields)[number]) =>
-        input.form === form &&
+        fieldForm(input) === form &&
         form?.getAttribute("action") === action &&
         form?.getAttribute("method") === method &&
         input.type === type &&
@@ -299,6 +320,7 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
         const current = detectLogin(anchor);
         return (
             !!current &&
+            (!targets.username || !!targets.password || emailStep === emailOnly(targets.username)) &&
             Object.keys(current).length === fields.length &&
             fields.every((field) => current[field.role] === field.input && valid(field))
         );
@@ -364,43 +386,16 @@ function isHiddenTextField(input: HTMLInputElement) {
     );
 }
 
-const signIn = /^(?:sign|log)[ _-]?in\b/i;
-const registration = /sign[ _-]?up|register|creat(e|ing) (an? )?account/i;
-const otherPurpose = /reset|new[ _-]?pass|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i;
-
-function formIntent(inputs: HTMLInputElement[], identifier?: HTMLInputElement) {
-    const form = inputs[0].form;
-    const submit = form?.querySelector("button:not([type]),button[type=submit],input[type=submit]");
-    const action = (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80);
-    const purpose = [
-        form?.id,
-        form?.getAttribute("action"),
-        ...inputs.flatMap((input) => [
-            input.getAttribute("aria-label"),
-            input.placeholder,
-            input.labels?.[0]?.textContent?.slice(0, 80),
-        ]),
-    ].join(" ");
-    const names = inputs.map((input) => [input.id, input.name].join(" ")).join(" ");
-    const intent = [purpose, names, action].join(" ");
-    if (otherPurpose.test(intent) || registration.test(purpose)) return;
-    // Some unified account flows use "signup" internally or a combined
-    // "Log in/Register" action. Never override registration on a password step.
-    if (registration.test(names) || registration.test(action)) {
-        const explicit = identifier && usernameHint.test(identifier.getAttribute("autocomplete")?.trim() || "");
-        if (!explicit || !signIn.test(action)) return;
-    }
-    return { login: /sign[ _-]?in|log[ _-]?in/i.test(intent) };
-}
-
-function classify(inputs: HTMLInputElement[]): Targets | undefined {
+function recognize(inputs: HTMLInputElement[]): Targets | undefined {
     if (!inputs.length || inputs.some((input) => hints(input).includes("new-password"))) return;
 
     // Keep ambiguity checks on the whole group. Never turn a blocked pair into
     // a single-field fill just because one of the inputs fails accepts().
-    let fields = inputs;
-    if (inputs.length > 2) {
-        fields = inputs.filter((input) => !isHiddenTextField(input));
+    let fields = inputs.filter((input) => !inactiveAuxiliary(input));
+    const auxiliary = fields.length !== inputs.length;
+    if (!fields.length || (auxiliary && fields.length > 2)) return;
+    if (fields.length > 2) {
+        fields = fields.filter((input) => !isHiddenTextField(input));
         if (
             fields.length !== 2 ||
             !hints(fields[0]).includes("username") ||
@@ -408,26 +403,36 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
         )
             return;
     }
-    const helper = inputs.length === 2 ? inputs.find(inactivePassword) : undefined;
+    const helper = fields.length === 2 ? fields.find(inactivePassword) : undefined;
     if (helper) {
         fields = fields.filter((input) => input !== helper);
         if (!isAccountIdentifier(fields[0])) return;
     }
     const [first, second] = fields;
-    const intent = formIntent(inputs, !second && first.type !== "password" ? first : undefined);
+    // Auxiliary controls can only be set aside for a single address. They
+    // must never turn an ambiguous group into a password or OTP target.
+    if (auxiliary && (second || !emailOnly(first) || (!helper && first.type !== "text"))) return;
+    const intent = formIntent(fieldForm(first), inputs, !second && first.type !== "password" ? first : undefined);
     if (!intent) return;
     if (second) {
-        if (accepts(first, "username") && accepts(second, "password")) return { username: first, password: second };
-        return;
+        // A shared outer form can establish context for a web component,
+        // but must not join unrelated shadow controls into a credential pair.
+        if (first.getRootNode() !== second.getRootNode()) return;
+        return { username: first, password: second };
     }
     const tokens = hints(first);
-    if (tokens.includes("one-time-code") && accepts(first, "totp")) return { totp: first };
-    if (tokens.includes("current-password") && accepts(first, "password")) return { password: first };
-    if (
-        (helper || tokens.includes("username") || (first.type === "email" && intent.login)) &&
-        accepts(first, "username", emailOnly(first))
-    )
-        return { username: first };
+    if (tokens.includes("one-time-code")) return { totp: first };
+    if (tokens.includes("current-password")) return { password: first };
+    if (helper || tokens.includes("username") || intent.identifier) return { username: first };
+}
+
+// Recognition alone never authorizes a fill. Validate every member of the
+// proposed group, using the same role and destination checks as prepare().
+function classify(inputs: HTMLInputElement[]) {
+    const targets = recognize(inputs);
+    if (!targets) return;
+    const email = !!targets.username && !targets.password && emailOnly(targets.username);
+    if ((Object.keys(targets) as Role[]).every((role) => accepts(targets[role]!, role, email))) return targets;
 }
 
 // The launcher may show several forms. Fill requests always run a fresh
@@ -449,7 +454,7 @@ export function* loginForms(): Generator<Targets> {
                 continue;
             if (++controls > 200) return false;
             const owner =
-                node.form ||
+                fieldForm(node) ||
                 node.closest('[role="form"],[role="dialog"],fieldset') ||
                 node.parentElement ||
                 (root instanceof ShadowRoot ? root.host : null);

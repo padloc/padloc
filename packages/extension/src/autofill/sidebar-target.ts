@@ -4,7 +4,7 @@ import type { Runtime } from "webextension-polyfill";
 import {
     containsInput,
     detectLogin,
-    emailOnly,
+    isAccountIdentifier,
     loginAttributes,
     onLoginAnimationEnd,
     isPostForm,
@@ -13,6 +13,7 @@ import {
     supportsPasskeyAutofill,
     Targets,
 } from "./dom";
+import { emailOnly } from "./login-intent";
 import { FieldFocus, LoginStep, Role, SidebarDestination } from "./protocol";
 
 export function loginStep(targets: Targets): LoginStep {
@@ -30,6 +31,7 @@ export function allowsText(targets: Targets) {
     return (
         location.protocol === "https:" &&
         !!targets.username &&
+        (!!targets.password || isAccountIdentifier(targets.username)) &&
         focusedRole(targets) === "username" &&
         loginStep(targets) !== "email" &&
         isPostForm(targets.username)
