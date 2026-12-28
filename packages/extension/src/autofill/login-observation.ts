@@ -5,7 +5,7 @@ import {
     identifier,
     LoginFacts,
     providerChoices,
-    signIn,
+    loginPrompt,
     usernameHint,
 } from "./login-intent";
 
@@ -97,16 +97,21 @@ export function readIdentifier(input: HTMLInputElement, description = label(inpu
 
 // Stop at the nearest heading or sign-in paragraph. Wider scopes include
 // inner nodes again, so read each prompt at most once in this observation.
-function emailContext(form: HTMLFormElement, input: HTMLInputElement): EmailContext | undefined {
+function emailContext(form: HTMLFormElement, input: HTMLInputElement, emailOnly: boolean): EmailContext | undefined {
     if (input.form !== form || !form.contains(input)) return;
-    const buttons = form.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button,input[type=submit]");
+    const buttons = form.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLAnchorElement>(
+        "button,input[type=submit],a[role=button]:not([href],[formaction],[form])"
+    );
     if (buttons.length > 12) return;
     const actions = Array.from(buttons)
-        .filter((button) => button.form === form && button.type !== "reset")
+        .filter((button) =>
+            "form" in button
+                ? button.form === form && button.type !== "reset"
+                : emailOnly && button.closest("form") === form
+        )
         .map(promptText);
-    const action = emailAction(actions);
+    const action = emailAction(actions, emailOnly);
     if (!action) return;
-    const continueWithEmail = action === "continue-with-email";
     const seen = new Set<HTMLElement>();
     let node: HTMLElement | null = form;
     for (let depth = 0; node && node !== document.body && depth <= 4; depth++, node = node.parentElement) {
@@ -124,14 +129,15 @@ function emailContext(form: HTMLFormElement, input: HTMLInputElement): EmailCont
             // A role attribute must never turn typed data into a login prompt.
             if (prompt instanceof HTMLInputElement) return;
             const text = promptText(prompt);
-            if (text && (prompt.localName !== "p" || signIn.test(text))) titles.push(text);
+            if (text && (prompt.localName !== "p" || loginPrompt(text, emailOnly))) titles.push(text);
         }
         if (titles.length) {
-            const link = continueWithEmail && node.querySelector("a");
-            return { continueWithEmail, titles, back: link ? promptText(link) : "" };
+            const link = action === "continue-with-email" && node.querySelector("a");
+            return { action, titles, back: link ? promptText(link) : "" };
         }
-        if (node.matches("main,section,dialog,[role=dialog],[role=form]")) return;
+        if (node.matches("main,section,dialog,[role=dialog],[role=form]")) break;
     }
+    if (action === "joint") return { action, titles: [], back: "" };
 }
 
 // Without a form only inspect the immediate provider choices around a
@@ -163,10 +169,9 @@ function nearbyProviders(input: HTMLInputElement) {
 type PasswordLayout = {
     emailStep: boolean;
     current: boolean;
-    named: boolean;
     skipped: boolean;
     hidden: boolean;
-    below: boolean;
+    offscreen: boolean;
 };
 
 function collapsedContainer(parent: Element, style: CSSStyleDeclaration, field: PasswordLayout, concealed: boolean) {
@@ -176,12 +181,20 @@ function collapsedContainer(parent: Element, style: CSSStyleDeclaration, field: 
     const hidden = field.hidden && style.visibility === "hidden";
     const skipped = field.skipped && concealed;
 
-    // A later password step can retain its layout inside a hidden row.
-    if (field.emailStep && height === 0 && hidden && (field.current || field.named)) return true;
-    if (field.skipped && field.current && parent.getAttribute("aria-hidden") === "true") {
-        if (style.position === "absolute" && field.emailStep && clipped && width === 1 && height === 1) return true;
-        if (style.position === "fixed" && height === 0 && top >= innerHeight && field.below) return true;
-    }
+    // An email step may retain an empty password in a collapsed row. Its
+    // name, exact width and positioning scheme don't identify its purpose.
+    if (field.emailStep && height <= 1 && (hidden || (transparent && field.offscreen) || (skipped && clipped)))
+        return true;
+    if (
+        field.skipped &&
+        field.current &&
+        parent.getAttribute("aria-hidden") === "true" &&
+        style.position === "fixed" &&
+        height === 0 &&
+        top >= innerHeight &&
+        field.offscreen
+    )
+        return true;
 
     // A collapsed full-width row is distinct from a zero-sized helper.
     if (skipped && height === 0 && (transparent || (clipped && width === 0))) return true;
@@ -195,17 +208,17 @@ export function inactivePassword(el: Element, emailStep = false) {
     const hint = el.getAttribute("autocomplete")?.trim().toLowerCase() || "";
     if (!["", "current-password", "password", "off"].includes(hint)) return false;
     const style = getComputedStyle(el);
-    if (style.display === "none") return hint !== "off" || (!el.name && !el.id);
+    if (style.display === "none") return emailStep || hint !== "off" || (!el.name && !el.id);
     if (style.position === "fixed" || style.position === "absolute") return style.opacity === "0";
 
     const rect = el.getBoundingClientRect();
     const field = {
         emailStep,
         current: hint === "current-password",
-        named: !hint && el.name === "password",
         skipped: el.tabIndex === -1,
         hidden: style.visibility === "hidden",
-        below: rect.top >= innerHeight,
+        offscreen:
+            rect.top >= innerHeight || (emailStep && (rect.bottom <= 0 || rect.left >= innerWidth || rect.right <= 0)),
     };
     let concealed = el.getAttribute("aria-hidden") === "true";
     let parent: Element | null = el.parentElement;
@@ -310,7 +323,7 @@ export function observeLogin(inputs: HTMLInputElement[]) {
         first: field,
         paired: !!second,
         auxiliary,
-        helper: helper && { name: helper.name, hint: helper.getAttribute("autocomplete")?.trim().toLowerCase() || "" },
+        helper: !!helper,
         purpose: [form?.id, form?.getAttribute("action"), ...labels].join(" "),
         names: inputs.map((input) => [input.id, input.name].join(" ")).join(" "),
         action: (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80),
@@ -320,7 +333,7 @@ export function observeLogin(inputs: HTMLInputElement[]) {
                 ? {
                       heading: form.querySelector("h1,h2,[role=heading]")?.textContent?.trim().slice(0, 80) || "",
                       submitName: submit?.getAttribute("name") || "",
-                      context: field.emailStep ? emailContext(form, first) : undefined,
+                      context: field.emailStep ? emailContext(form, first, field.emailOnly) : undefined,
                   }
                 : undefined,
     };

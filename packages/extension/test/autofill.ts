@@ -2300,11 +2300,65 @@ describe("autofill document", () => {
         }
     });
 
+    it("only releases an email for joint access steps, even with selectors and a concealed password", () => {
+        for (const [title, action] of [
+            ["Sign up or log in", "Continue with email"],
+            ["Enter your email to sign in or join", "Continue"],
+            ["Gib deine E-Mail-Adresse ein, um dich anzumelden oder zu registrieren", "Weiter"],
+            ["Gib deine E-Mail-Adresse ein, um dich zu registrieren oder anzumelden.", "Weiter"],
+            ["Your email address", "Log in or register"],
+        ]) {
+            document.body.innerHTML = `<main><form method="post"><h1>${title}</h1>
+                <select name="country"><option>DE</option></select>
+                <input type="email" name="email">
+                <input type="password" name="unused" autocomplete="off" hidden>
+                <button>${action}</button></form></main>`;
+            const [username, password] = Array.from(document.querySelectorAll("input"));
+            const select = document.querySelector("select")!;
+            username.focus();
+            const targets = detectLogin()!;
+            assert.deepEqual(targets, { username }, title);
+            assert.equal(allowsText(targets), false);
+            assert.equal(detectLogin(password), undefined);
+            const fill = () => prepare(targets, true)!;
+            assert.equal(fill()({ username: "handle" }), "changed");
+            assert.equal(fill()({ username: "test@example.com", password: "secret" }), "changed");
+            const stale = fill();
+            select.name = "account";
+            assert.equal(stale({ username: "test@example.com" }), "changed");
+            select.name = "country";
+            const changed = fill();
+            password.value = "entered";
+            assert.equal(changed({ username: "test@example.com" }), "changed");
+            password.value = "";
+            assert.equal(fill()({ username: "test@example.com" }), "filled");
+            assert.equal(password.value, "");
+            assert.equal(select.value, "DE");
+        }
+    });
+
+    it("requires a concealed row as well as an offscreen password", () => {
+        document.body.innerHTML =
+            '<main><h1>Sign in</h1><form><input type="email"><div style="opacity:0"><input type="password"></div><button>Next</button></form></main>';
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        const wrapper = password.parentElement!;
+        const box = password.getBoundingClientRect();
+        password.getBoundingClientRect = () => ({ ...box, top: innerHeight + 40 });
+        wrapper.getBoundingClientRect = () => ({ ...box, height: 1 });
+        assert.deepEqual(detectLogin(), { username });
+        password.getBoundingClientRect = () => ({ ...box, left: -500, right: -350 });
+        assert.deepEqual(detectLogin(), { username });
+        const stale = prepare({ username }, true)!;
+        wrapper.style.opacity = "1";
+        assert.equal(detectLogin(), undefined);
+        assert.equal(stale({ username: "test@example.com" }), "changed");
+    });
+
     it("does not infer an email step merely because the password is unavailable", () => {
         for (const helper of [
             '<input type="password" disabled>',
             '<input type="password" style="visibility:hidden" autocomplete="current-password">',
-            '<input type="password" style="display:none">',
+            '<input type="password" aria-hidden="true">',
             '<input type="password" style="display:none" autocomplete="one-time-code">',
             '<input type="password" style="display:none" autocomplete="current-password" formaction="https://other.example">',
             '<input type="password" style="display:none" autocomplete="current-password" value="entered">',

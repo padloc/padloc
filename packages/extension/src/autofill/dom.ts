@@ -118,6 +118,17 @@ type FieldRejection =
     | "not-visible"
     | "role-mismatch";
 
+// Only set aside a single-choice locale control. An account picker, a
+// payment selector or an unknown autocomplete hint still makes the step ambiguous.
+function localeSelector(el: Element) {
+    if (el.localName !== "select" || el.hasAttribute("multiple") || el.closest("[contenteditable]")) return false;
+    const hint = el.getAttribute("autocomplete")?.trim() || "";
+    if (/^(?:country(?:-name)?|language)$/i.test(hint)) return true;
+    if (!/^(?:off|on)?$/i.test(hint)) return false;
+    const name = el.getAttribute("name") || el.id || el.getAttribute("aria-label") || "";
+    return /^(?:country(?:[ /_-]?(?:code|region))?|language|locale)$/i.test(name);
+}
+
 function extraControl(el: Element, input: HTMLInputElement, host?: Element, inactive?: Set<Element>) {
     if (el === input || el === host || inactive?.has(el)) return false;
     // Output elements belong to form.elements but only display status.
@@ -129,7 +140,7 @@ function extraControl(el: Element, input: HTMLInputElement, host?: Element, inac
         )
     )
         return false;
-    return !inactivePassword(el, input.type === "email") && !inactiveAuxiliary(el);
+    return !localeSelector(el) && !inactivePassword(el, input.type === "email") && !inactiveAuxiliary(el);
 }
 
 function formRejection(
