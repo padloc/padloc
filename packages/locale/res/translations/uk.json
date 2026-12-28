@@ -1748,16 +1748,24 @@
     "Увімкнути синхронізацію каталогу через SCIM для цього Space? Ви отримаєте унікальну URL-адресу для налаштування синхронізації та додавання учасників на сервері Active Directory або LDAP."
   ],
   [
-    "Enable Directory Sync",
-    "Увімкнути синхронізацію каталогу"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Вимкнути синхронізацію каталогу? Учасники більше не синхронізуватимуться й не додаватимуться автоматично."
   ],
   [
+    "Enable Directory Sync",
+    "Увімкнути синхронізацію каталогу"
+  ],
+  [
     "Disable Directory Sync",
     "Вимкнути синхронізацію каталогу"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Поточний токен SCIM негайно припинить діяти. Щоб відновити синхронізацію, укажіть новий токен у налаштуваннях постачальника ідентифікаційних даних."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Замінити токен SCIM"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Синхронізація каталогу"
+  ],
+  [
+    "Retry",
+    "Спробувати ще раз"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "Зараз у вас немає дозволу створювати Space."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Для синхронізації каталогу потрібен сервер Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Не знайдено налаштувань надання ресурсів для цього Space!"
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Під час оновлення Space не можна додавати сховища."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Для синхронізації каталогу потрібен сервер Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc не вдалося безпечно відновити локальні дані з попереднього застосунку. Ваші початкові дані збережено. Спробуйте ще раз. Якщо проблема не зникне, зверніться до служби підтримки."
-  ],
-  [
-    "Retry",
-    "Спробувати ще раз"
   ],
   [
     "Padloc {0} is available. Download and install it?",

@@ -1,4 +1,5 @@
-import { Org, OrgID } from "./org";
+import { Serializable } from "./encoding";
+import { OrgID } from "./org";
 
 export interface DirectoryUser {
     externalId?: string;
@@ -27,6 +28,31 @@ export interface DirectoryProvider {
     subscribe(sub: DirectorySubscriber): void;
 }
 
+/** Only these preferences can be supplied by a client. */
+export class UpdateDirectorySettingsParams extends Serializable {
+    orgId: OrgID = "";
+    syncMembers = true;
+    syncGroups = true;
+
+    constructor(values: Partial<UpdateDirectorySettingsParams> = {}) {
+        super();
+        Object.assign(this, values);
+    }
+}
+
+/** Returned only by the directory management API. Never part of AppState. */
+export class DirectorySettings extends Serializable {
+    enabled = false;
+    syncMembers = false;
+    syncGroups = false;
+    url = "";
+    secretToken = "";
+}
+
 export interface DirectoryService {
-    update(org: Org): Promise<void>;
+    get(orgId: OrgID): Promise<DirectorySettings>;
+    update?(params: UpdateDirectorySettingsParams): Promise<DirectorySettings>;
+    rotate?(orgId: OrgID): Promise<DirectorySettings>;
+    disable(orgId: OrgID): Promise<void>;
+    delete(orgId: OrgID): Promise<void>;
 }

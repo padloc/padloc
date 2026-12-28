@@ -1748,16 +1748,24 @@
     "¿Quieres activar la sincronización de directorios mediante SCIM para este Space? Recibirás una URL única para tu servidor de Active Directory o LDAP que te permitirá sincronizar y aprovisionar miembros."
   ],
   [
-    "Enable Directory Sync",
-    "Activar sincronización de directorios"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "¿Quieres desactivar la sincronización de directorios? Tus miembros ya no se sincronizarán ni se aprovisionarán automáticamente."
   ],
   [
+    "Enable Directory Sync",
+    "Activar sincronización de directorios"
+  ],
+  [
     "Disable Directory Sync",
     "Desactivar sincronización de directorios"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "El token SCIM actual dejará de funcionar de inmediato. Para reanudar la sincronización, introduce el nuevo token en la configuración de tu proveedor de identidad."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Renovar token SCIM"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Sincronización de directorios"
+  ],
+  [
+    "Retry",
+    "Reintentar"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "No tienes permiso para crear un Space en este momento."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "La sincronización de directorios requiere el servidor Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "No se encontró la configuración de aprovisionamiento de este Space."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "No se pueden añadir almacenes al actualizar un Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "La sincronización de directorios requiere el servidor Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc no pudo restaurar de forma segura los datos locales de la aplicación anterior. Tus datos originales se han conservado. Inténtalo de nuevo o contacta con el servicio de asistencia si el problema persiste."
-  ],
-  [
-    "Retry",
-    "Reintentar"
   ],
   [
     "Padloc {0} is available. Download and install it?",

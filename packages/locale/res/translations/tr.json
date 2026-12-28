@@ -1748,16 +1748,24 @@
     "Bu Space için SCIM ile dizin eşitlemeyi etkinleştirmek istiyor musunuz? Üyeleri eşitlemek ve eklemek için Active Directory veya LDAP sunucunuza gireceğiniz benzersiz bir URL alacaksınız."
   ],
   [
-    "Enable Directory Sync",
-    "Dizin Eşitlemeyi Etkinleştir"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Dizin eşitlemeyi devre dışı bırakmak istiyor musunuz? Üyeleriniz artık otomatik olarak eşitlenmeyecek ve sağlanmayacak."
   ],
   [
+    "Enable Directory Sync",
+    "Dizin Eşitlemeyi Etkinleştir"
+  ],
+  [
     "Disable Directory Sync",
     "Dizin Eşitlemeyi Devre Dışı Bırak"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Geçerli SCIM belirteci hemen devre dışı kalacak. Eşitlemeye devam etmek için kimlik sağlayıcınızın ayarlarına yeni belirteci girin."
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM belirtecini yenile"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Dizin Eşitleme"
+  ],
+  [
+    "Retry",
+    "Tekrar Dene"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "Şu anda Space oluşturma izniniz yok."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Dizin eşitleme için Enterprise sunucusu gerekir."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Bu Space için kaynak sağlama ayarları bulunamadı."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Space güncellemesiyle kasa eklenemez."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Dizin eşitleme için Enterprise sunucusu gerekir."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc, önceki uygulamadaki yerel verileri güvenli bir şekilde geri yükleyemedi. Orijinal verileriniz korundu. Lütfen tekrar deneyin. Sorun devam ederse destek ekibiyle iletişime geçin."
-  ],
-  [
-    "Retry",
-    "Tekrar Dene"
   ],
   [
     "Padloc {0} is available. Download and install it?",

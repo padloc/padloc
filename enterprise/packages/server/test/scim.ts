@@ -2,8 +2,8 @@ import { suite, test, beforeEach, afterEach } from "mocha";
 import { assert } from "chai";
 import { request, Server } from "http";
 import { AddressInfo } from "net";
-import { Org, ScimSettings } from "@padloc/core/src/org";
-import { OrgProvisioning } from "@padloc/core/src/provisioning";
+import { Org } from "@padloc/core/src/org";
+import { DirectoryConfig, ScimDirectory } from "@padloc/server/src/directory";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
@@ -26,12 +26,9 @@ suite("SCIM GET authentication", () => {
         storage = new MemoryStorage();
         org = new Org();
         org.id = "scim-test-org";
-        org.directory.scim = Object.assign(new ScimSettings(), { secret });
+        await storage.save(Object.assign(new DirectoryConfig(org.id), { secret }));
         await storage.save(org);
-        const provisioning = new OrgProvisioning();
-        provisioning.orgId = org.id;
-        provisioning.metaData = { scim: { users: [user], groups: [group] } };
-        await storage.save(provisioning);
+        await storage.save(new ScimDirectory(org.id, [user], [group]));
         scim = new ScimServer(new ScimServerConfig(), storage);
         // Exercise the production request dispatcher over HTTP without starting a persistent listener.
         server = scim["_createServer"]();
@@ -137,12 +134,11 @@ suite("SCIM GET authentication", () => {
     });
 
     test("rejects reads when SCIM is not configured", async () => {
-        org.directory.scim = undefined;
-        await storage.save(org);
+        await storage.delete(new DirectoryConfig(org.id));
         assert.equal((await get("/Users", bytesToBase64(secret))).status, 400);
     });
 
-    test("rejects orphaned provisioning data without an organization", async () => {
+    test("rejects orphaned directory data without an organization", async () => {
         await storage.delete(org);
         assert.equal((await get("/Users", bytesToBase64(secret))).status, 404);
     });

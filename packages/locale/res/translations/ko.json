@@ -1748,16 +1748,24 @@
     "이 Space에서 SCIM을 통한 디렉터리 동기화를 사용하시겠습니까? 멤버 동기화 및 프로비저닝을 위해 Active Directory 또는 LDAP 서버에 입력할 고유 URL이 제공됩니다."
   ],
   [
-    "Enable Directory Sync",
-    "디렉터리 동기화 활성화"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "디렉터리 동기화를 사용 중지하시겠습니까? 멤버 자동 동기화 및 프로비저닝이 중지됩니다."
   ],
   [
+    "Enable Directory Sync",
+    "디렉터리 동기화 활성화"
+  ],
+  [
     "Disable Directory Sync",
     "디렉터리 동기화 비활성화"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "현재 SCIM 토큰은 즉시 무효화됩니다. 동기화를 다시 시작하려면 ID 공급자에서 새 토큰을 설정하세요."
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM 토큰 재발급"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "디렉터리 동기화"
+  ],
+  [
+    "Retry",
+    "다시 시도"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "현재 Space를 만들 권한이 없습니다."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "디렉터리 동기화에는 엔터프라이즈 서버가 필요합니다."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "이 Space의 프로비저닝 정보를 찾을 수 없습니다."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Space 업데이트를 통해 보관함을 추가할 수 없습니다."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "디렉터리 동기화에는 엔터프라이즈 서버가 필요합니다."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc에서 이전 앱의 로컬 데이터를 안전하게 복원하지 못했습니다. 원본 데이터는 그대로 보존되어 있습니다. 다시 시도해 보시고 문제가 계속되면 지원팀에 문의하세요."
-  ],
-  [
-    "Retry",
-    "다시 시도"
   ],
   [
     "Padloc {0} is available. Download and install it?",

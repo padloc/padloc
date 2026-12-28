@@ -1,3 +1,4 @@
+import { DirectoryConfig, readDirectoryRecord } from "@padloc/server/src/directory";
 import { Org, OrgMember, OrgMemberStatus, Group } from "@padloc/core/src/org";
 import { Controller } from "@padloc/core/src/server";
 import { getIdFromEmail, uuid } from "@padloc/core/src/util";
@@ -13,9 +14,14 @@ export class DirectorySync implements DirectorySubscriber {
         }
     }
 
+    private async _getOrg(id: string, option: "syncMembers" | "syncGroups") {
+        const config = await readDirectoryRecord(this.controller.storage, DirectoryConfig, id);
+        return config?.[option] ? this.controller.storage.get(Org, id) : undefined;
+    }
+
     async userCreated(user: DirectoryUser, orgId: string) {
-        const org = (orgId && (await this.controller.storage.get(Org, orgId))) || null;
-        if (org && org.directory.syncMembers) {
+        const org = await this._getOrg(orgId, "syncMembers");
+        if (org) {
             const memberExists = org.members.some((member) => member.email === user.email);
 
             if (memberExists) {
@@ -38,8 +44,8 @@ export class DirectorySync implements DirectorySubscriber {
     }
 
     async userUpdated(user: DirectoryUser, orgId: string, previousEmail?: string) {
-        const org = (orgId && (await this.controller.storage.get(Org, orgId))) || null;
-        if (org && org.directory.syncMembers) {
+        const org = await this._getOrg(orgId, "syncMembers");
+        if (org) {
             // The existence of the `previousEmail` argument indicates that the member's
             // email has changed, so we'll have to look up the member using the previous email
             const existingMember = org.getMember({ email: previousEmail || user.email });
@@ -73,8 +79,8 @@ export class DirectorySync implements DirectorySubscriber {
     }
 
     async userDeleted(user: DirectoryUser, orgId: string) {
-        const org = (orgId && (await this.controller.storage.get(Org, orgId))) || null;
-        if (org && org.directory.syncMembers) {
+        const org = await this._getOrg(orgId, "syncMembers");
+        if (org) {
             const existingMember = org.getMember({ email: user.email });
 
             if (!existingMember) {
@@ -103,8 +109,8 @@ export class DirectorySync implements DirectorySubscriber {
     }
 
     async groupCreated(group: DirectoryGroup, orgId: string) {
-        const org = (orgId && (await this.controller.storage.get(Org, orgId))) || null;
-        if (org && org.directory.syncGroups) {
+        const org = await this._getOrg(orgId, "syncGroups");
+        if (org) {
             const groupExists = org.groups.some((orgGroup) => orgGroup.name === group.name);
 
             if (groupExists) {
@@ -133,8 +139,8 @@ export class DirectorySync implements DirectorySubscriber {
     }
 
     async groupUpdated(group: DirectoryGroup, orgId: string, previousName?: string) {
-        const org = (orgId && (await this.controller.storage.get(Org, orgId))) || null;
-        if (org && org.directory.syncGroups) {
+        const org = await this._getOrg(orgId, "syncGroups");
+        if (org) {
             // If the name has changed we have to look for the group using the previous name
             const existingGroup = org.groups.find((g) => g.name === (previousName || group.name));
 
@@ -164,8 +170,8 @@ export class DirectorySync implements DirectorySubscriber {
     }
 
     async groupDeleted(group: DirectoryGroup, orgId: string) {
-        const org = (orgId && (await this.controller.storage.get(Org, orgId))) || null;
-        if (org && org.directory.syncGroups) {
+        const org = await this._getOrg(orgId, "syncGroups");
+        if (org) {
             const existingGroupIndex = org.groups.findIndex((orgGroup) => orgGroup.name === group.name);
             if (existingGroupIndex === -1) {
                 return;

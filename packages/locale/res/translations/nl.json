@@ -1748,16 +1748,24 @@
     "Wil je adreslijstsynchronisatie via SCIM inschakelen voor deze Space? Je krijgt een unieke URL die je op je Active Directory- of LDAP-server kunt instellen om leden te synchroniseren en automatisch toe te voegen."
   ],
   [
-    "Enable Directory Sync",
-    "Adreslijstsynchronisatie inschakelen"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Wil je adreslijstsynchronisatie uitschakelen? Leden worden dan niet meer automatisch gesynchroniseerd en toegevoegd."
   ],
   [
+    "Enable Directory Sync",
+    "Adreslijstsynchronisatie inschakelen"
+  ],
+  [
     "Disable Directory Sync",
     "Adreslijstsynchronisatie uitschakelen"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Het huidige SCIM-token werkt meteen niet meer. Stel het nieuwe token in bij je identiteitsprovider om de synchronisatie te hervatten."
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM-token vernieuwen"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Adreslijstsynchronisatie"
+  ],
+  [
+    "Retry",
+    "Opnieuw proberen"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "Je mag momenteel geen Space maken."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Voor adreslijstsynchronisatie is de Enterprise-server vereist."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Kan de inrichtingsgegevens voor deze Space niet vinden."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Je kunt geen kluizen toevoegen door een Space bij te werken."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Voor adreslijstsynchronisatie is de Enterprise-server vereist."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc kon de lokale gegevens van de vorige app niet veilig herstellen. Je oorspronkelijke gegevens zijn bewaard. Probeer het opnieuw of neem contact op met de ondersteuning als het probleem aanhoudt."
-  ],
-  [
-    "Retry",
-    "Opnieuw proberen"
   ],
   [
     "Padloc {0} is available. Download and install it?",

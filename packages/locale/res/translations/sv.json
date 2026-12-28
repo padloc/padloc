@@ -1748,16 +1748,24 @@
     "Vill du aktivera katalogsynkronisering via SCIM för detta Space? Du får en unik webbadress som du anger på din Active Directory- eller LDAP-server för att synkronisera och etablera medlemmar."
   ],
   [
-    "Enable Directory Sync",
-    "Aktivera katalogsynkronisering"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Vill du inaktivera katalogsynkronisering? Medlemmarna kommer inte längre att synkroniseras och etableras automatiskt."
   ],
   [
+    "Enable Directory Sync",
+    "Aktivera katalogsynkronisering"
+  ],
+  [
     "Disable Directory Sync",
     "Inaktivera katalogsynkronisering"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Din nuvarande SCIM-token slutar fungera direkt. Ange den nya token hos din identitetsleverantör för att återuppta synkroniseringen."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Byt SCIM-token"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Katalogsynkronisering"
+  ],
+  [
+    "Retry",
+    "Försök igen"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "Du får inte skapa ett Space just nu."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Katalogsynkronisering kräver Enterprise-servern."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Det gick inte att hitta etableringsinställningarna för detta Space."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Det går inte att lägga till valv genom att uppdatera ett Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Katalogsynkronisering kräver Enterprise-servern."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc kunde inte återställa lokala data från den tidigare appen på ett säkert sätt. Dina ursprungliga data finns kvar. Försök igen eller kontakta supporten om problemet kvarstår."
-  ],
-  [
-    "Retry",
-    "Försök igen"
   ],
   [
     "Padloc {0} is available. Download and install it?",

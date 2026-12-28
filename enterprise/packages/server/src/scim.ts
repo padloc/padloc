@@ -7,7 +7,7 @@ import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes } from "@padloc/core/src/encoding";
 import { setPath, uuid } from "@padloc/core/src/util";
 import { createRequestServer, readJsonObject } from "@padloc/server/src/transport/http";
-import { OrgProvisioning } from "@padloc/core/src/provisioning";
+import { DirectoryConfig, ScimDirectory, readDirectoryRecord } from "@padloc/server/src/directory";
 
 export class ScimServerConfig extends Config {
     @ConfigParam()
@@ -97,10 +97,7 @@ interface ScimGroupPatch {
     Operations: ScimGroupPatchOperation[];
 }
 
-interface ScimOrg {
-    users: ScimUser[];
-    groups: ScimGroup[];
-}
+type ScimOrg = ScimDirectory<ScimUser, ScimGroup>;
 
 interface ScimError {
     schemas: ["urn:ietf:params:scim:api:messages:2.0:Error"];
@@ -132,20 +129,28 @@ export class ScimServer implements DirectoryProvider {
         await this._startScimServer();
     }
 
-    private async _getScimOrg(orgId: OrgID) {
-        try {
-            const prov = await this.storage.get(OrgProvisioning, orgId);
-            return (prov.metaData?.scim || { users: [], groups: [] }) as ScimOrg;
-        } catch (e) {
-            return null;
-        }
+    private async _getScimOrg(id: OrgID): Promise<ScimOrg> {
+        return (
+            (await readDirectoryRecord(this.storage, ScimDirectory<ScimUser, ScimGroup>, id)) || new ScimDirectory(id)
+        );
     }
 
-    private async _saveScimOrg(orgId: OrgID, scimOrg: ScimOrg) {
-        const prov = await this.storage.get(OrgProvisioning, orgId);
-        prov.metaData = prov.metaData || {};
-        prov.metaData.scim = scimOrg;
-        await this.storage.save(prov);
+    private async _authorize(id: OrgID, token: string, response: ServerResponse) {
+        if (!(await readDirectoryRecord(this.storage, Org, id))) {
+            return this._sendErrorResponse(response, 404, "No Space exists with this ID.");
+        }
+        const config = await readDirectoryRecord(this.storage, DirectoryConfig, id);
+        if (config?.provider !== "scim" || !config.secret?.length) {
+            return this._sendErrorResponse(response, 400, "SCIM has not been configured for this org.");
+        }
+        try {
+            if (await getCryptoProvider().timingSafeEqual(config.secret, base64ToBytes(token))) {
+                return config;
+            }
+        } catch {
+            // Malformed tokens are invalid credentials.
+        }
+        return this._sendErrorResponse(response, 401, "Invalid SCIM Secret Token");
     }
 
     private _toDirectoryUser(user: ScimUser): DirectoryUser {
@@ -350,25 +355,9 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const org = await this.storage.get(Org, orgId);
-
-            if (!org.directory.scim) {
-                return this._sendErrorResponse(httpRes, 400, "SCIM has not been configured for this org.");
-            }
-
-            const secretTokenMatches = await getCryptoProvider().timingSafeEqual(
-                org.directory.scim.secret,
-                base64ToBytes(secretToken)
-            );
-
-            if (!secretTokenMatches) {
-                return this._sendErrorResponse(httpRes, 401, "Invalid SCIM Secret Token");
-            }
-
-            const scimOrg = await this._getScimOrg(org.id);
-            if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
-            }
+            const config = await this._authorize(orgId, secretToken, httpRes);
+            if (!config) return;
+            const scimOrg = await this._getScimOrg(orgId);
 
             const email = this._getScimUserEmail(newUser);
 
@@ -383,7 +372,7 @@ export class ScimServer implements DirectoryProvider {
                 resourceType: "User",
                 created: new Date().toISOString(),
                 lastModified: new Date().toISOString(),
-                location: this._getUserRef(org, newUser),
+                location: this._getUserRef(config, newUser),
             };
             scimOrg.users.push(newUser);
 
@@ -394,11 +383,11 @@ export class ScimServer implements DirectoryProvider {
                         name: newUser.name.formatted,
                         active: newUser.active,
                     },
-                    org.id
+                    orgId
                 );
             }
 
-            await this._saveScimOrg(orgId, scimOrg);
+            await this.storage.save(scimOrg);
 
             return this._sendResponse(httpRes, 201, newUser);
         } catch (error) {
@@ -427,25 +416,9 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const org = await this.storage.get(Org, orgId);
-
-            if (!org.directory.scim) {
-                return this._sendErrorResponse(httpRes, 400, "SCIM has not been configured for this org.");
-            }
-
-            const secretTokenMatches = await getCryptoProvider().timingSafeEqual(
-                org.directory.scim.secret,
-                base64ToBytes(secretToken)
-            );
-
-            if (!secretTokenMatches) {
-                return this._sendErrorResponse(httpRes, 401, "Invalid SCIM Secret Token");
-            }
-
+            const config = await this._authorize(orgId, secretToken, httpRes);
+            if (!config) return;
             const scimOrg = await this._getScimOrg(orgId);
-            if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
-            }
 
             const userToUpdate = scimOrg.users.find((user) => user.id === objectId);
 
@@ -464,12 +437,12 @@ export class ScimServer implements DirectoryProvider {
             }
 
             for (const handler of this._subscribers) {
-                await handler.userUpdated(this._toDirectoryUser(userToUpdate), org.id);
+                await handler.userUpdated(this._toDirectoryUser(userToUpdate), orgId);
             }
 
             userToUpdate.meta.lastModified = new Date().toISOString();
 
-            await this._saveScimOrg(orgId, scimOrg);
+            await this.storage.save(scimOrg);
 
             return this._sendResponse(httpRes, 200, userToUpdate);
         } catch (error) {
@@ -486,25 +459,9 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const org = await this.storage.get(Org, orgId);
-
-            if (!org.directory.scim) {
-                return this._sendErrorResponse(httpRes, 400, "SCIM has not been configured for this org.");
-            }
-
-            const secretTokenMatches = await getCryptoProvider().timingSafeEqual(
-                org.directory.scim.secret,
-                base64ToBytes(secretToken)
-            );
-
-            if (!secretTokenMatches) {
-                return this._sendErrorResponse(httpRes, 401, "Invalid SCIM Secret Token");
-            }
-
+            const config = await this._authorize(orgId, secretToken, httpRes);
+            if (!config) return;
             const scimOrg = await this._getScimOrg(orgId);
-            if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
-            }
 
             const existingUser = scimOrg.users.find((user) => user.id === objectId);
             if (!existingUser) {
@@ -518,7 +475,7 @@ export class ScimServer implements DirectoryProvider {
             const existingUserIndex = scimOrg.users.findIndex((user) => user.id === objectId);
             scimOrg.users.splice(existingUserIndex, 1);
 
-            await this._saveScimOrg(orgId, scimOrg);
+            await this.storage.save(scimOrg);
         } catch (error) {
             return this._sendErrorResponse(httpRes, 500, "Unexpected Error");
         }
@@ -548,25 +505,9 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const org = await this.storage.get(Org, orgId);
-
-            if (!org.directory.scim) {
-                return this._sendErrorResponse(httpRes, 400, "SCIM has not been configured for this org.");
-            }
-
-            const secretTokenMatches = await getCryptoProvider().timingSafeEqual(
-                org.directory.scim.secret,
-                base64ToBytes(secretToken)
-            );
-
-            if (!secretTokenMatches) {
-                return this._sendErrorResponse(httpRes, 401, "Invalid SCIM Secret Token");
-            }
-
+            const config = await this._authorize(orgId, secretToken, httpRes);
+            if (!config) return;
             const scimOrg = await this._getScimOrg(orgId);
-            if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
-            }
             if (scimOrg.groups.some((group) => group.displayName === newGroup.displayName)) {
                 return this._sendErrorResponse(httpRes, 409, "Groups must have unique display names.");
             }
@@ -578,16 +519,16 @@ export class ScimServer implements DirectoryProvider {
                 resourceType: "Group",
                 created: new Date().toISOString(),
                 lastModified: new Date().toISOString(),
-                location: this._getGroupRef(org, newGroup),
+                location: this._getGroupRef(config, newGroup),
             };
             newGroup.members = [];
             scimOrg.groups.push(newGroup);
 
             for (const handler of this._subscribers) {
-                await handler.groupCreated(this._toDirectoryGroup(scimOrg, newGroup), org.id);
+                await handler.groupCreated(this._toDirectoryGroup(scimOrg, newGroup), orgId);
             }
 
-            await this._saveScimOrg(orgId, scimOrg);
+            await this.storage.save(scimOrg);
 
             return this._sendResponse(httpRes, 201, newGroup);
         } catch (error) {
@@ -617,25 +558,9 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const org = await this.storage.get(Org, orgId);
-
-            if (!org.directory.scim) {
-                return this._sendErrorResponse(httpRes, 400, "SCIM has not been configured for this org.");
-            }
-
-            const secretTokenMatches = await getCryptoProvider().timingSafeEqual(
-                org.directory.scim.secret,
-                base64ToBytes(secretToken)
-            );
-
-            if (!secretTokenMatches) {
-                return this._sendErrorResponse(httpRes, 401, "Invalid SCIM Secret Token");
-            }
-
+            const config = await this._authorize(orgId, secretToken, httpRes);
+            if (!config) return;
             const scimOrg = await this._getScimOrg(orgId);
-            if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
-            }
 
             const existingGroup = scimOrg.groups.find((group) => group.id === objectId);
 
@@ -647,11 +572,18 @@ export class ScimServer implements DirectoryProvider {
 
             for (const operation of patchData.Operations) {
                 if (operation.path) {
-                    this._updateGroupAtPath(org, scimOrg, existingGroup, operation.op, operation.path, operation.value);
+                    this._updateGroupAtPath(
+                        config,
+                        scimOrg,
+                        existingGroup,
+                        operation.op,
+                        operation.path,
+                        operation.value
+                    );
                 } else {
                     for (const path of Object.keys(operation.value)) {
                         this._updateGroupAtPath(
-                            org,
+                            config,
                             scimOrg,
                             existingGroup,
                             operation.op,
@@ -667,12 +599,12 @@ export class ScimServer implements DirectoryProvider {
             for (const handler of this._subscribers) {
                 await handler.groupUpdated(
                     this._toDirectoryGroup(scimOrg, existingGroup),
-                    org.id,
+                    orgId,
                     previousName !== existingGroup.displayName ? previousName : undefined
                 );
             }
 
-            await this._saveScimOrg(orgId, scimOrg);
+            await this.storage.save(scimOrg);
 
             return this._sendResponse(httpRes, 200, existingGroup);
         } catch (error) {
@@ -689,25 +621,9 @@ export class ScimServer implements DirectoryProvider {
         }
 
         try {
-            const org = await this.storage.get(Org, orgId);
-
-            if (!org.directory.scim) {
-                return this._sendErrorResponse(httpRes, 400, "SCIM has not been configured for this org.");
-            }
-
-            const secretTokenMatches = await getCryptoProvider().timingSafeEqual(
-                org.directory.scim.secret,
-                base64ToBytes(secretToken)
-            );
-
-            if (!secretTokenMatches) {
-                return this._sendErrorResponse(httpRes, 401, "Invalid SCIM Secret Token");
-            }
-
+            const config = await this._authorize(orgId, secretToken, httpRes);
+            if (!config) return;
             const scimOrg = await this._getScimOrg(orgId);
-            if (!scimOrg) {
-                return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
-            }
 
             const existingGroup = scimOrg.groups.find((group) => group.id === objectId);
 
@@ -722,7 +638,7 @@ export class ScimServer implements DirectoryProvider {
             const existingGroupIndex = scimOrg.groups.findIndex((group) => group.id === objectId);
             scimOrg.groups.splice(existingGroupIndex, 1);
 
-            await this._saveScimOrg(orgId, scimOrg);
+            await this.storage.save(scimOrg);
         } catch (error) {
             console.error(error);
             return this._sendErrorResponse(httpRes, 500, "Unexpected Error");
@@ -741,35 +657,8 @@ export class ScimServer implements DirectoryProvider {
             return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
         }
 
-        let org: Org;
-        try {
-            org = await this.storage.get(Org, orgId);
-        } catch (e) {
-            return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
-        }
-
-        if (!org.directory.scim) {
-            return this._sendErrorResponse(httpRes, 400, "SCIM has not been configured for this org.");
-        }
-
-        let secretTokenMatches = false;
-        try {
-            secretTokenMatches = await getCryptoProvider().timingSafeEqual(
-                org.directory.scim.secret,
-                base64ToBytes(secretToken)
-            );
-        } catch (e) {
-            // Malformed tokens must not allow directory access or leave the request unanswered.
-        }
-
-        if (!secretTokenMatches) {
-            return this._sendErrorResponse(httpRes, 401, "Invalid SCIM Secret Token");
-        }
-
+        if (!(await this._authorize(orgId, secretToken, httpRes))) return;
         const scimOrg = await this._getScimOrg(orgId);
-        if (!scimOrg) {
-            return this._sendErrorResponse(httpRes, 404, "No Space exists with this ID.");
-        }
         const listResponse: ScimListResponse = {
             id: await uuid(),
             schemas: ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
@@ -865,16 +754,16 @@ export class ScimServer implements DirectoryProvider {
         });
     }
 
-    private _getUserRef(org: Org, user: ScimUser) {
-        return `${org.directory.scim!.url}/Users/${user.id}`;
+    private _getUserRef(config: DirectoryConfig, user: ScimUser) {
+        return `${config.url}/Users/${user.id}`;
     }
 
-    private _getGroupRef(org: Org, group: ScimGroup) {
-        return `${org.directory.scim!.url}/Groups/${group.id}`;
+    private _getGroupRef(config: DirectoryConfig, group: ScimGroup) {
+        return `${config.url}/Groups/${group.id}`;
     }
 
     private _updateGroupAtPath(
-        org: Org,
+        config: DirectoryConfig,
         scimOrg: ScimOrg,
         group: ScimGroup,
         operation: ScimGroupPatchOperation["op"],
@@ -897,7 +786,7 @@ export class ScimServer implements DirectoryProvider {
                             group.members.push({
                                 value: memberId,
                                 display: user.displayName,
-                                $ref: this._getUserRef(org, user),
+                                $ref: this._getUserRef(config, user),
                             });
                         }
                     } else if (operation.toLowerCase() === "remove") {

@@ -1748,16 +1748,24 @@
     "この Space で SCIM によるディレクトリ同期を有効にしますか？メンバーの同期とプロビジョニングに使用する専用 URL が発行されます。Active Directory または LDAP サーバーに設定してください。"
   ],
   [
-    "Enable Directory Sync",
-    "ディレクトリ同期を有効にする"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "ディレクトリ同期を無効にしますか？メンバーの自動同期とプロビジョニングが停止します。"
   ],
   [
+    "Enable Directory Sync",
+    "ディレクトリ同期を有効にする"
+  ],
+  [
     "Disable Directory Sync",
     "ディレクトリ同期を無効にする"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "現在の SCIM トークンは直ちに無効になります。同期を再開するには、ID プロバイダーに新しいトークンを設定してください。"
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM トークンを再発行"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "ディレクトリ同期"
+  ],
+  [
+    "Retry",
+    "再試行"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "現在、Space を作成する権限がありません。"
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "ディレクトリ同期にはエンタープライズ版のサーバーが必要です。"
+  ],
+  [
     "Could not find provisioning for this Space!",
     "この Space のプロビジョニング情報が見つかりません。"
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Space の更新では保管庫を追加できません。"
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "ディレクトリ同期にはエンタープライズ版のサーバーが必要です。"
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc は以前のアプリのローカルデータを安全に復元できませんでした。元のデータは保持されています。もう一度お試しください。問題が続く場合はサポートにお問い合わせください。"
-  ],
-  [
-    "Retry",
-    "再試行"
   ],
   [
     "Padloc {0} is available. Download and install it?",

@@ -1,4 +1,6 @@
 import "./scroller";
+import { DirectorySettings, UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
+import { OrgMemberStatus } from "@padloc/core/src/org";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
@@ -9,10 +11,10 @@ import { Button } from "./button";
 import "./list";
 import "./icon";
 
-import { customElement, property, query } from "lit/decorators.js";
+import { customElement, property, query, state } from "lit/decorators.js";
 import { html, LitElement } from "lit";
 import "./drawer";
-import { ToggleButton } from "./toggle-button";
+import "./toggle-button";
 import { setClipboard } from "../lib/clipboard";
 import { live } from "lit/directives/live.js";
 import { checkFeatureDisabled } from "../lib/provisioning";
@@ -33,10 +35,81 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
         return app.getOrg(this.orgId);
     }
 
+    @state()
+    private _directory?: DirectorySettings;
+
+    @state()
+    private _directoryBusy = false;
+
+    private _directoryRequest = 0;
+
+    private get _canManageDirectory() {
+        const account = app.account;
+        const org = this._org;
+        return (
+            this.isConnected &&
+            this.active &&
+            !app.state.locked &&
+            account &&
+            org?.isOwner(account) &&
+            org.getMember(account)?.status === OrgMemberStatus.Active &&
+            app.authInfo?.serverCapabilities.includes("directorySettings")
+        );
+    }
+
     handleRoute([orgId]: [string]) {
         this.orgId = orgId;
         if (!this._org?.isOwner(this.app.account!)) {
             this.redirect("");
+        }
+    }
+
+    protected willUpdate(changes: Map<string, unknown>) {
+        if (changes.has("orgId") || !this._canManageDirectory) {
+            this._clearDirectory();
+        }
+        if (this._canManageDirectory && !this._directory && !this._directoryBusy && !this._directoryError) {
+            void this._loadDirectory();
+        }
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        this._clearDirectory();
+    }
+
+    private _directoryError = false;
+
+    private _clearDirectory() {
+        this._directoryRequest++;
+        this._directory = undefined;
+        this._directoryBusy = false;
+        this._directoryError = false;
+    }
+
+    private _loadDirectory() {
+        return this._runDirectoryAction((id) => app.api.getDirectorySettings(id));
+    }
+
+    private async _runDirectoryAction(action: (id: string) => Promise<DirectorySettings>) {
+        if (this._directoryBusy || !this._canManageDirectory) return;
+        const id = this.orgId;
+        const request = ++this._directoryRequest;
+        this._directoryBusy = true;
+        this._directoryError = false;
+        try {
+            const result = await action(id);
+            if (request === this._directoryRequest && this._canManageDirectory && id === this.orgId) {
+                this._directory = result;
+            }
+        } catch (error) {
+            if (request === this._directoryRequest) {
+                this._directory = undefined;
+                this._directoryError = true;
+                await alert(error.message || $l("Something Went Wrong"), { type: "warning" });
+            }
+        } finally {
+            if (request === this._directoryRequest) this._directoryBusy = false;
         }
     }
 
@@ -129,58 +202,48 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
         }
     }
 
-    private async _enableDirectorySync() {
-        if (checkFeatureDisabled(app.getOrgFeatures(this._org!).directorySync, this._org!.isOwner(app.account!))) {
-            this.requestUpdate();
+    private async _toggleDirectorySync(e: CustomEvent<{ value: boolean }>) {
+        const enable = e.detail.value;
+        const id = this.orgId;
+        this.requestUpdate();
+        if (this._directoryBusy || (enable && checkFeatureDisabled(app.getOrgFeatures(this._org!).directorySync, true)))
             return;
-        }
-
         const confirmed = await confirm(
-            $l(
-                "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members."
-            ),
+            enable
+                ? $l(
+                      "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members."
+                  )
+                : $l(
+                      "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned."
+                  ),
             $l("Confirm"),
             $l("Cancel"),
-            { title: $l("Enable Directory Sync"), icon: "refresh" }
+            { title: enable ? $l("Enable Directory Sync") : $l("Disable Directory Sync"), icon: "refresh" }
         );
-
-        if (!confirmed) {
-            this.requestUpdate();
-            return;
-        }
-
-        // TODO: In the future, ask if only groups/members should be synchronized
-
-        await app.updateOrg(this._org!.id, async (org) => {
-            org.directory.syncProvider = "scim";
-            org.directory.syncGroups = true;
-            org.directory.syncMembers = true;
+        if (!confirmed || id !== this.orgId) return;
+        await this._runDirectoryAction(async (orgId) => {
+            if (enable) return app.api.updateDirectorySettings(new UpdateDirectorySettingsParams({ orgId }));
+            await app.api.disableDirectorySync(orgId);
+            return new DirectorySettings();
         });
     }
 
-    private async _disableDirectorySync() {
-        const confirmed = await confirm(
-            $l(
-                "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned."
-            ),
-            $l("Confirm"),
-            $l("Cancel"),
-            { title: $l("Disable Directory Sync"), icon: "refresh" }
-        );
-
-        if (!confirmed) {
-            this.requestUpdate();
-            return;
+    private async _rotateDirectoryToken() {
+        const id = this.orgId;
+        if (
+            !this._directoryBusy &&
+            (await confirm(
+                $l(
+                    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization."
+                ),
+                $l("Rotate SCIM Token"),
+                $l("Cancel"),
+                { type: "destructive" }
+            )) &&
+            id === this.orgId
+        ) {
+            await this._runDirectoryAction((orgId) => app.api.rotateDirectoryToken(orgId));
         }
-
-        await app.updateOrg(this._org!.id, async (org) => {
-            org.directory.syncProvider = "none";
-        });
-    }
-
-    private async _toggleDirectorySync(e: Event) {
-        const toggle = e.target as ToggleButton;
-        toggle.active ? await this._enableDirectorySync() : await this._disableDirectorySync();
     }
 
     static styles = [shared];
@@ -248,17 +311,17 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
     }
 
     private _renderDirectorySettings() {
-        const org = this._org!;
-
-        const syncEnabled = org.directory.syncProvider !== "none";
-        const scimUrl = (syncEnabled && org.directory.scim?.url) || "";
-        const scimSecretToken = (syncEnabled && org.directory.scim?.secretToken) || "";
-
-        const feature = app.getOrgFeatures(org).directorySync;
-
-        if (feature.hidden && !syncEnabled) {
-            return;
+        if (!this._canManageDirectory) return;
+        if (this._directoryError) {
+            return html`<section class="vertically-margined">
+                <h2 class="padded uppercase semibold section-title">${$l("Directory Sync")}</h2>
+                <pl-button @click=${this._loadDirectory}>${$l("Retry")}</pl-button>
+            </section>`;
         }
+        if (!this._directory) return;
+        const { enabled: syncEnabled, url: scimUrl, secretToken: scimSecretToken } = this._directory;
+        const feature = app.getOrgFeatures(this._org!).directorySync;
+        if (feature.hidden && !syncEnabled) return;
 
         return html`
             <div class="vertical spacing layout fill-horizontally">
@@ -273,33 +336,42 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                         >
                         </pl-toggle-button>
 
-                        <pl-drawer .collapsed=${!syncEnabled}>
-                            <div class="box">
-                                <div
-                                    class="padded click hover"
-                                    @click=${() => setClipboard(scimUrl, $l("SCIM Tenant Url"))}
-                                >
-                                    <div class="half-padded">
-                                        <div class="tiny blue highlighted">${$l("Tenant URL")}</div>
-                                        <div class="small">
-                                            <code>${scimUrl}</code>
-                                        </div>
-                                    </div>
-                                </div>
+                        ${scimSecretToken
+                            ? html`<pl-drawer .collapsed=${!syncEnabled}>
+                                  <div class="box">
+                                      <div
+                                          class="padded click hover"
+                                          @click=${() => setClipboard(scimUrl, $l("SCIM Tenant Url"))}
+                                      >
+                                          <div class="half-padded">
+                                              <div class="tiny blue highlighted">${$l("Tenant URL")}</div>
+                                              <div class="small">
+                                                  <code>${scimUrl}</code>
+                                              </div>
+                                          </div>
+                                      </div>
 
-                                <div
-                                    class="padded border-top click hover"
-                                    @click=${() => setClipboard(scimSecretToken, $l("SCIM Secret Token"))}
-                                >
-                                    <div class="half-padded">
-                                        <div class="tiny blue highlighted">${$l("Secret Token")}</div>
-                                        <div class="small">
-                                            <code>${scimSecretToken}</code>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </pl-drawer>
+                                      <div
+                                          class="padded border-top click hover"
+                                          @click=${() => setClipboard(scimSecretToken, $l("SCIM Secret Token"))}
+                                      >
+                                          <div class="half-padded">
+                                              <div class="tiny blue highlighted">${$l("Secret Token")}</div>
+                                              <div class="small">
+                                                  <code>${scimSecretToken}</code>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+                                  ${!feature.disabled
+                                      ? html`<pl-button
+                                            .disabled=${this._directoryBusy}
+                                            @click=${this._rotateDirectoryToken}
+                                            >${$l("Rotate SCIM Token")}</pl-button
+                                        >`
+                                      : ""}
+                              </pl-drawer>`
+                            : ""}
                     </div>
                 </section>
             </div>

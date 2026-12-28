@@ -1,3 +1,4 @@
+import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
 import { suite, test } from "mocha";
 import { assert } from "chai";
 import { rejects } from "assert";
@@ -86,7 +87,7 @@ suite("Server edition separation", () => {
 
     test("community runtime has no enterprise services", async () => {
         const server = await init(memoryConfig(new PadlocConfig()), undefined, { dryRun: true });
-        assert.isUndefined(server.directory);
+        assert.isUndefined(server.directory?.update);
         assert.isUndefined(server.changeLogger);
         assert.isUndefined(server.requestLogger);
         assert.isFalse(server.authServers.some((auth) => auth.supportsType(AuthType.Oauth)));
@@ -224,13 +225,11 @@ suite("Server edition separation", () => {
             assert.isDefined(server.directory);
             const org = new Org();
             org.id = "org";
-            org.directory.syncProvider = "scim";
-            await server.directory!.update(org);
-            assert.equal(org.directory.scim!.url, "https://directory.example.test/org");
-            assert.isNotEmpty(org.directory.scim!.secretToken);
-            const secret = org.directory.scim!.secretToken;
-            await server.directory!.update(org);
-            assert.equal(org.directory.scim!.secretToken, secret);
+            const params = new UpdateDirectorySettingsParams({ orgId: org.id });
+            const settings = await server.directory!.update!(params);
+            assert.equal(settings.url, "https://directory.example.test/org");
+            assert.isNotEmpty(settings.secretToken);
+            assert.equal((await server.directory!.update!(params)).secretToken, settings.secretToken);
 
             const storage = server.changeLogger!.wrap(server.storage, { id: "test" });
             await storage.save(org);
@@ -264,7 +263,7 @@ suite("Server edition separation", () => {
         const server = await init(config, new EnterpriseExtension(config), { dryRun: true });
         const org = new Org();
         org.id = "org";
-        org.directory.syncMembers = true;
+        await server.directory!.update!(new UpdateDirectorySettingsParams({ orgId: org.id }));
         org.members = [new OrgMember({ id: "owner", email: "owner@example.test", status: OrgMemberStatus.Active })];
         await server.storage.save(org);
         const sync = new DirectorySync(server.makeController({ id: "sync-test" }));
@@ -277,6 +276,46 @@ suite("Server edition separation", () => {
         );
     });
 
+    test("member and group synchronization respect independent preferences and revocation", async () => {
+        const config = memoryConfig(new EnterpriseConfig());
+        const server = await init(config, new EnterpriseExtension(config), { dryRun: true });
+        const org = Object.assign(new Org(), { id: "prefs" });
+        await server.storage.save(org);
+        const sync = new DirectorySync(server.makeController({ id: "prefs-test" }));
+        const directory = server.directory!;
+        const user = { email: "person@example.test", active: true };
+        const group = { name: "Team", members: [] };
+        await directory.update!(new UpdateDirectorySettingsParams({ orgId: org.id, syncMembers: false }));
+        await sync.userCreated(user, org.id);
+        await sync.groupCreated(group, org.id);
+        const groupsOnly = await server.storage.get(Org, org.id);
+        assert.isEmpty(groupsOnly.members);
+        assert.equal(groupsOnly.groups[0].name, group.name);
+        await directory.update!(new UpdateDirectorySettingsParams({ orgId: org.id, syncGroups: false }));
+        await sync.userCreated(user, org.id);
+        await sync.groupDeleted(group, org.id);
+        await directory.disable(org.id);
+        await sync.userDeleted(user, org.id);
+        const disabled = await server.storage.get(Org, org.id);
+        assert.equal(disabled.members[0].email, user.email);
+        assert.equal(disabled.groups[0].name, group.name);
+    });
+
+    test("legacy update requests cannot copy credentials into audit logs", async () => {
+        const config = memoryConfig(new EnterpriseConfig());
+        config.requestLog.enabled = true;
+        const server = await init(config, new EnterpriseExtension(config), { dryRun: true });
+        const request = Object.assign(new Request(), {
+            method: "updateOrg",
+            params: [{ ...new Org().toRaw(), directory: { scim: { secretToken: "legacy-token" } } }],
+        });
+        await server.handle(request);
+        const [logged] = await server.requestLogger!.list();
+        assert.equal(logged.request.method, "updateOrg");
+        assert.notInclude(logged.toJSON(), "legacy-token");
+        assert.include(request.toJSON(), "legacy-token");
+    });
+
     test("disabled audit capture keeps historical entries readable", async () => {
         const config = memoryConfig(new EnterpriseConfig());
         const server = await init(config, new EnterpriseExtension(config), { dryRun: true });
@@ -287,7 +326,6 @@ suite("Server edition separation", () => {
         const org = new Org();
         org.id = "new-org";
         await storage.save(org);
-        // Look up the historical entry directly: MemoryStorage.list does not filter kinds.
         assert.equal((await server.storage.get(ChangeLogEntry, historical.id)).context.id, "historical");
         assert.isUndefined((await server.changeLogger!.list()).find((entry) => entry.context?.id === "new-request"));
     });

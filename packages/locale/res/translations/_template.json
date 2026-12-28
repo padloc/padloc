@@ -1748,15 +1748,23 @@
     ""
   ],
   [
-    "Enable Directory Sync",
-    ""
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     ""
   ],
   [
+    "Enable Directory Sync",
+    ""
+  ],
+  [
     "Disable Directory Sync",
+    ""
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    ""
+  ],
+  [
+    "Rotate SCIM Token",
     ""
   ],
   [
@@ -1785,6 +1793,10 @@
   ],
   [
     "Directory Sync",
+    ""
+  ],
+  [
+    "Retry",
     ""
   ],
   [
@@ -3516,6 +3528,10 @@
     ""
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    ""
+  ],
+  [
     "Could not find provisioning for this Space!",
     ""
   ],
@@ -3545,10 +3561,6 @@
   ],
   [
     "Cannot add vaults through a Space update.",
-    ""
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
     ""
   ],
   [
@@ -3665,10 +3677,6 @@
   ],
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
-    ""
-  ],
-  [
-    "Retry",
     ""
   ],
   [

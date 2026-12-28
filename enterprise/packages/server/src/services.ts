@@ -1,7 +1,5 @@
 import { AuthType } from "@padloc/core/src/auth";
-import { ScimSettings } from "@padloc/core/src/org";
-import { bytesToBase64 } from "@padloc/core/src/encoding";
-import { getCryptoProvider } from "@padloc/core/src/platform";
+import { ScimDirectoryService } from "./directory-service";
 import { uuid } from "@padloc/core/src/util";
 import { BasicProvisioner } from "@padloc/core/src/provisioning";
 import { Storage } from "@padloc/core/src/storage";
@@ -53,25 +51,14 @@ export class EnterpriseExtension implements ServerExtension {
             }
         }
 
+        // Preserve the existing explicit PL_SERVER_SCIM_SERVER_URL override.
+        if (!process.env.PL_SERVER_SCIM_SERVER_URL) {
+            config.server.scimServerUrl = config.directory.scim.url;
+        }
         const providers = config.directory.providers.map(() => new ScimServer(config.directory.scim, storage));
         const services: ServerServices = {
             authServers: config.auth.types.includes(AuthType.Oauth) ? [new OauthServer(config.auth.oauth!)] : [],
-            directory: {
-                async update(org) {
-                    if (org.directory.syncProvider !== "scim") {
-                        return;
-                    }
-                    if (!providers.length) {
-                        throw new Error("No SCIM directory provider is configured.");
-                    }
-                    if (!org.directory.scim) {
-                        org.directory.scim = new ScimSettings();
-                        org.directory.scim.secret = await getCryptoProvider().randomBytes(16);
-                        org.directory.scim.secretToken = bytesToBase64(org.directory.scim.secret, true);
-                        org.directory.scim.url = `${config.server.scimServerUrl}/${org.id}`;
-                    }
-                },
-            },
+            directory: providers.length ? new ScimDirectoryService(storage, config.server.scimServerUrl) : undefined,
         };
 
         let startProvisioner: (() => Promise<void>) | undefined;
@@ -117,10 +104,6 @@ export class EnterpriseExtension implements ServerExtension {
             config.requestLog.storage ? await initDataStorage(config.requestLog.storage) : storage,
             config.requestLog
         );
-        // Preserve the existing explicit PL_SERVER_SCIM_SERVER_URL override.
-        if (!process.env.PL_SERVER_SCIM_SERVER_URL) {
-            config.server.scimServerUrl = config.directory.scim.url;
-        }
         const syncId = await uuid();
         services.onServerCreated = async (server) => {
             new DirectorySync(server.makeController({ id: syncId }), providers);

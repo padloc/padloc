@@ -1,3 +1,4 @@
+import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
 import { strict as assert } from "assert";
 import { IncomingMessage, ServerResponse } from "http";
 import { suite, test } from "mocha";
@@ -30,9 +31,7 @@ suite("Directory provisioning scope", () => {
         const scim = provisioner.providers[0] as ScimServer;
         const org = new Org();
         org.id = orgId;
-        org.directory.syncProvider = "scim";
-        org.directory.syncMembers = true;
-        await server.directory!.update(org);
+        const settings = await server.directory!.update!(new UpdateDirectorySettingsParams({ orgId }));
         await storage.save(org);
         await storage.save(new OrgProvisioning({ orgId }));
 
@@ -41,7 +40,7 @@ suite("Directory provisioning scope", () => {
             const req = Readable.from(body ? [Buffer.from(JSON.stringify(body))] : []) as IncomingMessage;
             req.method = method;
             req.url = `/${orgId}/Users${id ? "/" + id : ""}`;
-            req.headers = { authorization: `Bearer ${org.directory.scim!.secretToken}` };
+            req.headers = { authorization: `Bearer ${settings.secretToken}` };
             let result = "";
             const res = {
                 statusCode: 0,

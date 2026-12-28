@@ -1,3 +1,4 @@
+import { DirectoryStore, migrateDirectories } from "./directory";
 import { ServerExtension, validateCommunityConfig } from "./extensions";
 import { Server } from "@padloc/core/src/server";
 import { setPlatform } from "@padloc/core/src/platform";
@@ -312,10 +313,13 @@ export async function init(
         geoip,
         services.changeLogger,
         services.requestLogger,
-        services.directory,
+        services.directory || new DirectoryStore(storage),
         legacyServer
     );
 
+    if (!dryRun) {
+        await migrateDirectories(storage);
+    }
     await services.onServerCreated?.(server);
 
     // Skip starting listener if --dryrun flag is present

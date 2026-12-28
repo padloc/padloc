@@ -1,3 +1,4 @@
+import { DirectorySettings, UpdateDirectorySettingsParams } from "./directory";
 import { Session, SessionID, SessionInfo } from "./session";
 import { Account, AccountID } from "./account";
 import { Vault, VaultID } from "./vault";
@@ -360,6 +361,12 @@ export class AuthInfo extends Serializable {
         Object.assign(this, vals);
     }
 
+    protected _fromRaw(raw: any) {
+        super._fromRaw(raw);
+        // Discard directory data in cached responses from older servers.
+        this.provisioning = this.provisioning?.forClient();
+    }
+
     @AsSerializable(DeviceInfo)
     trustedDevices: DeviceInfo[] = [];
 
@@ -628,6 +635,26 @@ export class API {
      */
     @Handler(Org, Org)
     updateOrg(_org: Org): PromiseWithProgress<Org> {
+        throw "Not implemented";
+    }
+
+    @Handler(String, DirectorySettings)
+    getDirectorySettings(_id: OrgID): PromiseWithProgress<DirectorySettings> {
+        throw "Not implemented";
+    }
+
+    @Handler(UpdateDirectorySettingsParams, DirectorySettings)
+    updateDirectorySettings(_params: UpdateDirectorySettingsParams): PromiseWithProgress<DirectorySettings> {
+        throw "Not implemented";
+    }
+
+    @Handler(String, DirectorySettings)
+    rotateDirectoryToken(_id: OrgID): PromiseWithProgress<DirectorySettings> {
+        throw "Not implemented";
+    }
+
+    @Handler(String, undefined)
+    disableDirectorySync(_id: OrgID): PromiseWithProgress<void> {
         throw "Not implemented";
     }
 

@@ -1748,16 +1748,24 @@
     "Pretende ativar a sincronização de diretórios via SCIM para este Space? Receberá um URL exclusivo para configurar no servidor Active Directory ou LDAP para sincronizar e aprovisionar membros."
   ],
   [
-    "Enable Directory Sync",
-    "Ativar sincronização de diretórios"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Pretende desativar a sincronização de diretórios? Os membros deixarão de ser sincronizados e aprovisionados automaticamente."
   ],
   [
+    "Enable Directory Sync",
+    "Ativar sincronização de diretórios"
+  ],
+  [
     "Disable Directory Sync",
     "Desativar sincronização de diretórios"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "O token SCIM atual deixará de funcionar imediatamente. Para retomar a sincronização, configure o novo token no seu fornecedor de identidade."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Renovar token SCIM"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Sincronização de diretórios"
+  ],
+  [
+    "Retry",
+    "Tentar novamente"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "De momento, não tem permissão para criar um Space."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "A sincronização de diretórios requer o servidor Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Não foi encontrada a configuração de aprovisionamento deste Space."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Não é possível adicionar cofres ao atualizar um Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "A sincronização de diretórios requer o servidor Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "O Padloc não conseguiu restaurar em segurança os dados locais da aplicação anterior. Os dados originais foram preservados. Tente novamente ou contacte o suporte se o problema persistir."
-  ],
-  [
-    "Retry",
-    "Tentar novamente"
   ],
   [
     "Padloc {0} is available. Download and install it?",

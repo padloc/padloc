@@ -1748,16 +1748,24 @@
     "Czy chcesz włączyć synchronizację katalogów przez SCIM dla tego Space? Otrzymasz unikalny adres URL do skonfigurowania na serwerze Active Directory lub LDAP w celu synchronizacji i dodawania członków."
   ],
   [
-    "Enable Directory Sync",
-    "Włącz synchronizację katalogów"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Wyłączyć synchronizację katalogów? Członkowie nie będą już automatycznie synchronizowani ani dodawani."
   ],
   [
+    "Enable Directory Sync",
+    "Włącz synchronizację katalogów"
+  ],
+  [
     "Disable Directory Sync",
     "Wyłącz synchronizację katalogów"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Obecny token SCIM natychmiast przestanie działać. Aby wznowić synchronizację, wprowadź nowy token w ustawieniach dostawcy tożsamości."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Wymień token SCIM"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Synchronizacja katalogów"
+  ],
+  [
+    "Retry",
+    "Spróbuj ponownie"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "Nie masz teraz uprawnień do utworzenia Space."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Synchronizacja katalogów wymaga serwera Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Nie znaleziono ustawień przydzielania zasobów dla tego Space."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Nie można dodawać sejfów podczas aktualizacji Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Synchronizacja katalogów wymaga serwera Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Aplikacja Padloc nie mogła bezpiecznie przywrócić danych lokalnych z poprzedniej aplikacji. Oryginalne dane zostały zachowane. Spróbuj ponownie. Jeśli problem nie ustąpi, skontaktuj się z pomocą techniczną."
-  ],
-  [
-    "Retry",
-    "Spróbuj ponownie"
   ],
   [
     "Padloc {0} is available. Download and install it?",

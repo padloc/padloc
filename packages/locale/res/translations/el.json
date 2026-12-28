@@ -1748,16 +1748,24 @@
     "Να ενεργοποιηθεί ο συγχρονισμός καταλόγου μέσω SCIM για αυτό το Space; Θα λάβετε μια μοναδική διεύθυνση URL για τον διακομιστή Active Directory ή LDAP, ώστε να συγχρονίζετε και να προσθέτετε μέλη."
   ],
   [
-    "Enable Directory Sync",
-    "Ενεργοποίηση συγχρονισμού καταλόγου"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Να απενεργοποιηθεί ο συγχρονισμός καταλόγου; Τα μέλη δεν θα συγχρονίζονται και δεν θα προστίθενται πλέον αυτόματα."
   ],
   [
+    "Enable Directory Sync",
+    "Ενεργοποίηση συγχρονισμού καταλόγου"
+  ],
+  [
     "Disable Directory Sync",
     "Απενεργοποίηση συγχρονισμού καταλόγου"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Το τρέχον διακριτικό SCIM θα πάψει να λειτουργεί αμέσως. Για να συνεχιστεί ο συγχρονισμός, καταχωρίστε το νέο διακριτικό στον πάροχο ταυτότητάς σας."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Ανανέωση διακριτικού SCIM"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Συγχρονισμός καταλόγου"
+  ],
+  [
+    "Retry",
+    "Δοκιμάστε ξανά"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "Δεν έχετε προς το παρόν άδεια να δημιουργήσετε Space."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Ο συγχρονισμός καταλόγου απαιτεί διακομιστή Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Δεν βρέθηκαν ρυθμίσεις παροχής πόρων για αυτό το Space!"
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Δεν είναι δυνατή η προσθήκη θησαυροφυλακίων μέσω ενημέρωσης του Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Ο συγχρονισμός καταλόγου απαιτεί διακομιστή Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Το Padloc δεν μπόρεσε να επαναφέρει με ασφάλεια τα τοπικά δεδομένα από την προηγούμενη εφαρμογή. Τα αρχικά δεδομένα σας διατηρήθηκαν. Δοκιμάστε ξανά και, αν το πρόβλημα επιμένει, επικοινωνήστε με την υποστήριξη."
-  ],
-  [
-    "Retry",
-    "Δοκιμάστε ξανά"
   ],
   [
     "Padloc {0} is available. Download and install it?",

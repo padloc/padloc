@@ -28,7 +28,7 @@ import {
     ChangeEmailParams,
 } from "./api";
 import { Storage } from "./storage";
-import { DirectoryService } from "./directory";
+import { DirectoryService, UpdateDirectorySettingsParams } from "./directory";
 import { Attachment, AttachmentStorage } from "./attachment";
 import { Session, SessionID } from "./session";
 import { Account, AccountID } from "./account";
@@ -847,14 +847,14 @@ export class Controller extends API {
         }
 
         return new AuthInfo({
-            serverCapabilities: ["passkeys"],
+            serverCapabilities: ["passkeys", ...(this.server.directory ? ["directorySettings"] : [])],
             trustedDevices: auth.trustedDevices,
             authenticators: auth.authenticators,
             mfaOrder: auth.mfaOrder,
             sessions: auth.sessions,
             keyStoreEntries: auth.keyStoreEntries,
             invites: auth.invites,
-            provisioning,
+            provisioning: provisioning.forClient(),
         });
     }
 
@@ -1102,17 +1102,62 @@ export class Controller extends API {
 
         this.log("org.get", { org: { name: org.name, id: org.id, owner: org.owner } });
 
-        return this._orgForClient(org, account);
+        return org;
     }
 
-    private _orgForClient(org: Org, account: Account): Org {
-        if (!org.directory.scim || (org.isAdmin(account) && !org.isSuspended(account))) {
-            return org;
+    private async _directoryForOwner(id: OrgID, requireEnabledFeature = false) {
+        const { account, provisioning } = this._requireAuth();
+        if (!id || typeof id !== "string") {
+            throw new Err(ErrorCode.BAD_REQUEST);
         }
+        const org = await this.storage.get(Org, id);
+        const owner = org.getMember(account);
+        if (
+            owner?.role !== OrgRole.Owner ||
+            owner.accountId !== account.id ||
+            owner.status !== OrgMemberStatus.Active
+        ) {
+            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
+        }
+        const directory = this.server.directory;
+        if (!directory || (requireEnabledFeature && !directory.update)) {
+            throw new Err(
+                ErrorCode.NOT_SUPPORTED,
+                serverMessage("Directory synchronization requires the enterprise server.")
+            );
+        }
+        const policy = provisioning.orgs.find((entry) => entry.orgId === id);
+        if (
+            requireEnabledFeature &&
+            (!policy || policy.status !== ProvisioningStatus.Active || policy.features.directorySync.disabled)
+        ) {
+            throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED);
+        }
+        return directory;
+    }
 
-        const result = org.clone();
-        result.directory.scim = undefined;
-        return result;
+    async getDirectorySettings(id: OrgID) {
+        return (await this._directoryForOwner(id)).get(id);
+    }
+
+    async updateDirectorySettings(params: UpdateDirectorySettingsParams) {
+        const directory = await this._directoryForOwner(params?.orgId, true);
+        if (typeof params.syncMembers !== "boolean" || typeof params.syncGroups !== "boolean") {
+            throw new Err(ErrorCode.BAD_REQUEST);
+        }
+        return directory.update!(params);
+    }
+
+    async rotateDirectoryToken(id: OrgID) {
+        const directory = await this._directoryForOwner(id, true);
+        if (!directory.rotate) {
+            throw new Err(ErrorCode.NOT_SUPPORTED);
+        }
+        return directory.rotate(id);
+    }
+
+    async disableDirectorySync(id: OrgID) {
+        await (await this._directoryForOwner(id)).disable(id);
     }
 
     private _sameMemberIdentity(stored: OrgMember, incoming: OrgMember) {
@@ -1143,7 +1188,6 @@ export class Controller extends API {
         revision,
         minMemberUpdated,
         owner,
-        directory,
     }: Org) {
         const { account, provisioning } = this._requireAuth();
 
@@ -1261,34 +1305,7 @@ export class Controller extends API {
             );
         }
 
-        // SCIM credentials are managed by the server.
-        directory.scim = org.directory.scim;
-
-        if (
-            !this.server.directory &&
-            directory.syncProvider !== "none" &&
-            JSON.stringify(directory.toRaw()) !== JSON.stringify(org.directory.toRaw())
-        ) {
-            throw new Err(
-                ErrorCode.NOT_SUPPORTED,
-                serverMessage("Directory synchronization requires the enterprise server.")
-            );
-        }
-
-        Object.assign(org, {
-            members,
-            groups,
-            vaults,
-            directory,
-        });
-
-        await this.server.directory?.update(org);
-
-        if (org.directory.syncProvider === "none") {
-            org.directory.scim = undefined;
-            org.directory.syncGroups = false;
-            org.directory.syncMembers = false;
-        }
+        Object.assign(org, { members, groups, vaults });
 
         if (org.owner && owner && org.owner.email !== owner.email) {
             await this.provisioner.orgOwnerChanged(org, org.getMember(org.owner)!, org.getMember(owner)!);
@@ -1461,7 +1478,7 @@ export class Controller extends API {
 
         this.log("org.update", { org: orgInfo });
 
-        return this._orgForClient(org, account);
+        return org;
     }
 
     async deleteOrg(id: OrgID) {
@@ -1503,6 +1520,7 @@ export class Controller extends API {
                 })
         );
 
+        await this.server.directory?.delete(org.id);
         await this.storage.delete(org);
 
         await this.provisioner.orgDeleted(org);
@@ -2116,11 +2134,11 @@ export class Controller extends API {
     }
 
     async listOrgs(params: ListParams) {
-        const { account } = this._requireAuth(true);
+        this._requireAuth(true);
         const items = await this.storage.list(Org, params);
         const total = await this.storage.count(Org, params.query);
         return new ListResponse<Org>({
-            items: items.map((org) => this._orgForClient(org, account)),
+            items,
             offset: params.offset,
             total,
         });
@@ -2421,14 +2439,25 @@ export class Server {
                 await context.session.authenticate(res);
             }
         } catch (e) {
-            this._handleError(e, req, res, context);
+            this._handleError(e, this._requestForLogging(req), res, context);
         }
 
         const responseTime = Date.now() - start;
 
-        this.requestLogger?.log(req, responseTime, context);
+        this.requestLogger?.log(this._requestForLogging(req), responseTime, context);
 
         return res;
+    }
+
+    private _requestForLogging(req: Request) {
+        // Old clients may still echo cached directory credentials. Keep the
+        // original signed request intact while excluding them from audit logs.
+        if (req.method === "updateOrg" && req.params?.[0]?.directory) {
+            const org = { ...req.params[0] };
+            delete org.directory;
+            return Object.assign(new Request(), req, { params: [org] });
+        }
+        return req;
     }
 
     private async _addToQueue(context: Context) {

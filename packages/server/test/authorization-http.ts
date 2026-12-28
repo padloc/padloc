@@ -83,6 +83,10 @@ const policies: Record<Exclude<keyof API, "handlerDefinitions">, Policy> = {
         "owner or active admin within delegated permissions",
         Object.assign(new Org(), { id: "org" }).toRaw()
     ),
+    getDirectorySettings: session("active Space owner", "org"),
+    updateDirectorySettings: session("active Space owner with directory sync", { orgId: "org" }),
+    rotateDirectoryToken: session("active Space owner with directory sync", "org"),
+    disableDirectorySync: session("active Space owner", "org"),
     deleteOrg: session("owner or server administrator", "org"),
     createVault: session("organization vault manager", { org: { id: "org" } }),
     getVault: session("private owner or assigned reader", "shared"),

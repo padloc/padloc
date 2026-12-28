@@ -1748,16 +1748,24 @@
     "Дали сакате да вклучите синхронизација на директориумот преку SCIM за овој Space? Ќе добиете единствена URL-адреса за вашиот Active Directory или LDAP сервер за синхронизација и додавање членови."
   ],
   [
-    "Enable Directory Sync",
-    "Вклучи синхронизација на директориумот"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Да се исклучи синхронизацијата на директориумот? Членовите веќе нема автоматски да се синхронизираат и додаваат."
   ],
   [
+    "Enable Directory Sync",
+    "Вклучи синхронизација на директориумот"
+  ],
+  [
     "Disable Directory Sync",
     "Исклучи синхронизација на директориумот"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Тековниот токен за SCIM веднаш ќе престане да работи. За да продолжи синхронизацијата, внесете го новиот токен кај вашиот давател на услуги за идентитет."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Обнови го токенот за SCIM"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Синхронизација на директориумот"
+  ],
+  [
+    "Retry",
+    "Обиди се повторно"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "Во моментов немате дозвола да создадете Space."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "За синхронизација на директориумот е потребен серверот Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Не се пронајдени поставки за доделување ресурси за овој Space."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "При ажурирање на Space не може да се додаваат сефови."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "За синхронизација на директориумот е потребен серверот Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc не успеа безбедно да ги врати локалните податоци од претходната апликација. Првичните податоци се зачувани. Обидете се повторно. Ако проблемот продолжи, обратете се до службата за поддршка."
-  ],
-  [
-    "Retry",
-    "Обиди се повторно"
   ],
   [
     "Padloc {0} is available. Download and install it?",

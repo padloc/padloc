@@ -66,9 +66,9 @@ export function filterByQuery<T>(obj: T, query: StorageQuery): boolean {
         case "lte":
             return query.value ? getPath(obj, query.path) <= query.value : false;
         case "ne":
-            return getPath(obj, query.path) !== query.value;
+            return (getPath(obj, query.path) ?? null) !== query.value;
         default:
-            return getPath(obj, query.path) === query.value;
+            return (getPath(obj, query.path) ?? null) === query.value;
     }
 }
 
@@ -160,10 +160,12 @@ export class MemoryStorage implements Storage {
     ): Promise<T[]> {
         const results: T[] = [];
         const sort = orderBy && sortBy(orderBy, orderByDirection || "asc");
+        const kind = new cls().kind;
         const iter = this._storage[Symbol.iterator]();
 
         for (let next = iter.next(); !next.done && results.length < limit; next = iter.next()) {
-            const [, value] = next.value;
+            const [key, value] = next.value;
+            if (!key.startsWith(kind + "_")) continue;
             const item = new cls().fromRaw(value);
             if (!query || filterByQuery(item, query)) {
                 results.push(item);

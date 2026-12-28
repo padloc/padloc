@@ -228,6 +228,19 @@ export class Provisioning extends Serializable {
 
     @AsSerializable(OrgProvisioning)
     orgs: OrgProvisioning[] = [];
+
+    /** Legacy directory rosters are server data, even before storage migration. */
+    forClient() {
+        const orgs = this.orgs.map((org) => {
+            if (!org.metaData || !Object.prototype.hasOwnProperty.call(org.metaData, "scim")) {
+                return org;
+            }
+            const metaData = { ...org.metaData };
+            delete metaData.scim;
+            return new OrgProvisioning({ ...org, metaData });
+        });
+        return new Provisioning({ account: this.account, orgs });
+    }
 }
 
 export interface Provisioner {

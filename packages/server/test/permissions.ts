@@ -7,7 +7,7 @@ import { Auth } from "@padloc/core/src/auth";
 import { ErrorCode } from "@padloc/core/src/error";
 import { Invite } from "@padloc/core/src/invite";
 import { StubMessenger } from "@padloc/core/src/messenger";
-import { Group, Org, OrgMember, OrgMemberStatus, OrgRole, ScimSettings } from "@padloc/core/src/org";
+import { Group, Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Controller, Server, ServerConfig } from "@padloc/core/src/server";
@@ -41,7 +41,6 @@ async function fixture(actor: Actor, viaGroup: boolean) {
     const server = new Server(config, storage, new StubMessenger(), undefined, [], files);
     const org = new Org();
     org.id = "org";
-    org.directory.scim = Object.assign(new ScimSettings(), { secretToken: "test-token" });
     org.invites.push(Object.assign(new Invite(), { id: "invite", email: email("invitee") }));
     const accounts = new Map<string, Account>();
     for (const id of [...actors, "target"]) {
@@ -152,10 +151,10 @@ suite("Server permission matrix", () => {
     matrix(
         "read organization and filter directory credentials",
         [...memberIds, "operator"],
-        async ({ api, org }, actor) => {
+        async ({ api, org }) => {
             const result = await api.getOrg(org.id);
             assert.equal(result.id, org.id);
-            assert.equal(result.directory.scim?.secretToken, managers.includes(actor) ? "test-token" : undefined);
+            assert.equal(result.toRaw().directory, undefined);
         },
         adminError
     );

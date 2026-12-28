@@ -1748,16 +1748,24 @@
     "Включить синхронизацию каталогов через SCIM для этого Space? Вы получите уникальный URL для настройки синхронизации и добавления участников на сервере Active Directory или LDAP."
   ],
   [
-    "Enable Directory Sync",
-    "Включить синхронизацию каталогов"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Отключить синхронизацию каталогов? Участники больше не будут синхронизироваться и добавляться автоматически."
   ],
   [
+    "Enable Directory Sync",
+    "Включить синхронизацию каталогов"
+  ],
+  [
     "Disable Directory Sync",
     "Отключить синхронизацию каталогов"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Текущий токен SCIM сразу перестанет действовать. Чтобы возобновить синхронизацию, укажите новый токен в настройках поставщика удостоверений."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Заменить токен SCIM"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "Синхронизация каталогов"
+  ],
+  [
+    "Retry",
+    "Повторить"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "Сейчас у вас нет прав на создание Space."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Для синхронизации каталогов нужен сервер Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Не найдены настройки выделения ресурсов для этого Space."
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Нельзя добавлять хранилища при обновлении Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Для синхронизации каталогов нужен сервер Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc не удалось безопасно восстановить локальные данные из предыдущего приложения. Исходные данные сохранены. Попробуйте ещё раз. Если проблема не исчезнет, обратитесь в службу поддержки."
-  ],
-  [
-    "Retry",
-    "Повторить"
   ],
   [
     "Padloc {0} is available. Download and install it?",

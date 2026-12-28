@@ -3,9 +3,9 @@ import { Server } from "http";
 import { AddressInfo } from "net";
 import { afterEach, beforeEach, suite, test } from "mocha";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
-import { Org, ScimSettings } from "@padloc/core/src/org";
+import { Org } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
-import { OrgProvisioning } from "@padloc/core/src/provisioning";
+import { DirectoryConfig, ScimDirectory } from "@padloc/server/src/directory";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { NodePlatform } from "@padloc/server/src/platform/node";
 import { ScimServer, ScimServerConfig } from "../src/scim";
@@ -38,13 +38,12 @@ suite("SCIM permission matrix", () => {
         ] as const) {
             const org = new Org();
             org.id = orgId;
-            org.directory.syncProvider = "scim";
-            org.directory.scim = Object.assign(new ScimSettings(), { secret });
+            await storage.save(Object.assign(new DirectoryConfig(org.id), { secret }));
             await storage.save(org);
             // Both tenants deliberately use the same local resource IDs.
             const users = [{ id: "user", userName: orgId + "@example.test", active: true, meta: {} }];
             const groups = [{ id: "group", displayName: orgId, members: [], meta: {} }];
-            await storage.save(new OrgProvisioning({ orgId, metaData: { scim: { users, groups } } }));
+            await storage.save(new ScimDirectory(orgId, users, groups));
         }
         scim = new ScimServer(new ScimServerConfig(), storage);
         events = [];
@@ -72,7 +71,11 @@ suite("SCIM permission matrix", () => {
     });
 
     async function snapshot(id: string) {
-        return JSON.stringify([(await storage.get(Org, id)).toRaw(), (await storage.get(OrgProvisioning, id)).toRaw()]);
+        return JSON.stringify([
+            (await storage.get(Org, id)).toRaw(),
+            (await storage.get(DirectoryConfig, id)).toRaw(),
+            (await storage.get(ScimDirectory, id)).toRaw(),
+        ]);
     }
 
     test("a credential change applies to the next HTTP request", async () => {
@@ -84,9 +87,9 @@ suite("SCIM permission matrix", () => {
         };
         assert.equal(await read(target), 200);
         const replacement = new Uint8Array(32).fill(4);
-        const org = await storage.get(Org, "target");
-        org.directory.scim!.secret = replacement;
-        await storage.save(org);
+        const config = await storage.get(DirectoryConfig, "target");
+        config.secret = replacement;
+        await storage.save(config);
         assert.equal(await read(target), 401);
         assert.equal(await read(replacement), 200);
     });
@@ -160,17 +163,17 @@ suite("SCIM permission matrix", () => {
                                 assert.equal(result.status, denied);
                                 assert.equal(result.Resources, undefined);
                             } else {
-                                const stored = await storage.get(OrgProvisioning, "target");
-                                const { groups, users } = stored.metaData.scim;
+                                const stored = await storage.get(ScimDirectory<any, any>, "target");
+                                const { groups, users } = stored;
                                 assert.deepEqual(
                                     result.Resources,
-                                    resource ? stored.metaData.scim[collection] : [...groups, ...users]
+                                    resource ? stored[collection] : [...groups, ...users]
                                 );
                             }
                             return;
                         }
                         assert.deepEqual(events, [`target:${method} ${resource}`]);
-                        const records = (await storage.get(OrgProvisioning, "target")).metaData.scim[collection];
+                        const records = (await storage.get(ScimDirectory<any, any>, "target"))[collection];
                         if (method === "POST") {
                             assert.equal(records.length, 2);
                             assert.equal(records[1].id, JSON.parse(text).id);

@@ -1,8 +1,10 @@
+import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
+import { DirectoryConfig, migrateDirectories, ScimDirectory } from "../src/directory";
 import { suite, test } from "mocha";
 import { assert } from "chai";
 import { Auth, AuthType } from "@padloc/core/src/auth";
 import { Account } from "@padloc/core/src/account";
-import { Org, OrgMember, OrgMemberStatus, OrgRole, ScimSettings } from "@padloc/core/src/org";
+import { Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
 import { Session } from "@padloc/core/src/session";
 import { ErrorCode } from "@padloc/core/src/error";
 import { BasicProvisioner, Provisioning, OrgProvisioning } from "@padloc/core/src/provisioning";
@@ -100,35 +102,41 @@ suite("Community edition capabilities", () => {
 
     test("rejects directory activation at the API boundary", async () => {
         const { controller, org, server } = await organizationController();
-        const update = org.clone();
-        update.directory.syncProvider = "scim";
         try {
-            await controller.updateOrg(update);
+            await controller.updateDirectorySettings(new UpdateDirectorySettingsParams({ orgId: org.id }));
             assert.fail("Community directory activation should fail");
         } catch (error) {
             assert.equal(error.code, ErrorCode.NOT_SUPPORTED);
         }
-        assert.equal((await server.storage.get(Org, org.id)).directory.syncProvider, "none");
+        assert.isFalse((await controller.getDirectorySettings(org.id)).enabled);
+        assert.isUndefined((await server.storage.get(Org, org.id)).toRaw().directory);
     });
 
-    test("keeps existing directory data editable and allows synchronization to be disabled", async () => {
+    test("preserves existing sync during edits and permits revocation without disclosing credentials", async () => {
         const { controller, org, server } = await organizationController();
-        org.directory.syncProvider = "scim";
-        org.directory.syncMembers = true;
-        org.directory.scim = new ScimSettings();
-        org.directory.scim.secretToken = "existing-token";
-        await server.storage.save(org);
-        const renamed = org.clone();
+        const legacy = Object.assign(org, {
+            directory: {
+                syncProvider: "scim",
+                syncMembers: true,
+                syncGroups: false,
+                scim: { secret: "AQID", url: "https://scim.example.test/org" },
+            },
+        });
+        await server.storage.save(legacy);
+        await server.storage.save(
+            new OrgProvisioning({ orgId: org.id, metaData: { scim: { users: [{ id: "original" }], groups: [] } } })
+        );
+        await migrateDirectories(server.storage);
+        const renamed = await controller.getOrg(org.id);
         renamed.name = "New name";
         await controller.updateOrg(renamed);
-        const saved = await server.storage.get(Org, org.id);
-        assert.equal(saved.name, "New name");
-        assert.equal(saved.directory.scim!.secretToken, "existing-token");
-        saved.directory.syncProvider = "none";
-        await controller.updateOrg(saved);
-        const disabled = await server.storage.get(Org, org.id);
-        assert.isUndefined(disabled.directory.scim);
-        assert.isFalse(disabled.directory.syncMembers);
-        assert.isFalse(disabled.directory.syncGroups);
+        const settings = await controller.getDirectorySettings(org.id);
+        assert.isTrue(settings.enabled);
+        assert.isEmpty(settings.secretToken);
+        assert.isFalse(settings.syncGroups);
+        assert.deepEqual((await server.storage.get(DirectoryConfig, org.id)).secret, new Uint8Array([1, 2, 3]));
+        await controller.disableDirectorySync(org.id);
+        assert.isFalse((await controller.getDirectorySettings(org.id)).enabled);
+        assert.deepEqual((await server.storage.get(ScimDirectory, org.id)).users, [{ id: "original" }]);
     });
 });

@@ -48,6 +48,23 @@ services and rejects enterprise-only settings with an explanatory error. Switch
 existing deployments using those settings to the enterprise entry point. OAuth
 authentication does not replace vault decryption or unlock behavior.
 
+## Directory storage and upgrades
+
+Before upgrading, back up the database and stop older server instances sharing
+it. On normal startup, both editions move existing SCIM credentials and
+preferences into `directoryconfig` and users and groups into `scimdirectory`.
+Both records use the Space ID. The migration runs before listeners start and can
+resume after interruption. Dry runs skip it. Existing tenant URLs, tokens and
+resource IDs remain valid. Restoring an older server requires the matching
+pre-upgrade database backup.
+
+Only the active Space owner can manage directory sync in an updated client.
+Rotating the token invalidates the old one immediately. Update the identity
+provider with the replacement token. Disabling sync revokes the token and keeps
+the directory for reactivation. Deleting the Space removes both records.
+Community servers can show the enabled state and disable sync. Issuing or
+viewing tokens requires the enterprise SCIM provider.
+
 ## Logging
 
 Create an HTTP log source in Better Stack, then configure the loggers:

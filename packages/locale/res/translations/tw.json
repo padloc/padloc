@@ -1748,16 +1748,24 @@
     "要為此 Space 啟用 SCIM 目錄同步嗎？您將取得專屬網址，可在 Active Directory 或 LDAP 伺服器上設定以同步及佈建成員。"
   ],
   [
-    "Enable Directory Sync",
-    "啟用目錄同步"
-  ],
-  [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "要停用目錄同步嗎？系統將不再自動同步及佈建成員。"
   ],
   [
+    "Enable Directory Sync",
+    "啟用目錄同步"
+  ],
+  [
     "Disable Directory Sync",
     "停用目錄同步"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "目前的 SCIM 權杖將立即失效。請在身分識別提供者的設定中輸入新權杖，以恢復同步。"
+  ],
+  [
+    "Rotate SCIM Token",
+    "更換 SCIM 權杖"
   ],
   [
     "Security",
@@ -1786,6 +1794,10 @@
   [
     "Directory Sync",
     "目錄同步"
+  ],
+  [
+    "Retry",
+    "重試"
   ],
   [
     "SCIM Tenant Url",
@@ -3516,6 +3528,10 @@
     "您目前無權建立 Space。"
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "目錄同步需要企業版伺服器。"
+  ],
+  [
     "Could not find provisioning for this Space!",
     "找不到此 Space 的佈建設定！"
   ],
@@ -3546,10 +3562,6 @@
   [
     "Cannot add vaults through a Space update.",
     "無法透過更新 Space 來新增密碼庫。"
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "目錄同步需要企業版伺服器。"
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3666,10 +3678,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc 無法安全地還原舊版應用程式的本機資料。您的原始資料已保留。請再試一次，若問題仍持續，請聯絡支援團隊。"
-  ],
-  [
-    "Retry",
-    "重試"
   ],
   [
     "Padloc {0} is available. Download and install it?",
