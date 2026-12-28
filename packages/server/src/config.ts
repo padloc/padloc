@@ -1,4 +1,5 @@
 import { DbIpGeoIPConfig } from "./geoip/dbip";
+import { IP2LocationGeoIPConfig } from "./geoip/ip2location";
 import { MaxMindGeoIPConfig } from "./geoip/maxmind";
 import { Config, ConfigParam } from "@padloc/core/src/config";
 import { ServerConfig } from "@padloc/core/src/server";
@@ -23,7 +24,7 @@ export class GeoIPConfig extends Config {
     enabled = true;
 
     @ConfigParam()
-    backend: "maxmind" | "dbip" = "maxmind";
+    backend: "maxmind" | "dbip" | "ip2location" = "maxmind";
 
     @ConfigParam()
     attributionText = "";
@@ -36,6 +37,9 @@ export class GeoIPConfig extends Config {
 
     @ConfigParam(DbIpGeoIPConfig)
     dbip?: DbIpGeoIPConfig;
+
+    @ConfigParam(IP2LocationGeoIPConfig)
+    ip2location?: IP2LocationGeoIPConfig;
 }
 
 export class TransportConfig extends Config {
