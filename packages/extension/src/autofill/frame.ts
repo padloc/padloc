@@ -125,15 +125,15 @@ function start(event: MessageEvent) {
     channel.onmessage = ({ data }) => {
         if (data === "reveal" && expires && !ended && main.hidden) {
             main.hidden = false;
-            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!reduced) {
                 main.animate([{ opacity: 0 }, { opacity: 1 }], {
-                    delay: 145,
                     duration: 100,
-                    fill: "backwards",
                     easing: "ease-out",
                 });
             }
-            enabledAt = performance.now() + 275;
+            // Keep at least 130 ms of visible UI before accepting input.
+            enabledAt = Math.max(enabledAt, performance.now() + 130);
             return;
         }
         // The parent verifies a trusted key on the original input. Never
@@ -166,6 +166,7 @@ function start(event: MessageEvent) {
         const data = message as InlineData;
         if (ended || expires || data.origin !== event.origin || Date.now() >= data.expires) return finish();
         expires = data.expires;
+        enabledAt = performance.now() + 275;
         setTimeout(finish, expires - Date.now());
         close.label = data.closeLabel;
         if ("locked" in data) {

@@ -77,26 +77,14 @@ export function mountSurface(
     paper.append(shape);
     const original = button.style.cssText;
     const mark = button.querySelector("path")!;
-    const expand = () => {
-        button.style.background = "transparent";
-        button.style.borderColor = "transparent";
-        button.style.boxShadow = "none";
-        if (dark) mark.style.fill = "white";
-        root.insertBefore(paper, button);
-        const start = performance.now();
-        const draw = () => {
-            if (signal.aborted) return;
-            const elapsed = Math.min(1, (performance.now() - start) / 220);
-            shape.setAttribute("d", outline(anchor, bounds, reduced ? 1 : 1 - Math.pow(1 - elapsed, 3)));
-            if (!reduced && elapsed < 1) requestAnimationFrame(draw);
-        };
-        draw();
-    };
     const frame = document.createElement("iframe");
     frame.title = "Padloc";
     frame.tabIndex = -1;
     frame.referrerPolicy = "no-referrer";
-    frame.style.cssText = "position:absolute;display:block;border:none;border-radius:13px;background:transparent;";
+    // Keep the initial blank document out of the paint. The loaded frame and
+    // its document root need matching color schemes for a transparent canvas.
+    frame.style.cssText =
+        "position:absolute;display:block;border:none;border-radius:13px;background:transparent;color-scheme:light dark;opacity:0";
     frame.style.left = pos.left - anchor.left + "px";
     frame.style.top = pos.top - anchor.top + "px";
     frame.style.width = pos.width + "px";
@@ -117,6 +105,7 @@ export function mountSurface(
     let action: ShortcutAction | undefined;
     let advance: (() => void) | undefined;
     let armTime = Infinity;
+    let expansionStart: number | undefined;
     let allowedUntil = 0;
     let animation = 0;
     const deadline = Date.now() + lifetime;
@@ -223,9 +212,6 @@ export function mountSurface(
             if (!visible || !intact()) return close();
             clearTimeout(startup);
             ready = true;
-            armTime = performance.now() + 250;
-            expand();
-            channel.port1.postMessage("reveal");
             return;
         }
         if (
@@ -281,14 +267,35 @@ export function mountSurface(
         () => {
             if (loaded) return close();
             loaded = true;
-            connect();
+            frame.style.removeProperty("opacity");
+            observer.observe(frame);
         },
         { signal }
     );
-    const watch = () => {
+    // Start the clock on the first paintable frame. A busy page can delay
+    // that frame, so never reveal the fixed-size UI on a separate timer.
+    const expand = (now: number) => {
+        if (expansionStart === undefined) {
+            expansionStart = now;
+            button.style.background = "transparent";
+            button.style.borderColor = "transparent";
+            button.style.boxShadow = "none";
+            if (dark) mark.style.fill = "white";
+            root.insertBefore(paper, button);
+        }
+        const progress = reduced ? 1 : Math.min(1, (now - expansionStart) / 220);
+        shape.setAttribute("d", outline(anchor, bounds, 1 - Math.pow(1 - progress, 3)));
+        if (progress === 1) {
+            if (!visible) return close();
+            armTime = Math.max(expansionStart + 275, performance.now() + 130);
+            channel.port1.postMessage("reveal");
+        }
+    };
+    const watch = (now: number) => {
         if (signal.aborted) return;
         if (!intact()) return close();
         animation = requestAnimationFrame(watch);
+        if (ready && armTime === Infinity) expand(now);
     };
     window.addEventListener("pagehide", close, { signal });
     document.addEventListener("visibilitychange", close, { signal });
@@ -319,7 +326,6 @@ export function mountSurface(
         host.popover = "manual";
         root.append(frame);
         host.showPopover();
-        observer.observe(frame);
         animation = requestAnimationFrame(watch);
     } catch {
         close();

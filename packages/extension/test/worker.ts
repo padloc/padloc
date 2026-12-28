@@ -2059,12 +2059,19 @@ describe("built MV3 worker lifecycle", function () {
             const parent = {} as typeof win;
             dom.reconfigure({ windowTop: parent });
             Object.defineProperty(win, "parent", { value: parent });
+            const animated = key === "login";
+            const main = doc.querySelector("main")!;
+            const fades: KeyframeAnimationOptions[] = [];
+            main.animate = (_, options) => {
+                fades.push(options as KeyframeAnimationOptions);
+                return {} as Animation;
+            };
             Object.assign(win, {
                 CSS: { supports: () => true },
                 SVGCircleElement: win.SVGElement,
                 browser: { runtime },
                 chrome: { runtime },
-                matchMedia: () => ({ matches: true }),
+                matchMedia: (query: string) => ({ matches: !animated || !query.includes("reduced-motion") }),
             });
             const listen = win.addEventListener.bind(win);
             let start: (event: unknown) => void;
@@ -2118,7 +2125,19 @@ describe("built MV3 worker lifecycle", function () {
                               openLabel: "View Item",
                           }
                 );
+                assert.equal(doc.querySelector('meta[name="color-scheme"]')?.getAttribute("content"), "light dark");
+                assert.equal(main.hidden, true, "wait for the launcher to finish expanding");
+                assert.equal(fades.length, 0);
+                if (animated) now = 220;
                 channel.onmessage({ data: "reveal" });
+                assert.equal(main.hidden, false);
+                assert.equal(fades.length, animated ? 1 : 0);
+                if (animated) assert.equal(fades[0].delay || 0, 0);
+                if (animated || key === "field") {
+                    now = animated ? 340 : 260;
+                    channel.onmessage({ data: { type: "shortcut", key } });
+                    assert.equal(messages.pop(), "unavailable", "ignore shortcuts during the opening guard");
+                }
                 await new Promise<void>((resolve) => setImmediate(resolve));
                 if (key === "locked") {
                     const blooms = doc.querySelector(
