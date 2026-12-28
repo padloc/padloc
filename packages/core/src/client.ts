@@ -1,5 +1,5 @@
 import { translate as $l } from "@padloc/locale/src/translate";
-import { API, AuthInfo, PromiseWithProgress } from "./api";
+import { API, PromiseWithProgress } from "./api";
 import { Sender, Request, Response, RequestProgress } from "./transport";
 import { DeviceInfo } from "./platform";
 import { Session } from "./session";
@@ -21,7 +21,6 @@ export interface ClientState {
     session: Session | null;
     /** Currently logged in account */
     account: Account | null;
-    authInfo?: AuthInfo | null;
     /** info about current device */
     device: DeviceInfo;
 }
@@ -68,23 +67,8 @@ export class Client extends API {
     }
 
     /** Generic method for making an RPC call */
-    async call(method: string, params?: any[], progress?: RequestProgress): Promise<Response> {
+    async call(method: string, params?: any[], progress?: RequestProgress) {
         const { session } = this.state;
-
-        // Older servers interpret a missing directory as a request to disable it.
-        // Echo only their current preferences. The server checks the org revision
-        // and retains its own credential, which must never enter the update.
-        if (
-            method === "updateOrg" &&
-            params?.[0]?.id &&
-            !this.state.authInfo?.serverCapabilities.includes("directorySettings")
-        ) {
-            const { result } = await this.call("getOrg", [params[0].id]);
-            if (result.directory) {
-                const { syncProvider, syncMembers, syncGroups } = result.directory;
-                params = [{ ...params[0], directory: { syncProvider, syncMembers, syncGroups } }];
-            }
-        }
 
         const req = new Request();
         req.method = method;

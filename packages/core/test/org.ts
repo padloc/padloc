@@ -1,4 +1,4 @@
-import { Org, OrgMember, OrgMemberStatus, OrgRole } from "../src/org";
+import { Group, Org, OrgMember, OrgMemberStatus, OrgRole } from "../src/org";
 import { Account } from "../src/account";
 import { assertResolve } from "../src/spec/spec";
 import { assert } from "chai";
@@ -9,6 +9,29 @@ suite("Org", () => {
     const account = new Account();
     let org = new Org();
     org.name = "My Organization";
+
+    test("4.x clients preserve membership, account and group IDs independently", () => {
+        const space = new Org();
+        const member = new OrgMember({
+            id: "membership",
+            accountId: "account",
+            email: "member@example.test",
+            status: OrgMemberStatus.Suspended,
+        });
+        space.members = [member];
+        space.groups = [
+            new Group({ id: "group", name: "Team", members: [{ email: member.email, accountId: member.accountId }] }),
+        ];
+        const raw = space.toRaw("4.4.0");
+        assert.deepEqual(raw, space.toRaw("4.0.0"));
+        const restored = new Org().fromRaw(raw);
+        assert.equal(restored.members[0].id, member.id);
+        assert.equal(restored.members[0].accountId, member.accountId);
+        assert.equal(restored.members[0].status, OrgMemberStatus.Suspended);
+        assert.equal(restored.groups[0].id, "group");
+        assert.deepEqual(restored.groups[0].members, space.groups[0].members);
+        assert.strictEqual(restored.getMembersForGroup(restored.groups[0])[0], restored.members[0]);
+    });
 
     test("Resolve a history editor by account ID without matching missing or unknown IDs", () => {
         const space = new Org();

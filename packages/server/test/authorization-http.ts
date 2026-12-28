@@ -201,6 +201,18 @@ suite("Authorization over HTTP", () => {
         assert.deepEqual(new API().handlerDefinitions.map((d) => d.method).sort(), Object.keys(policies).sort());
     });
 
+    test("retired v3 methods are not registered", async () => {
+        for (const method of [
+            "requestMFACode",
+            "retrieveMFAToken",
+            "initAuth",
+            "createSession",
+            "getBillingProviders",
+        ]) {
+            await assert.rejects(anonymous.call(method, [{ email }]), { code: ErrorCode.INVALID_REQUEST }, method);
+        }
+    });
+
     for (const [method, { policy, input, error, admin }] of Object.entries(policies)) {
         test(`${method} — ${policy}`, async () => {
             assert.ok(policy.trim());

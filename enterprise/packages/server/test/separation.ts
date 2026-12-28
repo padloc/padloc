@@ -2,7 +2,9 @@ import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
 import { suite, test } from "mocha";
 import { assert } from "chai";
 import { rejects } from "assert";
-import { AuthType } from "@padloc/core/src/auth";
+import { Account } from "@padloc/core/src/account";
+import { Auth, AuthType } from "@padloc/core/src/auth";
+import { Session } from "@padloc/core/src/session";
 import { Org, OrgMember, OrgMemberStatus } from "@padloc/core/src/org";
 import { ChangeLogEntry } from "@padloc/core/src/logging";
 import { Request } from "@padloc/core/src/transport";
@@ -139,6 +141,16 @@ suite("Server edition separation", () => {
                     })
                 );
                 const result = await server.provisioner.getProvisioning({ email });
+                const controller = server.makeController({
+                    id: "capabilities",
+                    account: Object.assign(new Account(), { id: "owner", email }),
+                    auth: new Auth(email),
+                    session: new Session(),
+                    provisioning: result,
+                });
+                const info = await controller.getAuthInfo();
+                assert.equal(info.serverCapabilities.includes("directorySync"), available);
+                assert.equal(info.supportsDirectorySync, available);
                 assert.equal(result.orgs[0].features.directorySync.disabled, !available || disabled);
                 assert.equal(result.orgs[0].features.directorySync.hidden, !available);
                 const stored = await server.storage.get(OrgProvisioning, org.orgId);
@@ -264,7 +276,9 @@ suite("Server edition separation", () => {
         const org = new Org();
         org.id = "org";
         await server.directory!.update!(new UpdateDirectorySettingsParams({ orgId: org.id }));
-        org.members = [new OrgMember({ id: "owner", email: "owner@example.test", status: OrgMemberStatus.Active })];
+        org.members = [
+            new OrgMember({ accountId: "owner", email: "owner@example.test", status: OrgMemberStatus.Active }),
+        ];
         await server.storage.save(org);
         const sync = new DirectorySync(server.makeController({ id: "sync-test" }));
         await sync.userCreated({ email: "new@example.test", active: true }, org.id);

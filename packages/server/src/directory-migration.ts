@@ -1,7 +1,7 @@
 import { base64ToBytes } from "@padloc/core/src/encoding";
 import { Org } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
-import { Storage } from "@padloc/core/src/storage";
+import { Storable, Storage, inTransaction } from "@padloc/core/src/storage";
 import { uuid } from "@padloc/core/src/util";
 import {
     DirectoryConfig,
@@ -38,6 +38,31 @@ class LegacyOrg extends Org {
     } = undefined;
 }
 
+class SpaceMigration extends Storable {
+    id = "member-and-group-ids";
+}
+
+// Include Spaces that never used a directory. Only mark the scan complete
+// after every ID is durable, so a restart can safely resume the migration.
+async function migrateEntryIds(storage: Storage) {
+    const migration = new SpaceMigration();
+    if (await readDirectoryRecord(storage, SpaceMigration, migration.id)) return;
+    const limit = 100;
+    for (let offset = 0; ; offset += limit) {
+        const spaces = await storage.list(Org, { orderBy: "id", limit, offset });
+        for (const space of spaces) {
+            if (space.members.every((m) => m.id) && space.groups.every((g) => g.id)) continue;
+            await inTransaction(storage, async () => {
+                const org = await storage.get(Org, space.id);
+                for (const entry of [...org.members, ...org.groups]) entry.id ||= await uuid();
+                await storage.save(org);
+            });
+        }
+        if (spaces.length < limit) break;
+    }
+    await storage.save(migration);
+}
+
 // Match the original embedded roster to Space entries once. Subsequent
 // changes use the persisted local IDs, even if a name or email is reused.
 async function migrateDirectoryLinks(storage: Storage, org: Org, roster: MigratingScimDirectory) {
@@ -50,11 +75,10 @@ async function migrateDirectoryLinks(storage: Storage, org: Org, roster: Migrati
         const member = members.get(directoryEmailKey(email));
         if (!user.id || !email || !member) continue;
         members.delete(directoryEmailKey(email));
-        member.localId ??= await uuid();
         links.users.push({
             id: user.id,
             email: member.email,
-            localId: member.localId,
+            memberId: member.id,
             accountId: member.accountId,
         });
     }
@@ -62,10 +86,8 @@ async function migrateDirectoryLinks(storage: Storage, org: Org, roster: Migrati
         const local = groups.get(group.displayName);
         if (!group.id || !local) continue;
         groups.delete(group.displayName);
-        local.localId ??= await uuid();
-        links.groups.push({ id: group.id, name: local.name, localId: local.localId });
+        links.groups.push({ id: group.id, name: local.name, groupId: local.id });
     }
-    if (links.users.length || links.groups.length) await storage.save(org);
     await storage.save(links);
 }
 
@@ -102,6 +124,8 @@ export async function migrateDirectories(storage: Storage) {
             await storage.save(org);
         }
     }
+
+    await migrateEntryIds(storage);
 
     for (;;) {
         const entries = await storage.list(OrgProvisioning, {

@@ -70,6 +70,61 @@ suite("Organization member identity", () => {
 
     afterEach(() => setPlatform(previousPlatform));
 
+    test("without a directory store only the owner can read the empty directory settings", async () => {
+        const owner = controller("owner");
+        assert.equal((await owner.getAuthInfo()).supportsDirectorySync, false);
+        assert.equal((await owner.getDirectorySettings(org.id)).enabled, false);
+        await assert.rejects(controller("admin").getDirectorySettings(org.id), denied);
+        await assert.rejects(controller("admin").disableDirectorySync(org.id), denied);
+    });
+
+    test("the server assigns distinct IDs and preserves them across older clients and group renames", async () => {
+        const owner = controller("owner");
+        org.members.push(
+            new OrgMember({ id: "untrusted", email: "pending@example.com", status: OrgMemberStatus.Provisioned })
+        );
+        org.groups.push(new Group({ id: "untrusted", name: "Team" }));
+        const saved = await owner.updateOrg(org);
+        const ids = [...saved.members, ...saved.groups].map((entry) => entry.id);
+        assert.equal(new Set(ids).size, ids.length);
+        for (const id of ids)
+            assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
+
+        const legacy = saved.toRaw();
+        for (const entry of [...legacy.members, ...legacy.groups]) delete entry.id;
+        const updated = await owner.updateOrg(new Org().fromRaw(legacy));
+        assert.deepEqual(
+            [...updated.members, ...updated.groups].map((entry) => entry.id),
+            ids
+        );
+
+        const groupId = updated.groups[0].id;
+        updated.members[1].id = updated.members[0].id;
+        updated.groups[0].name = "Renamed";
+        updated.groups.push(new Group({ id: groupId, name: "Copy" }));
+        const renamed = await owner.updateOrg(updated);
+        assert.equal(renamed.members[1].id, ids[1]);
+        assert.equal(renamed.getGroup("Renamed")!.id, groupId);
+        assert.notEqual(renamed.getGroup("Copy")!.id, groupId);
+    });
+
+    test("confirming a membership keeps its ID but replacing the account creates a new one", async () => {
+        const owner = controller("owner");
+        const email = "pending@example.com";
+        org.members.push(new OrgMember({ email, status: OrgMemberStatus.Provisioned }));
+        const pending = await owner.updateOrg(org);
+        const membershipId = pending.getMember({ email })!.id;
+        assert.ok(membershipId);
+        await storage.save(Object.assign(new Account(), { id: "first", email }));
+        Object.assign(pending.getMember({ email })!, { accountId: "first", status: OrgMemberStatus.Active });
+        const confirmed = await owner.updateOrg(pending);
+        assert.equal(confirmed.getMember({ email })!.id, membershipId);
+        await storage.save(Object.assign(new Account(), { id: "replacement", email }));
+        confirmed.getMember({ email })!.accountId = "replacement";
+        const replaced = await owner.updateOrg(confirmed);
+        assert.notEqual(replaced.getMember({ email })!.id, membershipId);
+    });
+
     test("an admin cannot replace the owner account or gain deletion rights", async () => {
         const admin = controller("admin");
         org.members[0].accountId = "admin";

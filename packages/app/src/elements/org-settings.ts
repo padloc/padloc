@@ -1,5 +1,6 @@
 import "./scroller";
 import { DirectorySettings, UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
+import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
@@ -55,15 +56,16 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
     private get _canManageDirectory() {
         const account = app.account;
-        const org = this._org;
-        return (
-            this.isConnected &&
-            this.active &&
-            !app.state.locked &&
-            account &&
-            org?.isActiveOwner(account) &&
-            app.authInfo?.serverCapabilities.includes("directorySettings")
-        );
+        // Owners can still inspect and disable a saved connection after the provider is removed.
+        return this.isConnected && this.active && !app.state.locked && account && this._org?.isActiveOwner(account);
+    }
+
+    private get _directoryFeature() {
+        const info = app.authInfo;
+        if (!info?.supportsDirectorySync) return;
+        const policy = info.provisioning?.orgs.find((entry) => entry.orgId === this.orgId);
+        if (policy?.status !== ProvisioningStatus.Active || policy.features.directorySync.hidden) return;
+        return policy.features.directorySync;
     }
 
     handleRoute([orgId]: [string]) {
@@ -229,12 +231,11 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
         }
     }
 
-    private async _toggleDirectorySync(e: CustomEvent<{ value: boolean }>) {
-        const enable = e.detail.value;
+    private async _toggleDirectorySync(enable: boolean) {
         const id = this.orgId;
         this.requestUpdate();
-        if (this._directoryBusy || (enable && checkFeatureDisabled(app.getOrgFeatures(this._org!).directorySync, true)))
-            return;
+        const feature = this._directoryFeature;
+        if (this._directoryBusy || (enable && (!feature || checkFeatureDisabled(feature, true)))) return;
         const confirmed = await confirm(
             enable
                 ? $l(
@@ -247,7 +248,7 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
             $l("Cancel"),
             { title: enable ? $l("Enable Directory Sync") : $l("Disable Directory Sync"), icon: "refresh" }
         );
-        if (!confirmed || id !== this.orgId) return;
+        if (!confirmed || id !== this.orgId || (enable && this._directoryFeature?.disabled !== false)) return;
         await this._runDirectoryAction(async (orgId) => {
             let settings = new DirectorySettings();
             if (enable) settings = await app.api.updateDirectorySettings(new UpdateDirectorySettingsParams({ orgId }));
@@ -269,7 +270,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                 $l("Cancel"),
                 { type: "destructive" }
             )) &&
-            id === this.orgId
+            id === this.orgId &&
+            this._directoryFeature?.disabled === false &&
+            this._directory?.canRotate
         ) {
             await this._runDirectoryAction((orgId) => app.api.rotateDirectoryToken(orgId));
         }
@@ -489,24 +492,30 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
         }
         if (!this._directory) return;
         const { enabled: syncEnabled, url: scimUrl, secretToken: scimSecretToken } = this._directory;
-        const feature = app.getOrgFeatures(this._org!).directorySync;
-        if (feature.hidden && !syncEnabled) return;
+        const feature = this._directoryFeature;
+        if (!feature && !syncEnabled) return;
 
         return html`
             <div class="vertical spacing layout fill-horizontally">
                 <section class="vertically-margined">
                     <h2 class="padded uppercase semibold section-title">${$l("Directory Sync")}</h2>
                     <div class="vertical spacing layout">
-                        <pl-toggle-button
-                            .active=${live(syncEnabled)}
-                            .label=${$l("Enable Directory Sync")}
-                            reverse
-                            @change=${this._toggleDirectorySync}
-                        >
-                        </pl-toggle-button>
-
+                        ${feature
+                            ? html`<pl-toggle-button
+                                  .active=${live(syncEnabled)}
+                                  .label=${$l("Enable Directory Sync")}
+                                  reverse
+                                  @change=${(e: CustomEvent<{ value: boolean }>) =>
+                                      this._toggleDirectorySync(e.detail.value)}
+                              ></pl-toggle-button>`
+                            : html`<pl-button
+                                  ?disabled=${this._directoryBusy}
+                                  @click=${() => this._toggleDirectorySync(false)}
+                              >
+                                  ${$l("Disable Directory Sync")}
+                              </pl-button>`}
                         ${syncEnabled ? this._renderDirectoryActivity(this._directory) : ""}
-                        ${scimSecretToken
+                        ${feature && scimSecretToken
                             ? html`<pl-drawer .collapsed=${!syncEnabled}>
                                   ${this._renderDirectoryField($l("Tenant URL"), scimUrl)}
                                   ${this._renderDirectoryField($l("Secret Token"), scimSecretToken, {

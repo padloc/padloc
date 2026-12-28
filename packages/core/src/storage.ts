@@ -178,7 +178,7 @@ export class MemoryStorage implements Storage {
         const kind = new cls().kind;
         const iter = this._storage[Symbol.iterator]();
 
-        for (let next = iter.next(); !next.done && results.length < limit; next = iter.next()) {
+        for (let next = iter.next(); !next.done && (sort || results.length < offset + limit); next = iter.next()) {
             const [key, value] = next.value;
             if (!key.startsWith(kind + "_")) continue;
             const item = new cls().fromRaw(value);

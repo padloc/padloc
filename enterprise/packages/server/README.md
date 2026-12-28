@@ -50,6 +50,9 @@ authentication does not replace vault decryption or unlock behavior.
 
 ## Directory storage and upgrades
 
+Upgrade the server before updating clients. Updated clients omit directory
+settings from Space edits, which older servers can interpret as disabling sync.
+
 Before upgrading, back up the database and stop older server instances sharing
 it. On normal startup, both editions move existing SCIM credentials and
 preferences into `directoryconfig` and users and groups into `scimdirectory`.
@@ -58,11 +61,18 @@ resume after interruption. Dry runs skip it. Existing tenant URLs, tokens and
 resource IDs remain valid. Restoring an older server requires the matching
 pre-upgrade database backup.
 
+The first startup also assigns a UUID to each existing Space membership and
+group, including those in Spaces without directory sync. These IDs are
+independent of SCIM resource IDs. Vault access and member signatures continue to
+use Padloc account IDs.
+
 Only the active Space owner can manage directory sync in an updated client.
 Rotating the token invalidates the old one immediately. Update the identity
 provider with the replacement token. Disabling sync revokes the token and keeps
-the directory for reactivation. Deleting the Space removes both records.
-Community servers can show the enabled state and disable sync. Issuing or
+the directory for reactivation. Deleting the Space removes both records. Servers
+advertise `directorySync` only when a provider is configured. If the provider is
+removed or the server switches to the community edition, the Space owner can
+still view previous activity and disable the saved connection. Issuing or
 viewing tokens requires the enterprise SCIM provider.
 
 ### Membership and recovery

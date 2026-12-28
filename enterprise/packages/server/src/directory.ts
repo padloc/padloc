@@ -89,14 +89,14 @@ export class DirectoryChanges {
                     this.org.members.push(member);
                     this.members.set(key, member);
                 }
-                member.localId ??= await uuid();
-                link = { id, email, accountId: member.accountId, localId: member.localId };
+                member.id ||= await uuid();
+                link = { id, email, accountId: member.accountId, memberId: member.id };
                 this.userLinks.set(id, link);
                 this.linkedEmails.add(key);
                 this.linksChanged = true;
                 this.dirty = true;
             }
-            if (!member || member.localId !== link.localId || (link.accountId && member.accountId !== link.accountId))
+            if (!member || member.id !== link.memberId || (link.accountId && member.accountId !== link.accountId))
                 throw new DirectoryConflict();
             if (user.name && member.name !== user.name) {
                 member.name = user.name;
@@ -145,7 +145,7 @@ export class DirectoryChanges {
         if (this.org.isOwner({ email })) throw new DirectoryConflict();
         if (link) {
             if (this.config.syncMembers && member) {
-                if (link.localId !== member.localId || (link.accountId && member.accountId !== link.accountId))
+                if (link.memberId !== member.id || (link.accountId && member.accountId !== link.accountId))
                     throw new DirectoryConflict();
                 await this.org.removeMember(member, false);
                 this.members.delete(key);
@@ -176,7 +176,7 @@ export class DirectoryChanges {
         if (
             !group.name.trim() ||
             group.name === "new" ||
-            (link && local?.localId !== link.localId) ||
+            (link && local?.id !== link.groupId) ||
             (this.groups.has(group.name) && local !== this.groups.get(group.name))
         )
             throw new DirectoryConflict();
@@ -192,11 +192,10 @@ export class DirectoryChanges {
             refs.set(member.email, { email: member.email, accountId: member.accountId });
         }
         if (!local || !link) {
-            local = new Group({ name: group.name });
-            local.localId = await uuid();
+            local = new Group({ id: await uuid(), name: group.name });
             this.org.groups.push(local);
             this.groups.set(group.name, local);
-            link = { id, name: group.name, localId: local.localId };
+            link = { id, name: group.name, groupId: local.id };
             this.groupLinks.set(id, link);
             this.linksChanged = true;
             this.dirty = true;
@@ -225,7 +224,7 @@ export class DirectoryChanges {
         if (!link) return;
         if (this.config.syncGroups) {
             const local = this.groups.get(link.name);
-            if (local?.localId !== link.localId) throw new DirectoryConflict();
+            if (local?.id !== link.groupId) throw new DirectoryConflict();
             this.org.groups = this.org.groups.filter((g) => g !== local);
             this.groups.delete(link.name);
         }

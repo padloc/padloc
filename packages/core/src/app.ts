@@ -4,7 +4,7 @@ import { Storable } from "./storage";
 import { Serializable, AsDate, AsSerializable, bytesToBase64, stringToBytes, equalBytes } from "./encoding";
 import { Invite, InvitePurpose } from "./invite";
 import { Vault, VaultID } from "./vault";
-import { Org, OrgID, OrgMember, OrgRole, Group, UnlockedOrg, OrgInfo, ActiveOrgMember, OrgMemberStatus } from "./org";
+import { Org, OrgID, OrgMember, OrgRole, Group, UnlockedOrg, OrgInfo, memberAccessor, OrgMemberStatus } from "./org";
 import {
     VaultItem,
     VaultItemID,
@@ -234,10 +234,6 @@ export class AppState extends Storable {
     @AsSerializable(AuthInfo)
     authInfo: AuthInfo | null = null;
 
-    // Old caches have no server-derived management flags, even when the
-    // Space revision did not change during the directory migration.
-    directoryCacheVersion = 1;
-
     /** All organizations the current [[account]] is a member of. */
     @AsSerializable(Org)
     orgs: Org[] = [];
@@ -280,10 +276,6 @@ export class AppState extends Storable {
             accountChangesPending: raw.accountChangesPending ?? raw.usagePending ?? false,
             pendingAccount: raw.pendingAccount ?? raw.pendingUsageAccount ?? null,
         });
-        if (raw.directoryCacheVersion !== 1) {
-            for (const org of this.orgs) org.revision = "";
-            this.directoryCacheVersion = 1;
-        }
     }
 
     /** Whether the app is in "locked" state */
@@ -790,7 +782,7 @@ export class App {
         password,
         /** The desired display name */
         name,
-        /** Verification token obtained trough [[completeEmailVerification]] */
+        /** Verified signup token from [[API.startAuthRequest]] */
         authToken,
         /** Information about the [[Invite]] object if signup was initiated through invite link */
         invite,
@@ -1145,7 +1137,7 @@ export class App {
         email,
         /** New master password */
         password,
-        /** Verification token obtained trough [[completeEmailVerification]] */
+        /** Verified recovery token from [[API.startAuthRequest]] */
         verify,
     }: {
         email: string;
@@ -1202,7 +1194,7 @@ export class App {
             org.invites = [];
 
             // Suspend members and create confirmation invites
-            for (const member of org.members.filter((m) => m.id !== account.id)) {
+            for (const member of org.members.filter((m) => m.accountId !== account.id)) {
                 member.status = OrgMemberStatus.Suspended;
                 const invite = new Invite(member.email, "confirm_membership");
                 await invite.initialize(org, this.account!);
@@ -1538,30 +1530,11 @@ export class App {
             result = remoteVault;
         }
 
-        this._migrateFavorites(result);
-
         result.error = undefined;
 
         await this.saveVault(result);
 
         return result;
-    }
-
-    /**
-     * Migrate favorites from "old" favoriting mechanism
-     * @deprecated
-     */
-    private _migrateFavorites(vault: Vault) {
-        if (!this.account) {
-            return;
-        }
-        for (const item of vault.items) {
-            if (item.favorited && item.favorited.includes(this.account.id)) {
-                this.account.favorites.add(item.id);
-                item.favorited = item.favorited.filter((acc) => acc !== this.account!.id);
-                vault.items.update(item);
-            }
-        }
     }
 
     async updateVault({ id }: { id: VaultID }, tries = 0): Promise<Vault | null> {
@@ -1602,7 +1575,7 @@ export class App {
             return vault;
         }
 
-        const accessors = (org ? org.getAccessors(vault) : [account]) as ActiveOrgMember[];
+        const accessors = org ? org.getAccessors(vault).map(memberAccessor) : [account];
         const accessorsChanged =
             vault.accessors.length !== accessors.length ||
             accessors.some((a) => {
@@ -1681,7 +1654,7 @@ export class App {
                 await org.verifyAll(accessors);
 
                 // Update accessors
-                await vault.updateAccessors(accessors);
+                await vault.updateAccessors(accessors.map(memberAccessor));
             } catch (e) {
                 this.getVault(vault.id)!.error = e;
                 return null;
@@ -2161,13 +2134,13 @@ export class App {
         group.name = name;
         group.members = members;
         group.vaults = vaults;
-        await this.updateOrg(org.id, async (org: Org) => {
+        const updated = await this.updateOrg(org.id, async (org: Org) => {
             if (org.getGroup(name)) {
                 throw $l("A group with this name already exists!");
             }
             org.groups.push(group);
         });
-        return group;
+        return updated.getGroup(name)!;
     }
 
     /**

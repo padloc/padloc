@@ -8,6 +8,7 @@ import { Storable } from "./storage";
 import { VaultID } from "./vault";
 import { Account, AccountID, UnlockedAccount } from "./account";
 import { Invite, InviteID } from "./invite";
+import { uuid } from "./util";
 
 /** Role of a member within an organization, each associated with certain priviliges */
 export enum OrgRole {
@@ -26,15 +27,6 @@ export enum OrgRole {
      * certain [[Vault]]s they have been assigned to directly or via [[Group]]s.
      */
     Member,
-    /**
-     * Suspended members can read public organization data and access [[Vaults]] they
-     * have been assigned to, but are excluded from any updates to those vaults.
-     * Member information (like public key and email address) of suspended members
-     * are considered unverified, and need to be updated and verified via a
-     * membership confirmation [[Invite]].
-     * @deprecated Use `OrgMemberStatus.Suspended` instead
-     */
-    Suspended,
 }
 
 export enum OrgMemberStatus {
@@ -47,17 +39,13 @@ export enum OrgMemberStatus {
  * Represents an [[Account]]s membership to an [[Org]]
  */
 export class OrgMember extends Serializable {
-    // Local identity, independent of provider identifiers and display names.
-    localId?: string = undefined;
+    /** Stable membership ID, including before an account joins the Space. */
+    id = "";
 
     /** A server-provided UI hint. Never used to authorize changes. */
     directoryManaged?: boolean = undefined;
 
     directorySuspended?: boolean = undefined;
-
-    get id() {
-        return this.accountId;
-    }
 
     /** id of the corresponding [[Account]] */
     accountId?: AccountID = undefined;
@@ -72,7 +60,7 @@ export class OrgMember extends Serializable {
     @AsBytes()
     publicKey?: RSAPublicKey;
 
-    /** signature used by other members to verify [[id]], [[email]] and [[publicKey]] */
+    /** signature used by other members to verify [[accountId]], [[email]] and [[publicKey]] */
     @AsBytes()
     signature?: Uint8Array;
 
@@ -96,6 +84,7 @@ export class OrgMember extends Serializable {
     updated = new Date(0);
 
     constructor({
+        id = "",
         accountId,
         name,
         email,
@@ -108,6 +97,7 @@ export class OrgMember extends Serializable {
     }: Partial<OrgMember> = {}) {
         super();
         Object.assign(this, {
+            id,
             accountId,
             name,
             email,
@@ -122,7 +112,6 @@ export class OrgMember extends Serializable {
 }
 
 export interface ActiveOrgMember extends OrgMember {
-    id: string;
     status: OrgMemberStatus.Active;
     accountId: AccountID;
     publicKey: Uint8Array;
@@ -130,12 +119,17 @@ export interface ActiveOrgMember extends OrgMember {
     orgSignature: Uint8Array;
 }
 
+/** Encrypted keys are addressed to the account, even across membership changes. */
+export function memberAccessor({ accountId, publicKey }: ActiveOrgMember) {
+    return { id: accountId, publicKey };
+}
+
 /**
  * A group of members, used to manage [[Vault]] access for multiple members at once.
  */
 export class Group extends Serializable {
-    // Local identity, independent of provider identifiers and display names.
-    localId?: string = undefined;
+    /** Stable group ID, independent of its display name. */
+    id = "";
 
     /** A server-provided UI hint. Never used to authorize changes. */
     directoryManaged?: boolean = undefined;
@@ -528,7 +522,7 @@ export class Org extends SharedContainer implements Storable {
         await this.generateKeys();
 
         // Rotate org encryption key
-        await this.updateAccessors([this.getMember(this.owner!) as ActiveOrgMember]);
+        await this.updateAccessors([memberAccessor(this.getMember(this.owner!) as ActiveOrgMember)]);
 
         // Re-sign all members
         await Promise.all(
@@ -556,7 +550,7 @@ export class Org extends SharedContainer implements Storable {
     }
 
     /**
-     * Signs the `member`s public key, id, role and email address so they can be verified later
+     * Signs the `member`s public key, account ID, role and email address so they can be verified later
      */
     async sign(member: OrgMember): Promise<OrgMember> {
         if (!this.privateKey) {
@@ -585,7 +579,7 @@ export class Org extends SharedContainer implements Storable {
     }
 
     /**
-     * Verifies the `member`s public key, id, role and email address.
+     * Verifies the `member`s public key, account ID, role and email address.
      * Throws if verification fails.
      */
     async verify(member: OrgMember): Promise<void> {
@@ -625,7 +619,7 @@ export class Org extends SharedContainer implements Storable {
     }
 
     /**
-     * Adds a member to the organization, or updates the existing member with the same id.
+     * Adds a member or updates the existing membership for this email.
      */
     async addOrUpdateMember({
         accountId,
@@ -657,7 +651,17 @@ export class Org extends SharedContainer implements Storable {
         } else {
             this.members.push(
                 await this.sign(
-                    new OrgMember({ accountId, name, email, publicKey, orgSignature, role, status, updated })
+                    new OrgMember({
+                        id: await uuid(),
+                        accountId,
+                        name,
+                        email,
+                        publicKey,
+                        orgSignature,
+                        role,
+                        status,
+                        updated,
+                    })
                 )
             );
         }
@@ -717,7 +721,7 @@ export class Org extends SharedContainer implements Storable {
         await this.addOrUpdateMember(newOwner);
         await this.addOrUpdateMember(existingOwner);
 
-        await this.updateAccessors([newOwner as ActiveOrgMember]);
+        await this.updateAccessors([memberAccessor(newOwner as ActiveOrgMember)]);
     }
 
     validate() {

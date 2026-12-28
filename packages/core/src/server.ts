@@ -28,7 +28,12 @@ import {
     ChangeEmailParams,
 } from "./api";
 import { Storage, inTransaction } from "./storage";
-import { DirectoryService, ManagedDirectoryEntries, UpdateDirectorySettingsParams } from "./directory";
+import {
+    DirectoryService,
+    DirectorySettings,
+    ManagedDirectoryEntries,
+    UpdateDirectorySettingsParams,
+} from "./directory";
 import { Attachment, AttachmentStorage } from "./attachment";
 import { Session, SessionID } from "./session";
 import { Account, AccountID } from "./account";
@@ -66,7 +71,6 @@ import { PBES2Container } from "./container";
 import { KeyStoreEntry } from "./key-store";
 import { Config, ConfigParam } from "./config";
 import { Provisioner, Provisioning, ProvisioningStatus, StubProvisioner } from "./provisioning";
-import { V3Compat } from "./v3-compat";
 
 /** Server configuration */
 export class ServerConfig extends Config {
@@ -458,17 +462,10 @@ export class Controller extends API {
             request.status = AuthRequestStatus.Verified;
             request.verified = new Date();
             if (request.purpose === AuthPurpose.TestAuthenticator) {
-                // We're merely testing the authenticator, so we can get rid of the
-                // mfa token right away.
-                await this.storage.save(auth);
-                await this._useAuthToken({
-                    email,
-                    requestId: request.id,
-                    ...request,
-                });
+                // A test never needs a token after verification.
+                auth.authRequests = auth.authRequests.filter((r) => r.id !== request.id);
             } else {
                 authenticator.lastUsed = new Date();
-                await this.storage.save(auth);
             }
         } catch (e) {
             request.tries++;
@@ -549,7 +546,7 @@ export class Controller extends API {
         authToken,
         asAdmin,
     }: StartCreateSessionParams): Promise<StartCreateSessionResponse> {
-        const auth = await this._getAuth(email);
+        let auth = await this._getAuth(email);
 
         const deviceTrusted =
             auth && this.context.device && auth.trustedDevices.some(({ id }) => id === this.context.device!.id);
@@ -557,13 +554,13 @@ export class Controller extends API {
         if (!deviceTrusted) {
             if (!authToken) {
                 throw new Err(ErrorCode.AUTHENTICATION_REQUIRED);
-            } else {
-                await this._useAuthToken({
-                    email,
-                    token: authToken,
-                    purpose: asAdmin ? AuthPurpose.AdminLogin : AuthPurpose.Login,
-                });
             }
+            // Save the session on the record that already consumed the login token.
+            auth = await this._useAuthToken({
+                email,
+                token: authToken,
+                purpose: asAdmin ? AuthPurpose.AdminLogin : AuthPurpose.Login,
+            });
         }
 
         if (asAdmin && !this._isAdmin(email)) {
@@ -749,17 +746,7 @@ export class Controller extends API {
         this.log("account.revokeSession", { revokedSession: { id, device: session.device } });
     }
 
-    async createAccount({
-        account,
-        auth: { verifier, keyParams },
-        authToken,
-        verify,
-    }: CreateAccountParams): Promise<Account> {
-        // For compatibility with v3 clients, which still use the deprecated `verify` property name
-        if (verify && !authToken) {
-            authToken = verify;
-        }
-
+    async createAccount({ account, auth: { verifier, keyParams }, authToken }: CreateAccountParams): Promise<Account> {
         if (this.config.verifyEmailOnSignup) {
             await this._useAuthToken({ email: account.email, token: authToken, purpose: AuthPurpose.Signup });
         }
@@ -840,6 +827,7 @@ export class Controller extends API {
                 org.revision = await uuid();
                 org.members = [
                     new OrgMember({
+                        id: await uuid(),
                         accountId: account.id,
                         email: account.email,
                         status: OrgMemberStatus.Provisioned,
@@ -855,7 +843,7 @@ export class Controller extends API {
         }
 
         return new AuthInfo({
-            serverCapabilities: ["passkeys", ...(this.server.directory ? ["directorySettings"] : [])],
+            serverCapabilities: ["passkeys", ...(this.server.directory?.update ? ["directorySync"] : [])],
             trustedDevices: auth.trustedDevices,
             authenticators: auth.authenticators,
             mfaOrder: auth.mfaOrder,
@@ -1083,6 +1071,7 @@ export class Controller extends API {
         org.updated = new Date();
         org.members = [
             new OrgMember({
+                id: await uuid(),
                 accountId: account.id,
                 email: account.email,
                 role: OrgRole.Owner,
@@ -1124,7 +1113,12 @@ export class Controller extends API {
         return org;
     }
 
-    private _checkDirectoryChanges(org: Org, members: OrgMember[], groups: Group[], managed?: ManagedDirectoryEntries) {
+    private async _prepareOrgEntries(
+        org: Org,
+        members: OrgMember[],
+        groups: Group[],
+        managed?: ManagedDirectoryEntries
+    ) {
         // Never persist or trust flags echoed by clients, including older clients
         // that omit them entirely.
         const storedMembers = new Map(org.members.map((m) => [m.email, m]));
@@ -1133,18 +1127,21 @@ export class Controller extends API {
             delete member.directoryManaged;
             delete member.directorySuspended;
             const stored = storedMembers.get(member.email);
-            member.localId = stored?.accountId && stored.accountId !== member.accountId ? undefined : stored?.localId;
+            // Confirming a provisioned membership keeps its ID. Replacing a bound account does not.
+            member.id =
+                stored?.id && (!stored.accountId || stored.accountId === member.accountId) ? stored.id : await uuid();
         }
-        // Preserve the server's ID through local renames while group sync
-        // is off. Legacy clients omit it, so unchanged names still match.
+        // Legacy clients omit IDs, so match unchanged names first. Only
+        // unclaimed, unmanaged group IDs are eligible for a rename.
+        const byName = new Map(groups.map((group) => [group.name, group]));
+        if (byName.size !== groups.length) throw new Err(ErrorCode.BAD_REQUEST);
         const renamable = new Set(
-            org.groups.filter((g) => g.localId && !managed?.groups.has(g.name)).map((g) => g.localId)
+            org.groups.filter((g) => g.id && !byName.has(g.name) && !managed?.groups.has(g.name)).map((g) => g.id)
         );
-        for (const group of groups) renamable.delete(storedGroups.get(group.name)?.localId);
         for (const group of groups) {
             delete group.directoryManaged;
-            if (!group.localId || !renamable.delete(group.localId))
-                group.localId = storedGroups.get(group.name)?.localId;
+            const stored = storedGroups.get(group.name);
+            if (stored || !renamable.delete(group.id)) group.id = stored?.id || (await uuid());
         }
         if (!managed) return;
 
@@ -1178,8 +1175,6 @@ export class Controller extends API {
             member.name = stored.name;
         }
 
-        const byName = new Map(groups.map((group) => [group.name, group]));
-        if (byName.size !== groups.length) denied();
         for (const stored of org.groups) {
             if (!managed.groups.has(stored.name)) continue;
             const group = byName.get(stored.name);
@@ -1193,7 +1188,7 @@ export class Controller extends API {
         }
     }
 
-    private async _directoryForOwner(id: OrgID, requireEnabledFeature = false) {
+    private async _directoryForOwner(id: OrgID) {
         const { account, provisioning } = this._requireAuth();
         if (!id || typeof id !== "string") {
             throw new Err(ErrorCode.BAD_REQUEST);
@@ -1202,34 +1197,36 @@ export class Controller extends API {
         if (!org.isActiveOwner(account)) {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
         }
-        const directory = this.server.directory;
-        if (!directory || (requireEnabledFeature && !directory.update)) {
+        return { org, directory: this.server.directory, provisioning };
+    }
+
+    // Reading or revoking a saved connection does not require an active sync provider.
+    private async _requireDirectorySync(id: OrgID) {
+        const { org, directory, provisioning } = await this._directoryForOwner(id);
+        if (!directory?.update) {
             throw new Err(
                 ErrorCode.NOT_SUPPORTED,
                 serverMessage("Directory synchronization requires the enterprise server.")
             );
         }
         const policy = provisioning.orgs.find((entry) => entry.orgId === id);
-        if (
-            requireEnabledFeature &&
-            (!policy || policy.status !== ProvisioningStatus.Active || policy.features.directorySync.disabled)
-        ) {
+        if (!policy || policy.status !== ProvisioningStatus.Active || policy.features.directorySync.disabled) {
             throw new Err(ErrorCode.PROVISIONING_NOT_ALLOWED);
         }
-        return directory;
+        return { org, directory };
     }
 
     async getDirectorySettings(id: OrgID) {
-        return (await this._directoryForOwner(id)).get(id);
+        const { directory } = await this._directoryForOwner(id);
+        return directory ? directory.get(id) : new DirectorySettings();
     }
 
     async updateDirectorySettings(params: UpdateDirectorySettingsParams) {
         return inTransaction(this.server.storage, async () => {
-            const directory = await this._directoryForOwner(params?.orgId, true);
+            const { org, directory } = await this._requireDirectorySync(params?.orgId);
             if (typeof params.syncMembers !== "boolean" || typeof params.syncGroups !== "boolean") {
                 throw new Err(ErrorCode.BAD_REQUEST);
             }
-            const org = await this.storage.get(Org, params.orgId);
             const previous = await directory.managed(org);
             const result = await directory.update!(params);
             await this._refreshDirectoryStatus(org, previous);
@@ -1239,7 +1236,7 @@ export class Controller extends API {
 
     async rotateDirectoryToken(id: OrgID) {
         return inTransaction(this.server.storage, async () => {
-            const directory = await this._directoryForOwner(id, true);
+            const { directory } = await this._requireDirectorySync(id);
             if (!directory.rotate) {
                 throw new Err(ErrorCode.NOT_SUPPORTED);
             }
@@ -1249,8 +1246,8 @@ export class Controller extends API {
 
     async disableDirectorySync(id: OrgID) {
         return inTransaction(this.server.storage, async () => {
-            const directory = await this._directoryForOwner(id);
-            const org = await this.storage.get(Org, id);
+            const { org, directory } = await this._directoryForOwner(id);
+            if (!directory) throw new Err(ErrorCode.NOT_SUPPORTED);
             const previous = await directory.managed(org);
             await directory.disable(id);
             await this._refreshDirectoryStatus(org, previous);
@@ -1419,7 +1416,7 @@ export class Controller extends API {
         }
 
         const managed = await this.server.directory?.managed(org);
-        this._checkDirectoryChanges(org, members, groups, managed);
+        await this._prepareOrgEntries(org, members, groups, managed);
         if (managed?.inactive.size) {
             const blocked = new Set([...managed.inactive].map((email) => email.trim().toLocaleLowerCase()));
             if (invites.some((invite) => blocked.has(invite.email.trim().toLocaleLowerCase())))
@@ -1572,7 +1569,7 @@ export class Controller extends API {
 
         // Send a notification email to let the new member know they've been added
         for (const member of addedMembers) {
-            if (member.id !== account.id) {
+            if (member.accountId !== account.id) {
                 try {
                     await this.messenger.send(
                         member.email,
@@ -1588,7 +1585,7 @@ export class Controller extends API {
             }
             this.log("org.addMember", {
                 org: orgInfo,
-                member: { accountId: member.id, email: member.email, name: member.name },
+                member: { accountId: member.accountId, email: member.email, name: member.name },
             });
         }
 
@@ -2327,7 +2324,7 @@ export class Controller extends API {
         return { account, session, auth, provisioning };
     }
 
-    protected async _getAuthenticators(auth: Auth) {
+    private async _getAuthenticators(auth: Auth) {
         const purposes = [
             AuthPurpose.Signup,
             AuthPurpose.Login,
@@ -2371,7 +2368,7 @@ export class Controller extends API {
         }
     }
 
-    protected async _getAuth(email: string) {
+    private async _getAuth(email: string) {
         let auth: Auth | null = null;
 
         try {
@@ -2380,18 +2377,6 @@ export class Controller extends API {
             if (e.code !== ErrorCode.NOT_FOUND) {
                 throw e;
             }
-        }
-
-        if (!auth) {
-            // In previous versions the accounts plain email address was used
-            // as the key directly, check if one such entry exists and if so,
-            // take it and migrate it to the new key format.
-            try {
-                auth = await this.storage.get(Auth, email);
-                await auth.init();
-                await this.storage.save(auth);
-                await this.storage.delete(Object.assign(new Auth(), { id: auth.email }));
-            } catch (e) {}
         }
 
         if (!auth) {
@@ -2453,7 +2438,7 @@ export class Controller extends API {
         return auth;
     }
 
-    protected _getAuthServer(type: AuthType) {
+    private _getAuthServer(type: AuthType) {
         const provider = this.authServers.find((prov) => prov.supportsType(type));
         if (!provider) {
             throw new Err(
@@ -2469,13 +2454,11 @@ export class Controller extends API {
         token,
         purpose,
         authenticatorId,
-        requestId,
     }: {
         email: string;
         token: string;
         purpose: AuthPurpose;
         authenticatorId?: string;
-        requestId?: string;
     }) {
         const auth = await this._getAuth(email);
         if (!auth) {
@@ -2485,7 +2468,6 @@ export class Controller extends API {
         const request = auth.authRequests.find(
             (r) =>
                 (typeof authenticatorId === "undefined" || r.authenticatorId === authenticatorId) &&
-                (typeof requestId === "undefined" || r.id === requestId) &&
                 r.token === token &&
                 r.status === AuthRequestStatus.Verified &&
                 r.purpose === purpose
@@ -2498,6 +2480,7 @@ export class Controller extends API {
         auth.authRequests = auth.authRequests.filter((r) => r.id !== request.id);
 
         await this.storage.save(auth);
+        return auth;
     }
 
     private _isAdmin(email: string) {
@@ -2537,7 +2520,7 @@ export class Server {
     private _requestQueue = new Map<AccountID | OrgID, Promise<void>>();
 
     makeController(ctx: Context) {
-        return new (V3Compat(Controller))(this, ctx);
+        return new Controller(this, ctx);
     }
 
     log(type: string, context: Context, data: any = {}) {

@@ -357,12 +357,6 @@ export class VaultItem extends Serializable {
     @AsDate()
     restoredFrom?: Date = undefined;
 
-    /**
-     * @DEPRECATED
-     * Accounts that have favorited this item
-     */
-    favorited: AccountID[] = [];
-
     /** attachments associated with this item */
     @AsSerializable(AttachmentInfo)
     attachments: AttachmentInfo[] = [];

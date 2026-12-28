@@ -31,16 +31,8 @@ export class CreateAccountParams extends Serializable {
     @AsSerializable(Auth)
     auth!: Auth;
 
-    /**
-     * The authentication token obtained from [[API.completeAuthRequest]].
-     */
+    /** Signup token from [[API.startAuthRequest]], verified by [[API.completeAuthRequest]]. */
     authToken: string = "";
-
-    /**
-     * The authentication token obtained from [[API.completeAuthRequest]].
-     * @deprecated Use `authToken` property instead
-     */
-    verify: string = "";
 
     /**
      * The corresponding [[InviteID]] and [[OrgID]] if signup was initiated
@@ -71,7 +63,7 @@ export class RecoverAccountParams extends Serializable {
     @AsSerializable(Auth)
     auth!: Auth;
 
-    /** An email verification token obtained from [[API.completeEmailVerification]] */
+    /** Recovery token from [[API.startAuthRequest]], verified by [[API.completeAuthRequest]]. */
     verify: string = "";
 
     constructor(props?: Partial<RecoverAccountParams>) {
@@ -213,15 +205,13 @@ export class CompleteAuthRequestResponse extends Serializable {
 }
 
 /**
- * Parameters for initiating authentication through [[API.initAuth]]
+ * Parameters for initiating authentication through [[API.startCreateSession]]
  */
 export class StartCreateSessionParams extends Serializable {
     /** The email address of the [[Account]] in question */
     email = "";
 
-    /**
-     * The verification token obtained from [[API.retrieveMFAToken]].
-     */
+    /** Verified login token from [[API.startAuthRequest]] for an untrusted device. */
     authToken?: string = undefined;
 
     asAdmin?: boolean = undefined;
@@ -233,7 +223,7 @@ export class StartCreateSessionParams extends Serializable {
 }
 
 /**
- * The response object received from [[API.initAuth]]
+ * The response object received from [[API.startCreateSession]]
  */
 export class StartCreateSessionResponse extends Serializable {
     /** The account id */
@@ -257,7 +247,7 @@ export class StartCreateSessionResponse extends Serializable {
 }
 
 /**
- * Parameters for creating a new [[Session]] through [[API.createSession]]
+ * Parameters for creating a new [[Session]] through [[API.completeCreateSession]]
  */
 export class CompleteCreateSessionParams extends Serializable {
     srpId: string = "";
@@ -354,6 +344,10 @@ export class AuthInfo extends Serializable {
 
     get supportsPasskeys() {
         return this.serverCapabilities.includes("passkeys");
+    }
+
+    get supportsDirectorySync() {
+        return this.serverCapabilities.includes("directorySync");
     }
 
     constructor(vals: Partial<AuthInfo> = {}) {
@@ -511,7 +505,7 @@ export class API {
 
     /**
      * Initiate the login procedure for a given account by requesting the authentication params
-     * which are required for proceeding with [[createSession]].
+     * which are required for proceeding with [[completeCreateSession]].
      */
     @Handler(StartCreateSessionParams, StartCreateSessionResponse)
     startCreateSession(_params: StartCreateSessionParams): PromiseWithProgress<StartCreateSessionResponse> {

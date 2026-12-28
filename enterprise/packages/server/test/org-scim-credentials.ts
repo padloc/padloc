@@ -168,15 +168,15 @@ suite("Organization SCIM credentials", () => {
         await assert.rejects(migrateDirectories(server.storage), /interrupted/);
         server.storage.save = save;
         const partial = await server.storage.get(Org, org.id);
-        const memberId = partial.getMember({ accountId: "member" })?.localId;
-        const groupId = partial.getGroup("Team")?.localId;
+        const memberId = partial.getMember({ accountId: "member" })?.id;
+        const groupId = partial.getGroup("Team")?.id;
         assert.ok(memberId && groupId);
 
         await migrateDirectories(server.storage);
         await finishDirectoryMigration(server.storage);
         const links = await server.storage.get(DirectoryLinks, org.id);
-        assert.equal(links.users[0].localId, memberId);
-        assert.equal(links.groups[0].localId, groupId);
+        assert.equal(links.users[0].memberId, memberId);
+        assert.equal(links.groups[0].groupId, groupId);
         assert.ok((await controller().getOrg(org.id)).getMember({ accountId: "member" })?.directorySuspended);
     });
 

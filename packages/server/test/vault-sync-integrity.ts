@@ -10,7 +10,7 @@ import { RSAEncryptionParams, AESEncryptionParams } from "@padloc/core/src/crypt
 import { Err, ErrorCode } from "@padloc/core/src/error";
 import { AuditType, Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { StubMessenger } from "@padloc/core/src/messenger";
-import { Org } from "@padloc/core/src/org";
+import { Org, OrgMemberStatus } from "@padloc/core/src/org";
 import { savePasskey } from "@padloc/core/src/passkeys/items";
 import { Passkey } from "@padloc/core/src/passkey";
 import { DeviceInfo, getPlatform, setPlatform } from "@padloc/core/src/platform";
@@ -79,6 +79,7 @@ async function fixture() {
         updateAccount: async (account: Account) => (await controller()).updateAccount(account),
         getAuthInfo: async () => (await controller()).getAuthInfo(),
         getOrg: async (id: string) => (await controller()).getOrg(id),
+        updateOrg: async (org: Org) => (await controller()).updateOrg(org),
         getVault: async (id: string) => (await controller()).getVault(id),
         updateVault: (vault: Vault) => updateVault(vault.toRaw()),
     };
@@ -516,6 +517,68 @@ suite("Vault sync integrity", () => {
         };
         return { app, vault, member, device, asMember, api };
     }
+
+    test("vault keys, ownership transfers and rotations use account IDs independently of membership IDs", async () => {
+        const { app, vault, member, device } = await sharedVaultFixture({ readOnly: false });
+        const owner = app.account as UnlockedAccount;
+        const space = app.getOrg("org")!;
+        const ids = space.members.map((m) => m.id);
+        assert.ok(ids.every((id) => id && id !== owner.id && id !== member.id));
+        await app.syncVault({ id: vault.id });
+        const shared = app.getVault(vault.id)!;
+        assert.deepEqual(new Set(shared.accessors.map((a) => a.id)), new Set([owner.id, member.id]));
+        assert.ok((await device("member-reader")).getItem("item-shared"));
+
+        await space.makeOwner(member);
+        assert.deepEqual(
+            space.members.map((m) => m.id),
+            ids
+        );
+        assert.deepEqual(
+            space.accessors.map((a) => a.id),
+            [member.id]
+        );
+        const transferred = new Org().fromJSON(space.toJSON());
+        await assert.rejects(transferred.unlock(owner), { code: ErrorCode.MISSING_ACCESS });
+        await transferred.unlock(member as UnlockedAccount);
+        await transferred.rotateKeys();
+        assert.deepEqual(
+            transferred.members.map((m) => m.id),
+            ids
+        );
+        assert.deepEqual(
+            transferred.accessors.map((a) => a.id),
+            [member.id]
+        );
+        const rotated = new Org().fromJSON(transferred.toJSON());
+        await rotated.unlock(member as UnlockedAccount);
+        await rotated.verifyAll();
+    });
+
+    test("rotating Space keys only sends confirmation invites to other accounts", async () => {
+        const { app, member } = await sharedVaultFixture({ readOnly: false });
+        const space = app.getOrg("org")!;
+        const rotated = await app.rotateOrgKeys(space);
+        assert.deepEqual(
+            rotated.members.map((m) => m.id),
+            space.members.map((m) => m.id)
+        );
+        assert.equal(rotated.getMember(app.account!)!.status, OrgMemberStatus.Active);
+        assert.equal(rotated.getMember(member)!.status, OrgMemberStatus.Suspended);
+        assert.deepEqual(
+            rotated.invites.map((invite) => invite.email),
+            [member.email]
+        );
+    });
+
+    test("creating and renaming a local group keeps the server-assigned ID", async () => {
+        const { app } = await fixture();
+        const space = app.getOrg("org")!;
+        const group = await app.createGroup(space, "Team", [], []);
+        assert.ok(group.id);
+        await app.updateGroup(space, group, { name: "Design" });
+        assert.equal(app.getOrg(space.id)!.getGroup("Design")!.id, group.id);
+    });
 
     test("a member restore is visible to the Space owner after sync", async () => {
         const { app, vault, member, device } = await sharedVaultFixture({ readOnly: false });

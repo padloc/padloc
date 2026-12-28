@@ -233,7 +233,7 @@ suite("Directory writes", () => {
     test("a local rename with sync paused retains group identity and local grants", async () => {
         const { send, read, configure, owner } = await setup();
         await send("POST", "Groups", { displayName: "Design" });
-        const id = (await read()).groups[0].localId;
+        const id = (await read()).groups[0].id;
         await configure(true, false);
         const draft = await read();
         draft.groups[0].name = "Renamed locally";
@@ -242,7 +242,7 @@ suite("Directory writes", () => {
         await configure();
         const org = await read();
         assert.equal(org.groups.length, 1);
-        assert.equal(org.getGroup("Design")?.localId, id);
+        assert.equal(org.getGroup("Design")?.id, id);
         assert.deepEqual(org.groups[0].vaults, draft.groups[0].vaults);
     });
 
@@ -374,7 +374,7 @@ suite("Directory writes", () => {
         const { send, storage, owner, read } = await setup();
         const { data } = await send("POST", "Users", user);
         await send("POST", "Groups", { displayName: "Design", members: [{ value: data.id }] });
-        const localId = (await read()).getMember({ email })!.localId;
+        const memberId = (await read()).getMember({ email })!.id;
         const path = "Users/" + data.id;
         await send("PATCH", path, active(false));
         const account = await storage.get(Account, "member");
@@ -386,8 +386,8 @@ suite("Directory writes", () => {
         assert.equal((await send("PATCH", path, active(true))).status, 200);
         const updated = await read();
         const linked = updated.getMember(account)!;
-        assert.ok(localId && linked.directoryManaged);
-        assert.equal(linked.localId, localId);
+        assert.ok(memberId && linked.directoryManaged);
+        assert.equal(linked.id, memberId);
         assert.equal(linked.status, OrgMemberStatus.Suspended);
         assert.equal(updated.getGroup("Design")!.members[0].email, account.email);
         assert.equal((await storage.get(DirectoryLinks, "org")).users[0].accountId, "member");

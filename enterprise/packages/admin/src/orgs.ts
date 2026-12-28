@@ -49,10 +49,11 @@ export class Orgs extends StateMixin(Routing(View)) {
         const {
             detail: { member },
         } = e as CustomEvent<{ member: OrgMember }>;
+        if (!member.accountId) return;
         this._orgDialog.removeEventListener("dialog-close", this._orgDialogCloseHandler);
         this._orgDialog.removeEventListener("open-account", this._openAccountHandler);
         this._orgDialog.dismiss();
-        this.go(`accounts/${member.id}`);
+        this.go(`accounts/${member.accountId}`);
     };
 
     async handleRoute([orgId]: [string]) {

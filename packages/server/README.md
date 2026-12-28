@@ -150,6 +150,10 @@ TBD
 
 ### Data Storage
 
+Both server editions require Padloc 4.0.0 or later data. If a database still
+contains 3.x records, complete the upgrade with a release that supports 3.x
+migrations before starting this server.
+
 With `PL_DATA_BACKEND=mongodb`, both server editions require a MongoDB replica
 set or a sharded cluster for multi-document transactions. Startup and dry runs
 reject standalone MongoDB before migrations or listeners start. This requirement

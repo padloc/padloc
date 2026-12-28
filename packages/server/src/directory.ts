@@ -72,13 +72,13 @@ export class DirectoryLinks extends Storable {
     users: {
         id: string;
         email: string;
-        localId: string;
+        memberId: string;
         accountId?: string;
         sourceEmail?: string;
         inactive?: boolean;
         resume?: OrgMemberStatus;
     }[] = [];
-    groups: { id: string; name: string; localId: string }[] = [];
+    groups: { id: string; name: string; groupId: string }[] = [];
     ignoredUserIds: string[] = [];
     ignoredGroupIds: string[] = [];
 
@@ -154,11 +154,11 @@ export class DirectoryStore implements DirectoryService {
     async prune(org: Org) {
         const links = await readDirectoryRecord(this.storage, DirectoryLinks, org.id);
         if (!links) return;
-        const members = new Map(org.members.map((m) => [m.localId, m]));
-        const groups = new Map(org.groups.map((g) => [g.localId, g]));
+        const members = new Map(org.members.map((m) => [m.id, m]));
+        const groups = new Map(org.groups.map((g) => [g.id, g]));
         let changed = false;
         links.users = links.users.filter((link) => {
-            const member = members.get(link.localId);
+            const member = members.get(link.memberId);
             if (!member || (link.accountId && member.accountId !== link.accountId)) {
                 links.ignoredUserIds.push(link.id);
                 changed = true;
@@ -178,7 +178,7 @@ export class DirectoryStore implements DirectoryService {
             return true;
         });
         links.groups = links.groups.filter((link) => {
-            const group = groups.get(link.localId);
+            const group = groups.get(link.groupId);
             if (group) {
                 if (link.name !== group.name) {
                     link.name = group.name;

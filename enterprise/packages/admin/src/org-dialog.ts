@@ -165,7 +165,11 @@ export class OrgDialog extends Dialog<Org, void> {
                                 <div class="small horizontal spacing wrapping layout">
                                     ${org.members.map(
                                         (member) => html`
-                                            <pl-button class="slim ghost" @click=${() => this._openAccount(member)}>
+                                            <pl-button
+                                                class="slim ghost"
+                                                ?disabled=${!member.accountId}
+                                                @click=${() => this._openAccount(member)}
+                                            >
                                                 <pl-icon icon="user"></pl-icon>
                                                 <div class="horizontally-margined">
                                                     ${member.name ? `${member.name} <${member.email}>` : member.email}

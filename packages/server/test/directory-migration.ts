@@ -3,12 +3,55 @@ import { mkdtemp, rm } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
 import { suite, test } from "mocha";
-import { Org } from "@padloc/core/src/org";
+import { Group, Org, OrgMember } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
+import { MemoryStorage } from "@padloc/core/src/storage";
 import { DirectoryConfig, DirectoryStore, ScimDirectory } from "../src/directory";
 import { migrateDirectories } from "../src/directory-migration";
 import { BatchStorage } from "../src/storage/transaction";
 import { LevelDBStorage, LevelDBStorageConfig } from "../src/storage/leveldb";
+
+suite("Space ID migration", () => {
+    test("assigns IDs across pages without SCIM and preserves them after an interrupted upgrade", async () => {
+        const storage = new MemoryStorage();
+        for (let i = 101; i >= 0; i--) {
+            const space = new Org();
+            space.id = String(i).padStart(3, "0");
+            space.members = [
+                new OrgMember({ accountId: "owner", email: "owner@example.test", signature: new Uint8Array([42]) }),
+            ];
+            space.groups = [new Group({ name: "Team" })];
+            const raw = space.toRaw();
+            delete raw.members[0].id;
+            delete raw.groups[0].id;
+            await storage.save(new Org().fromRaw(raw));
+        }
+        const save = storage.save.bind(storage);
+        storage.save = async (value) => {
+            if (value.id === "100") throw new Error("interrupted");
+            await save(value);
+        };
+        await assert.rejects(migrateDirectories(storage), /interrupted/);
+        const first = await storage.get(Org, "000");
+        assert.ok(first.members[0].id && first.groups[0].id);
+        storage.save = save;
+        await migrateDirectories(storage);
+        assert.equal((await storage.get(Org, "000")).toJSON(), first.toJSON());
+        const ids = new Set<string>();
+        for (const space of await storage.list(Org)) {
+            assert.equal(space.members[0].accountId, "owner");
+            assert.deepEqual(space.members[0].signature, new Uint8Array([42]));
+            ids.add(space.members[0].id);
+            ids.add(space.groups[0].id);
+        }
+        assert.ok(!ids.has("") && !ids.has("owner"));
+        assert.equal(ids.size, 204);
+        storage.save = async () => {
+            throw new Error("unexpected migration write");
+        };
+        await migrateDirectories(storage);
+    });
+});
 
 suite("Directory migration on disk", () => {
     test("atomic directory writes roll back, serialize and survive reopening LevelDB", async () => {

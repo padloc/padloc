@@ -153,9 +153,12 @@ suite("Community edition capabilities", () => {
         const renamed = await controller.getOrg(org.id);
         renamed.name = "New name";
         await controller.updateOrg(renamed);
+        assert.isFalse((await controller.getAuthInfo()).supportsDirectorySync);
         const settings = await controller.getDirectorySettings(org.id);
         assert.isTrue(settings.enabled);
         assert.isEmpty(settings.secretToken);
+        assert.isFalse(settings.canRotate);
+        await rejects(controller.rotateDirectoryToken(org.id), { code: ErrorCode.NOT_SUPPORTED });
         assert.isFalse(settings.syncGroups);
         assert.deepEqual((await server.storage.get(DirectoryConfig, org.id)).secret, new Uint8Array([1, 2, 3]));
         await controller.disableDirectorySync(org.id);
