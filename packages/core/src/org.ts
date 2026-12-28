@@ -47,8 +47,13 @@ export enum OrgMemberStatus {
  * Represents an [[Account]]s membership to an [[Org]]
  */
 export class OrgMember extends Serializable {
+    // Local identity, independent of provider identifiers and display names.
+    localId?: string = undefined;
+
     /** A server-provided UI hint. Never used to authorize changes. */
     directoryManaged?: boolean = undefined;
+
+    directorySuspended?: boolean = undefined;
 
     get id() {
         return this.accountId;
@@ -129,6 +134,9 @@ export interface ActiveOrgMember extends OrgMember {
  * A group of members, used to manage [[Vault]] access for multiple members at once.
  */
 export class Group extends Serializable {
+    // Local identity, independent of provider identifiers and display names.
+    localId?: string = undefined;
+
     /** A server-provided UI hint. Never used to authorize changes. */
     directoryManaged?: boolean = undefined;
 
@@ -413,7 +421,7 @@ export class Org extends SharedContainer implements Storable {
     getVaultsForMember(acc: { email: string }) {
         const member = this.getMember(acc);
 
-        if (!member) {
+        if (member?.status !== OrgMemberStatus.Active) {
             return [];
         }
 
@@ -433,7 +441,7 @@ export class Org extends SharedContainer implements Storable {
         const member = this.getMember(account);
 
         return (
-            member &&
+            member?.status === OrgMemberStatus.Active &&
             [member, ...this.getGroupsForMember(member)].some(({ vaults }) => vaults.some((v) => v.id === vault.id))
         );
     }

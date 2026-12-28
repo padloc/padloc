@@ -1,13 +1,21 @@
 import { DirectoryService, DirectorySettings, DirectorySyncError } from "@padloc/core/src/directory";
 import { AsBytes, base64ToBytes } from "@padloc/core/src/encoding";
 import { ErrorCode } from "@padloc/core/src/error";
-import { Org, OrgID } from "@padloc/core/src/org";
+import { uuid } from "@padloc/core/src/util";
+import { projectUser, projectGroup } from "./scim-data";
+import { Org, OrgID, OrgMemberStatus } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
 import { Storable, StorableConstructor, Storage } from "@padloc/core/src/storage";
 
 // Both editions must be able to migrate, revoke and delete existing integrations.
 // Only the enterprise provider can issue credentials or process directory events.
-export class DirectoryConfig extends Storable {
+export class DirectoryConnection extends Storable {
+    get kind() {
+        return "directoryconfig";
+    }
+    get connectionId() {
+        return this.provider + ":" + this.id;
+    }
     constructor(public id: OrgID = "") {
         super();
     }
@@ -15,6 +23,10 @@ export class DirectoryConfig extends Storable {
     provider = "scim";
     syncMembers = true;
     syncGroups = true;
+}
+
+// The SCIM adapter reads credentials from the same record as the connection settings.
+export class DirectoryConfig extends DirectoryConnection {
     url = "";
 
     @AsBytes()
@@ -25,6 +37,10 @@ export class DirectoryConfig extends Storable {
 // undo token rotation or re-enable a disabled integration.
 export class DirectoryActivity extends Storable {
     lastUpdate = "";
+    lastAttempt = "";
+    lastOperation = "";
+    lastOutcome: "" | "changed" | "unchanged" | "error" = "";
+    lastPoll = "";
     recentErrors: DirectorySyncError[] = [];
 
     constructor(public id: OrgID = "") {
@@ -33,6 +49,7 @@ export class DirectoryActivity extends Storable {
 }
 
 export class ScimDirectory<User = unknown, Group = unknown> extends Storable {
+    pendingDeactivations = false;
     constructor(public id: OrgID = "", public users: User[] = [], public groups: Group[] = []) {
         super();
     }
@@ -56,8 +73,18 @@ export async function readDirectoryRecord<T extends Storable>(
 // These bindings are private to the server. Padloc addresses groups by name and
 // members by email, while a provider keeps the same id through a rename.
 export class DirectoryLinks extends Storable {
-    users: { id: string; email: string }[] = [];
-    groups: { id: string; name: string }[] = [];
+    users: {
+        id: string;
+        email: string;
+        localId: string;
+        accountId?: string;
+        sourceEmail?: string;
+        inactive?: boolean;
+        resume?: OrgMemberStatus;
+    }[] = [];
+    groups: { id: string; name: string; localId: string }[] = [];
+    ignoredUserIds: string[] = [];
+    ignoredGroupIds: string[] = [];
 
     constructor(public id: OrgID = "") {
         super();
@@ -65,9 +92,15 @@ export class DirectoryLinks extends Storable {
 }
 
 interface UserIdentity {
+    active?: boolean;
     id?: string;
     userName?: string;
     emails?: { value: string; primary?: boolean; type?: string }[];
+}
+
+// Match the account lookup rules without changing a signed member address.
+export function directoryEmailKey(email: string) {
+    return email.trim().toLocaleLowerCase();
 }
 
 export function scimEmail(user: UserIdentity) {
@@ -78,42 +111,43 @@ export function scimEmail(user: UserIdentity) {
     return emails.find((e) => e.primary)?.value || emails.find((e) => e.type === "work")?.value || emails[0].value;
 }
 
-// Older installations have only the roster. Match once, before the first
-// directory event or Space edit, and never infer ownership from names again.
 export async function directoryLinks(storage: Storage, org: Org) {
-    const existing = await readDirectoryRecord(storage, DirectoryLinks, org.id);
-    if (existing) return existing;
-    const links = new DirectoryLinks(org.id);
-    const roster = await readDirectoryRecord(
-        storage,
-        ScimDirectory<UserIdentity, { id?: string; displayName: string }>,
-        org.id
-    );
-    if (roster) {
-        const members = new Set(org.members.map((m) => m.email));
-        const groups = new Set(org.groups.map((g) => g.name));
-        for (const user of roster.users) {
-            const email = scimEmail(user);
-            if (user.id && email && members.delete(email)) links.users.push({ id: user.id, email });
-        }
-        for (const group of roster.groups) {
-            if (group.id && group.displayName && groups.delete(group.displayName)) {
-                links.groups.push({ id: group.id, name: group.displayName });
-            }
-        }
+    return (await readDirectoryRecord(storage, DirectoryLinks, org.id)) ?? new DirectoryLinks(org.id);
+}
+
+// Directory-only changes do not rewrite every account and vault. An ordinary
+// Space edit refreshes the account summaries and supersedes the marker.
+export class DirectoryRevision extends Storable {
+    baseRevision = "";
+    revision = "";
+    constructor(public id: OrgID = "") {
+        super();
     }
-    await storage.save(links);
-    return links;
 }
 
 export class DirectoryStore implements DirectoryService {
+    async revision({ id, revision }: { id: OrgID; revision: string }) {
+        const marker = await readDirectoryRecord(this.storage, DirectoryRevision, id);
+        return marker?.baseRevision === revision ? marker.revision : revision;
+    }
+
+    async invalidateSuspension(org: Org, accountId: string) {
+        const links = await readDirectoryRecord(this.storage, DirectoryLinks, org.id);
+        const link = links?.users.find((u) => u.accountId === accountId);
+        if (links && link?.resume) {
+            delete link.resume;
+            await this.storage.save(links);
+        }
+    }
+
     constructor(protected storage: Storage) {}
 
     async managed(org: Org) {
-        const config = await readDirectoryRecord(this.storage, DirectoryConfig, org.id);
+        const config = await readDirectoryRecord(this.storage, DirectoryConnection, org.id);
         if (!config) return;
         const links = await directoryLinks(this.storage, org);
         return {
+            inactive: new Set(config.syncMembers ? links.users.filter((u) => u.inactive).map((u) => u.email) : []),
             members: new Set(config.syncMembers ? links.users.map((u) => u.email) : []),
             groups: new Set(config.syncGroups ? links.groups.map((g) => g.name) : []),
         };
@@ -124,17 +158,54 @@ export class DirectoryStore implements DirectoryService {
     async prune(org: Org) {
         const links = await readDirectoryRecord(this.storage, DirectoryLinks, org.id);
         if (!links) return;
-        const members = new Set(org.members.map((m) => m.email));
-        const groups = new Set(org.groups.map((g) => g.name));
-        const count = links.users.length + links.groups.length;
-        links.users = links.users.filter((u) => members.has(u.email));
-        links.groups = links.groups.filter((g) => groups.has(g.name));
-        if (links.users.length + links.groups.length !== count) await this.storage.save(links);
+        const members = new Map(org.members.map((m) => [m.localId, m]));
+        const groups = new Map(org.groups.map((g) => [g.localId, g]));
+        let changed = false;
+        links.users = links.users.filter((link) => {
+            const member = members.get(link.localId);
+            if (!member || (link.accountId && member.accountId !== link.accountId)) {
+                links.ignoredUserIds.push(link.id);
+                changed = true;
+                return false;
+            }
+            if (link.resume && member.status !== OrgMemberStatus.Suspended) {
+                delete link.resume;
+                changed = true;
+            }
+            if (member.email !== link.email || member.accountId !== link.accountId) {
+                link.sourceEmail ??= link.email;
+                link.email = member.email;
+                link.accountId = member.accountId;
+                delete link.resume;
+                changed = true;
+            }
+            return true;
+        });
+        links.groups = links.groups.filter((link) => {
+            const group = groups.get(link.localId);
+            if (group) {
+                if (link.name !== group.name) {
+                    link.name = group.name;
+                    changed = true;
+                }
+                return true;
+            }
+            links.ignoredGroupIds.push(link.id);
+            changed = true;
+            return false;
+        });
+        if (changed) await this.storage.save(links);
     }
 
     protected async settings(config: DirectoryConfig) {
         const activity = await readDirectoryRecord(this.storage, DirectoryActivity, config.id);
         return Object.assign(new DirectorySettings(), {
+            provider: config.provider,
+            connectionId: config.connectionId,
+            lastAttempt: activity?.lastAttempt || "",
+            lastOperation: activity?.lastOperation || "",
+            lastOutcome: activity?.lastOutcome || "",
+            lastPoll: activity?.lastPoll || "",
             enabled: true,
             syncMembers: config.syncMembers,
             syncGroups: config.syncGroups,
@@ -158,6 +229,7 @@ export class DirectoryStore implements DirectoryService {
         await this.storage.delete(new ScimDirectory(id));
         await this.storage.delete(new DirectoryLinks(id));
         await this.storage.delete(new DirectoryActivity(id));
+        await this.storage.delete(new DirectoryRevision(id));
     }
 }
 
@@ -173,6 +245,41 @@ class LegacyOrg extends Org {
         syncGroups?: boolean;
         scim?: { secret?: string; secretToken?: string; url: string };
     } = undefined;
+}
+
+// Match the original embedded roster to Space entries once. Subsequent
+// changes use the persisted local IDs, even if a name or email is reused.
+async function migrateDirectoryLinks(
+    storage: Storage,
+    org: Org,
+    roster: ScimDirectory<UserIdentity, { id?: string; displayName: string }>
+) {
+    if (await readDirectoryRecord(storage, DirectoryLinks, org.id)) return;
+    const links = new DirectoryLinks(org.id);
+    const members = new Map(org.members.map((m) => [directoryEmailKey(m.email), m]));
+    const groups = new Map(org.groups.map((g) => [g.name, g]));
+    for (const user of roster.users) {
+        const email = scimEmail(user);
+        const member = members.get(directoryEmailKey(email));
+        if (!user.id || !email || !member) continue;
+        members.delete(directoryEmailKey(email));
+        member.localId ??= await uuid();
+        links.users.push({
+            id: user.id,
+            email: member.email,
+            localId: member.localId,
+            accountId: member.accountId,
+        });
+    }
+    for (const group of roster.groups) {
+        const local = groups.get(group.displayName);
+        if (!group.id || !local) continue;
+        groups.delete(group.displayName);
+        local.localId ??= await uuid();
+        links.groups.push({ id: group.id, name: local.name, localId: local.localId });
+    }
+    if (links.users.length || links.groups.length) await storage.save(org);
+    await storage.save(links);
 }
 
 /** Run before either listener starts. Write the destination first so interrupted
@@ -217,11 +324,22 @@ export async function migrateDirectories(storage: Storage) {
         if (!entries.length) break;
         for (const entry of entries) {
             const { scim, ...other } = entry.metaData;
-            if (!(await readDirectoryRecord(storage, ScimDirectory, entry.orgId))) {
-                await storage.save(new ScimDirectory(entry.orgId, scim.users, scim.groups));
+            let roster = await readDirectoryRecord(
+                storage,
+                ScimDirectory<UserIdentity, { id?: string; displayName: string }>,
+                entry.orgId
+            );
+            if (!roster) {
+                roster = new ScimDirectory(
+                    entry.orgId,
+                    (scim.users || []).map(projectUser),
+                    (scim.groups || []).map(projectGroup)
+                );
+                roster.pendingDeactivations = roster.users.some((user) => user.active === false);
+                await storage.save(roster);
             }
             const org = await readDirectoryRecord(storage, Org, entry.orgId);
-            if (org) await directoryLinks(storage, org);
+            if (org) await migrateDirectoryLinks(storage, org, roster);
             entry.metaData = other;
             await storage.save(entry);
         }

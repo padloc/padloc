@@ -166,8 +166,12 @@ suite("SCIM permission matrix", () => {
                                 const stored = await storage.get(ScimDirectory<any, any>, "target");
                                 const { groups, users } = stored;
                                 assert.deepEqual(
-                                    result.Resources,
-                                    resource ? stored[collection] : [...groups, ...users]
+                                    suffix ? result : result.Resources,
+                                    suffix
+                                        ? stored[collection][0]
+                                        : resource
+                                        ? stored[collection]
+                                        : [...groups, ...users]
                                 );
                             }
                             return;

@@ -27,7 +27,7 @@ import {
     ListResponse,
     ChangeEmailParams,
 } from "./api";
-import { Storage } from "./storage";
+import { Storage, inTransaction } from "./storage";
 import { DirectoryService, ManagedDirectoryEntries, UpdateDirectorySettingsParams } from "./directory";
 import { Attachment, AttachmentStorage } from "./attachment";
 import { Session, SessionID } from "./session";
@@ -810,6 +810,14 @@ export class Controller extends API {
         const { account } = this._requireAuth();
 
         if (!id || account.id === id) {
+            const directory = this.server.directory;
+            if (directory?.revision && account.orgs.length) {
+                const result = new Account().fromRaw(account.toRaw());
+                result.orgs = await Promise.all(
+                    account.orgs.map(async (info) => ({ ...info, revision: await directory.revision!(info) }))
+                );
+                return result;
+            }
             return account;
         }
 
@@ -986,7 +994,7 @@ export class Controller extends API {
         this.context.device && auth.trustedDevices.push(this.context.device);
 
         // Revoke all sessions
-        auth.sessions.forEach((s) => this.storage.delete(Object.assign(new Session(), s)));
+        await Promise.all(auth.sessions.map((s) => this.storage.delete(Object.assign(new Session(), s))));
 
         // Suspend memberships for all orgs that the account is not the owner of.
         // Since the accounts public key has changed, they will need to go through
@@ -996,6 +1004,7 @@ export class Controller extends API {
             if (!org.isOwner(account)) {
                 const member = org.getMember(account)!;
                 member.status = OrgMemberStatus.Suspended;
+                await this.server.directory?.invalidateSuspension?.(org, account.id);
                 await this.storage.save(org);
             }
         }
@@ -1038,7 +1047,7 @@ export class Controller extends API {
         await this.storage.delete(Object.assign(new Vault(), { id: account.mainVault }));
 
         // Revoke all sessions
-        await auth.sessions.map((s) => this.storage.delete(Object.assign(new Session(), s)));
+        await Promise.all(auth.sessions.map((s) => this.storage.delete(Object.assign(new Session(), s))));
 
         // Delete auth object
         await this.storage.delete(auth);
@@ -1107,7 +1116,10 @@ export class Controller extends API {
     }
 
     private _withDirectoryStatus(org: Org, managed?: ManagedDirectoryEntries) {
-        for (const member of org.members) member.directoryManaged = managed?.members.has(member.email) || undefined;
+        for (const member of org.members) {
+            member.directoryManaged = managed?.members.has(member.email) || undefined;
+            member.directorySuspended = managed?.inactive.has(member.email) || undefined;
+        }
         for (const group of org.groups) group.directoryManaged = managed?.groups.has(group.name) || undefined;
         return org;
     }
@@ -1115,8 +1127,25 @@ export class Controller extends API {
     private _checkDirectoryChanges(org: Org, members: OrgMember[], groups: Group[], managed?: ManagedDirectoryEntries) {
         // Never persist or trust flags echoed by clients, including older clients
         // that omit them entirely.
-        for (const member of members) delete member.directoryManaged;
-        for (const group of groups) delete group.directoryManaged;
+        const storedMembers = new Map(org.members.map((m) => [m.email, m]));
+        const storedGroups = new Map(org.groups.map((g) => [g.name, g]));
+        for (const member of members) {
+            delete member.directoryManaged;
+            delete member.directorySuspended;
+            const stored = storedMembers.get(member.email);
+            member.localId = stored?.accountId && stored.accountId !== member.accountId ? undefined : stored?.localId;
+        }
+        // Preserve the server's ID through local renames while group sync
+        // is off. Legacy clients omit it, so unchanged names still match.
+        const renamable = new Set(
+            org.groups.filter((g) => g.localId && !managed?.groups.has(g.name)).map((g) => g.localId)
+        );
+        for (const group of groups) renamable.delete(storedGroups.get(group.name)?.localId);
+        for (const group of groups) {
+            delete group.directoryManaged;
+            if (!group.localId || !renamable.delete(group.localId))
+                group.localId = storedGroups.get(group.name)?.localId;
+        }
         if (!managed) return;
 
         const denied = () => {
@@ -1127,6 +1156,13 @@ export class Controller extends API {
             if (!managed.members.has(stored.email)) continue;
             const member = incoming.get(stored.email);
             if (!member) return denied();
+            if (
+                managed.inactive.has(stored.email) &&
+                (member.status !== OrgMemberStatus.Suspended ||
+                    member.role === OrgRole.Owner ||
+                    member.accountId !== stored.accountId)
+            )
+                denied();
             // Confirmation may bind a provisioned member or reactivate the same
             // account. The invitee's profile name never overrides the directory.
             const confirming =
@@ -1188,46 +1224,48 @@ export class Controller extends API {
     }
 
     async updateDirectorySettings(params: UpdateDirectorySettingsParams) {
-        const directory = await this._directoryForOwner(params?.orgId, true);
-        if (typeof params.syncMembers !== "boolean" || typeof params.syncGroups !== "boolean") {
-            throw new Err(ErrorCode.BAD_REQUEST);
-        }
-        const org = await this.storage.get(Org, params.orgId);
-        const previous = await directory.managed(org);
-        const result = await directory.update!(params);
-        await this._refreshDirectoryStatus(org, previous);
-        return result;
+        return inTransaction(this.server.storage, async () => {
+            const directory = await this._directoryForOwner(params?.orgId, true);
+            if (typeof params.syncMembers !== "boolean" || typeof params.syncGroups !== "boolean") {
+                throw new Err(ErrorCode.BAD_REQUEST);
+            }
+            const org = await this.storage.get(Org, params.orgId);
+            const previous = await directory.managed(org);
+            const result = await directory.update!(params);
+            await this._refreshDirectoryStatus(org, previous);
+            return result;
+        });
     }
 
     async rotateDirectoryToken(id: OrgID) {
-        const directory = await this._directoryForOwner(id, true);
-        if (!directory.rotate) {
-            throw new Err(ErrorCode.NOT_SUPPORTED);
-        }
-        return directory.rotate(id);
+        return inTransaction(this.server.storage, async () => {
+            const directory = await this._directoryForOwner(id, true);
+            if (!directory.rotate) {
+                throw new Err(ErrorCode.NOT_SUPPORTED);
+            }
+            return directory.rotate(id);
+        });
     }
 
     async disableDirectorySync(id: OrgID) {
-        const directory = await this._directoryForOwner(id);
-        const org = await this.storage.get(Org, id);
-        const previous = await directory.managed(org);
-        await directory.disable(id);
-        await this._refreshDirectoryStatus(org, previous);
+        return inTransaction(this.server.storage, async () => {
+            const directory = await this._directoryForOwner(id);
+            const org = await this.storage.get(Org, id);
+            const previous = await directory.managed(org);
+            await directory.disable(id);
+            await this._refreshDirectoryStatus(org, previous);
+        });
     }
 
     private async _refreshDirectoryStatus(org: Org, previous?: ManagedDirectoryEntries) {
+        const changed = await this.server.directory?.reconcile?.(org);
         const current = await this.server.directory?.managed(org);
         if (
+            !changed &&
             !org.members.some((m) => !!previous?.members.has(m.email) !== !!current?.members.has(m.email)) &&
             !org.groups.some((g) => !!previous?.groups.has(g.name) !== !!current?.groups.has(g.name))
         )
             return;
-        if (current) {
-            await this.server.directory?.restore?.(org, {
-                members: new Set([...current.members].filter((email) => !previous?.members.has(email))),
-                groups: new Set([...current.groups].filter((name) => !previous?.groups.has(name))),
-            });
-        }
         await this.updateMetaData(org, current);
         await this.storage.save(org);
     }
@@ -1244,7 +1282,10 @@ export class Controller extends API {
         );
     }
 
-    async updateOrg({
+    async updateOrg(org: Org) {
+        return inTransaction(this.server.storage, () => this._updateOrg(org));
+    }
+    private async _updateOrg({
         id,
         name,
         publicKey,
@@ -1379,7 +1420,11 @@ export class Controller extends API {
 
         const managed = await this.server.directory?.managed(org);
         this._checkDirectoryChanges(org, members, groups, managed);
-        const groupsRemoved = org.groups.some((group) => !groups.some((g) => g.name === group.name));
+        if (managed?.inactive.size) {
+            const blocked = new Set([...managed.inactive].map((email) => email.trim().toLocaleLowerCase()));
+            if (invites.some((invite) => blocked.has(invite.email.trim().toLocaleLowerCase())))
+                throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, serverMessage("Managed by directory sync"));
+        }
         Object.assign(org, { members, groups, vaults });
 
         if (org.owner && owner && org.owner.email !== owner.email) {
@@ -1551,57 +1596,58 @@ export class Controller extends API {
 
         await this.storage.save(org);
 
-        if (removedMembers.length || groupsRemoved) await this.server.directory?.prune(org);
         this.log("org.update", { org: orgInfo });
 
-        return this._withDirectoryStatus(org, managed);
+        return this._withDirectoryStatus(org, await this.server.directory?.managed(org));
     }
 
     async deleteOrg(id: OrgID) {
-        const { account } = this._requireAuth();
+        return inTransaction(this.server.storage, async () => {
+            const { account } = this._requireAuth();
 
-        const org = await this.storage.get(Org, id);
+            const org = await this.storage.get(Org, id);
 
-        if (!org.isOwner(account)) {
-            this._requireAuth(true);
-        }
+            if (!org.isOwner(account)) {
+                this._requireAuth(true);
+            }
 
-        // Check ownership using the stored vault, since the organization may contain stale references.
-        await Promise.all(
-            [...new Set(org.vaults.map(({ id }) => id))].map(async (id) => {
-                let vault: Vault;
-                try {
-                    vault = await this.storage.get(Vault, id);
-                } catch (e) {
-                    if (e.code === ErrorCode.NOT_FOUND) {
-                        return;
+            // Check ownership using the stored vault, since the organization may contain stale references.
+            await Promise.all(
+                [...new Set(org.vaults.map(({ id }) => id))].map(async (id) => {
+                    let vault: Vault;
+                    try {
+                        vault = await this.storage.get(Vault, id);
+                    } catch (e) {
+                        if (e.code === ErrorCode.NOT_FOUND) {
+                            return;
+                        }
+                        throw e;
                     }
-                    throw e;
-                }
 
-                if (vault.org?.id === org.id) {
-                    await this.storage.delete(vault);
-                }
-            })
-        );
-
-        // Remove org from all member accounts
-        await Promise.all(
-            org.members
-                .filter((m) => !!m.accountId)
-                .map(async (member) => {
-                    const acc = await this.storage.get(Account, member.accountId!);
-                    acc.orgs = acc.orgs.filter(({ id }) => id !== org.id);
-                    await this.storage.save(acc);
+                    if (vault.org?.id === org.id) {
+                        await this.storage.delete(vault);
+                    }
                 })
-        );
+            );
 
-        await this.server.directory?.delete(org.id);
-        await this.storage.delete(org);
+            // Remove org from all member accounts
+            await Promise.all(
+                org.members
+                    .filter((m) => !!m.accountId)
+                    .map(async (member) => {
+                        const acc = await this.storage.get(Account, member.accountId!);
+                        acc.orgs = acc.orgs.filter(({ id }) => id !== org.id);
+                        await this.storage.save(acc);
+                    })
+            );
 
-        await this.provisioner.orgDeleted(org);
+            await this.server.directory?.delete(org.id);
+            await this.storage.delete(org);
 
-        this.log("org.delete", { org: { name: org.name, id: org.id, owner: org.owner } });
+            await this.provisioner.orgDeleted(org);
+
+            this.log("org.delete", { org: { name: org.name, id: org.id, owner: org.owner } });
+        });
     }
 
     async getVault(id: VaultID) {
@@ -1628,6 +1674,8 @@ export class Controller extends API {
             org: (org && { id: org.id, name: org.name, owner: org.owner }) || undefined,
         });
 
+        // A directory-only revision does not rewrite encrypted vault records.
+        if (org) vault.org = org.info;
         return vault;
     }
 
@@ -1850,66 +1898,70 @@ export class Controller extends API {
     }
 
     async acceptInvite(invite: Invite) {
-        // Passed invite object need to have *accepted* status
-        if (!invite.accepted) {
-            throw new Err(ErrorCode.BAD_REQUEST);
-        }
+        return inTransaction(this.server.storage, async () => {
+            // Passed invite object need to have *accepted* status
+            if (!invite.accepted) {
+                throw new Err(ErrorCode.BAD_REQUEST);
+            }
 
-        const { account, auth } = this._requireAuth();
+            const { account, auth } = this._requireAuth();
 
-        // Get existing invite object
-        const org = await this.storage.get(Org, invite.org.id);
-        const existing = org.getInvite(invite.id);
+            // Get existing invite object
+            const org = await this.storage.get(Org, invite.org.id);
+            const existing = org.getInvite(invite.id);
+            if (existing && (await this.server.directory?.managed(org))?.inactive.has(existing.email))
+                throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
 
-        if (!existing) {
-            throw new Err(ErrorCode.NOT_FOUND);
-        }
+            if (!existing) {
+                throw new Err(ErrorCode.NOT_FOUND);
+            }
 
-        // Only the invite recipient can accept the invite
-        if (existing.email !== account.email) {
-            throw new Err(
-                ErrorCode.INSUFFICIENT_PERMISSIONS,
-                serverMessage("Only the invite recipient can accept the invite.")
-            );
-        }
-
-        if (!existing.accepted && invite.invitedBy) {
-            // Send message to the creator of the invite notifying them that
-            // the recipient has accepted the invite
-            try {
-                await this.messenger.send(
-                    invite.invitedBy.email,
-                    new JoinOrgInviteAcceptedMessage(
-                        {
-                            orgName: org.name,
-                            invitee: invite.invitee.name || invite.invitee.email,
-                            confirmMemberUrl: `${removeTrailingSlash(this.config.clientUrl)}/invite/${org.id}/${
-                                invite.id
-                            }`,
-                        },
-                        await this._recipientLocale(invite.invitedBy.email)
-                    )
+            // Only the invite recipient can accept the invite
+            if (existing.email !== account.email) {
+                throw new Err(
+                    ErrorCode.INSUFFICIENT_PERMISSIONS,
+                    serverMessage("Only the invite recipient can accept the invite.")
                 );
-            } catch (e) {}
-        }
+            }
 
-        // Update invite object
-        org.invites[org.invites.indexOf(existing)] = invite;
+            if (!existing.accepted && invite.invitedBy) {
+                // Send message to the creator of the invite notifying them that
+                // the recipient has accepted the invite
+                try {
+                    await this.messenger.send(
+                        invite.invitedBy.email,
+                        new JoinOrgInviteAcceptedMessage(
+                            {
+                                orgName: org.name,
+                                invitee: invite.invitee.name || invite.invitee.email,
+                                confirmMemberUrl: `${removeTrailingSlash(this.config.clientUrl)}/invite/${org.id}/${
+                                    invite.id
+                                }`,
+                            },
+                            await this._recipientLocale(invite.invitedBy.email)
+                        )
+                    );
+                } catch (e) {}
+            }
 
-        await this.updateMetaData(org);
+            // Update invite object
+            org.invites[org.invites.indexOf(existing)] = invite;
 
-        // Persist changes
-        await this.storage.save(org);
+            await this.updateMetaData(org);
 
-        const summary = auth.invites.find(({ id, orgId }) => id === invite.id && orgId === org.id);
-        if (summary && !summary.accepted) {
-            summary.accepted = true;
-            await this.storage.save(auth);
-        }
+            // Persist changes
+            await this.storage.save(org);
 
-        this.log("org.acceptInvite", {
-            invite: { id: invite.id, email: invite.email, purpose: invite.purpose },
-            org: { id: org.id, name: org.name, owner: org.owner },
+            const summary = auth.invites.find(({ id, orgId }) => id === invite.id && orgId === org.id);
+            if (summary && !summary.accepted) {
+                summary.accepted = true;
+                await this.storage.save(auth);
+            }
+
+            this.log("org.acceptInvite", {
+                invite: { id: invite.id, email: invite.email, purpose: invite.purpose },
+                org: { id: org.id, name: org.name, owner: org.owner },
+            });
         });
     }
 
@@ -2117,6 +2169,16 @@ export class Controller extends API {
                         if (!managed?.members.has(member.email)) member.name = acc.name;
                         if (member.email !== acc.email) {
                             // Email has changed, so we have to suspend the member
+                            if (org.members.some((other) => other !== member && other.email === acc.email))
+                                throw new Err(ErrorCode.BAD_REQUEST);
+                            for (const group of org.groups) {
+                                for (const ref of group.members) {
+                                    if (ref.accountId === acc.id || (!ref.accountId && ref.email === member.email)) {
+                                        ref.accountId = acc.id;
+                                        ref.email = acc.email;
+                                    }
+                                }
+                            }
                             member.email = acc.email;
                             member.status = OrgMemberStatus.Suspended;
                         }
@@ -2135,6 +2197,7 @@ export class Controller extends API {
 
         org.vaults = org.vaults.filter((v) => !deletedVaults.has(v.id));
         org.members = org.members.filter((m) => !m.accountId || !deletedMembers.has(m.accountId));
+        await this.server.directory?.prune(org);
     }
 
     async createKeyStoreEntry({ data, authenticatorId }: CreateKeyStoreEntryParams) {
@@ -2507,7 +2570,30 @@ export class Server {
             const done = await this._addToQueue(context);
 
             try {
-                res.result = (await controller.process(req)) || null;
+                // Keep account and Space metadata changes in the same write boundary as directory events.
+                const mutations = [
+                    "updateOrg",
+                    "deleteOrg",
+                    "createOrg",
+                    "createVault",
+                    "updateVault",
+                    "deleteVault",
+                    "acceptInvite",
+                    "changeEmail",
+                    "recoverAccount",
+                    "deleteAccount",
+                    "updateAccount",
+                    "updateDirectorySettings",
+                    "rotateDirectoryToken",
+                    "disableDirectorySync",
+                ];
+                if (this.directory && mutations.includes(req.method)) {
+                    res.result = await inTransaction(this.storage, async () => {
+                        if (context.account) context.account = await this.storage.get(Account, context.account.id);
+                        if (context.auth) context.auth = await this.storage.get(Auth, context.auth.id);
+                        return (await controller.process(req)) || null;
+                    });
+                } else res.result = (await controller.process(req)) || null;
             } finally {
                 done();
             }

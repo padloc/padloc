@@ -65,6 +65,34 @@ the directory for reactivation. Deleting the Space removes both records.
 Community servers can show the enabled state and disable sync. Issuing or
 viewing tokens requires the enterprise SCIM provider.
 
+### Membership and recovery
+
+A Space has one directory connection. The SCIM adapter supplies stable resource
+IDs and translates requests into directory changes. Local IDs and confirmed
+account IDs keep bindings intact through renames. The server owns these
+bindings. Enabling a scope reapplies its saved roster and preserves local vault
+grants. A local replacement created after unlinking does not inherit the old
+binding.
+
+Deactivating a user suspends their Space membership and cancels pending
+invitations. Reactivation only reverses a directory suspension. Local
+suspensions and identity checks still apply. The owner must transfer ownership
+before being deactivated or removed. Instance-wide account provisioning requires
+the directory provisioning backend and an explicit
+`PL_PROVISIONING_DIRECTORY_TRUSTED_ORG_IDS` allowlist.
+
+Use PostgreSQL or transactional MongoDB for multiple server processes. LevelDB
+and standalone MongoDB support a single writer process. Standalone MongoDB
+stages changes in `directoryjournal` and replays committed batches before
+startup. If a batch fails after staging, restart the server to recover. Include
+the journal in database backups.
+
+A polling adapter can pass a normalized snapshot to `DirectorySync.reconcile`.
+Mark it complete only after every page has been collected and validated. Only
+complete snapshots remove missing entries. Activity distinguishes a successful
+change from an attempted update and a completed poll. SCIM is push-only, so it
+cannot report when the remote directory was last polled.
+
 ## Logging
 
 Create an HTTP log source in Better Stack, then configure the loggers:

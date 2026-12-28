@@ -1,0 +1,43 @@
+// The same projection is used for migration, incoming writes and responses.
+// Never retain arbitrary extensions, write-only attributes or nested objects.
+type Resource = Record<string, unknown>;
+
+function strings(value: unknown, keys: string[]): Resource {
+    const source = value as Resource;
+    return Object.fromEntries(keys.filter((key) => typeof source?.[key] === "string").map((key) => [key, source[key]]));
+}
+
+function resource(input: Resource, type: "User" | "Group") {
+    const result = strings(input, ["id", "displayName", "externalId"]);
+    if (Array.isArray(input.schemas)) result.schemas = ["urn:ietf:params:scim:schemas:core:2.0:" + type];
+    if (input.meta)
+        result.meta = strings(input.meta, ["resourceType", "created", "lastModified", "location", "version"]);
+    return result;
+}
+
+export function projectUser<T>(user: T): T {
+    const input = user as Resource;
+    const result = resource(input, "User");
+    if (typeof input.userName === "string") result.userName = input.userName;
+    if (typeof input.active === "boolean") result.active = input.active;
+    if (input.name) result.name = strings(input.name, ["formatted", "givenName", "familyName"]);
+    if (Array.isArray(input.emails))
+        result.emails = input.emails
+            .filter((item) => typeof item?.value === "string")
+            .map((item) => {
+                const email = strings(item, ["type", "value"]);
+                if (typeof item.primary === "boolean") email.primary = item.primary;
+                return email;
+            });
+    return result as T;
+}
+
+export function projectGroup<T>(group: T): T {
+    const input = group as Resource;
+    const result = resource(input, "Group");
+    if (Array.isArray(input.members))
+        result.members = input.members
+            .filter((item) => typeof item?.value === "string")
+            .map((item) => strings(item, ["value", "display", "$ref"]));
+    return result as T;
+}

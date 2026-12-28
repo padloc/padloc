@@ -466,7 +466,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                                   (error) => html`<li class="small padded">
                                       <pl-icon icon="warning" aria-hidden="true"></pl-icon>
                                       <time datetime=${error.time}>${formatDateTime(error.time)}</time>
-                                      <div class="subtle">${error.operation} · HTTP ${error.status}</div>
+                                      <div class="subtle">
+                                          ${error.operation}${error.status ? ` · HTTP ${error.status}` : ""}
+                                      </div>
                                       <div>${error.detail}</div>
                                   </li>`
                               )}
@@ -509,7 +511,7 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                                   ${this._renderDirectoryField($l("Tenant URL"), scimUrl)}
                                   ${this._renderDirectoryField($l("Secret Token"), scimSecretToken, {
                                       secret: true,
-                                      canRotate: !feature.disabled,
+                                      canRotate: this._directory.canRotate && !feature.disabled,
                                   })}
                               </pl-drawer>`
                             : ""}

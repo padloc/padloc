@@ -16,6 +16,14 @@ export interface DirectoryGroup {
     members: DirectoryUser[];
 }
 
+// Both push and pull adapters produce stable resource identities. Only a
+// complete snapshot is authoritative for entries absent from the source.
+export interface DirectorySnapshot {
+    complete: boolean;
+    users: (DirectoryUser & { id: string })[];
+    groups: { id: string; name: string; memberIds: string[] }[];
+}
+
 export interface DirectorySubscriber {
     userCreated(user: DirectoryUser, orgId: OrgID): Promise<void>;
     userUpdated(user: DirectoryUser, orgId: OrgID, previousEmail?: string): Promise<void>;
@@ -45,29 +53,39 @@ export class UpdateDirectorySettingsParams extends Serializable {
 export interface DirectorySyncError {
     time: string;
     operation: string;
-    status: number;
+    status?: number;
     detail: string;
 }
 
 /** Returned only by the directory management API. Never part of AppState. */
 export class DirectorySettings extends Serializable {
+    provider = "";
+    connectionId = "";
+    canRotate = false;
     enabled = false;
     syncMembers = false;
     syncGroups = false;
     url = "";
     secretToken = "";
     lastUpdate = "";
+    lastAttempt = "";
+    lastOperation = "";
+    lastOutcome: "" | "changed" | "unchanged" | "error" = "";
+    lastPoll = "";
     recentErrors: DirectorySyncError[] = [];
 }
 
 export interface ManagedDirectoryEntries {
     members: Set<string>;
+    inactive: Set<string>;
     groups: Set<string>;
 }
 
 export interface DirectoryService {
     managed(org: Org): Promise<ManagedDirectoryEntries | undefined>;
-    restore?(org: Org, newlyManaged: ManagedDirectoryEntries): Promise<void>;
+    reconcile?(org: Org): Promise<boolean>;
+    revision?(org: { id: OrgID; revision: string }): Promise<string>;
+    invalidateSuspension?(org: Org, accountId: string): Promise<void>;
     prune(org: Org): Promise<void>;
     get(orgId: OrgID): Promise<DirectorySettings>;
     update?(params: UpdateDirectorySettingsParams): Promise<DirectorySettings>;

@@ -94,6 +94,9 @@ export interface StorageEvent {
  * Generic interface for data storage
  */
 export interface Storage {
+    /** Execute related point reads and writes atomically. Nested calls join the same transaction. */
+    transaction?<T>(work: () => Promise<T>): Promise<T>;
+
     /** Saves an object to the storage */
     save<T extends Storable>(obj: T): Promise<void>;
 
@@ -127,14 +130,26 @@ export class VoidStorage implements Storage {
     }
 }
 
-/**
- * Basic in-memory storage. Useful for testing purposes
- */
+export interface StorageMutation {
+    kind: string;
+    id: string;
+    data: object | null;
+}
+
+/** Basic in-memory storage. Useful for testing purposes. */
 export class MemoryStorage implements Storage {
     private _storage = new Map<string, object>();
 
+    async batch(changes: StorageMutation[]) {
+        for (const { kind, id, data } of changes) {
+            const key = kind + "_" + id;
+            if (data === null) this._storage.delete(key);
+            else this._storage.set(key, data);
+        }
+    }
+
     async save<T extends Storable>(obj: T) {
-        this._storage.set(`${obj.kind}_${obj.id}`, obj.toRaw());
+        this._storage.set(`${obj.kind}_${obj.id}`, structuredClone(obj.toRaw()));
     }
 
     async get<T extends Storable>(cls: StorableConstructor<T> | T, id: string) {
@@ -143,7 +158,7 @@ export class MemoryStorage implements Storage {
         if (!raw) {
             throw new Err(ErrorCode.NOT_FOUND);
         }
-        return res.fromRaw(raw);
+        return res.fromRaw(structuredClone(raw));
     }
 
     async delete<T extends Storable>(obj: T) {
@@ -182,4 +197,8 @@ export class MemoryStorage implements Storage {
     async count<T extends Storable>(cls: StorableConstructor<T>, query?: StorageQuery): Promise<number> {
         return this.list(cls, { query }).then((res) => res.length);
     }
+}
+
+export function inTransaction<T>(storage: Storage, work: () => Promise<T>): Promise<T> {
+    return storage.transaction ? storage.transaction(work) : work();
 }

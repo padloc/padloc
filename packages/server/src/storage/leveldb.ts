@@ -2,6 +2,7 @@
 import level from "level";
 import {
     Storage,
+    StorageMutation,
     Storable,
     StorableConstructor,
     StorageListOptions,
@@ -54,6 +55,16 @@ export class LevelDBStorage implements Storage {
 
     async delete<T extends Storable>(obj: T) {
         await this._db.del(`${obj.kind}_${obj.id}`);
+    }
+
+    async batch(changes: StorageMutation[]) {
+        await this._db.batch(
+            changes.map(({ kind, id, data }) => {
+                const key = kind + "_" + id;
+                return data === null ? { type: "del", key } : { type: "put", key, value: JSON.stringify(data) };
+            }),
+            { sync: true }
+        );
     }
 
     async clear() {

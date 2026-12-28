@@ -378,7 +378,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                                 : html`
                                       <div
                                           class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
-                                          ?hidden=${!isSuspended}
+                                          ?hidden=${!isSuspended || member.directorySuspended}
                                           @click=${this._unsuspendMember}
                                       >
                                           <pl-icon icon="user-check"></pl-icon>

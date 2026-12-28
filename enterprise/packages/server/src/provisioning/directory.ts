@@ -7,14 +7,18 @@ import {
 import { ConfigParam } from "@padloc/core/src/config";
 import { OrgID } from "@padloc/core/src/org";
 import { Storage } from "@padloc/core/src/storage";
-import { DirectoryGroup, DirectoryProvider, DirectorySubscriber, DirectoryUser } from "@padloc/core/src/directory";
+import { DirectoryProvider, DirectorySubscriber, DirectoryUser } from "@padloc/core/src/directory";
 
 export class DirectoryProvisionerConfig extends BasicProvisionerConfig {
     @ConfigParam("string[]")
     trustedOrgIds: OrgID[] = [];
 }
 
-export class DirectoryProvisioner extends BasicProvisioner implements DirectorySubscriber {
+// This policy is called by the shared writer after validating Space ownership.
+// It must never subscribe directly to a protocol adapter.
+export type DirectoryAccountPolicy = Pick<DirectorySubscriber, "userUpdated" | "userDeleted">;
+
+export class DirectoryProvisioner extends BasicProvisioner implements DirectoryAccountPolicy {
     private readonly trustedOrgIds: Set<OrgID>;
 
     constructor(
@@ -35,19 +39,14 @@ export class DirectoryProvisioner extends BasicProvisioner implements DirectoryS
             statusLabel: "Access Denied",
             statusMessage: "You currently don't have access to this service. Please contact the service administrator.",
         });
-        for (const provider of providers) {
-            provider.subscribe(this);
-        }
-    }
-
-    userCreated(user: DirectoryUser, orgId: OrgID) {
-        return this.userUpdated(user, orgId);
     }
 
     async userUpdated(user: DirectoryUser, orgId: OrgID) {
         if (this.trustedOrgIds.has(orgId) && user.email) {
             const accountProv = await this._getOrCreateAccountProvisioning({ email: user.email });
-            accountProv.status = user.active ? ProvisioningStatus.Active : ProvisioningStatus.Suspended;
+            const status = user.active ? ProvisioningStatus.Active : ProvisioningStatus.Suspended;
+            if (accountProv.status === status) return;
+            accountProv.status = status;
             await this.storage.save(accountProv);
         }
     }
@@ -55,17 +54,11 @@ export class DirectoryProvisioner extends BasicProvisioner implements DirectoryS
     async userDeleted(user: DirectoryUser, orgId: OrgID) {
         if (this.trustedOrgIds.has(orgId) && user.email) {
             const accountProv = await this._getOrCreateAccountProvisioning({ email: user.email });
-            return super.accountDeleted(accountProv);
+            // Removing access must never cascade into deleting owned Space policies.
+            if (accountProv.orgs.length) {
+                accountProv.status = ProvisioningStatus.Suspended;
+                await this.storage.save(accountProv);
+            } else await this.storage.delete(accountProv);
         }
-    }
-
-    groupCreated(_group: DirectoryGroup, _orgId: string) {
-        return Promise.resolve();
-    }
-    groupUpdated(_group: DirectoryGroup, _orgId: string, _previousName?: string) {
-        return Promise.resolve();
-    }
-    groupDeleted(_group: DirectoryGroup, _orgId: string) {
-        return Promise.resolve();
     }
 }

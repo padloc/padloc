@@ -45,6 +45,7 @@ export class EnterpriseExtension implements ServerExtension {
         ) {
             throw new Error("OAuth requires PL_AUTH_OAUTH_* configuration.");
         }
+        if (config.directory.providers.length > 1) throw new Error("Only one directory provider is supported.");
         for (const provider of config.directory.providers) {
             if (provider !== "scim") {
                 throw new Error(`Unsupported directory provider: ${provider}`);
@@ -106,8 +107,13 @@ export class EnterpriseExtension implements ServerExtension {
         );
         const syncId = await uuid();
         services.onServerCreated = async (server) => {
-            new DirectorySync(server.makeController({ id: syncId }), providers);
+            new DirectorySync(
+                server.makeController({ id: syncId }),
+                providers,
+                provisioner instanceof DirectoryProvisioner ? provisioner : undefined
+            );
             if (!dryRun) {
+                if (services.directory instanceof ScimDirectoryService) await services.directory.finishMigration();
                 await startProvisioner?.();
                 for (const provider of providers) {
                     await provider.init();

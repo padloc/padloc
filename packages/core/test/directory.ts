@@ -27,6 +27,16 @@ suite("Directory compatibility", () => {
         assert.ok(!restored.toJSON().includes("legacy-user"));
     });
 
+    test("invalidates pre-management Space revisions exactly once", () => {
+        const raw = new AppState().toRaw();
+        delete raw.directoryCacheVersion;
+        raw.orgs = [{ ...legacy, revision: "unchanged" }];
+        const upgraded = new AppState().fromRaw(raw);
+        assert.equal(upgraded.orgs[0].revision, "");
+        upgraded.orgs[0].revision = "fresh";
+        assert.equal(new AppState().fromJSON(upgraded.toJSON()).orgs[0].revision, "fresh");
+    });
+
     for (const modern of [false, true]) {
         test(
             modern ? "new servers get only org data" : "older servers keep their preferences on unrelated edits",

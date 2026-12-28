@@ -234,6 +234,10 @@ export class AppState extends Storable {
     @AsSerializable(AuthInfo)
     authInfo: AuthInfo | null = null;
 
+    // Old caches have no server-derived management flags, even when the
+    // Space revision did not change during the directory migration.
+    directoryCacheVersion = 1;
+
     /** All organizations the current [[account]] is a member of. */
     @AsSerializable(Org)
     orgs: Org[] = [];
@@ -276,6 +280,10 @@ export class AppState extends Storable {
             accountChangesPending: raw.accountChangesPending ?? raw.usagePending ?? false,
             pendingAccount: raw.pendingAccount ?? raw.pendingUsageAccount ?? null,
         });
+        if (raw.directoryCacheVersion !== 1) {
+            for (const org of this.orgs) org.revision = "";
+            this.directoryCacheVersion = 1;
+        }
     }
 
     /** Whether the app is in "locked" state */

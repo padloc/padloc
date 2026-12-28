@@ -6,9 +6,89 @@ import { suite, test } from "mocha";
 import { Org } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
 import { DirectoryConfig, DirectoryStore, migrateDirectories, ScimDirectory } from "../src/directory";
+import { BatchStorage } from "../src/storage/transaction";
 import { LevelDBStorage, LevelDBStorageConfig } from "../src/storage/leveldb";
 
 suite("Directory migration on disk", () => {
+    test("atomic directory writes roll back, serialize and survive reopening LevelDB", async () => {
+        const dir = await mkdtemp(join(tmpdir(), "padloc-dir-batch-"));
+        const config = Object.assign(new LevelDBStorageConfig(), { dir });
+        let db = new LevelDBStorage(config);
+        try {
+            const storage = new BatchStorage(db);
+            const org = Object.assign(new Org(), { id: "test", name: "before" });
+            await storage.save(org);
+            await assert.rejects(
+                storage.transaction(async () => {
+                    await storage.delete(org);
+                    await assert.rejects(storage.get(Org, org.id));
+                    await storage.transaction(async () => storage.save(new ScimDirectory(org.id, [{ id: "orphan" }])));
+                    throw Error("abort");
+                }),
+                /abort/
+            );
+            assert.equal((await storage.get(Org, org.id)).name, "before");
+            await assert.rejects(storage.get(ScimDirectory, org.id));
+            await Promise.all(
+                ["a", "b"].map((id) =>
+                    storage.transaction(async () => {
+                        const current = await storage.get(Org, org.id);
+                        current.name += id;
+                        await storage.save(current);
+                        await storage.save(new ScimDirectory(org.id, [{ id: current.name }]));
+                    })
+                )
+            );
+            await db["_db"].close();
+            db = new LevelDBStorage(config);
+            assert.equal((await db.get(Org, org.id)).name, "beforeab");
+            assert.deepEqual((await db.get(ScimDirectory, org.id)).users, [{ id: "beforeab" }]);
+        } finally {
+            await db["_db"].close();
+            await rm(dir, { recursive: true, force: true });
+        }
+    });
+
+    test("projects the embedded roster once before writing it to disk", async () => {
+        const dir = await mkdtemp(join(tmpdir(), "padloc-dir-scrub-"));
+        const db = new LevelDBStorage(Object.assign(new LevelDBStorageConfig(), { dir }));
+        try {
+            const users = [
+                {
+                    id: "user",
+                    password: "discard",
+                    name: { formatted: "Test", extra: "discard" },
+                    emails: [{ value: "user@example.test", extra: "discard" }],
+                },
+            ];
+            const groups = [
+                { id: "team", displayName: "Team", extra: "discard", members: [{ value: "user", extra: "discard" }] },
+            ];
+            await db.save(new OrgProvisioning({ orgId: "legacy", metaData: { scim: { users, groups } } }));
+            const save = db.save.bind(db);
+            let rosterWrites = 0;
+            db.save = async (value) => {
+                if (value instanceof ScimDirectory) rosterWrites++;
+                await save(value);
+            };
+            await migrateDirectories(db);
+            assert.equal(rosterWrites, 1);
+            const record = await db.get(ScimDirectory, "legacy");
+            assert.ok(!(await db["_db"].get("scimdirectory_legacy")).includes("discard"));
+            assert.deepEqual(record.users, [
+                { id: "user", name: { formatted: "Test" }, emails: [{ value: "user@example.test" }] },
+            ]);
+            assert.deepEqual(record.groups, [{ id: "team", displayName: "Team", members: [{ value: "user" }] }]);
+            db.save = async () => {
+                throw Error("unexpected migration write");
+            };
+            await migrateDirectories(db);
+        } finally {
+            await db["_db"].close();
+            await rm(dir, { recursive: true, force: true });
+        }
+    });
+
     test("recovers from interrupted writes and never resurrects revoked credentials on restart", async () => {
         const dir = await mkdtemp(join(tmpdir(), "padloc-directory-"));
         const config = Object.assign(new LevelDBStorageConfig(), { dir });

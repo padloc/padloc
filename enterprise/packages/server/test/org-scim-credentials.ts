@@ -23,6 +23,7 @@ import {
 } from "@padloc/server/src/directory";
 import { init } from "@padloc/server/src/runtime";
 import { DirectoryConflict, DirectorySync } from "../src/directory";
+import { ScimDirectoryService } from "../src/directory-service";
 import { EnterpriseConfig } from "../src/config";
 import { EnterpriseExtension } from "../src/services";
 import { ScimServer, ScimServerConfig } from "../src/scim";
@@ -156,6 +157,34 @@ suite("Organization SCIM credentials", () => {
         assert.deepEqual((await server.storage.get(OrgProvisioning, org.id)).metaData, { other: "preserved" });
     });
 
+    test("resumes a released roster import with the same local IDs and pending suspensions", async () => {
+        org.groups.push(new Group({ name: "Team" }));
+        await server.storage.save(org);
+        policy.metaData.scim = {
+            users: [{ id: "original-user", userName: "member@example.test", active: false }],
+            groups,
+        };
+        await server.storage.save(policy);
+        const save = server.storage.save.bind(server.storage);
+        server.storage.save = async (value) => {
+            if (value instanceof DirectoryLinks) throw new Error("interrupted");
+            await save(value);
+        };
+        await assert.rejects(migrateDirectories(server.storage), /interrupted/);
+        server.storage.save = save;
+        const partial = await server.storage.get(Org, org.id);
+        const memberId = partial.getMember({ accountId: "member" })?.localId;
+        const groupId = partial.getGroup("Team")?.localId;
+        assert.ok(memberId && groupId);
+
+        await migrateDirectories(server.storage);
+        await (server.directory as ScimDirectoryService).finishMigration();
+        const links = await server.storage.get(DirectoryLinks, org.id);
+        assert.equal(links.users[0].localId, memberId);
+        assert.equal(links.groups[0].localId, groupId);
+        assert.ok((await controller().getOrg(org.id)).getMember({ accountId: "member" })?.directorySuspended);
+    });
+
     test("only the active owner can manage sync, including after suspension", async () => {
         await migrateDirectories(server.storage);
         for (const id of ["admin", "member", "suspended", "operator", "outsider", "owner"]) {
@@ -174,6 +203,29 @@ suite("Organization SCIM credentials", () => {
         assert.equal((await readUsers(secret)).status, 200);
     });
 
+    test("an upgrade suspends inactive linked members once and keeps an active owner", async () => {
+        policy.metaData.scim = {
+            users: ["member", "owner"].map((id) => ({ id, userName: id + "@example.test", active: false })),
+            groups: [],
+        };
+        await server.storage.save(policy);
+        await migrateDirectories(server.storage);
+        const service = server.directory as ScimDirectoryService;
+        await service.finishMigration();
+        const api = controller();
+        const migrated = await api.getOrg(org.id);
+        assert.ok(migrated.getMember({ accountId: "member" })?.directorySuspended);
+        assert.equal(migrated.getMember({ accountId: "owner" })?.status, OrgMemberStatus.Active);
+        const settings = await api.getDirectorySettings(org.id);
+        assert.equal(settings.connectionId, "scim:org");
+        assert.equal(settings.secretToken, secret);
+        assert.equal(settings.recentErrors.length, 1);
+        await migrateDirectories(server.storage);
+        await service.finishMigration();
+        assert.equal((await api.getOrg(org.id)).revision, migrated.revision);
+        assert.equal((await api.getDirectorySettings(org.id)).recentErrors.length, 1);
+    });
+
     test("updates preferences, rotates and revokes independently of org edits, keeping the roster", async () => {
         await migrateDirectories(server.storage);
         const api = controller();
@@ -186,7 +238,9 @@ suite("Organization SCIM credentials", () => {
         assert.equal(updated.secretToken, secret);
         assert.equal(updated.url, url);
         assert.equal(updated.syncMembers, false);
+        const beforeRotation = (await api.getOrg(org.id)).revision;
         const rotated = await api.rotateDirectoryToken(org.id);
+        assert.equal((await api.getOrg(org.id)).revision, beforeRotation);
         assert.notEqual(rotated.secretToken, secret);
         assert.equal((await readUsers(secret)).status, 401);
         assert.equal((await readUsers(rotated.secretToken)).status, 200);
@@ -198,7 +252,10 @@ suite("Organization SCIM credentials", () => {
         assert.notEqual(enabled.secretToken, rotated.secretToken);
         assert.equal((await readUsers(rotated.secretToken)).status, 401);
         assert.deepEqual(await readUsers(enabled.secretToken), { status: 200, users });
-        assert.equal((await api.getOrg(org.id)).revision, "original");
+        const restored = await api.getOrg(org.id);
+        assert.notEqual(restored.revision, beforeRotation);
+        assert.ok(restored.getMember({ email: users[0].userName })?.directoryManaged);
+        assert.equal(restored.getGroup(groups[0].displayName)?.members[0].email, users[0].userName);
     });
 
     test("disabled provisioning blocks activation and rotation but permits revocation", async () => {

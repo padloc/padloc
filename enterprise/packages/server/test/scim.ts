@@ -77,7 +77,8 @@ suite("SCIM GET authentication", () => {
             test(`allows the configured token for ${path}`, async () => {
                 const response = await get(path, bytesToBase64(secret));
                 assert.equal(response.status, 200);
-                assert.deepEqual(response.body.Resources, [record]);
+                if (suffix) assert.deepEqual(response.body, record);
+                else assert.deepEqual(response.body.Resources, [record]);
             });
         }
         test(`rejects a missing token for ${resource}`, async () => {

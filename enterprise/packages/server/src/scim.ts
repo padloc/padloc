@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { Storage } from "@padloc/core/src/storage";
 import { Config, ConfigParam } from "@padloc/core/src/config";
 import { Org, OrgID } from "@padloc/core/src/org";
@@ -7,12 +8,14 @@ import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes } from "@padloc/core/src/encoding";
 import { setPath, uuid } from "@padloc/core/src/util";
 import { createRequestServer, readJsonObject } from "@padloc/server/src/transport/http";
+import { projectUser, projectGroup } from "@padloc/server/src/scim-data";
+import { recordActivity, writeDirectory } from "./directory-writer";
 import { DirectoryConflict } from "./directory";
 import {
-    DirectoryActivity,
     DirectoryConfig,
     ScimDirectory,
     readDirectoryRecord,
+    directoryEmailKey,
     scimEmail,
 } from "@padloc/server/src/directory";
 
@@ -111,6 +114,7 @@ interface ScimWrite {
     scimOrg: ScimOrg;
     objectId?: string;
     body?: object;
+    unchanged?: boolean;
 }
 
 // Only fixed, public protocol messages can be sent to a client or retained in
@@ -140,7 +144,6 @@ interface ScimListResponse {
 
 export class ScimServer implements DirectoryProvider {
     private _subscribers: DirectorySubscriber[] = [];
-    private readonly _activityWrites = new Map<OrgID, Promise<void>>();
 
     constructor(public readonly config: ScimServerConfig, public readonly storage: Storage) {}
 
@@ -154,10 +157,7 @@ export class ScimServer implements DirectoryProvider {
 
     private async _getScimOrg(id: OrgID): Promise<ScimOrg> {
         const roster = await readDirectoryRecord(this.storage, ScimDirectory<ScimUser, ScimGroup>, id);
-        // Keep rejected operations from mutating a roster held in memory.
-        return roster
-            ? new ScimDirectory(id, structuredClone(roster.users), structuredClone(roster.groups))
-            : new ScimDirectory(id);
+        return roster ?? new ScimDirectory(id);
     }
 
     private async _authorize(id: OrgID, token: string, response: ServerResponse) {
@@ -183,18 +183,18 @@ export class ScimServer implements DirectoryProvider {
             id: user.id,
             email: scimEmail(user),
             name: user.name?.formatted,
-            active: user.active,
+            active: user.active ?? true,
             externalId: user.externalId,
         };
     }
 
     private _toDirectoryGroup(org: ScimOrg, group: ScimGroup): DirectoryGroup {
+        const users = new Map(org.users.map((user) => [user.id, user]));
         const members = [];
         for (const { value } of group.members || []) {
-            const user = org.users.find((user) => user.id === value);
-            if (user) {
-                members.push(this._toDirectoryUser(user));
-            }
+            const user = users.get(value);
+            if (!user) throw new ScimWriteError(400, "Unknown group member.");
+            members.push(this._toDirectoryUser(user));
         }
         return {
             id: group.id,
@@ -203,14 +203,36 @@ export class ScimServer implements DirectoryProvider {
         };
     }
 
-    private _validateScimUser(user: ScimUser) {
+    private _validateScimUser(user: ScimUser, partial = false) {
+        if (user.active !== undefined && typeof user.active !== "boolean") return "Invalid active flag.";
+        if (
+            [
+                user.userName,
+                user.externalId,
+                user.displayName,
+                user.name?.formatted,
+                user.name?.givenName,
+                user.name?.familyName,
+            ].some((value) => value !== undefined && typeof value !== "string")
+        )
+            return "Invalid user attribute.";
+        if (user.name !== undefined && (!user.name || typeof user.name !== "object" || Array.isArray(user.name)))
+            return "Invalid name.";
         if (
             user.emails !== undefined &&
-            (!Array.isArray(user.emails) || user.emails.some((email) => typeof email?.value !== "string"))
+            (!Array.isArray(user.emails) ||
+                user.emails.some(
+                    (email) =>
+                        typeof email?.value !== "string" ||
+                        !email.value.trim() ||
+                        (email.primary !== undefined && typeof email.primary !== "boolean") ||
+                        (email.type !== undefined && typeof email.type !== "string")
+                ))
         ) {
             return "Invalid user emails";
         }
-        if (!scimEmail(user)) {
+        if (partial) return null;
+        if (!scimEmail(user)?.trim()) {
             return "User must contain email";
         }
 
@@ -243,7 +265,7 @@ export class ScimServer implements DirectoryProvider {
             }
 
             if (operation.path !== undefined) {
-                if (!supportedPaths.has(operation.path)) {
+                if (operation.value === undefined || !supportedPaths.has(operation.path)) {
                     return "Unsupported user attribute path";
                 }
             } else {
@@ -260,6 +282,7 @@ export class ScimServer implements DirectoryProvider {
     }
 
     private _validateScimGroup(group: ScimGroup) {
+        if (group.externalId !== undefined && typeof group.externalId !== "string") return "Invalid external ID.";
         if (typeof group.displayName !== "string" || !group.displayName.trim()) {
             return "Group must contain displayName";
         }
@@ -282,19 +305,15 @@ export class ScimServer implements DirectoryProvider {
                 return "Invalid group operation";
             }
             if (
-                operation.op.toLowerCase() === "replace" &&
-                ((operation.path && operation.path !== "displayName") ||
-                    (!operation.path && !operation.value?.displayName))
-            ) {
-                return "Replace operations are only supported for displayName";
-            }
-
-            if (
-                (operation.op.toLowerCase() === "add" || operation.op.toLowerCase() === "remove") &&
-                ((operation.path && operation.path !== "members") || (!operation.path && !operation.value?.members))
-            ) {
-                return "Add and Remove operations are only supported for members";
-            }
+                operation.path === undefined &&
+                (!operation.value ||
+                    typeof operation.value !== "object" ||
+                    Array.isArray(operation.value) ||
+                    !Object.keys(operation.value).length)
+            )
+                return "Invalid group operation";
+            if (operation.path !== undefined && (typeof operation.path !== "string" || !operation.path))
+                return "Invalid group path";
         }
 
         return null;
@@ -305,33 +324,6 @@ export class ScimServer implements DirectoryProvider {
         httpRes.setHeader("Content-Type", "application/json; charset=utf-8");
         httpRes.end(JSON.stringify(data, null, 2));
         return;
-    }
-
-    private async _recordActivity(id: OrgID, operation: string, error?: ScimWriteError) {
-        // Concurrent requests for a Space must not overwrite one another's history.
-        const time = new Date().toISOString();
-        const previous = this._activityWrites.get(id) || Promise.resolve();
-        const write = previous
-            .then(async () => {
-                const activity =
-                    (await readDirectoryRecord(this.storage, DirectoryActivity, id)) || new DirectoryActivity(id);
-                if (error) {
-                    activity.recentErrors = [
-                        { time, operation, status: error.status, detail: error.message },
-                        ...activity.recentErrors,
-                    ].slice(0, 5);
-                } else {
-                    activity.lastUpdate = time;
-                }
-                await this.storage.save(activity);
-            })
-            .catch(() => {
-                // A diagnostics failure must not make a provider retry a committed change.
-                console.warn("Could not save directory sync activity.");
-            });
-        this._activityWrites.set(id, write);
-        await write;
-        if (this._activityWrites.get(id) === write) this._activityWrites.delete(id);
     }
 
     private async _readWriteBody(request: IncomingMessage) {
@@ -360,9 +352,11 @@ export class ScimServer implements DirectoryProvider {
             url.searchParams.get("token") || httpReq.headers.authorization?.replace("Bearer ", "") || "";
         const filter = url.searchParams.get("filter") || "";
 
-        const matchUrl = url.pathname.match(
-            new RegExp(`${basePath}/(?<orgId>[^/]+)(?:/(?<resourceType>Users|Groups)(?:/(?<objectId>[^/?#]+))?)?`, "i")
-        );
+        const matchUrl = url.pathname.startsWith(basePath + "/")
+            ? url.pathname
+                  .slice(basePath.length)
+                  .match(/^\/(?<orgId>[^/]+)(?:\/(?<resourceType>Users|Groups)(?:\/(?<objectId>[^/]+))?)?\/?$/i)
+            : null;
 
         const type = matchUrl?.groups?.resourceType?.toLowerCase();
         const resourceType = (type === "users" ? "User" : type === "groups" ? "Group" : undefined) as
@@ -378,18 +372,20 @@ export class ScimServer implements DirectoryProvider {
             orgId,
             objectId,
             filter,
+            params: url.searchParams,
         };
     }
 
     private async _handleScimUsersPost({ scimOrg, config, body }: ScimWrite) {
         const orgId = scimOrg.id;
-        const newUser = body as ScimUser;
-        const validationError = this._validateScimUser(newUser);
+        const validationError = this._validateScimUser(body as ScimUser);
         if (validationError) throw new ScimWriteError(400, validationError);
+        const newUser = projectUser(body as ScimUser);
+        newUser.active ??= true;
 
         const email = scimEmail(newUser);
 
-        if (scimOrg.users.some((user) => scimEmail(user) === email)) {
+        if (scimOrg.users.some((user) => directoryEmailKey(scimEmail(user)) === directoryEmailKey(email))) {
             throw new ScimWriteError(409, "A user with this email already exists.");
         }
 
@@ -411,19 +407,22 @@ export class ScimServer implements DirectoryProvider {
         return newUser;
     }
 
-    private async _handleScimUsersPatch({ scimOrg, objectId, body }: ScimWrite) {
+    private async _handleScimUsersPatch(write: ScimWrite) {
+        const { scimOrg, objectId, body } = write;
         const orgId = scimOrg.id;
         const patchData = body as ScimUserPatch;
         const validationError = this._validateScimUserPatchData(patchData);
         if (validationError) throw new ScimWriteError(400, validationError);
 
-        const userToUpdate = scimOrg.users.find((user) => user.id === objectId);
+        let userToUpdate = scimOrg.users.find((user) => user.id === objectId);
 
         if (!userToUpdate) {
             throw new ScimWriteError(404, "A user with this id does not exist.");
         }
 
+        const original = projectUser(userToUpdate);
         const previousEmail = scimEmail(userToUpdate);
+        const index = scimOrg.users.indexOf(userToUpdate);
         for (const operation of patchData.Operations) {
             if (operation.path) {
                 setPath(userToUpdate, operation.path, operation.value);
@@ -434,22 +433,26 @@ export class ScimServer implements DirectoryProvider {
             }
         }
 
-        if (userToUpdate.name?.formatted !== undefined && typeof userToUpdate.name.formatted !== "string") {
-            throw new ScimWriteError(400, "Invalid formatted name.");
-        }
-        if (previousEmail && scimEmail(userToUpdate) !== previousEmail) {
+        const invalid = this._validateScimUser(userToUpdate, true);
+        if (invalid) throw new ScimWriteError(400, invalid);
+        userToUpdate = scimOrg.users[index] = projectUser(userToUpdate);
+        if (previousEmail && directoryEmailKey(scimEmail(userToUpdate)) !== directoryEmailKey(previousEmail)) {
             throw new ScimWriteError(400, "Changing the email of an existing directory user is not supported.");
+        }
+        if (isDeepStrictEqual(original, userToUpdate)) {
+            write.unchanged = true;
+            return userToUpdate;
         }
         for (const handler of this._subscribers) {
             await handler.userUpdated(this._toDirectoryUser(userToUpdate), orgId);
         }
 
-        userToUpdate.meta.lastModified = new Date().toISOString();
+        userToUpdate.meta = { ...userToUpdate.meta, lastModified: new Date().toISOString() };
 
         return userToUpdate;
     }
 
-    private async _handleScimUsersDelete({ scimOrg, objectId }: ScimWrite) {
+    private async _handleScimUsersDelete({ scimOrg, config, objectId }: ScimWrite) {
         const orgId = scimOrg.id;
 
         const existingUser = scimOrg.users.find((user) => user.id === objectId);
@@ -464,14 +467,21 @@ export class ScimServer implements DirectoryProvider {
         const existingUserIndex = scimOrg.users.findIndex((user) => user.id === objectId);
         scimOrg.users.splice(existingUserIndex, 1);
         for (const group of scimOrg.groups) {
-            group.members = group.members.filter((member) => member.value !== objectId);
+            const previous = group.members || [];
+            group.members = previous.filter((member) => member.value !== objectId);
+            // Without member sync the local member survives, but the
+            // provider's managed group no longer contains that member.
+            if (config.syncGroups && !config.syncMembers && group.members.length !== previous.length) {
+                for (const handler of this._subscribers)
+                    await handler.groupUpdated(this._toDirectoryGroup(scimOrg, group), orgId);
+            }
         }
     }
 
     private async _handleScimGroupsPost({ scimOrg, config, body }: ScimWrite) {
         const orgId = scimOrg.id;
-        const newGroup = body as ScimGroup;
-        const validationError = this._validateScimGroup(newGroup);
+        const newGroup = projectGroup(body as ScimGroup);
+        const validationError = this._validateScimGroup(body as ScimGroup);
         if (validationError) throw new ScimWriteError(400, validationError);
 
         if (scimOrg.groups.some((group) => group.displayName === newGroup.displayName)) {
@@ -487,7 +497,7 @@ export class ScimServer implements DirectoryProvider {
             lastModified: new Date().toISOString(),
             location: this._getGroupRef(config, newGroup),
         };
-        const members = newGroup.members || [];
+        const members = (body as ScimGroup).members === undefined ? [] : (body as ScimGroup).members;
         if (!Array.isArray(members) || members.some((member) => typeof member?.value !== "string")) {
             throw new ScimWriteError(400, "Invalid group members.");
         }
@@ -502,7 +512,8 @@ export class ScimServer implements DirectoryProvider {
         return newGroup;
     }
 
-    private async _handleScimGroupsPatch({ scimOrg, config, objectId, body }: ScimWrite) {
+    private async _handleScimGroupsPatch(write: ScimWrite) {
+        const { scimOrg, config, objectId, body } = write;
         const orgId = scimOrg.id;
         const patchData = body as ScimGroupPatch;
         const validationError = this._validateScimGroupPatchData(patchData);
@@ -514,6 +525,7 @@ export class ScimServer implements DirectoryProvider {
             throw new ScimWriteError(404, "A group with this id does not exist!");
         }
 
+        const original = projectGroup(existingGroup);
         const previousName = existingGroup.displayName;
 
         for (const operation of patchData.Operations) {
@@ -538,7 +550,11 @@ export class ScimServer implements DirectoryProvider {
         if (scimOrg.groups.some((g) => g.id !== objectId && g.displayName === existingGroup.displayName)) {
             throw new ScimWriteError(409, "Groups must have unique display names.");
         }
-        existingGroup.meta.lastModified = new Date().toISOString();
+        if (isDeepStrictEqual(original, projectGroup(existingGroup))) {
+            write.unchanged = true;
+            return original;
+        }
+        existingGroup.meta = { ...existingGroup.meta, lastModified: new Date().toISOString() };
 
         for (const handler of this._subscribers) {
             await handler.groupUpdated(
@@ -569,62 +585,65 @@ export class ScimServer implements DirectoryProvider {
     }
 
     private async _handleScimGet(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        const { resourceType, secretToken, orgId, objectId, filter } = this._getDataFromScimRequest(httpReq);
-        const [queryField, queryOperator, ...queryParts] = filter?.split(" ") || [];
-        const queryValue = queryParts.join(" ");
-
-        if (!secretToken || !orgId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
-        }
-
+        const { resourceType, secretToken, orgId, objectId, filter, params } = this._getDataFromScimRequest(httpReq);
+        if (!secretToken || !orgId) return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
         if (!(await this._authorize(orgId, secretToken, httpRes))) return;
-        const scimOrg = await this._getScimOrg(orgId);
-        const listResponse: ScimListResponse = {
+        const { users, groups } = await this._getScimOrg(orgId);
+        const resources: (ScimUser | ScimGroup)[] =
+            resourceType === "Group" ? groups : resourceType === "User" ? users : [...groups, ...users];
+        const groupSet = !resourceType ? new Set(groups) : undefined;
+        const project = (item: ScimUser | ScimGroup) =>
+            resourceType === "Group" || groupSet?.has(item as ScimGroup) ? projectGroup(item) : projectUser(item);
+        if (objectId) {
+            const record = resources.find((item) => item.id === objectId);
+            if (!record) return this._sendErrorResponse(httpRes, 404, "Resource not found.");
+            return this._sendResponse(httpRes, 200, project(record));
+        }
+        let matches = resources;
+        if (filter) {
+            const parts = /^\s*(userName|displayName|externalId|id)\s+eq\s+("(?:[^"\\]|\\.)*")\s*$/i.exec(filter);
+            if (!parts || (resourceType === "Group" && parts[1].toLowerCase() === "username"))
+                return this._sendErrorResponse(httpRes, 400, "Unsupported filter.");
+            let value: string;
+            try {
+                value = JSON.parse(parts[2]);
+            } catch {
+                return this._sendErrorResponse(httpRes, 400, "Invalid filter.");
+            }
+            const key = parts[1].toLowerCase();
+            matches = resources.filter((item) => {
+                switch (key) {
+                    case "username":
+                        return (item as ScimUser).userName?.toLowerCase() === value.toLowerCase();
+                    case "displayname":
+                        return item.displayName?.toLowerCase() === value.toLowerCase();
+                    case "externalid":
+                        return item.externalId === value;
+                    default:
+                        return item.id === value;
+                }
+            });
+        }
+        const integer = (name: string, fallback: number) => {
+            const input = params.get(name);
+            return input === null ? fallback : /^-?\d+$/.test(input) ? Number(input) : NaN;
+        };
+        const startIndex = Math.max(1, integer("startIndex", 1));
+        const count = Math.max(0, integer("count", matches.length));
+        if (!Number.isSafeInteger(startIndex) || !Number.isSafeInteger(count))
+            return this._sendErrorResponse(httpRes, 400, "Invalid pagination.");
+        const page = matches.slice(startIndex - 1, startIndex - 1 + count);
+        const result: ScimListResponse = {
             id: await uuid(),
             schemas: ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
-            totalResults: 0,
-            Resources: [],
-            startIndex: 1,
-            itemsPerPage: 20,
+            totalResults: matches.length,
+            startIndex,
+            itemsPerPage: page.length,
+            Resources: page.map(project),
         };
-
-        if (!resourceType || resourceType === "Group") {
-            const groups = scimOrg.groups.filter((group) => {
-                if (objectId) {
-                    return group.id === objectId;
-                }
-
-                if (queryField === "displayName" && queryOperator === "eq") {
-                    return group.displayName === queryValue.replace(/"/g, "");
-                }
-
-                return true;
-            });
-            listResponse.Resources.push(...groups);
-        }
-
-        if (!resourceType || resourceType === "User") {
-            const users = scimOrg.users.filter((user) => {
-                if (objectId) {
-                    return user.id === objectId;
-                }
-
-                if (queryField === "userName" && queryOperator === "eq") {
-                    return user.userName === queryValue.replace(/"/g, "");
-                }
-
-                return true;
-            });
-            listResponse.Resources.push(...users);
-        }
-
-        // TODO: Add proper pagination
-        listResponse.totalResults = listResponse.itemsPerPage = listResponse.Resources.length;
-
-        return this._sendResponse(httpRes, 200, listResponse);
+        return this._sendResponse(httpRes, 200, result);
     }
 
-    // Keep the existing group-first matching order and the combined GET listing.
     private readonly _routes = [
         { method: "GET", resource: "Groups", handle: this._handleScimGet },
         { method: "GET", resource: "Users", handle: this._handleScimGet },
@@ -645,31 +664,43 @@ export class ScimServer implements DirectoryProvider {
             return;
         }
 
-        const { pathname } = new URL(`http://localhost${httpReq.url || ""}`);
-        const route = routes.find(({ resource }) => !resource || pathname.includes("/" + resource));
-        if (!route) {
-            httpRes.statusCode = 404;
-            httpRes.end();
-            return;
-        }
+        const { orgId, secretToken, objectId, resourceType } = this._getDataFromScimRequest(httpReq);
+        const route = routes.find(({ resource }) => resource === (resourceType ? resourceType + "s" : ""));
+        if (!route || !orgId || (route.method === "POST" && objectId))
+            return this._sendErrorResponse(httpRes, 404, "Resource not found.");
         if (route.method === "GET") return route.handle.call(this, httpReq, httpRes);
 
-        const { orgId, secretToken, objectId } = this._getDataFromScimRequest(httpReq);
         if (!orgId || !secretToken) {
             return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
         }
         const config = await this._authorize(orgId, secretToken, httpRes);
         if (!config) return;
 
-        const operation = route.method + " /" + route.resource;
+        const requestLabel = route.method + " /" + route.resource;
+        const action = { POST: "create", PATCH: "update", DELETE: "delete" }[route.method];
+        const operation = (route.resource === "Users" ? "user" : "group") + "." + action;
+        let changed = true;
         let result: ScimUser | ScimGroup | void;
+        let authorized = true;
         try {
             if (route.method !== "POST" && !objectId) throw new ScimWriteError(400, "Missing resource ID.");
             const body = route.method === "DELETE" ? undefined : await this._readWriteBody(httpReq);
-            const scimOrg = await this._getScimOrg(orgId);
-            const handle: (write: ScimWrite) => Promise<ScimUser | ScimGroup | void> = route.handle;
-            result = await handle.call(this, { config, scimOrg, objectId, body });
-            await this.storage.save(scimOrg);
+            result = await writeDirectory(this.storage, async () => {
+                // A rotation or revocation can occur while the body is arriving.
+                const current = await this._authorize(orgId, secretToken, httpRes);
+                if (!current) {
+                    authorized = false;
+                    return;
+                }
+                const scimOrg = await this._getScimOrg(orgId);
+                const handle: (write: ScimWrite) => Promise<ScimUser | ScimGroup | void> = route.handle;
+                const write: ScimWrite = { config: current, scimOrg, objectId, body };
+                const record = await handle.call(this, write);
+                changed = !write.unchanged;
+                if (changed) await this.storage.save(scimOrg);
+                return record;
+            });
+            if (!authorized) return;
         } catch (error) {
             const failure =
                 error instanceof ScimWriteError
@@ -677,11 +708,13 @@ export class ScimServer implements DirectoryProvider {
                     : error instanceof DirectoryConflict
                     ? new ScimWriteError(409, "Directory change conflicts with an existing Space entry.")
                     : new ScimWriteError(500, "Unexpected Error");
-            await this._recordActivity(orgId, operation, failure);
+            await recordActivity(this.storage, orgId, operation, {
+                error: { status: failure.status, detail: failure.message, operation: requestLabel },
+            });
             return this._sendErrorResponse(httpRes, failure.status, failure.message);
         }
 
-        await this._recordActivity(orgId, operation);
+        await recordActivity(this.storage, orgId, operation, { changed });
         if (result) return this._sendResponse(httpRes, route.method === "POST" ? 201 : 200, result);
         httpRes.statusCode = 204;
         httpRes.end();
@@ -719,35 +752,37 @@ export class ScimServer implements DirectoryProvider {
         scimOrg: ScimOrg,
         group: ScimGroup,
         operation: ScimGroupPatchOperation["op"],
-        scimPath: ScimGroupPatchOperation["path"],
-        value: any
+        path: string | undefined,
+        value: unknown
     ) {
-        switch (scimPath) {
-            case "displayName":
-                group.displayName = value;
-                break;
-            case "members":
-                for (const { value: memberId } of value) {
-                    if (!group.members) {
-                        group.members = [];
-                    }
-
-                    if (operation.toLowerCase() === "add") {
-                        const user = scimOrg.users.find((user) => user.id === memberId);
-                        if (user && !group.members.some((member) => member.value === memberId)) {
-                            group.members.push({
-                                value: memberId,
-                                display: user.displayName,
-                                $ref: this._getUserRef(config, user),
-                            });
-                        }
-                    } else if (operation.toLowerCase() === "remove") {
-                        group.members = group.members.filter((member) => member.value !== memberId);
-                    }
-                }
-                break;
-            default:
-            // Ignore all other paths, we don't care about them
+        const op = operation.toLowerCase();
+        if (path === "displayName" && op === "replace" && typeof value === "string") {
+            group.displayName = value;
+            return;
         }
+        const filtered = path?.match(/^members\[\s*value\s+eq\s+"([^"]+)"\s*\]$/i);
+        if (filtered && op === "remove") {
+            group.members = (group.members || []).filter((m) => m.value !== filtered[1]);
+            return;
+        }
+        if (path !== "members") throw new ScimWriteError(400, "Unsupported group path.");
+        if (op === "remove" && value === undefined) {
+            group.members = [];
+            return;
+        }
+        if (!Array.isArray(value) || value.some((m) => typeof m?.value !== "string" || !m.value))
+            throw new ScimWriteError(400, "Invalid group members.");
+        const members = new Map((op === "replace" ? [] : group.members || []).map((m) => [m.value, m]));
+        const users = new Map(scimOrg.users.map((user) => [user.id, user]));
+        for (const { value: id } of value) {
+            if (op === "remove") {
+                members.delete(id);
+                continue;
+            }
+            const user = users.get(id);
+            if (!user) throw new ScimWriteError(400, "Unknown group member.");
+            members.set(id, { value: id, display: user.displayName, $ref: this._getUserRef(config, user) });
+        }
+        group.members = [...members.values()];
     }
 }
