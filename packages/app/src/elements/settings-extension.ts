@@ -8,8 +8,8 @@ import { html, LitElement } from "lit";
 import { StateMixin } from "../mixins/state";
 import { router } from "../globals";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { getPlatform } from "@padloc/core/src/platform";
-import { customElement } from "lit/decorators.js";
+import { getPlatform, type PasskeyVerificationMode } from "@padloc/core/src/platform";
+import { customElement, state } from "lit/decorators.js";
 import { shared } from "../styles";
 import type { ToggleButton } from "./toggle-button";
 import "./toggle-button";
@@ -18,6 +18,57 @@ import "./icon";
 @customElement("pl-settings-extension")
 export class SettingsExtension extends StateMixin(LitElement) {
     static styles = [shared];
+
+    @state() private _mode?: PasskeyVerificationMode;
+    @state() private _changing = false;
+    private _watching?: string;
+    private _unsubscribe?: () => void;
+    private _readVersion = 0;
+
+    protected stateChanged() {
+        super.stateChanged();
+        const verification = getPlatform().passkeyVerification;
+        const id = verification && !this.state.locked ? this.app.account?.id : undefined;
+        if (id === this._watching) return;
+        this._unsubscribe?.();
+        this._watching = id;
+        this._mode = undefined;
+        this._unsubscribe = id ? verification?.subscribe(id, () => void this._readMode()) : undefined;
+        if (id) void this._readMode();
+    }
+
+    disconnectedCallback() {
+        this._unsubscribe?.();
+        this._watching = undefined;
+        this._mode = undefined;
+        super.disconnectedCallback();
+    }
+
+    private async _readMode() {
+        const account = this.app.account;
+        const platform = getPlatform().passkeyVerification;
+        if (!platform || !account || account.locked) return;
+        const version = ++this._readVersion;
+        const mode = await platform.mode(account, this.app.remembersMasterKey);
+        if (version === this._readVersion && this._watching === account.id) this._mode = mode;
+    }
+
+    private async _changeVerification(e: Event) {
+        const select = e.currentTarget as Select<PasskeyVerificationMode>;
+        const mode = select.value;
+        const id = this._watching;
+        if (!mode || !id || !this._mode || this._changing || mode === this._mode) return;
+        select.value = this._mode;
+        this._changing = true;
+        try {
+            await getPlatform().passkeyVerification?.manage(id, mode);
+        } catch {
+            await alert($l("Could not open passkey verification."), { type: "warning" });
+        } finally {
+            await this._readMode();
+            this._changing = false;
+        }
+    }
 
     private async _changeView(e: Event) {
         const select = e.currentTarget as Select<"popup" | "sidebar">;
@@ -119,6 +170,31 @@ export class SettingsExtension extends StateMixin(LitElement) {
                             reverse
                         ></pl-toggle-button>
                     </section>
+                    ${getPlatform().passkeyVerification
+                        ? html`<section class="vertically-margined">
+                              <h2 class="padded uppercase semibold section-title">${$l("Passkey Verification")}</h2>
+                              <div class="padded small subtle">
+                                  ${this._mode === "session"
+                                      ? $l(
+                                            "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification."
+                                        )
+                                      : $l(
+                                            "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc."
+                                        )}
+                              </div>
+                              <pl-select
+                                  .accessibleLabel=${$l("Passkey Verification")}
+                                  .options=${[
+                                      { value: "session", label: $l("No extra verification") },
+                                      { value: "biometric", label: $l("Use biometric verification") },
+                                      { value: "password", label: $l("Require Master Password") },
+                                  ]}
+                                  .disabled=${!this._mode || this._changing}
+                                  .value=${this._mode ?? null}
+                                  @change=${this._changeVerification}
+                              ></pl-select>
+                          </section>`
+                        : null}
                     <section class="vertically-margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Badge")}</h2>
                         <div class="padded small subtle">

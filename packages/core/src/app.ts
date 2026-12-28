@@ -37,7 +37,7 @@ import {
 } from "./api";
 import { Client } from "./client";
 import { Sender } from "./transport";
-import { DeviceInfo, getDeviceInfo, getCryptoProvider, getStorage, authenticate } from "./platform";
+import { DeviceInfo, getDeviceInfo, getCryptoProvider, getStorage, getPlatform, authenticate } from "./platform";
 import { uuid, throttle } from "./util";
 import { Client as SRPClient } from "./srp";
 import { Err, ErrorCode } from "./error";
@@ -1063,7 +1063,26 @@ export class App {
      * Fetches the users [[Account]] info from the [[Server]]
      */
     async fetchAuthInfo() {
+        const account = this.account;
         const authInfo = await this.api.getAuthInfo();
+        // Pin only from an authenticated response, never from cached account metadata.
+        const verifier = getPlatform().passkeyVerification;
+        if (verifier && account && this.account === account && !account.locked) {
+            const saved = this.state.rememberedMasterKey;
+            const bound =
+                saved &&
+                authInfo.keyStoreEntries.some(
+                    (entry) =>
+                        entry.id === saved.keyStoreId &&
+                        entry.accountId === account.id &&
+                        entry.authenticatorId === saved.authenticatorId
+                );
+            const credential = bound
+                ? authInfo.authenticators.find((auth) => auth.id === saved.authenticatorId)?.platformCredential
+                : undefined;
+            // A local storage failure must not block synchronization or vault unlock.
+            await verifier.reuse(account, credential).catch(() => {});
+        }
 
         // Older servers and existing invites may omit the acceptance status.
         for (const summary of authInfo.invites) {

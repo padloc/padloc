@@ -25,6 +25,12 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
                 self.finish(context, ["ok": true, "supported": auth.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)])
                 return
             }
+            if operation == "verify" {
+                auth.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Verify your identity for Padloc passkeys") { verified, _ in
+                    self.finish(context, ["ok": true, "verified": verified])
+                }
+                return
+            }
             guard let id = message["id"] as? String,
                   id.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil else {
                 self.finish(context, ["ok": false, "error": "Invalid key identifier."])

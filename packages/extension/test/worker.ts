@@ -145,6 +145,7 @@ function startWorker(
                     onDisconnect: event(),
                     onMessage,
                     postMessage: (data: any) => {
+                        if (data.verifyPasskey) return onMessage.emit("verificationReady");
                         if ("preview" in data) return previews.push(data);
                         fills.push(data.values || data.assertion);
                         onMessage.emit("filled");
@@ -207,6 +208,7 @@ function startWorker(
         browser,
         chrome: browser,
         crypto: webcrypto,
+        AbortController,
         atob,
         btoa,
         TextEncoder,
@@ -772,6 +774,196 @@ describe("built MV3 worker lifecycle", function () {
             }
         } finally {
             worker.setRequest(undefined);
+        }
+    });
+
+    it("verifies in the original popup or sidebar and cancels if it closes", async () => {
+        const { runtime } = worker.browser;
+        const before = worker.fills.length;
+        const deadline = session[unlockStateKey].expiresAt;
+        const tab = await worker.browser.tabs.get();
+        const request = {
+            operation: "get",
+            challenge: "AQID",
+            rpId: "example.com",
+            allowCredentials: [],
+            userVerification: "required",
+        };
+        worker.setRequest(request);
+        try {
+            for (const sidebar of isSafari ? [false] : [false, true])
+                for (const cancel of [true, false]) {
+                    const onMessage = event(),
+                        onDisconnect = event(),
+                        messages: any[] = [];
+                    runtime.onConnect.emit({
+                        name: sidebar ? "padloc-sidebar-picker" : "padloc-login-picker",
+                        sender: { id: runtime.id, url: runtime.getURL(sidebar ? "sidebar.html" : "popup.html") },
+                        onMessage,
+                        onDisconnect,
+                        postMessage: (message: any) => messages.push(message),
+                        disconnect: () => {},
+                    });
+                    onMessage.emit({
+                        unlockId: session[unlockStateKey].unlockId,
+                        tabId: tab.id,
+                        windowId: tab.windowId,
+                        url: tab.url,
+                        field: sidebar ? { action: "login", token: "test", request } : undefined,
+                    });
+                    await flush();
+                    onMessage.emit(messages[0].bindings.find((b: any) => b.action === "passkey").id);
+                    const waitFor = async (index: number) => {
+                        for (let i = 0; i < 200 && !messages[index]; i++)
+                            await new Promise((resolve) => setTimeout(resolve, 20));
+                        return messages[index];
+                    };
+                    const { verification } = await waitFor(1);
+                    assert.equal(verification.origin, "https://example.com");
+                    assert.equal(verification.userName, "Example key");
+                    assert.equal(verification.error, false);
+                    assert.equal(worker.fills.length, before);
+                    if (cancel) onDisconnect.emit();
+                    else {
+                        onMessage.emit({ verificationReply: { action: "password", password: "incorrect" } });
+                        const retry = (await waitFor(2)).verification;
+                        assert.equal(retry.error, true);
+                        assert.notEqual(retry.challenge, verification.challenge);
+                    }
+                    onMessage.emit({
+                        verificationReply: { action: "password", password: "a test-only master password" },
+                    });
+                    if (cancel) {
+                        await flush();
+                        assert.equal(worker.fills.length, before);
+                        continue;
+                    }
+                    assert.equal((await waitFor(3)).result, "filled");
+                    assert.equal(worker.fills.length, before + 1);
+                    const assertion = worker.fills.pop();
+                    assert.ok(assertion.signature);
+                    assert.equal(Buffer.from(assertion.authenticatorData, "base64url")[32] & 4, 4);
+                    assert.equal(session[unlockStateKey].expiresAt, deadline);
+                }
+        } finally {
+            worker.setRequest(undefined);
+        }
+    });
+
+    it("verifies the selected change and current account before enrollment", async () => {
+        const { runtime } = worker.browser;
+        const connect = (tab?: { id: number }) => {
+            const onMessage = event(),
+                onDisconnect = event(),
+                messages: any[] = [];
+            let closed = false;
+            runtime.onConnect.emit({
+                name: "padloc-manage-verification",
+                sender: { id: runtime.id, url: runtime.getURL("popup.html"), tab },
+                onMessage,
+                onDisconnect,
+                disconnect: () => {
+                    closed = true;
+                },
+                postMessage: (message: any) => messages.push(message),
+            });
+            return {
+                onMessage,
+                onDisconnect,
+                messages,
+                get closed() {
+                    return closed;
+                },
+            };
+        };
+        assert.ok(connect({ id: 1 }).closed);
+        const wrong = connect();
+        wrong.onMessage.emit({ accountId: "other-account", mode: "session" });
+        await flush();
+        assert.equal(wrong.messages.length, 0);
+        const settings = connect();
+        settings.onMessage.emit({ accountId: "test-account", mode: "biometric" });
+        const waitFor = async (index: number) => {
+            for (let i = 0; i < 200 && !settings.messages[index]; i++)
+                await new Promise((resolve) => setTimeout(resolve, 20));
+            return settings.messages[index].verification;
+        };
+        const first = await waitFor(0);
+        assert.equal(first.origin, undefined);
+        assert.equal(first.stage, "verify");
+        assert.equal(first.change, "biometric");
+        settings.onMessage.emit({ verificationReply: { action: "password", password: "incorrect" } });
+        const retry = await waitFor(1);
+        assert.equal(retry.error, true);
+        assert.equal(retry.stage, "verify");
+        settings.onMessage.emit({ verificationReply: { action: "password", password: "a test-only master password" } });
+        const enroll = await waitFor(2);
+        assert.equal(enroll.stage, "enroll");
+        assert.notEqual(enroll.challenge, retry.challenge);
+        settings.onDisconnect.emit();
+    });
+
+    it("requires authentication to opt into session verification and still needs an explicit picker choice", async () => {
+        const { runtime } = worker.browser;
+        const key = "pl_passkeyVerification_test-account";
+        const previous = local[key];
+        const before = worker.fills.length;
+        const waitFor = async (condition: () => boolean) => {
+            for (let i = 0; i < 200 && !condition(); i++) await new Promise((resolve) => setTimeout(resolve, 20));
+            assert.ok(condition());
+        };
+        try {
+            const change = event(),
+                prompts: any[] = [];
+            let closed = false;
+            runtime.onConnect.emit({
+                name: "padloc-manage-verification",
+                sender: { id: runtime.id, url: runtime.getURL("popup.html") },
+                onMessage: change,
+                onDisconnect: event(),
+                disconnect: () => {
+                    closed = true;
+                },
+                postMessage: (msg: any) => prompts.push(msg.verification),
+            });
+            change.emit({ accountId: "test-account", mode: "session" });
+            await waitFor(() => prompts.length === 1);
+            assert.equal(prompts[0].change, "session");
+            assert.equal(local[key], previous);
+            change.emit({ verificationReply: { action: "password", password: "a test-only master password" } });
+            await waitFor(() => closed);
+            assert.ok(local[key]);
+            assert.doesNotMatch(JSON.stringify(local[key]), /session|master password/);
+            worker.setRequest({
+                operation: "get",
+                challenge: "AQID",
+                rpId: "example.com",
+                allowCredentials: [],
+                userVerification: "required",
+            });
+            const onMessage = event(),
+                messages: any[] = [];
+            runtime.onConnect.emit({
+                name: "padloc-login-picker",
+                sender: { id: runtime.id, url: runtime.getURL("popup.html") },
+                onMessage,
+                onDisconnect: event(),
+                postMessage: (msg: any) => messages.push(msg),
+                disconnect: () => {},
+            });
+            onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: 1, url: "https://example.com/login" });
+            await flush();
+            assert.equal(worker.fills.length, before);
+            onMessage.emit(messages[0].bindings.find((b: any) => b.action === "passkey").id);
+            await waitFor(() => messages.length === 2);
+            assert.equal(messages[1].result, "filled");
+            assert.equal(worker.fills.length, before + 1);
+            const assertion = worker.fills.pop();
+            assert.equal(Buffer.from(assertion.authenticatorData, "base64url")[32] & 4, 4);
+        } finally {
+            worker.setRequest(undefined);
+            if (previous === undefined) delete local[key];
+            else local[key] = previous;
         }
     });
 
@@ -2688,7 +2880,12 @@ describe(`${browserTarget} MV3 package`, () => {
                 user.value = "alex";
                 if (usernameOnly) password.remove();
                 else password.value = "already filled";
-                const request = { operation: "get", challenge: "AQID", allowCredentials: [] };
+                const request = {
+                    operation: "get",
+                    challenge: "AQID",
+                    allowCredentials: [],
+                    userVerification: "required",
+                };
                 window.dispatchEvent(
                     new window.MessageEvent("message", {
                         source: window as unknown as Window,
@@ -2705,11 +2902,23 @@ describe(`${browserTarget} MV3 package`, () => {
                     return replies[replies.length - 1];
                 };
                 assert.equal((await probe())?.challenge, request.challenge);
+                const begin = () => {
+                    port.onMessage.emit({ verifyPasskey: true });
+                    assert.equal(replies[replies.length - 1], "verificationReady");
+                };
+                begin();
+                port.onMessage.emit({ values: { username: "unexpected" }, expires: Date.now() + 1000 });
+                assert.equal(replies[replies.length - 1], "changed");
+                assert.equal(user.value, "alex");
+                assert.equal((await probe())?.challenge, request.challenge);
+                begin();
                 assert.equal(deliver(Date.now() - 1), "changed");
                 assert.equal((await probe())?.challenge, request.challenge);
+                begin();
                 user.value = "edited after selection";
                 assert.equal(deliver(Date.now() + 1000), "changed");
                 assert.equal((await probe())?.challenge, request.challenge);
+                begin();
                 assert.equal(deliver(Date.now() + 1000), "filled");
                 assert.equal(user.value, "edited after selection");
                 assert.equal(password.value, usernameOnly ? "" : "already filled");

@@ -1,3 +1,4 @@
+import type { VerificationMessage } from "./verification-protocol";
 export const pageChannel = "padloc-passkey-page";
 export const extensionChannel = "padloc-passkey-extension";
 export const ceremonyPort = "padloc-passkey-ceremony";
@@ -57,6 +58,7 @@ export interface ApprovalDetails {
     operation: PasskeyRequest["operation"];
     origin: string;
     locked: boolean;
+    verifyBeforeSignIn?: boolean;
     itemName?: string;
     vaults?: { value: string; label: string; shared: boolean }[];
     userName?: string;
@@ -70,7 +72,13 @@ export interface SavedItem {
     name: string;
 }
 
-export type ApprovalMessage = ApprovalDetails | { error: true } | { savedItem: SavedItem };
+export type ApprovalMessage =
+    | { verified: true }
+    | VerificationMessage
+    | { focusToken: string }
+    | ApprovalDetails
+    | { error: true; verifyBeforeSignIn?: boolean }
+    | { savedItem: SavedItem };
 
 export function toBase64Url(data: BufferSource): string {
     const bytes = ArrayBuffer.isView(data)

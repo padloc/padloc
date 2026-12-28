@@ -29,6 +29,11 @@ import {
     Values,
 } from "./protocol";
 
+type ChoiceResult = Outcome | (() => Promise<Outcome>);
+function finishChoice(result: ChoiceResult) {
+    return typeof result === "function" ? result() : result;
+}
+
 type Candidate = {
     id: string;
     itemId: string;
@@ -197,9 +202,13 @@ export class LoginPicker {
                     }
                     port.onMessage.removeListener(choose);
                     const selected = typeof id === "string" ? refs.get(id) : undefined;
-                    void this.run(async () =>
-                        selected && !closed && target.active ? this.fill(target, unlockId, selected, port) : "changed"
+                    void this.run(
+                        async (): Promise<ChoiceResult> =>
+                            selected && !closed && target.active
+                                ? this.choose(target, unlockId, selected, port)
+                                : "changed"
                     )
+                        .then(finishChoice)
                         .catch(() => "changed")
                         .then((result) => {
                             if (!closed) port.postMessage({ result });
@@ -322,7 +331,7 @@ export class LoginPicker {
         const close = () => {
             if (closed) return;
             closed = true;
-            session?.close();
+            session?.releasePicker();
             port.disconnect();
         };
         port.onDisconnect.addListener(close);
@@ -404,10 +413,13 @@ export class LoginPicker {
                     port.onMessage.removeListener(choose);
                     const ref = typeof key === "string" && allowed.get(key);
                     if (!ref) return close();
-                    void this.run(async () => {
+                    void this.run(async (): Promise<ChoiceResult> => {
                         if ((await active()) && !closed && target.active)
-                            await this.fill(target, unlock.unlockId, ref, "inline");
-                    }).then(close, close);
+                            return this.choose(target, unlock.unlockId, ref, "inline");
+                        return "changed";
+                    })
+                        .then(finishChoice)
+                        .then(close, close);
                 };
                 port.onMessage.addListener(choose);
                 port.postMessage({
@@ -477,7 +489,7 @@ export class LoginPicker {
                 );
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
-                    void this.run(async (): Promise<Outcome> => {
+                    void this.run(async (): Promise<ChoiceResult> => {
                         const ref = typeof id === "string" && refs.get(id);
                         if (!ref || closed || (await this.restore())?.unlockId !== unlockId) return "changed";
                         const tab = await active();
@@ -501,8 +513,9 @@ export class LoginPicker {
                             )
                                 return "changed";
                         }
-                        return this.fill(session, unlockId, ref, "sidebar");
+                        return this.choose(session, unlockId, ref, port);
                     })
+                        .then(finishChoice)
                         .catch(() => "changed")
                         .then((result) => {
                             session?.close();
@@ -623,41 +636,69 @@ export class LoginPicker {
         return refs;
     }
 
+    private async choose(
+        target: FillSession,
+        unlockId: string,
+        ref: Candidate,
+        source: Runtime.Port | "inline"
+    ): Promise<ChoiceResult> {
+        if (ref.action !== "passkey") return this.fill(target, unlockId, ref, source);
+        const picker = source && source !== "inline" && source.name === pickerPort ? source : undefined;
+        const unlock = await this.restore();
+        if (!unlock || unlock.unlockId !== unlockId) return "changed";
+        if (!target.request || (source === "inline" && target.focused !== "username")) return "changed";
+        const signal = await target.beginVerification(picker);
+        if (target.request.userVerification === "required" && !signal) return "changed";
+        const request = target.request;
+        // Do not block lock, logout or account changes while waiting for the user.
+        const sign = async () => {
+            try {
+                const result = await this.passkeys.approveConditional(
+                    target.origin,
+                    request,
+                    ref.key,
+                    unlockId,
+                    () => target.active,
+                    ref,
+                    signal ? { signal, tabId: target.tabId, port: source === "inline" ? undefined : source } : undefined
+                );
+                const deliver = async (): Promise<Outcome> => {
+                    const unlock = await this.restore();
+                    if (!unlock || unlock.unlockId !== unlockId || !target.active) return "changed";
+                    if (!result) return "changed";
+                    const outcome = await target.deliver(
+                        { assertion: result.assertion },
+                        unlock.expiresAt,
+                        () => isValidUnlockState(unlock, this.app.account?.id),
+                        picker
+                    );
+                    if (outcome === "filled") {
+                        await this.app.updateLastUsed(result.item, result.credentialId).catch(() => {});
+                        // An account sync must not keep successful sign-in UI waiting.
+                        void this.run(async () => {
+                            if ((await this.restore())?.unlockId === unlockId) await this.app.syncAccount();
+                        }).catch(() => {});
+                    }
+                    return outcome;
+                };
+                return await (signal ? this.run(deliver) : deliver());
+            } finally {
+                target.close();
+            }
+        };
+        return signal ? sign : sign();
+    }
+
     private async fill(
         target: FillSession,
         unlockId: string,
         ref: Candidate,
-        source?: Runtime.Port | "inline" | "sidebar"
+        source?: Runtime.Port | "inline"
     ): Promise<Outcome> {
-        const picker = typeof source === "string" ? undefined : source;
+        const picker = source && source !== "inline" && source.name === pickerPort ? source : undefined;
         const unlock = await this.restore();
         if (!unlock || unlock.unlockId !== unlockId) return "changed";
-        if (ref.action === "passkey") {
-            if (!source || !target.request || (source === "inline" && target.focused !== "username")) return "changed";
-            const result = await this.passkeys.approveConditional(
-                target.origin,
-                target.request,
-                ref.key,
-                unlockId,
-                () => target.active,
-                ref
-            );
-            if (!result) return "changed";
-            const outcome = await target.deliver(
-                { assertion: result.assertion },
-                unlock.expiresAt,
-                () => isValidUnlockState(unlock, this.app.account?.id),
-                picker
-            );
-            if (outcome === "filled") {
-                await this.app.updateLastUsed(result.item, result.credentialId).catch(() => {});
-                // An account sync must not keep successful sign-in UI waiting.
-                void this.run(async () => {
-                    if ((await this.restore())?.unlockId === unlockId) await this.app.syncAccount();
-                }).catch(() => {});
-            }
-            return outcome;
-        }
+        if (ref.action === "passkey") return "changed";
         if (!target.active || !(await refreshLoginVault(this.app, ref.vaultId))) return "changed";
         const lookup = () =>
             passkeyVaults(this.app)

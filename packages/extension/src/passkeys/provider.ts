@@ -20,7 +20,15 @@ import {
     passkeyOrigin,
 } from "./protocol";
 
+import { pickerPort } from "../autofill/protocol";
+import { popupFocused } from "../popup-focus";
+import type { VerifyRequest } from "./local-verification";
+
 interface Ceremony {
+    freshUnlock?: boolean;
+    useSession?: boolean;
+    signInVerified?: boolean;
+    verifying?: AbortController;
     token: string;
     tabId: number;
     site: Runtime.Port;
@@ -44,7 +52,9 @@ export class PasskeyProvider {
         private _browser: typeof browser,
         private _app: App,
         private _run: <T>(fn: () => Promise<T>) => Promise<T>,
-        private _getUnlockId: () => Promise<string | undefined>
+        private _getUnlockId: () => Promise<string | undefined>,
+        private _verify: (request: VerifyRequest) => Promise<boolean> = async () => false,
+        private _usesSession: () => Promise<boolean> = async () => false
     ) {}
 
     connect(port: Runtime.Port) {
@@ -168,6 +178,7 @@ export class PasskeyProvider {
     private async _loadMatches(ceremony: Ceremony, unlockId: string) {
         if (!this._pending.has(ceremony.token) || this._app.account?.id !== ceremony.accountId) return false;
         ceremony.unlockId = unlockId;
+        ceremony.useSession = ceremony.request.userVerification !== "discouraged" && (await this._usesSession());
         // Force a refresh even when the cached vault revisions look current.
         await Promise.all(this._app.vaults.map(({ id }) => this._app.syncVault({ id })));
         if (!(await this._isCurrent(ceremony))) return false;
@@ -210,34 +221,62 @@ export class PasskeyProvider {
         key: string,
         unlockId: string,
         active: () => boolean,
-        expected?: { updated: number; name: string }
+        expected?: { updated: number; name: string },
+        handoff?: { signal: AbortSignal; tabId: number; port?: Runtime.Port }
     ) {
         const accountId = this._app.account?.id;
-        const current = async () =>
-            accountId && (await this._getUnlockId()) === unlockId && this._app.account?.id === accountId && active();
-        const lookup = () =>
-            this._conditionalMatches(origin, request).find(
-                (match) =>
-                    match.id === key &&
-                    (!expected ||
-                        (match.item.updated.getTime() === expected.updated && match.passkey.userName === expected.name))
-            );
-        const initial = lookup();
-        if (!initial || !(await current())) return;
-        // Apply the same refresh and unlock checks as an explicit assertion.
-        const refreshed = await this._app.syncVault({ id: initial.vault.id });
-        if (initial.vault.org && !refreshed) return;
-        if (!(await current())) return;
-        const match = lookup();
-        if (!match || match.passkey.userName !== initial.passkey.userName || match.item.name !== initial.item.name)
+        const useSession = request.userVerification !== "discouraged" && (await this._usesSession());
+        const required = request.userVerification === "required";
+        const signal = handoff?.signal;
+        if (
+            required &&
+            (!handoff ||
+                handoff.signal.aborted ||
+                !active() ||
+                (!useSession &&
+                    !(await this._verify({
+                        origin,
+                        operation: "get",
+                        userName: expected?.name,
+                        unlockId,
+                        ...handoff,
+                    }))) ||
+                !(await this._sourceFocused(handoff.tabId, origin, handoff.port)))
+        )
             return;
-        const { item, passkey, vault } = match;
-        const assertion = await usePasskey(request, origin, passkey, {
-            userVerified: request.userVerification !== "discouraged",
-            backedUp: vault.items.isPasskeySynced(item.id, passkey.credentialId),
-        });
-        if (!(await current()) || lookup()?.passkey !== passkey) return;
-        return { assertion, item, credentialId: passkey.credentialId };
+        const sign = async () => {
+            const current = async () =>
+                !signal?.aborted &&
+                accountId &&
+                (await this._getUnlockId()) === unlockId &&
+                this._app.account?.id === accountId &&
+                active();
+            const lookup = () =>
+                this._conditionalMatches(origin, request).find(
+                    (match) =>
+                        match.id === key &&
+                        (!expected ||
+                            (match.item.updated.getTime() === expected.updated &&
+                                match.passkey.userName === expected.name))
+                );
+            const initial = lookup();
+            if (!initial || !(await current())) return;
+            // Apply the same refresh and unlock checks as an explicit assertion.
+            const refreshed = await this._app.syncVault({ id: initial.vault.id });
+            if (initial.vault.org && !refreshed) return;
+            if ((useSession && !(await this._usesSession())) || !(await current())) return;
+            const match = lookup();
+            if (!match || match.passkey.userName !== initial.passkey.userName || match.item.name !== initial.item.name)
+                return;
+            const { item, passkey, vault } = match;
+            const assertion = await usePasskey(request, origin, passkey, {
+                userVerified: required || useSession,
+                backedUp: vault.items.isPasskeySynced(item.id, passkey.credentialId),
+            });
+            if (!(await current()) || lookup()?.passkey !== passkey) return;
+            return { assertion, item, credentialId: passkey.credentialId };
+        };
+        return required ? this._run(sign) : sign();
     }
 
     private _destinations(rpId: string, userName: string) {
@@ -259,6 +298,7 @@ export class PasskeyProvider {
             !ceremony ||
             !ceremony.accountId ||
             ceremony.prompt ||
+            ceremony.verifying ||
             port.sender?.tab ||
             port.sender?.url?.split("#")[0] !== this._browser.runtime.getURL(approvalPopupPath(token))
         ) {
@@ -274,13 +314,21 @@ export class PasskeyProvider {
             if (message?.action === "native") this._finish(ceremony, { status: "native" });
             if (message?.action === "cancel") this._finish(ceremony, { status: "cancel" });
             const resume = message.action === "resume" && !ceremony.unlockId && typeof message.unlockId === "string";
-            const approve = message.action === "approve" && !!ceremony.unlockId;
+            // Ignore early clicks, including while the device prompt is still open.
+            const approve =
+                message.action === "approve" &&
+                !!ceremony.unlockId &&
+                (ceremony.request.operation !== "get" ||
+                    ceremony.request.userVerification !== "required" ||
+                    ceremony.useSession ||
+                    ceremony.freshUnlock ||
+                    ceremony.signInVerified);
             if ((resume || approve) && !ceremony.approving && this._pending.has(token)) {
                 ceremony.approving = true;
-                void this._run(() =>
+                void (
                     resume
-                        ? this._resume(ceremony, message.unlockId as string)
-                        : this._approve(ceremony, message.choice, message.itemName, message.vaultId)
+                        ? this._run(() => this._resume(ceremony, message.unlockId as string))
+                        : this._confirm(ceremony, message)
                 )
                     .catch(() => {
                         if (resume) this._finish(ceremony, { status: "native" });
@@ -326,7 +374,16 @@ export class PasskeyProvider {
                 }));
             }
         }
+        const verify =
+            request.operation === "get" &&
+            request.userVerification === "required" &&
+            !!unlockId &&
+            !ceremony.useSession &&
+            !ceremony.freshUnlock &&
+            details.choices.length > 0;
+        if (verify) details.verifyBeforeSignIn = true;
         ceremony.prompt?.postMessage(details);
+        if (verify) void this._prepareSignIn(ceremony).catch(() => this._finish(ceremony, { status: "cancel" }));
     }
 
     private async _resume(ceremony: Ceremony, unlockId: string) {
@@ -343,13 +400,22 @@ export class PasskeyProvider {
             this._finish(ceremony, { status: "native" });
             return;
         }
+        ceremony.freshUnlock = true;
         this._sendDetails(ceremony);
     }
 
     private _sendError(ceremony: Ceremony) {
         if (this._pending.has(ceremony.token)) {
             try {
-                ceremony.prompt?.postMessage({ error: true });
+                if (!ceremony.prompt) return this._finish(ceremony, { status: "cancel" });
+                const verifyBeforeSignIn =
+                    !ceremony.useSession &&
+                    ceremony.request.operation === "get" &&
+                    ceremony.request.userVerification === "required";
+                ceremony.prompt.postMessage({ error: true, verifyBeforeSignIn });
+                if (verifyBeforeSignIn) {
+                    void this._prepareSignIn(ceremony).catch(() => this._finish(ceremony, { status: "cancel" }));
+                }
             } catch {
                 this._finish(ceremony, { status: "cancel" });
             }
@@ -367,15 +433,80 @@ export class PasskeyProvider {
         );
     }
 
-    private async _approve(ceremony: Ceremony, choice: unknown, itemName: unknown, vaultId: unknown) {
-        if (!(await this._isCurrent(ceremony))) {
+    private async _sourceFocused(tabId: number, origin: string, view?: Runtime.Port) {
+        // The native prompt can return just before the browser regains focus.
+        // Never activate a tab or steal focus to make this check pass.
+        for (let attempt = 0; attempt < 12; attempt++) {
+            const tab = await this._browser.tabs.get(tabId);
+            if (!tab.active || tab.windowId === undefined || !tab.url || new URL(tab.url).origin !== origin)
+                return false;
+            if ((await this._browser.windows.get(tab.windowId)).focused) return true;
+            if (
+                view &&
+                (view.name === pickerPort || view.name.startsWith(approvalPortPrefix)) &&
+                (await popupFocused(this._browser, tab.windowId, view))
+            )
+                return true;
+            await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+        return false;
+    }
+
+    private async _verifyInPopup(ceremony: Ceremony) {
+        const { unlockId, origin, request, tabId, prompt } = ceremony;
+        if (!unlockId || !prompt || !(await this._run(() => this._isCurrent(ceremony)))) return false;
+        const controller = (ceremony.verifying = new AbortController());
+        try {
+            return await this._verify({
+                origin,
+                operation: request.operation,
+                unlockId,
+                tabId,
+                port: prompt,
+                signal: controller.signal,
+            });
+        } finally {
+            ceremony.verifying = undefined;
+        }
+    }
+
+    private async _prepareSignIn(ceremony: Ceremony) {
+        if (!(await this._verifyInPopup(ceremony)) || !(await this._run(() => this._isCurrent(ceremony))))
+            return this._finish(ceremony, { status: "cancel" });
+        // This proof belongs to one site request. Only an explicit approval
+        // selects an account and releases an assertion.
+        ceremony.signInVerified = true;
+        ceremony.prompt?.postMessage({ verified: true });
+    }
+
+    private async _confirm(ceremony: Ceremony, message: Record<string, unknown>) {
+        const { origin, request } = ceremony;
+        let verified =
+            (!!ceremony.useSession || !!ceremony.freshUnlock || !!ceremony.signInVerified) &&
+            request.userVerification !== "discouraged";
+        ceremony.freshUnlock = false;
+        ceremony.signInVerified = false;
+        if (request.userVerification === "required") {
+            if (!verified && request.operation === "create") verified = await this._verifyInPopup(ceremony);
+            if (!verified || !(await this._sourceFocused(ceremony.tabId, origin, ceremony.prompt)))
+                return this._finish(ceremony, { status: "cancel" });
+        }
+        await this._run(() => this._approve(ceremony, message.choice, message.itemName, message.vaultId, verified));
+    }
+
+    private async _approve(
+        ceremony: Ceremony,
+        choice: unknown,
+        itemName: unknown,
+        vaultId: unknown,
+        verified: boolean
+    ) {
+        // A setting changed in another view while the approval was open.
+        if ((ceremony.useSession && !(await this._usesSession())) || !(await this._isCurrent(ceremony))) {
             this._finish(ceremony, { status: "cancel" });
             return;
         }
         const { request, origin, rpId } = ceremony;
-        // Reuse the vault unlock for verification. _isCurrent binds approval and
-        // delivery to that same live unlock, even if the vault locks and reopens.
-        const verified = request.userVerification !== "discouraged";
 
         let result: CeremonyResult;
         let savedItem: SavedItem | undefined;
@@ -429,6 +560,7 @@ export class PasskeyProvider {
 
     private _finish(ceremony: Ceremony, result?: CeremonyResult, savedItem?: SavedItem) {
         if (!this._pending.delete(ceremony.token)) return;
+        ceremony.verifying?.abort();
         clearTimeout(ceremony.timer);
         clearTimeout(ceremony.popupTimer);
         if (savedItem && ceremony.prompt) {

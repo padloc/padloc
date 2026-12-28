@@ -1,4 +1,6 @@
+import { popupFocused } from "../popup-focus";
 import {
+    ceremonyTimeout,
     AssertionResponse,
     passkeyDemoOrigin,
     isPasskeyRequest,
@@ -151,12 +153,43 @@ export class FillSession {
     private expires = Date.now() + lifetime;
     private timer = setTimeout(() => this.close(), lifetime);
     private closed = false;
+    private handoff?: (ok: boolean) => void;
+    private controller?: AbortController;
+    get verifying() {
+        return !!this.controller;
+    }
+
+    releasePicker() {
+        if (!this.verifying) this.close();
+    }
+
+    async beginVerification(picker?: Runtime.Port) {
+        if (
+            this.request?.userVerification !== "required" ||
+            this.verifying ||
+            !(await this.hasFocus(picker)) ||
+            !this.active
+        )
+            return;
+        const accepted = await new Promise<boolean>((resolve) => {
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => this.close(), 1500);
+            this.handoff = resolve;
+            this.port.postMessage({ verifyPasskey: true });
+        });
+        if (!accepted || !this.active) return;
+        this.controller = new AbortController();
+        clearTimeout(this.timer);
+        this.expires = Date.now() + ceremonyTimeout;
+        this.timer = setTimeout(() => this.close(), ceremonyTimeout);
+        return this.controller.signal;
+    }
     onClose?: () => void;
     private result?: (outcome: Outcome) => void;
     constructor(
         private port: Runtime.Port,
         readonly tabId: number,
-        private windowId: number,
+        readonly windowId: number,
         private url: string,
         readonly origin: string,
         readonly action: LoginStep,
@@ -167,6 +200,11 @@ export class FillSession {
     ) {
         port.onDisconnect.addListener(() => this.close());
         port.onMessage.addListener((value) => {
+            if (this.handoff && value === "verificationReady") {
+                this.handoff(true);
+                this.handoff = undefined;
+                return;
+            }
             if (value === "filled" || value === "partial") this.result?.(value);
             this.close();
         });
@@ -179,6 +217,8 @@ export class FillSession {
     close() {
         if (this.closed) return;
         this.closed = true;
+        this.handoff?.(false);
+        this.controller?.abort();
         clearTimeout(this.timer);
         this.remove();
         this.onClose?.();
@@ -192,35 +232,7 @@ export class FillSession {
 
     private async hasFocus(picker?: Runtime.Port) {
         if ((await browser.windows.get(this.windowId)).focused) return true;
-        // On macOS Chrome can give its action popup focus instead of the
-        // parent window. Never treat a last-focused window alone as approval.
-        if (process.env.PL_EXTENSION_BROWSER !== "chromium" || !picker || !this.active) return false;
-        if ((await browser.windows.getLastFocused()).id !== this.windowId) return false;
-
-        // Ask the same authenticated picker port that supplied the choice.
-        // Manual context-menu fills have no picker and always require window focus.
-        const focusToken = crypto.randomUUID();
-        return new Promise<boolean>((resolve) => {
-            const finish = (focused: boolean) => {
-                clearTimeout(timer);
-                picker.onMessage.removeListener(reply);
-                picker.onDisconnect.removeListener(cancel);
-                resolve(focused);
-            };
-            const cancel = () => finish(false);
-            const reply = (message: unknown) => {
-                const data = message as { focusToken?: unknown; focused?: unknown };
-                finish(data?.focusToken === focusToken && data.focused === true);
-            };
-            const timer = setTimeout(cancel, 1000);
-            picker.onDisconnect.addListener(cancel);
-            picker.onMessage.addListener(reply);
-            try {
-                picker.postMessage({ focusToken });
-            } catch {
-                cancel();
-            }
-        });
+        return this.active && popupFocused(browser, this.windowId, picker);
     }
 
     async deliver(

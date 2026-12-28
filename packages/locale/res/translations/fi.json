@@ -936,6 +936,10 @@
     "Lähetä uudelleen"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "No item selected.",
     "Tietuetta ei ole valittu."
   ],
@@ -1118,6 +1122,10 @@
   [
     "New Item",
     "Uusi tietue"
+  ],
+  [
+    "Click to Sign In",
+    ""
   ],
   [
     "Click to fill",
@@ -2248,28 +2256,20 @@
     "Näytä piilotetut arvot, kuten salasanat ja luottokorttinumerot, kun viet osoittimen niiden päälle."
   ],
   [
-    "Extension",
-    "Laajennus"
+    "Could not open passkey verification.",
+    ""
   ],
   [
-    "Badge",
-    "Numeromerkki"
-  ],
-  [
-    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Kun asetus on käytössä, laajennuksen kuvakkeessa näkyy nykyistä välilehteä vastaavien tietueiden määrä, jos niitä on. HUOMAA: Asetuksen muutoksen voimaantulo voi kestää minuutin."
-  ],
-  [
-    "Enable Badge",
-    "Näytä numeromerkki"
-  ],
-  [
-    "Autofill",
-    "Automaattinen täyttö"
+    "Could not switch views. Please try again.",
+    ""
   ],
   [
     "Auto-Fill Button",
     ""
+  ],
+  [
+    "Extension",
+    "Laajennus"
   ],
   [
     "Open Padloc In",
@@ -2277,6 +2277,14 @@
   ],
   [
     "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    ""
+  ],
+  [
+    "Popup",
+    ""
+  ],
+  [
+    "Sidebar",
     ""
   ],
   [
@@ -2288,6 +2296,18 @@
     ""
   ],
   [
+    "Hide Button",
+    ""
+  ],
+  [
+    "Expand on Click",
+    ""
+  ],
+  [
+    "Expand on Focus",
+    ""
+  ],
+  [
     "Always",
     "Aina"
   ],
@@ -2296,28 +2316,52 @@
     "Kohdistettaessa"
   ],
   [
-    "When clicked",
-    "Napsautettaessa"
+    "Autofill",
+    "Automaattinen täyttö"
   ],
   [
-    "Open in sidebar",
-    "Avaa sivupalkissa"
-  ],
-  [
-    "Open popup",
-    "Avaa ponnahdusikkuna"
-  ],
-  [
-    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
-    "Kuvake avaa Padlocin. Täytä kentät valitsemalla tili selaimen ponnahdusikkunassa."
+    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Highlight matching inputs on hover",
     ""
   ],
   [
-    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    "Passkey Verification",
     ""
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    ""
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    ""
+  ],
+  [
+    "No extra verification",
+    ""
+  ],
+  [
+    "Use biometric verification",
+    ""
+  ],
+  [
+    "Require Master Password",
+    ""
+  ],
+  [
+    "Badge",
+    "Numeromerkki"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    ""
+  ],
+  [
+    "Enable Badge",
+    "Näytä numeromerkki"
   ],
   [
     "Please enter your current password!",
@@ -3020,8 +3064,8 @@
     "Sivu muuttui tai pyyntö vanheni. Avaa Padloc uudelleen ja yritä uudestaan."
   ],
   [
-    "Use passkey",
-    "Käytä pääsyavainta"
+    "Use Passkey",
+    ""
   ],
   [
     "Fill Login",
@@ -3044,20 +3088,80 @@
     "Täytä käyttäjätunnus"
   ],
   [
+    "Fill {0}",
+    ""
+  ],
+  [
+    "Open in popup",
+    ""
+  ],
+  [
+    "Open in sidebar",
+    "Avaa sivupalkissa"
+  ],
+  [
+    "No matching items found",
+    ""
+  ],
+  [
+    "Create Item",
+    ""
+  ],
+  [
+    "Browse Items",
+    ""
+  ],
+  [
+    "View Item",
+    ""
+  ],
+  [
+    "Open In Padloc",
+    ""
+  ],
+  [
+    "Add Authenticator",
+    ""
+  ],
+  [
+    "Save authenticator in Padloc?",
+    ""
+  ],
+  [
+    "Save to",
+    "Tallennuskohde"
+  ],
+  [
+    "Everyone with access to this shared vault will be able to generate codes.",
+    ""
+  ],
+  [
+    "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
+    ""
+  ],
+  [
+    "No editable vault is available for this authenticator.",
+    ""
+  ],
+  [
+    "Could not refresh the shared vault. Try again.",
+    ""
+  ],
+  [
+    "The page or item changed. Start setup again.",
+    ""
+  ],
+  [
+    "Could not confirm the authenticator was saved. Check your vault before trying again.",
+    ""
+  ],
+  [
     "One-Time Password",
     "Kertakäyttösalasana"
   ],
   [
-    "Fill Field",
-    ""
-  ],
-  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc ei voinut suorittaa pyyntöä loppuun. Tarkista, että holvin voi synkronoida, tai valitse toinen palveluntarjoaja."
-  ],
-  [
-    "Create New Item",
-    "Luo uusi tietue"
   ],
   [
     "Saved passkey to {0}.",
@@ -3092,10 +3196,6 @@
     "Padlocissa ei ole vastaavia pääsyavaimia."
   ],
   [
-    "Save to",
-    "Tallennuskohde"
-  ],
-  [
     "Anyone with access to this vault can sign in with this passkey.",
     "Kuka tahansa, jolla on pääsy tähän holviin, voi kirjautua sisään tällä pääsyavaimella."
   ],
@@ -3110,6 +3210,34 @@
   [
     "Use Another Provider",
     "Käytä toista palveluntarjoajaa"
+  ],
+  [
+    "Verify with Device",
+    ""
+  ],
+  [
+    "Verification failed. Please try again.",
+    ""
+  ],
+  [
+    "Verify to create a passkey",
+    ""
+  ],
+  [
+    "Use your device to verify passkey requests in this browser.",
+    ""
+  ],
+  [
+    "Enter your master password to change verification settings.",
+    ""
+  ],
+  [
+    "Verify with Master Password",
+    ""
+  ],
+  [
+    "Enable Device Verification",
+    ""
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3812,6 +3940,18 @@
     "Biometristä lukituksen avausta ei voitu käynnistää."
   ],
   [
+    "Save or cancel your changes before switching views.",
+    ""
+  ],
+  [
+    "Add Authenticator in Padloc",
+    ""
+  ],
+  [
+    "Show autofill options",
+    ""
+  ],
+  [
     "Please Log In",
     "Kirjaudu sisään"
   ],
@@ -3822,6 +3962,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Vastaavia tietueita: {0} (näet ne avaamalla lukituksen)"
+  ],
+  [
+    "Create New Item",
+    "Luo uusi tietue"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

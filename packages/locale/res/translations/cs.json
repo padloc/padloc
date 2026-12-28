@@ -936,6 +936,10 @@
     "Odeslat znovu"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "No item selected.",
     "Není vybrána žádná položka."
   ],
@@ -1118,6 +1122,10 @@
   [
     "New Item",
     "Nová položka"
+  ],
+  [
+    "Click to Sign In",
+    ""
   ],
   [
     "Click to fill",
@@ -2248,28 +2256,20 @@
     "Zobrazit skryté hodnoty, jako jsou hesla a čísla platebních karet, když na ně najedete myší."
   ],
   [
-    "Extension",
-    "Rozšíření"
+    "Could not open passkey verification.",
+    ""
   ],
   [
-    "Badge",
-    "Odznak"
-  ],
-  [
-    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Pokud tuto možnost zapnete, na ikoně rozšíření se zobrazí odznak s počtem položek odpovídajících aktivní kartě, pokud nějaké existují. POZNÁMKA: Změna se může projevit až za minutu."
-  ],
-  [
-    "Enable Badge",
-    "Zapnout odznak"
-  ],
-  [
-    "Autofill",
-    "Automatické vyplňování"
+    "Could not switch views. Please try again.",
+    ""
   ],
   [
     "Auto-Fill Button",
     ""
+  ],
+  [
+    "Extension",
+    "Rozšíření"
   ],
   [
     "Open Padloc In",
@@ -2277,6 +2277,14 @@
   ],
   [
     "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    ""
+  ],
+  [
+    "Popup",
+    ""
+  ],
+  [
+    "Sidebar",
     ""
   ],
   [
@@ -2288,6 +2296,18 @@
     ""
   ],
   [
+    "Hide Button",
+    ""
+  ],
+  [
+    "Expand on Click",
+    ""
+  ],
+  [
+    "Expand on Focus",
+    ""
+  ],
+  [
     "Always",
     "Vždy"
   ],
@@ -2296,28 +2316,52 @@
     "Při zaměření"
   ],
   [
-    "When clicked",
-    "Po kliknutí"
+    "Autofill",
+    "Automatické vyplňování"
   ],
   [
-    "Open in sidebar",
-    "Otevřít v postranním panelu"
-  ],
-  [
-    "Open popup",
-    "Otevřít okno"
-  ],
-  [
-    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
-    "Ikona otevře Padloc. Pro vyplnění polí vyberte účet ve vyskakovacím okně prohlížeče."
+    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Highlight matching inputs on hover",
     ""
   ],
   [
-    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    "Passkey Verification",
     ""
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    ""
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    ""
+  ],
+  [
+    "No extra verification",
+    ""
+  ],
+  [
+    "Use biometric verification",
+    ""
+  ],
+  [
+    "Require Master Password",
+    ""
+  ],
+  [
+    "Badge",
+    "Odznak"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    ""
+  ],
+  [
+    "Enable Badge",
+    "Zapnout odznak"
   ],
   [
     "Please enter your current password!",
@@ -3020,8 +3064,8 @@
     "Stránka se změnila nebo platnost požadavku vypršela. Otevřete Padloc znovu a opakujte akci."
   ],
   [
-    "Use passkey",
-    "Použít přístupový klíč"
+    "Use Passkey",
+    ""
   ],
   [
     "Fill Login",
@@ -3044,20 +3088,80 @@
     "Vyplnit uživatelské jméno"
   ],
   [
+    "Fill {0}",
+    ""
+  ],
+  [
+    "Open in popup",
+    ""
+  ],
+  [
+    "Open in sidebar",
+    "Otevřít v postranním panelu"
+  ],
+  [
+    "No matching items found",
+    ""
+  ],
+  [
+    "Create Item",
+    ""
+  ],
+  [
+    "Browse Items",
+    ""
+  ],
+  [
+    "View Item",
+    ""
+  ],
+  [
+    "Open In Padloc",
+    ""
+  ],
+  [
+    "Add Authenticator",
+    ""
+  ],
+  [
+    "Save authenticator in Padloc?",
+    ""
+  ],
+  [
+    "Save to",
+    "Uložit do"
+  ],
+  [
+    "Everyone with access to this shared vault will be able to generate codes.",
+    ""
+  ],
+  [
+    "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
+    ""
+  ],
+  [
+    "No editable vault is available for this authenticator.",
+    ""
+  ],
+  [
+    "Could not refresh the shared vault. Try again.",
+    ""
+  ],
+  [
+    "The page or item changed. Start setup again.",
+    ""
+  ],
+  [
+    "Could not confirm the authenticator was saved. Check your vault before trying again.",
+    ""
+  ],
+  [
     "One-Time Password",
     "Jednorázové heslo"
   ],
   [
-    "Fill Field",
-    ""
-  ],
-  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc nemohl požadavek dokončit. Zkontrolujte, zda lze trezor synchronizovat, nebo zvolte jiného poskytovatele."
-  ],
-  [
-    "Create New Item",
-    "Vytvořit novou položku"
   ],
   [
     "Saved passkey to {0}.",
@@ -3092,10 +3196,6 @@
     "V Padloc nejsou žádné odpovídající přístupové klíče."
   ],
   [
-    "Save to",
-    "Uložit do"
-  ],
-  [
     "Anyone with access to this vault can sign in with this passkey.",
     "Pomocí tohoto přístupového klíče se může přihlásit každý, kdo má přístup k tomuto trezoru."
   ],
@@ -3110,6 +3210,34 @@
   [
     "Use Another Provider",
     "Použít jiného poskytovatele"
+  ],
+  [
+    "Verify with Device",
+    ""
+  ],
+  [
+    "Verification failed. Please try again.",
+    ""
+  ],
+  [
+    "Verify to create a passkey",
+    ""
+  ],
+  [
+    "Use your device to verify passkey requests in this browser.",
+    ""
+  ],
+  [
+    "Enter your master password to change verification settings.",
+    ""
+  ],
+  [
+    "Verify with Master Password",
+    ""
+  ],
+  [
+    "Enable Device Verification",
+    ""
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3812,6 +3940,18 @@
     "Biometrické odemykání se nepodařilo spustit."
   ],
   [
+    "Save or cancel your changes before switching views.",
+    ""
+  ],
+  [
+    "Add Authenticator in Padloc",
+    ""
+  ],
+  [
+    "Show autofill options",
+    ""
+  ],
+  [
     "Please Log In",
     "Přihlaste se"
   ],
@@ -3822,6 +3962,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Odpovídající položky: {0} (pro zobrazení odemkněte aplikaci)"
+  ],
+  [
+    "Create New Item",
+    "Vytvořit novou položku"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

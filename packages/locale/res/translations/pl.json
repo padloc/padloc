@@ -936,6 +936,10 @@
     "Wyślij ponownie"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "No item selected.",
     "Nie wybrano żadnego elementu."
   ],
@@ -1118,6 +1122,10 @@
   [
     "New Item",
     "Nowy element"
+  ],
+  [
+    "Click to Sign In",
+    ""
   ],
   [
     "Click to fill",
@@ -2248,28 +2256,20 @@
     "Pokazuj ukryte wartości, takie jak hasła i numery kart kredytowych, po najechaniu na nie kursorem."
   ],
   [
-    "Extension",
-    "Rozszerzenie"
+    "Could not open passkey verification.",
+    ""
   ],
   [
-    "Badge",
-    "Plakietka"
-  ],
-  [
-    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Jeśli ta opcja jest włączona, ikona rozszerzenia będzie wyświetlać plakietkę z liczbą pasujących elementów (jeśli istnieją) dla aktualnie aktywnej karty. UWAGA: Zastosowanie zmiany tego ustawienia może potrwać do minuty."
-  ],
-  [
-    "Enable Badge",
-    "Włącz plakietkę"
-  ],
-  [
-    "Autofill",
-    "Autouzupełnianie"
+    "Could not switch views. Please try again.",
+    ""
   ],
   [
     "Auto-Fill Button",
     ""
+  ],
+  [
+    "Extension",
+    "Rozszerzenie"
   ],
   [
     "Open Padloc In",
@@ -2277,6 +2277,14 @@
   ],
   [
     "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    ""
+  ],
+  [
+    "Popup",
+    ""
+  ],
+  [
+    "Sidebar",
     ""
   ],
   [
@@ -2288,6 +2296,18 @@
     ""
   ],
   [
+    "Hide Button",
+    ""
+  ],
+  [
+    "Expand on Click",
+    ""
+  ],
+  [
+    "Expand on Focus",
+    ""
+  ],
+  [
     "Always",
     "Zawsze"
   ],
@@ -2296,28 +2316,52 @@
     "Po zaznaczeniu"
   ],
   [
-    "When clicked",
-    "Po kliknięciu"
+    "Autofill",
+    "Autouzupełnianie"
   ],
   [
-    "Open in sidebar",
-    "Otwórz na pasku bocznym"
-  ],
-  [
-    "Open popup",
-    "Otwórz okienko"
-  ],
-  [
-    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
-    "Ikona otwiera Padloc. Wybierz konto w okienku przeglądarki, aby uzupełnić pola."
+    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Highlight matching inputs on hover",
     ""
   ],
   [
-    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    "Passkey Verification",
     ""
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    ""
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    ""
+  ],
+  [
+    "No extra verification",
+    ""
+  ],
+  [
+    "Use biometric verification",
+    ""
+  ],
+  [
+    "Require Master Password",
+    ""
+  ],
+  [
+    "Badge",
+    "Plakietka"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    ""
+  ],
+  [
+    "Enable Badge",
+    "Włącz plakietkę"
   ],
   [
     "Please enter your current password!",
@@ -3020,8 +3064,8 @@
     "Strona się zmieniła lub żądanie wygasło. Otwórz Padloc ponownie i spróbuj jeszcze raz."
   ],
   [
-    "Use passkey",
-    "Użyj klucza dostępu"
+    "Use Passkey",
+    ""
   ],
   [
     "Fill Login",
@@ -3044,20 +3088,80 @@
     "Wstaw nazwę użytkownika"
   ],
   [
+    "Fill {0}",
+    ""
+  ],
+  [
+    "Open in popup",
+    ""
+  ],
+  [
+    "Open in sidebar",
+    "Otwórz na pasku bocznym"
+  ],
+  [
+    "No matching items found",
+    ""
+  ],
+  [
+    "Create Item",
+    ""
+  ],
+  [
+    "Browse Items",
+    ""
+  ],
+  [
+    "View Item",
+    ""
+  ],
+  [
+    "Open In Padloc",
+    ""
+  ],
+  [
+    "Add Authenticator",
+    ""
+  ],
+  [
+    "Save authenticator in Padloc?",
+    ""
+  ],
+  [
+    "Save to",
+    "Zapisz w"
+  ],
+  [
+    "Everyone with access to this shared vault will be able to generate codes.",
+    ""
+  ],
+  [
+    "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
+    ""
+  ],
+  [
+    "No editable vault is available for this authenticator.",
+    ""
+  ],
+  [
+    "Could not refresh the shared vault. Try again.",
+    ""
+  ],
+  [
+    "The page or item changed. Start setup again.",
+    ""
+  ],
+  [
+    "Could not confirm the authenticator was saved. Check your vault before trying again.",
+    ""
+  ],
+  [
     "One-Time Password",
     "Hasło jednorazowe"
   ],
   [
-    "Fill Field",
-    ""
-  ],
-  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc nie może zrealizować żądania. Sprawdź, czy sejf może się synchronizować, lub wybierz innego dostawcę."
-  ],
-  [
-    "Create New Item",
-    "Utwórz nowy element"
   ],
   [
     "Saved passkey to {0}.",
@@ -3092,10 +3196,6 @@
     "W Padloc nie ma pasujących kluczy dostępu."
   ],
   [
-    "Save to",
-    "Zapisz w"
-  ],
-  [
     "Anyone with access to this vault can sign in with this passkey.",
     "Każdy, kto ma dostęp do tego sejfu, może zalogować się za pomocą tego klucza dostępu."
   ],
@@ -3110,6 +3210,34 @@
   [
     "Use Another Provider",
     "Użyj innego dostawcy"
+  ],
+  [
+    "Verify with Device",
+    ""
+  ],
+  [
+    "Verification failed. Please try again.",
+    ""
+  ],
+  [
+    "Verify to create a passkey",
+    ""
+  ],
+  [
+    "Use your device to verify passkey requests in this browser.",
+    ""
+  ],
+  [
+    "Enter your master password to change verification settings.",
+    ""
+  ],
+  [
+    "Verify with Master Password",
+    ""
+  ],
+  [
+    "Enable Device Verification",
+    ""
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3812,6 +3940,18 @@
     "Nie udało się uruchomić odblokowania biometrycznego."
   ],
   [
+    "Save or cancel your changes before switching views.",
+    ""
+  ],
+  [
+    "Add Authenticator in Padloc",
+    ""
+  ],
+  [
+    "Show autofill options",
+    ""
+  ],
+  [
     "Please Log In",
     "Zaloguj się"
   ],
@@ -3822,6 +3962,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Pasujące elementy: {0} (odblokuj aplikację, aby je zobaczyć)"
+  ],
+  [
+    "Create New Item",
+    "Utwórz nowy element"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

@@ -29,6 +29,8 @@ import { FetchSender } from "./fetch";
 import { isMessage, Message } from "./message";
 import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "./unlock-state";
 import { ExtensionSessionStorage, restrictStorageAccess } from "./storage";
+import { managePort } from "./passkeys/verification-protocol";
+import { LocalVerification } from "./passkeys/local-verification";
 import { PasskeyProvider } from "./passkeys/provider";
 
 setPlatform(new BackgroundPlatform());
@@ -37,11 +39,21 @@ class ExtensionBackground {
     app = new App(new FetchSender(process.env.PL_SERVER_URL!));
     private _unlockStateStore = new UnlockStateStore(new ExtensionSessionStorage(), browser.alarms);
     private _biometricHandoff = new BiometricHandoff(browser, uuid);
+    private _verification = new LocalVerification(
+        browser,
+        (id) =>
+            this._run(async () =>
+                (await this._restoreUnlockState())?.unlockId === id ? this.app.account || undefined : undefined
+            ),
+        () => this.app.remembersMasterKey
+    );
     private _passkeys = new PasskeyProvider(
         browser,
         this.app,
         (fn) => this._run(fn),
-        async () => (await this._restoreUnlockState())?.unlockId
+        async () => (await this._restoreUnlockState())?.unlockId,
+        (request) => this._verification.request(request),
+        async () => !!this.app.account && this._verification.usesSession(this.app.account)
     );
     private _fills = new FillTransport();
     private _picker = new LoginPicker(
@@ -89,6 +101,35 @@ class ExtensionBackground {
         browser.runtime.onConnect.addListener((port) => {
             this._fills.connect(port);
             this._picker.connect(port);
+            if (port.name === managePort) {
+                const sender = port.sender;
+                if (
+                    sender?.id !== browser.runtime.id ||
+                    sender.tab ||
+                    (!this._isSidebar(sender) && sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html"))
+                )
+                    return port.disconnect();
+                const manage = (message: unknown) => {
+                    port.onMessage.removeListener(manage);
+                    const { accountId, mode } = (message || {}) as { accountId?: unknown; mode?: unknown };
+                    if (
+                        typeof accountId !== "string" ||
+                        (mode !== "session" && mode !== "biometric" && mode !== "password")
+                    )
+                        return port.disconnect();
+                    void this._run(() => this._restoreUnlockState())
+                        .then((unlock) =>
+                            unlock
+                                ? this._verification.request({ unlockId: unlock.unlockId, accountId, port, mode })
+                                : false
+                        )
+                        .catch(() => false)
+                        .finally(() => port.disconnect());
+                };
+                port.onMessage.addListener(manage);
+                return;
+            }
+            this._verification.connect(port);
             this._passkeys.connect(port);
         });
         // Register listeners synchronously on every worker start. Every handler
@@ -146,6 +187,7 @@ class ExtensionBackground {
                 return this._switchToPopup(msg.windowId).catch(() => false);
             }
             if (["loggedOut", "locked", "unlocked"].includes(msg.type)) {
+                this._verification.cancel();
                 this._picker.cancel();
                 this._viewRoutes.clear();
                 this._popupDestinations.clear();
@@ -479,6 +521,7 @@ class ExtensionBackground {
     private async _lock(includeLockedRequests = true) {
         this._viewRoutes.clear();
         this._picker.cancel();
+        this._verification.cancel();
         this._passkeys.cancelAll(includeLockedRequests);
         await this._biometricHandoff.cancel();
         await this._unlockStateStore.clear();

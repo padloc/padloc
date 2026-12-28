@@ -147,7 +147,7 @@ suite("Website passkey credentials", () => {
         assert.equal(verify("sha256", signed, publicKey, fromBase64Url(assertion.signature)), true);
     });
 
-    test("reuses the active vault unlock and cancels approval if the unlock expires or changes", async () => {
+    test("verifies required requests once, reuses only a request-specific unlock and rejects stale approvals", async () => {
         const origin = "https://example.test";
         const { passkey } = await generatePasskey({ rpId: "example.test", userHandle: "AQ", userName: "alex" });
         const vault = Object.assign(new Vault(), { id: "personal" });
@@ -167,17 +167,26 @@ suite("Website passkey credentials", () => {
         try {
             for (const [verification, session] of [
                 ["required", "active"],
+                ["required", "session"],
+                ["preferred", "session"],
+                ["discouraged", "session"],
+                ["required", "mode-changed"],
                 ["preferred", "active"],
                 ["discouraged", "active"],
                 ["required", "locked"],
+                ["required", "cancel"],
+                ["required", "during"],
                 ["required", "expired"],
                 ["required", "replaced"],
             ]) {
                 let unlockId: string | undefined = session === "locked" ? undefined : "existing";
+                const sessionMode = session === "session" || session === "mode-changed";
+                let optedIn = sessionMode;
                 let popup = "";
+                let checks = 0;
                 const browser = {
                     runtime: { id: "test", getURL: (path: string) => "chrome-extension://test/" + path },
-                    tabs: { get: async () => ({ active: true, windowId: 1 }) },
+                    tabs: { get: async () => ({ active: true, windowId: 1, url: origin }) },
                     windows: { get: async () => ({ focused: true, id: 1 }) },
                     action: {
                         setPopup: async (options: { popup: string }) => {
@@ -190,7 +199,16 @@ suite("Website passkey credentials", () => {
                     browser as any,
                     app,
                     (fn) => fn(),
-                    async () => unlockId
+                    async () => unlockId,
+                    async (request) => {
+                        checks++;
+                        assert.equal(request.origin, origin);
+                        assert.equal(request.unlockId, "existing");
+                        assert.ok(request.port?.name.startsWith(approvalPortPrefix));
+                        if (session === "during") unlockId = "other";
+                        return session !== "cancel";
+                    },
+                    async () => optedIn
                 );
                 const port = (name: string, sender: object, postMessage: (value: any) => void) => {
                     let send!: (value: unknown) => void;
@@ -210,22 +228,44 @@ suite("Website passkey credentials", () => {
                     return send;
                 };
                 const prompts: boolean[] = [];
+                let clicked = false;
                 function connectPopup() {
                     const url = browser.runtime.getURL(popup);
                     const token = new URL(url).searchParams.get("passkey");
-                    const send = port(approvalPortPrefix + token, { url }, (details: ApprovalDetails) => {
-                        prompts.push(details.locked);
-                        setImmediate(() => {
-                            if (details.locked) {
-                                unlockId = "fresh";
-                                send({ action: "resume", unlockId });
-                            } else {
-                                if (session === "expired") unlockId = undefined;
-                                if (session === "replaced") unlockId = "other";
-                                send({ action: "approve", choice: details.choices[0].id });
+                    let selected: string;
+                    const approve = () => {
+                        if (session === "expired") unlockId = undefined;
+                        if (session === "replaced") unlockId = "other";
+                        if (session === "mode-changed") optedIn = false;
+                        clicked = true;
+                        send({ action: "approve", choice: selected });
+                    };
+                    const send = port(
+                        approvalPortPrefix + token,
+                        { url },
+                        (details: ApprovalDetails | { verified: true }) => {
+                            if ("verified" in details) {
+                                assert.equal(checks, 1);
+                                assert.equal(clicked, false);
+                                return setImmediate(approve);
                             }
-                        });
-                    });
+                            prompts.push(details.locked);
+                            if (details.locked)
+                                return setImmediate(() => {
+                                    unlockId = "fresh";
+                                    send({ action: "resume", unlockId });
+                                });
+                            selected = details.choices[0].id;
+                            assert.equal(
+                                !!details.verifyBeforeSignIn,
+                                verification === "required" && session !== "locked" && !sessionMode
+                            );
+                            if (details.verifyBeforeSignIn) {
+                                // A premature approval cannot be replayed once verification completes.
+                                queueMicrotask(() => send({ action: "approve", choice: "premature" }));
+                            } else setImmediate(approve);
+                        }
+                    );
                 }
                 const result = await new Promise<CeremonyResult>((resolve) => {
                     const send = port(
@@ -240,15 +280,17 @@ suite("Website passkey credentials", () => {
                         userVerification: verification,
                     });
                 });
-                if (session === "expired" || session === "replaced") {
+                assert.equal(checks, verification === "required" && session !== "locked" && !sessionMode ? 1 : 0);
+                if (["expired", "replaced", "during", "cancel", "mode-changed"].includes(session)) {
                     assert.equal(result.status, "cancel");
                     continue;
                 }
+                assert.ok(clicked);
                 assert.equal(result.status, "success");
                 assert.deepEqual(prompts, session === "locked" ? [true, false] : [false]);
                 assert.equal(
                     fromBase64Url(result.credential.authenticatorData)[32],
-                    verification === "discouraged" ? 0x19 : 0x1d
+                    verification === "required" || (sessionMode && verification === "preferred") ? 0x1d : 0x19
                 );
             }
         } finally {

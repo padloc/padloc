@@ -188,14 +188,38 @@ hostname, putting personal matches first. Check the destination before saving.
 Choose **Create New Item** to enter a name and select a writable vault, then
 choose **Save Passkey**. For a sign-in test, unlock the same account in another
 browser or profile and start an explicit passkey sign-in on the site. Approve
-each request in the popup. Padloc uses the active vault unlock for required and
-preferred user verification. If the vault locks or the unlock session changes
+each request in the popup. If the vault locks or the unlock session changes
 before the request completes, Padloc cancels the request. Dismiss the popup to
 cancel, or choose **Use Another Provider** to use the browser's own provider.
 
 If the vault is locked, the toolbar popup shows Padloc's usual unlock screen.
 After unlocking, the popup shows matching passkeys and continues the current
 request. Credential details stay encrypted until the vault is unlocked.
+
+Under **Settings → Extension → Passkey Verification**, select a verification
+method for this browser. Changes require the current device or the master
+password. The choice is stored encrypted for the local account and does not
+change vault unlock.
+
+-   **Use biometric verification** uses the local device with a master password
+    fallback. An authenticated sync can reuse an existing biometric unlock
+    enrollment. Safari uses macOS device authentication directly.
+-   **Require Master Password** uses the master password locally.
+-   **No extra verification** treats the current unlocked session as user
+    verification, including when a site requires it. Anyone with access to the
+    unlocked vault can approve a sign-in. This mode is opt-in.
+
+When a site requires verification, an unlock for that request is sufficient.
+Otherwise the selected method applies. Preferred or omitted verification adds no
+prompt. The verified flag stays clear when verification is discouraged.
+Verification does not renew the unlock session.
+
+A website-initiated sign-in starts the device check when matching passkeys are
+available. Select **Sign In** to approve the chosen account. Selecting a passkey
+through autofill already approves that account. The same dialog handles
+verification in the originating sidebar or popup, or in the toolbar popup for
+the on-page picker. If the device check fails or is canceled, enter the master
+password in the drawer or retry with the fingerprint button.
 
 The extension validates the browser origin and constructs WebAuthn client data.
 Core signs the supplied client data hash and manages vault access. Registration
@@ -359,7 +383,11 @@ loading account state. Saved routes omit search terms, tags and authentication
 data. Switching between popup and sidebar can transfer the current search once
 in memory within the same window and unlock session.
 
-### Firefox authentication handoff
+In Firefox’s toolbar popup, select the fingerprint icon to start a device check.
+If Firefox dismisses the popup when the system prompt appears, use the master
+password or enroll a device from the sidebar.
+
+### Firefox vault unlock handoff
 
 Firefox can close toolbar popups when a WebAuthn prompt opens
 ([Mozilla bug](https://bugzilla.mozilla.org/show_bug.cgi?id=2026687)).

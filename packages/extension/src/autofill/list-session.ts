@@ -4,6 +4,9 @@ import type { LoginAction } from "@padloc/core/src/autofill";
 import type { ActiveTabActions } from "@padloc/app/src/elements/items-list";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { alert } from "@padloc/app/src/lib/dialog";
+import { openAutofillSignIn } from "../passkeys/dialog";
+import type { VerificationDialog } from "../passkeys/verify";
+import type { VerificationMessage } from "../passkeys/verification-protocol";
 import { listActions } from "./list";
 import { matchesItem } from "./options";
 import { sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
@@ -15,6 +18,7 @@ export class ListSession {
     private timer?: number;
     private closed = false;
     private busy = false;
+    private verification?: VerificationDialog;
     private chosenDetailItemId?: string;
     private shown = false;
     private previewing = false;
@@ -61,7 +65,7 @@ export class ListSession {
         private tab: Tabs.Tab,
         private field: FieldFocus | undefined,
         private show: (actions?: ActiveTabActions) => void,
-        private current: (detailItemId?: string) => boolean,
+        private current: (detailItemId?: string, verifying?: boolean) => boolean,
         private refresh: () => void,
         private highlight?: (role: LoginAction, detailItemId?: string) => () => void
     ) {
@@ -77,16 +81,29 @@ export class ListSession {
     }
 
     private message = async (message: unknown) => {
-        const data = message as Suggestions | FocusCheck | { result: Outcome };
+        const data = message as Suggestions | VerificationMessage | FocusCheck | { result: Outcome };
         if (this.closed) return;
         const tab = this.tab;
+        if ("verification" in data) {
+            if (!this.busy || !tab.url || data.verification.origin !== new URL(tab.url).origin) return this.close();
+            if (!this.verification) {
+                if (!this.current(this.chosenDetailItemId)) return this.close();
+                this.verification = openAutofillSignIn(() => {
+                    if (this.closed) return;
+                    this.close();
+                    this.refresh();
+                });
+            }
+            void this.verification.present(this.port, data.verification);
+            return;
+        }
         if ("focusToken" in data) {
             if (this.field) return;
             const [current] = await browser.tabs.query({ active: true, currentWindow: true });
             if (this.closed) return;
             const focused =
                 this.busy &&
-                this.current(this.chosenDetailItemId) &&
+                this.current(this.chosenDetailItemId, this.verification?.open) &&
                 current?.id === tab.id &&
                 current?.windowId === tab.windowId &&
                 current?.url === tab.url &&
@@ -165,12 +182,14 @@ export class ListSession {
 
     private lostFocus = () => {
         this.clearPreview();
-        if (this.busy) this.close();
+        if (this.busy && !this.verification) this.close();
     };
 
     close() {
         if (this.closed) return;
         this.closed = true;
+        this.verification?.dismiss();
+        this.verification = undefined;
         this.suggestions = undefined;
         clearTimeout(this.timer);
         window.removeEventListener("blur", this.lostFocus);

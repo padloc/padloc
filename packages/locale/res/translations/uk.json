@@ -936,6 +936,10 @@
     "Надіслати повторно"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "No item selected.",
     "Запис не вибрано."
   ],
@@ -1118,6 +1122,10 @@
   [
     "New Item",
     "Новий запис"
+  ],
+  [
+    "Click to Sign In",
+    ""
   ],
   [
     "Click to fill",
@@ -2248,28 +2256,20 @@
     "Показувати приховані значення, як-от паролі й номери кредитних карток, коли наводите на них вказівник."
   ],
   [
-    "Extension",
-    "Розширення"
+    "Could not open passkey verification.",
+    ""
   ],
   [
-    "Badge",
-    "Індикатор"
-  ],
-  [
-    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Якщо ввімкнути цю опцію, на піктограмі розширення з’явиться індикатор із кількістю записів, що відповідають активній вкладці, якщо такі є. ПРИМІТКА. Зміна може набути чинності протягом хвилини."
-  ],
-  [
-    "Enable Badge",
-    "Увімкнути індикатор"
-  ],
-  [
-    "Autofill",
-    "Автозаповнення"
+    "Could not switch views. Please try again.",
+    ""
   ],
   [
     "Auto-Fill Button",
     ""
+  ],
+  [
+    "Extension",
+    "Розширення"
   ],
   [
     "Open Padloc In",
@@ -2277,6 +2277,14 @@
   ],
   [
     "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    ""
+  ],
+  [
+    "Popup",
+    ""
+  ],
+  [
+    "Sidebar",
     ""
   ],
   [
@@ -2288,6 +2296,18 @@
     ""
   ],
   [
+    "Hide Button",
+    ""
+  ],
+  [
+    "Expand on Click",
+    ""
+  ],
+  [
+    "Expand on Focus",
+    ""
+  ],
+  [
     "Always",
     "Завжди"
   ],
@@ -2296,28 +2316,52 @@
     "У фокусі"
   ],
   [
-    "When clicked",
-    "Після натискання"
+    "Autofill",
+    "Автозаповнення"
   ],
   [
-    "Open in sidebar",
-    "Відкрити на бічній панелі"
-  ],
-  [
-    "Open popup",
-    "Відкрити спливне вікно"
-  ],
-  [
-    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
-    "Піктограма відкриває Padloc. Щоб заповнити поля, виберіть обліковий запис у спливному вікні браузера."
+    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Highlight matching inputs on hover",
     ""
   ],
   [
-    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    "Passkey Verification",
     ""
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    ""
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    ""
+  ],
+  [
+    "No extra verification",
+    ""
+  ],
+  [
+    "Use biometric verification",
+    ""
+  ],
+  [
+    "Require Master Password",
+    ""
+  ],
+  [
+    "Badge",
+    "Індикатор"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    ""
+  ],
+  [
+    "Enable Badge",
+    "Увімкнути індикатор"
   ],
   [
     "Please enter your current password!",
@@ -3020,8 +3064,8 @@
     "Сторінка змінилася або час запиту минув. Відкрийте Padloc ще раз і повторіть спробу."
   ],
   [
-    "Use passkey",
-    "Використати ключ доступу"
+    "Use Passkey",
+    ""
   ],
   [
     "Fill Login",
@@ -3044,20 +3088,80 @@
     "Вставити ім’я користувача"
   ],
   [
+    "Fill {0}",
+    ""
+  ],
+  [
+    "Open in popup",
+    ""
+  ],
+  [
+    "Open in sidebar",
+    "Відкрити на бічній панелі"
+  ],
+  [
+    "No matching items found",
+    ""
+  ],
+  [
+    "Create Item",
+    ""
+  ],
+  [
+    "Browse Items",
+    ""
+  ],
+  [
+    "View Item",
+    ""
+  ],
+  [
+    "Open In Padloc",
+    ""
+  ],
+  [
+    "Add Authenticator",
+    ""
+  ],
+  [
+    "Save authenticator in Padloc?",
+    ""
+  ],
+  [
+    "Save to",
+    "Зберегти в"
+  ],
+  [
+    "Everyone with access to this shared vault will be able to generate codes.",
+    ""
+  ],
+  [
+    "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
+    ""
+  ],
+  [
+    "No editable vault is available for this authenticator.",
+    ""
+  ],
+  [
+    "Could not refresh the shared vault. Try again.",
+    ""
+  ],
+  [
+    "The page or item changed. Start setup again.",
+    ""
+  ],
+  [
+    "Could not confirm the authenticator was saved. Check your vault before trying again.",
+    ""
+  ],
+  [
     "One-Time Password",
     "Одноразовий пароль"
   ],
   [
-    "Fill Field",
-    ""
-  ],
-  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc не вдалося виконати запит. Перевірте, чи можна синхронізувати сховище, або виберіть іншого постачальника."
-  ],
-  [
-    "Create New Item",
-    "Створити новий запис"
   ],
   [
     "Saved passkey to {0}.",
@@ -3092,10 +3196,6 @@
     "У Padloc немає відповідних ключів доступу."
   ],
   [
-    "Save to",
-    "Зберегти в"
-  ],
-  [
     "Anyone with access to this vault can sign in with this passkey.",
     "Кожен, хто має доступ до цього сховища, може ввійти за допомогою цього ключа доступу."
   ],
@@ -3110,6 +3210,34 @@
   [
     "Use Another Provider",
     "Вибрати іншого постачальника"
+  ],
+  [
+    "Verify with Device",
+    ""
+  ],
+  [
+    "Verification failed. Please try again.",
+    ""
+  ],
+  [
+    "Verify to create a passkey",
+    ""
+  ],
+  [
+    "Use your device to verify passkey requests in this browser.",
+    ""
+  ],
+  [
+    "Enter your master password to change verification settings.",
+    ""
+  ],
+  [
+    "Verify with Master Password",
+    ""
+  ],
+  [
+    "Enable Device Verification",
+    ""
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3812,6 +3940,18 @@
     "Не вдалося розпочати біометричне розблокування."
   ],
   [
+    "Save or cancel your changes before switching views.",
+    ""
+  ],
+  [
+    "Add Authenticator in Padloc",
+    ""
+  ],
+  [
+    "Show autofill options",
+    ""
+  ],
+  [
     "Please Log In",
     "Увійдіть"
   ],
@@ -3822,6 +3962,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "Відповідні записи: {0} (розблокуйте застосунок для перегляду)"
+  ],
+  [
+    "Create New Item",
+    "Створити новий запис"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

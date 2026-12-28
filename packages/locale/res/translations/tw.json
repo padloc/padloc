@@ -936,6 +936,10 @@
     "重新發送"
   ],
   [
+    "Fill Field",
+    ""
+  ],
+  [
     "No item selected.",
     "未選取項目。"
   ],
@@ -1118,6 +1122,10 @@
   [
     "New Item",
     "新項目"
+  ],
+  [
+    "Click to Sign In",
+    ""
   ],
   [
     "Click to fill",
@@ -2248,28 +2256,20 @@
     "將游標移到密碼、信用卡號等隱藏的值時，顯示其內容。"
   ],
   [
-    "Extension",
-    "擴充功能"
+    "Could not open passkey verification.",
+    ""
   ],
   [
-    "Badge",
-    "角標"
-  ],
-  [
-    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "啟用後，若目前的分頁有相符的項目，擴充功能圖示上就會顯示項目數量。注意：設定變更可能需要一分鐘才會生效。"
-  ],
-  [
-    "Enable Badge",
-    "啟用角標"
-  ],
-  [
-    "Autofill",
-    "自動填寫"
+    "Could not switch views. Please try again.",
+    ""
   ],
   [
     "Auto-Fill Button",
     ""
+  ],
+  [
+    "Extension",
+    "擴充功能"
   ],
   [
     "Open Padloc In",
@@ -2277,6 +2277,14 @@
   ],
   [
     "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    ""
+  ],
+  [
+    "Popup",
+    ""
+  ],
+  [
+    "Sidebar",
     ""
   ],
   [
@@ -2288,6 +2296,18 @@
     ""
   ],
   [
+    "Hide Button",
+    ""
+  ],
+  [
+    "Expand on Click",
+    ""
+  ],
+  [
+    "Expand on Focus",
+    ""
+  ],
+  [
     "Always",
     "一律顯示"
   ],
@@ -2296,28 +2316,52 @@
     "取得焦點時"
   ],
   [
-    "When clicked",
-    "點擊時"
+    "Autofill",
+    "自動填寫"
   ],
   [
-    "Open in sidebar",
-    "在側邊欄開啟"
-  ],
-  [
-    "Open popup",
-    "開啟彈出視窗"
-  ],
-  [
-    "The icon opens Padloc. Choose an account in the browser popup to fill it.",
-    "點選圖示開啟 Padloc。在瀏覽器彈出式視窗中選取帳號即可填寫。"
+    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    ""
   ],
   [
     "Highlight matching inputs on hover",
     ""
   ],
   [
-    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    "Passkey Verification",
     ""
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    ""
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    ""
+  ],
+  [
+    "No extra verification",
+    ""
+  ],
+  [
+    "Use biometric verification",
+    ""
+  ],
+  [
+    "Require Master Password",
+    ""
+  ],
+  [
+    "Badge",
+    "角標"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    ""
+  ],
+  [
+    "Enable Badge",
+    "啟用角標"
   ],
   [
     "Please enter your current password!",
@@ -3020,8 +3064,8 @@
     "頁面已變更或要求已過期。請重新開啟 Padloc 再試一次。"
   ],
   [
-    "Use passkey",
-    "使用通行密鑰"
+    "Use Passkey",
+    ""
   ],
   [
     "Fill Login",
@@ -3044,20 +3088,80 @@
     "填入使用者名稱"
   ],
   [
+    "Fill {0}",
+    ""
+  ],
+  [
+    "Open in popup",
+    ""
+  ],
+  [
+    "Open in sidebar",
+    "在側邊欄開啟"
+  ],
+  [
+    "No matching items found",
+    ""
+  ],
+  [
+    "Create Item",
+    ""
+  ],
+  [
+    "Browse Items",
+    ""
+  ],
+  [
+    "View Item",
+    ""
+  ],
+  [
+    "Open In Padloc",
+    ""
+  ],
+  [
+    "Add Authenticator",
+    ""
+  ],
+  [
+    "Save authenticator in Padloc?",
+    ""
+  ],
+  [
+    "Save to",
+    "儲存至"
+  ],
+  [
+    "Everyone with access to this shared vault will be able to generate codes.",
+    ""
+  ],
+  [
+    "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
+    ""
+  ],
+  [
+    "No editable vault is available for this authenticator.",
+    ""
+  ],
+  [
+    "Could not refresh the shared vault. Try again.",
+    ""
+  ],
+  [
+    "The page or item changed. Start setup again.",
+    ""
+  ],
+  [
+    "Could not confirm the authenticator was saved. Check your vault before trying again.",
+    ""
+  ],
+  [
     "One-Time Password",
     "一次性密碼"
   ],
   [
-    "Fill Field",
-    ""
-  ],
-  [
     "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     "Padloc 無法完成要求。請確認密碼庫能否同步，或選擇其他提供者。"
-  ],
-  [
-    "Create New Item",
-    "建立新項目"
   ],
   [
     "Saved passkey to {0}.",
@@ -3092,10 +3196,6 @@
     "Padloc 中沒有相符的通行密鑰。"
   ],
   [
-    "Save to",
-    "儲存至"
-  ],
-  [
     "Anyone with access to this vault can sign in with this passkey.",
     "所有能存取此密碼庫的人都能使用這把通行密鑰登入。"
   ],
@@ -3110,6 +3210,34 @@
   [
     "Use Another Provider",
     "使用其他提供者"
+  ],
+  [
+    "Verify with Device",
+    ""
+  ],
+  [
+    "Verification failed. Please try again.",
+    ""
+  ],
+  [
+    "Verify to create a passkey",
+    ""
+  ],
+  [
+    "Use your device to verify passkey requests in this browser.",
+    ""
+  ],
+  [
+    "Enter your master password to change verification settings.",
+    ""
+  ],
+  [
+    "Verify with Master Password",
+    ""
+  ],
+  [
+    "Enable Device Verification",
+    ""
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3812,6 +3940,18 @@
     "無法啟動生物辨識解鎖。"
   ],
   [
+    "Save or cancel your changes before switching views.",
+    ""
+  ],
+  [
+    "Add Authenticator in Padloc",
+    ""
+  ],
+  [
+    "Show autofill options",
+    ""
+  ],
+  [
     "Please Log In",
     "請登入"
   ],
@@ -3822,6 +3962,10 @@
   [
     "Matching items: {0} (unlock to view)",
     "符合的項目：{0} 個（解鎖後即可查看）"
+  ],
+  [
+    "Create New Item",
+    "建立新項目"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

@@ -1,10 +1,11 @@
 import { formatDateTime } from "@padloc/app/src/lib/util";
-import { Dialog } from "@padloc/app/src/elements/dialog";
+import { connectVerification, openVerification, VerificationDialog } from "./verify";
+import { verificationPort } from "./verification-protocol";
 import { optionRow } from "@padloc/app/src/elements/select-options";
 import { Input } from "@padloc/app/src/elements/input";
 import { Select } from "@padloc/app/src/elements/select";
 import "@padloc/app/src/elements/button";
-import { credentialStyles, credentialPrompt, itemOption, createItemOption, newItemFields } from "../credential-dialog";
+import { credentialPrompt, itemOption, createItemOption, newItemFields } from "../credential-dialog";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { css, html, nothing } from "lit";
 import { customElement, query, state } from "lit/decorators.js";
@@ -12,10 +13,7 @@ import browser, { Runtime } from "webextension-polyfill";
 import { ApprovalDetails, ApprovalMessage, SavedItem, approvalPortPrefix } from "./protocol";
 
 @customElement("pl-passkey-approval")
-export class PasskeyApprovalDialog extends Dialog<void, void> {
-    readonly hideApp = true;
-    dismissOnTapOutside = false;
-
+export class PasskeyApprovalDialog extends VerificationDialog {
     @state()
     private _details?: ApprovalDetails;
 
@@ -43,12 +41,15 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
     @query("#account")
     private _account?: Select<string>;
 
+    // A site request owns the popup. Autofill only borrows its current view.
+    private _ownsPopup = false;
     private _port?: Runtime.Port;
+    // Only a password submitted with Sign In carries an explicit account choice.
+    private _passwordChoice?: string;
     private _openItem?: (id: string) => void;
 
     static styles = [
-        ...Dialog.styles,
-        credentialStyles,
+        ...VerificationDialog.styles,
         css`
             .saved-item {
                 color: var(--passkey-color);
@@ -69,6 +70,7 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
     }
 
     connect(token: string, showUnlock: () => void, openItem: (id: string) => void) {
+        this._ownsPopup = true;
         this._openItem = openItem;
         const port = browser.runtime.connect({ name: approvalPortPrefix + token });
         this._port = port;
@@ -79,12 +81,56 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
         });
         port.onMessage.addListener((data) => {
             const message = data as ApprovalMessage;
+            if (this._port !== port) return;
+            if ("focusToken" in message) {
+                const focused =
+                    this.open &&
+                    this._busy &&
+                    document.hasFocus() &&
+                    document.visibilityState === "visible" &&
+                    browser.extension.getViews({ type: "popup" }).includes(window);
+                return port.postMessage({ focusToken: message.focusToken, focused });
+            }
+            if ("verified" in message) {
+                if (!this.open || !this._details?.verifyBeforeSignIn || !this.verification) return this.done();
+                // Keep the worker alive until Sign In, dismissal or the original request deadline.
+                this.resetVerification(true);
+                this._details = { ...this._details, verifyBeforeSignIn: false };
+                const choice = this._passwordChoice;
+                this._passwordChoice = undefined;
+                if (choice !== undefined) {
+                    this._busy = true;
+                    port.postMessage({ action: "approve", choice });
+                }
+                return;
+            }
+            if ("verification" in message) {
+                const prompt = message.verification;
+                const details = this._details;
+                if (
+                    !this.open ||
+                    !details ||
+                    details.locked ||
+                    prompt.stage !== "verify" ||
+                    prompt.origin !== details.origin ||
+                    prompt.operation !== details.operation ||
+                    (details.operation === "get" ? !details.verifyBeforeSignIn : !this._busy)
+                )
+                    return this.done();
+                this._passwordChoice = undefined;
+                void this.present(port, prompt);
+                return;
+            }
+            this._passwordChoice = undefined;
+            this.resetVerification();
             this._busy = false;
             if ("savedItem" in message) {
                 this._port = undefined;
                 port.disconnect();
                 this._savedItem = message.savedItem;
             } else if ("error" in message) {
+                if (message.verifyBeforeSignIn && this._details)
+                    this._details = { ...this._details, verifyBeforeSignIn: true };
                 this._error = $l(
                     "Padloc could not complete the request. Check that the vault can sync, or choose another provider."
                 );
@@ -106,7 +152,7 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
         super.done();
         this._port?.disconnect();
         this._port = undefined;
-        window.close();
+        if (this._ownsPopup) window.close();
     }
 
     private async _showSavedItem() {
@@ -119,12 +165,21 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
     }
 
     private _approve() {
+        if (!this._details && this.verification?.operation === "get") {
+            // The picker already submitted the choice. Only answer its challenge.
+            this.verifyPassword();
+            return;
+        }
         if (this._busy || !this._details || this._details.locked || !this._port) return;
         const choice =
             this._account?.value ??
             this._details.choices[0]?.id ??
             (this._details.operation === "create" ? "" : undefined);
         if (choice === undefined) return;
+        if (this._details.verifyBeforeSignIn) {
+            if (this.verifyPassword()) this._passwordChoice = choice;
+            return;
+        }
         const newItem = this._details.operation === "create" && choice === "";
         // Older workers ignore itemName and save a generated name instead.
         if (newItem && (!this._details.itemName || !this._itemName?.reportValidity())) return;
@@ -156,6 +211,7 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
     }
 
     renderContent() {
+        if (this.verification && this._details?.operation === "create") return super.renderContent();
         if (this._savedItem) {
             const { id, name } = this._savedItem;
             // A running background worker may predate the icon in the save response.
@@ -179,16 +235,26 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                 </footer>
             `;
         }
-        const details = this._details;
+        const selected = !this._details && this.verification?.operation === "get" ? this.verification : undefined;
+        const details: ApprovalDetails | undefined = selected?.origin
+            ? {
+                  operation: "get",
+                  origin: selected.origin,
+                  locked: false,
+                  choices: [],
+                  userName: selected.userName,
+                  verifyBeforeSignIn: true,
+              }
+            : this._details;
         if (!details || details.locked) return html``;
         const create = details.operation === "create";
-        const userName = create ? details.userName : details.choices.length === 1 ? details.choices[0].name : undefined;
+        const userName = details.userName ?? (details.choices.length === 1 ? details.choices[0].name : undefined);
         const showName = create && this._selectedIndex === details.choices.length;
         const shared =
             create &&
             (showName ? details.vaults?.[this._vaultIndex]?.shared : details.choices[this._selectedIndex]?.shared);
         const needsReload = showName && !details.itemName;
-        const canApprove = create || details.choices.length > 0;
+        const canApprove = create || !!selected || details.choices.length > 0;
         return html`
             ${this.renderHeader(create ? $l("Save Passkey") : $l("Sign In"), "passkey")}
             <div class="dialog-body">
@@ -199,13 +265,14 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                             : canApprove
                             ? $l("Use passkey to sign in?")
                             : $l("No matching passkeys in Padloc."),
-                        new URL(details.origin).hostname,
+                        details.origin.startsWith("https://") ? new URL(details.origin).host : details.origin,
                         userName
                     )}
                     ${create || details.choices.length > 1 || details.choices[0]?.shared
                         ? html`<div class="vertical layout">
                               <pl-select
                                   id="account"
+                                  ?disabled=${this._busy || this._passwordChoice !== undefined}
                                   .label=${create ? $l("Save to") : $l("Passkey")}
                                   .options=${this._options(details)}
                                   .selectedIndex=${this._selectedIndex}
@@ -234,6 +301,7 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                               ${$l("Anyone with access to this vault can sign in with this passkey.")}
                           </div>`
                         : nothing}
+                    ${details.verifyBeforeSignIn ? this.renderPasswordDrawer(this._approve) : nothing}
                     <div class="small error" role="alert" ?hidden=${!needsReload && !this._error}>
                         ${needsReload
                             ? $l(
@@ -248,18 +316,22 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
                     id="approve"
                     class="primary"
                     ?hidden=${!canApprove}
-                    ?disabled=${this._busy || needsReload}
+                    ?disabled=${this._busy ||
+                    needsReload ||
+                    (details.verifyBeforeSignIn && (this.verifying || !this.showPassword))}
                     @click=${this._approve}
                 >
                     ${this._busy ? $l("Working…") : create ? $l("Save Passkey") : $l("Sign In")}
                 </pl-button>
-                <pl-button
-                    id="native"
-                    ?disabled=${this._busy}
-                    @click=${() => this._port?.postMessage({ action: "native" })}
-                >
-                    ${$l("Use Another Provider")}
-                </pl-button>
+                ${selected
+                    ? nothing
+                    : html`<pl-button
+                          id="native"
+                          ?disabled=${this._busy}
+                          @click=${() => this._port?.postMessage({ action: "native" })}
+                      >
+                          ${$l("Use Another Provider")}
+                      </pl-button>`}
                 <pl-button id="cancel" class="transparent" ?disabled=${this._busy} @click=${() => this.done()}>
                     ${$l("Cancel")}
                 </pl-button>
@@ -267,3 +339,9 @@ export class PasskeyApprovalDialog extends Dialog<void, void> {
         `;
     }
 }
+
+// The worker retains the selected credential. Both autofill surfaces only
+// need the account label and the verification challenge for that selection.
+export const openAutofillSignIn = (onClose: () => void) => openVerification(new PasskeyApprovalDialog(), onClose);
+export const verifyInline = (token: string) =>
+    connectVerification(verificationPort + token, new PasskeyApprovalDialog());

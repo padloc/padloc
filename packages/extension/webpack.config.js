@@ -87,6 +87,12 @@ const ui = {
             PL_EXTENSION_BROWSER: browserTarget,
             PL_EXTENSION_INLINE_PICKER: "0",
             PL_WEB_EXTENSION_FIREFOX_ID: process.env.PL_WEB_EXTENSION_FIREFOX_ID || "",
+            PL_WEB_EXTENSION_WEBAUTHN_RP_ID: process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID || "",
+            PL_FIREFOX_VERIFICATION_ORIGIN: process.env.PL_WEB_EXTENSION_FIREFOX_ID
+                ? require("./scripts/firefox-webauthn-origin").firefoxWebAuthnOrigin(
+                      process.env.PL_WEB_EXTENSION_FIREFOX_ID
+                  )
+                : "",
             PL_SERVER_URL: serverUrl,
             PL_BILLING_ENABLED: null,
             PL_BILLING_DISABLE_PAYMENT: null,

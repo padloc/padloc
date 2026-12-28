@@ -4,7 +4,8 @@ import { CryptoProvider } from "./crypto";
 import { Err, ErrorCode } from "./error";
 import { StubCryptoProvider } from "./stub-crypto-provider";
 import { Storage, MemoryStorage } from "./storage";
-import { AccountStatus, AuthPurpose, AuthType } from "./auth";
+import type { Account } from "./account";
+import { AccountStatus, AuthPurpose, AuthType, PlatformCredential } from "./auth";
 import { AccountProvisioning } from "./provisioning";
 import { StartAuthRequestResponse } from "./api";
 import { PBES2Container } from "./container";
@@ -73,10 +74,18 @@ export class StubBiometricKeyStore {
     }
 }
 
+export type PasskeyVerificationMode = "session" | "biometric" | "password";
+
 /**
  * Generic interface for various platform APIs
  */
 export interface Platform {
+    passkeyVerification?: {
+        mode(account: Account, enrolled: boolean): Promise<PasskeyVerificationMode>;
+        manage(accountId: string, mode: PasskeyVerificationMode): Promise<void>;
+        subscribe(accountId: string, changed: () => void): () => void;
+        reuse(account: Account, credential?: PlatformCredential): Promise<void>;
+    };
     /** Available in the extension's main views when the browser supports both. */
     extensionView?: {
         preferred: "popup" | "sidebar";

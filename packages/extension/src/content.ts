@@ -1,4 +1,4 @@
-import { passkeyDemoOrigin } from "./passkeys/protocol";
+import { passkeyDemoOrigin, ceremonyTimeout } from "./passkeys/protocol";
 import { observeConditional } from "./passkeys/conditional";
 import { ShortcutTarget } from "./autofill/shortcut";
 import { installInlineLauncher } from "./autofill/inline";
@@ -108,12 +108,13 @@ function install(demo: boolean) {
         const highlight = new InputHighlight();
         const clearHighlight = () => highlight.clear();
         document.addEventListener("visibilitychange", clearHighlight);
-        const until = Date.now() + lifetime;
+        let until = Date.now() + lifetime;
+        let verifying = false;
         const close = () => {
             cleanup();
             port.disconnect();
         };
-        const timer = setTimeout(close, lifetime);
+        let timer = setTimeout(close, lifetime);
         const cleanup = () => {
             clearTimeout(timer);
             document.removeEventListener("visibilitychange", clearHighlight);
@@ -131,10 +132,34 @@ function install(demo: boolean) {
                 else clearHighlight();
                 return;
             }
+            // The toolbar popup can dismiss the inline picker. Consume its trusted
+            // gesture first and retain authorization only for this exact assertion.
+            if (
+                msg?.verifyPasskey &&
+                !verifying &&
+                pending?.request.userVerification === "required" &&
+                current() &&
+                Date.now() < until &&
+                prepared &&
+                prepared.unchanged() &&
+                eligible() &&
+                (!panel || panel.valid()) &&
+                (!inline || (inline.approved() && inline.acceptsPasskey()))
+            ) {
+                verifying = true;
+                clearTimeout(timer);
+                until = Date.now() + ceremonyTimeout;
+                timer = setTimeout(close, ceremonyTimeout);
+                port.postMessage("verificationReady");
+                return;
+            }
             cleanup();
             const valid =
                 current() &&
-                (!inline ||
+                (!verifying || (!!msg.assertion && !msg.values && !msg.manualText)) &&
+                (!msg.assertion || verifying || pending?.request.userVerification !== "required") &&
+                (verifying ||
+                    !inline ||
                     (!msg.manualText &&
                         inline.approved() &&
                         (msg.assertion ? inline.acceptsPasskey() : inline.accepts(msg.values, msg.only)))) &&
@@ -145,7 +170,7 @@ function install(demo: boolean) {
                         !msg.only &&
                         /^\d{6}$/.test(msg.values?.totp) &&
                         Object.keys(msg.values).length === 1)) &&
-                (!panel || panel.valid()) &&
+                (verifying || !panel || panel.valid()) &&
                 (!shortcut || (!msg.assertion && !msg.manualText)) &&
                 (!msg.manualText || (!role && allowsText(targets))) &&
                 Date.now() < Math.min(until, msg.expires);

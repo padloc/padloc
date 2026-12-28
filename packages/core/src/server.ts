@@ -830,7 +830,7 @@ export class Controller extends API {
         return new AuthInfo({
             serverCapabilities: [...this.server.capabilities],
             trustedDevices: auth.trustedDevices,
-            authenticators: auth.authenticators,
+            authenticators: auth.authenticators.map((authenticator) => authenticator.info),
             mfaOrder: auth.mfaOrder,
             sessions: auth.sessions,
             keyStoreEntries: auth.keyStoreEntries,

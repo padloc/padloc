@@ -12,7 +12,7 @@ import { bytesToBase64, base64ToBytes } from "@padloc/core/src/encoding";
 import { restrictStorageAccess } from "./storage";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
-import type { PasskeyApprovalDialog } from "./passkeys/dialog";
+import { PasskeyApprovalDialog, verifyInline } from "./passkeys/dialog";
 
 import { Sidebar, isSidebar, viewButton, extensionView } from "./sidebar";
 import { canRestorePath, persistentRoute, preferredView, routeKey, viewKey } from "./view";
@@ -84,12 +84,12 @@ export class ExtensionApp extends App {
     private _connectList(id: string, tab: Tabs.Tab, field?: FieldFocus) {
         this._listSession?.close();
         if (this._unlockId !== id || this.app.state.locked || !tab.url || !pickerOrigin(tab.url)) return;
-        const current = (detailItemId?: string): boolean =>
+        const current = (detailItemId?: string, verifying = false): boolean =>
             this._listSession === session &&
             this._unlockId === id &&
             !this.app.state.locked &&
             !this._items?.selecting &&
-            !this.classList.contains("dialog-open") &&
+            (verifying || !this.classList.contains("dialog-open")) &&
             canAutofill(this.router.path, this.router.params, detailItemId);
         const session: ListSession = new ListSession(
             this.app,
@@ -181,6 +181,7 @@ export class ExtensionApp extends App {
     private _handoffLoaded = false;
     private _handoffRunning = false;
 
+    private readonly _verificationToken = new URLSearchParams(location.search).get("verify");
     private get _passkeyApprovalToken() {
         return new URLSearchParams(window.location.search).get(approvalPopupParam);
     }
@@ -312,6 +313,8 @@ export class ExtensionApp extends App {
     };
 
     private _activity = async (event?: Event) => {
+        // A verification challenge must not extend the existing unlock.
+        if (this.querySelector("pl-passkey-verification[open], pl-passkey-approval[open]")) return;
         if (isSidebar && (!event?.isTrusted || !document.hasFocus())) return;
         const id = this._unlockId;
         if (!id || Date.now() - this._lastActivitySent < 1000) {
@@ -419,18 +422,23 @@ export class ExtensionApp extends App {
     async load() {
         await restrictStorageAccess();
         const passkeyApprovalToken = this._passkeyApprovalToken;
-        if (passkeyApprovalToken) {
+        const verifyToken = this._verificationToken;
+        if (passkeyApprovalToken || verifyToken) {
             // Read the snapshot without starting a second popup sync. If
             // needed, the existing unlock screen takes over before approval.
-            const { PasskeyApprovalDialog } = await import("./passkeys/dialog");
             await this.app.load(false);
             const spinner = document.querySelector<HTMLElement>(".spinner");
             if (spinner) spinner.style.display = "none";
             this.classList.add("loaded");
+            if (verifyToken) {
+                await verifyInline(verifyToken);
+                window.close();
+                return;
+            }
             const approval = (this._passkeyApproval = new PasskeyApprovalDialog());
             this.appendChild(approval);
             approval.connect(
-                passkeyApprovalToken,
+                passkeyApprovalToken!,
                 () => this.router.go("unlock", undefined, true),
                 (id) => void this._openSavedPasskey(id)
             );
@@ -592,6 +600,7 @@ export class ExtensionApp extends App {
     }
 
     async stateChanged() {
+        if (this._verificationToken) return;
         if (this._passkeyApprovalToken) {
             this.requestUpdate();
             const { locked, loggedIn } = this.app.state;
