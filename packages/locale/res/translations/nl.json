@@ -1120,8 +1120,28 @@
     "Ongeldige QR-code"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Kan deze link niet openen. Controleer het adres en probeer het opnieuw."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Openen van link mislukt"
+  ],
+  [
     "New Item",
     "Nieuw item"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Klik om te kopiëren"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Klik om in te vullen"
-  ],
-  [
-    "Click to copy",
-    "Klik om te kopiëren"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Items verplaatsen mislukt"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Openen van link mislukt"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Update mislukt"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Kan deze link niet openen. Controleer het adres en probeer het opnieuw."
   ],
   [
     "A QR scan is already running.",

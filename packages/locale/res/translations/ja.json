@@ -1120,8 +1120,28 @@
     "無効な QR コード"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "このリンクを開けませんでした。アドレスを確認し、もう一度お試しください。"
+  ],
+  [
+    "Couldn’t Open Link",
+    "リンクを開けませんでした"
+  ],
+  [
     "New Item",
     "新規アイテム"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "クリックでコピー"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "クリックで入力"
-  ],
-  [
-    "Click to copy",
-    "クリックでコピー"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "アイテムを移動できませんでした"
-  ],
-  [
-    "Couldn’t Open Link",
-    "リンクを開けませんでした"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "アップデートに失敗しました"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "このリンクを開けませんでした。アドレスを確認し、もう一度お試しください。"
   ],
   [
     "A QR scan is already running.",

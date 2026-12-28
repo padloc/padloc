@@ -1120,8 +1120,28 @@
     "Неважечки QR-код"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Врската не може да се отвори. Проверете ја адресата и обидете се повторно."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Отворањето на врската не успеа"
+  ],
+  [
     "New Item",
     "Нова ставка"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Кликнете за копирање"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Кликнете за пополнување"
-  ],
-  [
-    "Click to copy",
-    "Кликнете за копирање"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Ставките не може да се преместат"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Отворањето на врската не успеа"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Ажурирањето не успеа"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Врската не може да се отвори. Проверете ја адресата и обидете се повторно."
   ],
   [
     "A QR scan is already running.",

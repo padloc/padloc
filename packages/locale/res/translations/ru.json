@@ -1120,8 +1120,28 @@
     "Недействительный QR-код"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Не удалось открыть ссылку. Проверьте адрес и попробуйте ещё раз."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Не удалось открыть ссылку"
+  ],
+  [
     "New Item",
     "Новая запись"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Нажмите для копирования"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Нажмите для заполнения"
-  ],
-  [
-    "Click to copy",
-    "Нажмите для копирования"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Не удалось переместить записи"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Не удалось открыть ссылку"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Не удалось обновить приложение"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Не удалось открыть ссылку. Проверьте адрес и попробуйте ещё раз."
   ],
   [
     "A QR scan is already running.",

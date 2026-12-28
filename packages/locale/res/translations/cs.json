@@ -1120,8 +1120,28 @@
     "Neplatný QR kód"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Odkaz se nepodařilo otevřít. Zkontrolujte adresu a zkuste to znovu."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Odkaz se nepodařilo otevřít"
+  ],
+  [
     "New Item",
     "Nová položka"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Kopírovat kliknutím"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Vyplnit kliknutím"
-  ],
-  [
-    "Click to copy",
-    "Kopírovat kliknutím"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Položky se nepodařilo přesunout"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Odkaz se nepodařilo otevřít"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Aktualizace se nezdařila"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Odkaz se nepodařilo otevřít. Zkontrolujte adresu a zkuste to znovu."
   ],
   [
     "A QR scan is already running.",

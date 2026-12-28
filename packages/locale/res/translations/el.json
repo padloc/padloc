@@ -1120,8 +1120,28 @@
     "Μη έγκυρος κωδικός QR"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Δεν ήταν δυνατό το άνοιγμα αυτού του συνδέσμου. Ελέγξτε τη διεύθυνση και δοκιμάστε ξανά."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Αποτυχία ανοίγματος συνδέσμου"
+  ],
+  [
     "New Item",
     "Νέο στοιχείο"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Κλικ για αντιγραφή"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Κλικ για συμπλήρωση"
-  ],
-  [
-    "Click to copy",
-    "Κλικ για αντιγραφή"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Αδυναμία μετακίνησης στοιχείων"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Αποτυχία ανοίγματος συνδέσμου"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Αποτυχία ενημέρωσης"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Δεν ήταν δυνατό το άνοιγμα αυτού του συνδέσμου. Ελέγξτε τη διεύθυνση και δοκιμάστε ξανά."
   ],
   [
     "A QR scan is already running.",

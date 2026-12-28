@@ -1120,8 +1120,28 @@
     "Недійсний QR-код"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Не вдалося відкрити посилання. Перевірте адресу й спробуйте ще раз."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Не вдалося відкрити посилання"
+  ],
+  [
     "New Item",
     "Новий запис"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Натисніть, щоб скопіювати"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Натисніть, щоб заповнити"
-  ],
-  [
-    "Click to copy",
-    "Натисніть, щоб скопіювати"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Не вдалося перемістити записи"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Не вдалося відкрити посилання"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Не вдалося оновити"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Не вдалося відкрити посилання. Перевірте адресу й спробуйте ще раз."
   ],
   [
     "A QR scan is already running.",

@@ -1120,8 +1120,28 @@
     "Ogiltig QR-kod"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Det gick inte att öppna länken. Kontrollera adressen och försök igen."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Det gick inte att öppna länken"
+  ],
+  [
     "New Item",
     "Ny post"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Klicka för att kopiera"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Klicka för att fylla i"
-  ],
-  [
-    "Click to copy",
-    "Klicka för att kopiera"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Det gick inte att flytta posterna"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Det gick inte att öppna länken"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Uppdateringen misslyckades"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Det gick inte att öppna länken. Kontrollera adressen och försök igen."
   ],
   [
     "A QR scan is already running.",

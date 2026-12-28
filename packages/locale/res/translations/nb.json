@@ -1120,8 +1120,28 @@
     "Ugyldig QR-kode"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Kunne ikke åpne lenken. Kontroller adressen og prøv igjen."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Kunne ikke åpne lenken"
+  ],
+  [
     "New Item",
     "Nytt element"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Klikk for å kopiere"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Klikk for å fylle ut"
-  ],
-  [
-    "Click to copy",
-    "Klikk for å kopiere"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Kunne ikke flytte elementene"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Kunne ikke åpne lenken"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Oppdateringen mislyktes"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Kunne ikke åpne lenken. Kontroller adressen og prøv igjen."
   ],
   [
     "A QR scan is already running.",

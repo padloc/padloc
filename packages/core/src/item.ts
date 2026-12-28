@@ -62,6 +62,25 @@ export interface FieldDef {
     actions?: { icon: string; label: string; action: (value: string) => void }[];
 }
 
+/** Open a saved web address, including bare hosts with an optional port. */
+export function openFieldUrl(value: string): boolean {
+    const address = value.trim();
+    if (!address || /[\\\r\n\t]/.test(address)) return false;
+    const hostAndPath = address.replace(/^https?:\/\//i, "");
+    if (!hostAndPath || /^[/?#]/.test(hostAndPath)) return false;
+    // A colon in a bare address must introduce a port, not another URL scheme.
+    if (/^[a-z][a-z\d+.-]*:(?!\d+(?:[/?#]|$))/i.test(hostAndPath)) return false;
+    let url: URL;
+    try {
+        url = new URL(/^http:\/\//i.test(address) ? address : `https://${hostAndPath}`);
+    } catch {
+        return false;
+    }
+    if (url.username || url.password) return false;
+    openExternalUrl(url.href);
+    return true;
+}
+
 /** Available field types and respective meta data (order matters for pattern matching) */
 export const FIELD_DEFS: { [t in FieldType]: FieldDef } = {
     [FieldType.Username]: {
@@ -114,7 +133,7 @@ export const FIELD_DEFS: { [t in FieldType]: FieldDef } = {
             {
                 icon: "web",
                 label: $l("Open"),
-                action: (value: string) => openExternalUrl(value.startsWith("http") ? value : `https://${value}`),
+                action: openFieldUrl,
             },
         ],
     },

@@ -1120,8 +1120,28 @@
     "잘못된 QR 코드"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "이 링크를 열지 못했습니다. 주소를 확인한 후 다시 시도하세요."
+  ],
+  [
+    "Couldn’t Open Link",
+    "링크 열기 실패"
+  ],
+  [
     "New Item",
     "새 항목"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "클릭하여 복사"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "클릭하여 입력"
-  ],
-  [
-    "Click to copy",
-    "클릭하여 복사"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "항목을 이동할 수 없습니다"
-  ],
-  [
-    "Couldn’t Open Link",
-    "링크 열기 실패"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "업데이트 실패"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "이 링크를 열지 못했습니다. 주소를 확인한 후 다시 시도하세요."
   ],
   [
     "A QR scan is already running.",

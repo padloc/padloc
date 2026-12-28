@@ -1120,7 +1120,27 @@
     ""
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    ""
+  ],
+  [
+    "Couldn’t Open Link",
+    ""
+  ],
+  [
     "New Item",
+    ""
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
     ""
   ],
   [
@@ -1129,10 +1149,6 @@
   ],
   [
     "Click to fill",
-    ""
-  ],
-  [
-    "Click to copy",
     ""
   ],
   [
@@ -1813,10 +1829,6 @@
   ],
   [
     "Couldn’t Move Items",
-    ""
-  ],
-  [
-    "Couldn’t Open Link",
     ""
   ],
   [
@@ -4009,10 +4021,6 @@
   ],
   [
     "Update Failed",
-    ""
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
     ""
   ],
   [

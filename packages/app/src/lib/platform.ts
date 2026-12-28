@@ -176,6 +176,8 @@ export class WebPlatform extends StubPlatform implements Platform {
 
     openExternalUrl(url: string): boolean | void {
         const opened = window.open(url, "_blank");
+        // The noopener option also returns null on success. Detach before navigation instead.
+        if (opened) opened.opener = null;
         // Electron also returns null when it hands a link to the system browser.
         if (opened === null && app.state.device.runtime === "web") return false;
     }

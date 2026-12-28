@@ -1834,6 +1834,95 @@ describe("autofill document", () => {
         assert.equal(password.value, "");
         assert.equal(remember.checked, false);
     });
+    it("recognizes Adobe's email step without targeting the one-pixel password helper", () => {
+        document.body.innerHTML = `<form id="EmailForm">
+            <input type="email" name="username" autocomplete="email webauthn" aria-label="Email address or mobile phone number">
+            <div style="visibility:hidden;overflow:hidden;height:1px">
+                <input type="password" name="passwd" autocomplete="current-password" aria-hidden="true" tabindex="-1">
+            </div>
+            <button type="submit">Continue</button>
+        </form>`;
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        const wrapper = password.parentElement!;
+        const rect = wrapper.getBoundingClientRect();
+        wrapper.getBoundingClientRect = () => ({ ...rect, height: 1 });
+        username.focus();
+        assert.deepEqual(detectLogin(), { username });
+        assert.equal(detectLogin(password), undefined);
+        const { messages, disconnect } = observeSidebar();
+        assert.equal(messages[0].action, "email");
+        disconnect();
+        const fill = () => prepare(detectLogin(username)!, true, username)!;
+        const values = { username: "test@example.com" };
+        assert.equal(fill()({ username: "not-an-email" }), "changed");
+        const stale = fill();
+        wrapper.getBoundingClientRect = () => rect;
+        assert.equal(stale(values), "changed");
+        wrapper.getBoundingClientRect = () => ({ ...rect, height: 1 });
+        username.name = "contact";
+        assert.equal(detectLogin(), undefined);
+        username.name = "username";
+        assert.equal(fill()(values), "filled");
+        assert.equal(username.value, values.username);
+        assert.equal(password.value, "");
+    });
+    it("recognizes Amazon's username step and invalidates the selection if its password hint changes", () => {
+        document.body.innerHTML = `<form method="post" action="/ax/claim">
+            <select style="display:none" aria-label="Country/region code"></select>
+            <input type="text" name="email" inputmode="email" autocomplete="username webauthn">
+            <input type="password" name="password" style="display:none;visibility:hidden">
+            <input type="submit" value="Continue">
+        </form>`;
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        assert.deepEqual(detectLogin(), { username });
+        assert.equal(detectLogin(password), undefined);
+        assert.equal(prepare({ password }), undefined);
+        const { messages, disconnect } = observeSidebar();
+        assert.equal(messages[0].action, "username");
+        disconnect();
+        const values = { username: "test@example.com" };
+        const fill = () => prepare(detectLogin(username)!, true, username)!;
+        const stale = fill();
+        password.style.cssText = "";
+        assert.equal(stale(values), "changed");
+        password.style.display = "none";
+        password.value = "existing";
+        assert.equal(detectLogin(), undefined);
+        password.value = "";
+        password.autocomplete = "new-password";
+        assert.equal(detectLogin(), undefined);
+        password.removeAttribute("autocomplete");
+        username.removeAttribute("autocomplete");
+        assert.equal(detectLogin(), undefined);
+        username.setAttribute("autocomplete", "username webauthn");
+        assert.equal(fill()(values), "filled");
+        assert.equal(username.value, values.username);
+        assert.equal(password.value, "");
+    });
+    it("offers only an email on Dropbox's step with a display-none password hint", () => {
+        document.body.innerHTML = `<form method="post">
+            <input type="email" name="susi_email" autocomplete="username webauthn">
+            <input type="password" name="autofill-password" style="display:none">
+            <button type="submit">Continue</button>
+        </form>`;
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        assert.deepEqual(detectLogin(), { username });
+        username.focus();
+        const { messages, target, disconnect } = observeSidebar();
+        assert.equal(messages[0].action, "email");
+        assert.equal(messages[0].allowText, undefined);
+        const write = target.claim(messages[0].token)!.write;
+        const values = { username: "test@example.com" };
+        assert.equal(write({ ...values, password: "secret" }), "changed");
+        assert.equal(write({ username: "handle" }), "changed");
+        password.setAttribute("formaction", "https://other.example");
+        assert.equal(write(values), "changed");
+        password.removeAttribute("formaction");
+        assert.equal(write(values), "filled");
+        assert.equal(username.value, values.username);
+        assert.equal(password.value, "");
+        disconnect();
+    });
     it("offers a Discord-style login with an omitted method without submitting or modifying the form", () => {
         document.body.innerHTML = `<form>
             <input name="email" autocomplete="username webauthn">

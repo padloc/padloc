@@ -52,29 +52,24 @@ export function visible(input: HTMLElement | SVGSVGElement) {
     }
 }
 
-// A clipped companion is only safe to ignore beside an explicitly marked
-// account email. A visible pair is handled by the normal login path.
-function isAccountEmail(input: HTMLInputElement) {
+// Ignore a password helper only beside an explicitly marked account identifier.
+function isAccountIdentifier(input: HTMLInputElement) {
+    if (input.multiple || (input.type !== "email" && input.type !== "text")) return false;
+    const hint = input.getAttribute("autocomplete")?.trim() || "";
     return (
-        input.type === "email" &&
-        !input.multiple &&
-        /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i.test(input.getAttribute("autocomplete")?.trim() || "")
+        /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i.test(hint) ||
+        (input.type === "email" && input.name === "username" && /^(?:section-\S+\s+)?email\s+webauthn$/i.test(hint))
     );
 }
 
-// Some email-first forms include a clipped password control. Never target it,
-// and stop recognizing the email step if the control becomes interactive.
-function isClippedPassword(el: Element) {
-    if (
-        !(el instanceof HTMLInputElement) ||
-        el.type !== "password" ||
-        el.getAttribute("autocomplete") !== "current-password" ||
-        el.value ||
-        !el.parentElement
-    )
-        return false;
+// Never target the helper. Recheck its state when the user chooses a fill.
+function isPasswordHelper(el: Element) {
+    if (!(el instanceof HTMLInputElement) || el.type !== "password" || el.value || !el.parentElement) return false;
+    const hint = el.getAttribute("autocomplete");
+    if (hint !== null && hint !== "current-password") return false;
     const inputStyle = getComputedStyle(el);
-    if (["fixed", "absolute"].includes(inputStyle.position)) return false;
+    if (inputStyle.display === "none") return true;
+    if (!hint || ["fixed", "absolute"].includes(inputStyle.position)) return false;
     // A later step can be mounted inside a collapsed, invisible section.
     // Visibility alone isn't sufficient to ignore a password input.
     if (inputStyle.visibility === "hidden") {
@@ -95,7 +90,11 @@ function isClippedPassword(el: Element) {
     const box = el.parentElement;
     const rect = box.getBoundingClientRect();
     const style = getComputedStyle(box);
-    return rect.width === 0 && rect.height === 0 && style.display !== "contents" && style.overflow === "hidden";
+    if (style.display === "contents" || style.overflow !== "hidden") return false;
+    return (
+        (rect.width === 0 && rect.height === 0) ||
+        (rect.height <= 1 && style.visibility === "hidden" && inputStyle.visibility === "hidden")
+    );
 }
 
 function formControls(form: HTMLFormElement) {
@@ -147,7 +146,7 @@ function safeForm(input: HTMLInputElement, emailStep: boolean) {
         return (
             !emailStep ||
             el === input ||
-            isClippedPassword(el) ||
+            isPasswordHelper(el) ||
             el.matches(
                 'button,fieldset,input[type="hidden"],input[type="submit"],input[type="image"],input[type="button"],input[type="checkbox"]'
             )
@@ -290,11 +289,10 @@ function isHiddenTextField(input: HTMLInputElement) {
 
 function classify(inputs: HTMLInputElement[]): Targets | undefined {
     if (!inputs.length || inputs.some((input) => hints(input).includes("new-password"))) return;
-    let fields = inputs;
-    if (inputs.length === 2) {
-        const email = inputs.find(isAccountEmail);
-        if (email && inputs.some(isClippedPassword)) fields = [email];
-    } else if (inputs.length > 2) {
+    const identifier =
+        inputs.length === 2 && inputs.some(isPasswordHelper) ? inputs.find(isAccountIdentifier) : undefined;
+    let fields = identifier ? [identifier] : inputs;
+    if (inputs.length > 2) {
         // Ignore hidden anti-bot text boxes only alongside an explicit sign-in pair.
         // Recheck on every detection, including immediately before each write.
         fields = inputs.filter((input) => !isHiddenTextField(input));
@@ -335,7 +333,9 @@ function classify(inputs: HTMLInputElement[]): Targets | undefined {
     if (tokens.includes("one-time-code") && accepts(first, "totp")) return { totp: first };
     if (tokens.includes("current-password") && accepts(first, "password")) return { password: first };
     if (
-        (tokens.includes("username") || (first.type === "email" && /sign[ _-]?in|log[ _-]?in/i.test(intent))) &&
+        (identifier ||
+            tokens.includes("username") ||
+            (first.type === "email" && /sign[ _-]?in|log[ _-]?in/i.test(intent))) &&
         accepts(first, "username", first.type === "email")
     )
         return { username: first };

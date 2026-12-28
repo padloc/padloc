@@ -1120,8 +1120,28 @@
     "Virheellinen QR-koodi"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Linkkiä ei voitu avata. Tarkista osoite ja yritä uudelleen."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Linkkiä ei voitu avata"
+  ],
+  [
     "New Item",
     "Uusi tietue"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Kopioi napsauttamalla"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Täytä napsauttamalla"
-  ],
-  [
-    "Click to copy",
-    "Kopioi napsauttamalla"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Tietueiden siirto epäonnistui"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Linkkiä ei voitu avata"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Päivitys epäonnistui"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Linkkiä ei voitu avata. Tarkista osoite ja yritä uudelleen."
   ],
   [
     "A QR scan is already running.",

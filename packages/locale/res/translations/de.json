@@ -1120,8 +1120,28 @@
     "Ungültiger QR-Code"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Der Link konnte nicht geöffnet werden. Prüfe die Adresse und versuche es erneut."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Link konnte nicht geöffnet werden"
+  ],
+  [
     "New Item",
     "Neuer Eintrag"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Zum Kopieren klicken"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Zum Ausfüllen klicken"
-  ],
-  [
-    "Click to copy",
-    "Zum Kopieren klicken"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Einträge konnten nicht verschoben werden"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Link konnte nicht geöffnet werden"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Update fehlgeschlagen"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Der Link konnte nicht geöffnet werden. Prüfe die Adresse und versuche es erneut."
   ],
   [
     "A QR scan is already running.",

@@ -1120,8 +1120,28 @@
     "Código QR inválido"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Não foi possível abrir esta ligação. Verifique o endereço e tente novamente."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Falha ao abrir a ligação"
+  ],
+  [
     "New Item",
     "Novo item"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Clique para copiar"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Clique para preencher"
-  ],
-  [
-    "Click to copy",
-    "Clique para copiar"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Não foi possível mover os itens"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Falha ao abrir a ligação"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Falha na atualização"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Não foi possível abrir esta ligação. Verifique o endereço e tente novamente."
   ],
   [
     "A QR scan is already running.",

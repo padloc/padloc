@@ -1,7 +1,7 @@
 import { vaultLabel } from "./vault-label";
 import "./drawer";
 import "./search-input";
-import { VaultItem, Field, Tag, TagInfo, AuditType, FieldType } from "@padloc/core/src/item";
+import { VaultItem, Field, Tag, TagInfo, AuditType, FieldType, openFieldUrl } from "@padloc/core/src/item";
 import { Vault, VaultID } from "@padloc/core/src/vault";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { debounce, wait } from "@padloc/core/src/util";
@@ -10,10 +10,10 @@ import { StateMixin } from "../mixins/state";
 import { fieldHover } from "../lib/hover-reveal";
 import { setClipboard } from "../lib/clipboard";
 import { app, router } from "../globals";
-import { dialog, confirm } from "../lib/dialog";
+import { alert, dialog, confirm } from "../lib/dialog";
 import { mixins, shared } from "../styles";
 import { until } from "lit/directives/until.js";
-import { fileIcon, fileSize, formatDateFromNow } from "../lib/util";
+import { fileIcon, fileSize, formatDateFromNow, isTouch } from "../lib/util";
 import { Input } from "./input";
 import { MoveItemsDialog } from "./move-items-dialog";
 import { AttachmentDialog } from "./attachment-dialog";
@@ -235,11 +235,23 @@ export class VaultItemListItem extends LitElement {
         this._scroller.scrollLeft = field ? field.offsetLeft - buttonLeft - buttonWidth + scrollerLeft : 0;
     }
 
-    private async _copyField({ item }: ListItem, index: number, e: Event) {
+    private async _clickField(item: VaultItem, index: number, e: Event) {
         e.stopPropagation();
         if (this.importPreview) return;
 
         const field = item.fields[index];
+
+        if (field.type === FieldType.Url) {
+            if (openFieldUrl(field.value)) {
+                app.updateLastUsed(item);
+            } else {
+                await alert($l("Unable to open this link. Please check the address and try again."), {
+                    title: $l("Couldn’t Open Link"),
+                    type: "warning",
+                });
+            }
+            return;
+        }
 
         if (field.type === FieldType.Note) {
             const value = await this._noteDialog.show(field.value);
@@ -345,7 +357,7 @@ export class VaultItemListItem extends LitElement {
                 /* scroll-snap-align: start end; */
             }
 
-            .item-fields[data-active-tab] {
+            .item-fields[data-flags] {
                 /* Extend the horizontal scrollport over the header without moving the fields or arrows. */
                 --flag-room: 1.6em;
                 padding-top: var(--flag-room);
@@ -353,8 +365,11 @@ export class VaultItemListItem extends LitElement {
                 pointer-events: none;
             }
 
-            .item-fields[data-active-tab] .item-field {
+            .item-fields[data-flags] .item-field {
                 pointer-events: auto;
+            }
+
+            .item-fields[data-active-tab] .item-field {
                 min-width: min(9em, 60%);
             }
 
@@ -373,6 +388,7 @@ export class VaultItemListItem extends LitElement {
 
             .fill-flag {
                 position: absolute;
+                pointer-events: none;
                 z-index: -1;
                 inset-inline: 0;
                 /* Continue behind the field as far as the bottom of its top corners. */
@@ -645,10 +661,16 @@ export class VaultItemListItem extends LitElement {
 
     private _renderFields() {
         const { item, vault } = this;
+        const canHover = !isTouch() && !this.auditType;
         const login = this.actions?.login;
         const passkeys = this.actions?.passkeys || [];
         const flag = (label: string) =>
             html`<span aria-hidden="true" class="fill-flag uppercase ellipsis">${label}</span>`;
+        const fieldFlag = (type: FieldType) => {
+            if (type === FieldType.Note) return flag($l("Click to expand"));
+            if (type === FieldType.Url) return flag($l("Click to open"));
+            return flag($l("Click to copy"));
+        };
         const renderAction = (action: ItemAction, target: FillTarget, account?: string) => {
             const passkey = target !== item;
             const highlighted = this.highlighted === target;
@@ -704,6 +726,7 @@ export class VaultItemListItem extends LitElement {
                 <div
                     class="item-fields hide-scrollbar"
                     ?data-active-tab=${this.activeTab}
+                    ?data-flags=${this.activeTab || canHover}
                     ?can-scroll-left=${this._canScrollLeft}
                     ?can-scroll-right=${this._canScrollRight}
                     @scroll=${this._scroll}
@@ -713,12 +736,12 @@ export class VaultItemListItem extends LitElement {
                     ${item.fields.map((f: Field, i: number) => {
                         const action = this.actions?.fields.get(f);
                         const highlight = !!action && this.highlighted === f;
-                        const copy = this.activeTab && !action && f.type !== FieldType.Note;
+                        const hoverFlag = canHover && !action;
                         const field = html`
                             <div
                                 class="item-field hover click"
                                 ?data-highlighted=${highlight}
-                                ?data-hover-flag=${copy}
+                                ?data-hover-flag=${hoverFlag}
                                 role=${action ? "button" : nothing}
                                 tabindex=${action ? 0 : nothing}
                                 aria-label=${action
@@ -750,7 +773,7 @@ export class VaultItemListItem extends LitElement {
                                 @pointerleave=${this._endPreview}
                                 @pointercancel=${this._endPreview}
                                 @click=${(e: MouseEvent) => {
-                                    if (!action) return this._copyField({ vault, item }, i, e);
+                                    if (!action) return this._clickField(item, i, e);
                                     e.stopPropagation();
                                     this._endHover();
                                     action.run(e);
@@ -760,7 +783,7 @@ export class VaultItemListItem extends LitElement {
                                     ? nothing
                                     : (e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
                             >
-                                ${highlight ? flag($l("Click to fill")) : copy ? flag($l("Click to copy")) : nothing}
+                                ${highlight ? flag($l("Click to fill")) : hoverFlag ? fieldFlag(f.type) : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="${f.icon}"></pl-icon>
@@ -788,8 +811,10 @@ export class VaultItemListItem extends LitElement {
                         (a) => html`
                             <div
                                 class="item-field hover click"
+                                ?data-hover-flag=${canHover}
                                 @click=${(e: MouseEvent) => this._openAttachment(a, item, e)}
                             >
+                                ${canHover ? flag($l("Click to open")) : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="attachment"></pl-icon>

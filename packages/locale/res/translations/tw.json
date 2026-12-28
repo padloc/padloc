@@ -1120,8 +1120,28 @@
     "QR 碼無效"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "無法開啟此連結。請檢查網址後再試一次。"
+  ],
+  [
+    "Couldn’t Open Link",
+    "無法開啟連結"
+  ],
+  [
     "New Item",
     "新項目"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "按一下以複製"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "按一下以填入"
-  ],
-  [
-    "Click to copy",
-    "按一下以複製"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "無法移動項目"
-  ],
-  [
-    "Couldn’t Open Link",
-    "無法開啟連結"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "更新失敗"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "無法開啟此連結。請檢查網址後再試一次。"
   ],
   [
     "A QR scan is already running.",

@@ -1120,8 +1120,28 @@
     "Geçersiz QR Kodu"
   ],
   [
+    "Unable to open this link. Please check the address and try again.",
+    "Bu bağlantı açılamadı. Lütfen adresi kontrol edip tekrar deneyin."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Bağlantı Açılamadı"
+  ],
+  [
     "New Item",
     "Yeni Kayıt"
+  ],
+  [
+    "Click to expand",
+    ""
+  ],
+  [
+    "Click to open",
+    ""
+  ],
+  [
+    "Click to copy",
+    "Kopyalamak için tıklayın"
   ],
   [
     "Click to Sign In",
@@ -1130,10 +1150,6 @@
   [
     "Click to fill",
     "Doldurmak için tıklayın"
-  ],
-  [
-    "Click to copy",
-    "Kopyalamak için tıklayın"
   ],
   [
     "copied",
@@ -1814,10 +1830,6 @@
   [
     "Couldn’t Move Items",
     "Kayıtlar Taşınamadı"
-  ],
-  [
-    "Couldn’t Open Link",
-    "Bağlantı Açılamadı"
   ],
   [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
@@ -4010,10 +4022,6 @@
   [
     "Update Failed",
     "Güncelleme Başarısız"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Bu bağlantı açılamadı. Lütfen adresi kontrol edip tekrar deneyin."
   ],
   [
     "A QR scan is already running.",
