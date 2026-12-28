@@ -2112,6 +2112,186 @@ describe("autofill document", () => {
         assert.equal(detectLogin(), undefined);
     });
 
+    it("requires a local sign-in prompt and an advance action for email-first steps", () => {
+        for (const [prompt, field, action] of [
+            [
+                "<h2>Log in to your account</h2>",
+                '<label>Email Address<input name="username" autocomplete="email"></label>',
+                "Next",
+            ],
+            [
+                "<h1>Log in to Example</h1>",
+                '<label>Email or username<input name="username" autocomplete="email"></label>',
+                "Continue",
+            ],
+            ["<h1>Sign in</h1>", '<input name="email" type="email" autocomplete="email">', "Continue with Email"],
+            ["<p>Sign in</p>", '<input type="email" id="username">', "Continue"],
+            [
+                "<h1>Enter your email address to continue</h1><p>Log in to Example with your account.</p>",
+                '<input type="email" name="email">',
+                "Continue",
+            ],
+            [
+                "<h2>Sign in to Example</h2>",
+                '<label>Email<input name="email" autocomplete="email"></label>',
+                "Continue with email",
+            ],
+            ["<h2>Log in or sign up</h2>", '<input name="accountName" placeholder="Email or Phone">', "Continue"],
+            [
+                "<h1>What’s your email address?</h1><a>Back to login</a>",
+                '<input type="email" autocomplete="off">',
+                "Continue with email",
+            ],
+        ]) {
+            document.body.innerHTML = `<main>${prompt}<div><form method="post">${field}<button disabled>${action}</button></form></div>
+                <form><button>Continue with a provider</button></form></main>`;
+            const username = document.querySelector("input")!;
+            assert.deepEqual(detectLogin(), { username }, field);
+            username.focus();
+            const { messages, disconnect } = observeSidebar();
+            assert.equal(messages[0].action, "email");
+            assert.equal(messages[0].allowText, undefined);
+            disconnect();
+            const fill = () => prepare(detectLogin()!, true)!;
+            assert.equal(fill()({ username: "handle" }), "changed");
+            assert.equal(fill()({ username: "test@example.com", password: "secret" }), "changed");
+            assert.equal(fill()({ username: "test@example.com" }), "filled");
+            const stale = fill();
+            document.querySelector("button")!.textContent = "Subscribe";
+            assert.equal(stale({ username: "other@example.com" }), "changed");
+            assert.equal(username.value, "test@example.com");
+        }
+    });
+
+    it("allows read-only status outputs but rechecks editable controls and destinations on username steps", () => {
+        document.body.innerHTML = `<form method="post"><label>Username or email address<input name="username"></label>
+            <button type="submit" name="signin">Next</button><output></output><output>Ready</output></form>`;
+        const username = document.querySelector("input")!;
+        const status = document.querySelector("output")!;
+        assert.deepEqual(detectLogin(), { username });
+        const stale = prepare(detectLogin()!, true)!;
+        status.setAttribute("contenteditable", "true");
+        assert.equal(stale({ username: "test" }), "changed");
+        status.removeAttribute("contenteditable");
+        status.innerHTML = "<span contenteditable></span>";
+        assert.equal(detectLogin(), undefined);
+        status.textContent = "";
+        status.setAttribute("formaction", "https://other.example");
+        assert.equal(detectLogin(), undefined);
+        status.removeAttribute("formaction");
+        assert.equal(prepare(detectLogin()!, true)!({ username: "test" }), "filled");
+    });
+
+    it("retains username support on a labeled username or email login without allowing free text", () => {
+        document.body.innerHTML = `<form method="post"><h1>Log in to Example</h1>
+            <label>Username or Email<input name="username"></label><button>Log in</button></form>`;
+        const username = document.querySelector("input")!;
+        username.focus();
+        assert.deepEqual(detectLogin(), { username });
+        assert.equal(allowsText(detectLogin()!), false);
+        assert.equal(prepare(detectLogin()!, true)!({ username: "handle" }), "filled");
+        username.after(document.createElement("textarea"));
+        assert.equal(detectLogin(), undefined);
+    });
+
+    it("rejects unrelated forms, hidden or distant prompts and competing controls on email-first pages", () => {
+        const form = '<form><input type="email"><button>Continue</button></form>';
+        for (const markup of [
+            form,
+            `<h1 hidden>Sign in</h1>${form}`,
+            `<h1 style="display:none">Sign in</h1>${form}`,
+            `<h1>Sign in</h1><section>${form}</section>`,
+            `<h1>Log in</h1><div><h2>Newsletter</h2>${form}</div>`,
+            `<h1>Log in</h1><form><input name="q"></form>${form}`,
+            `<h1>Sign up</h1><p><a href="/login">Sign in</a></p>${form}`,
+            `<h1>Sign in to reset your password</h1>${form}`,
+            `<h1>Sign in</h1>${form.replace("<form>", '<form id="checkout">')}`,
+            `<h1>Sign in</h1>${form.replace("<form>", '<form action="https://other.example">')}`,
+            `<h1>Sign in</h1>${form.replace("<button>", '<button formaction="https://other.example">')}`,
+            `<h1>Sign in</h1>${form.replace("<button>", '<input autocomplete="one-time-code" hidden><button>')}`,
+            `<h1>Sign in</h1>${form.replace(
+                "<button>",
+                '<input type="password" autocomplete="new-password" hidden><button>'
+            )}`,
+            `<h1>Sign in</h1>${form.replace("<button>", '<textarea style="display:none"></textarea><button>')}`,
+            `<h1>Sign in</h1>${form.replace("email", "text")}`,
+            `<h1>Sign in</h1>${form.replace("Continue", "Send invitation")}`,
+            `<h1>Enter your email</h1><a>Back to login</a>${form}`,
+            `<h1>Enter your email</h1>${form.replace("Continue", "Continue with email")}`,
+            `<h1>Reset password</h1><a>Back to login</a>${form.replace("Continue", "Continue with email")}`,
+        ]) {
+            document.body.innerHTML = `<main>${markup}</main>`;
+            assert.equal(detectLogin(), undefined, markup);
+        }
+        document.body.innerHTML = `<main><h1>Sign in</h1>${form}</main>`;
+        const stale = prepare(detectLogin()!, true)!;
+        document.querySelector("h1")!.textContent = "Create an account";
+        assert.equal(stale({ username: "test@example.com" }), "changed");
+    });
+
+    it("rechecks collapsed password steps and never offers their hidden controls", () => {
+        for (const style of ["display:none", "visibility:hidden", "position:absolute;overflow:hidden"]) {
+            document.body.innerHTML = `<main><h1>Log in</h1><form><input type="email" name="email">
+                <div style="${style}" aria-hidden="true"><input type="password" autocomplete="current-password" tabindex="-1"></div>
+                <button>Continue</button></form></main>`;
+            const [username, password] = Array.from(document.querySelectorAll("input"));
+            const wrapper = password.parentElement!;
+            const box = wrapper.getBoundingClientRect();
+            const height = style.startsWith("position") ? 1 : 0;
+            wrapper.getBoundingClientRect = () => ({ ...box, height, width: 1 });
+            assert.deepEqual(detectLogin(), { username }, style);
+            assert.equal(detectLogin(password), undefined);
+            const fill = () => prepare(detectLogin()!, true)!;
+            const values = { username: "test@example.com" };
+            assert.equal(fill()(values), "filled");
+            assert.equal(password.value, "");
+            const stale = fill();
+            password.value = "occupied";
+            assert.equal(stale({ username: "other@example.com" }), "changed");
+            password.value = "";
+            const expanding = fill();
+            wrapper.removeAttribute("style");
+            wrapper.removeAttribute("aria-hidden");
+            assert.deepEqual(detectLogin(), { username, password });
+            assert.equal(expanding({ username: "other@example.com" }), "changed");
+        }
+    });
+
+    it("does not infer an email step merely because the password is unavailable", () => {
+        for (const helper of [
+            '<input type="password" disabled>',
+            '<input type="password" style="visibility:hidden" autocomplete="current-password">',
+            '<input type="password" style="display:none">',
+            '<input type="password" style="display:none" autocomplete="one-time-code">',
+            '<input type="password" style="display:none" autocomplete="current-password" formaction="https://other.example">',
+            '<input type="password" style="display:none" autocomplete="current-password" value="entered">',
+            '<input type="password" style="display:none" autocomplete="current-password"><input name="mirror" hidden>',
+        ]) {
+            document.body.innerHTML = `<main><h1>Log in</h1><form><input type="email">${helper}<button>Next</button></form></main>`;
+            assert.equal(detectLogin(), undefined, helper);
+        }
+    });
+
+    it("only ignores empty, display-none CAPTCHA responses on an email step", () => {
+        document.body.innerHTML = `<main><h1>Sign in</h1><form><input id="email" placeholder="Email address or Username">
+            <textarea name="g-recaptcha-response" style="display:none"></textarea>
+            <textarea name="h-captcha-response" style="display:none"></textarea><button>Continue</button></form></main>`;
+        const username = document.querySelector("input")!;
+        assert.deepEqual(detectLogin(), { username });
+        for (const area of Array.from(document.querySelectorAll("textarea"))) {
+            const stale = prepare(detectLogin()!, true)!;
+            area.value = "occupied";
+            assert.equal(stale({ username: "test@example.com" }), "changed");
+            area.value = "";
+            area.style.display = "block";
+            assert.equal(detectLogin(), undefined);
+            area.style.display = "none";
+            area.setAttribute("formaction", "https://other.example/");
+            assert.equal(detectLogin(), undefined);
+            area.removeAttribute("formaction");
+        }
+    });
+
     it("keeps inferred identifiers out of lookalikes, including login pages declaring a new password", () => {
         for (const markup of [
             '<label>Email<input name="email" autocomplete="email"></label><button>Sign up</button>',

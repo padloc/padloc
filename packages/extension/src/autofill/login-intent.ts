@@ -37,6 +37,27 @@ function contactField(input: HTMLInputElement) {
     return email.test(description) && phone.test(description) && email.test(name) && phone.test(name);
 }
 
+// A text box can accept an address without declaring itself a username.
+// In particular, "username" is sometimes just the field name. Require an
+// address label and keep these steps out of the free-text override.
+function labeledEmail(input: HTMLInputElement) {
+    if (input.type !== "text" || !input.form) return false;
+    const hint = input.getAttribute("autocomplete")?.trim() || "";
+    if (!emailHint.test(hint) && !/^(?:off|on)?$/i.test(hint)) return false;
+    const name = /^(?:e[-_]?mail|user[-_]?name|account[-_]?name)$/i;
+    if (!name.test(input.name) && !name.test(input.id)) return false;
+    return email.test(label(input));
+}
+
+function labeledUsername(input: HTMLInputElement) {
+    return (
+        input.type === "text" &&
+        !input.getAttribute("autocomplete")?.trim() &&
+        input.name === "username" &&
+        /\buser ?name\b/i.test(label(input))
+    );
+}
+
 // Require independent account and address signals even alongside an inactive password.
 export function inferredEmail(input: HTMLInputElement) {
     if (input.type !== "text" || !input.form) return false;
@@ -55,10 +76,89 @@ export function emailOnly(input: HTMLInputElement) {
         input.type === "email" ||
         inferredEmail(input) ||
         contactField(input) ||
+        (labeledEmail(input) && !labeledUsername(input)) ||
         (input.type === "text" &&
             input.name !== "username" &&
             emailHint.test(input.getAttribute("autocomplete")?.trim() || ""))
     );
+}
+
+function promptText(el: HTMLElement) {
+    if (el.closest("[hidden],[inert],[aria-hidden=true]")) return "";
+    if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return "";
+    const style = getComputedStyle(el);
+    if (style.display === "none" || style.visibility !== "visible" || style.opacity === "0") return "";
+    return (el instanceof HTMLInputElement ? el.value : el.innerText ?? el.textContent ?? "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .slice(0, 100);
+}
+
+const unrelated = /newsletter|contact|recover|payment|checkout|billing|invite|coupon|promo|marketing|mailing list/i;
+const advance = /^(?:continue(?: with e-?mail)?|next|(?:log|sign) in(?: with password)?|get a one-time login code)$/i;
+
+// Require both a login prompt and a compatible action. Many sites render
+// the heading outside the form. Stop at a competing input, a separate region
+// or the nearest heading, even when the URL itself looks like a login.
+function emailFirst(form: HTMLFormElement, input: HTMLInputElement, intent: string) {
+    if (input.form !== form || !form.contains(input) || unrelated.test(intent)) return false;
+    const hint = input.getAttribute("autocomplete")?.trim() || "";
+    if (input.type === "email") {
+        if (!emailHint.test(hint) && !/^(?:off|on)?$/i.test(hint)) return false;
+    } else if (!labeledEmail(input)) return false;
+
+    const buttons = form.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button,input[type=submit]");
+    if (buttons.length > 12) return false;
+    const actions = Array.from(buttons)
+        .filter((button) => button.form === form && button.type !== "reset")
+        .map(promptText);
+    if (
+        !actions.some((text) => advance.test(text)) ||
+        actions.some((text) => otherPurpose.test(text) || unrelated.test(text) || registration.test(text))
+    )
+        return false;
+
+    let node: HTMLElement | null = form;
+    for (let depth = 0; node && node !== document.body && depth <= 4; depth++, node = node.parentElement) {
+        const controls = node.querySelectorAll<HTMLInputElement>(
+            "input:not([type=hidden],[type=submit],[type=button]),textarea,select"
+        );
+        if (controls.length > 12 || Array.from(controls).some((control) => control.form !== form)) return false;
+        const prompts = node.querySelectorAll<HTMLElement>("h1,h2,h3,[role=heading],p");
+        if (prompts.length > 12) return false;
+        let heading = false,
+            login = false,
+            addressTitle = false;
+        for (const prompt of Array.from(prompts)) {
+            if (prompt.closest("a,button,nav,footer") || prompt.querySelector("a,button")) continue;
+            const text = promptText(prompt);
+            if (!text) continue;
+            const title = prompt.localName !== "p";
+            if (!title && !signIn.test(text)) continue;
+            if (
+                otherPurpose.test(text) ||
+                unrelated.test(text) ||
+                (registration.test(text) && !/^log in or sign up$/i.test(text))
+            )
+                return false;
+            heading ||= title;
+            addressTitle ||= title && email.test(text);
+            login ||= signIn.test(text);
+        }
+        if (login) return true;
+        if (heading) {
+            // A client-side back control need not navigate to another URL.
+            const back = node.querySelector<HTMLElement>("a");
+            return (
+                addressTitle &&
+                !!back &&
+                actions.some((text) => /^continue with e-?mail$/i.test(text)) &&
+                /^back to (?:login|sign in)$/i.test(promptText(back))
+            );
+        }
+        if (node.matches("main,section,dialog,[role=dialog],[role=form]")) break;
+    }
+    return false;
 }
 
 // Without a form, require WebAuthn and an email hint, plus a nearby choice
@@ -117,13 +217,11 @@ export function formIntent(form: HTMLFormElement | null, inputs: HTMLInputElemen
     const heading = form.querySelector("h1,h2,[role=heading]")?.textContent?.trim().slice(0, 80) || "";
     if (otherPurpose.test(heading) || (registration.test(heading) && !signIn.test(heading) && !combined)) return;
     const namedLogin = submit?.getAttribute("name") || "";
-    const username =
-        identifier.type === "text" &&
-        !hint &&
-        identifier.name === "username" &&
-        /\buser ?name\b/i.test(label(identifier)) &&
-        /^sign[ _-]?in$/i.test(namedLogin) &&
-        /^next$/i.test(action);
+    const username = labeledUsername(identifier) && /^sign[ _-]?in$/i.test(namedLogin) && /^next$/i.test(action);
     const contact = contactField(identifier) && (signIn.test(heading) || login) && /^continue\b/i.test(action);
-    return { identifier: emailLogin || username || contact || (address && (login || combined)) };
+    const firstStep = emailFirst(form, identifier, intent);
+    return {
+        identifier: emailLogin || username || contact || (address && (login || combined)) || firstStep,
+        firstStep,
+    };
 }

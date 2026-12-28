@@ -112,7 +112,7 @@ export function isAccountIdentifier(input: HTMLInputElement) {
 // A failed hit test alone cannot distinguish a later step from a live field
 // behind a dialog or below the viewport. Require evidence of deliberate hiding.
 // Only an empty password can be excluded, never offered as a fill target.
-function inactivePassword(el: Element) {
+function inactivePassword(el: Element, emailStep = false) {
     if (!(el instanceof HTMLInputElement) || el.type !== "password" || el.value || !el.parentElement) return false;
     const hint = el.getAttribute("autocomplete")?.trim().toLowerCase() || "";
     if (!["", "current-password", "password", "off"].includes(hint)) return false;
@@ -133,6 +133,27 @@ function inactivePassword(el: Element) {
         if (skipped && concealed && rect.width === 0 && rect.height === 0) return true;
         const box = parent.getBoundingClientRect();
         const clipped = ["hidden", "clip"].includes(container.overflowY || container.overflow);
+        // A later password step can retain its layout inside a collapsed
+        // container. Only set it aside for email, never a username or password.
+        if (
+            emailStep &&
+            box.height === 0 &&
+            container.visibility === "hidden" &&
+            style.visibility === "hidden" &&
+            (hint === "current-password" || (!hint && el.name === "password"))
+        )
+            return true;
+        if (
+            emailStep &&
+            skipped &&
+            hint === "current-password" &&
+            clipped &&
+            container.position === "absolute" &&
+            parent.getAttribute("aria-hidden") === "true" &&
+            box.height === 1 &&
+            box.width === 1
+        )
+            return true;
         // Some credential helpers sit under a zero-height, fixed wrapper
         // beyond the bottom of the viewport. Being offscreen alone is insufficient.
         if (
@@ -165,7 +186,15 @@ function inactivePassword(el: Element) {
 // Only exclude a known auxiliary control when deliberately unmounted by CSS.
 // Hidden inputs with user-entered data or an unrelated purpose still count.
 function inactiveAuxiliary(el: Element) {
-    if (el instanceof HTMLInputElement) {
+    if (el.localName === "textarea") {
+        const area = el as HTMLTextAreaElement;
+        return (
+            /^(?:g-recaptcha|h-captcha)-response$/.test(area.name) &&
+            !area.value &&
+            !area.hasAttribute("autocomplete") &&
+            getComputedStyle(area).display === "none"
+        );
+    } else if (el instanceof HTMLInputElement) {
         if (el.type !== "text" || el.value) return false;
         const hint = el.getAttribute("autocomplete") || "";
         const captcha = /^captcha(?:[-_]?code)?$/i.test(el.name) && hint === "off";
@@ -210,7 +239,7 @@ export function isPostForm(input: HTMLInputElement) {
     );
 }
 
-function safeForm(input: HTMLInputElement, emailStep: boolean) {
+function safeForm(input: HTMLInputElement, isolatedStep: boolean) {
     const form = fieldForm(input);
     const root = input.getRootNode();
     const host = !input.form && root instanceof ShadowRoot ? root.host : undefined;
@@ -237,10 +266,12 @@ function safeForm(input: HTMLInputElement, emailStep: boolean) {
         if (action !== null && !safe(action || location.href)) return false;
         // Count other editable controls too, including ones the login scanner skips.
         return (
-            !emailStep ||
+            !isolatedStep ||
             el === input ||
             el === host ||
-            inactivePassword(el) ||
+            // Output elements belong to form.elements but only display status.
+            (el.localName === "output" && !el.closest("[contenteditable]") && !el.querySelector("[contenteditable]")) ||
+            inactivePassword(el, input.type === "email") ||
             inactiveAuxiliary(el) ||
             (host && el.localName.includes("-") && el.getAttribute("type") === "submit") ||
             el.matches(
@@ -250,14 +281,14 @@ function safeForm(input: HTMLInputElement, emailStep: boolean) {
     });
 }
 
-export function accepts(input: HTMLInputElement, role: Role, emailStep = false) {
+export function accepts(input: HTMLInputElement, role: Role, isolatedStep = false) {
     if (
         !input.isConnected ||
         input.ownerDocument !== document ||
         input.matches(":disabled") ||
         input.readOnly ||
         (input.type === "email" && input.multiple) ||
-        !safeForm(input, emailStep) ||
+        !safeForm(input, isolatedStep) ||
         !visible(input)
     )
         return false;
@@ -403,17 +434,24 @@ function recognize(inputs: HTMLInputElement[]): Targets | undefined {
         )
             return;
     }
-    const helper = fields.length === 2 ? fields.find(inactivePassword) : undefined;
-    if (helper) {
-        fields = fields.filter((input) => input !== helper);
-        if (!isAccountIdentifier(fields[0])) return;
-    }
+    const emailPair = fields.length === 2 && fields.some((field) => field.type === "email");
+    const helper = fields.length === 2 ? fields.find((input) => inactivePassword(input, emailPair)) : undefined;
+    if (helper) fields = fields.filter((input) => input !== helper);
     const [first, second] = fields;
     // Auxiliary controls can only be set aside for a single address. They
     // must never turn an ambiguous group into a password or OTP target.
     if (auxiliary && (second || !emailOnly(first) || (!helper && first.type !== "text"))) return;
     const intent = formIntent(fieldForm(first), inputs, !second && first.type !== "password" ? first : undefined);
     if (!intent) return;
+    if (helper && !isAccountIdentifier(first)) {
+        const hint = helper.getAttribute("autocomplete")?.trim().toLowerCase();
+        if (
+            first.type !== "email" ||
+            !intent.firstStep ||
+            !(hint === "current-password" || (!hint && helper.name === "password"))
+        )
+            return;
+    }
     if (second) {
         // A shared outer form can establish context for a web component,
         // but must not join unrelated shadow controls into a credential pair.
@@ -431,8 +469,11 @@ function recognize(inputs: HTMLInputElement[]): Targets | undefined {
 function classify(inputs: HTMLInputElement[]) {
     const targets = recognize(inputs);
     if (!targets) return;
-    const email = !!targets.username && !targets.password && emailOnly(targets.username);
-    if ((Object.keys(targets) as Role[]).every((role) => accepts(targets[role]!, role, email))) return targets;
+    const isolated =
+        !!targets.username &&
+        !targets.password &&
+        (emailOnly(targets.username) || !isAccountIdentifier(targets.username));
+    if ((Object.keys(targets) as Role[]).every((role) => accepts(targets[role]!, role, isolated))) return targets;
 }
 
 // The launcher may show several forms. Fill requests always run a fresh
