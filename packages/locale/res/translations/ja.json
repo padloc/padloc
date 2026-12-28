@@ -1440,8 +1440,8 @@
     "書き込み"
   ],
   [
-    "This Space does not have any groups yet.",
-    "この Space にはまだグループがありません。"
+    "No groups available.",
+    "利用可能なグループはありません。"
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "保管庫"
   ],
   [
+    "Managed by directory sync",
+    "ディレクトリ同期で管理"
+  ],
+  [
     "via",
     "経由："
   ],
@@ -1792,6 +1796,30 @@
     "Space の名前を変更"
   ],
   [
+    "Copy {0}",
+    "{0}をコピー"
+  ],
+  [
+    "Show secret token",
+    "シークレットトークンを表示"
+  ],
+  [
+    "Hide secret token",
+    "シークレットトークンを非表示"
+  ],
+  [
+    "Recent sync errors",
+    "最近の同期エラー"
+  ],
+  [
+    "Last directory update",
+    "ディレクトリの最終更新"
+  ],
+  [
+    "No updates recorded",
+    "更新履歴はありません"
+  ],
+  [
     "Directory Sync",
     "ディレクトリ同期"
   ],
@@ -1800,16 +1828,8 @@
     "再試行"
   ],
   [
-    "SCIM Tenant Url",
-    "SCIM テナント URL"
-  ],
-  [
     "Tenant URL",
     "テナント URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "SCIM シークレットトークン"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "この Space にはまだ招待がありません。"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "この Space にはまだグループがありません。"
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "一致するアイテム：{0} 件（表示するにはロックを解除）"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "現在、ユーザーのメールアドレスの変更には対応していません。"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

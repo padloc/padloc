@@ -3,7 +3,7 @@ import { assert } from "chai";
 import { request, Server } from "http";
 import { AddressInfo } from "net";
 import { Org } from "@padloc/core/src/org";
-import { DirectoryConfig, ScimDirectory } from "@padloc/server/src/directory";
+import { DirectoryActivity, DirectoryConfig, ScimDirectory } from "@padloc/server/src/directory";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
@@ -97,6 +97,17 @@ suite("SCIM GET authentication", () => {
         assert.equal((await get("/Users", token)).status, 200);
     });
 
+    test("unauthenticated malformed writes cannot add sync errors", async () => {
+        const response = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/${org.id}/Groups`, {
+            method: "POST",
+            headers: { Authorization: "Bearer invalid" },
+            body: "null",
+        });
+        assert.equal(response.status, 401);
+        await response.text();
+        assert.isEmpty(await storage.list(DirectoryActivity));
+    });
+
     test("rejects malformed user and group bodies without disrupting subsequent reads", async () => {
         const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/${org.id}`;
         for (const [method, path, body] of [
@@ -111,7 +122,7 @@ suite("SCIM GET authentication", () => {
         ] as const) {
             const response = await fetch(`${base}/${path}`, {
                 method,
-                headers: { Authorization: "Bearer invalid" },
+                headers: { Authorization: `Bearer ${bytesToBase64(secret)}` },
                 body: JSON.stringify(body),
             });
             assert.equal(response.status, 400);
@@ -129,6 +140,16 @@ suite("SCIM GET authentication", () => {
         const response = await get("/Users", token);
         assert.equal(response.status, 500);
         assert.equal(response.body.detail, "Internal server error");
+        const write = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/${org.id}/Users/user-1`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        assert.equal(write.status, 500);
+        assert.notInclude(await write.text(), "private details");
+        const activity = await storage.get(DirectoryActivity, org.id);
+        assert.equal(activity.recentErrors.length, 1);
+        assert.equal(activity.recentErrors[0].status, 500);
+        assert.notInclude(activity.toJSON(), "private details");
         scim["_getScimOrg"] = lookup;
         assert.equal((await get("/Users", token)).status, 200);
     });

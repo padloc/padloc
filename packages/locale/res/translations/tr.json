@@ -1440,8 +1440,8 @@
     "Yazma"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Bu Space’te henüz grup yok."
+    "No groups available.",
+    "Kullanılabilir grup yok."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Kasalar"
   ],
   [
+    "Managed by directory sync",
+    "Dizin eşitlemesiyle yönetiliyor"
+  ],
+  [
     "via",
     "aracılığıyla"
   ],
@@ -1792,6 +1796,30 @@
     "Space adını değiştir"
   ],
   [
+    "Copy {0}",
+    "{0} kopyala"
+  ],
+  [
+    "Show secret token",
+    "Gizli belirteci göster"
+  ],
+  [
+    "Hide secret token",
+    "Gizli belirteci gizle"
+  ],
+  [
+    "Recent sync errors",
+    "Son eşitleme hataları"
+  ],
+  [
+    "Last directory update",
+    "Son dizin güncellemesi"
+  ],
+  [
+    "No updates recorded",
+    "Kayıtlı güncelleme yok"
+  ],
+  [
     "Directory Sync",
     "Dizin Eşitleme"
   ],
@@ -1800,16 +1828,8 @@
     "Tekrar Dene"
   ],
   [
-    "SCIM Tenant Url",
-    "SCIM Kiracı URL’si"
-  ],
-  [
     "Tenant URL",
     "Kiracı URL’si"
-  ],
-  [
-    "SCIM Secret Token",
-    "Gizli SCIM Belirteci"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Bu Space’te henüz davet yok."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Bu Space’te henüz grup yok."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Eşleşen kayıt sayısı: {0} (görüntülemek için kilidi açın)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Kullanıcıların e-posta adreslerini değiştirme şu anda desteklenmiyor."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

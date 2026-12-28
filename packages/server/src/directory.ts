@@ -1,4 +1,4 @@
-import { DirectoryService, DirectorySettings } from "@padloc/core/src/directory";
+import { DirectoryService, DirectorySettings, DirectorySyncError } from "@padloc/core/src/directory";
 import { AsBytes, base64ToBytes } from "@padloc/core/src/encoding";
 import { ErrorCode } from "@padloc/core/src/error";
 import { Org, OrgID } from "@padloc/core/src/org";
@@ -19,6 +19,17 @@ export class DirectoryConfig extends Storable {
 
     @AsBytes()
     secret!: Uint8Array;
+}
+
+// Keep activity separate from credentials so a concurrent write can never
+// undo token rotation or re-enable a disabled integration.
+export class DirectoryActivity extends Storable {
+    lastUpdate = "";
+    recentErrors: DirectorySyncError[] = [];
+
+    constructor(public id: OrgID = "") {
+        super();
+    }
 }
 
 export class ScimDirectory<User = unknown, Group = unknown> extends Storable {
@@ -42,18 +53,99 @@ export async function readDirectoryRecord<T extends Storable>(
     }
 }
 
+// These bindings are private to the server. Padloc addresses groups by name and
+// members by email, while a provider keeps the same id through a rename.
+export class DirectoryLinks extends Storable {
+    users: { id: string; email: string }[] = [];
+    groups: { id: string; name: string }[] = [];
+
+    constructor(public id: OrgID = "") {
+        super();
+    }
+}
+
+interface UserIdentity {
+    id?: string;
+    userName?: string;
+    emails?: { value: string; primary?: boolean; type?: string }[];
+}
+
+export function scimEmail(user: UserIdentity) {
+    const emails = user.emails;
+    if (!Array.isArray(emails) || !emails.length) {
+        return typeof user.userName === "string" && user.userName.includes("@") ? user.userName : "";
+    }
+    return emails.find((e) => e.primary)?.value || emails.find((e) => e.type === "work")?.value || emails[0].value;
+}
+
+// Older installations have only the roster. Match once, before the first
+// directory event or Space edit, and never infer ownership from names again.
+export async function directoryLinks(storage: Storage, org: Org) {
+    const existing = await readDirectoryRecord(storage, DirectoryLinks, org.id);
+    if (existing) return existing;
+    const links = new DirectoryLinks(org.id);
+    const roster = await readDirectoryRecord(
+        storage,
+        ScimDirectory<UserIdentity, { id?: string; displayName: string }>,
+        org.id
+    );
+    if (roster) {
+        const members = new Set(org.members.map((m) => m.email));
+        const groups = new Set(org.groups.map((g) => g.name));
+        for (const user of roster.users) {
+            const email = scimEmail(user);
+            if (user.id && email && members.delete(email)) links.users.push({ id: user.id, email });
+        }
+        for (const group of roster.groups) {
+            if (group.id && group.displayName && groups.delete(group.displayName)) {
+                links.groups.push({ id: group.id, name: group.displayName });
+            }
+        }
+    }
+    await storage.save(links);
+    return links;
+}
+
 export class DirectoryStore implements DirectoryService {
     constructor(protected storage: Storage) {}
 
+    async managed(org: Org) {
+        const config = await readDirectoryRecord(this.storage, DirectoryConfig, org.id);
+        if (!config) return;
+        const links = await directoryLinks(this.storage, org);
+        return {
+            members: new Set(config.syncMembers ? links.users.map((u) => u.email) : []),
+            groups: new Set(config.syncGroups ? links.groups.map((g) => g.name) : []),
+        };
+    }
+
+    // Local deletions while sync is off must not transfer ownership to a
+    // different member or group created later with the same email or name.
+    async prune(org: Org) {
+        const links = await readDirectoryRecord(this.storage, DirectoryLinks, org.id);
+        if (!links) return;
+        const members = new Set(org.members.map((m) => m.email));
+        const groups = new Set(org.groups.map((g) => g.name));
+        const count = links.users.length + links.groups.length;
+        links.users = links.users.filter((u) => members.has(u.email));
+        links.groups = links.groups.filter((g) => groups.has(g.name));
+        if (links.users.length + links.groups.length !== count) await this.storage.save(links);
+    }
+
+    protected async settings(config: DirectoryConfig) {
+        const activity = await readDirectoryRecord(this.storage, DirectoryActivity, config.id);
+        return Object.assign(new DirectorySettings(), {
+            enabled: true,
+            syncMembers: config.syncMembers,
+            syncGroups: config.syncGroups,
+            lastUpdate: activity?.lastUpdate || "",
+            recentErrors: activity?.recentErrors || [],
+        });
+    }
+
     async get(id: OrgID) {
         const config = await readDirectoryRecord(this.storage, DirectoryConfig, id);
-        const settings = new DirectorySettings();
-        if (config) {
-            settings.enabled = true;
-            settings.syncMembers = config.syncMembers;
-            settings.syncGroups = config.syncGroups;
-        }
-        return settings;
+        return config ? this.settings(config) : new DirectorySettings();
     }
 
     async disable(id: OrgID) {
@@ -64,6 +156,8 @@ export class DirectoryStore implements DirectoryService {
     async delete(id: OrgID) {
         await this.disable(id);
         await this.storage.delete(new ScimDirectory(id));
+        await this.storage.delete(new DirectoryLinks(id));
+        await this.storage.delete(new DirectoryActivity(id));
     }
 }
 
@@ -126,6 +220,8 @@ export async function migrateDirectories(storage: Storage) {
             if (!(await readDirectoryRecord(storage, ScimDirectory, entry.orgId))) {
                 await storage.save(new ScimDirectory(entry.orgId, scim.users, scim.groups));
             }
+            const org = await readDirectoryRecord(storage, Org, entry.orgId);
+            if (org) await directoryLinks(storage, org);
             entry.metaData = other;
             await storage.save(entry);
         }

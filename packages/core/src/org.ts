@@ -47,6 +47,9 @@ export enum OrgMemberStatus {
  * Represents an [[Account]]s membership to an [[Org]]
  */
 export class OrgMember extends Serializable {
+    /** A server-provided UI hint. Never used to authorize changes. */
+    directoryManaged?: boolean = undefined;
+
     get id() {
         return this.accountId;
     }
@@ -126,6 +129,9 @@ export interface ActiveOrgMember extends OrgMember {
  * A group of members, used to manage [[Vault]] access for multiple members at once.
  */
 export class Group extends Serializable {
+    /** A server-provided UI hint. Never used to authorize changes. */
+    directoryManaged?: boolean = undefined;
+
     constructor(vals: Partial<Group> = {}) {
         super();
         Object.assign(this, vals);
@@ -311,6 +317,16 @@ export class Org extends SharedContainer implements Storable {
     /** Whether the given [[Account]] is an [[OrgRole.Owner]] */
     isOwner({ email }: { email: string }) {
         return this.owner?.email === email;
+    }
+
+    /** Owner-only settings require an active membership bound to this account. */
+    isActiveOwner(account: Pick<Account, "email" | "id">) {
+        const member = this.getMember(account);
+        return (
+            member?.role === OrgRole.Owner &&
+            member.accountId === account.id &&
+            member.status === OrgMemberStatus.Active
+        );
     }
 
     /** Whether the given [[Account]] is an [[OrgRole.Admin]] */

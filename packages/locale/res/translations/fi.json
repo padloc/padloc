@@ -1440,8 +1440,8 @@
     "Kirjoitus"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Tässä Spacessa ei ole vielä ryhmiä."
+    "No groups available.",
+    "Ei käytettävissä olevia ryhmiä."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Holvit"
   ],
   [
+    "Managed by directory sync",
+    "Hakemistosynkronoinnin hallinnoima"
+  ],
+  [
     "via",
     "ryhmän kautta:"
   ],
@@ -1792,6 +1796,30 @@
     "Vaihda Spacen nimi"
   ],
   [
+    "Copy {0}",
+    "Kopioi {0}"
+  ],
+  [
+    "Show secret token",
+    "Näytä salainen tunniste"
+  ],
+  [
+    "Hide secret token",
+    "Piilota salainen tunniste"
+  ],
+  [
+    "Recent sync errors",
+    "Viimeisimmät synkronointivirheet"
+  ],
+  [
+    "Last directory update",
+    "Hakemiston viimeisin päivitys"
+  ],
+  [
+    "No updates recorded",
+    "Ei kirjattuja päivityksiä"
+  ],
+  [
     "Directory Sync",
     "Hakemistosynkronointi"
   ],
@@ -1800,16 +1828,8 @@
     "Yritä uudelleen"
   ],
   [
-    "SCIM Tenant Url",
-    "SCIM-vuokraajan URL-osoite"
-  ],
-  [
     "Tenant URL",
     "Vuokraajan URL-osoite"
-  ],
-  [
-    "SCIM Secret Token",
-    "Salainen SCIM-tunnus"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Tässä Spacessa ei ole vielä kutsuja."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Tässä Spacessa ei ole vielä ryhmiä."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Vastaavia tietueita: {0} (näet ne avaamalla lukituksen)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Käyttäjien sähköpostiosoitteiden muuttamista ei tällä hetkellä tueta."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

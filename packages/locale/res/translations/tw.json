@@ -1440,8 +1440,8 @@
     "寫入"
   ],
   [
-    "This Space does not have any groups yet.",
-    "此 Space 目前沒有任何群組。"
+    "No groups available.",
+    "沒有可用的群組。"
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "密碼庫"
   ],
   [
+    "Managed by directory sync",
+    "由目錄同步管理"
+  ],
+  [
     "via",
     "透過"
   ],
@@ -1792,6 +1796,30 @@
     "變更 Space 名稱"
   ],
   [
+    "Copy {0}",
+    "複製{0}"
+  ],
+  [
+    "Show secret token",
+    "顯示秘密權杖"
+  ],
+  [
+    "Hide secret token",
+    "隱藏秘密權杖"
+  ],
+  [
+    "Recent sync errors",
+    "最近的同步錯誤"
+  ],
+  [
+    "Last directory update",
+    "目錄上次更新時間"
+  ],
+  [
+    "No updates recorded",
+    "尚無更新紀錄"
+  ],
+  [
     "Directory Sync",
     "目錄同步"
   ],
@@ -1800,16 +1828,8 @@
     "重試"
   ],
   [
-    "SCIM Tenant Url",
-    "SCIM 租用戶 URL"
-  ],
-  [
     "Tenant URL",
     "租用戶 URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "SCIM 秘密權杖"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "此 Space 目前沒有任何邀請。"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "此 Space 目前沒有任何群組。"
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "符合的項目：{0} 個（解鎖後即可查看）"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "目前不支援變更使用者的電子郵件地址。"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

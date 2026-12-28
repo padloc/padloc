@@ -1,190 +1,142 @@
-import { DirectoryConfig, readDirectoryRecord } from "@padloc/server/src/directory";
+import { DirectoryConfig, DirectoryLinks, directoryLinks, readDirectoryRecord } from "@padloc/server/src/directory";
 import { Org, OrgMember, OrgMemberStatus, Group } from "@padloc/core/src/org";
 import { Controller } from "@padloc/core/src/server";
 import { getIdFromEmail, uuid } from "@padloc/core/src/util";
 import { Auth } from "@padloc/core/src/auth";
-import { Err, ErrorCode, serverMessage } from "@padloc/core/src/error";
-
+import { Account } from "@padloc/core/src/account";
 import { DirectorySubscriber, DirectoryUser, DirectoryGroup, DirectoryProvider } from "@padloc/core/src/directory";
+
+export function groupMembers(org: Org, emails: Set<string>) {
+    return org.members.filter((m) => emails.has(m.email)).map(({ email, accountId }) => ({ email, accountId }));
+}
+
+export class DirectoryConflict extends Error {}
 
 export class DirectorySync implements DirectorySubscriber {
     constructor(public readonly controller: Controller, providers: DirectoryProvider[] = []) {
-        for (const provider of providers) {
-            provider.subscribe(this);
-        }
+        for (const provider of providers) provider.subscribe(this);
     }
 
-    private async _getOrg(id: string, option: "syncMembers" | "syncGroups") {
-        const config = await readDirectoryRecord(this.controller.storage, DirectoryConfig, id);
-        return config?.[option] ? this.controller.storage.get(Org, id) : undefined;
+    private async _context(id: string) {
+        const { storage } = this.controller;
+        const config = await readDirectoryRecord(storage, DirectoryConfig, id);
+        if (!config) return;
+        const org = await storage.get(Org, id);
+        const links = await directoryLinks(storage, org);
+        return { config, org, links };
+    }
+
+    private async _save(org: Org, links: DirectoryLinks) {
+        await this.controller.storage.save(links);
+        await this.controller.updateMetaData(org);
+        await this.controller.storage.save(org);
     }
 
     async userCreated(user: DirectoryUser, orgId: string) {
-        const org = await this._getOrg(orgId, "syncMembers");
-        if (org) {
-            const memberExists = org.members.some((member) => member.email === user.email);
-
-            if (memberExists) {
-                return;
-            }
-
-            const newOrgMember = new OrgMember({
-                id: await uuid(),
-                name: user.name,
-                email: user.email,
-                status: OrgMemberStatus.Provisioned,
-                updated: new Date(),
-            });
-
-            org.members.push(newOrgMember);
-
-            await this.controller.updateMetaData(org);
-            await this.controller.storage.save(org);
+        const context = await this._context(orgId);
+        if (!context?.config.syncMembers) return;
+        const { org, links } = context;
+        if (links.users.some((u) => u.email === user.email)) throw new DirectoryConflict();
+        // An existing Space member with this email can be linked without
+        // replacing their account, role, suspension, or vault permissions.
+        const existing = org.getMember(user);
+        if (!existing) {
+            org.members.push(
+                new OrgMember({
+                    name: user.name || user.email,
+                    email: user.email,
+                    status: OrgMemberStatus.Provisioned,
+                    updated: new Date(),
+                })
+            );
+        } else if (user.name) {
+            existing.name = user.name;
         }
+        links.users.push({ id: user.id || (await uuid()), email: user.email });
+        await this._save(org, links);
     }
 
     async userUpdated(user: DirectoryUser, orgId: string, previousEmail?: string) {
-        const org = await this._getOrg(orgId, "syncMembers");
-        if (org) {
-            // The existence of the `previousEmail` argument indicates that the member's
-            // email has changed, so we'll have to look up the member using the previous email
-            const existingMember = org.getMember({ email: previousEmail || user.email });
-
-            if (!existingMember) {
-                return;
-            }
-
-            // Changing the email address of a user is a little more
-            // involved than that. Let's disable it for now.
-
-            if (previousEmail && previousEmail !== user.email) {
-                throw new Err(
-                    ErrorCode.NOT_SUPPORTED,
-                    serverMessage("Updating user emails is not supported at this time")
-                );
-            }
-            // if (user.email) {
-            //     existingMember.email = user.email;
-            // }
-
-            if (user.name) {
-                existingMember.name = user.name;
-            }
-
-            existingMember.updated = new Date();
-
-            await this.controller.updateMetaData(org);
-            await this.controller.storage.save(org);
-        }
+        const context = await this._context(orgId);
+        if (!context?.config.syncMembers) return;
+        const { org, links } = context;
+        const link = links.users.find((u) => (user.id ? u.id === user.id : u.email === (previousEmail || user.email)));
+        if (!link) return;
+        if (link.email !== user.email) throw new DirectoryConflict();
+        const member = org.getMember(link);
+        if (!member || !user.name || member.name === user.name) return;
+        // The signed timestamp belongs to the member's key and role, not their display name.
+        member.name = user.name;
+        await this.controller.updateMetaData(org);
+        await this.controller.storage.save(org);
     }
 
     async userDeleted(user: DirectoryUser, orgId: string) {
-        const org = await this._getOrg(orgId, "syncMembers");
-        if (org) {
-            const existingMember = org.getMember({ email: user.email });
-
-            if (!existingMember) {
-                return;
+        const context = await this._context(orgId);
+        if (!context) return;
+        const { org, links, config } = context;
+        const link = links.users.find((u) => (user.id ? u.id === user.id : u.email === user.email));
+        if (!link) return;
+        const member = org.getMember(link);
+        links.users = links.users.filter((u) => u !== link);
+        if (!config.syncMembers || !member) return this.controller.storage.save(links);
+        if (org.isOwner(member)) throw new DirectoryConflict();
+        await org.removeMember(member, false);
+        if (member.accountId) {
+            const account = await readDirectoryRecord(this.controller.storage, Account, member.accountId);
+            if (account) {
+                account.orgs = account.orgs.filter((o) => o.id !== orgId);
+                await this.controller.storage.save(account);
             }
-
-            await org.removeMember(existingMember, false);
-
-            // Remove any existing invites
-            const existingInvite = org.invites.find((invite) => invite.email === existingMember!.email);
-            if (existingInvite) {
-                org.removeInvite(existingInvite);
-
-                try {
-                    const auth = await this._getAuthForEmail(existingMember.email);
-                    auth.invites = auth.invites.filter((invite) => invite.id !== existingInvite.id);
-                    await this.controller.storage.save(auth);
-                } catch (_error) {
-                    // Ignore
-                }
-            }
-
-            await this.controller.updateMetaData(org);
-            await this.controller.storage.save(org);
         }
+        const invite = org.invites.find((i) => i.email === member.email);
+        if (invite) {
+            org.removeInvite(invite);
+            const auth = await readDirectoryRecord(this.controller.storage, Auth, await getIdFromEmail(member.email));
+            if (auth) {
+                auth.invites = auth.invites.filter((i) => i.id !== invite.id);
+                await this.controller.storage.save(auth);
+            }
+        }
+        await this._save(org, links);
     }
 
     async groupCreated(group: DirectoryGroup, orgId: string) {
-        const org = await this._getOrg(orgId, "syncGroups");
-        if (org) {
-            const groupExists = org.groups.some((orgGroup) => orgGroup.name === group.name);
+        const context = await this._context(orgId);
+        if (!context?.config.syncGroups) return;
+        const { org, links } = context;
+        if (org.getGroup(group.name)) throw new DirectoryConflict();
+        org.groups.push(new Group({ name: group.name, members: this._members(org, group) }));
+        links.groups.push({ id: group.id || (await uuid()), name: group.name });
+        await this._save(org, links);
+    }
 
-            if (groupExists) {
-                return;
-            }
-
-            let members = [];
-            for (const { email } of group.members) {
-                const member = org.getMember({ email });
-                if (!member) {
-                    continue;
-                }
-                members.push(member);
-            }
-
-            const newGroup = new Group({
-                name: group.name,
-                members,
-            });
-
-            org.groups.push(newGroup);
-
-            await this.controller.updateMetaData(org);
-            await this.controller.storage.save(org);
-        }
+    private _members(org: Org, group: DirectoryGroup) {
+        return groupMembers(org, new Set(group.members.map((m) => m.email)));
     }
 
     async groupUpdated(group: DirectoryGroup, orgId: string, previousName?: string) {
-        const org = await this._getOrg(orgId, "syncGroups");
-        if (org) {
-            // If the name has changed we have to look for the group using the previous name
-            const existingGroup = org.groups.find((g) => g.name === (previousName || group.name));
-
-            if (!existingGroup) {
-                return;
-            }
-
-            existingGroup.name = group.name;
-
-            let members = [];
-            for (const { email } of group.members) {
-                const member = org.getMember({ email });
-                if (!member) {
-                    continue;
-                }
-                members.push({
-                    email,
-                    accountId: member.accountId,
-                });
-            }
-
-            existingGroup.members = members;
-
-            await this.controller.updateMetaData(org);
-            await this.controller.storage.save(org);
-        }
+        const context = await this._context(orgId);
+        if (!context?.config.syncGroups) return;
+        const { org, links } = context;
+        const link = links.groups.find((g) => (group.id ? g.id === group.id : g.name === (previousName || group.name)));
+        if (!link) return this.groupCreated(group, orgId);
+        const existing = org.getGroup(link.name);
+        if (!existing || (link.name !== group.name && org.getGroup(group.name))) throw new DirectoryConflict();
+        link.name = existing.name = group.name;
+        existing.members = this._members(org, group);
+        await this._save(org, links);
     }
 
     async groupDeleted(group: DirectoryGroup, orgId: string) {
-        const org = await this._getOrg(orgId, "syncGroups");
-        if (org) {
-            const existingGroupIndex = org.groups.findIndex((orgGroup) => orgGroup.name === group.name);
-            if (existingGroupIndex === -1) {
-                return;
-            }
-            org.groups.splice(existingGroupIndex, 1);
-
-            await this.controller.updateMetaData(org);
-            await this.controller.storage.save(org);
-        }
-    }
-
-    private async _getAuthForEmail(email: string) {
-        const auth = await this.controller.storage.get(Auth, await getIdFromEmail(email));
-        return auth;
+        const context = await this._context(orgId);
+        if (!context) return;
+        const { org, links, config } = context;
+        const link = links.groups.find((g) => (group.id ? g.id === group.id : g.name === group.name));
+        if (!link) return;
+        links.groups = links.groups.filter((g) => g !== link);
+        if (!config.syncGroups) return this.controller.storage.save(links);
+        org.groups = org.groups.filter((g) => g.name !== link.name);
+        await this._save(org, links);
     }
 }

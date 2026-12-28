@@ -1440,8 +1440,8 @@
     "Skriv"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Det finns inga grupper i detta Space än."
+    "No groups available.",
+    "Inga tillgängliga grupper."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Valv"
   ],
   [
+    "Managed by directory sync",
+    "Hanteras via katalogsynkronisering"
+  ],
+  [
     "via",
     "via"
   ],
@@ -1792,6 +1796,30 @@
     "Ändra namn på Space"
   ],
   [
+    "Copy {0}",
+    "Kopiera {0}"
+  ],
+  [
+    "Show secret token",
+    "Visa hemlig token"
+  ],
+  [
+    "Hide secret token",
+    "Dölj hemlig token"
+  ],
+  [
+    "Recent sync errors",
+    "Senaste synkroniseringsfel"
+  ],
+  [
+    "Last directory update",
+    "Senaste kataloguppdatering"
+  ],
+  [
+    "No updates recorded",
+    "Inga registrerade uppdateringar"
+  ],
+  [
     "Directory Sync",
     "Katalogsynkronisering"
   ],
@@ -1800,16 +1828,8 @@
     "Försök igen"
   ],
   [
-    "SCIM Tenant Url",
-    "URL för SCIM-klientorganisation"
-  ],
-  [
     "Tenant URL",
     "URL för klientorganisation"
-  ],
-  [
-    "SCIM Secret Token",
-    "Hemlig SCIM-token"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Det finns inga inbjudningar i detta Space än."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Det finns inga grupper i detta Space än."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Matchande poster: {0} (lås upp för att visa dem)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Det går för närvarande inte att ändra användarnas e-postadresser."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

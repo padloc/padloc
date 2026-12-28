@@ -7,7 +7,14 @@ import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes } from "@padloc/core/src/encoding";
 import { setPath, uuid } from "@padloc/core/src/util";
 import { createRequestServer, readJsonObject } from "@padloc/server/src/transport/http";
-import { DirectoryConfig, ScimDirectory, readDirectoryRecord } from "@padloc/server/src/directory";
+import { DirectoryConflict } from "./directory";
+import {
+    DirectoryActivity,
+    DirectoryConfig,
+    ScimDirectory,
+    readDirectoryRecord,
+    scimEmail,
+} from "@padloc/server/src/directory";
 
 export class ScimServerConfig extends Config {
     @ConfigParam()
@@ -28,7 +35,7 @@ interface ScimUserName {
     familyName?: string;
 }
 
-interface ScimUser {
+export interface ScimUser {
     id?: string;
     schemas: ["urn:ietf:params:scim:schemas:core:2.0:User"];
     externalId?: string;
@@ -71,7 +78,7 @@ interface ScimGroupMember {
     display?: string;
 }
 
-interface ScimGroup {
+export interface ScimGroup {
     id?: string;
     schemas: ["urn:ietf:params:scim:schemas:core:2.0:Group"];
     externalId?: string;
@@ -99,6 +106,21 @@ interface ScimGroupPatch {
 
 type ScimOrg = ScimDirectory<ScimUser, ScimGroup>;
 
+interface ScimWrite {
+    config: DirectoryConfig;
+    scimOrg: ScimOrg;
+    objectId?: string;
+    body?: object;
+}
+
+// Only fixed, public protocol messages can be sent to a client or retained in
+// directory settings. Never include request data or arbitrary exception text.
+class ScimWriteError extends Error {
+    constructor(public status: number, detail: string) {
+        super(detail);
+    }
+}
+
 interface ScimError {
     schemas: ["urn:ietf:params:scim:api:messages:2.0:Error"];
     status: number;
@@ -118,6 +140,7 @@ interface ScimListResponse {
 
 export class ScimServer implements DirectoryProvider {
     private _subscribers: DirectorySubscriber[] = [];
+    private readonly _activityWrites = new Map<OrgID, Promise<void>>();
 
     constructor(public readonly config: ScimServerConfig, public readonly storage: Storage) {}
 
@@ -130,9 +153,11 @@ export class ScimServer implements DirectoryProvider {
     }
 
     private async _getScimOrg(id: OrgID): Promise<ScimOrg> {
-        return (
-            (await readDirectoryRecord(this.storage, ScimDirectory<ScimUser, ScimGroup>, id)) || new ScimDirectory(id)
-        );
+        const roster = await readDirectoryRecord(this.storage, ScimDirectory<ScimUser, ScimGroup>, id);
+        // Keep rejected operations from mutating a roster held in memory.
+        return roster
+            ? new ScimDirectory(id, structuredClone(roster.users), structuredClone(roster.groups))
+            : new ScimDirectory(id);
     }
 
     private async _authorize(id: OrgID, token: string, response: ServerResponse) {
@@ -155,7 +180,8 @@ export class ScimServer implements DirectoryProvider {
 
     private _toDirectoryUser(user: ScimUser): DirectoryUser {
         return {
-            email: this._getScimUserEmail(user),
+            id: user.id,
+            email: scimEmail(user),
             name: user.name?.formatted,
             active: user.active,
             externalId: user.externalId,
@@ -171,26 +197,10 @@ export class ScimServer implements DirectoryProvider {
             }
         }
         return {
+            id: group.id,
             name: group.displayName,
             members,
         };
-    }
-
-    private _getScimUserEmail(user: ScimUser) {
-        if (!Array.isArray(user.emails) || user.emails?.length === 0) {
-            // Azure AD tends to use userName as email
-            if (typeof user.userName === "string" && user.userName.includes("@")) {
-                return user.userName;
-            }
-
-            return "";
-        }
-
-        const primaryEmail = user.emails.find((email) => email.primary)?.value;
-        const workEmail = user.emails.find((email) => email.type === "work")?.value;
-        const firstEmail = user.emails[0].value;
-
-        return primaryEmail || workEmail || firstEmail;
     }
 
     private _validateScimUser(user: ScimUser) {
@@ -200,7 +210,7 @@ export class ScimServer implements DirectoryProvider {
         ) {
             return "Invalid user emails";
         }
-        if (!this._getScimUserEmail(user)) {
+        if (!scimEmail(user)) {
             return "User must contain email";
         }
 
@@ -250,9 +260,11 @@ export class ScimServer implements DirectoryProvider {
     }
 
     private _validateScimGroup(group: ScimGroup) {
-        if (typeof group.displayName !== "string" || !group.displayName) {
+        if (typeof group.displayName !== "string" || !group.displayName.trim()) {
             return "Group must contain displayName";
         }
+        // Padloc reserves this route for creating a group.
+        if (group.displayName === "new") return "This group name is not available.";
 
         return null;
     }
@@ -295,6 +307,41 @@ export class ScimServer implements DirectoryProvider {
         return;
     }
 
+    private async _recordActivity(id: OrgID, operation: string, error?: ScimWriteError) {
+        // Concurrent requests for a Space must not overwrite one another's history.
+        const time = new Date().toISOString();
+        const previous = this._activityWrites.get(id) || Promise.resolve();
+        const write = previous
+            .then(async () => {
+                const activity =
+                    (await readDirectoryRecord(this.storage, DirectoryActivity, id)) || new DirectoryActivity(id);
+                if (error) {
+                    activity.recentErrors = [
+                        { time, operation, status: error.status, detail: error.message },
+                        ...activity.recentErrors,
+                    ].slice(0, 5);
+                } else {
+                    activity.lastUpdate = time;
+                }
+                await this.storage.save(activity);
+            })
+            .catch(() => {
+                // A diagnostics failure must not make a provider retry a committed change.
+                console.warn("Could not save directory sync activity.");
+            });
+        this._activityWrites.set(id, write);
+        await write;
+        if (this._activityWrites.get(id) === write) this._activityWrites.delete(id);
+    }
+
+    private async _readWriteBody(request: IncomingMessage) {
+        try {
+            return await readJsonObject(request);
+        } catch {
+            throw new ScimWriteError(400, "Failed to read request body.");
+        }
+    }
+
     private _sendErrorResponse(httpRes: ServerResponse, status: number, detail: string) {
         const scimError: ScimError = {
             schemas: ["urn:ietf:params:scim:api:messages:2.0:Error"],
@@ -334,318 +381,191 @@ export class ScimServer implements DirectoryProvider {
         };
     }
 
-    private async _handleScimUsersPost(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        let newUser: ScimUser;
-
-        const { secretToken, orgId } = this._getDataFromScimRequest(httpReq);
-
-        if (!secretToken || !orgId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
-        }
-
-        try {
-            newUser = await readJsonObject(httpReq);
-        } catch (e) {
-            return this._sendErrorResponse(httpRes, 400, "Failed to read request body.");
-        }
-
+    private async _handleScimUsersPost({ scimOrg, config, body }: ScimWrite) {
+        const orgId = scimOrg.id;
+        const newUser = body as ScimUser;
         const validationError = this._validateScimUser(newUser);
-        if (validationError) {
-            return this._sendErrorResponse(httpRes, 400, validationError);
+        if (validationError) throw new ScimWriteError(400, validationError);
+
+        const email = scimEmail(newUser);
+
+        if (scimOrg.users.some((user) => scimEmail(user) === email)) {
+            throw new ScimWriteError(409, "A user with this email already exists.");
         }
 
-        try {
-            const config = await this._authorize(orgId, secretToken, httpRes);
-            if (!config) return;
-            const scimOrg = await this._getScimOrg(orgId);
+        // Force just the standard core schema
+        newUser.schemas = ["urn:ietf:params:scim:schemas:core:2.0:User"];
+        newUser.id = await uuid();
+        newUser.meta = {
+            resourceType: "User",
+            created: new Date().toISOString(),
+            lastModified: new Date().toISOString(),
+            location: this._getUserRef(config, newUser),
+        };
+        scimOrg.users.push(newUser);
 
-            const email = this._getScimUserEmail(newUser);
-
-            if (scimOrg.users.some((user) => this._getScimUserEmail(user) === email)) {
-                return this._sendErrorResponse(httpRes, 409, "A user with this email already exists.");
-            }
-
-            // Force just the standard core schema
-            newUser.schemas = ["urn:ietf:params:scim:schemas:core:2.0:User"];
-            newUser.id = await uuid();
-            newUser.meta = {
-                resourceType: "User",
-                created: new Date().toISOString(),
-                lastModified: new Date().toISOString(),
-                location: this._getUserRef(config, newUser),
-            };
-            scimOrg.users.push(newUser);
-
-            for (const handler of this._subscribers) {
-                await handler.userCreated(
-                    {
-                        email,
-                        name: newUser.name.formatted,
-                        active: newUser.active,
-                    },
-                    orgId
-                );
-            }
-
-            await this.storage.save(scimOrg);
-
-            return this._sendResponse(httpRes, 201, newUser);
-        } catch (error) {
-            return this._sendErrorResponse(httpRes, 500, "Unexpected Error");
+        for (const handler of this._subscribers) {
+            await handler.userCreated(this._toDirectoryUser(newUser), orgId);
         }
+
+        return newUser;
     }
 
-    private async _handleScimUsersPatch(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        let patchData: ScimUserPatch;
-
-        const { secretToken, orgId, objectId } = this._getDataFromScimRequest(httpReq);
-
-        if (!secretToken || !orgId || !objectId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID / User Id");
-        }
-
-        try {
-            patchData = await readJsonObject(httpReq);
-        } catch (e) {
-            return this._sendErrorResponse(httpRes, 400, "Failed to read request body.");
-        }
-
+    private async _handleScimUsersPatch({ scimOrg, objectId, body }: ScimWrite) {
+        const orgId = scimOrg.id;
+        const patchData = body as ScimUserPatch;
         const validationError = this._validateScimUserPatchData(patchData);
-        if (validationError) {
-            return this._sendErrorResponse(httpRes, 400, validationError);
+        if (validationError) throw new ScimWriteError(400, validationError);
+
+        const userToUpdate = scimOrg.users.find((user) => user.id === objectId);
+
+        if (!userToUpdate) {
+            throw new ScimWriteError(404, "A user with this id does not exist.");
         }
 
-        try {
-            const config = await this._authorize(orgId, secretToken, httpRes);
-            if (!config) return;
-            const scimOrg = await this._getScimOrg(orgId);
-
-            const userToUpdate = scimOrg.users.find((user) => user.id === objectId);
-
-            if (!userToUpdate) {
-                return this._sendErrorResponse(httpRes, 404, "A user with this id does not exist.");
-            }
-
-            for (const operation of patchData.Operations) {
-                if (operation.path) {
-                    setPath(userToUpdate, operation.path, operation.value);
-                } else {
-                    for (const path of Object.keys(operation.value)) {
-                        setPath(userToUpdate, (path as ScimUserPatchOperation["path"])!, operation.value[path]);
-                    }
+        const previousEmail = scimEmail(userToUpdate);
+        for (const operation of patchData.Operations) {
+            if (operation.path) {
+                setPath(userToUpdate, operation.path, operation.value);
+            } else {
+                for (const path of Object.keys(operation.value)) {
+                    setPath(userToUpdate, (path as ScimUserPatchOperation["path"])!, operation.value[path]);
                 }
             }
+        }
 
-            for (const handler of this._subscribers) {
-                await handler.userUpdated(this._toDirectoryUser(userToUpdate), orgId);
-            }
+        if (userToUpdate.name?.formatted !== undefined && typeof userToUpdate.name.formatted !== "string") {
+            throw new ScimWriteError(400, "Invalid formatted name.");
+        }
+        if (previousEmail && scimEmail(userToUpdate) !== previousEmail) {
+            throw new ScimWriteError(400, "Changing the email of an existing directory user is not supported.");
+        }
+        for (const handler of this._subscribers) {
+            await handler.userUpdated(this._toDirectoryUser(userToUpdate), orgId);
+        }
 
-            userToUpdate.meta.lastModified = new Date().toISOString();
+        userToUpdate.meta.lastModified = new Date().toISOString();
 
-            await this.storage.save(scimOrg);
+        return userToUpdate;
+    }
 
-            return this._sendResponse(httpRes, 200, userToUpdate);
-        } catch (error) {
-            console.error(error);
-            return this._sendErrorResponse(httpRes, 500, "Unexpected Error");
+    private async _handleScimUsersDelete({ scimOrg, objectId }: ScimWrite) {
+        const orgId = scimOrg.id;
+
+        const existingUser = scimOrg.users.find((user) => user.id === objectId);
+        if (!existingUser) {
+            throw new ScimWriteError(404, "A user with this id does not exist!");
+        }
+
+        for (const handler of this._subscribers) {
+            await handler.userDeleted(this._toDirectoryUser(existingUser), orgId);
+        }
+
+        const existingUserIndex = scimOrg.users.findIndex((user) => user.id === objectId);
+        scimOrg.users.splice(existingUserIndex, 1);
+        for (const group of scimOrg.groups) {
+            group.members = group.members.filter((member) => member.value !== objectId);
         }
     }
 
-    private async _handleScimUsersDelete(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        const { secretToken, orgId, objectId } = this._getDataFromScimRequest(httpReq);
-
-        if (!secretToken || !orgId || !objectId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID / User Id");
-        }
-
-        try {
-            const config = await this._authorize(orgId, secretToken, httpRes);
-            if (!config) return;
-            const scimOrg = await this._getScimOrg(orgId);
-
-            const existingUser = scimOrg.users.find((user) => user.id === objectId);
-            if (!existingUser) {
-                return this._sendErrorResponse(httpRes, 404, "A user with this id does not exist!");
-            }
-
-            for (const handler of this._subscribers) {
-                await handler.userDeleted(this._toDirectoryUser(existingUser), orgId);
-            }
-
-            const existingUserIndex = scimOrg.users.findIndex((user) => user.id === objectId);
-            scimOrg.users.splice(existingUserIndex, 1);
-
-            await this.storage.save(scimOrg);
-        } catch (error) {
-            return this._sendErrorResponse(httpRes, 500, "Unexpected Error");
-        }
-
-        httpRes.statusCode = 204;
-        httpRes.end();
-    }
-
-    private async _handleScimGroupsPost(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        let newGroup: ScimGroup;
-
-        const { secretToken, orgId } = this._getDataFromScimRequest(httpReq);
-
-        if (!secretToken || !orgId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
-        }
-
-        try {
-            newGroup = await readJsonObject(httpReq);
-        } catch (e) {
-            return this._sendErrorResponse(httpRes, 400, "Failed to read request body.");
-        }
-
+    private async _handleScimGroupsPost({ scimOrg, config, body }: ScimWrite) {
+        const orgId = scimOrg.id;
+        const newGroup = body as ScimGroup;
         const validationError = this._validateScimGroup(newGroup);
-        if (validationError) {
-            return this._sendErrorResponse(httpRes, 400, validationError);
+        if (validationError) throw new ScimWriteError(400, validationError);
+
+        if (scimOrg.groups.some((group) => group.displayName === newGroup.displayName)) {
+            throw new ScimWriteError(409, "Groups must have unique display names.");
         }
 
-        try {
-            const config = await this._authorize(orgId, secretToken, httpRes);
-            if (!config) return;
-            const scimOrg = await this._getScimOrg(orgId);
-            if (scimOrg.groups.some((group) => group.displayName === newGroup.displayName)) {
-                return this._sendErrorResponse(httpRes, 409, "Groups must have unique display names.");
-            }
-
-            // Force just the standard core schema
-            newGroup.schemas = ["urn:ietf:params:scim:schemas:core:2.0:Group"];
-            newGroup.id = await uuid();
-            newGroup.meta = {
-                resourceType: "Group",
-                created: new Date().toISOString(),
-                lastModified: new Date().toISOString(),
-                location: this._getGroupRef(config, newGroup),
-            };
-            newGroup.members = [];
-            scimOrg.groups.push(newGroup);
-
-            for (const handler of this._subscribers) {
-                await handler.groupCreated(this._toDirectoryGroup(scimOrg, newGroup), orgId);
-            }
-
-            await this.storage.save(scimOrg);
-
-            return this._sendResponse(httpRes, 201, newGroup);
-        } catch (error) {
-            console.error(error);
-            return this._sendErrorResponse(httpRes, 500, "Unexpected Error");
+        // Force just the standard core schema
+        newGroup.schemas = ["urn:ietf:params:scim:schemas:core:2.0:Group"];
+        newGroup.id = await uuid();
+        newGroup.meta = {
+            resourceType: "Group",
+            created: new Date().toISOString(),
+            lastModified: new Date().toISOString(),
+            location: this._getGroupRef(config, newGroup),
+        };
+        const members = newGroup.members || [];
+        if (!Array.isArray(members) || members.some((member) => typeof member?.value !== "string")) {
+            throw new ScimWriteError(400, "Invalid group members.");
         }
+        newGroup.members = [];
+        this._updateGroupAtPath(config, scimOrg, newGroup, "add", "members", members);
+        scimOrg.groups.push(newGroup);
+
+        for (const handler of this._subscribers) {
+            await handler.groupCreated(this._toDirectoryGroup(scimOrg, newGroup), orgId);
+        }
+
+        return newGroup;
     }
 
-    private async _handleScimGroupsPatch(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        let patchData: ScimGroupPatch;
-
-        const { secretToken, orgId, objectId } = this._getDataFromScimRequest(httpReq);
-
-        if (!secretToken || !orgId || !objectId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID / Group Id");
-        }
-
-        try {
-            patchData = await readJsonObject(httpReq);
-        } catch (e) {
-            return this._sendErrorResponse(httpRes, 400, "Failed to read request body.");
-        }
-
+    private async _handleScimGroupsPatch({ scimOrg, config, objectId, body }: ScimWrite) {
+        const orgId = scimOrg.id;
+        const patchData = body as ScimGroupPatch;
         const validationError = this._validateScimGroupPatchData(patchData);
-        if (validationError) {
-            return this._sendErrorResponse(httpRes, 400, validationError);
+        if (validationError) throw new ScimWriteError(400, validationError);
+
+        const existingGroup = scimOrg.groups.find((group) => group.id === objectId);
+
+        if (!existingGroup) {
+            throw new ScimWriteError(404, "A group with this id does not exist!");
         }
 
-        try {
-            const config = await this._authorize(orgId, secretToken, httpRes);
-            if (!config) return;
-            const scimOrg = await this._getScimOrg(orgId);
+        const previousName = existingGroup.displayName;
 
-            const existingGroup = scimOrg.groups.find((group) => group.id === objectId);
-
-            if (!existingGroup) {
-                return this._sendErrorResponse(httpRes, 404, "A group with this id does not exist!");
-            }
-
-            const previousName = existingGroup.displayName;
-
-            for (const operation of patchData.Operations) {
-                if (operation.path) {
+        for (const operation of patchData.Operations) {
+            if (operation.path) {
+                this._updateGroupAtPath(config, scimOrg, existingGroup, operation.op, operation.path, operation.value);
+            } else {
+                for (const path of Object.keys(operation.value)) {
                     this._updateGroupAtPath(
                         config,
                         scimOrg,
                         existingGroup,
                         operation.op,
-                        operation.path,
-                        operation.value
+                        path as ScimGroupPatchOperation["path"],
+                        operation.value[path]
                     );
-                } else {
-                    for (const path of Object.keys(operation.value)) {
-                        this._updateGroupAtPath(
-                            config,
-                            scimOrg,
-                            existingGroup,
-                            operation.op,
-                            path as ScimGroupPatchOperation["path"],
-                            operation.value[path]
-                        );
-                    }
                 }
             }
-
-            existingGroup.meta.lastModified = new Date().toISOString();
-
-            for (const handler of this._subscribers) {
-                await handler.groupUpdated(
-                    this._toDirectoryGroup(scimOrg, existingGroup),
-                    orgId,
-                    previousName !== existingGroup.displayName ? previousName : undefined
-                );
-            }
-
-            await this.storage.save(scimOrg);
-
-            return this._sendResponse(httpRes, 200, existingGroup);
-        } catch (error) {
-            console.error(error);
-            return this._sendErrorResponse(httpRes, 500, "Unexpected Error");
         }
+
+        const invalid = this._validateScimGroup(existingGroup);
+        if (invalid) throw new ScimWriteError(400, invalid);
+        if (scimOrg.groups.some((g) => g.id !== objectId && g.displayName === existingGroup.displayName)) {
+            throw new ScimWriteError(409, "Groups must have unique display names.");
+        }
+        existingGroup.meta.lastModified = new Date().toISOString();
+
+        for (const handler of this._subscribers) {
+            await handler.groupUpdated(
+                this._toDirectoryGroup(scimOrg, existingGroup),
+                orgId,
+                previousName !== existingGroup.displayName ? previousName : undefined
+            );
+        }
+
+        return existingGroup;
     }
 
-    private async _handleScimGroupsDelete(httpReq: IncomingMessage, httpRes: ServerResponse) {
-        const { secretToken, orgId, objectId } = this._getDataFromScimRequest(httpReq);
+    private async _handleScimGroupsDelete({ scimOrg, objectId }: ScimWrite) {
+        const orgId = scimOrg.id;
 
-        if (!secretToken || !orgId || !objectId) {
-            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID / Group Id");
+        const existingGroup = scimOrg.groups.find((group) => group.id === objectId);
+
+        if (!existingGroup) {
+            throw new ScimWriteError(404, "A group with this id does not exist.");
         }
 
-        try {
-            const config = await this._authorize(orgId, secretToken, httpRes);
-            if (!config) return;
-            const scimOrg = await this._getScimOrg(orgId);
-
-            const existingGroup = scimOrg.groups.find((group) => group.id === objectId);
-
-            if (!existingGroup) {
-                return this._sendErrorResponse(httpRes, 404, "A group with this id does not exist.");
-            }
-
-            for (const handler of this._subscribers) {
-                await handler.groupDeleted(this._toDirectoryGroup(scimOrg, existingGroup), orgId);
-            }
-
-            const existingGroupIndex = scimOrg.groups.findIndex((group) => group.id === objectId);
-            scimOrg.groups.splice(existingGroupIndex, 1);
-
-            await this.storage.save(scimOrg);
-        } catch (error) {
-            console.error(error);
-            return this._sendErrorResponse(httpRes, 500, "Unexpected Error");
+        for (const handler of this._subscribers) {
+            await handler.groupDeleted(this._toDirectoryGroup(scimOrg, existingGroup), orgId);
         }
 
-        httpRes.statusCode = 204;
-        httpRes.end();
+        const existingGroupIndex = scimOrg.groups.findIndex((group) => group.id === objectId);
+        scimOrg.groups.splice(existingGroupIndex, 1);
     }
 
     private async _handleScimGet(httpReq: IncomingMessage, httpRes: ServerResponse) {
@@ -715,7 +635,7 @@ export class ScimServer implements DirectoryProvider {
         { method: "PATCH", resource: "Users", handle: this._handleScimUsersPatch },
         { method: "DELETE", resource: "Groups", handle: this._handleScimGroupsDelete },
         { method: "DELETE", resource: "Users", handle: this._handleScimUsersDelete },
-    ];
+    ] as const;
 
     private async _handleScimRequest(httpReq: IncomingMessage, httpRes: ServerResponse) {
         const routes = this._routes.filter(({ method }) => method === httpReq.method);
@@ -732,7 +652,39 @@ export class ScimServer implements DirectoryProvider {
             httpRes.end();
             return;
         }
-        return route.handle.call(this, httpReq, httpRes);
+        if (route.method === "GET") return route.handle.call(this, httpReq, httpRes);
+
+        const { orgId, secretToken, objectId } = this._getDataFromScimRequest(httpReq);
+        if (!orgId || !secretToken) {
+            return this._sendErrorResponse(httpRes, 400, "Empty SCIM Secret Token / Space ID");
+        }
+        const config = await this._authorize(orgId, secretToken, httpRes);
+        if (!config) return;
+
+        const operation = route.method + " /" + route.resource;
+        let result: ScimUser | ScimGroup | void;
+        try {
+            if (route.method !== "POST" && !objectId) throw new ScimWriteError(400, "Missing resource ID.");
+            const body = route.method === "DELETE" ? undefined : await this._readWriteBody(httpReq);
+            const scimOrg = await this._getScimOrg(orgId);
+            const handle: (write: ScimWrite) => Promise<ScimUser | ScimGroup | void> = route.handle;
+            result = await handle.call(this, { config, scimOrg, objectId, body });
+            await this.storage.save(scimOrg);
+        } catch (error) {
+            const failure =
+                error instanceof ScimWriteError
+                    ? error
+                    : error instanceof DirectoryConflict
+                    ? new ScimWriteError(409, "Directory change conflicts with an existing Space entry.")
+                    : new ScimWriteError(500, "Unexpected Error");
+            await this._recordActivity(orgId, operation, failure);
+            return this._sendErrorResponse(httpRes, failure.status, failure.message);
+        }
+
+        await this._recordActivity(orgId, operation);
+        if (result) return this._sendResponse(httpRes, route.method === "POST" ? 201 : 200, result);
+        httpRes.statusCode = 204;
+        httpRes.end();
     }
 
     private _createServer() {

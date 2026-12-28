@@ -1440,8 +1440,8 @@
     "Εγγραφή"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Αυτό το Space δεν έχει ακόμη ομάδες."
+    "No groups available.",
+    "Δεν υπάρχουν διαθέσιμες ομάδες."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Θησαυροφυλάκια"
   ],
   [
+    "Managed by directory sync",
+    "Διαχείριση μέσω συγχρονισμού καταλόγου"
+  ],
+  [
     "via",
     "μέσω"
   ],
@@ -1792,6 +1796,30 @@
     "Αλλαγή ονόματος Space"
   ],
   [
+    "Copy {0}",
+    "Αντιγραφή {0}"
+  ],
+  [
+    "Show secret token",
+    "Εμφάνιση μυστικού διακριτικού"
+  ],
+  [
+    "Hide secret token",
+    "Απόκρυψη μυστικού διακριτικού"
+  ],
+  [
+    "Recent sync errors",
+    "Πρόσφατα σφάλματα συγχρονισμού"
+  ],
+  [
+    "Last directory update",
+    "Τελευταία ενημέρωση καταλόγου"
+  ],
+  [
+    "No updates recorded",
+    "Δεν έχουν καταγραφεί ενημερώσεις"
+  ],
+  [
     "Directory Sync",
     "Συγχρονισμός καταλόγου"
   ],
@@ -1800,16 +1828,8 @@
     "Δοκιμάστε ξανά"
   ],
   [
-    "SCIM Tenant Url",
-    "URL μισθωτή SCIM"
-  ],
-  [
     "Tenant URL",
     "URL μισθωτή"
-  ],
-  [
-    "SCIM Secret Token",
-    "Μυστικό διακριτικό SCIM"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Αυτό το Space δεν έχει ακόμη προσκλήσεις."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Αυτό το Space δεν έχει ακόμη ομάδες."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Στοιχεία που ταιριάζουν: {0} (ξεκλειδώστε την εφαρμογή για προβολή)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Προς το παρόν δεν υποστηρίζεται η αλλαγή των διευθύνσεων email των χρηστών."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

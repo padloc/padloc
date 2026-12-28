@@ -38,6 +38,7 @@ suite("SCIM user PATCH", () => {
 
     async function patch(Operations: unknown[], org = "org-a") {
         const request = Readable.from([Buffer.from(JSON.stringify({ Operations }))]) as IncomingMessage;
+        request.method = "PATCH";
         request.url = `/${org}/Users/user`;
         request.headers = { authorization: `Bearer ${bytesToBase64(secret)}` };
         const response = {
@@ -45,7 +46,7 @@ suite("SCIM user PATCH", () => {
             setHeader() {},
             end(_body: string) {},
         };
-        await server["_handleScimUsersPatch"](request, response as unknown as ServerResponse);
+        await server["_handleScimRequest"](request, response as unknown as ServerResponse);
         return response.statusCode;
     }
 

@@ -1,4 +1,4 @@
-import { Org, OrgMember } from "../src/org";
+import { Org, OrgMember, OrgMemberStatus, OrgRole } from "../src/org";
 import { Account } from "../src/account";
 import { assertResolve } from "../src/spec/spec";
 import { assert } from "chai";
@@ -19,6 +19,30 @@ suite("Org", () => {
         assert.isUndefined(space.getMember({ accountId: "former-member" }));
         assert.isUndefined(space.getMember({ accountId: "" }));
         assert.isUndefined(space.getMember({ email: "other@example.test", accountId: "editor" }));
+    });
+
+    test("Space settings require the active owner's account", () => {
+        const space = new Org();
+        const owner = { id: "owner", email: "owner@example.test" };
+        const member = new OrgMember({
+            accountId: owner.id,
+            email: owner.email,
+            role: OrgRole.Owner,
+            status: OrgMemberStatus.Active,
+        });
+        space.members = [member];
+        assert.isTrue(space.isActiveOwner(owner));
+        assert.isFalse(space.isActiveOwner({ ...owner, id: "another" }));
+        assert.isFalse(space.isActiveOwner({ ...owner, email: "another@example.test" }));
+        member.status = OrgMemberStatus.Suspended;
+        assert.isFalse(space.isActiveOwner(owner));
+        member.status = OrgMemberStatus.Provisioned;
+        assert.isFalse(space.isActiveOwner(owner));
+        member.status = OrgMemberStatus.Active;
+        member.role = OrgRole.Admin;
+        assert.isFalse(space.isActiveOwner(owner));
+        member.role = OrgRole.Member;
+        assert.isFalse(space.isActiveOwner(owner));
     });
 
     test("Create Org", async () => {

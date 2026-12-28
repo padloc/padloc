@@ -1440,8 +1440,8 @@
     "Zápis"
   ],
   [
-    "This Space does not have any groups yet.",
-    "V tomto Space zatím nejsou žádné skupiny."
+    "No groups available.",
+    "Nejsou k dispozici žádné skupiny."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Trezory"
   ],
   [
+    "Managed by directory sync",
+    "Spravováno synchronizací adresáře"
+  ],
+  [
     "via",
     "přes"
   ],
@@ -1792,6 +1796,30 @@
     "Změnit název Space"
   ],
   [
+    "Copy {0}",
+    "Kopírovat {0}"
+  ],
+  [
+    "Show secret token",
+    "Zobrazit tajný token"
+  ],
+  [
+    "Hide secret token",
+    "Skrýt tajný token"
+  ],
+  [
+    "Recent sync errors",
+    "Nedávné chyby synchronizace"
+  ],
+  [
+    "Last directory update",
+    "Poslední aktualizace adresáře"
+  ],
+  [
+    "No updates recorded",
+    "Nebyly zaznamenány žádné aktualizace"
+  ],
+  [
     "Directory Sync",
     "Synchronizace adresáře"
   ],
@@ -1800,16 +1828,8 @@
     "Zkusit znovu"
   ],
   [
-    "SCIM Tenant Url",
-    "URL tenanta SCIM"
-  ],
-  [
     "Tenant URL",
     "URL tenanta"
-  ],
-  [
-    "SCIM Secret Token",
-    "Tajný token SCIM"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "V tomto Space zatím nejsou žádné pozvánky."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "V tomto Space zatím nejsou žádné skupiny."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Odpovídající položky: {0} (pro zobrazení odemkněte aplikaci)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Změna e-mailových adres uživatelů není v současné době podporována."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

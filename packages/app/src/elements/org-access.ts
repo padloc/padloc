@@ -137,12 +137,33 @@ export function accessTabs<T extends "members" | "groups" | "vaults">(
               </div>`}`;
 }
 
-export function membershipRow(details: TemplateResult, active: boolean, label: string, toggle: () => void) {
+export function directoryMarker(managed?: boolean) {
+    if (!managed) return nothing;
+    const label = $l("Managed by directory sync");
+    return html`<pl-icon
+        class="small inline subtle"
+        icon="refresh"
+        role="img"
+        aria-label=${label}
+        title=${label}
+    ></pl-icon>`;
+}
+
+export function directoryLabel() {
+    return html`<span class="subtle">
+        <pl-icon class="inline" icon="refresh" aria-hidden="true"></pl-icon>
+        ${$l("Managed by directory sync")}
+    </span>`;
+}
+
+export function membershipRow(details: TemplateResult, active: boolean, label: string, toggle?: () => void) {
     return html`<div class="membership-row padded list-item horizontal layout center-aligning spacing">
         ${details}
-        <pl-button class="membership-action round slim" .label=${label} @click=${toggle}>
-            <pl-icon icon=${active ? "close" : "add"}></pl-icon>
-        </pl-button>
+        ${toggle
+            ? html`<pl-button class="membership-action round slim" .label=${label} @click=${toggle}>
+                  <pl-icon icon=${active ? "close" : "add"}></pl-icon>
+              </pl-button>`
+            : nothing}
     </div>`;
 }
 
@@ -153,13 +174,19 @@ export function membershipList<T>(
     heading: string,
     actionLabel: (item: T, active: boolean) => string,
     render: (item: T) => TemplateResult,
-    change: (item: T, add: boolean) => void
+    change: (item: T, add: boolean) => void,
+    canEdit: (item: T) => boolean
 ) {
     const joined = items.filter((item) => selected.has(key(item)));
-    const available = items.filter((item) => !selected.has(key(item)));
+    const available = items.filter((item) => !selected.has(key(item)) && canEdit(item));
     const renderRow = (item: T) => {
         const active = selected.has(key(item));
-        return membershipRow(render(item), active, actionLabel(item, active), () => change(item, !active));
+        return membershipRow(
+            render(item),
+            active,
+            actionLabel(item, active),
+            canEdit(item) ? () => change(item, !active) : undefined
+        );
     };
     return html`<div class="padded">
         ${repeat(joined, key, renderRow)}
@@ -178,7 +205,7 @@ export function groupDetails(group: Group, vaultNames: Map<string, string>, { sh
     const vaults = group.vaults.filter(({ id }) => vaultNames.has(id));
     return html` <pl-icon class="header-title row-icon" icon="group"></pl-icon>
         <span class="stretch collapse group-details">
-            <span class="semibold">${group.name}</span>
+            <span class="semibold">${group.name} ${directoryMarker(group.directoryManaged)}</span>
             <span class="small row-details">
                 ${showMemberCount
                     ? html`<span

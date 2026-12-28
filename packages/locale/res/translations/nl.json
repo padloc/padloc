@@ -1440,8 +1440,8 @@
     "Schrijven"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Deze Space heeft nog geen groepen."
+    "No groups available.",
+    "Geen groepen beschikbaar."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Kluizen"
   ],
   [
+    "Managed by directory sync",
+    "Beheerd via adreslijstsynchronisatie"
+  ],
+  [
     "via",
     "via"
   ],
@@ -1792,6 +1796,30 @@
     "Naam van Space wijzigen"
   ],
   [
+    "Copy {0}",
+    "{0} kopiëren"
+  ],
+  [
+    "Show secret token",
+    "Geheim token tonen"
+  ],
+  [
+    "Hide secret token",
+    "Geheim token verbergen"
+  ],
+  [
+    "Recent sync errors",
+    "Recente synchronisatiefouten"
+  ],
+  [
+    "Last directory update",
+    "Laatste update van adreslijst"
+  ],
+  [
+    "No updates recorded",
+    "Geen updates geregistreerd"
+  ],
+  [
     "Directory Sync",
     "Adreslijstsynchronisatie"
   ],
@@ -1800,16 +1828,8 @@
     "Opnieuw proberen"
   ],
   [
-    "SCIM Tenant Url",
-    "SCIM-tenant-URL"
-  ],
-  [
     "Tenant URL",
     "Tenant-URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "Geheim SCIM-token"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Deze Space heeft nog geen uitnodigingen."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Deze Space heeft nog geen groepen."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Gevonden items: {0} (ontgrendel om ze te bekijken)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Het wijzigen van e-mailadressen van gebruikers wordt momenteel niet ondersteund."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

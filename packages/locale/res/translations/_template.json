@@ -1440,7 +1440,7 @@
     ""
   ],
   [
-    "This Space does not have any groups yet.",
+    "No groups available.",
     ""
   ],
   [
@@ -1672,6 +1672,10 @@
     ""
   ],
   [
+    "Managed by directory sync",
+    ""
+  ],
+  [
     "via",
     ""
   ],
@@ -1792,6 +1796,30 @@
     ""
   ],
   [
+    "Copy {0}",
+    ""
+  ],
+  [
+    "Show secret token",
+    ""
+  ],
+  [
+    "Hide secret token",
+    ""
+  ],
+  [
+    "Recent sync errors",
+    ""
+  ],
+  [
+    "Last directory update",
+    ""
+  ],
+  [
+    "No updates recorded",
+    ""
+  ],
+  [
     "Directory Sync",
     ""
   ],
@@ -1800,15 +1828,7 @@
     ""
   ],
   [
-    "SCIM Tenant Url",
-    ""
-  ],
-  [
     "Tenant URL",
-    ""
-  ],
-  [
-    "SCIM Secret Token",
     ""
   ],
   [
@@ -1853,6 +1873,10 @@
   ],
   [
     "This Space does not have any invites yet.",
+    ""
+  ],
+  [
+    "This Space does not have any groups yet.",
     ""
   ],
   [
@@ -3661,10 +3685,6 @@
   ],
   [
     "Matching items: {0} (unlock to view)",
-    ""
-  ],
-  [
-    "Updating user emails is not supported at this time",
     ""
   ],
   [

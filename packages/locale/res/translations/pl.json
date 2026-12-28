@@ -1440,8 +1440,8 @@
     "Zapis"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Ten Space nie ma jeszcze grup."
+    "No groups available.",
+    "Brak dostępnych grup."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Sejfy"
   ],
   [
+    "Managed by directory sync",
+    "Zarządzanie przez synchronizację katalogu"
+  ],
+  [
     "via",
     "przez"
   ],
@@ -1792,6 +1796,30 @@
     "Zmień nazwę Space"
   ],
   [
+    "Copy {0}",
+    "Kopiuj {0}"
+  ],
+  [
+    "Show secret token",
+    "Pokaż tajny token"
+  ],
+  [
+    "Hide secret token",
+    "Ukryj tajny token"
+  ],
+  [
+    "Recent sync errors",
+    "Ostatnie błędy synchronizacji"
+  ],
+  [
+    "Last directory update",
+    "Ostatnia aktualizacja katalogu"
+  ],
+  [
+    "No updates recorded",
+    "Brak zarejestrowanych aktualizacji"
+  ],
+  [
     "Directory Sync",
     "Synchronizacja katalogów"
   ],
@@ -1800,16 +1828,8 @@
     "Spróbuj ponownie"
   ],
   [
-    "SCIM Tenant Url",
-    "Adres URL dzierżawy SCIM"
-  ],
-  [
     "Tenant URL",
     "Adres URL dzierżawy"
-  ],
-  [
-    "SCIM Secret Token",
-    "Sekretny token SCIM"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Ten Space nie ma jeszcze zaproszeń."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Ten Space nie ma jeszcze grup."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Pasujące elementy: {0} (odblokuj aplikację, aby je zobaczyć)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Zmiana adresów e-mail użytkowników nie jest obecnie obsługiwana."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

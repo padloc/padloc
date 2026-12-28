@@ -28,7 +28,7 @@ import {
     ChangeEmailParams,
 } from "./api";
 import { Storage } from "./storage";
-import { DirectoryService, UpdateDirectorySettingsParams } from "./directory";
+import { DirectoryService, ManagedDirectoryEntries, UpdateDirectorySettingsParams } from "./directory";
 import { Attachment, AttachmentStorage } from "./attachment";
 import { Session, SessionID } from "./session";
 import { Account, AccountID } from "./account";
@@ -45,7 +45,7 @@ import {
 import { Request, Response } from "./transport";
 import { Err, ErrorCode, serverMessage } from "./error";
 import { Vault, VaultID } from "./vault";
-import { Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
+import { Group, Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
 import { Invite } from "./invite";
 import {
     emailTranslator,
@@ -1028,6 +1028,7 @@ export class Controller extends API {
             } else {
                 await org.removeMember(account, false);
                 await this.storage.save(org);
+                await this.server.directory?.prune(org);
             }
         }
 
@@ -1102,7 +1103,58 @@ export class Controller extends API {
 
         this.log("org.get", { org: { name: org.name, id: org.id, owner: org.owner } });
 
+        return this._withDirectoryStatus(org, await this.server.directory?.managed(org));
+    }
+
+    private _withDirectoryStatus(org: Org, managed?: ManagedDirectoryEntries) {
+        for (const member of org.members) member.directoryManaged = managed?.members.has(member.email) || undefined;
+        for (const group of org.groups) group.directoryManaged = managed?.groups.has(group.name) || undefined;
         return org;
+    }
+
+    private _checkDirectoryChanges(org: Org, members: OrgMember[], groups: Group[], managed?: ManagedDirectoryEntries) {
+        // Never persist or trust flags echoed by clients, including older clients
+        // that omit them entirely.
+        for (const member of members) delete member.directoryManaged;
+        for (const group of groups) delete group.directoryManaged;
+        if (!managed) return;
+
+        const denied = () => {
+            throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS, serverMessage("Managed by directory sync"));
+        };
+        const incoming = new Map(members.map((member) => [member.email, member]));
+        for (const stored of org.members) {
+            if (!managed.members.has(stored.email)) continue;
+            const member = incoming.get(stored.email);
+            if (!member) return denied();
+            // Confirmation may bind a provisioned member or reactivate the same
+            // account. The invitee's profile name never overrides the directory.
+            const confirming =
+                member.accountId &&
+                (!stored.accountId || member.accountId === stored.accountId) &&
+                org.invites.some(
+                    (invite) =>
+                        invite.email === stored.email &&
+                        invite.accepted &&
+                        invite.invitee?.accountId === member.accountId
+                );
+            if (!confirming && (member.accountId !== stored.accountId || member.name !== stored.name)) denied();
+            member.name = stored.name;
+        }
+
+        const byName = new Map(groups.map((group) => [group.name, group]));
+        if (byName.size !== groups.length) denied();
+        for (const stored of org.groups) {
+            if (!managed.groups.has(stored.name)) continue;
+            const group = byName.get(stored.name);
+            if (!group || group.members.length !== stored.members.length) return denied();
+            const emails = new Set(stored.members.map((m) => m.email));
+            for (const { email } of group.members) {
+                if (!emails.delete(email)) denied();
+            }
+            // Only vault grants are editable. Keep the server's member references.
+            group.members = stored.members;
+        }
     }
 
     private async _directoryForOwner(id: OrgID, requireEnabledFeature = false) {
@@ -1111,12 +1163,7 @@ export class Controller extends API {
             throw new Err(ErrorCode.BAD_REQUEST);
         }
         const org = await this.storage.get(Org, id);
-        const owner = org.getMember(account);
-        if (
-            owner?.role !== OrgRole.Owner ||
-            owner.accountId !== account.id ||
-            owner.status !== OrgMemberStatus.Active
-        ) {
+        if (!org.isActiveOwner(account)) {
             throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
         }
         const directory = this.server.directory;
@@ -1145,7 +1192,11 @@ export class Controller extends API {
         if (typeof params.syncMembers !== "boolean" || typeof params.syncGroups !== "boolean") {
             throw new Err(ErrorCode.BAD_REQUEST);
         }
-        return directory.update!(params);
+        const org = await this.storage.get(Org, params.orgId);
+        const previous = await directory.managed(org);
+        const result = await directory.update!(params);
+        await this._refreshDirectoryStatus(org, previous);
+        return result;
     }
 
     async rotateDirectoryToken(id: OrgID) {
@@ -1157,7 +1208,28 @@ export class Controller extends API {
     }
 
     async disableDirectorySync(id: OrgID) {
-        await (await this._directoryForOwner(id)).disable(id);
+        const directory = await this._directoryForOwner(id);
+        const org = await this.storage.get(Org, id);
+        const previous = await directory.managed(org);
+        await directory.disable(id);
+        await this._refreshDirectoryStatus(org, previous);
+    }
+
+    private async _refreshDirectoryStatus(org: Org, previous?: ManagedDirectoryEntries) {
+        const current = await this.server.directory?.managed(org);
+        if (
+            !org.members.some((m) => !!previous?.members.has(m.email) !== !!current?.members.has(m.email)) &&
+            !org.groups.some((g) => !!previous?.groups.has(g.name) !== !!current?.groups.has(g.name))
+        )
+            return;
+        if (current) {
+            await this.server.directory?.restore?.(org, {
+                members: new Set([...current.members].filter((email) => !previous?.members.has(email))),
+                groups: new Set([...current.groups].filter((name) => !previous?.groups.has(name))),
+            });
+        }
+        await this.updateMetaData(org, current);
+        await this.storage.save(org);
     }
 
     private _sameMemberIdentity(stored: OrgMember, incoming: OrgMember) {
@@ -1305,6 +1377,9 @@ export class Controller extends API {
             );
         }
 
+        const managed = await this.server.directory?.managed(org);
+        this._checkDirectoryChanges(org, members, groups, managed);
+        const groupsRemoved = org.groups.some((group) => !groups.some((g) => g.name === group.name));
         Object.assign(org, { members, groups, vaults });
 
         if (org.owner && owner && org.owner.email !== owner.email) {
@@ -1448,7 +1523,7 @@ export class Controller extends API {
             });
         }
 
-        await this.updateMetaData(org);
+        await this.updateMetaData(org, managed);
 
         // Send a notification email to let the new member know they've been added
         for (const member of addedMembers) {
@@ -1476,9 +1551,10 @@ export class Controller extends API {
 
         await this.storage.save(org);
 
+        if (removedMembers.length || groupsRemoved) await this.server.directory?.prune(org);
         this.log("org.update", { org: orgInfo });
 
-        return org;
+        return this._withDirectoryStatus(org, managed);
     }
 
     async deleteOrg(id: OrgID) {
@@ -1976,7 +2052,8 @@ export class Controller extends API {
         this.log("account.deleteLegacyAccount");
     }
 
-    async updateMetaData(org: Org) {
+    async updateMetaData(org: Org, managed?: ManagedDirectoryEntries) {
+        managed ??= await this.server.directory?.managed(org);
         org.revision = await uuid();
         org.updated = new Date();
 
@@ -2037,7 +2114,7 @@ export class Controller extends API {
 
                         await this.storage.save(acc);
 
-                        member.name = acc.name;
+                        if (!managed?.members.has(member.email)) member.name = acc.name;
                         if (member.email !== acc.email) {
                             // Email has changed, so we have to suspend the member
                             member.email = acc.email;

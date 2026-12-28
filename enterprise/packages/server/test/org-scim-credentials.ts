@@ -1,20 +1,28 @@
 import { strict as assert } from "assert";
+import { Readable } from "stream";
 import { IncomingMessage, ServerResponse } from "http";
 import { suite, test, beforeEach, afterEach } from "mocha";
 import { Account } from "@padloc/core/src/account";
 import { AuthInfo, ListParams } from "@padloc/core/src/api";
 import { Auth } from "@padloc/core/src/auth";
-import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
+import { DirectorySettings, UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { ErrorCode } from "@padloc/core/src/error";
-import { Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
+import { Group, Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Server } from "@padloc/core/src/server";
 import { Session } from "@padloc/core/src/session";
 import { Request } from "@padloc/core/src/transport";
-import { DirectoryConfig, migrateDirectories, ScimDirectory } from "@padloc/server/src/directory";
+import {
+    DirectoryActivity,
+    DirectoryConfig,
+    DirectoryLinks,
+    migrateDirectories,
+    ScimDirectory,
+} from "@padloc/server/src/directory";
 import { init } from "@padloc/server/src/runtime";
+import { DirectoryConflict, DirectorySync } from "../src/directory";
 import { EnterpriseConfig } from "../src/config";
 import { EnterpriseExtension } from "../src/services";
 import { ScimServer, ScimServerConfig } from "../src/scim";
@@ -49,6 +57,7 @@ suite("Organization SCIM credentials", () => {
                     accountId: id,
                     email,
                     role,
+                    updated: new Date(),
                     status: id === "suspended" ? OrgMemberStatus.Suspended : OrgMemberStatus.Active,
                 })
             );
@@ -201,10 +210,266 @@ suite("Organization SCIM credentials", () => {
         await assert.rejects(api.updateDirectorySettings(params), { code: ErrorCode.PROVISIONING_NOT_ALLOWED });
     });
 
-    test("deleting a Space removes both records", async () => {
+    async function managedSpace() {
+        org.members.push(
+            new OrgMember({ email: users[0].userName, name: "Person", status: OrgMemberStatus.Provisioned })
+        );
+        org.groups.push(
+            new Group({ name: "Team", members: [{ email: users[0].userName }] }),
+            new Group({ name: "Local" })
+        );
+        await server.storage.save(org);
         await migrateDirectories(server.storage);
+        await controller().updateDirectorySettings(params);
+        return new DirectorySync(server.makeController({ id: "scim" }));
+    }
+
+    test("migrates only matching entries and exposes flags without provider identities", async () => {
+        await managedSpace();
+        for (const id of ["owner", "admin", "member"]) {
+            const result = await controller(id).getOrg(org.id);
+            assert.ok(result.getGroup("Team")!.directoryManaged);
+            assert.ok(result.getMember({ email: users[0].userName })!.directoryManaged);
+            assert.ok(!result.getGroup("Local")!.directoryManaged);
+            assert.ok(!result.members[0].directoryManaged);
+            assert.doesNotMatch(result.toJSON(), /original-user|original-group|private-id/);
+        }
+        const stored = await server.storage.get(Org, org.id);
+        assert.ok(!stored.toJSON().includes("directoryManaged"));
+    });
+
+    test("legacy and current clients cannot modify directory membership or identity", async () => {
+        await managedSpace();
+        const api = controller();
+        const denied = { code: ErrorCode.INSUFFICIENT_PERMISSIONS };
+        const edits: ((o: Org) => void)[] = [
+            (o) => o.groups.splice(0, 1),
+            (o) => (o.groups[0].name = "Renamed"),
+            (o) => (o.groups[0].members = []),
+            (o) => o.groups[0].members.push({ email: o.members[0].email }),
+            (o) => (o.groups[0].members[0].email = o.members[0].email),
+            (o) => o.members.pop(),
+            (o) => (o.members[o.members.length - 1].name = "Other"),
+            (o) => (o.members[o.members.length - 1].email = "other@example.test"),
+            (o) => (o.members[o.members.length - 1].accountId = "other"),
+        ];
+        for (const edit of edits) {
+            const draft = new Org().fromJSON((await api.getOrg(org.id)).toJSON());
+            for (const m of draft.members) delete m.directoryManaged;
+            for (const g of draft.groups) g.directoryManaged = false;
+            edit(draft);
+            await assert.rejects(api.updateOrg(draft), denied, edit.toString());
+        }
+        const admin = controller("admin");
+        const draft = await admin.getOrg(org.id);
+        draft.groups[0].members = [];
+        await assert.rejects(admin.updateOrg(draft), denied);
+    });
+
+    test("local groups, roles, suspension and vault assignments remain editable", async () => {
+        const sync = await managedSpace();
+        const api = controller();
+        await sync.userCreated(
+            { id: "active", email: "member@example.test", name: "From directory", active: true },
+            org.id
+        );
+        const draft = new Org().fromJSON((await api.getOrg(org.id)).toJSON());
+        const member = draft.getMember({ email: "member@example.test" })!;
+        member.role = OrgRole.Admin;
+        member.status = OrgMemberStatus.Suspended;
+        member.vaults.push({ id: "vault", readonly: true });
+        draft.groups[0].vaults.push({ id: "vault", readonly: false });
+        draft.groups[1].members.push({ email: member.email, accountId: member.accountId });
+        draft.groups[1].directoryManaged = true;
+        const saved = await api.updateOrg(draft);
+        const updated = saved.getMember(member)!;
+        assert.ok(updated.directoryManaged);
+        assert.equal(updated.name, "From directory");
+        assert.equal(updated.role, OrgRole.Admin);
+        assert.equal(updated.status, OrgMemberStatus.Suspended);
+        assert.deepEqual(updated.vaults, member.vaults);
+        assert.deepEqual(saved.groups[0].vaults, draft.groups[0].vaults);
+        assert.equal(saved.groups[1].members[0].email, member.email);
+        assert.ok(!saved.groups[1].directoryManaged);
+        assert.ok(!(await server.storage.get(Org, org.id)).toJSON().includes("directoryManaged"));
+        await sync.userUpdated({ id: "active", email: member.email, name: "New name", active: true }, org.id);
+        const renamed = (await api.getOrg(org.id)).getMember(member)!;
+        assert.equal(renamed.name, "New name");
+        assert.equal(renamed.updated.getTime(), updated.updated.getTime());
+    });
+
+    test("directory removal unlinks the right account and clears local group memberships", async () => {
+        const sync = await managedSpace();
+        const api = controller();
+        const user = { id: "linked", email: "member@example.test", name: "Linked", active: true };
+        await sync.userCreated(user, org.id);
+        const draft = await api.getOrg(org.id);
+        draft.getGroup("Local")!.members = [{ email: user.email, accountId: "member" }];
+        await api.updateOrg(draft);
+        await sync.userDeleted({ ...user, id: "unrelated" }, org.id);
+        assert.ok((await api.getOrg(org.id)).getMember(user)?.directoryManaged);
+        await sync.userDeleted(user, org.id);
+        const result = await api.getOrg(org.id);
+        assert.ok(!result.getMember(user));
+        assert.deepEqual(result.getGroup("Local")!.members, []);
+        assert.ok(!(await server.storage.get(Account, "member")).orgs.some((o) => o.id === org.id));
+    });
+
+    test("stable provider IDs follow renames without claiming a local group", async () => {
+        const sync = await managedSpace();
+        const team = { id: groups[0].id, name: "Renamed", members: [] };
+        await assert.rejects(sync.groupCreated({ ...team, id: "another", name: "Local" }, org.id), DirectoryConflict);
+        await assert.rejects(sync.groupUpdated({ ...team, name: "Local" }, org.id), DirectoryConflict);
+        await sync.groupUpdated(team, org.id);
+        const updated = await controller().getOrg(org.id);
+        assert.ok(updated.getGroup("Renamed")!.directoryManaged);
+        assert.ok(!updated.getGroup("Team"));
+        assert.ok(!updated.getGroup("Local")!.directoryManaged);
+        await sync.groupDeleted({ ...team, name: "Local" }, org.id);
+        const result = await controller().getOrg(org.id);
+        assert.deepEqual(
+            result.groups.map((g) => g.name),
+            ["Local"]
+        );
+    });
+
+    async function groupRequests() {
+        const sync = await managedSpace();
+        const scim = new ScimServer(new ScimServerConfig(), server.storage);
+        scim.subscribe(sync);
+        return async function send(method: string, path: string, body: unknown, token = secret) {
+            const request = Readable.from([Buffer.from(JSON.stringify(body))]) as IncomingMessage;
+            request.method = method;
+            request.url = "/org/Groups" + path;
+            request.headers = { authorization: "Bearer " + token };
+            const response = { statusCode: 0, setHeader() {}, end() {} };
+            await scim["_handleScimRequest"](request, response as unknown as ServerResponse);
+            return response.statusCode;
+        };
+    }
+
+    test("only committed writes advance directory activity and only owners see its history", async () => {
+        const send = await groupRequests();
+        const api = controller();
+        const settings = async () =>
+            new DirectorySettings().fromJSON((await api.getDirectorySettings(org.id)).toJSON());
+        assert.equal((await settings()).lastUpdate, "");
+        assert.equal(await send("POST", "", { displayName: "Local" }, "wrong"), 401);
+        assert.equal((await readUsers(secret)).status, 200);
+        assert.deepEqual((await settings()).recentErrors, []);
+        assert.equal((await settings()).lastUpdate, "");
+        assert.equal(await send("POST", "", { displayName: "Design" }), 201);
+        const first = (await settings()).lastUpdate;
+        assert.ok(Number.isFinite(Date.parse(first)));
+        assert.equal(await send("POST", "", { displayName: "Local", externalId: "private-name" }), 409);
+        const activity = await settings();
+        assert.equal(activity.lastUpdate, first);
+        assert.equal(activity.recentErrors.length, 1);
+        const [failure] = activity.recentErrors;
+        assert.equal(failure.operation, "POST /Groups");
+        assert.ok(Number.isFinite(Date.parse(failure.time)));
+        assert.equal(failure.status, 409);
+        assert.match(failure.detail, /conflict/);
+        assert.ok(!JSON.stringify(failure).includes(secret));
+        assert.doesNotMatch(JSON.stringify(failure), /Local|private-name/);
+        assert.doesNotMatch((await controller("admin").getOrg(org.id)).toJSON(), /recentErrors|lastUpdate|conflicts/);
+        await assert.rejects(controller("admin").getDirectorySettings(org.id), {
+            code: ErrorCode.INSUFFICIENT_PERMISSIONS,
+        });
+        const rotated = await api.rotateDirectoryToken(org.id);
+        assert.equal(rotated.lastUpdate, first);
+        assert.deepEqual(rotated.recentErrors, activity.recentErrors);
+    });
+
+    test("keeps the five latest SCIM errors after recovery without recording private request fields", async () => {
+        const send = await groupRequests();
+        const writes = Array.from({ length: 5 }, () => send("POST", "", { externalId: "private-value" }));
+        assert.deepEqual(await Promise.all(writes), [400, 400, 400, 400, 400]);
+        assert.equal(await send("DELETE", "/private-value", {}), 404);
+        assert.equal(await send("POST", "", { displayName: "Design" }), 201);
+        const { recentErrors, lastUpdate } = await controller().getDirectorySettings(org.id);
+        assert.ok(lastUpdate);
+        assert.deepEqual(
+            recentErrors.map((error) => error.status),
+            [404, 400, 400, 400, 400]
+        );
+        assert.doesNotMatch(JSON.stringify(recentErrors), /private-value/);
+    });
+
+    test("SCIM membership changes persist and rejected name collisions leave both records intact", async () => {
+        const send = await groupRequests();
+        assert.equal(await send("POST", "", { displayName: "Local" }), 409);
+        assert.equal(await send("POST", "", { displayName: "Design", members: groups[0].members }), 201);
+        const getGroups = async () =>
+            (await server.storage.get(ScimDirectory<unknown, (typeof groups)[number]>, org.id)).groups;
+        const created = (await getGroups())[1];
+        const patch = (op: string, path: string, value: unknown) =>
+            send("PATCH", "/" + created.id, { Operations: [{ op, path, value }] });
+        assert.equal(await patch("replace", "displayName", "Local"), 409);
+        assert.deepEqual(
+            (await getGroups()).map((g) => g.displayName),
+            ["Team", "Design"]
+        );
+        const design = (await controller().getOrg(org.id)).getGroup("Design")!;
+        assert.ok(design.directoryManaged);
+        assert.equal(design.members[0].email, users[0].userName);
+        assert.equal(await patch("remove", "members", groups[0].members), 200);
+        assert.equal(await patch("replace", "displayName", "Studio"), 200);
+        const updated = await controller().getOrg(org.id);
+        assert.ok(!updated.getGroup("Design"));
+        assert.ok(updated.getGroup("Studio")!.directoryManaged);
+        assert.deepEqual(updated.getGroup("Studio")!.members, []);
+        assert.ok(!updated.getGroup("Local")!.directoryManaged);
+    });
+
+    test("reconnecting reapplies directory membership without resetting local grants or groups", async () => {
+        await managedSpace();
+        const api = controller();
+        await api.disableDirectorySync(org.id);
+        const draft = await api.getOrg(org.id);
+        draft.groups[0].members = [{ email: draft.members[0].email }];
+        draft.groups[0].vaults = [{ id: "shared", readonly: true }];
+        draft.groups[1].members = [{ email: draft.members[0].email }];
+        await api.updateOrg(draft);
+        await api.updateDirectorySettings(params);
+        const restored = await api.getOrg(org.id);
+        assert.ok(restored.groups[0].directoryManaged);
+        assert.deepEqual(
+            restored.groups[0].members.map((m) => m.email),
+            [users[0].userName]
+        );
+        assert.deepEqual(restored.groups[0].vaults, draft.groups[0].vaults);
+        assert.deepEqual(restored.groups[1].members, draft.groups[1].members);
+    });
+
+    test("sync preferences unlock individual scopes and revocation permits local replacement", async () => {
+        await managedSpace();
+        const api = controller();
+        await api.updateDirectorySettings(new UpdateDirectorySettingsParams({ orgId: org.id, syncGroups: false }));
+        const draft = new Org().fromJSON((await api.getOrg(org.id)).toJSON());
+        assert.ok(!draft.groups[0].directoryManaged);
+        assert.ok(draft.getMember({ email: users[0].userName })!.directoryManaged);
+        draft.groups[0].members = [];
+        await api.updateOrg(draft);
+        await api.disableDirectorySync(org.id);
+        const unlocked = await api.getOrg(org.id);
+        assert.ok(!unlocked.members.some((m) => m.directoryManaged));
+        unlocked.groups.splice(0, 1);
+        unlocked.members.pop();
+        const next = await api.updateOrg(unlocked);
+        next.groups.push(new Group({ name: "Team" }));
+        await api.updateOrg(next);
+        await api.updateDirectorySettings(params);
+        assert.ok(!(await api.getOrg(org.id)).getGroup("Team")!.directoryManaged);
+    });
+
+    test("deleting a Space removes directory settings, roster and links", async () => {
+        await migrateDirectories(server.storage);
+        await server.storage.save(new DirectoryActivity(org.id));
         await controller().deleteOrg(org.id);
+        await assert.rejects(server.storage.get(DirectoryActivity, org.id), { code: ErrorCode.NOT_FOUND });
         await assert.rejects(server.storage.get(DirectoryConfig, org.id), { code: ErrorCode.NOT_FOUND });
+        await assert.rejects(server.storage.get(DirectoryLinks, org.id), { code: ErrorCode.NOT_FOUND });
         await assert.rejects(server.storage.get(ScimDirectory, org.id), { code: ErrorCode.NOT_FOUND });
     });
 });

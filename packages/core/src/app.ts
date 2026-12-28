@@ -2228,15 +2228,15 @@ export class App {
 
             // Update assigned groups
             if (groups) {
-                // Remove member from all groups
+                // A retry may see a newer directory roster than the editor did.
+                const selected = new Set(groups);
                 for (const group of org.groups) {
-                    group.members = group.members.filter((m) => m.email !== email);
-                }
-
-                // Add them back to the assigned groups
-                for (const name of groups) {
-                    const group = org.getGroup(name)!;
-                    group.members.push({ email, accountId });
+                    if (group.directoryManaged) continue;
+                    if (!selected.has(group.name)) {
+                        group.members = group.members.filter((m) => m.email !== email);
+                    } else if (!group.members.some((m) => m.email === email)) {
+                        group.members.push({ email, accountId });
+                    }
                 }
             }
 

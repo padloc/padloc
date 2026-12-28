@@ -1440,8 +1440,8 @@
     "쓰기"
   ],
   [
-    "This Space does not have any groups yet.",
-    "이 Space에는 아직 그룹이 없습니다."
+    "No groups available.",
+    "사용 가능한 그룹이 없습니다."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "보관함"
   ],
   [
+    "Managed by directory sync",
+    "디렉터리 동기화로 관리됨"
+  ],
+  [
     "via",
     "경유:"
   ],
@@ -1792,6 +1796,30 @@
     "Space 이름 변경"
   ],
   [
+    "Copy {0}",
+    "{0} 복사"
+  ],
+  [
+    "Show secret token",
+    "비밀 토큰 표시"
+  ],
+  [
+    "Hide secret token",
+    "비밀 토큰 숨기기"
+  ],
+  [
+    "Recent sync errors",
+    "최근 동기화 오류"
+  ],
+  [
+    "Last directory update",
+    "마지막 디렉터리 업데이트"
+  ],
+  [
+    "No updates recorded",
+    "기록된 업데이트 없음"
+  ],
+  [
     "Directory Sync",
     "디렉터리 동기화"
   ],
@@ -1800,16 +1828,8 @@
     "다시 시도"
   ],
   [
-    "SCIM Tenant Url",
-    "SCIM 테넌트 URL"
-  ],
-  [
     "Tenant URL",
     "테넌트 URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "SCIM 비밀 토큰"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "이 Space에는 아직 초대가 없습니다."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "이 Space에는 아직 그룹이 없습니다."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "일치하는 항목: {0}개(보려면 잠금 해제)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "현재 사용자 이메일 주소 변경은 지원되지 않습니다."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

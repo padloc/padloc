@@ -1440,8 +1440,8 @@
     "Écriture"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Ce Space ne contient encore aucun groupe."
+    "No groups available.",
+    "Aucun groupe disponible."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Coffres-forts"
   ],
   [
+    "Managed by directory sync",
+    "Géré par la synchronisation de l’annuaire"
+  ],
+  [
     "via",
     "via"
   ],
@@ -1792,6 +1796,30 @@
     "Modifier le nom du Space"
   ],
   [
+    "Copy {0}",
+    "Copier {0}"
+  ],
+  [
+    "Show secret token",
+    "Afficher le jeton secret"
+  ],
+  [
+    "Hide secret token",
+    "Masquer le jeton secret"
+  ],
+  [
+    "Recent sync errors",
+    "Erreurs de synchronisation récentes"
+  ],
+  [
+    "Last directory update",
+    "Dernière mise à jour de l’annuaire"
+  ],
+  [
+    "No updates recorded",
+    "Aucune mise à jour enregistrée"
+  ],
+  [
     "Directory Sync",
     "Synchronisation d’annuaire"
   ],
@@ -1800,16 +1828,8 @@
     "Réessayer"
   ],
   [
-    "SCIM Tenant Url",
-    "URL du locataire SCIM"
-  ],
-  [
     "Tenant URL",
     "URL du locataire"
-  ],
-  [
-    "SCIM Secret Token",
-    "Jeton secret SCIM"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Ce Space ne contient encore aucune invitation."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Ce Space ne contient encore aucun groupe."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Éléments correspondants : {0} (déverrouillez pour les voir)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "La modification des adresses e-mail des utilisateurs n’est pas prise en charge actuellement."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

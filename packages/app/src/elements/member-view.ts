@@ -3,6 +3,7 @@ import { OrgRole, OrgMemberStatus } from "@padloc/core/src/org";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { shared } from "../styles";
 import { app } from "../globals";
+import { MembershipEdits } from "../lib/membership-edits";
 import { alert, confirm } from "../lib/dialog";
 import { Routing } from "../mixins/routing";
 import { StateMixin } from "../mixins/state";
@@ -12,7 +13,7 @@ import "./vault-item";
 import "./scroller";
 import "./popover";
 import "./list";
-import { accessStyles, accessTabs, membershipList, groupDetails, vaultAccess } from "./org-access";
+import { accessStyles, accessTabs, directoryLabel, membershipList, groupDetails, vaultAccess } from "./org-access";
 import { orgTabStyles } from "./pill-group";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { css, html, LitElement } from "lit";
@@ -40,8 +41,10 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
     @state()
     private _vaults: { id: string; readonly: boolean }[] = [];
 
-    @state()
-    private _groups: string[] = [];
+    private readonly _groupEdits = new MembershipEdits(
+        () => this._org?.getGroupsForMember({ email: this.email }).map((g) => g.name) || [],
+        () => (this._member ? this._org!.groups.filter((g) => !g.directoryManaged).map((g) => g.name) : [])
+    );
 
     @state()
     private _tab: "groups" | "vaults" = "groups";
@@ -56,8 +59,9 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
         return (this._org && this._member && this._member.vaults.map((v) => ({ ...v }))) || [];
     }
 
-    private _getCurrentGroups() {
-        return (this._org && this._member && this._org.getGroupsForMember(this._member).map((g) => g.name)) || [];
+    protected stateChanged() {
+        this._groupEdits.reconcile();
+        super.stateChanged();
     }
 
     get hasChanges() {
@@ -73,35 +77,31 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                 return !other || other.readonly !== vault.readonly;
             });
 
-        const currentGroups = this._getCurrentGroups();
-        const hasGroupsChanged =
-            this._groups.length !== currentGroups.length || this._groups.some((g) => !currentGroups.includes(g));
-
-        return hasVaultsChanged || hasGroupsChanged;
+        return hasVaultsChanged || this._groupEdits.hasChanges;
     }
 
     async clearChanges(): Promise<void> {
-        this._groups = this._getCurrentGroups();
+        this._groupEdits.clear();
         this._vaults = this._getCurrentVaults();
     }
 
-    private _renderGroups() {
+    private _renderGroups(selected: Set<string>) {
         const org = this._org!;
-        if (!org.groups.length)
-            return html`<div class="double-padded subtle text-centering">
-                ${$l("This Space does not have any groups yet.")}
-            </div>`;
+        if (!org.groups.some((g) => !g.directoryManaged || selected.has(g.name)))
+            return html`<div class="double-padded subtle text-centering">${$l("No groups available.")}</div>`;
         const names = new Map(org.vaults.map((v) => [v.id, v.name]));
         return membershipList(
             org.groups,
             (g) => g.name,
-            new Set(this._groups),
+            selected,
             $l("Add to group"),
             (g, active) => (active ? $l("Remove from {0}", g.name) : $l("Add to {0}", g.name)),
             (g) => groupDetails(g, names),
             (g, add) => {
-                this._groups = add ? [...this._groups, g.name] : this._groups.filter((name) => name !== g.name);
-            }
+                this._groupEdits.set(g.name, add);
+                this.requestUpdate();
+            },
+            (g) => !g.directoryManaged
         );
     }
 
@@ -115,10 +115,10 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
         try {
             await app.updateMember(this._org!, this._member!, {
                 vaults: [...this._vaults],
-                groups: [...this._groups],
+                groups: this._groupEdits.hasChanges ? [...this._groupEdits.selected] : undefined,
             });
             this._saveButton?.success();
-            this.requestUpdate();
+            this.stateChanged();
         } catch (e) {
             this._saveButton?.fail();
             alert(e.message || $l("Something went wrong while processing your request. Please try again later!"), {
@@ -310,6 +310,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
             `;
         }
 
+        const selectedGroups = this._groupEdits.selected;
         const accountIsOwner = org.isOwner(app.account!);
         const accountIsAdmin = org.isAdmin(app.account!);
         const isAdmin = org.isAdmin(member);
@@ -333,6 +334,9 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                             ${member.name
                                 ? html`<div class="small top-half-margined member-email">${member.email}</div>`
                                 : ""}
+                            ${member.directoryManaged
+                                ? html`<div class="small top-half-margined">${directoryLabel()}</div>`
+                                : ""}
                             ${isOwner || isAdmin
                                 ? html`<div
                                       class="small semibold top-half-margined ${isOwner ? "org-owner" : "highlight"}"
@@ -354,6 +358,7 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                         <pl-list>
                             <div
                                 class="small popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                ?hidden=${member.directoryManaged}
                                 @click=${this._removeMember}
                             >
                                 <pl-icon icon="delete"></pl-icon>
@@ -426,11 +431,11 @@ export class MemberView extends Routing(StateMixin(LitElement)) {
                         }
                     },
                     this._tab === "groups"
-                        ? this._renderGroups()
+                        ? this._renderGroups(selectedGroups)
                         : vaultAccess(
                               org,
                               this._vaults,
-                              org.groups.filter((g) => this._groups.includes(g.name)),
+                              org.groups.filter((g) => selectedGroups.has(g.name)),
                               (vaults) => (this._vaults = vaults)
                           )
                 )}

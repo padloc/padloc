@@ -1440,8 +1440,8 @@
     "Запись"
   ],
   [
-    "This Space does not have any groups yet.",
-    "В этом Space пока нет групп."
+    "No groups available.",
+    "Нет доступных групп."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Хранилища"
   ],
   [
+    "Managed by directory sync",
+    "Управляется синхронизацией каталога"
+  ],
+  [
     "via",
     "через"
   ],
@@ -1792,6 +1796,30 @@
     "Изменить название Space"
   ],
   [
+    "Copy {0}",
+    "Копировать {0}"
+  ],
+  [
+    "Show secret token",
+    "Показать секретный токен"
+  ],
+  [
+    "Hide secret token",
+    "Скрыть секретный токен"
+  ],
+  [
+    "Recent sync errors",
+    "Последние ошибки синхронизации"
+  ],
+  [
+    "Last directory update",
+    "Последнее обновление каталога"
+  ],
+  [
+    "No updates recorded",
+    "Обновления не зарегистрированы"
+  ],
+  [
     "Directory Sync",
     "Синхронизация каталогов"
   ],
@@ -1800,16 +1828,8 @@
     "Повторить"
   ],
   [
-    "SCIM Tenant Url",
-    "URL клиента SCIM"
-  ],
-  [
     "Tenant URL",
     "URL клиента"
-  ],
-  [
-    "SCIM Secret Token",
-    "Секретный токен SCIM"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "В этом Space пока нет приглашений."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "В этом Space пока нет групп."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Подходящие записи: {0} (разблокируйте приложение для просмотра)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Смена адреса электронной почты пользователя пока не поддерживается."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

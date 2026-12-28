@@ -1440,8 +1440,8 @@
     "写入"
   ],
   [
-    "This Space does not have any groups yet.",
-    "此 Space 当前没有任何群组。"
+    "No groups available.",
+    "没有可用的组。"
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "密码库"
   ],
   [
+    "Managed by directory sync",
+    "由目录同步管理"
+  ],
+  [
     "via",
     "通过"
   ],
@@ -1792,6 +1796,30 @@
     "更改 Space 名称"
   ],
   [
+    "Copy {0}",
+    "复制{0}"
+  ],
+  [
+    "Show secret token",
+    "显示机密令牌"
+  ],
+  [
+    "Hide secret token",
+    "隐藏机密令牌"
+  ],
+  [
+    "Recent sync errors",
+    "最近的同步错误"
+  ],
+  [
+    "Last directory update",
+    "目录上次更新时间"
+  ],
+  [
+    "No updates recorded",
+    "暂无更新记录"
+  ],
+  [
     "Directory Sync",
     "目录同步"
   ],
@@ -1800,16 +1828,8 @@
     "重试"
   ],
   [
-    "SCIM Tenant Url",
-    "SCIM 租户 URL"
-  ],
-  [
     "Tenant URL",
     "租户 URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "SCIM 私密令牌"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "此 Space 当前没有任何邀请。"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "此 Space 当前没有任何群组。"
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "匹配项目：{0} 个（解锁后查看）"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "目前不支持更改用户的邮箱地址"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

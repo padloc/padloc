@@ -1,7 +1,8 @@
 import { Serializable } from "./encoding";
-import { OrgID } from "./org";
+import type { Org, OrgID } from "./org";
 
 export interface DirectoryUser {
+    id?: string;
     externalId?: string;
     email: string;
     active: boolean;
@@ -9,6 +10,7 @@ export interface DirectoryUser {
 }
 
 export interface DirectoryGroup {
+    id?: string;
     externalId?: string;
     name: string;
     members: DirectoryUser[];
@@ -40,6 +42,13 @@ export class UpdateDirectorySettingsParams extends Serializable {
     }
 }
 
+export interface DirectorySyncError {
+    time: string;
+    operation: string;
+    status: number;
+    detail: string;
+}
+
 /** Returned only by the directory management API. Never part of AppState. */
 export class DirectorySettings extends Serializable {
     enabled = false;
@@ -47,9 +56,19 @@ export class DirectorySettings extends Serializable {
     syncGroups = false;
     url = "";
     secretToken = "";
+    lastUpdate = "";
+    recentErrors: DirectorySyncError[] = [];
+}
+
+export interface ManagedDirectoryEntries {
+    members: Set<string>;
+    groups: Set<string>;
 }
 
 export interface DirectoryService {
+    managed(org: Org): Promise<ManagedDirectoryEntries | undefined>;
+    restore?(org: Org, newlyManaged: ManagedDirectoryEntries): Promise<void>;
+    prune(org: Org): Promise<void>;
     get(orgId: OrgID): Promise<DirectorySettings>;
     update?(params: UpdateDirectorySettingsParams): Promise<DirectorySettings>;
     rotate?(orgId: OrgID): Promise<DirectorySettings>;

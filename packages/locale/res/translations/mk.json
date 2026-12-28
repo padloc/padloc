@@ -1440,8 +1440,8 @@
     "Запишување"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Овој Space сè уште нема групи."
+    "No groups available.",
+    "Нема достапни групи."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Сефови"
   ],
   [
+    "Managed by directory sync",
+    "Управувано преку синхронизација на директориумот"
+  ],
+  [
     "via",
     "преку"
   ],
@@ -1792,6 +1796,30 @@
     "Промени име на Space"
   ],
   [
+    "Copy {0}",
+    "Копирај {0}"
+  ],
+  [
+    "Show secret token",
+    "Прикажи го тајниот токен"
+  ],
+  [
+    "Hide secret token",
+    "Скриј го тајниот токен"
+  ],
+  [
+    "Recent sync errors",
+    "Неодамнешни грешки при синхронизацијата"
+  ],
+  [
+    "Last directory update",
+    "Последно ажурирање на директориумот"
+  ],
+  [
+    "No updates recorded",
+    "Нема евидентирани ажурирања"
+  ],
+  [
     "Directory Sync",
     "Синхронизација на директориумот"
   ],
@@ -1800,16 +1828,8 @@
     "Обиди се повторно"
   ],
   [
-    "SCIM Tenant Url",
-    "URL на клиентот за SCIM"
-  ],
-  [
     "Tenant URL",
     "URL на клиентот"
-  ],
-  [
-    "SCIM Secret Token",
-    "Таен токен за SCIM"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Овој Space сè уште нема покани."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Овој Space сè уште нема групи."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Соодветни ставки: {0} (отклучете ја апликацијата за да ги видите)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Во моментов не е поддржана промена на е-адресите на корисниците."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

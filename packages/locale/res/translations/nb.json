@@ -1440,8 +1440,8 @@
     "Skriv"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Dette Space har ingen grupper ennå."
+    "No groups available.",
+    "Ingen tilgjengelige grupper."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Hvelv"
   ],
   [
+    "Managed by directory sync",
+    "Administreres via katalogsynkronisering"
+  ],
+  [
     "via",
     "via"
   ],
@@ -1792,6 +1796,30 @@
     "Endre navn på Space"
   ],
   [
+    "Copy {0}",
+    "Kopier {0}"
+  ],
+  [
+    "Show secret token",
+    "Vis hemmelig token"
+  ],
+  [
+    "Hide secret token",
+    "Skjul hemmelig token"
+  ],
+  [
+    "Recent sync errors",
+    "Nylige synkroniseringsfeil"
+  ],
+  [
+    "Last directory update",
+    "Siste katalogoppdatering"
+  ],
+  [
+    "No updates recorded",
+    "Ingen registrerte oppdateringer"
+  ],
+  [
     "Directory Sync",
     "Katalogsynkronisering"
   ],
@@ -1800,16 +1828,8 @@
     "Prøv igjen"
   ],
   [
-    "SCIM Tenant Url",
-    "URL for SCIM-leier"
-  ],
-  [
     "Tenant URL",
     "URL for leier"
-  ],
-  [
-    "SCIM Secret Token",
-    "Hemmelig SCIM-token"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Dette Space har ingen invitasjoner ennå."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Dette Space har ingen grupper ennå."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Samsvarende elementer: {0} (lås opp for å se dem)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Det er for øyeblikket ikke mulig å endre brukernes e-postadresser."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

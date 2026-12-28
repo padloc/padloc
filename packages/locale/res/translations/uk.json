@@ -1440,8 +1440,8 @@
     "Запис"
   ],
   [
-    "This Space does not have any groups yet.",
-    "У цьому Space ще немає груп."
+    "No groups available.",
+    "Немає доступних груп."
   ],
   [
     "Add to group",
@@ -1672,6 +1672,10 @@
     "Сховища"
   ],
   [
+    "Managed by directory sync",
+    "Керується синхронізацією каталогу"
+  ],
+  [
     "via",
     "через"
   ],
@@ -1792,6 +1796,30 @@
     "Змінити назву Space"
   ],
   [
+    "Copy {0}",
+    "Копіювати {0}"
+  ],
+  [
+    "Show secret token",
+    "Показати секретний токен"
+  ],
+  [
+    "Hide secret token",
+    "Приховати секретний токен"
+  ],
+  [
+    "Recent sync errors",
+    "Останні помилки синхронізації"
+  ],
+  [
+    "Last directory update",
+    "Останнє оновлення каталогу"
+  ],
+  [
+    "No updates recorded",
+    "Немає записів про оновлення"
+  ],
+  [
     "Directory Sync",
     "Синхронізація каталогу"
   ],
@@ -1800,16 +1828,8 @@
     "Спробувати ще раз"
   ],
   [
-    "SCIM Tenant Url",
-    "URL-адреса клієнта SCIM"
-  ],
-  [
     "Tenant URL",
     "URL-адреса клієнта"
-  ],
-  [
-    "SCIM Secret Token",
-    "Секретний токен SCIM"
   ],
   [
     "Secret Token",
@@ -1854,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "У цьому Space ще немає запрошень."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "У цьому Space ще немає груп."
   ],
   [
     "Account information",
@@ -3662,10 +3686,6 @@
   [
     "Matching items: {0} (unlock to view)",
     "Відповідні записи: {0} (розблокуйте застосунок для перегляду)"
-  ],
-  [
-    "Updating user emails is not supported at this time",
-    "Зміна електронних адрес користувачів наразі не підтримується."
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
