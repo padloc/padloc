@@ -2,6 +2,19 @@ import { Storage, Storable, StorableConstructor, StorageListOptions, StorageQuer
 import { Err, ErrorCode } from "@padloc/core/src/error";
 import browser, { Storage as BrowserStorage } from "webextension-polyfill";
 
+// Both the worker and the extension UI can start first. Apply the policy
+// before either loads account state. Some browsers lack setAccessLevel.
+export async function restrictStorageAccess() {
+    await Promise.all(
+        [browser.storage.local, browser.storage.session].map((area) => {
+            const storage = area as BrowserStorage.StorageArea & {
+                setAccessLevel?: (options: { accessLevel: "TRUSTED_CONTEXTS" }) => Promise<void>;
+            };
+            return storage.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
+        })
+    );
+}
+
 export class ExtensionStorage implements Storage {
     constructor(private _area: Pick<BrowserStorage.StorageArea, "get" | "set" | "remove" | "clear">) {}
 

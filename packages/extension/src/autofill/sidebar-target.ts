@@ -191,8 +191,7 @@ export class SidebarTarget {
             if (focused) focus.focused = focused;
             if (allowsText(targets)) focus.allowText = true;
             const user = targets.username;
-            if (this.request && user && supportsPasskeyAutofill(user) && !(targets.password || user).value)
-                focus.request = this.request;
+            if (this.request && user && supportsPasskeyAutofill(user)) focus.request = this.request;
             port.postMessage(focus);
             if (focused && !document.hasFocus()) pageFocus();
         };

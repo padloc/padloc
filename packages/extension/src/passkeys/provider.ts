@@ -200,7 +200,6 @@ export class PasskeyProvider {
             vaultId: vault.id,
             updated: item.updated.getTime(),
             name: passkey.userName,
-            description: [item.name, vault.label].join(" · "),
             used: this._app.account?.passkeyLastUsed.get(passkey.credentialId)?.getTime() || 0,
         }));
     }

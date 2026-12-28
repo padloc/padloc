@@ -9,7 +9,7 @@ import { StateMixin } from "../mixins/state";
 import { router } from "../globals";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { getPlatform } from "@padloc/core/src/platform";
-import { customElement, state } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { shared } from "../styles";
 import type { ToggleButton } from "./toggle-button";
 import "./toggle-button";
@@ -18,23 +18,6 @@ import "./icon";
 @customElement("pl-settings-extension")
 export class SettingsExtension extends StateMixin(LitElement) {
     static styles = [shared];
-
-    @state()
-    private _site?: { origin: string; muted: boolean };
-
-    protected stateChanged() {
-        super.stateChanged();
-        const url = this.state.context.browser?.url;
-        const origin = url?.startsWith("https://") ? new URL(url).origin : undefined;
-        if (this._site?.origin === origin) return;
-        this._site = undefined;
-        if (origin) void this._updateSite(origin);
-    }
-
-    private async _updateSite(origin: string, next?: boolean) {
-        const muted = await getPlatform().inlineIconMuted?.(origin, next);
-        if (muted !== undefined && this.state.context.browser?.url === origin) this._site = { origin, muted };
-    }
 
     private async _changeView(e: Event) {
         const select = e.currentTarget as Select<"popup" | "sidebar">;
@@ -53,7 +36,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
             process.env.PL_EXTENSION_BROWSER === "chromium" && process.env.PL_EXTENSION_INLINE_PICKER === "1";
         const mode = this.state.settings.extensionInline;
         const view = getPlatform().extensionView;
-        const label = picker ? $l("Inline button") : $l("Show Padloc on sign-in fields");
+        const label = $l("Auto-Fill Button");
         return html`
             <div class="fullbleed vertical layout stretch background">
                 <header class="padded center-aligning horizontal layout">
@@ -72,6 +55,11 @@ export class SettingsExtension extends StateMixin(LitElement) {
                     ${view
                         ? html` <section class="vertically-margined">
                               <h2 class="padded uppercase semibold section-title">${$l("Open Padloc In")}</h2>
+                              <div class="padded small subtle">
+                                  ${$l(
+                                      "The popup closes when you click outside it. The sidebar stays open as you browse."
+                                  )}
+                              </div>
                               <pl-select
                                   .accessibleLabel=${$l("Open Padloc In")}
                                   .options=${[
@@ -85,6 +73,13 @@ export class SettingsExtension extends StateMixin(LitElement) {
                         : null}
                     <section class="vertically-margined">
                         <h2 class="padded uppercase semibold section-title">${label}</h2>
+                        <div class="padded small subtle">
+                            ${picker
+                                ? $l(
+                                      "Show suggestions when you click the Padloc button or focus a sign-in field. You can also hide the button."
+                                  )
+                                : $l("Choose when the Padloc button appears in sign-in fields.")}
+                        </div>
                         <pl-select
                             .accessibleLabel=${label}
                             .options=${picker
@@ -108,19 +103,6 @@ export class SettingsExtension extends StateMixin(LitElement) {
                                 if (extensionInline) void this.app.setSettings({ extensionInline });
                             }}
                         ></pl-select>
-                        ${this.state.settings.extensionInline !== "never" && this._site
-                            ? html`
-                                  <pl-button
-                                      class="slim transparent"
-                                      @click=${() => this._updateSite(this._site!.origin, !this._site!.muted)}
-                                  >
-                                      ${this._site.muted
-                                          ? $l("Show the icon on this site")
-                                          : $l("Hide the icon here until browser restart")}
-                                  </pl-button>
-                                  <div class="tiny subtle text-centering">${this._site.origin}</div>
-                              `
-                            : null}
                     </section>
                     <section class="vertically-margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Autofill")}</h2>

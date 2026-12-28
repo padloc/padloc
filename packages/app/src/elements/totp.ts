@@ -24,8 +24,12 @@ export class TOTPElement extends LitElement {
     @state()
     private _age = 0;
 
-    private _counter = 0;
+    private _counter = -1;
     private _updateTimeout = -1;
+
+    get currentToken() {
+        return this._counter === Math.floor(Date.now() / 1000 / this.interval) ? this.token : "";
+    }
 
     static styles = [
         shared,
@@ -67,29 +71,35 @@ export class TOTPElement extends LitElement {
         `,
     ];
 
-    updated(changes: Map<string, any>) {
-        if (changes.has("secret")) {
+    protected willUpdate(changes: Map<string, any>) {
+        if (changes.has("secret") || changes.has("interval")) {
+            this._counter = -1;
+            this.token = "";
+            this._error = "";
             this._update();
         }
     }
 
-    private async _update(updInt = 2000) {
+    private async _update() {
         window.clearTimeout(this._updateTimeout);
 
-        if (!this.secret) {
-            this.token = "";
+        const { secret, interval } = this;
+        if (!secret) {
             this._age = 0;
             return;
         }
 
-        const time = Date.now();
-
-        const counter = Math.floor(time / 1000 / this.interval);
+        const counter = Math.floor(Date.now() / 1000 / interval);
         if (counter !== this._counter) {
+            // A recycled row may have changed fields while the token was being generated.
+            const current = () => this.isConnected && secret === this.secret && interval === this.interval;
             try {
-                this.token = await hotp(base32ToBytes(this.secret), counter);
+                const token = await hotp(base32ToBytes(secret), counter);
+                if (!current()) return;
+                this.token = token;
                 this._error = "";
             } catch (e) {
+                if (!current()) return;
                 this.token = "";
                 this._error = $l("Invalid Code");
                 this._age = 0;
@@ -100,14 +110,12 @@ export class TOTPElement extends LitElement {
 
         this._age = ((Date.now() / 1000) % this.interval) / this.interval;
 
-        if (updInt) {
-            this._updateTimeout = window.setTimeout(() => this._update(updInt), updInt);
-        }
+        this._updateTimeout = window.setTimeout(() => this._update(), 2000);
     }
 
     connectedCallback() {
         super.connectedCallback();
-        this._update();
+        if (this.hasUpdated) this._update();
     }
 
     disconnectedCallback() {

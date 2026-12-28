@@ -980,6 +980,10 @@
     "Избриши ставка"
   ],
   [
+    "Auto Fill",
+    "Автоматско пополнување"
+  ],
+  [
     "tags",
     "ознаки"
   ],
@@ -2264,8 +2268,24 @@
     "Автоматско пополнување"
   ],
   [
-    "Show Padloc on sign-in fields",
-    "Прикажи Padloc во полињата за најава"
+    "Auto-Fill Button",
+    ""
+  ],
+  [
+    "Open Padloc In",
+    ""
+  ],
+  [
+    "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    ""
+  ],
+  [
+    "Show suggestions when you click the Padloc button or focus a sign-in field. You can also hide the button.",
+    ""
+  ],
+  [
+    "Choose when the Padloc button appears in sign-in fields.",
+    ""
   ],
   [
     "Always",
@@ -2290,14 +2310,6 @@
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Иконата го отвора Padloc. Изберете сметка во скокачкиот прозорец на прелистувачот за да ги пополните полињата."
-  ],
-  [
-    "Show the icon on this site",
-    "Прикажи ја иконата на оваа страница"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Скриј ја иконата тука до рестартирање на прелистувачот"
   ],
   [
     "Highlight matching inputs on hover",

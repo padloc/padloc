@@ -980,6 +980,10 @@
     ""
   ],
   [
+    "Auto Fill",
+    ""
+  ],
+  [
     "tags",
     ""
   ],
@@ -2264,7 +2268,23 @@
     ""
   ],
   [
-    "Show Padloc on sign-in fields",
+    "Auto-Fill Button",
+    ""
+  ],
+  [
+    "Open Padloc In",
+    ""
+  ],
+  [
+    "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    ""
+  ],
+  [
+    "Show suggestions when you click the Padloc button or focus a sign-in field. You can also hide the button.",
+    ""
+  ],
+  [
+    "Choose when the Padloc button appears in sign-in fields.",
     ""
   ],
   [
@@ -2289,14 +2309,6 @@
   ],
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
-    ""
-  ],
-  [
-    "Show the icon on this site",
-    ""
-  ],
-  [
-    "Hide the icon here until browser restart",
     ""
   ],
   [

@@ -1,8 +1,33 @@
-import { createViewSwitcher } from "../src/view";
+import { createViewSwitcher, persistentRoute } from "../src/view";
 import { strict as assert } from "assert";
 import { Router } from "@padloc/app/src/lib/route";
 const { JSDOM } = require("jsdom");
 describe("extension fragment routing", () => {
+    it("only persists durable navigation, including the destination after unlock", () => {
+        const params = {
+            host: "true",
+            search: "private query",
+            tag: "personal",
+            email: "private@example.test",
+            pendingAuthData: "sensitive",
+            recent: "true",
+        };
+        assert.deepEqual(persistentRoute({ path: "items/item", params }), {
+            path: "items/item",
+            params: { recent: "true" },
+        });
+        assert.deepEqual(persistentRoute({ path: "unlock", params: { ...params, next: "items/item" } }), {
+            path: "unlock",
+            params: { next: "items/item", recent: "true" },
+        });
+        assert.deepEqual(persistentRoute({ path: "settings/extension", params }), {
+            path: "settings/extension",
+            params: {},
+        });
+        assert.deepEqual(persistentRoute({ path: "invite/private", params }), { path: "", params: {} });
+        assert.deepEqual(persistentRoute(undefined), { path: "", params: {} });
+    });
+
     it("preserves the trusted popup pathname through routes and parameters", () => {
         const dom = new JSDOM("", { url: "https://extension.test/popup.html" });
         const previous = {

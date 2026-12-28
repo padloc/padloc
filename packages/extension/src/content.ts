@@ -96,12 +96,7 @@ function install(demo: boolean) {
         const port = browser.runtime.connect({ name: fillPort + data.token });
         const action = role || loginStep(targets);
         const user = targets?.username;
-        const eligible = () => {
-            if (!user || !supportsPasskeyAutofill(user)) return false;
-            const login = detectLogin(inline?.field);
-            // Explicit field replacement doesn't extend conditional passkey eligibility.
-            return login?.username === user && !(login.password || user).value;
-        };
+        const eligible = () => !!user && supportsPasskeyAutofill(user) && detectLogin(inline?.field)?.username === user;
         const pending =
             !role && !shortcut && (!inline || inline.field === user) && eligible() ? conditional.pending : undefined;
         port.postMessage({

@@ -42,9 +42,10 @@ export interface ListItem {
 }
 
 export interface ItemAction {
+    id: string;
     label: string;
-    run: (event: MouseEvent | KeyboardEvent) => void;
-    highlight?: () => () => void;
+    run: (event: MouseEvent | KeyboardEvent, source?: "detail") => void;
+    highlight?: (source?: "detail") => () => void;
 }
 
 // Use the item itself for Fill Login so only one matching row is highlighted.
@@ -259,12 +260,11 @@ export class VaultItemListItem extends LitElement {
         );
     }
 
-    private async _dragFieldStart({ item }: ListItem, index: number, event: DragEvent) {
+    private _dragFieldStart({ item }: ListItem, index: number, event: DragEvent) {
         this.dispatchEvent(
             new CustomEvent("field-dragged", { detail: { item, index, event }, composed: true, bubbles: true })
         );
-        app.updateLastUsed(item);
-        return true;
+        if (!event.defaultPrevented) app.updateLastUsed(item);
     }
 
     private _openAttachment(a: AttachmentInfo, item: VaultItem, e: MouseEvent) {

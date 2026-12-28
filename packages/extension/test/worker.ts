@@ -5,7 +5,7 @@ import { runInContext, runInNewContext } from "vm";
 import { JSDOM } from "jsdom";
 import { Account, UnlockedAccount } from "@padloc/core/src/account";
 import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
-import { ceremonyPort } from "../src/passkeys/protocol";
+import { ceremonyPort, pageChannel } from "../src/passkeys/protocol";
 import { AuthInfo } from "@padloc/core/src/api";
 import { AppState } from "@padloc/core/src/app";
 import { Vault } from "@padloc/core/src/vault";
@@ -45,8 +45,11 @@ function event() {
 }
 
 function storageArea(data: Record<string, any>) {
+    const access = { trustedOnly: false, readBeforeRestriction: false };
     return {
+        access,
         get: async (keys?: string | string[] | null) => {
+            if (!access.trustedOnly) access.readBeforeRestriction = true;
             const selected = keys == null ? Object.keys(data) : typeof keys === "string" ? [keys] : keys;
             return JSON.parse(
                 JSON.stringify(Object.fromEntries(selected.filter((key) => key in data).map((key) => [key, data[key]])))
@@ -56,20 +59,27 @@ function storageArea(data: Record<string, any>) {
         remove: async (key: string) => {
             delete data[key];
         },
-        setAccessLevel: async ({ accessLevel }: { accessLevel: string }) =>
-            assert.equal(accessLevel, "TRUSTED_CONTEXTS"),
+        setAccessLevel: async ({ accessLevel }: { accessLevel: string }) => {
+            assert.equal(accessLevel, "TRUSTED_CONTEXTS");
+            await Promise.resolve();
+            access.trustedOnly = true;
+        },
     };
 }
 
 // Execute the production bundle without window, document, XMLHttpRequest or
 // chunk loaders. Every start gets a fresh JS global and real WebCrypto.
-function startWorker(local: Record<string, any>, session: Record<string, any>, clock: { now: number }) {
+function startWorker(
+    local: Record<string, any>,
+    session: Record<string, any>,
+    clock: { now: number },
+    rejectLocalAccess = false
+) {
     const alarms = new Map<string, { when: number }>();
     const menus = new Map<string, any>();
     const notifications: any[] = [],
         fills: any[] = [],
-        previews: any[] = [],
-        injections: any[] = [];
+        previews: any[] = [];
     const tab = { id: 1, windowId: 2, active: true, url: "https://example.com/login" };
     let action = "login";
     let focused: string | undefined = "username";
@@ -179,16 +189,17 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
             setTitle: async () => {},
             openPopup: async (_options?: { windowId: number }) => {},
         },
-        scripting: {
-            executeScript: async (details: unknown) => {
-                injections.push(details);
-            },
-        },
     };
     if (isSafari) {
         delete (browser.action as Partial<typeof browser.action>).setBadgeBackgroundColor;
         delete (browser.action as Partial<typeof browser.action>).openPopup;
+        delete (browser.storage.local as Partial<typeof browser.storage.local>).setAccessLevel;
         delete (browser.storage.session as Partial<typeof browser.storage.session>).setAccessLevel;
+    }
+    if (rejectLocalAccess) {
+        browser.storage.local.setAccessLevel = async () => {
+            throw new Error("Cannot restrict local storage");
+        };
     }
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const errors: unknown[] = [];
@@ -226,7 +237,6 @@ function startWorker(local: Record<string, any>, session: Record<string, any>, c
         notifications,
         fills,
         previews,
-        injections,
         errors,
         setRequest: (value: unknown) => (request = value),
         setManualText: (allowed: boolean) => (allowText = allowed),
@@ -384,6 +394,42 @@ describe("built MV3 worker lifecycle", function () {
             } finally {
                 instance.stop();
             }
+        }
+    });
+
+    it("restricts sensitive storage before reading it and scrubs previously saved searches", async () => {
+        const previous = {
+            [stateKey]: local[stateKey],
+            routerstate_: {
+                kind: "routerstate",
+                id: "",
+                path: "items/test-item",
+                params: { vault: "test-vault", search: "private query", tag: "personal", host: "true" },
+            },
+        };
+        const instance = startWorker(previous, {}, clock);
+        try {
+            assert.equal(await instance.message({ type: "requestMasterKey" }), null);
+            for (const area of [instance.browser.storage.local, instance.browser.storage.session]) {
+                assert.equal(area.access.trustedOnly, !isSafari);
+                if (!isSafari) assert.equal(area.access.readBeforeRestriction, false);
+            }
+            assert.deepEqual(previous.routerstate_, { path: "items/test-item", params: { vault: "test-vault" } });
+            assert.equal(previous[stateKey], local[stateKey]);
+            assert.deepEqual(instance.errors, []);
+        } finally {
+            instance.stop();
+        }
+    });
+
+    it("does not load account data when the local storage restriction fails", async () => {
+        const instance = startWorker(local, {}, clock, true);
+        try {
+            await assert.rejects(instance.message({ type: "requestMasterKey" }), /Cannot restrict local storage/);
+            assert.equal(instance.browser.storage.local.access.readBeforeRestriction, false);
+            assert.equal(instance.menus.size, 0);
+        } finally {
+            instance.stop();
         }
     });
 
@@ -634,19 +680,21 @@ describe("built MV3 worker lifecycle", function () {
                 const view = await start();
                 const data = view.messages[0];
                 assert.equal(data.origin, "https://example.com");
-                assert.equal(data.choices.length, 1);
-                assert.doesNotMatch(JSON.stringify(data), /test-only-secret|masterKey|unlockId|JBSWY/);
-                assert.doesNotMatch(JSON.stringify(data.choices), /test-vault|test-item/);
+                assert.equal(data.choices, undefined);
+                assert.doesNotMatch(
+                    JSON.stringify(data),
+                    /test-login|Example Login|My Vault|test-only-secret|masterKey|unlockId|JBSWY/
+                );
                 assert.equal(data.focused, "password");
                 assert.equal(data.bindings.length, 3);
-                const password = data.choices[0].fields.find((f: any) => f.action === "password");
-                assert.equal(data.bindings.find((binding: any) => binding.id === password.id).index, 1);
+                const password = data.bindings.find((binding: any) => binding.action === "password");
+                assert.equal(password.index, 1);
                 assert.equal(worker.fills.length, before);
                 if (step === "inactive") tab.active = false;
                 if (step === "disconnected") view.onDisconnect.emit();
                 if (step === "wrong-step") worker.setAction("totp");
                 view.onMessage.emit(step === "unknown" ? "other" : password.id);
-                view.onMessage.emit(data.choices[0].id);
+                view.onMessage.emit(data.bindings.find((binding: any) => binding.action === "login").id);
                 await flush();
                 worker.setAction("login");
                 tab.active = true;
@@ -744,16 +792,17 @@ describe("built MV3 worker lifecycle", function () {
         worker.browser.runtime.onConnect.emit(port);
         onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: 1, url: "https://example.com/login" });
         await flush();
-        assert.equal(messages[0].choices[0].name, "test-login");
+        assert.equal(messages[0].choices, undefined);
+        assert.doesNotMatch(JSON.stringify(messages), /test-login|Example Login|My Vault|test-only-secret/);
+        const login = messages[0].bindings.find((binding: any) => binding.action === "login");
         assert.equal(messages[0].focused, "username");
         const username = messages[0].bindings.find((binding: any) => binding.action === "username");
         assert.equal(username.itemId, "test-item");
         assert.equal(username.vaultId, "test-vault");
         assert.equal(username.index, 0);
-        assert.equal(username.id, messages[0].choices[0].fields[0].id);
-        assert.ok(!JSON.stringify(messages).includes("test-only-secret"));
-        onMessage.emit(messages[0].choices[0].id);
-        onMessage.emit(messages[0].choices[0].id);
+        assert.notEqual(username.id, login.id);
+        onMessage.emit(login.id);
+        onMessage.emit(login.id);
         await flush();
         assert.equal(messages[1].result, "filled");
         assert.equal(worker.fills.length, 2);
@@ -788,7 +837,7 @@ describe("built MV3 worker lifecycle", function () {
         local[stateKey].settings.extensionHighlight = true;
         await worker.message({ type: "state-changed" });
         try {
-            for (const role of ["passkey", "totp", "constructor", messages[0].choices[0].id]) {
+            for (const role of ["passkey", "totp", "constructor", messages[0].bindings[0].id]) {
                 preview(role);
                 await flush();
             }
@@ -813,7 +862,7 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(session[unlockStateKey].lastActivity, lastActivity);
             assert.equal(worker.fills.length, before);
             assert.equal(messages.length, 1);
-            onMessage.emit(messages[0].choices[0].id);
+            onMessage.emit(messages[0].bindings[0].id);
             await flush();
             assert.equal(messages[1].result, "filled");
             assert.equal(worker.fills.length, before + 1);
@@ -847,12 +896,11 @@ describe("built MV3 worker lifecycle", function () {
             onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
             await flush();
             assert.equal(messages[0].action, "login");
-            assert.equal(messages[0].choices.length, 1);
-            assert.equal(messages[0].choices[0].action, "password");
-            assert.equal(messages[0].choices[0].name, "Legacy login");
-            assert.doesNotMatch(JSON.stringify(messages), /private text|legacy-secret/);
+            assert.equal(messages[0].bindings.length, 1);
+            assert.equal(messages[0].bindings[0].action, "password");
+            assert.doesNotMatch(JSON.stringify(messages), /Legacy login|private text|legacy-secret/);
             const before = worker.fills.length;
-            onMessage.emit(messages[0].choices[0].id);
+            onMessage.emit(messages[0].bindings[0].id);
             await flush();
             assert.equal(messages[1].result, "filled");
             assert.equal(worker.fills.length, before + 1);
@@ -887,8 +935,8 @@ describe("built MV3 worker lifecycle", function () {
                 });
                 await flush();
                 const data = messages[0];
-                assert.equal(data.choices.length, 1);
-                assert.equal(data.choices[0].action, "password");
+                assert.equal(data.bindings.length, enabled ? 2 : 1);
+                assert.ok(data.bindings.some((binding: any) => binding.action === "password"));
                 assert.doesNotMatch(JSON.stringify(data), /private text|legacy-secret/);
                 const text = data.bindings.find((b: any) => b.action === "username");
                 assert.equal(!!text, enabled);
@@ -949,7 +997,7 @@ describe("built MV3 worker lifecycle", function () {
                 });
                 onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
                 await flush();
-                onMessage.emit(messages[0].choices[0].id);
+                onMessage.emit(messages[0].bindings[0].id);
                 await flush();
                 const challenge = messages.find((m) => m.focusToken);
                 const chromium = browserTarget === "chromium";
@@ -986,8 +1034,8 @@ describe("built MV3 worker lifecycle", function () {
             });
             onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: 1, url: "https://example.com/login" });
             await flush();
-            assert.equal(messages[0].choices[0].action, role);
-            onMessage.emit(messages[0].choices[0].id);
+            assert.equal(messages[0].bindings[0].action, role);
+            onMessage.emit(messages[0].bindings[0].id);
             await flush();
             assert.equal(messages[1].result, "filled");
             const values = worker.fills.pop();
@@ -997,7 +1045,7 @@ describe("built MV3 worker lifecycle", function () {
         worker.setAction("login");
     });
 
-    it("honors icon preferences and mutes without exposing login details or extending the unlock", async () => {
+    it("honors global icon preferences without exposing login details or extending the unlock", async () => {
         const sender = {
             id: "padloc-test",
             tab: { id: 1 },
@@ -1044,10 +1092,7 @@ describe("built MV3 worker lifecycle", function () {
             await worker.message({ type: "inlineLabel" }, { ...sender, origin: "https://other.example" }),
             false
         );
-        session["mute:" + sender.origin] = true;
-        assert.equal(await label(), false);
         assert.equal(session[unlockStateKey].lastActivity, previous);
-        delete session["mute:" + sender.origin];
     });
 
     it("restores the toolbar preference and updates it without touching the vault", async () => {
@@ -1211,13 +1256,6 @@ describe("built MV3 worker lifecycle", function () {
                 };
                 await label();
                 assert.equal(await open(), true);
-                assert.equal(popups, 1);
-                await label();
-                const key = "mute:" + top.origin;
-                session[key] = true;
-                worker.browser.storage.onChanged.emit({ [key]: { newValue: true } }, "session");
-                assert.equal(await open(), false);
-                delete session[key];
                 assert.equal(popups, 1);
                 assert.equal(panels.length, 1);
                 sidePanel.open = async ({ windowId }) => {
@@ -1871,9 +1909,15 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(await press("login", { frameId: 1 }), undefined);
             assert.equal(await press("login", { origin: "https://other.example" }), false);
             assert.equal(await press("login", { tab: { ...tab, active: false } }), false);
-            session["mute:https://example.com"] = true;
-            assert.equal(await press("login"), false);
-            delete session["mute:https://example.com"];
+            const mode = local[stateKey].settings.extensionInline;
+            try {
+                local[stateKey].settings.extensionInline = "never";
+                await worker.message({ type: "state-changed" });
+                assert.equal(await press("login"), false);
+            } finally {
+                local[stateKey].settings.extensionInline = mode;
+                await worker.message({ type: "state-changed" });
+            }
             tab.url = "https://multiple.example/login";
             const label = () => worker.message({ type: "inlineLabel" }, sender());
             assert.equal((await label()).shortcuts, false);
@@ -1896,7 +1940,6 @@ describe("built MV3 worker lifecycle", function () {
             assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), { username: "demo@example.test" });
             assert.equal(worker.fills.length, before);
         } finally {
-            delete session["mute:https://example.com"];
             worker.setFocused("username");
             worker.setAction("login");
             worker.setManualText(false);
@@ -2008,7 +2051,7 @@ describe("built MV3 worker lifecycle", function () {
             onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
             await flush();
             assert.equal(messages[0].origin, "https://www.example.com");
-            assert.equal(messages[0].choices.length, 0);
+            assert.equal(messages[0].bindings.length, 0);
             assert.equal(onMessage.listeners.length, 0);
         } finally {
             tab.url = previous;
@@ -2039,15 +2082,15 @@ describe("built MV3 worker lifecycle", function () {
                 await flush();
                 assert.equal(worker.fills.length, before);
                 assert.equal(messages[0].action, "email");
-                assert.equal(messages[0].choices.length, 1);
-                const [choice] = messages[0].choices;
+                assert.equal(messages[0].bindings.length, 1);
+                const [choice] = messages[0].bindings;
                 if (host === "example.com") {
                     // This login has a handle rather than an email address.
                     assert.equal(choice.action, "passkey");
                     onDisconnect.emit();
                     continue;
                 }
-                assert.equal(choice.name, "demo@example.test");
+                assert.doesNotMatch(JSON.stringify(messages), /demo@example|Email login/);
                 assert.equal(choice.action, "username");
                 assert.ok(!JSON.stringify(messages).includes("email-secret"));
                 onMessage.emit(choice.id);
@@ -2083,14 +2126,16 @@ describe("built MV3 worker lifecycle", function () {
             });
             onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: 1, url: "https://example.com/login" });
             await flush();
-            const choices = messages[0].choices;
-            assert.equal(choices.length, valid ? 2 : 1);
-            assert.equal(choices[0].action, valid ? "passkey" : "login");
+            const bindings = messages[0].bindings;
+            assert.equal(bindings.length, valid ? 4 : 3);
+            assert.ok(bindings.some((binding: any) => binding.action === "login"));
+            const passkey = bindings.find((binding: any) => binding.action === "passkey");
+            assert.equal(!!passkey, valid);
             if (valid) {
-                assert.equal(choices[0].name, "Example key");
-                assert.equal(choices[0].key, undefined);
+                assert.equal(passkey.passkeyName, "Example key");
+                assert.equal(passkey.key, undefined);
                 onDisconnect.emit();
-                onMessage.emit(choices[0].id);
+                onMessage.emit(passkey.id);
                 await flush();
                 assert.equal(worker.fills.length, 1);
             } else onDisconnect.emit();
@@ -2590,7 +2635,7 @@ describe(`${browserTarget} MV3 package`, () => {
         }
     });
 
-    it("binds popup previews to the probed inputs even when no field has focus", async () => {
+    function popupLoginFixture() {
         const dom = new JSDOM('<form><input name="user"><input type="password" name="password"></form>', {
             url: "https://example.com/login",
             runScripts: "outside-only",
@@ -2628,10 +2673,57 @@ describe(`${browserTarget} MV3 package`, () => {
             outlined.add(this);
             return { cancel: () => outlined.delete(this) } as unknown as Animation;
         };
+        runInContext(readFileSync(resolve(buildDirectory, "content.js"), "utf8"), dom.getInternalVMContext());
+        const prepare = () =>
+            runtime.onMessage.listeners[0]({ type: "prepareFill", token: "probe" }, { id: runtime.id });
+        return { window, inputs, port, replies, prepare, outlined };
+    }
+
+    it("allows a pending passkey on populated login and username steps without writing either field", async () => {
+        for (const usernameOnly of [false, true]) {
+            const { window, inputs, port, replies, prepare } = popupLoginFixture();
+            try {
+                const [user, password] = inputs;
+                user.autocomplete = "username webauthn";
+                user.value = "alex";
+                if (usernameOnly) password.remove();
+                else password.value = "already filled";
+                const request = { operation: "get", challenge: "AQID", allowCredentials: [] };
+                window.dispatchEvent(
+                    new window.MessageEvent("message", {
+                        source: window as unknown as Window,
+                        origin: window.location.origin,
+                        data: { channel: pageChannel, type: "conditional", id: webcrypto.randomUUID(), request },
+                    })
+                );
+                const probe = async () => {
+                    assert.equal(await prepare(), true);
+                    return replies[replies.length - 1].request;
+                };
+                const deliver = (expires: number) => {
+                    port.onMessage.emit({ assertion: { signature: "test" }, expires });
+                    return replies[replies.length - 1];
+                };
+                assert.equal((await probe())?.challenge, request.challenge);
+                assert.equal(deliver(Date.now() - 1), "changed");
+                assert.equal((await probe())?.challenge, request.challenge);
+                user.value = "edited after selection";
+                assert.equal(deliver(Date.now() + 1000), "changed");
+                assert.equal((await probe())?.challenge, request.challenge);
+                assert.equal(deliver(Date.now() + 1000), "filled");
+                assert.equal(user.value, "edited after selection");
+                assert.equal(password.value, usernameOnly ? "" : "already filled");
+                assert.equal(await probe(), undefined);
+            } finally {
+                window.close();
+            }
+        }
+    });
+
+    it("binds popup previews to the probed inputs even when no field has focus", async () => {
+        const { window, inputs, port, replies, prepare, outlined } = popupLoginFixture();
+        const { document } = window;
         try {
-            runInContext(readFileSync(resolve(buildDirectory, "content.js"), "utf8"), dom.getInternalVMContext());
-            const prepare = () =>
-                runtime.onMessage.listeners[0]({ type: "prepareFill", token: "probe" }, { id: runtime.id });
             assert.equal(await prepare(), true);
             const preview = (role: string | null) => port.onMessage.emit({ preview: role });
             preview("login");
@@ -2774,11 +2866,12 @@ describe(`${browserTarget} MV3 package`, () => {
         }
         assert.equal(manifest.browser_action, undefined);
         assert.ok(manifest.action.default_popup);
-        assert.ok(manifest.commands._execute_action);
-        assert.ok(manifest.permissions.includes("scripting"));
+        assert.deepEqual(Object.keys(manifest.commands), ["_execute_action"]);
+        for (const permission of ["activeTab", "scripting"]) assert.ok(!manifest.permissions.includes(permission));
         assert.ok(manifest.content_security_policy.extension_pages.includes("frame-src 'self' blob:"));
-        const resources = manifest.web_accessible_resources.flatMap((group: any) => group.resources);
-        assert.equal(resources.includes("inline.html"), inlinePicker);
+        const resources = (manifest.web_accessible_resources || []).flatMap((group: any) => group.resources);
+        assert.deepEqual(resources, inlinePicker ? ["inline.html"] : []);
+        for (const weight of [400, 600]) assert.ok(existsSync(resolve(directory, `Nunito-${weight}.woff2`)));
         assert.equal(existsSync(resolve(directory, "inline.js")), inlinePicker);
         if (inlinePicker)
             assert.deepEqual(

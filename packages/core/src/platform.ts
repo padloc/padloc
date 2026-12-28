@@ -83,9 +83,6 @@ export interface Platform {
         open(view: "popup" | "sidebar"): Promise<void>;
     };
 
-    /** Extension-only, scoped to this site and browser session. */
-    inlineIconMuted?(origin: string, muted?: boolean): Promise<boolean>;
-
     /** Copies the given `text` to the system clipboard */
     setClipboard(text: string): Promise<void>;
 

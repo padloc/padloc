@@ -6,25 +6,37 @@ import type { ActiveTabActions, ItemAction, ItemActions } from "@padloc/app/src/
 import { Suggestions } from "./protocol";
 import { loginOptions } from "./options";
 
+export function isItemDetail(path: string) {
+    return /^items\/[^/]+$/.test(path);
+}
+
+export function canAutofill(path: string, params: { host?: string; search?: string }, detailItemId?: string) {
+    return detailItemId !== undefined
+        ? isItemDetail(path) && path === `items/${encodeURIComponent(detailItemId)}`
+        : path === "items" && params.host === "true" && !params.search;
+}
+
 // Never associate a button by username, label or position in the sorted list.
 // Only the unlocked extension UI can resolve these worker references.
 export function listActions(
     app: Pick<App, "getVault">,
     data: Suggestions,
-    choose: (event: MouseEvent | KeyboardEvent, id: string) => void,
-    highlight?: (role: LoginAction) => () => void,
+    choose: (event: MouseEvent | KeyboardEvent, id: string, detailItemId?: string) => void,
+    highlight?: (role: LoginAction, detailItemId?: string) => () => void,
     pageFocused = true
 ): ActiveTabActions {
     const result: ActiveTabActions = { rows: new Map(), additionalItems: [] };
-    for (const ref of data.bindings || []) {
+    for (const ref of data.bindings) {
         const vault = app.getVault(ref.vaultId);
         const item = vault?.items.get(ref.itemId);
         if (!vault || !item || item.updated.getTime() !== ref.updated) continue;
         const row: ItemActions = result.rows.get(item) || { passkeys: [], fields: new Map() };
         const action = (label: string): ItemAction => ({
+            id: ref.id,
             label,
-            run: (event) => {
-                if (item.updated.getTime() === ref.updated && vault.items.get(item.id) === item) choose(event, ref.id);
+            run: (event, source) => {
+                if (item.updated.getTime() === ref.updated && app.getVault(ref.vaultId)?.items.get(ref.itemId) === item)
+                    choose(event, ref.id, source === "detail" ? ref.itemId : undefined);
             },
         });
         if (ref.action === "passkey") {
@@ -43,7 +55,8 @@ export function listActions(
             const role = ref.action;
             const fill = (label: string) => {
                 const button = action(label);
-                if (highlight) button.highlight = () => highlight(role);
+                if (highlight)
+                    button.highlight = (source) => highlight(role, source === "detail" ? ref.itemId : undefined);
                 return button;
             };
             if (role === "login") {

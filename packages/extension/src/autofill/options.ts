@@ -1,7 +1,6 @@
 import { passkeyDemoOrigin } from "../passkeys/protocol";
-import { loginFields, loginIdentifiers, loginOrigin, matchesLogin } from "@padloc/core/src/autofill";
+import { loginPair, loginIdentifiers, loginOrigin, matchesLogin } from "@padloc/core/src/autofill";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
-import { translate as $l } from "@padloc/locale/src/translate";
 import { isLoginEmail, LoginStep, Role } from "./protocol";
 
 // Browser tabs must supply a real URL. Bare hostnames are only for saved fields.
@@ -23,7 +22,6 @@ export interface Option {
     totp?: Field;
     index?: number;
     manualText?: boolean;
-    label?: string;
 }
 
 // Only the local experiment can match Harbor. Keep HTTP out of the
@@ -44,7 +42,7 @@ function demoOptions(item: VaultItem, step: LoginStep): Option[] {
         );
         if (index < 0) return [];
         const totp = item.fields[index];
-        return [{ action: "totp", index, totp, label: totp.name || totp.def.name }];
+        return [{ action: "totp", index, totp }];
     }
     if (step !== "login") return [];
     const usernames = loginIdentifiers(item);
@@ -54,19 +52,8 @@ function demoOptions(item: VaultItem, step: LoginStep): Option[] {
     const [password] = passwords;
     return [
         { action: "login", username, password },
-        {
-            action: "username",
-            username,
-            index: item.fields.indexOf(username),
-            label: username.name || username.def.name,
-        },
-        {
-            action: "password",
-            username,
-            password,
-            index: item.fields.indexOf(password),
-            label: password.name || password.def.name,
-        },
+        { action: "username", username, index: item.fields.indexOf(username) },
+        { action: "password", username, password, index: item.fields.indexOf(password) },
     ];
 }
 
@@ -75,9 +62,8 @@ export function loginOptions(item: VaultItem, origin: string, step: LoginStep, a
     if (passkeyDemoOrigin(origin) === origin) return allowText ? [] : demoOptions(item, step);
     const options: Option[] = [];
     if (step === "login") {
-        const pair = loginFields(item, origin, step);
-        if (pair?.action === "login")
-            options.push({ action: "login", username: pair.username, password: pair.password });
+        const pair = loginPair(item, origin);
+        if (pair) options.push({ action: "login", ...pair });
     }
     const identifiers = loginIdentifiers(item);
     item.fields.forEach((field, index) => {
@@ -90,13 +76,9 @@ export function loginOptions(item: VaultItem, origin: string, step: LoginStep, a
         if (step === "email") {
             if (action !== "username" || !isLoginEmail(field.value)) return;
         } else if (step === "login" ? action === "totp" : action !== step) return;
-        const label =
-            field.name ||
-            (action === "username" ? $l("Username") : action === "password" ? $l("Password") : $l("One-Time Password"));
         options.push({
             action,
             index,
-            label,
             username: action === "username" ? field : identifiers.length === 1 ? identifiers[0] : undefined,
             password: action === "password" ? field : undefined,
             totp: action === "totp" ? field : undefined,

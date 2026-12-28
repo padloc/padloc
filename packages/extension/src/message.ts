@@ -1,7 +1,6 @@
 import type { ViewRoute } from "./view";
 
 export type Message =
-    | { type: "loggedIn" }
     | { type: "loggedOut" }
     | { type: "locked" }
     | { type: "unlocked"; masterKey: string; accountId: string; handoffToken?: string }
@@ -66,15 +65,9 @@ export function isMessage(value: unknown): value is Message {
         case "validateUnlock":
             return typeof msg.unlockId === "string";
         default:
-            return [
-                "loggedIn",
-                "loggedOut",
-                "locked",
-                "unlockStateCleared",
-                "requestMasterKey",
-
-                "state-changed",
-            ].includes(msg.type as string);
+            return ["loggedOut", "locked", "unlockStateCleared", "requestMasterKey", "state-changed"].includes(
+                msg.type as string
+            );
     }
 }
 

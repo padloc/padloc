@@ -980,6 +980,10 @@
     "Slet element"
   ],
   [
+    "Auto Fill",
+    "Automatisk udfyldning"
+  ],
+  [
     "tags",
     "tags"
   ],
@@ -2264,8 +2268,24 @@
     "Automatisk udfyldning"
   ],
   [
-    "Show Padloc on sign-in fields",
-    "Vis Padloc i loginfelter"
+    "Auto-Fill Button",
+    ""
+  ],
+  [
+    "Open Padloc In",
+    ""
+  ],
+  [
+    "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    ""
+  ],
+  [
+    "Show suggestions when you click the Padloc button or focus a sign-in field. You can also hide the button.",
+    ""
+  ],
+  [
+    "Choose when the Padloc button appears in sign-in fields.",
+    ""
   ],
   [
     "Always",
@@ -2290,14 +2310,6 @@
   [
     "The icon opens Padloc. Choose an account in the browser popup to fill it.",
     "Ikonet åbner Padloc. Vælg en konto i browserens pop op-vindue for at udfylde felterne."
-  ],
-  [
-    "Show the icon on this site",
-    "Vis ikonet på dette websted"
-  ],
-  [
-    "Hide the icon here until browser restart",
-    "Skjul ikonet her, indtil browseren genstartes"
   ],
   [
     "Highlight matching inputs on hover",

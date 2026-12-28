@@ -113,33 +113,20 @@ export interface FocusCheck {
     focusToken: string;
 }
 
-export interface FieldChoice {
-    id: string;
-    label: string;
-    action: Role;
-}
-export interface Choice {
-    id: string;
-    name: string;
-    description: string;
-    fields?: FieldChoice[];
-    action: LoginAction | "passkey";
-}
 // Only send item bindings to the unlocked popup or sidebar.
 export interface ItemBinding {
     id: string;
     itemId: string;
     vaultId: string;
     updated: number;
-    action: Choice["action"];
+    action: LoginAction | "passkey";
     index?: number;
     passkeyName?: string;
 }
 
 export interface Suggestions {
-    bindings?: ItemBinding[];
+    bindings: ItemBinding[];
     focused?: Role;
     origin: string;
     action: LoginStep;
-    choices: Choice[];
 }

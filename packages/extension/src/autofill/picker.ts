@@ -12,7 +12,6 @@ import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
 import {
-    Choice,
     framePort,
     framePath,
     InlineData,
@@ -30,25 +29,17 @@ import {
     Values,
 } from "./protocol";
 
-type Candidate = (Choice & { used: number }) &
-    (
-        | {
-              action: "passkey";
-              key: string;
-              itemId: string;
-              vaultId: string;
-              updated: number;
-          }
-        | {
-              action: Option["action"];
-              index?: number;
-              manualText?: boolean;
-              itemId: string;
-              vaultId: string;
-              updated: number;
-              revision: string;
-          }
-    );
+type Candidate = {
+    id: string;
+    itemId: string;
+    vaultId: string;
+    updated: number;
+    name: string;
+    used: number;
+} & (
+    | { action: "passkey"; key: string }
+    | { action: Option["action"]; index?: number; manualText?: boolean; revision: string }
+);
 
 // Shared access may have changed since the site menu was built. A cached
 // shared vault alone cannot authorize release when the server is unreachable.
@@ -172,11 +163,10 @@ export class LoginPicker {
                 }
                 const target = session;
                 const unlockId = unlock.unlockId;
-                const { choices, refs } = this.candidates(target, target.allowText);
+                const refs = this.candidates(target, target.allowText);
                 if (!refs.size) {
                     target.close();
-                    if (this.app.settings.extensionInline === "never") return;
-                    port.postMessage({ origin: target.origin, action: target.action, choices: [] });
+                    port.postMessage({ origin: target.origin, action: target.action, bindings: [] });
                     return true;
                 }
                 const roles = new Set(Array.from(refs.values(), (ref) => ref.action));
@@ -220,7 +210,6 @@ export class LoginPicker {
                 const suggestions: Suggestions = {
                     origin: target.origin,
                     action: target.action,
-                    choices,
                     bindings: this.bindings(refs),
                     focused: target.focused,
                 };
@@ -242,7 +231,7 @@ export class LoginPicker {
     // frame. Passkey account labels distinguish credentials. Password field values stay in the worker.
     private inlineRows(target: FillSession) {
         const request = target.focused === "username" ? target.request : undefined;
-        const { refs } = this.candidates({ origin: target.origin, action: target.action, request }, false);
+        const refs = this.candidates({ origin: target.origin, action: target.action, request }, false);
         const groups = new Map<string, Candidate[]>();
         const passkeyRows = new Map<string, InlineRow[]>();
         const rows: InlineRow[] = [];
@@ -364,8 +353,7 @@ export class LoginPicker {
                         !(await browser.windows.get(grant.windowId)).focused
                     )
                         return;
-                    const key = "mute:" + pickerOrigin(grant.url);
-                    if (!(await browser.storage.session.get(key))[key]) return tab;
+                    return tab;
                 };
                 const unlock = await this.restore();
                 if (unlock?.unlockId !== grant.unlockId) return;
@@ -483,7 +471,7 @@ export class LoginPicker {
                     return !closed && tab.active && tab.windowId === windowId && tab.url === url ? tab : undefined;
                 };
                 if (!(await active())) return false;
-                const { choices, refs } = this.candidates(
+                const refs = this.candidates(
                     { origin, action: field.action, request: field.request },
                     field.allowText === true
                 );
@@ -525,7 +513,6 @@ export class LoginPicker {
                 port.postMessage({
                     origin,
                     action: field.action,
-                    choices,
                     bindings: this.bindings(refs),
                     focused: field.focused,
                 });
@@ -568,10 +555,7 @@ export class LoginPicker {
                 (action === "login" ? target.action !== "login" : action !== target.focused)
             )
                 return "changed";
-            const { refs } = this.candidates(
-                { origin: target.origin, action: target.action, request: undefined },
-                false
-            );
+            const refs = this.candidates({ origin: target.origin, action: target.action, request: undefined }, false);
             const candidates = Array.from(refs.values());
             const first = candidates[0];
             if (!first) return "choose";
@@ -610,65 +594,33 @@ export class LoginPicker {
     }
 
     private candidates(target: Pick<FillSession, "origin" | "action" | "request">, allowText: boolean) {
-        const rows: Candidate[] = [];
         const refs = new Map<string, Candidate>();
         for (const vault of passkeyVaults(this.app)) {
             for (const item of vault.items) {
-                const options = loginOptions(item, target.origin, target.action, allowText);
-                const pair = options[0]?.action === "login";
-                let primary: Candidate | undefined;
-                for (const option of options) {
-                    const { username, action, index, label } = option;
-                    const ref: Candidate = {
-                        id: crypto.randomUUID(),
-                        action,
-                        index,
+                for (const option of loginOptions(item, target.origin, target.action, allowText)) {
+                    const id = crypto.randomUUID();
+                    refs.set(id, {
+                        id,
+                        action: option.action,
+                        index: option.index,
                         manualText: option.manualText,
                         itemId: item.id,
                         vaultId: vault.id,
                         updated: item.updated.getTime(),
                         revision: vault.revision,
-                        name: option.manualText ? item.name : username?.value || item.name,
-                        description: [username && item.name, !pair && options.length > 1 && label, vault.label]
-                            .filter(Boolean)
-                            .join(" · "),
+                        name: option.manualText ? item.name : option.username?.value || item.name,
                         used: this.app.account?.itemLastUsed.get(item.id)?.getTime() || 0,
-                    };
-                    refs.set(ref.id, ref);
-                    // Manual text choices only get a private field binding, never a
-                    // suggestion or identifier.
-                    if (option.manualText) continue;
-                    if (primary && action !== "login" && label) {
-                        const text =
-                            action === "username" && ref.name !== primary.name ? [label, ref.name].join(" · ") : label;
-                        (primary.fields ??= []).push({ id: ref.id, action, label: text });
-                    } else {
-                        rows.push(ref);
-                        if (pair) primary = ref;
-                    }
+                    });
                 }
             }
         }
-        const keys = target.request ? this.passkeys.conditionalChoices(target.origin, target.request) : [];
-        for (const choice of keys) {
-            const ref: Candidate = { ...choice, action: "passkey", id: crypto.randomUUID() };
-            refs.set(ref.id, ref);
-            rows.push(ref);
+        if (target.request) {
+            for (const choice of this.passkeys.conditionalChoices(target.origin, target.request)) {
+                const id = crypto.randomUUID();
+                refs.set(id, { ...choice, action: "passkey", id });
+            }
         }
-        rows.sort(
-            (a, b) =>
-                Number(b.action === "passkey") - Number(a.action === "passkey") ||
-                b.used - a.used ||
-                a.name.localeCompare(b.name)
-        );
-        const choices = rows.map(({ id, name, description, action, fields }) => ({
-            id,
-            name,
-            description,
-            action,
-            fields,
-        }));
-        return { choices, refs };
+        return refs;
     }
 
     private async fill(

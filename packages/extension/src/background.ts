@@ -1,4 +1,12 @@
-import { configureToolbar, openToolbarPopup, preferredView, viewKey, ViewRoute } from "./view";
+import {
+    configureToolbar,
+    openToolbarPopup,
+    persistentRoute,
+    preferredView,
+    routeKey,
+    viewKey,
+    ViewRoute,
+} from "./view";
 import { passkeyDemoOrigin } from "./passkeys/protocol";
 import type { ShortcutAction } from "./autofill/shortcut";
 import { chromiumSidePanel, closePanel } from "./autofill/side-panel";
@@ -20,7 +28,7 @@ import { BackgroundPlatform } from "./background-platform";
 import { FetchSender } from "./fetch";
 import { isMessage, Message } from "./message";
 import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "./unlock-state";
-import { ExtensionSessionStorage } from "./storage";
+import { ExtensionSessionStorage, restrictStorageAccess } from "./storage";
 import { PasskeyProvider } from "./passkeys/provider";
 
 setPlatform(new BackgroundPlatform());
@@ -172,8 +180,6 @@ class ExtensionBackground {
             this._popupDestinations.delete(id);
         });
         browser.storage.onChanged.addListener((changes, area) => {
-            if (area === "session" && Object.keys(changes).some((key) => key.startsWith("mute:")))
-                this._refreshLaunchers();
             // The popup may close before its debounced state-changed message.
             if (area !== "local") return;
             if (changes[viewKey] && changes[viewKey].newValue !== changes[viewKey].oldValue) {
@@ -328,8 +334,6 @@ class ExtensionBackground {
             (!useSidebar && !browser.action.openPopup)
         )
             return false;
-        const key = "mute:" + origin;
-        if ((await browser.storage.session.get(key))[key]) return false;
         if (process.env.PL_EXTENSION_BROWSER === "firefox") {
             const { version } = await browser.runtime.getBrowserInfo();
             if (!(parseInt(version, 10) >= 149)) return false;
@@ -409,14 +413,14 @@ class ExtensionBackground {
     }
 
     private async _initialize() {
-        // Chrome supports explicitly restricting access; Firefox's session area
-        // is already restricted and does not expose setAccessLevel.
-        const sessionStorage = browser.storage.session as typeof browser.storage.session & {
-            setAccessLevel?: (options: { accessLevel: string }) => Promise<void>;
-        };
-        await sessionStorage.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
+        await restrictStorageAccess();
+        const saved = await browser.storage.local.get([viewKey, routeKey]);
+        const legacy = saved[routeKey];
+        if (legacy && typeof legacy === "object" && "kind" in legacy && legacy.kind === "routerstate") {
+            await browser.storage.local.set({ [routeKey]: persistentRoute(legacy) });
+        }
         await this.app.load(false);
-        this._storedView = (await browser.storage.local.get(viewKey))[viewKey];
+        this._storedView = saved[viewKey];
         await configureToolbar(browser, this._view).catch(() => this._reportError());
     }
 

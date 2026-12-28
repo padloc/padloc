@@ -9,6 +9,36 @@ export interface ViewRoute {
 // Independent of the encrypted app snapshot. A popup can be destroyed as soon
 // as the browser focuses the panel, before a queued app.save() could finish.
 export const viewKey = "openPadlocIn";
+// Keep the original RouterState key so updates also clean up previously saved searches.
+export const routeKey = "routerstate_";
+
+export function canRestorePath(path: string) {
+    return /^(items|settings|orgs|generator|report|support)(\/[^?#]*)?$/.test(path);
+}
+
+// Only the one-shot handoff between unlocked views may carry search text,
+// tag names and tab context. Authentication and invite data never belong here.
+export function persistentRoute(route: unknown): ViewRoute {
+    if (!route || typeof route !== "object" || !("path" in route) || typeof route.path !== "string")
+        return { path: "", params: {} };
+    const path = route.path;
+    const input =
+        "params" in route && route.params && typeof route.params === "object"
+            ? (route.params as Record<string, unknown>)
+            : {};
+    const params: Record<string, string> = {};
+    if (path === "unlock" && typeof input.next === "string" && canRestorePath(input.next)) {
+        params.next = input.next;
+    }
+    if (/^items(\/|$)/.test(params.next || path)) {
+        for (const key of ["favorites", "attachments", "passkeys", "recent"]) {
+            if (input[key] === "true") params[key] = "true";
+        }
+        if (typeof input.vault === "string") params.vault = input.vault;
+        if (typeof input.report === "string") params.report = input.report;
+    }
+    return { path: path === "unlock" || canRestorePath(path) ? path : "", params };
+}
 
 export function preferredView(value: unknown, legacy: ExtensionView): ExtensionView {
     if (value === "popup" || value === "sidebar") return value;

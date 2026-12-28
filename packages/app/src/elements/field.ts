@@ -38,6 +38,15 @@ export const fieldHeaderStyles = css`
     }
 `;
 
+export function fieldActionLabel(icon: string, label: string) {
+    return html`
+        <div class="half-spacing center-aligning horizontal layout">
+            <pl-icon icon=${icon}></pl-icon>
+            <div>${label}</div>
+        </div>
+    `;
+}
+
 @customElement("pl-field")
 export class FieldElement extends LitElement {
     @property({ type: Boolean })
@@ -290,6 +299,11 @@ export class FieldElement extends LitElement {
 
             :host([draggable]):active {
                 cursor: grabbing;
+            }
+
+            .drawer pl-button,
+            slot[name="autofill"]::slotted(pl-button) {
+                min-width: 7em;
             }
 
             :host(.dragging) pl-drawer {
@@ -548,19 +562,20 @@ export class FieldElement extends LitElement {
                     : ""}
             </div>
 
-            <pl-drawer class="drawer" collapsed>
+            <pl-drawer
+                class="drawer"
+                collapsed
+                @focusin=${() => (this._drawer.collapsed = this.editing)}
+                @focusout=${() => {
+                    if (!this.matches(":hover")) this._drawer.collapsed = true;
+                }}
+            >
                 <div class="end-justifying horizontal wrapping layout">
+                    <slot name="autofill"></slot>
                     ${this._fieldActions.map(
                         ({ icon, action, label }) => html`
-                            <pl-button
-                                class="transparent small slim"
-                                @click=${() => action(this.field.value)}
-                                style="min-width: 7em"
-                            >
-                                <div class="half-spacing center-alinging horizontal layout">
-                                    <pl-icon icon=${icon}></pl-icon>
-                                    <div>${label}</div>
-                                </div>
+                            <pl-button class="transparent small slim" @click=${() => action(this.field.value)}>
+                                ${fieldActionLabel(icon, label)}
                             </pl-button>
                         `
                     )}

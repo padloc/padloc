@@ -23,10 +23,7 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId, inl
     if (browserTarget === "chromium") {
         result.permissions = [...manifest.permissions, "offscreen", "sidePanel"];
         if (inlinePicker) {
-            result.web_accessible_resources = [
-                ...manifest.web_accessible_resources,
-                { resources: ["inline.html"], matches: ["https://*/*", "http://localhost/*"] },
-            ];
+            result.web_accessible_resources = [{ resources: ["inline.html"], matches }];
         }
         result.side_panel = { default_path: "sidebar.html" };
     } else {

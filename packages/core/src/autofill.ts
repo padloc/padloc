@@ -28,20 +28,12 @@ export function loginIdentifiers(item: VaultItem) {
     return names.length ? names : item.fields.filter((field) => field.type === FieldType.Email && field.value);
 }
 
-// Candidate projection is independent of the browser DOM. Ambiguous credentials
-// remain available through explicit manual field selection.
-export function loginFields(item: VaultItem, origin: string, action: LoginAction) {
+// A full login requires one unambiguous pair at the exact origin.
+// Individual fields can still be selected explicitly without a pair.
+export function loginPair(item: VaultItem, origin: string) {
     if (!matchesLogin(item, origin)) return;
-    const fields = (type: FieldType) => item.fields.filter((field) => field.type === type && field.value);
     const identifiers = loginIdentifiers(item);
-    const passwords = fields(FieldType.Password);
-    const codes = fields(FieldType.Totp);
-    const username = identifiers.length === 1 ? identifiers[0] : undefined;
-    const password = passwords.length === 1 ? passwords[0] : undefined;
-    if (action === "totp") return codes.length === 1 ? { action, username, totp: codes[0] } : undefined;
-    if (!password || identifiers.length > 1 || (!username && action === "username")) return;
-    // A login without a typed identifier can only offer an explicit password fill.
-    // Never infer an identifier from a label or an unrelated text field.
-    const offered: LoginAction = action === "login" && !username ? "password" : action;
-    return { action: offered, username, password };
+    const passwords = item.fields.filter((field) => field.type === FieldType.Password && field.value);
+    if (identifiers.length !== 1 || passwords.length !== 1) return;
+    return { username: identifiers[0], password: passwords[0] };
 }

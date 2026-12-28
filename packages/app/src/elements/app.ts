@@ -15,7 +15,7 @@ import { alert, confirm, prompt, dialog } from "../lib/dialog";
 import { Dialog } from "./dialog";
 import { CreateOrgDialog } from "./create-org-dialog";
 import { CreateItemDialog } from "./create-item-dialog";
-import { TOTPElement } from "./totp";
+import { startFieldDrag } from "../lib/field-drag";
 import "./icon";
 import "./start";
 import "./org-view";
@@ -919,16 +919,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         });
     }
 
-    protected async _fieldDragged({
+    protected _fieldDragged({
         detail: { event, item, index },
     }: CustomEvent<{ item: VaultItem; index: number; event: DragEvent }>) {
-        const field = item.fields[index];
-        const target = event.target as HTMLElement;
-        target.classList.add("dragging");
-        target.addEventListener("dragend", () => target.classList.remove("dragging"), { once: true });
-        const totp: TOTPElement | null = (target.querySelector("pl-totp") ||
-            target.shadowRoot?.querySelector("pl-totp")) as TOTPElement | null;
-        event.dataTransfer!.setData("text/plain", field.type === "totp" && totp ? totp.token : field.value);
+        startFieldDrag(event, item.fields[index]);
     }
 
     private _scheduleRunAudits = throttle(() => {

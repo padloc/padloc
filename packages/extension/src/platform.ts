@@ -14,13 +14,6 @@ export class ExtensionPlatform extends WebPlatform {
     storage = new ExtensionLocalStorage();
     extensionView = extensionView;
 
-    async inlineIconMuted(origin: string, muted?: boolean): Promise<boolean> {
-        const key = "mute:" + origin;
-        if (muted === true) await browser.storage.session.set({ [key]: true });
-        else if (muted === false) await browser.storage.session.remove(key);
-        return !!(await browser.storage.session.get(key))[key];
-    }
-
     biometricKeyStore =
         process.env.PL_EXTENSION_BROWSER === "safari"
             ? new SafariBiometricKeyStore(browser)

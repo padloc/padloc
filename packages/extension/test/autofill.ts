@@ -9,13 +9,15 @@ import { resolve } from "path";
 import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
-import { loginFields, loginOrigin } from "@padloc/core/src/autofill";
+import { loginPair, loginOrigin } from "@padloc/core/src/autofill";
 import { outline, placement, unchanged } from "../src/autofill/placement";
 import { loginOptions } from "../src/autofill/options";
 import type { Runtime } from "webextension-polyfill";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
+import { startFieldDrag } from "@padloc/app/src/lib/field-drag";
 import { Vault } from "@padloc/core/src/vault";
-import { listActions } from "../src/autofill/list";
+import { detailActions } from "@padloc/app/src/lib/item-autofill";
+import { canAutofill, listActions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
 import { prepare, detectLogin, supportsPasskeyAutofill } from "../src/autofill/dom";
@@ -109,18 +111,71 @@ describe("autofill destination", () => {
                 new Field({ type: FieldType.Password, value: "secret" }),
             ],
         });
-        assert.equal(loginFields(item, origin, "login")?.action, "password");
-        assert.equal(loginFields(item, origin, "login")?.username, undefined);
-        assert.equal(loginFields(item, origin, "username"), undefined);
-        assert.equal(loginFields(item, "https://www.example.com", "login"), undefined);
+        assert.equal(loginPair(item, origin), undefined);
+        assert.deepEqual(
+            loginOptions(item, origin, "login").map((option) => option.action),
+            ["password"]
+        );
+        assert.deepEqual(loginOptions(item, origin, "username"), []);
         item.fields.push(new Field({ type: FieldType.Email, value: "test@example.com" }));
-        assert.equal(loginFields(item, origin, "login")?.action, "login");
+        assert.equal(loginPair(item, "https://www.example.com"), undefined);
+        assert.deepEqual(loginPair(item, origin), { username: item.fields[3], password: item.fields[2] });
         item.fields.push(new Field({ type: FieldType.Email, value: "other@example.com" }));
-        assert.equal(loginFields(item, origin, "login"), undefined);
-        item.fields.splice(3);
+        assert.equal(loginPair(item, origin), undefined);
+        item.fields.pop();
         item.fields.push(new Field({ type: FieldType.Password, value: "another" }));
-        assert.equal(loginFields(item, origin, "login"), undefined);
+        assert.equal(loginPair(item, origin), undefined);
     });
+});
+
+describe("field drag data", () => {
+    for (const view of ["list", "detail"]) {
+        it(`only exports a rendered code belonging to the dragged TOTP field in the ${view} view`, () => {
+            const { window } = new JSDOM("<div></div>");
+            const row = window.document.querySelector("div")!;
+            const root = view === "detail" ? row.attachShadow({ mode: "open" }) : row;
+            const field = new Field({ type: FieldType.Totp, value: "private setup key" });
+            const written: string[] = [];
+            const drag = () => {
+                const event = new window.Event("dragstart", { cancelable: true });
+                Object.assign(event, {
+                    dataTransfer: {
+                        setData(type: string, value: string) {
+                            assert.equal(type, "text/plain");
+                            written.push(value);
+                        },
+                    },
+                });
+                const allowed = row.dispatchEvent(event);
+                assert.equal(row.classList.contains("dragging"), allowed);
+                row.dispatchEvent(new window.Event("dragend"));
+                assert.equal(row.classList.contains("dragging"), false);
+                return allowed;
+            };
+            row.addEventListener("dragstart", (event) => startFieldDrag(event, field));
+            assert.equal(drag(), false);
+            const renderer = Object.assign(window.document.createElement("pl-totp"), {
+                secret: field.value,
+                currentToken: "",
+            });
+            root.appendChild(renderer);
+            assert.equal(drag(), false);
+            renderer.currentToken = "invalid";
+            assert.equal(drag(), false);
+            renderer.currentToken = "012345";
+            renderer.secret = "different key";
+            assert.equal(drag(), false);
+            assert.deepEqual(written, []);
+            renderer.secret = field.value;
+            assert.equal(drag(), true);
+            assert.deepEqual(written, ["012345"]);
+            field.type = FieldType.Username;
+            field.value = "ordinary username";
+            assert.equal(drag(), true);
+            assert.deepEqual(written, ["012345", "ordinary username"]);
+            window.close();
+        });
+    }
 });
 
 describe("sidebar hover reveal", () => {
@@ -184,7 +239,6 @@ describe("active tab list", () => {
             origin,
             action: "login" as const,
             focused: "username" as const,
-            choices: [],
             bindings: [
                 { ...common, id: "pair", action: "login" as const },
                 { ...common, id: "handle", action: "username" as const, index: 1 },
@@ -218,6 +272,73 @@ describe("active tab list", () => {
         );
         row.passkeys[1].run({} as MouseEvent);
         assert.deepEqual(calls, ["sam"]);
+    });
+
+    it("only accepts detail actions on the exact read-only item route", () => {
+        const matches = { host: "true" };
+        assert(canAutofill("items", matches));
+        assert(!canAutofill("items", {}));
+        assert(!canAutofill("items", { ...matches, search: "login" }));
+        assert(canAutofill("items/one", {}, "one"));
+        assert(canAutofill("items/one", { search: "login" }, "one"));
+        assert(!canAutofill("items/one", matches));
+        for (const path of ["items", "items/two", "items/one/edit", "items/one/new", "unlock", "settings"]) {
+            assert(!canAutofill(path, matches, "one"));
+        }
+    });
+
+    it("binds copied detail fields, login, passkey and previews to the worker's original choices", () => {
+        const { app, item, data } = fixture();
+        const calls: unknown[] = [];
+        item.passkeys = [Object.assign(new Passkey(), { userName: "alex" })];
+        const key = { ...data.bindings[0], id: "key", action: "passkey" as const, passkeyName: "alex" };
+        const actions = listActions(
+            app,
+            { ...data, bindings: [...data.bindings, key] },
+            (_, id, detail) => calls.push([id, detail]),
+            (role, detail) => {
+                calls.push([role, detail]);
+                return () => calls.push("clear");
+            }
+        );
+        const fields = item.fields.map((field) => new Field({ ...field }));
+        const displayed = { id: item.id, updated: item.updated.getTime() };
+        const row = detailActions(actions, item, displayed, fields)!;
+        assert.equal(row.suggested, item);
+        assert.equal(row.fields.size, 3);
+        assert(!row.fields.has(fields[0]));
+        row.fields.get(fields[3])!.highlight!("detail")();
+        for (const action of [row.passkeys[0], row.login!, ...fields.slice(1).map((field) => row.fields.get(field)!)])
+            action.run({} as MouseEvent, "detail");
+        assert.deepEqual(calls, [
+            ["password", "one"],
+            "clear",
+            ["key", "one"],
+            ["pair", "one"],
+            ["handle", "one"],
+            ["email", "one"],
+            ["pw", "one"],
+        ]);
+        const single = listActions(app, { ...data, action: "username" }, () => {});
+        assert.equal(detailActions(single, item, displayed, fields)?.suggested, fields[1]);
+        assert.equal(single.rows.get(item)?.suggested, item.fields[1]);
+    });
+
+    it("withholds detail actions on stale, edited or reordered copies and after session teardown", () => {
+        const { app, item, data } = fixture();
+        const actions = listActions(app, data, () => assert.fail("stale choice"));
+        const fields = item.fields.map((field) => new Field({ ...field }));
+        const displayed = { id: item.id, updated: item.updated.getTime() };
+        assert.equal(detailActions(undefined, item, displayed, fields), undefined);
+        assert.equal(detailActions(actions, item, undefined, fields), undefined);
+        assert.equal(detailActions(actions, item, { ...displayed, id: "two" }, fields), undefined);
+        assert.equal(detailActions(actions, item, { ...displayed, updated: 0 }, fields), undefined);
+        assert.equal(detailActions(actions, item, displayed, fields.slice(1)), undefined);
+        assert.equal(detailActions(actions, item, displayed, [...fields].reverse()), undefined);
+        fields[1].value = "changed";
+        assert.equal(detailActions(actions, item, displayed, fields), undefined);
+        app.getVault = () => undefined;
+        actions.rows.get(item)!.login!.run({} as MouseEvent, "detail");
     });
 
     it("binds the Harbor login and individual fields even when the username has focus", () => {
@@ -976,6 +1097,28 @@ describe("autofill document", () => {
         assert.equal(messages.length, count);
     });
 
+    it("keeps the pending passkey available after Fill Login and invalidates the old sidebar choice", async () => {
+        const { user, password } = shortcutFixture();
+        user.autocomplete = "username webauthn";
+        const request = { operation: "get" as const, challenge: "AQID", allowCredentials: [] };
+        const target = new SidebarTarget();
+        target.setRequest(request);
+        const { messages, disconnect } = observeSidebar(target);
+        try {
+            const first = messages[0];
+            assert.deepEqual(first.request, request);
+            assert.equal(target.claim(first.token)!.write({ username: "test", password: "example" }), "filled");
+            assert.equal(target.claim(first.token), undefined);
+            await new Promise((resolve) => setTimeout(resolve, 200));
+            const refreshed = messages[messages.length - 1];
+            assert.notEqual(refreshed.token, first.token);
+            assert.deepEqual(refreshed.request, request);
+            assert.deepEqual([user.value, password.value], ["test", "example"]);
+        } finally {
+            disconnect();
+        }
+    });
+
     it("revokes sidebar choices when the conditional request changes or disappears", async () => {
         const { user, password } = shortcutFixture();
         user.autocomplete = "username webauthn";
@@ -999,8 +1142,7 @@ describe("autofill document", () => {
         password.value = "already entered";
         target.setRequest(request);
         await new Promise((resolve) => setTimeout(resolve, 45));
-        assert.equal(latest().request, undefined);
-        password.value = "";
+        assert.deepEqual(latest().request, request);
         user.autocomplete = "username";
         target.setRequest(request);
         await new Promise((resolve) => setTimeout(resolve, 45));
@@ -1336,7 +1478,7 @@ describe("autofill document", () => {
             assert.deepEqual(loginOptions(item, origin, "login"), []);
             process.env.PL_EXTENSION_INLINE_PICKER = "1";
             assert.equal(loginOrigin(origin), undefined);
-            assert.equal(loginFields(item, origin, "login"), undefined);
+            assert.equal(loginPair(item, origin), undefined);
             assert.deepEqual(
                 loginOptions(item, origin, "login").map((o) => o.action),
                 ["login", "username", "password"]

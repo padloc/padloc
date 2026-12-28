@@ -103,7 +103,7 @@ export class ItemsView extends Routing(StateMixin(View)) {
         }></pl-items-list>
 
                 ${this._split.gutter($l("Vaults & Items"))}
-                <pl-item-view></pl-item-view>
+                <pl-item-view .activeTabActions=${this.activeTabActions}></pl-item-view>
             </div>
 
             <input id="workaroundInput" inputmode="none" style="position: absolute; z-index: -1; opacity: 0;"></input>

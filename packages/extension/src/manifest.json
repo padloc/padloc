@@ -6,20 +6,8 @@
     "background": {
         "service_worker": "background.js"
     },
-    "permissions": ["storage", "unlimitedStorage", "tabs", "activeTab", "contextMenus", "alarms", "scripting"],
+    "permissions": ["storage", "unlimitedStorage", "tabs", "contextMenus", "alarms"],
     "commands": {
-        "open-next": {
-            "suggested_key": {
-                "default": "Ctrl+Shift+Right"
-            },
-            "description": "Open Next Vault Item"
-        },
-        "open-previous": {
-            "suggested_key": {
-                "default": "Ctrl+Shift+Left"
-            },
-            "description": "Open Previous Vault Item"
-        },
         "_execute_action": {
             "suggested_key": {
                 "windows": "Ctrl+Shift+P",
@@ -33,11 +21,5 @@
     "action": {
         "default_popup": "popup.html",
         "default_icon": "icon.png"
-    },
-    "web_accessible_resources": [
-        {
-            "resources": ["Nunito-400.woff2", "Nunito-600.woff2"],
-            "matches": ["http://*/*", "https://*/*"]
-        }
-    ]
+    }
 }

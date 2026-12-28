@@ -5,6 +5,7 @@ import type { ActiveTabActions } from "@padloc/app/src/elements/items-list";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { alert } from "@padloc/app/src/lib/dialog";
 import { listActions } from "./list";
+import { matchesItem } from "./options";
 import { sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
 
 // Bind one list to a single browser document. Releasing the list invalidates
@@ -14,6 +15,7 @@ export class ListSession {
     private timer?: number;
     private closed = false;
     private busy = false;
+    private chosenDetailItemId?: string;
     private shown = false;
     private previewing = false;
     private suggestions?: Suggestions;
@@ -23,6 +25,17 @@ export class ListSession {
         if (this.field?.token !== token || this.pageFocused === focused) return;
         this.pageFocused = focused;
         this.rebind();
+    }
+
+    // A popup probe can expire while browsing, or refer to the revision
+    // before an edit. Refresh without redirecting away from the opened item.
+    openDetail(itemId: string) {
+        if (this.busy) return;
+        if (this.closed) return this.refresh();
+        const item = this.app.getItem(itemId)?.item;
+        if (!item || !this.suggestions) return;
+        const ref = this.suggestions.bindings.find((binding) => binding.itemId === itemId);
+        if (ref ? ref.updated !== item.updated.getTime() : matchesItem(item, this.suggestions.origin)) this.refresh();
     }
 
     // Sync may replace decrypted item objects while a list is already open.
@@ -48,9 +61,9 @@ export class ListSession {
         private tab: Tabs.Tab,
         private field: FieldFocus | undefined,
         private show: (actions?: ActiveTabActions) => void,
-        private current: () => boolean,
+        private current: (detailItemId?: string) => boolean,
         private refresh: () => void,
-        private highlight?: (role: LoginAction) => () => void
+        private highlight?: (role: LoginAction, detailItemId?: string) => () => void
     ) {
         const port = (this.port = browser.runtime.connect({ name: field ? sidebarPort : pickerPort }));
         window.addEventListener("blur", this.lostFocus);
@@ -73,7 +86,7 @@ export class ListSession {
             if (this.closed) return;
             const focused =
                 this.busy &&
-                this.current() &&
+                this.current(this.chosenDetailItemId) &&
                 current?.id === tab.id &&
                 current?.windowId === tab.windowId &&
                 current?.url === tab.url &&
@@ -113,11 +126,11 @@ export class ListSession {
         }
     };
 
-    private popupHighlight = (role: LoginAction) => {
+    private popupHighlight = (role: LoginAction, detailItemId?: string) => {
         if (
             !this.closed &&
             !this.busy &&
-            this.current() &&
+            this.current(detailItemId) &&
             this.app.settings.extensionHighlight &&
             document.hasFocus() &&
             document.visibilityState === "visible"
@@ -134,18 +147,19 @@ export class ListSession {
         this.port.postMessage({ preview: null });
     };
 
-    private choose = (event: MouseEvent | KeyboardEvent, id: string) => {
+    private choose = (event: MouseEvent | KeyboardEvent, id: string, detailItemId?: string) => {
         if (
             !event.isTrusted ||
             this.busy ||
             this.closed ||
-            !this.current() ||
+            !this.current(detailItemId) ||
             !document.hasFocus() ||
             document.visibilityState !== "visible"
         )
             return;
         this.clearPreview();
         this.busy = true;
+        this.chosenDetailItemId = detailItemId;
         this.port.postMessage(id);
     };
 

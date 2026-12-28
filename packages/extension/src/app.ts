@@ -9,15 +9,16 @@ import { Dialog } from "@padloc/app/src/elements/dialog";
 import { App } from "@padloc/app/src/elements/app";
 import { debounce } from "@padloc/core/src/util";
 import { bytesToBase64, base64ToBytes } from "@padloc/core/src/encoding";
-import { Storable } from "@padloc/core/src/storage";
+import { restrictStorageAccess } from "./storage";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import type { PasskeyApprovalDialog } from "./passkeys/dialog";
 
 import { Sidebar, isSidebar, viewButton, extensionView } from "./sidebar";
-import { preferredView, viewKey } from "./view";
+import { canRestorePath, persistentRoute, preferredView, routeKey, viewKey } from "./view";
 import { pickerOrigin } from "./autofill/options";
 import { offerSetup } from "./autofill/totp-dialog";
+import { canAutofill, isItemDetail } from "./autofill/list";
 import { ListSession } from "./autofill/list-session";
 import type { FieldFocus, SidebarNavigation } from "./autofill/protocol";
 
@@ -26,17 +27,6 @@ const notifyStateChanged = debounce(() => {
         type: "state-changed",
     });
 }, 500);
-
-class RouterState extends Storable {
-    id = "";
-    path = "";
-    params: { [key: string]: string } = {};
-
-    constructor(vals: Partial<RouterState> = {}) {
-        super();
-        Object.assign(this, vals);
-    }
-}
 
 export class ExtensionApp extends App {
     private _sidebar?: Sidebar;
@@ -81,8 +71,9 @@ export class ExtensionApp extends App {
             this._items?.resetList();
         }
         if (typeof destination === "object") {
+            // The detail view's Back button keeps the current list filter.
             if (this.app.getItem(destination.itemId))
-                this.router.go(`items/${encodeURIComponent(destination.itemId)}`, {}, true);
+                this.router.go(`items/${encodeURIComponent(destination.itemId)}`, { host: "true" }, true);
         } else if (this._browsingAll) {
             this.router.go("items", {}, true);
             if (destination === "createItem") void this._newItem();
@@ -93,6 +84,13 @@ export class ExtensionApp extends App {
     private _connectList(id: string, tab: Tabs.Tab, field?: FieldFocus) {
         this._listSession?.close();
         if (this._unlockId !== id || this.app.state.locked || !tab.url || !pickerOrigin(tab.url)) return;
+        const current = (detailItemId?: string): boolean =>
+            this._listSession === session &&
+            this._unlockId === id &&
+            !this.app.state.locked &&
+            !this._items?.selecting &&
+            !this.classList.contains("dialog-open") &&
+            canAutofill(this.router.path, this.router.params, detailItemId);
         const session: ListSession = new ListSession(
             this.app,
             id,
@@ -126,23 +124,17 @@ export class ExtensionApp extends App {
                 )
                     this.router.go("items", { host: "true" }, true);
             },
-            () =>
-                this._listSession === session &&
-                this._unlockId === id &&
-                !this.app.state.locked &&
-                this.router.path === "items" &&
-                this.router.params.host === "true" &&
-                !this.router.params.search,
+            current,
             () => {
                 if (this._listSession !== session || this._unlockId !== id || this.app.state.locked) return;
                 if (field) void this._sidebar?.refresh();
-                else if (this.router.params.host) this._connectList(id, tab);
+                else if (this.router.params.host || isItemDetail(this.router.path)) this._connectList(id, tab);
             },
             field
-                ? (role) => {
+                ? (role, detailItemId) => {
                       let active = true;
                       void this._checkSidebar().then((valid) => {
-                          if (valid && active && this._listSession === session && this.app.settings.extensionHighlight)
+                          if (valid && active && current(detailItemId) && this.app.settings.extensionHighlight)
                               this._sidebar?.highlight(field.token, role);
                       });
                       return () => {
@@ -425,6 +417,7 @@ export class ExtensionApp extends App {
     }
 
     async load() {
+        await restrictStorageAccess();
         const passkeyApprovalToken = this._passkeyApprovalToken;
         if (passkeyApprovalToken) {
             // Read the snapshot without starting a second popup sync. If
@@ -468,7 +461,7 @@ export class ExtensionApp extends App {
             view.getRoute = () => {
                 if (!this._unlockId || this.app.state.locked || location.search) return;
                 const { path, params } = this.router;
-                if (!/^(items|settings|orgs|generator|report|support)(\/|$)/.test(path)) return;
+                if (!canRestorePath(path)) return;
                 return { path, params, unlockId: this._unlockId };
             };
             const update = (value: unknown) => {
@@ -516,10 +509,12 @@ export class ExtensionApp extends App {
             this.router.go(routerState.path, routerState.params, true);
         }
 
-        this.router.addEventListener("route-changed", () => this._saveRouterState());
+        this.router.addEventListener("route-changed", () => {
+            void this._saveRouterState();
+            const path = this.router.path;
+            if (isItemDetail(path)) this._listSession?.openDetail(path.slice("items/".length));
+        });
         this.router.addEventListener("params-changed", () => this._saveRouterState());
-
-        this.addEventListener("field-dragged", (e: any) => this._fieldDragged(e));
 
         if (this._handoffToken) {
             this._handoffLoaded = true;
@@ -619,7 +614,7 @@ export class ExtensionApp extends App {
 
         if (this._isLoggedIn !== this.app.state.loggedIn) {
             this._isLoggedIn = this.app.state.loggedIn;
-            this._isLoggedIn ? this._loggedIn() : this._loggedOut();
+            if (!this._isLoggedIn) this._loggedOut();
         }
     }
 
@@ -688,12 +683,6 @@ export class ExtensionApp extends App {
         });
     }
 
-    _loggedIn() {
-        browser.runtime.sendMessage({
-            type: "loggedIn",
-        });
-    }
-
     _loggedOut() {
         browser.runtime.sendMessage({
             type: "loggedOut",
@@ -701,23 +690,19 @@ export class ExtensionApp extends App {
     }
 
     private async _getRouterState() {
-        try {
-            return await this.app.storage.get(RouterState, "");
-        } catch (e) {
-            return new RouterState();
-        }
+        const saved = await browser.storage.local.get(routeKey);
+        return persistentRoute(saved[routeKey]);
     }
 
     private async _saveRouterState() {
-        const { host, ...params } = this.router.params;
-        await this.app.storage.save(new RouterState({ path: this.router.path, params }));
+        await browser.storage.local.set({ [routeKey]: persistentRoute(this.router) });
     }
 
-    protected async _fieldDragged(e: CustomEvent<{ item: VaultItem; index: number; event: DragEvent }>) {
+    protected _fieldDragged(e: CustomEvent<{ item: VaultItem; index: number; event: DragEvent }>) {
         super._fieldDragged(e);
 
-        if (isSidebar) return;
         const event = e.detail.event;
+        if (isSidebar || event.defaultPrevented) return;
 
         const dragleave = () => {
             document.body.style.width = "0";
@@ -732,13 +717,8 @@ export class ExtensionApp extends App {
             document.removeEventListener("dragleave", dragleave);
         };
 
-        // const drag = (e: DragEvent) => {
-        //     console.log("drag", e);
-        // };
-
         document.addEventListener("dragleave", dragleave, { once: true });
-        event.target!.addEventListener("dragend", dragend, { once: true });
-        // document.addEventListener("drag", drag);
+        event.currentTarget!.addEventListener("dragend", dragend, { once: true });
     }
 }
 

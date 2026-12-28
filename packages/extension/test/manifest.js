@@ -10,7 +10,6 @@ assert.equal(safari.minimum_chrome_version, undefined);
 assert.deepEqual(safari.browser_specific_settings, { safari: { strict_min_version: "16.4" } });
 assert.deepEqual(safari.commands._execute_action.suggested_key, { mac: "Command+Shift+P" });
 assert.equal(safari.action.default_popup, "popup.html");
-assert.ok(safari.permissions.includes("scripting"));
 assert.ok(safari.permissions.includes("nativeMessaging"));
 assert.deepEqual(safari.host_permissions, ["https://vault.example/*"]);
 assert.ok(safari.content_security_policy.extension_pages.includes("https://vault.example:8443"));
@@ -44,7 +43,6 @@ const experiment = createManifest({
 });
 assert.deepEqual(experiment.permissions, chromium.permissions);
 assert.deepEqual(experiment.web_accessible_resources, [
-    ...chromium.web_accessible_resources,
     { resources: ["inline.html"], matches: ["https://*/*", "http://localhost/*"] },
 ]);
 const firefox = build("firefox");
@@ -52,9 +50,10 @@ assert.deepEqual(chromium.side_panel, { default_path: "sidebar.html" });
 assert.ok(chromium.permissions.includes("sidePanel"));
 assert.deepEqual(firefox.sidebar_action, { default_panel: "sidebar.html", open_at_install: false });
 for (const manifest of [chromium, firefox, safari]) {
-    assert.ok(!manifest.web_accessible_resources.some((group) => group.resources.includes("inline.html")));
+    assert.equal(manifest.web_accessible_resources, undefined);
+    assert.deepEqual(Object.keys(manifest.commands), ["_execute_action"]);
+    for (const permission of ["activeTab", "scripting"]) assert.ok(!manifest.permissions.includes(permission));
     assert.equal(manifest.action.default_popup, "popup.html");
-    assert.ok(!manifest.web_accessible_resources.some((group) => group.resources.includes("sidebar.html")));
     if (manifest !== chromium) {
         assert.equal(manifest.side_panel, undefined);
         assert.ok(!manifest.permissions.includes("sidePanel"));

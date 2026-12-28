@@ -24,7 +24,7 @@ distributing updates.
 
 For a local Chromium experiment, set `PL_EXTENSION_INLINE_PICKER=1` and use a
 loopback `PL_SERVER_URL` when building. Use a synthetic vault. In **Settings →
-Extension → Inline button**, choose **Hide Button**, **Expand on Click** or
+Extension → Auto-Fill Button**, choose **Hide Button**, **Expand on Click** or
 **Expand on Focus** (default). Both expansion modes show the icon on recognized
 inputs, even before focus. Sites can trigger focus and observe the frame's
 presence. Only the extension frame receives matching item and field names and
@@ -55,8 +55,9 @@ memory until it stops. Remove test passkeys from the vault separately.
 To test password autofill alongside the passkey, add one fictional **Password**
 field to the Harbor item. Keep the saved username and exact
 `http://localhost:3219` URL. Focus **Email address**, choose **Password** in the
-picker and click **Fill Login**. **Clear fields** lets you try the passkey
-again. Harbor never submits the password.
+picker and click **Fill Login**. While Harbor's passkey request is pending, you
+can still choose **Use Passkey** from the email field without clearing the form.
+Harbor never submits the password.
 
 Choose **Test one-time code** and copy the public test key into a **One-Time
 Password** field on the Harbor item. Fill the code from Padloc, then choose
@@ -125,11 +126,10 @@ input on a safe POST form has focus, you can explicitly choose a **Text** field
 in the matching list. Padloc never suggests plain text or includes it in a full
 login.
 
-In standard builds, under **Settings → Extension → Show Padloc on sign-in
-fields**, choose **Always** for all recognized visible inputs, **On focus**
-(default) for the focused input, or **Never**. You can also hide the icon for a
-site until the next browser restart. Icon visibility is independent of saved
-accounts and vault lock state.
+In standard builds, under **Settings → Extension → Auto-Fill Button**, choose
+**Always** for all recognized visible inputs, **On focus** (default) for the
+focused input, or **Never**. Icon visibility is independent of saved accounts
+and vault lock state.
 
 In Chromium, the icon and inline picker follow **Open Padloc In**. Clicking the
 icon while the sidebar is already open returns to the site's matching items
@@ -295,7 +295,13 @@ Distribution requires the appropriate Apple signing and packaging process.
 
 Set `PL_WEB_EXTENSION_WEBAUTHN_RP_ID` to the server's WebAuthn RP ID when it
 differs from the API hostname. The server URL determines network permissions and
-CSP; page filling uses temporary `activeTab` access.
+CSP. The manifest declares top-level content scripts for HTTPS sites and HTTP
+localhost. With site access granted, Padloc loads its autofill script, passkey
+bridge and WebAuthn wrapper at document start. Hiding the button also disables
+the on-page shortcuts and authenticator setup prompt. It leaves site access,
+WebAuthn and extension-initiated fills available. Standard builds expose no
+extension resources to websites. The local Chromium experiment exposes only
+`inline.html`.
 
 ## Biometric authentication configuration
 
@@ -345,6 +351,13 @@ processes can stop at any time. Unlock keys and deadlines live only in trusted
 background process preserves the deadline; restarting the browser or reloading
 the extension requires unlocking again. Lock, logout, expiry, and account
 changes clear the unlock state. Content scripts cannot request unlock keys.
+
+The persistent app snapshot in `storage.local` includes the API session key.
+Where the browser supports `setAccessLevel`, the worker and extension UI
+restrict both local and session storage to trusted extension contexts before
+loading account state. Saved routes omit search terms, tags and authentication
+data. Switching between popup and sidebar can transfer the current search once
+in memory within the same window and unlock session.
 
 ### Firefox authentication handoff
 
