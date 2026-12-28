@@ -176,6 +176,24 @@ export class SettingsExtension extends StateMixin(LitElement) {
                             reverse
                         ></pl-toggle-button>
                     </section>
+                    ${getPlatform().clearFrameApprovals
+                        ? html`<section class="vertically-margined">
+                              <h2 class="padded uppercase semibold section-title">${$l("Embedded Sign-In Forms")}</h2>
+                              <div class="padded small subtle">
+                                  ${$l(
+                                      "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin."
+                                  )}
+                              </div>
+                              <pl-button
+                                  class="wide"
+                                  @click=${async () => {
+                                      await getPlatform().clearFrameApprovals?.();
+                                      await alert($l("Embedded form approvals cleared."));
+                                  }}
+                                  >${$l("Clear Approvals")}</pl-button
+                              >
+                          </section>`
+                        : ""}
                     ${getPlatform().passkeyVerification
                         ? html`<section class="vertically-margined">
                               <h2 class="padded uppercase semibold section-title">${$l("Passkey Verification")}</h2>

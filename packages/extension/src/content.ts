@@ -7,8 +7,12 @@ import { SidebarTarget, loginStep, focusedRole, allowsText } from "./autofill/si
 import { InputHighlight } from "./autofill/highlight";
 import { prepare, detectLogin, supportsPasskeyAutofill } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
+import { locateFrame, watchFrame, verifyVisible, observeFrames } from "./autofill/frame-visibility";
 
+const embedded = window !== window.top;
 function install(demo: boolean) {
+    if (!embedded && process.env.PL_EXTENSION_BROWSER === "chromium") observeFrames();
+    let locate: ((token: string, nonce: string) => number[][] | undefined) | undefined;
     const sidebar = new SidebarTarget();
     const shortcuts = new ShortcutTarget();
     const launcher = installInlineLauncher(sidebar, shortcuts);
@@ -41,10 +45,12 @@ function install(demo: boolean) {
     );
 
     let cancel: (() => void) | undefined;
-    const conditional = observeConditional(
-        () => cancel?.(),
-        (request) => sidebar.setRequest(request)
-    );
+    const conditional = embedded
+        ? undefined
+        : observeConditional(
+              () => cancel?.(),
+              (request) => sidebar.setRequest(request)
+          );
     window.addEventListener(
         "pagehide",
         () => {
@@ -55,6 +61,14 @@ function install(demo: boolean) {
     );
     browser.runtime.onMessage.addListener((data: any, sender: Runtime.MessageSender) => {
         if (sender.id !== browser.runtime.id || sender.tab) return;
+        if (!embedded && data?.type === "watchFrame") return Promise.resolve(watchFrame(data.nonce, data.origin));
+        if (!embedded && data?.type === "verifyFrame") return verifyVisible(data.nonce, data.points);
+        if (embedded && data?.type === "locateFrame") return Promise.resolve(locate?.(data.token, data.nonce));
+        if (
+            embedded &&
+            (data?.role || data?.shortcutToken || data?.type === "readTotpSetup" || data?.type === "confirmTotpSetup")
+        )
+            return;
         if (data?.type === "readTotpSetup" || data?.type === "confirmTotpSetup") {
             const view = sender.url?.split("#")[0];
             if (view !== browser.runtime.getURL("popup.html") && view !== browser.runtime.getURL(sidebarPath)) return;
@@ -93,16 +107,18 @@ function install(demo: boolean) {
         const write = shortcut?.write || prepared;
         context = undefined;
         if (!targets || !write) return Promise.resolve(false);
+        if (embedded)
+            locate = (token, nonce) => (token === data.token && current() ? locateFrame(nonce, targets) : undefined);
         const port = browser.runtime.connect({ name: fillPort + data.token });
         const action = role || loginStep(targets);
         const user = targets?.username;
         const eligible = () => !!user && supportsPasskeyAutofill(user) && detectLogin(inline?.field)?.username === user;
         const pending =
-            !role && !shortcut && (!inline || inline.field === user) && eligible() ? conditional.pending : undefined;
+            !role && !shortcut && (!inline || inline.field === user) && eligible() ? conditional?.pending : undefined;
         port.postMessage({
             action,
             focused: focusedRole(targets),
-            allowText: !role && !shortcut && !inline && allowsText(targets),
+            allowText: !embedded && !role && !shortcut && !inline && allowsText(targets),
             request: pending?.request,
         });
         const highlight = new InputHighlight();
@@ -119,7 +135,10 @@ function install(demo: boolean) {
             clearTimeout(timer);
             document.removeEventListener("visibilitychange", clearHighlight);
             clearHighlight();
-            if (cancel === close) cancel = undefined;
+            if (cancel === close) {
+                cancel = undefined;
+                locate = undefined;
+            }
         };
         cancel = close;
         port.onDisconnect.addListener(cleanup);
@@ -156,6 +175,7 @@ function install(demo: boolean) {
             cleanup();
             const valid =
                 current() &&
+                (!embedded || (!msg.assertion && !msg.manualText)) &&
                 (!verifying || (!!msg.assertion && !msg.values && !msg.manualText)) &&
                 (!msg.assertion || verifying || pending?.request.userVerification !== "required") &&
                 (verifying ||
@@ -181,7 +201,7 @@ function install(demo: boolean) {
                   prepared &&
                   prepared.unchanged() &&
                   eligible() &&
-                  conditional.complete(pending, msg.assertion)
+                  conditional?.complete(pending, msg.assertion)
                     ? "filled"
                     : "changed"
                 : write(msg.values, msg.only);
@@ -193,4 +213,21 @@ function install(demo: boolean) {
 }
 
 const demo = !!passkeyDemoOrigin(location.href);
-if (window === window.top && (location.protocol === "https:" || demo) && self.isSecureContext) install(demo);
+if (!embedded && (location.protocol === "https:" || demo) && self.isSecureContext) install(demo);
+else if (
+    embedded &&
+    process.env.PL_EXTENSION_BROWSER === "chromium" &&
+    window.parent === window.top &&
+    self.isSecureContext &&
+    self.origin === location.origin &&
+    location.protocol === "https:" &&
+    location.ancestorOrigins?.length === 1
+) {
+    // Don't scan unrelated frames or install listeners there.
+    void browser.runtime
+        .sendMessage({ type: "loginFrame" })
+        .then((ok) => {
+            if (ok === true) install(false);
+        })
+        .catch(() => {});
+}

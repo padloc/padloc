@@ -21,7 +21,13 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId, inl
         },
     };
     if (browserTarget === "chromium") {
-        result.permissions = [...manifest.permissions, "offscreen", "sidePanel"];
+        result.permissions = [...manifest.permissions, "offscreen", "sidePanel", "webNavigation"];
+        // Only the isolated autofill script may run in HTTPS child documents.
+        result.content_scripts[0].js = ["passkey-bridge.js"];
+        result.content_scripts.push(
+            { matches: ["https://*/*"], js: ["content.js"], run_at: "document_start", all_frames: true },
+            { matches: ["http://localhost/*"], js: ["content.js"], run_at: "document_start" }
+        );
         if (inlinePicker) {
             result.web_accessible_resources = [{ resources: ["inline.html"], matches }];
         }

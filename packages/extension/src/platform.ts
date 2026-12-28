@@ -35,6 +35,15 @@ export class ExtensionPlatform extends WebPlatform {
     };
     storage = new ExtensionLocalStorage();
     extensionView = extensionView;
+    clearFrameApprovals =
+        process.env.PL_EXTENSION_BROWSER === "chromium"
+            ? async () => {
+                  const keys = Object.keys(await browser.storage.local.get(null)).filter((key) =>
+                      key.startsWith("frameApproval:")
+                  );
+                  if (keys.length) await browser.storage.local.remove(keys);
+              }
+            : undefined;
 
     biometricKeyStore =
         process.env.PL_EXTENSION_BROWSER === "safari"

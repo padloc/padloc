@@ -9,11 +9,28 @@ import {
     relyingParty,
 } from "../passkeys/protocol";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
-import { fillPort, lifetime, LoginStep, Outcome, Role, Values } from "./protocol";
+import { fillPort, lifetime, LoginFrame, LoginStep, Outcome, Role, Values } from "./protocol";
 import type { LoginAction } from "@padloc/core/src/autofill";
 import { pickerOrigin } from "./options";
+import { children, documentTarget, verifyFrame } from "./frame-navigation";
+import { sameFrame } from "./frames";
 
 export class FillTransport {
+    async discover(tab: Tabs.Tab) {
+        const generation = this.generation;
+        const top = await this.prepare(tab);
+        if (top?.focused || this.generation !== generation) return top;
+        const frames = await children(tab);
+        if (!frames.length || frames.length > 8 || this.generation !== generation) return top;
+        const sessions = [top, ...(await Promise.all(frames.map((frame) => this.prepare(tab, { frame }))))].filter(
+            (s): s is FillSession => !!s?.active
+        );
+        const focused = sessions.filter((session) => session.focused);
+        const candidates = focused.length ? focused : sessions;
+        const selected = this.generation === generation && candidates.length === 1 ? candidates[0] : undefined;
+        for (const session of sessions) if (session !== selected) session.close();
+        return selected;
+    }
     private probes = new Map<string, (port?: Runtime.Port) => void>();
     private generation = 0;
     private sessions = new Set<FillSession>();
@@ -34,19 +51,21 @@ export class FillTransport {
     async prepare(
         tab: Tabs.Tab,
         options: {
+            frame?: LoginFrame;
             role?: Role;
             sidebarToken?: string;
             shortcutToken?: string;
             inline?: { token: string; documentId: string };
         } = {}
     ) {
-        const { role, sidebarToken, shortcutToken, inline } = options;
+        const { frame, role, sidebarToken, shortcutToken, inline } = options;
         const { id, url, windowId } = tab;
         if (windowId === undefined || id === undefined || !url || !tab.active) return;
         const origin = pickerOrigin(url);
         const demo = !!passkeyDemoOrigin(url);
         if (!origin || (demo && (role || shortcutToken))) return;
         const generation = this.generation;
+        if (frame && (role || shortcutToken || demo || !(await children(tab)).some((f) => sameFrame(f, frame)))) return;
         const token = crypto.randomUUID();
         const name = fillPort + token;
         return new Promise<FillSession | undefined>((resolve) => {
@@ -62,10 +81,14 @@ export class FillTransport {
                     sender?.id !== browser.runtime.id ||
                     sender.tab?.id !== id ||
                     sender.tab.windowId !== windowId ||
-                    sender.frameId !== 0 ||
+                    sender.frameId !== (frame?.frameId ?? 0) ||
+                    (frame &&
+                        (sender.documentId !== frame.documentId ||
+                            sender.tab.url !== url ||
+                            sender.documentLifecycle !== "active")) ||
                     (inline && sender.documentId !== inline.documentId) ||
-                    sender.url !== url ||
-                    sender.origin !== origin ||
+                    sender.url !== (frame?.url ?? url) ||
+                    sender.origin !== (frame?.origin ?? origin) ||
                     (sender.documentLifecycle !== undefined && sender.documentLifecycle !== "active")
                 ) {
                     port?.disconnect();
@@ -76,11 +99,12 @@ export class FillTransport {
                     port.disconnect();
                     resolve(undefined);
                 }, 1000);
-                const ready = (message: unknown) => {
+                const ready = async (message: unknown) => {
                     clearTimeout(handshake);
                     port.onMessage.removeListener(ready);
                     const action = (message as { action?: LoginStep })?.action;
                     if (
+                        (frame && !(await verifyFrame(id, url, frame, token))) ||
                         this.generation !== generation ||
                         !action ||
                         !["login", "username", "email", "password", "totp"].includes(action) ||
@@ -92,6 +116,7 @@ export class FillTransport {
                     }
                     const raw = (message as { request?: unknown }).request;
                     const request =
+                        !frame &&
                         !role &&
                         (action === "login" || action === "username" || action === "email") &&
                         isPasskeyRequest(raw) &&
@@ -122,7 +147,9 @@ export class FillTransport {
                         action,
                         request,
                         focused,
-                        focused === "username" && allowText === true,
+                        !frame && focused === "username" && allowText === true,
+                        frame,
+                        token,
                         () => this.sessions.delete(session)
                     );
                     this.sessions.add(session);
@@ -137,7 +164,7 @@ export class FillTransport {
                 .sendMessage(
                     id,
                     { type: "prepareFill", token, role, sidebarToken, shortcutToken, inlineToken: inline?.token },
-                    { frameId: 0 }
+                    frame ? documentTarget(frame) : { frameId: 0 }
                 )
                 .then(
                     (ok) => {
@@ -196,6 +223,8 @@ export class FillSession {
         readonly request: Extract<PasskeyRequest, { operation: "get" }> | undefined,
         readonly focused: Role | undefined,
         readonly allowText: boolean,
+        readonly frame: LoginFrame | undefined,
+        private token: string,
         private remove: () => void
     ) {
         port.onDisconnect.addListener(() => this.close());
@@ -247,6 +276,13 @@ export class FillSession {
             // Include focus and tab checks in the delivery deadline. A suspended
             // worker must not resume with a stale focus acknowledgement.
             const expires = Math.min(this.expires, unlockExpires ?? Infinity, Date.now() + 1500);
+            if (
+                this.frame &&
+                ("assertion" in payload ||
+                    payload.manualText ||
+                    !(await verifyFrame(this.tabId, this.url, this.frame, this.token)))
+            )
+                return "changed";
             if (!(await this.hasFocus(picker))) return "changed";
             const tab = await browser.tabs.get(this.tabId);
             if (

@@ -1,3 +1,4 @@
+import { loginFrames, permissionKey, sameFrame } from "../src/autofill/frames";
 import jsQR from "jsqr";
 import sharp from "sharp";
 import { setupCandidate } from "../src/autofill/totp-launcher";
@@ -21,6 +22,88 @@ import { canAutofill, listActions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
 import { prepare, detectLogin, supportsPasskeyAutofill } from "../src/autofill/dom";
+
+describe("embedded login destinations", () => {
+    const page = "https://account.example.co.uk/";
+    const top = {
+        frameId: 0,
+        documentId: "root",
+        frameType: "outermost_frame",
+        documentLifecycle: "active",
+        parentFrameId: -1,
+        url: page,
+    };
+    const child = {
+        ...top,
+        frameId: 1,
+        documentId: "child",
+        parentDocumentId: "root",
+        parentFrameId: 0,
+        frameType: "sub_frame",
+        url: "https://identity.example.co.uk/login",
+    };
+    it("binds direct secure children to both documents and their exact URL", () => {
+        const [frame] = loginFrames(page, [top, child]);
+        assert.equal(frame.origin, "https://identity.example.co.uk");
+        assert.equal(loginFrames(page, [top, { ...child, url: page }]).length, 1);
+        for (const patch of [
+            { parentDocumentId: "stale" },
+            { documentId: "" },
+            { frameType: "fenced_frame" },
+            { parentFrameId: 2 },
+            { documentLifecycle: "prerender" },
+            { errorOccurred: true },
+        ]) {
+            assert.deepEqual(loginFrames(page, [top, { ...child, ...patch }]), []);
+        }
+        for (const patch of [
+            { frameId: 3 },
+            { parentDocumentId: "new" },
+            { documentId: "new" },
+            { url: child.url + "?changed" },
+            { origin: "https://other.example.co.uk" },
+        ]) {
+            assert.equal(sameFrame(frame, { ...frame, ...patch }), false);
+        }
+        assert.deepEqual(loginFrames(page + "changed", [top, child]), []);
+    });
+    it("rejects unrelated domains, private tenants, opaque and insecure frames and cross-origin port changes", () => {
+        for (const url of [
+            "https://other.co.uk",
+            "https://example.co.uk.evil.com",
+            "about:blank",
+            "data:text/html,test",
+            "http://example.co.uk",
+            "https://login.example.co.uk:9443",
+            "https://u@example.co.uk",
+        ]) {
+            assert.deepEqual(loginFrames(page, [top, { ...child, url }]), []);
+        }
+        const url = "https://a.github.io/";
+        assert.deepEqual(
+            loginFrames(url, [
+                { ...top, url },
+                { ...child, url: "https://b.github.io/" },
+            ]),
+            []
+        );
+    });
+    it("never shares approvals across accounts, vaults, items or origin pairs", async () => {
+        const key = (a = "a", v = "v", i = "i", p = page, c = child.url) =>
+            permissionKey(a, { vaultId: v, itemId: i }, p, c);
+        const first = await key();
+        assert.equal(first, await key());
+        for (const other of [
+            key("b"),
+            key("a", "w"),
+            key("a", "v", "j"),
+            key("a", "v", "i", child.url, page),
+            key("a", "v", "i", page, page),
+        ]) {
+            assert.notEqual(first, await other);
+        }
+    });
+});
 
 describe("in-app autofill preference", () => {
     it("defaults to on regardless of the previous highlight preference and preserves an explicit opt-out", () => {
@@ -1833,6 +1916,31 @@ describe("autofill document", () => {
         assert.equal(prepare(detectLogin()!, true)!(values), "filled");
         assert.equal(password.value, "");
         assert.equal(remember.checked, false);
+    });
+    it("recognizes an explicit username on Docker-style POST steps with an unnamed disabled-autocomplete helper", () => {
+        document.body.innerHTML = `<form method="post">
+        <input type="text" name="username" autocomplete="email">
+        <input type="password" autocomplete="off" style="display:none">
+        <button type="submit">Continue</button></form>`;
+        const [username, helper] = Array.from(document.querySelectorAll("input"));
+        assert.deepEqual(detectLogin(), { username });
+        const stale = prepare(detectLogin()!, true)!;
+        helper.name = "password";
+        assert.equal(detectLogin(), undefined);
+        assert.equal(stale({ username: "demo" }), "changed");
+        helper.name = "";
+        assert.equal(prepare(detectLogin()!, true)!({ username: "demo" }), "filled");
+        assert.equal(helper.value, "");
+        username.form!.method = "get";
+        assert.equal(detectLogin(), undefined);
+    });
+    it("accepts a Figma-style login next to a reset link without treating it as a reset form", () => {
+        document.body.innerHTML = `<form id="auth-view-page"><button type="button">Continue with Google</button>
+        <input type="email" name="email" autocomplete="username">
+        <input type="password" name="password" autocomplete="current-password">
+        <button type="submit">Log in</button><a href="#">Reset password</a></form>`;
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        assert.deepEqual(detectLogin(), { username, password });
     });
     it("recognizes Adobe's email step without targeting the one-pixel password helper", () => {
         document.body.innerHTML = `<form id="EmailForm">

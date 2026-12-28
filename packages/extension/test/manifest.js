@@ -22,7 +22,7 @@ assert.equal(chromium.minimum_chrome_version, "127");
 assert.ok(chromium.commands._execute_action.suggested_key.windows);
 assert.equal(chromium.browser_specific_settings, undefined);
 assert.ok(!chromium.permissions.includes("nativeMessaging"));
-assert.deepEqual(chromium.content_scripts, [
+assert.deepEqual(safari.content_scripts, [
     {
         matches: ["https://*/*", "http://localhost/*"],
         js: ["passkey-bridge.js", "content.js"],
@@ -35,7 +35,13 @@ assert.deepEqual(chromium.content_scripts, [
         world: "MAIN",
     },
 ]);
-assert.deepEqual(safari.content_scripts, chromium.content_scripts);
+assert.ok(chromium.permissions.includes("webNavigation"));
+assert.deepEqual(chromium.content_scripts, [
+    { ...safari.content_scripts[0], js: ["passkey-bridge.js"] },
+    safari.content_scripts[1],
+    { matches: ["https://*/*"], js: ["content.js"], run_at: "document_start", all_frames: true },
+    { matches: ["http://localhost/*"], js: ["content.js"], run_at: "document_start" },
+]);
 const experiment = createManifest({
     browserTarget: "chromium",
     serverUrl: "http://127.0.0.1:3218",
@@ -61,7 +67,7 @@ for (const manifest of [chromium, firefox, safari]) {
     if (manifest !== firefox) assert.equal(manifest.sidebar_action, undefined);
 }
 assert.ok(!firefox.permissions.includes("nativeMessaging"));
-assert.deepEqual(firefox.content_scripts, chromium.content_scripts);
+assert.deepEqual(firefox.content_scripts, safari.content_scripts);
 assert.deepEqual(firefox.background, { scripts: ["background.js"], persistent: false });
 assert.equal(firefox.browser_specific_settings.gecko.id, "test@example.com");
 assert.equal(firefox.browser_specific_settings.safari, undefined);

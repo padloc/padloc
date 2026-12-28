@@ -22,12 +22,30 @@ import {
     sidebarPort,
     sidebarPath,
     FieldFocus,
+    LoginFrame,
     isFieldFocus,
     isPreviewRole,
     ItemBinding,
     Suggestions,
     Values,
 } from "./protocol";
+
+import { permissionKey, sameFrame } from "./frames";
+import { children } from "./frame-navigation";
+
+function selection(value: unknown, refs: Map<string, Candidate>) {
+    if (typeof value === "string") return { ref: refs.get(value) };
+    if (
+        value &&
+        typeof value === "object" &&
+        "id" in value &&
+        typeof value.id === "string" &&
+        "approval" in value &&
+        (value.approval === "once" || value.approval === "always")
+    )
+        return { ref: refs.get(value.id), approval: value.approval };
+    return {};
+}
 
 type ChoiceResult = Outcome | (() => Promise<Outcome>);
 function finishChoice(result: ChoiceResult) {
@@ -68,7 +86,15 @@ export class LoginPicker {
 
     private grants = new Map<
         number,
-        { token: string; documentId: string; url: string; windowId: number; unlockId?: string; until: number }
+        {
+            frame?: LoginFrame;
+            token: string;
+            documentId: string;
+            url: string;
+            windowId: number;
+            unlockId?: string;
+            until: number;
+        }
     >();
 
     // A detail link outlives the frame while Chrome opens the extension.
@@ -104,16 +130,38 @@ export class LoginPicker {
         return item.itemId;
     }
 
-    async grant(tab: Tabs.Tab, documentId: string) {
+    private async approvalKey(origin: string, frame: LoginFrame, ref: Candidate) {
+        if (!this.app.account) throw new Error("Locked");
+        return permissionKey(this.app.account.id, ref, origin, frame.origin);
+    }
+
+    private async approvals(origin: string, frame: LoginFrame, refs: Map<string, Candidate>) {
+        const keys = await Promise.all(
+            Array.from(refs.values(), async (ref) => [ref.id, await this.approvalKey(origin, frame, ref)] as const)
+        );
+        const stored = await browser.storage.local.get(keys.map(([, key]) => key));
+        return new Set(keys.filter(([, key]) => stored[key] === true).map(([id]) => id));
+    }
+
+    async grant(tab: Tabs.Tab, documentId: string, frame?: LoginFrame) {
         const { id, url, windowId } = tab;
         if (id === undefined || !url || windowId === undefined) return false;
         const unlock = await this.restore();
         const origin = pickerOrigin(url);
         if (!origin || !this.app.account) return false;
+        if (frame && frame.origin !== origin) {
+            // Before approval an icon click opens the trusted extension UI.
+            if (!unlock) return false;
+            const refs = this.candidates({ origin, action: "login", request: undefined }, false);
+            for (const [id, ref] of this.candidates({ origin, action: "totp", request: undefined }, false))
+                refs.set(id, ref);
+            if (!(await this.approvals(origin, frame, refs)).size) return false;
+        }
         // Mount the same frame whether locked, empty or matched. Only the
         // authenticated extension frame should learn which view to display.
         const grant = {
             token: crypto.randomUUID(),
+            frame,
             documentId,
             url,
             windowId,
@@ -161,7 +209,7 @@ export class LoginPicker {
                 if (!unlock || unlock.unlockId !== data?.unlockId || closed) return;
                 const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
                 if (!tab || tab.id !== data.tabId || tab.url !== data.url) return;
-                session = await this.transport.prepare(tab);
+                session = await this.transport.discover(tab);
                 if (!session || closed) {
                     session?.close();
                     return;
@@ -202,11 +250,11 @@ export class LoginPicker {
                         return;
                     }
                     port.onMessage.removeListener(choose);
-                    const selected = typeof id === "string" ? refs.get(id) : undefined;
+                    const { ref: selected, approval } = selection(id, refs);
                     void this.run(
                         async (): Promise<ChoiceResult> =>
                             selected && !closed && target.active
-                                ? this.choose(target, unlockId, selected, port)
+                                ? this.choose(target, unlockId, selected, port, approval)
                                 : "changed"
                     )
                         .then(finishChoice)
@@ -220,7 +268,7 @@ export class LoginPicker {
                 const suggestions: Suggestions = {
                     origin: target.origin,
                     action: target.action,
-                    bindings: this.bindings(refs),
+                    bindings: await this.bindings(refs, target.origin, target.frame),
                     focused: target.focused,
                 };
                 port.postMessage(suggestions);
@@ -239,9 +287,13 @@ export class LoginPicker {
 
     // Send only display labels, icons and opaque actions to the authenticated
     // frame. Passkey account labels distinguish credentials. Password field values stay in the worker.
-    private inlineRows(target: FillSession) {
+    private async inlineRows(target: FillSession) {
         const request = target.focused === "username" ? target.request : undefined;
         const refs = this.candidates({ origin: target.origin, action: target.action, request }, false);
+        if (target.frame && target.frame.origin !== target.origin) {
+            const approved = await this.approvals(target.origin, target.frame, refs);
+            for (const id of refs.keys()) if (!approved.has(id)) refs.delete(id);
+        }
         const groups = new Map<string, Candidate[]>();
         const passkeyRows = new Map<string, InlineRow[]>();
         const rows: InlineRow[] = [];
@@ -352,6 +404,18 @@ export class LoginPicker {
                 )
                     return;
                 this.grants.delete(id);
+                if (grant.frame) {
+                    const info = (await browser.webNavigation.getFrame({ tabId: id, frameId: sender.frameId! })) as {
+                        parentDocumentId?: string;
+                        documentId?: string;
+                    } | null;
+                    if (
+                        info?.parentDocumentId !== grant.documentId ||
+                        !info.documentId ||
+                        info.documentId !== (sender as { documentId?: string }).documentId
+                    )
+                        return;
+                }
                 const active = async () => {
                     const tab = await browser.tabs.get(id);
                     if (
@@ -369,7 +433,7 @@ export class LoginPicker {
                 if (unlock?.unlockId !== grant.unlockId) return;
                 const tab = await active();
                 if (!tab || closed) return;
-                const target = await this.transport.prepare(tab, { inline: grant });
+                const target = await this.transport.prepare(tab, { inline: grant, frame: grant.frame });
                 session = target;
                 if (!target || !target.focused || !target.active || closed) {
                     target?.close();
@@ -377,11 +441,11 @@ export class LoginPicker {
                 }
                 target.onClose = close;
                 const common = {
-                    origin: target.origin,
+                    origin: target.frame?.origin ?? target.origin,
                     closeLabel: $l("Close"),
                     expires: Math.min(Date.now() + lifetime, unlock?.expiresAt ?? Infinity),
                 };
-                const items = unlock && this.inlineRows(target);
+                const items = unlock && (await this.inlineRows(target));
                 if (!unlock || !items?.rows.length) {
                     // Navigation only. Neither view can submit a fill action.
                     port.onMessage.addListener(close);
@@ -483,20 +547,22 @@ export class LoginPicker {
                     const tab = await browser.tabs.get(tabId);
                     return !closed && tab.active && tab.windowId === windowId && tab.url === url ? tab : undefined;
                 };
-                if (!(await active())) return false;
+                const initial = await active();
+                if (!initial || (field.frame && !(await children(initial)).some((f) => sameFrame(f, field.frame!))))
+                    return false;
                 const refs = this.candidates(
-                    { origin, action: field.action, request: field.request },
-                    field.allowText === true,
+                    { origin, action: field.action, request: field.frame ? undefined : field.request },
+                    !field.frame && field.allowText === true,
                     this.app.settings.extensionAutofillFromApp
                 );
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
                     void this.run(async (): Promise<ChoiceResult> => {
-                        const ref = typeof id === "string" && refs.get(id);
+                        const { ref, approval } = selection(id, refs);
                         if (!ref || closed || (await this.restore())?.unlockId !== unlockId) return "changed";
                         const tab = await active();
                         if (!tab || !(await browser.windows.get(windowId)).focused || closed) return "changed";
-                        session = await this.transport.prepare(tab, { sidebarToken: field.token });
+                        session = await this.transport.prepare(tab, { sidebarToken: field.token, frame: field.frame });
                         if (closed || !session || session.origin !== origin || session.action !== field.action)
                             return "changed";
                         if (ref.action === "passkey") {
@@ -515,7 +581,7 @@ export class LoginPicker {
                             )
                                 return "changed";
                         }
-                        return this.choose(session, unlockId, ref, port);
+                        return this.choose(session, unlockId, ref, port, approval);
                     })
                         .then(finishChoice)
                         .catch(() => "changed")
@@ -528,7 +594,7 @@ export class LoginPicker {
                 port.postMessage({
                     origin,
                     action: field.action,
-                    bindings: this.bindings(refs),
+                    bindings: await this.bindings(refs, origin, field.frame),
                     focused: field.focused,
                 });
                 return true;
@@ -597,9 +663,11 @@ export class LoginPicker {
         }
     }
 
-    private bindings(refs: Map<string, Candidate>): ItemBinding[] {
+    private async bindings(refs: Map<string, Candidate>, origin: string, frame?: LoginFrame): Promise<ItemBinding[]> {
+        const approved = frame && frame.origin !== origin ? await this.approvals(origin, frame, refs) : undefined;
         return Array.from(refs.values(), (ref) => ({
             id: ref.id,
+            ...(approved && !approved.has(ref.id) ? { confirmOrigin: frame!.origin } : {}),
             itemId: ref.itemId,
             vaultId: ref.vaultId,
             updated: ref.updated,
@@ -646,8 +714,23 @@ export class LoginPicker {
         target: FillSession,
         unlockId: string,
         ref: Candidate,
-        source: Runtime.Port | "inline"
+        source: Runtime.Port | "inline",
+        approval?: string
     ): Promise<ChoiceResult> {
+        if (target.frame) {
+            if (ref.action === "passkey" || ref.manualText) return "changed";
+            if (target.frame.origin !== target.origin) {
+                const key = await this.approvalKey(target.origin, target.frame, ref);
+                if (source === "inline" || !approval) {
+                    if ((await browser.storage.local.get(key))[key] !== true) return "changed";
+                }
+                const result = await this.fill(target, unlockId, ref, source);
+                if (result === "filled" && source !== "inline" && approval === "always") {
+                    await browser.storage.local.set({ [key]: true });
+                }
+                return result;
+            }
+        }
         if (ref.action !== "passkey") return this.fill(target, unlockId, ref, source);
         const picker = source && source !== "inline" && source.name === pickerPort ? source : undefined;
         const unlock = await this.restore();

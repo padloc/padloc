@@ -14,7 +14,7 @@ function start(event: MessageEvent) {
     if (
         !event.isTrusted ||
         window === parent ||
-        parent !== top ||
+        (parent !== top && parent.parent !== top) ||
         event.source !== parent ||
         event.data?.type !== "padloc-inline" ||
         typeof event.data.token !== "string" ||

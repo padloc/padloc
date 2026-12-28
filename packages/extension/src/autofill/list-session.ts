@@ -3,6 +3,7 @@ import type { App } from "@padloc/core/src/app";
 import type { LoginAction } from "@padloc/core/src/autofill";
 import type { ActiveTabActions } from "@padloc/app/src/elements/items-list";
 import { translate as $l } from "@padloc/locale/src/translate";
+import { html } from "lit";
 import { alert } from "@padloc/app/src/lib/dialog";
 import { openAutofillSignIn } from "../passkeys/dialog";
 import type { VerificationDialog } from "../passkeys/verify";
@@ -167,7 +168,7 @@ export class ListSession {
         this.port.postMessage({ preview: null });
     };
 
-    private choose = (event: MouseEvent | KeyboardEvent, id: string, detailItemId?: string) => {
+    private choose = async (event: MouseEvent | KeyboardEvent, id: string, detailItemId?: string) => {
         if (
             !event.isTrusted ||
             this.busy ||
@@ -182,7 +183,45 @@ export class ListSession {
         this.clearPreview();
         this.busy = true;
         this.chosenDetailItemId = detailItemId;
-        this.port.postMessage(id);
+        const binding = this.suggestions?.bindings.find((ref) => ref.id === id);
+        if (binding?.confirmOrigin && this.suggestions) {
+            const item = this.app.getItem(binding.itemId)?.item;
+            if (!item) return this.close();
+            const choice = await alert(
+                html`
+                    <div>${$l("This page embeds a sign-in form from another origin.")}</div>
+                    <div class="vertically-margined">
+                        <bdi>${this.suggestions.origin}</bdi> → <strong><bdi>${binding.confirmOrigin}</bdi></strong>
+                    </div>
+                    <div>${$l("Allow this form to receive data from the following item?")}</div>
+                    <div class="semibold vertically-margined"><bdi>${item.name}</bdi></div>
+                    <div class="small subtle">
+                        ${$l(
+                            "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser."
+                        )}
+                    </div>
+                `,
+                {
+                    type: "warning",
+                    title: $l("Allow embedded sign-in?"),
+                    options: [$l("Allow Once"), $l("Always Allow"), $l("Cancel")],
+                    cancelIndex: 2,
+                    hideOnDocumentVisibilityChange: true,
+                }
+            );
+            if (this.closed) return;
+            if (
+                (choice !== 0 && choice !== 1) ||
+                !this.current(detailItemId, true) ||
+                !document.hasFocus() ||
+                document.visibilityState !== "visible"
+            ) {
+                this.close();
+                this.refresh();
+                return;
+            }
+            this.port.postMessage({ id, approval: choice === 0 ? "once" : "always" });
+        } else this.port.postMessage(id);
     };
 
     private lostFocus = () => {

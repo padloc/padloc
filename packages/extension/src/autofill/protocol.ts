@@ -77,7 +77,15 @@ export const pickerPort = "padloc-login-picker";
 export const sidebarPort = "padloc-sidebar-picker";
 export const fieldPort = "padloc-sidebar-field";
 export const sidebarPath = "sidebar.html";
+export interface LoginFrame {
+    frameId: number;
+    documentId: string;
+    parentDocumentId: string;
+    origin: string;
+    url: string;
+}
 export interface FieldFocus {
+    frame?: LoginFrame;
     token: string;
     action: LoginStep;
     // Omitted when the page has one unambiguous sign-in step and no input has focus.
@@ -115,6 +123,7 @@ export interface FocusCheck {
 
 // Only send item bindings to the unlocked popup or sidebar.
 export interface ItemBinding {
+    confirmOrigin?: string;
     id: string;
     itemId: string;
     vaultId: string;

@@ -1,3 +1,5 @@
+import { children, documentTarget } from "./autofill/frame-navigation";
+import type { LoginFrame } from "./autofill/protocol";
 import { pickerOrigin } from "./autofill/options";
 import "@padloc/app/src/elements/icon";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
@@ -52,10 +54,39 @@ export function viewButton(wide = false) {
     </button>`;
 }
 
-// One subscription per sidebar window. Switching tabs or navigating drops
+// One subscription per eligible document. Switching tabs or navigating drops
 // the previous field immediately, even when both pages have the same URL.
 export class Sidebar {
     private connection?: Runtime.Port;
+    private subscriptions = new Map<Runtime.Port, FieldFocus | undefined>();
+    private documents = new Set<string>();
+    private tab?: Tabs.Tab;
+    private selected?: string;
+    private navigation = process.env.PL_EXTENSION_BROWSER === "chromium" ? browser.webNavigation : undefined;
+
+    private frameLoaded = (info: { tabId: number; parentFrameId?: number }) => {
+        if (this.tab && info.tabId === this.tabId && info.parentFrameId === 0) void this.subscribeChildren(this.tab);
+    };
+
+    private async subscribeChildren(tab: Tabs.Tab) {
+        const generation = this.generation;
+        const frames = await children(tab);
+        if (this.generation !== generation || this.closed || frames.length > 8) return;
+        for (const frame of frames) {
+            if (!this.documents.has(frame.documentId)) this.subscribe(tab, frame);
+        }
+    }
+
+    private select(tab: Tabs.Tab) {
+        const entries = Array.from(this.subscriptions.entries()).filter(([, field]) => !!field);
+        const focused = entries.filter(([, field]) => field?.focused);
+        const candidates = focused.length ? focused : entries;
+        const [port, field] = candidates.length === 1 ? candidates[0] : [];
+        if (this.selected === field?.token) return;
+        this.connection = port;
+        this.selected = field?.token;
+        this.onField(tab, field);
+    }
     private generation = 0;
     private tabId?: number;
     private windowId?: number;
@@ -71,6 +102,7 @@ export class Sidebar {
     async start() {
         this.windowId = (await browser.windows.getCurrent()).id;
         if (this.closed || this.windowId === undefined) return;
+        this.navigation?.onCompleted.addListener(this.frameLoaded);
         browser.tabs.onActivated.addListener(this.activated);
         browser.tabs.onUpdated.addListener(this.updated);
         await this.refresh();
@@ -96,7 +128,11 @@ export class Sidebar {
 
     private clear() {
         this.generation++;
-        this.connection?.disconnect();
+        this.tab = undefined;
+        this.selected = undefined;
+        for (const port of this.subscriptions.keys()) port.disconnect();
+        this.subscriptions.clear();
+        this.documents.clear();
         this.connection = undefined;
         this.onField();
     }
@@ -110,9 +146,20 @@ export class Sidebar {
         this.tabId = tab.id;
         this.onTab(tab);
         if (!tab.url || !pickerOrigin(tab.url)) return;
-        const port = (this.connection = browser.tabs.connect(tab.id, { frameId: 0, name: fieldPort }));
+        this.tab = tab;
+        this.subscribe(tab);
+        await this.subscribeChildren(tab);
+    }
+
+    private subscribe(tab: Tabs.Tab, frame?: LoginFrame) {
+        const port = browser.tabs.connect(tab.id!, {
+            ...(frame ? documentTarget(frame) : { frameId: 0 }),
+            name: fieldPort,
+        });
+        this.subscriptions.set(port, undefined);
+        if (frame) this.documents.add(frame.documentId);
         port.onMessage.addListener((field) => {
-            if (port !== this.connection) return;
+            if (!this.subscriptions.has(port)) return;
             if (field && typeof field === "object" && "type" in field && isSidebarDestination(field.type)) {
                 const destination = field.type;
                 if (typeof destination === "string") this.onTab(tab, destination);
@@ -125,7 +172,7 @@ export class Sidebar {
                             unlockId: this.unlockId,
                         })
                         .then((itemId) => {
-                            if (this.connection === port && typeof itemId === "string" && itemId)
+                            if (this.subscriptions.has(port) && typeof itemId === "string" && itemId)
                                 this.onTab(tab, { itemId });
                         })
                         .catch(() => {});
@@ -141,17 +188,23 @@ export class Sidebar {
                 typeof field.pageFocused === "boolean"
             )
                 this.onPageFocus(field.token, field.pageFocused);
-            else this.onField(tab, isFieldFocus(field) ? field : undefined);
+            else {
+                this.subscriptions.set(port, isFieldFocus(field) ? { ...field, frame } : undefined);
+                this.select(tab);
+            }
         });
         port.onDisconnect.addListener(() => {
             // Pages opened before installation won't have a content script.
             void browser.runtime.lastError;
-            if (port === this.connection) this.clear();
+            if (!this.subscriptions.delete(port)) return;
+            if (frame) this.documents.delete(frame.documentId);
+            this.select(tab);
         });
     }
 
     stop() {
         this.closed = true;
+        this.navigation?.onCompleted.removeListener(this.frameLoaded);
         browser.tabs.onActivated.removeListener(this.activated);
         browser.tabs.onUpdated.removeListener(this.updated);
         this.clear();

@@ -2344,6 +2344,22 @@
     ""
   ],
   [
+    "Embedded Sign-In Forms",
+    ""
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    ""
+  ],
+  [
+    "Embedded form approvals cleared.",
+    ""
+  ],
+  [
+    "Clear Approvals",
+    ""
+  ],
+  [
     "Passkey Verification",
     ""
   ],
@@ -3078,6 +3094,30 @@
   [
     "The page changed or the request expired. Reopen Padloc to try again.",
     "De pagina is gewijzigd of het verzoek is verlopen. Open Padloc opnieuw en probeer het nog eens."
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    ""
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    ""
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    ""
+  ],
+  [
+    "Allow embedded sign-in?",
+    ""
+  ],
+  [
+    "Allow Once",
+    ""
+  ],
+  [
+    "Always Allow",
+    ""
   ],
   [
     "Use Passkey",

@@ -1,3 +1,4 @@
+import { children } from "./autofill/frame-navigation";
 import {
     configureToolbar,
     openToolbarPopup,
@@ -92,7 +93,13 @@ class ExtensionBackground {
             unlockId: string;
         }
     >();
-    private _launcherDocuments = new Map<number, string>();
+    private _launcherDocuments = new Map<number, Set<string>>();
+    private _rememberLauncher(tabId: number, documentId: string) {
+        const ids = this._launcherDocuments.get(tabId) || new Set<string>();
+        if (ids.size >= 32) ids.clear();
+        ids.add(documentId);
+        this._launcherDocuments.set(tabId, ids);
+    }
     private _darkIcon = false;
     private _queue: Promise<unknown> = Promise.resolve();
     private _ready: Promise<void>;
@@ -137,19 +144,26 @@ class ExtensionBackground {
         browser.runtime.onMessage.addListener((msg: unknown, sender: Runtime.MessageSender) => {
             if (
                 sender.id === browser.runtime.id &&
-                sender.frameId === 0 &&
+                (sender.frameId === 0 ||
+                    (process.env.PL_EXTENSION_BROWSER === "chromium" && browser.webNavigation && sender.frameId)) &&
                 sender.tab?.id !== undefined &&
                 msg &&
                 typeof msg === "object" &&
                 "type" in msg &&
-                (msg.type === "inlineLabel" ||
+                ((msg.type === "loginFrame" && sender.frameId) ||
+                    msg.type === "inlineLabel" ||
                     msg.type === "openFromField" ||
                     msg.type === "fillShortcut" ||
                     (process.env.PL_EXTENSION_INLINE_PICKER === "1" && msg.type === "beginInline"))
             ) {
+                if (msg.type === "loginFrame")
+                    return this._frame(sender)
+                        .then(Boolean)
+                        .catch(() => false);
                 if (msg.type === "beginInline")
                     return this._run(() => this._inline(sender, "beginInline")).catch(() => false);
                 if (msg.type === "fillShortcut") {
+                    if (sender.frameId !== 0) return;
                     if (
                         !("token" in msg) ||
                         typeof msg.token !== "string" ||
@@ -321,11 +335,33 @@ class ExtensionBackground {
                         (tab.url.startsWith("https://") || passkeyDemoOrigin(tab.url))
                     )
                         void browser.tabs
-                            .sendMessage(tab.id, { type: "refreshLauncher" }, { frameId: 0 })
+                            .sendMessage(
+                                tab.id,
+                                { type: "refreshLauncher" },
+                                browser.webNavigation && process.env.PL_EXTENSION_BROWSER === "chromium"
+                                    ? {}
+                                    : { frameId: 0 }
+                            )
                             .catch(() => {});
                 }
             })
             .catch(() => this._reportError());
+    }
+
+    private async _frame(sender: Runtime.MessageSender) {
+        const { documentId, origin, documentLifecycle } = sender as Runtime.MessageSender & {
+            documentId?: string;
+            origin?: string;
+            documentLifecycle?: string;
+        };
+        if (!sender.tab || !sender.frameId || !documentId || documentLifecycle !== "active") return;
+        return (await children(sender.tab)).find(
+            (frame) =>
+                frame.documentId === documentId &&
+                frame.frameId === sender.frameId &&
+                frame.url === sender.url &&
+                frame.origin === origin
+        );
     }
 
     private async _inline(
@@ -334,7 +370,8 @@ class ExtensionBackground {
         shortcut?: { token: string; action: ShortcutAction },
         destination?: SidebarDestination
     ) {
-        const { tab, url } = sender;
+        const { tab } = sender;
+        const url = sender.frameId ? tab?.url : sender.url;
         const { origin, documentId, documentLifecycle } = sender as Runtime.MessageSender & {
             origin?: string;
             documentId?: string;
@@ -344,9 +381,11 @@ class ExtensionBackground {
             !tab ||
             tab.id === undefined ||
             !url ||
+            !sender.url ||
+            (!sender.frameId && tab.url && url !== sender.url) ||
             (shortcut && passkeyDemoOrigin(url)) ||
             !origin ||
-            (loginOrigin(url) || passkeyDemoOrigin(url)) !== origin ||
+            (loginOrigin(sender.url) || passkeyDemoOrigin(sender.url)) !== origin ||
             (documentLifecycle && documentLifecycle !== "active")
         )
             return false;
@@ -357,10 +396,10 @@ class ExtensionBackground {
             // gesture. Only a document cleared to show the icon can use it.
             const authorized =
                 documentId &&
-                this._launcherDocuments.get(tab.id) === documentId &&
+                this._launcherDocuments.get(tab.id)?.has(documentId) &&
                 this.app.settings.extensionInline !== "never";
-            if (destination && !authorized) return false;
-            if (authorized) this._launcherDocuments.delete(tab.id);
+            if ((destination || sender.frameId) && !authorized) return false;
+            if (authorized && !sender.frameId) this._launcherDocuments.get(tab.id)?.delete(documentId!);
             if (sidebar && authorized && this._view === "sidebar") {
                 try {
                     await sidebar.open({ windowId: tab.windowId });
@@ -370,6 +409,8 @@ class ExtensionBackground {
                 }
             }
         }
+        const frame = sender.frameId ? await this._frame(sender) : undefined;
+        if (sender.frameId && !frame) return false;
         await this._ready;
         const { extensionInline } = this.app.settings;
         const useSidebar = sidebar && documentId && this._view === "sidebar";
@@ -394,27 +435,27 @@ class ExtensionBackground {
                 return false;
             if (!shortcut) {
                 if (!documentId || documentLifecycle !== "active") return false;
-                const token = await this._picker.grant(active, documentId);
-                if (token && sidebar) this._launcherDocuments.set(tab.id, documentId);
+                const token = await this._picker.grant(active, documentId, frame);
+                if (token && sidebar) this._rememberLauncher(tab.id, documentId);
                 return token;
             }
             return this._picker.shortcut(active, shortcut.token, shortcut.action);
         }
         if (operation === "inlineLabel") {
-            if (useSidebar && documentId) this._launcherDocuments.set(tab.id, documentId);
+            if ((useSidebar || frame) && documentId) this._rememberLauncher(tab.id, documentId);
             if (process.env.PL_EXTENSION_INLINE_PICKER === "1") {
                 return {
                     visibility: "always",
                     expand: extensionInline === "click" ? "click" : "focus",
-                    setup: $l("Add Authenticator in Padloc"),
-                    shortcuts: !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
+                    setup: frame ? "" : $l("Add Authenticator in Padloc"),
+                    shortcuts: !frame && !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
                     open: $l("Show autofill options"),
                 } satisfies LauncherLabels;
             }
             return {
                 visibility: extensionInline === "click" ? "always" : extensionInline,
-                setup: $l("Add Authenticator in Padloc"),
-                shortcuts: !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
+                setup: frame ? "" : $l("Add Authenticator in Padloc"),
+                shortcuts: !frame && !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
                 open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
             } satisfies LauncherLabels;
         }

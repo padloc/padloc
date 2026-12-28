@@ -87,6 +87,7 @@ export interface Platform {
         reuse(account: Account, credential?: PlatformCredential): Promise<void>;
     };
     /** Available in the extension's main views when the browser supports both. */
+    clearFrameApprovals?: () => Promise<void>;
     extensionView?: {
         preferred: "popup" | "sidebar";
         open(view: "popup" | "sidebar"): Promise<void>;

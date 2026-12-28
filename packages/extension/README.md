@@ -169,12 +169,22 @@ username, email, password and one-time code fields. A reload, lock or replaced
 form requires a fresh selection. Filling from a shared vault requires a
 successful vault refresh.
 
+Chromium also supports visible, direct HTTPS login frames. The saved URL must
+match the top-level page. For a different origin on the same registrable domain,
+click the icon to open Padloc and select a fill in the sidebar or popup. **Allow
+Once** covers that selection. **Always Allow** remembers the exact pair of
+origins for that item in this browser and enables the inline menu for it. Use
+**Settings → Extension → Embedded Sign-In Forms** to clear these approvals.
+Passkeys, authenticator setup and manual context-menu fills remain top-level
+only.
+
 Padloc verifies that form and submit button destinations use the same HTTPS
-origin as the page. The site controls submission. Padloc leaves the form's
-method unchanged, including when a JavaScript login omits it. If the browser
-submits a form using GET, named fields can appear in the URL, browser history
-and server logs. An email-only step offers only an email address. The manual
-**Text** override requires POST without a conflicting submit button method.
+origin as the document containing the form. The site controls submission. Padloc
+leaves the form's method unchanged, including when a JavaScript login omits it.
+If the browser submits a form using GET, named fields can appear in the URL,
+browser history and server logs. An email-only step offers only an email
+address. The manual **Text** override requires POST without a conflicting submit
+button method.
 
 ### Website passkey prototype
 
@@ -332,10 +342,12 @@ Set `PL_WEB_EXTENSION_WEBAUTHN_RP_ID` to the server's WebAuthn RP ID when it
 differs from the API hostname. The server URL determines network permissions and
 CSP. The manifest declares top-level content scripts for HTTPS sites and HTTP
 localhost. With site access granted, Padloc loads its autofill script, passkey
-bridge and WebAuthn wrapper at document start. Hiding the button also disables
-the on-page shortcuts and authenticator setup prompt. It leaves site access,
-WebAuthn and extension-initiated fills available. Standard builds expose no
-extension resources to websites. The local Chromium experiment exposes only
+bridge and WebAuthn wrapper at document start. Chromium injects only the
+isolated autofill script into HTTPS subframes and uses `webNavigation` to verify
+parent and child document identities before filling. Hiding the button also
+disables the on-page shortcuts and authenticator setup prompt. It leaves site
+access, WebAuthn and extension-initiated fills available. Standard builds expose
+no extension resources to websites. The local Chromium experiment exposes only
 `inline.html`.
 
 ## Biometric authentication configuration

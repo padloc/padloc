@@ -121,9 +121,9 @@ function startWorker(
             onActivated: event(),
             query: async () => [tab],
             get: async () => tab,
-            sendMessage: async (id: number, msg: any, options: any) => {
+            sendMessage: async (id: number, msg: any, options: any): Promise<boolean | number[][] | undefined> => {
                 assert.equal(id, 1);
-                assert.equal(options.frameId, 0);
+                assert.equal(options.frameId, msg.testFrame?.frameId ?? 0);
                 if (msg.type === "refreshLauncher") {
                     notifications.push(msg);
                     return;
@@ -141,6 +141,7 @@ function startWorker(
                         origin: new URL(tab.url).origin,
                         documentLifecycle: "active",
                         documentId: "top-document",
+                        ...msg.testFrame,
                     },
                     onDisconnect: event(),
                     onMessage,
@@ -651,6 +652,100 @@ describe("built MV3 worker lifecycle", function () {
             tab.url = original;
             worker.setAction("login");
             worker.setFocused("username");
+        }
+    });
+
+    it("requires a trusted selection for each embedded origin and rechecks visibility and document identity", async function () {
+        if (browserTarget !== "chromium") return this.skip();
+        const { runtime, tabs } = worker.browser;
+        const tab = await tabs.get();
+        const top = {
+            frameId: 0,
+            documentId: "root",
+            frameType: "outermost_frame",
+            documentLifecycle: "active",
+            parentFrameId: -1,
+            url: tab.url,
+        };
+        const frame = {
+            frameId: 4,
+            documentId: "child",
+            parentDocumentId: "root",
+            url: "https://identity.example.com/login",
+            origin: "https://identity.example.com",
+        };
+        const child = { ...frame, documentLifecycle: "active", parentFrameId: 0, frameType: "sub_frame" };
+        const navigation = { getAllFrames: async () => [top, child] };
+        Object.assign(worker.browser, { webNavigation: navigation });
+        const original = tabs.sendMessage;
+        let visible = true;
+        const before = worker.fills.length;
+        tabs.sendMessage = async (id, msg, opts) => {
+            if (msg.type === "watchFrame") return opts.documentId === top.documentId;
+            if (msg.type === "locateFrame") return opts.documentId === frame.documentId ? [[50, 50]] : false;
+            if (msg.type === "verifyFrame") return visible && opts.documentId === top.documentId;
+            if (opts.frameId === 0) return false;
+            assert.equal(opts.documentId, frame.documentId);
+            return original(id, { ...msg, testFrame: frame }, opts);
+        };
+        const open = async (sidebar: boolean) => {
+            const onMessage = event(),
+                onDisconnect = event(),
+                messages: any[] = [];
+            runtime.onConnect.emit({
+                name: sidebar ? "padloc-sidebar-picker" : "padloc-login-picker",
+                sender: { id: runtime.id, url: runtime.getURL(sidebar ? "sidebar.html" : "popup.html") },
+                onMessage,
+                onDisconnect,
+                postMessage: (msg: unknown) => messages.push(msg),
+                disconnect: () => onDisconnect.emit(),
+            });
+            onMessage.emit({
+                tabId: tab.id,
+                windowId: tab.windowId,
+                url: tab.url,
+                unlockId: session[unlockStateKey].unlockId,
+                field: sidebar ? { token: "field", action: "login", frame } : undefined,
+            });
+            await flush();
+            const choice = messages[0]?.bindings.find((item: any) => item.action === "login");
+            return {
+                choice,
+                select: async (approval?: string) => {
+                    onMessage.emit(approval ? { id: choice.id, approval } : choice.id);
+                    await flush();
+                    onDisconnect.emit();
+                    return messages[1]?.result;
+                },
+            };
+        };
+        try {
+            const unapproved = await open(true);
+            assert.equal(unapproved.choice.confirmOrigin, frame.origin);
+            assert.equal(await unapproved.select(), "changed");
+            const changed = await open(false);
+            child.documentId = "replacement";
+            assert.equal(await changed.select("always"), "changed");
+            child.documentId = frame.documentId;
+            const hidden = await open(false);
+            visible = false;
+            assert.equal(await hidden.select("always"), "changed");
+            visible = true;
+            assert.equal(worker.fills.length, before);
+            assert.equal(await (await open(true)).select("once"), "filled");
+            assert.equal(worker.fills.pop().password, "test-only-secret");
+            const remember = await open(false);
+            assert.equal(remember.choice.confirmOrigin, frame.origin);
+            assert.equal(await remember.select("always"), "filled");
+            worker.fills.pop();
+            const allowed = await open(true);
+            assert.equal(allowed.choice.confirmOrigin, undefined);
+            assert.equal(await allowed.select(), "filled");
+            assert.equal(worker.fills.pop().password, "test-only-secret");
+        } finally {
+            tabs.sendMessage = original;
+            Reflect.deleteProperty(worker.browser, "webNavigation");
+            for (const key of Object.keys(local)) if (key.startsWith("frameApproval:")) delete local[key];
         }
     });
 

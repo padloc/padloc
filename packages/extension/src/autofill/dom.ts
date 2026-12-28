@@ -58,6 +58,7 @@ function isAccountIdentifier(input: HTMLInputElement) {
     const hint = input.getAttribute("autocomplete")?.trim() || "";
     return (
         /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i.test(hint) ||
+        (input.type === "text" && input.name === "username" && hint === "email" && isPostForm(input)) ||
         (input.type === "email" && input.name === "username" && /^(?:section-\S+\s+)?email\s+webauthn$/i.test(hint))
     );
 }
@@ -66,6 +67,7 @@ function isAccountIdentifier(input: HTMLInputElement) {
 function isPasswordHelper(el: Element) {
     if (!(el instanceof HTMLInputElement) || el.type !== "password" || el.value || !el.parentElement) return false;
     const hint = el.getAttribute("autocomplete");
+    if (hint === "off" && !el.name && !el.id && getComputedStyle(el).display === "none") return true;
     if (hint !== null && hint !== "current-password") return false;
     const inputStyle = getComputedStyle(el);
     if (inputStyle.display === "none") return true;
