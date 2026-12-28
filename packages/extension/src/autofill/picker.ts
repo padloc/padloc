@@ -168,7 +168,7 @@ export class LoginPicker {
                 }
                 const target = session;
                 const unlockId = unlock.unlockId;
-                const refs = this.candidates(target, target.allowText);
+                const refs = this.candidates(target, target.allowText, this.app.settings.extensionAutofillFromApp);
                 if (!refs.size) {
                     target.close();
                     port.postMessage({ origin: target.origin, action: target.action, bindings: [] });
@@ -181,7 +181,8 @@ export class LoginPicker {
                     if (id && typeof id === "object" && "preview" in id) {
                         const role = id.preview;
                         if (role === null) return target.preview(null);
-                        if (!isPreviewRole(role) || !roles.has(role) || !this.app.settings.extensionHighlight) return;
+                        if (!isPreviewRole(role) || !roles.has(role) || !this.app.settings.extensionAutofillFromApp)
+                            return;
                         void this.run(async () => {
                             if (closed || version !== generation || !target.active) return;
                             const state = await this.restore();
@@ -190,7 +191,7 @@ export class LoginPicker {
                             if (
                                 !closed &&
                                 version === generation &&
-                                this.app.settings.extensionHighlight &&
+                                this.app.settings.extensionAutofillFromApp &&
                                 isValidUnlockState(state, this.app.account?.id) &&
                                 active.active &&
                                 active.windowId === tab.windowId &&
@@ -485,7 +486,8 @@ export class LoginPicker {
                 if (!(await active())) return false;
                 const refs = this.candidates(
                     { origin, action: field.action, request: field.request },
-                    field.allowText === true
+                    field.allowText === true,
+                    this.app.settings.extensionAutofillFromApp
                 );
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
@@ -606,9 +608,13 @@ export class LoginPicker {
         }));
     }
 
-    private candidates(target: Pick<FillSession, "origin" | "action" | "request">, allowText: boolean) {
+    private candidates(
+        target: Pick<FillSession, "origin" | "action" | "request">,
+        allowText: boolean,
+        includeFields = true
+    ) {
         const refs = new Map<string, Candidate>();
-        for (const vault of passkeyVaults(this.app)) {
+        for (const vault of includeFields ? passkeyVaults(this.app) : []) {
             for (const item of vault.items) {
                 for (const option of loginOptions(item, target.origin, target.action, allowText)) {
                     const id = crypto.randomUUID();
@@ -696,6 +702,9 @@ export class LoginPicker {
         source?: Runtime.Port | "inline"
     ): Promise<Outcome> {
         const picker = source && source !== "inline" && source.name === pickerPort ? source : undefined;
+        // Inline actions and keyboard shortcuts are independent of the app preference.
+        const allowed = () => !source || source === "inline" || this.app.settings.extensionAutofillFromApp;
+        if (!allowed()) return "changed";
         const unlock = await this.restore();
         if (!unlock || unlock.unlockId !== unlockId) return "changed";
         if (ref.action === "passkey") return "changed";
@@ -733,7 +742,7 @@ export class LoginPicker {
                         : undefined,
             },
             unlock.expiresAt,
-            () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id),
+            () => allowed() && lookup() === item && isValidUnlockState(unlock, this.app.account?.id),
             picker
         );
         if (outcome === "filled") await this.app.updateLastUsed(item).catch(() => {});

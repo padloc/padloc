@@ -46,11 +46,14 @@ export class ListSession {
     // Rebind only the same item versions, without asking for another fill.
     rebind() {
         if (this.closed || !this.suggestions || this.app.state.locked) return;
+        const suggestions = this.app.settings.extensionAutofillFromApp
+            ? this.suggestions
+            : { ...this.suggestions, bindings: this.suggestions.bindings.filter((ref) => ref.action === "passkey") };
         const actions = listActions(
             this.app,
-            this.suggestions,
+            suggestions,
             this.choose,
-            this.app.settings.extensionHighlight ? (this.field ? this.highlight : this.popupHighlight) : undefined,
+            this.field ? this.highlight : this.popupHighlight,
             // The popup owns keyboard focus. Its probe can identify the last
             // active input for a fill, but only the sidebar observes live focus.
             !!this.field && this.pageFocused
@@ -148,7 +151,7 @@ export class ListSession {
             !this.closed &&
             !this.busy &&
             this.current(detailItemId) &&
-            this.app.settings.extensionHighlight &&
+            this.app.settings.extensionAutofillFromApp &&
             document.hasFocus() &&
             document.visibilityState === "visible"
         ) {
@@ -169,6 +172,8 @@ export class ListSession {
             !event.isTrusted ||
             this.busy ||
             this.closed ||
+            (!this.app.settings.extensionAutofillFromApp &&
+                !this.suggestions?.bindings.some((binding) => binding.id === id && binding.action === "passkey")) ||
             !this.current(detailItemId) ||
             !document.hasFocus() ||
             document.visibilityState !== "visible"

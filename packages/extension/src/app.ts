@@ -9,7 +9,7 @@ import { Dialog } from "@padloc/app/src/elements/dialog";
 import { App } from "@padloc/app/src/elements/app";
 import { debounce } from "@padloc/core/src/util";
 import { bytesToBase64, base64ToBytes } from "@padloc/core/src/encoding";
-import { restrictStorageAccess } from "./storage";
+import { appAutofillChange, restrictStorageAccess } from "./storage";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import { PasskeyApprovalDialog, verifyInline } from "./passkeys/dialog";
@@ -134,7 +134,7 @@ export class ExtensionApp extends App {
                 ? (role, detailItemId) => {
                       let active = true;
                       void this._checkSidebar().then((valid) => {
-                          if (valid && active && current(detailItemId) && this.app.settings.extensionHighlight)
+                          if (valid && active && current(detailItemId) && this.app.settings.extensionAutofillFromApp)
                               this._sidebar?.highlight(field.token, role);
                       });
                       return () => {
@@ -300,6 +300,18 @@ export class ExtensionApp extends App {
         }
     }
 
+    private _onSettingsChanged = (changes: Record<string, browser.Storage.StorageChange>, area: string) => {
+        if (area !== "local" || location.search) return;
+        const enabled = appAutofillChange(this.app.state, changes);
+        if (enabled === undefined) return;
+        this.app.settings.extensionAutofillFromApp = enabled;
+        this._savedCode = undefined;
+        this._listSession?.close();
+        this.app.publish();
+        if (this._sidebar) void this._sidebar.refresh();
+        else if (!isSidebar) void this._offerLogin(true);
+    };
+
     private _onMessage = (msg: unknown, sender: Runtime.MessageSender) => {
         if (sender.id !== browser.runtime.id || sender.tab) return;
         // A popup or biometric handoff can unlock a previously locked sidebar.
@@ -373,6 +385,7 @@ export class ExtensionApp extends App {
     connectedCallback() {
         this.addEventListener("before-biometric-auth", this._beforeBiometricAuth);
         browser.runtime.onMessage.addListener(this._onMessage);
+        browser.storage.onChanged.addListener(this._onSettingsChanged);
         document.addEventListener("click", this._activity);
         document.addEventListener("keydown", this._activity);
         document.addEventListener("visibilitychange", this._visibilityChanged);
@@ -388,6 +401,7 @@ export class ExtensionApp extends App {
     disconnectedCallback() {
         this.removeEventListener("before-biometric-auth", this._beforeBiometricAuth);
         browser.runtime.onMessage.removeListener(this._onMessage);
+        browser.storage.onChanged.removeListener(this._onSettingsChanged);
         document.removeEventListener("click", this._activity);
         document.removeEventListener("keydown", this._activity);
         document.removeEventListener("visibilitychange", this._visibilityChanged);

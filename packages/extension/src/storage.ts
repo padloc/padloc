@@ -1,6 +1,17 @@
 import { Storage, Storable, StorableConstructor, StorageListOptions, StorageQuery } from "@padloc/core/src/storage";
 import { Err, ErrorCode } from "@padloc/core/src/error";
 import browser, { Storage as BrowserStorage } from "webextension-polyfill";
+import type { AppState, Settings } from "@padloc/core/src/app";
+
+// Keep other open views and the worker in sync without replacing their decrypted state.
+export function appAutofillChange(state: AppState, changes: Record<string, BrowserStorage.StorageChange>) {
+    const change = changes[`${state.kind}_${state.id}`];
+    if (!change) return;
+    const enabled = (value: unknown) =>
+        (value as { settings?: Settings } | undefined)?.settings?.extensionAutofillFromApp ?? true;
+    const next = enabled(change.newValue);
+    if (next !== enabled(change.oldValue)) return next;
+}
 
 // Both the worker and the extension UI can start first. Apply the policy
 // before either loads account state. Some browsers lack setAccessLevel.

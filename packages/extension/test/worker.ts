@@ -1064,7 +1064,71 @@ describe("built MV3 worker lifecycle", function () {
         });
     });
 
-    it("previews only opted-in popup roles without consuming a choice or prolonging unlock", async () => {
+    function setAppAutofill(enabled: boolean) {
+        const oldValue = { settings: { ...local[stateKey].settings } };
+        local[stateKey].settings.extensionAutofillFromApp = enabled;
+        worker.browser.storage.onChanged.emit({ [stateKey]: { oldValue, newValue: local[stateKey] } }, "local");
+    }
+
+    it("revokes existing popup and sidebar fills and stops offering fields when disabled", async () => {
+        const { runtime, tabs } = worker.browser;
+        const tab = await tabs.get();
+        const before = worker.fills.length;
+        const request = { operation: "get", challenge: "AQID", rpId: "example.com", allowCredentials: [] };
+        try {
+            for (const sidebar of isSafari ? [false] : [false, true]) {
+                const open = async (totp: boolean) => {
+                    const action = totp ? "totp" : "login";
+                    const field = totp ? { action, token: "test" } : { action, token: "test", request };
+                    worker.setAction(action);
+                    worker.setRequest(totp ? undefined : request);
+                    const onMessage = event(),
+                        onDisconnect = event(),
+                        messages: any[] = [];
+                    runtime.onConnect.emit({
+                        name: sidebar ? "padloc-sidebar-picker" : "padloc-login-picker",
+                        sender: { id: runtime.id, url: runtime.getURL(sidebar ? "sidebar.html" : "popup.html") },
+                        onMessage,
+                        onDisconnect,
+                        postMessage: (msg: unknown) => messages.push(msg),
+                        disconnect: () => onDisconnect.emit(),
+                    });
+                    onMessage.emit({
+                        unlockId: session[unlockStateKey].unlockId,
+                        tabId: tab.id,
+                        windowId: tab.windowId,
+                        url: tab.url,
+                        field: sidebar ? field : undefined,
+                    });
+                    await flush();
+                    return { messages, onMessage, onDisconnect };
+                };
+                for (const role of ["username", "password", "login", "totp"]) {
+                    const old = await open(role === "totp");
+                    const choice = old.messages[0].bindings.find((ref: any) => ref.action === role);
+                    setAppAutofill(false);
+                    old.onMessage.emit(choice.id);
+                    await flush();
+                    assert.equal(old.messages[1].result, "changed");
+                    assert.equal(worker.fills.length, before);
+                    old.onDisconnect.emit();
+                    const disabled = await open(role === "totp");
+                    assert.deepEqual(
+                        Array.from(disabled.messages[0].bindings, (ref: any) => ref.action),
+                        role === "totp" ? [] : ["passkey"]
+                    );
+                    disabled.onDisconnect.emit();
+                    setAppAutofill(true);
+                }
+            }
+        } finally {
+            worker.setAction("login");
+            worker.setRequest(undefined);
+            setAppAutofill(true);
+        }
+    });
+
+    it("previews only enabled popup roles without consuming a choice or prolonging unlock", async () => {
         const { runtime, tabs } = worker.browser;
         const tab = await tabs.get();
         const onMessage = event(),
@@ -1083,11 +1147,11 @@ describe("built MV3 worker lifecycle", function () {
         onMessage.emit({ unlockId: session[unlockStateKey].unlockId, tabId: tab.id, url: tab.url });
         await flush();
         const preview = (role: unknown) => onMessage.emit({ preview: role });
+        setAppAutofill(false);
         preview("login");
         await flush();
         assert.equal(worker.previews.length, 0);
-        local[stateKey].settings.extensionHighlight = true;
-        await worker.message({ type: "state-changed" });
+        setAppAutofill(true);
         try {
             for (const role of ["passkey", "totp", "constructor", messages[0].bindings[0].id]) {
                 preview(role);
@@ -1125,8 +1189,7 @@ describe("built MV3 worker lifecycle", function () {
         } finally {
             tab.active = true;
             onDisconnect.emit();
-            local[stateKey].settings.extensionHighlight = false;
-            await worker.message({ type: "state-changed" });
+            setAppAutofill(true);
         }
     });
 

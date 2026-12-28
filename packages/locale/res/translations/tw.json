@@ -2276,7 +2276,11 @@
     ""
   ],
   [
-    "The popup closes when you click outside it. The sidebar stays open as you browse.",
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    ""
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
     ""
   ],
   [
@@ -2288,11 +2292,11 @@
     ""
   ],
   [
-    "Show suggestions when you click the Padloc button or focus a sign-in field. You can also hide the button.",
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
     ""
   ],
   [
-    "Choose when the Padloc button appears in sign-in fields.",
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
     ""
   ],
   [
@@ -2316,15 +2320,15 @@
     "取得焦點時"
   ],
   [
-    "Autofill",
-    "自動填寫"
-  ],
-  [
-    "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field.",
+    "Autofill From App",
     ""
   ],
   [
-    "Highlight matching inputs on hover",
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    ""
+  ],
+  [
+    "Enable Auto-Fill",
     ""
   ],
   [

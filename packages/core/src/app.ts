@@ -78,7 +78,7 @@ export class Settings extends Serializable {
     extensionBadge = true;
     extensionInline: "always" | "focus" | "click" | "never" = "focus";
     extensionInlineAction: "sidebar" | "popup" = "sidebar";
-    extensionHighlight = false;
+    extensionAutofillFromApp = true;
     /** Unmask Fields on hover */
     unmaskFieldsOnHover = true;
 

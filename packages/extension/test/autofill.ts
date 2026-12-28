@@ -2,7 +2,7 @@ import jsQR from "jsqr";
 import sharp from "sharp";
 import { setupCandidate } from "../src/autofill/totp-launcher";
 import { parseSetup, destinations, saveSetup } from "../src/autofill/totp-setup";
-import type { App } from "@padloc/core/src/app";
+import { Settings, type App } from "@padloc/core/src/app";
 import { Passkey } from "@padloc/core/src/passkey";
 import { readFileSync } from "fs";
 import { resolve } from "path";
@@ -21,6 +21,22 @@ import { canAutofill, listActions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
 import { prepare, detectLogin, supportsPasskeyAutofill } from "../src/autofill/dom";
+
+describe("in-app autofill preference", () => {
+    it("defaults to on regardless of the previous highlight preference and preserves an explicit opt-out", () => {
+        assert.equal(new Settings().extensionAutofillFromApp, true);
+        for (const enabled of [true, false]) {
+            const settings = new Settings().fromRaw({ extensionHighlight: enabled, extensionInline: "click" });
+            assert.equal(settings.extensionAutofillFromApp, true);
+            settings.extensionAutofillFromApp = false;
+            const raw = settings.toRaw();
+            assert.ok(!("extensionHighlight" in raw));
+            const loaded = new Settings().fromRaw({ ...raw, extensionHighlight: enabled });
+            assert.equal(loaded.extensionAutofillFromApp, false);
+            assert.equal(loaded.extensionInline, "click");
+        }
+    });
+});
 
 describe("inline picker placement", () => {
     const username = { left: 20, top: 200, right: 320, bottom: 240 };

@@ -28,7 +28,7 @@ import { BackgroundPlatform } from "./background-platform";
 import { FetchSender } from "./fetch";
 import { isMessage, Message } from "./message";
 import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "./unlock-state";
-import { ExtensionSessionStorage, restrictStorageAccess } from "./storage";
+import { appAutofillChange, ExtensionSessionStorage, restrictStorageAccess } from "./storage";
 import { managePort } from "./passkeys/verification-protocol";
 import { LocalVerification } from "./passkeys/local-verification";
 import { PasskeyProvider } from "./passkeys/provider";
@@ -230,6 +230,8 @@ class ExtensionBackground {
                 this._refreshLaunchers();
             }
             const state = this.app.state;
+            const enabled = appAutofillChange(state, changes);
+            if (enabled !== undefined) this.app.settings.extensionAutofillFromApp = enabled;
             const change = changes[`${state.kind}_${state.id}`];
             type StoredState = { settings?: { extensionInline?: unknown; extensionInlineAction?: unknown } };
             const before = (change?.oldValue as StoredState | undefined)?.settings;

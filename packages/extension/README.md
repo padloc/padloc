@@ -151,8 +151,12 @@ is visible. The shortcuts appear on the corresponding buttons and apply to the
 displayed item. Plain text, one-time codes and passkeys require explicit
 selection.
 
-**Highlight matching inputs on hover** is off by default. When enabled, hovering
-a fillable field in the popup or sidebar briefly outlines its input on the page.
+**Settings → Extension → Autofill From App → Enable Auto-Fill** controls
+username, password and 2FA fills in the popup and sidebar. It is on by default.
+When off, fields keep their normal actions, such as copying. The inline menu,
+keyboard shortcuts, browser context menu and passkey sign-in remain available.
+
+When enabled, hovering a fillable field briefly outlines its input on the page.
 Hover over **Fill Login** at the start of the field list to preview both inputs.
 The site can observe this effect and infer that a matching field exists.
 Hovering never fills a value or moves focus.

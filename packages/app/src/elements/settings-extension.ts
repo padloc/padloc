@@ -107,9 +107,13 @@ export class SettingsExtension extends StateMixin(LitElement) {
                         ? html` <section class="vertically-margined">
                               <h2 class="padded uppercase semibold section-title">${$l("Open Padloc In")}</h2>
                               <div class="padded small subtle">
-                                  ${$l(
-                                      "The popup closes when you click outside it. The sidebar stays open as you browse."
-                                  )}
+                                  ${picker
+                                      ? $l(
+                                            'Choose where Padloc should open when you click the extension icon in the toolbar or select "Open In Padloc" from the autofill menu.'
+                                        )
+                                      : $l(
+                                            "Choose where Padloc should open when you click the extension icon in the toolbar."
+                                        )}
                               </div>
                               <pl-select
                                   .accessibleLabel=${$l("Open Padloc In")}
@@ -127,9 +131,11 @@ export class SettingsExtension extends StateMixin(LitElement) {
                         <div class="padded small subtle">
                             ${picker
                                 ? $l(
-                                      "Show suggestions when you click the Padloc button or focus a sign-in field. You can also hide the button."
+                                      "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc."
                                   )
-                                : $l("Choose when the Padloc button appears in sign-in fields.")}
+                                : $l(
+                                      "The auto-fill button appears next to supported input fields on the page and opens Padloc."
+                                  )}
                         </div>
                         <pl-select
                             .accessibleLabel=${label}
@@ -156,17 +162,17 @@ export class SettingsExtension extends StateMixin(LitElement) {
                         ></pl-select>
                     </section>
                     <section class="vertically-margined">
-                        <h2 class="padded uppercase semibold section-title">${$l("Autofill")}</h2>
+                        <h2 class="padded uppercase semibold section-title">${$l("Autofill From App")}</h2>
                         <div class="padded small subtle">
-                            ${$l(
-                                "Hover over a fillable field in Padloc to outline its input on the page. Websites can detect the highlight and infer that you have a matching field."
-                            )}
+                            ${$l("Fill supported usernames, passwords and 2FA codes from within the app.")}
                         </div>
                         <pl-toggle-button
-                            .active=${this.state.settings.extensionHighlight}
-                            .label=${$l("Highlight matching inputs on hover")}
+                            .active=${this.state.settings.extensionAutofillFromApp}
+                            .label=${$l("Enable Auto-Fill")}
                             @change=${(e: Event) =>
-                                this.app.setSettings({ extensionHighlight: (e.currentTarget as ToggleButton).active })}
+                                this.app.setSettings({
+                                    extensionAutofillFromApp: (e.currentTarget as ToggleButton).active,
+                                })}
                             reverse
                         ></pl-toggle-button>
                     </section>
