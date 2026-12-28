@@ -1,6 +1,5 @@
 import { Serializable } from "./encoding";
 import { Err, ErrorCode } from "./error";
-import { getPath } from "./util";
 
 /**
  * Base class for objects intended to be used in conjunction with an
@@ -43,6 +42,12 @@ export interface StorageListOptions {
     query?: StorageQuery;
     orderBy?: string;
     orderByDirection?: "asc" | "desc";
+}
+
+export function getPath(obj: any, path: string): any {
+    const [prop, ...rest] = path.split(".");
+    const sub = obj[prop];
+    return sub && rest.length ? getPath(sub, rest.join(".")) : sub;
 }
 
 export function filterByQuery<T>(obj: T, query: StorageQuery): boolean {

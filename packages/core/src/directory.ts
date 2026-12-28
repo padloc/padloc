@@ -1,5 +1,5 @@
 import { Serializable } from "./encoding";
-import type { Org, OrgID } from "./org";
+import type { OrgID } from "./org";
 
 /** Only these preferences can be supplied by a client. */
 export class UpdateDirectorySettingsParams extends Serializable {
@@ -36,22 +36,4 @@ export class DirectorySettings extends Serializable {
     lastOutcome: "" | "changed" | "unchanged" | "error" = "";
     lastPoll = "";
     recentErrors: DirectorySyncError[] = [];
-}
-
-export interface ManagedDirectoryEntries {
-    memberIds: Set<string>;
-    inactiveMemberIds: Set<string>;
-    groupIds: Set<string>;
-}
-
-export interface DirectoryService {
-    managed(orgId: OrgID): Promise<ManagedDirectoryEntries | undefined>;
-    reconcile?(org: Org): Promise<boolean>;
-    revision?(org: { id: OrgID; revision: string }): Promise<string>;
-    invalidateSuspensions?(org: Org, recoveredAccountId?: string): Promise<void>;
-    get(orgId: OrgID): Promise<DirectorySettings>;
-    update?(params: UpdateDirectorySettingsParams): Promise<DirectorySettings>;
-    rotate?(orgId: OrgID): Promise<DirectorySettings>;
-    disable(orgId: OrgID): Promise<void>;
-    delete(orgId: OrgID): Promise<void>;
 }

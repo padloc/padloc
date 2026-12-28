@@ -14,7 +14,9 @@ import { AccountProvisioning, OrgProvisioning, Provisioning } from "@padloc/core
 import { Session } from "@padloc/core/src/session";
 import { getOptional } from "@padloc/core/src/storage";
 import { getIdFromEmail } from "@padloc/core/src/util";
-import { DirectoryLinks, DirectoryStore } from "@padloc/server/src/directory";
+import { Controller } from "@padloc/core/src/server";
+import { assertDirectorySyncDisabled } from "@padloc/server/src/directory";
+import { DirectoryLinks, DirectoryRevision } from "../src/directory-store";
 import { ScimConfig, ScimDirectory } from "../src/scim-data";
 import { init } from "@padloc/server/src/runtime";
 import { EnterpriseConfig } from "../src/config";
@@ -114,37 +116,42 @@ suite("Directory writes", () => {
         assert.ok((await read()).isSuspended({ email }));
     });
 
-    test("Community protects existing entries and can revoke sync before a return to Enterprise", async () => {
+    test("Enterprise without a provider can revoke sync before a safe downgrade and reconnection", async () => {
         const { send, read, owner, storage, server, settings, configure } = await setup();
         const { data } = await send("POST", "Users", user);
         const group = await send("POST", "Groups", { displayName: "Design", members: [{ value: data.id }] });
-        const enterprise = server.directory;
-        server.directory = new DirectoryStore(storage);
-        const status = await owner.getDirectorySettings("org");
+        await assert.rejects(assertDirectorySyncDisabled(storage), /disable Directory Sync/);
+        const config = new EnterpriseConfig().fromEnv({ PL_DIRECTORY_PROVIDERS: "" });
+        const services = await new EnterpriseExtension(config).initialize(storage, { dryRun: true });
+        const offline = services.createController!(server, owner.context);
+        const status = await offline.getDirectorySettings("org");
         assert.ok(status.enabled && status.lastUpdate);
         assert.equal(status.secretToken, "");
         assert.equal(status.url, "");
         assert.equal(status.canRotate, false);
-        assert.equal((await owner.getAuthInfo()).supportsDirectorySync, false);
-        await assert.rejects(configure(), { code: ErrorCode.NOT_SUPPORTED });
-        const protectedSpace = await read();
+        assert.equal((await offline.getAuthInfo()).supportsDirectorySync, false);
+        await assert.rejects(offline.updateDirectorySettings(new UpdateDirectorySettingsParams({ orgId: "org" })), {
+            code: ErrorCode.NOT_SUPPORTED,
+        });
+        const protectedSpace = await offline.getOrg("org");
         assert.ok(protectedSpace.getMember({ email })?.directoryManaged);
         assert.ok(protectedSpace.getGroup("Design")?.directoryManaged);
         protectedSpace.groups[0].members = [];
-        await assert.rejects(owner.updateOrg(protectedSpace), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
+        await assert.rejects(offline.updateOrg(protectedSpace), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
 
-        await owner.disableDirectorySync("org");
+        await offline.disableDirectorySync("org");
+        await assertDirectorySyncDisabled(storage);
+        const community = new Controller(server, owner.context);
         assert.equal((await send("GET", "Users")).status, 400);
-        const draft = await read();
+        const draft = await community.getOrg("org");
         assert.ok(!draft.groups[0].directoryManaged && !draft.getMember({ email })!.directoryManaged);
         draft.groups = [];
         draft.members = [draft.members[0]];
-        const local = await owner.updateOrg(draft);
+        const local = await community.updateOrg(draft);
         local.groups.push(new Group({ name: "Design" }));
         local.members.push(new OrgMember({ email, status: OrgMemberStatus.Provisioned, name: "Local" }));
-        await owner.updateOrg(local);
+        await community.updateOrg(local);
 
-        server.directory = enterprise;
         const restored = await configure();
         assert.notEqual(restored.secretToken, settings.secretToken);
         const space = await read();
@@ -160,19 +167,19 @@ suite("Directory writes", () => {
     test("edits without a provider preserve identity and prevent a later automatic reactivation", async () => {
         const { send, read, owner, storage, server } = await setup();
         const { data } = await send("POST", "Users", { ...user, active: false });
-        const enterprise = server.directory;
-        server.directory = new DirectoryStore(storage);
+        const config = new EnterpriseConfig().fromEnv({ PL_DIRECTORY_PROVIDERS: "" });
+        const services = await new EnterpriseExtension(config).initialize(storage, { dryRun: true });
+        const offline = services.createController!(server, owner.context);
         const account = await storage.get(Account, "member");
         account.email = "moved@example.test";
         await storage.save(account);
         const org = await storage.get(Org, "org");
-        await owner.updateMetaData(org);
+        await offline.updateMetaData(org);
         await storage.save(org);
-        const changed = await read();
+        const changed = await offline.getOrg("org");
         assert.ok(changed.getMember(account)?.directorySuspended);
         changed.invites.push(new Invite(account.email.toUpperCase()));
-        await assert.rejects(owner.updateOrg(changed), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
-        server.directory = enterprise;
+        await assert.rejects(offline.updateOrg(changed), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
         assert.equal((await send("PATCH", "Users/" + data.id, active(true))).status, 200);
         const restored = (await read()).getMember(account)!;
         assert.ok(restored.directoryManaged && !restored.directorySuspended);
@@ -180,23 +187,94 @@ suite("Directory writes", () => {
     });
 
     test("a local suspension in Community supersedes the earlier directory suspension", async () => {
-        const { send, read, owner, storage, server, sync, configure } = await setup();
+        const { send, read, owner, server, sync, configure } = await setup();
         const { data } = await send("POST", "Users", { ...user, active: false });
-        const enterprise = server.directory;
-        server.directory = new DirectoryStore(storage);
         await owner.disableDirectorySync("org");
-        const draft = await read();
+        const community = new Controller(server, owner.context);
+        const draft = await community.getOrg("org");
         draft.getMember({ email })!.status = OrgMemberStatus.Active;
-        const local = await owner.updateOrg(draft);
+        const local = await community.updateOrg(draft);
         local.getMember({ email })!.status = OrgMemberStatus.Suspended;
-        await owner.updateOrg(local);
+        await community.updateOrg(local);
 
-        server.directory = enterprise;
         await configure();
         await sync.userUpdated({ id: data.id, email, active: true }, "org");
         const member = (await read()).getMember({ email })!;
         assert.ok(member.directoryManaged && !member.directorySuspended);
         assert.equal(member.status, OrgMemberStatus.Suspended);
+    });
+
+    test("a Space edit reads the directory policy once and the next edit sees changed scopes", async () => {
+        const { send, read, owner, storage, configure } = await setup();
+        await send("POST", "Groups", { displayName: "Design" });
+        const draft = await read();
+        const get = storage.get.bind(storage);
+        let configReads = 0;
+        storage.get = async (cls, id) => {
+            const record = await get(cls, id);
+            if (record.kind === "directoryconfig") configReads++;
+            return record;
+        };
+        const saved = await owner.updateOrg(draft);
+        assert.ok(saved.groups[0].directoryManaged);
+        assert.equal(configReads, 1);
+        await configure(true, false);
+        const next = await read();
+        next.groups = [];
+        assert.equal((await owner.updateOrg(next)).groups.length, 0);
+    });
+
+    test("disconnect publishes the final revision even after the last managed entry disappears", async () => {
+        const { send, read, owner, storage, server } = await setup();
+        const { data } = await send("POST", "Groups", { displayName: "Temporary" });
+        assert.equal((await send("DELETE", "Groups/" + data.id)).status, 204);
+        const before = (await read()).revision;
+        const stored = await storage.get(Account, "owner");
+        assert.notEqual(stored.orgs[0].revision, before);
+        assert.equal((await owner.getAccount()).orgs[0].revision, before);
+        assert.equal((await owner.updateAccount(stored)).orgs[0].revision, before);
+        assert.notEqual((await storage.get(Account, "owner")).orgs[0].revision, before);
+
+        await owner.disableDirectorySync("org");
+        assert.equal(await getOptional(storage, DirectoryRevision, "org"), undefined);
+        await assertDirectorySyncDisabled(storage);
+        const current = (await read()).revision;
+        for (const id of ["owner", "member"]) {
+            const account = await storage.get(Account, id);
+            const community = new Controller(server, { ...owner.context, account });
+            assert.equal((await community.getAccount()).orgs[0].revision, current);
+        }
+    });
+
+    test("a profile rename returns the Space revision that replaced the directory revision", async () => {
+        const { send, read, owner, storage } = await setup();
+        await send("POST", "Groups", { displayName: "Design" });
+        const account = await owner.getAccount();
+        const before = account.orgs[0].revision;
+        account.name = "Changed name";
+        const updated = await owner.updateAccount(account);
+        const current = (await read()).revision;
+        assert.notEqual(current, before);
+        assert.equal(updated.orgs[0].revision, current);
+        assert.equal((await storage.get(Account, "owner")).orgs[0].revision, current);
+    });
+
+    test("a failed disconnect keeps the connection, revision and account summaries together", async () => {
+        const { owner, storage, send, read, settings } = await setup();
+        await send("POST", "Groups", { displayName: "Design" });
+        const before = (await read()).revision;
+        const stored = await storage.get(Account, "owner");
+        const save = storage.save.bind(storage);
+        storage.save = async (value) => {
+            if (value instanceof Org) throw Error("failed Space write");
+            await save(value);
+        };
+        await assert.rejects(owner.disableDirectorySync("org"), /failed Space write/);
+        storage.save = save;
+        assert.equal((await owner.getDirectorySettings("org")).secretToken, settings.secretToken);
+        assert.equal((await storage.get(DirectoryRevision, "org")).revision, before);
+        assert.equal((await storage.get(Account, "owner")).orgs[0].revision, stored.orgs[0].revision);
+        await assert.rejects(assertDirectorySyncDisabled(storage), /disable Directory Sync/);
     });
 
     test("duplicate delivery records an attempt without advancing successful changes", async () => {

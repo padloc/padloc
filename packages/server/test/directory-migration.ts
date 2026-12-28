@@ -6,7 +6,9 @@ import { suite, test } from "mocha";
 import { Group, Org, OrgMember } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
 import { MemoryStorage } from "@padloc/core/src/storage";
-import { DirectoryStore } from "../src/directory";
+import { assertDirectorySyncDisabled } from "../src/directory";
+import { PadlocConfig } from "../src/config";
+import { init } from "../src/runtime";
 import { MigratingScimDirectory } from "../src/directory-migration";
 import { migrateSpaces, migrateEntryIds } from "../src/space-migration";
 import { BatchStorage } from "../src/storage/transaction";
@@ -55,6 +57,43 @@ suite("Space ID migration", () => {
 });
 
 suite("Directory migration on disk", () => {
+    test("Community startup refuses legacy and migrated connections before modifying the database", async () => {
+        const dir = await mkdtemp(join(tmpdir(), "padloc-downgrade-"));
+        const config = new PadlocConfig();
+        config.data.backend = "leveldb";
+        const options = (config.data.leveldb = Object.assign(new LevelDBStorageConfig(), { dir }));
+        config.attachments.backend = "memory";
+        const legacy = Object.assign(new Org(), {
+            id: "org",
+            members: [new OrgMember({ email: "legacy@example.test" })],
+            directory: { syncProvider: "scim", scim: { secret: "AQID", url: "https://example.test/tenant" } },
+        });
+        let db = new LevelDBStorage(options);
+        try {
+            await db.save(legacy);
+            await db.close();
+            for (const dryRun of [false, true]) {
+                await assert.rejects(init(config, undefined, { dryRun }), /Enterprise server.*disable Directory Sync/);
+            }
+            db = new LevelDBStorage(options);
+            assert.equal(await db["_db"].get("org_org"), legacy.toJSON());
+            await migrateSpaces(db);
+            const saved = await db["_db"].get("directoryconfig_org");
+            await db.close();
+            await assert.rejects(
+                init(config, undefined, { dryRun: false }),
+                /Enterprise server.*disable Directory Sync/
+            );
+            db = new LevelDBStorage(options);
+            assert.equal(await db["_db"].get("directoryconfig_org"), saved);
+            await db["_db"].put("directoryconfig_org", "unreadable");
+            await assert.rejects(assertDirectorySyncDisabled(db), /disable Directory Sync/);
+        } finally {
+            await db.close();
+            await rm(dir, { recursive: true, force: true });
+        }
+    });
+
     test("atomic directory writes roll back, serialize and survive reopening LevelDB", async () => {
         const dir = await mkdtemp(join(tmpdir(), "padloc-dir-batch-"));
         const config = Object.assign(new LevelDBStorageConfig(), { dir });
@@ -172,10 +211,10 @@ suite("Directory migration on disk", () => {
             assert.equal(await db["_db"].get("org_test"), original);
             assert.deepEqual((await db.get(OrgProvisioning, id)).metaData, { billing: "other" });
             assert.deepEqual((await db.get(MigratingScimDirectory, id)).users, users);
-            const store = new DirectoryStore(db);
-            await store.disable(id);
+            await assert.rejects(assertDirectorySyncDisabled(db), /disable Directory Sync/);
+            await db["_db"].del("directoryconfig_" + id);
             await migrateSpaces(db);
-            assert.equal((await store.get(id)).enabled, false);
+            await assertDirectorySyncDisabled(db);
         } finally {
             await db["_db"].close();
             await rm(dir, { recursive: true, force: true });

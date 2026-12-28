@@ -1,4 +1,4 @@
-import { DirectoryConnection, DirectoryLinks, DirectoryRevision } from "@padloc/server/src/directory";
+import { DirectoryConnection, DirectoryLinks, DirectoryRevision } from "./directory-store";
 import { Org, OrgMember, OrgMemberStatus, Group } from "@padloc/core/src/org";
 import { Controller } from "@padloc/core/src/server";
 import { emailKey, getIdFromEmail, uuid } from "@padloc/core/src/util";

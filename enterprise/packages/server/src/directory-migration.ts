@@ -1,6 +1,6 @@
 import { Org } from "@padloc/core/src/org";
 import { getOptional, Storage } from "@padloc/core/src/storage";
-import { DirectoryConnection } from "@padloc/server/src/directory";
+import { DirectoryConnection } from "./directory-store";
 import { MigratingScimDirectory } from "@padloc/server/src/directory-migration";
 import { legacyEmail } from "@padloc/server/src/scim-migration";
 import { directoryLinks } from "./directory-links";

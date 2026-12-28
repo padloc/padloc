@@ -1,15 +1,14 @@
 import { AuthServer, AuthType } from "@padloc/core/src/auth";
-import { DirectoryService } from "@padloc/core/src/directory";
 import { ChangeLogger, Logger, RequestLogger } from "@padloc/core/src/logging";
 import { Provisioner } from "@padloc/core/src/provisioning";
-import { Server } from "@padloc/core/src/server";
+import { Server, ServerHooks } from "@padloc/core/src/server";
 import { Storage } from "@padloc/core/src/storage";
 import { EnterpriseLoggingBackend, PadlocConfig } from "./config";
 
 export interface ServerServices {
     authServers?: AuthServer[];
     provisioner?: Provisioner;
-    directory?: DirectoryService;
+    createController?: ServerHooks["createController"];
     changeLogger?: ChangeLogger;
     requestLogger?: RequestLogger;
     onServerCreated?(server: Server): void | Promise<void>;

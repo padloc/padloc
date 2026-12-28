@@ -10,6 +10,12 @@ management and operational logging remain available here. Deployments using
 enterprise settings should use the enterprise entry point with their existing
 configuration and storage.
 
+Before switching from Enterprise, disable directory sync in every connected
+Space. Community refuses to start while a connection is active, including legacy
+SCIM settings. See
+[Switching to Community](../../enterprise/packages/server/README.md#switching-to-community)
+for the downgrade steps and how to disconnect without a running provider.
+
 ## How to use
 
 ### Through Docker

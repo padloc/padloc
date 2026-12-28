@@ -102,6 +102,10 @@ export class PostgresStorage implements Storage {
         this.schemaPool = new Pool({ ...this._connection, max: 1, idleTimeoutMillis: 1000 });
     }
 
+    async close() {
+        await Promise.all([this._pool.end(), this.schemaPool.end()]);
+    }
+
     async checkHealth() {
         const client = new Client({ ...this._connection, connectionTimeoutMillis: 2000, query_timeout: 2000 });
         await client.connect();
@@ -195,7 +199,15 @@ export class PostgresStorage implements Storage {
         { limit, offset, query: where, orderBy, orderByDirection = "asc" }: StorageListOptions = {}
     ): Promise<T[]> {
         const kind = new cls().kind;
-        await this._ensureTable(kind);
+        // Startup checks can list records before any schema changes are allowed.
+        const pending = this._ensuredTables.get(kind);
+        if (pending) {
+            await pending;
+        } else {
+            const { rows } = await this.db.query("SELECT to_regclass($1) AS name", [kind]);
+            if (!rows[0].name) return [];
+            this._ensuredTables.set(kind, Promise.resolve());
+        }
 
         let query = `SELECT data FROM ${kind}`;
 

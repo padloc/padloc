@@ -14,7 +14,7 @@ import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Server } from "@padloc/core/src/server";
 import { Session } from "@padloc/core/src/session";
 import { Request } from "@padloc/core/src/transport";
-import { DirectoryActivity, DirectoryLinks } from "@padloc/server/src/directory";
+import { DirectoryActivity, DirectoryLinks } from "../src/directory-store";
 import { ScimConfig, ScimDirectory } from "../src/scim-data";
 import { MigratingScimDirectory } from "@padloc/server/src/directory-migration";
 import { migrateSpaces } from "@padloc/server/src/space-migration";
@@ -164,7 +164,7 @@ suite("Organization SCIM credentials", () => {
         await server.storage.save(policy);
         const save = server.storage.save.bind(server.storage);
         server.storage.save = async (value) => {
-            if (value instanceof DirectoryLinks) throw new Error("interrupted");
+            if (value.kind === "directorylinks") throw new Error("interrupted");
             await save(value);
         };
         await assert.rejects(migrateSpaces(server.storage), /interrupted/);
@@ -180,6 +180,24 @@ suite("Organization SCIM credentials", () => {
         assert.equal(links.users[0].memberId, memberId);
         assert.equal(links.groups[0].groupId, groupId);
         assert.ok((await controller().getOrg(org.id)).getMember({ accountId: "member" })?.directorySuspended);
+    });
+
+    test("an Enterprise upgrade without a provider applies pending suspensions before disconnect", async () => {
+        policy.metaData.scim = {
+            users: [{ id: "original-user", userName: "member@example.test", active: false }],
+            groups: [],
+        };
+        await server.storage.save(policy);
+        const config = new EnterpriseConfig().fromEnv({ PL_DIRECTORY_PROVIDERS: "" });
+        const services = await new EnterpriseExtension(config).initialize(server.storage, { dryRun: false });
+        await migrateSpaces(server.storage);
+        await services.onServerCreated!(server);
+        const offline = services.createController!(server, controller().context);
+        assert.ok((await offline.getOrg(org.id)).getMember({ accountId: "member" })?.directorySuspended);
+        await offline.disableDirectorySync(org.id);
+        const member = (await offline.getOrg(org.id)).getMember({ accountId: "member" })!;
+        assert.equal(member.status, OrgMemberStatus.Suspended);
+        assert.ok(!member.directoryManaged);
     });
 
     test("only the active owner can manage sync, including after suspension", async () => {

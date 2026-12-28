@@ -1,4 +1,6 @@
 import { AuthType } from "@padloc/core/src/auth";
+import { EnterpriseController } from "./controller";
+import { DirectoryStore } from "./directory-store";
 import { ScimDirectoryService } from "./directory-service";
 import { uuid } from "@padloc/core/src/util";
 import { BasicProvisioner } from "@padloc/core/src/provisioning";
@@ -58,9 +60,13 @@ export class EnterpriseExtension implements ServerExtension {
             config.server.scimServerUrl = config.directory.scim.url;
         }
         const providers = config.directory.providers.map(() => new ScimServer(config.directory.scim, storage));
+        // Owners must be able to disconnect even after the provider has been removed.
+        const directory = providers.length
+            ? new ScimDirectoryService(storage, config.server.scimServerUrl)
+            : new DirectoryStore(storage);
         const services: ServerServices = {
             authServers: config.auth.types.includes(AuthType.Oauth) ? [new OauthServer(config.auth.oauth!)] : [],
-            directory: providers.length ? new ScimDirectoryService(storage, config.server.scimServerUrl) : undefined,
+            createController: (server, context) => new EnterpriseController(server, context, directory),
         };
 
         let startProvisioner: (() => Promise<void>) | undefined;
@@ -114,7 +120,8 @@ export class EnterpriseExtension implements ServerExtension {
                 provisioner instanceof DirectoryProvisioner ? provisioner : undefined
             );
             if (!dryRun) {
-                if (services.directory instanceof ScimDirectoryService) await finishDirectoryMigration(storage);
+                // Honor existing suspensions even when starting only to disconnect.
+                await finishDirectoryMigration(storage);
                 await startProvisioner?.();
                 for (const provider of providers) {
                     await provider.init();

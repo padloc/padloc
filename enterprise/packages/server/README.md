@@ -54,28 +54,43 @@ Upgrade the server before updating clients. Updated clients omit directory
 settings from Space edits, which older servers can interpret as disabling sync.
 
 Before upgrading, back up the database and stop older server instances sharing
-it. On normal startup, both editions move existing SCIM credentials and
-preferences into `directoryconfig` and users and groups into `directorydata`.
-Both records use the Space ID. The provider owns the contents of
-`directorydata`. Community uses the connection status and local membership IDs
-to enforce existing restrictions without interpreting the provider's data. The
-migration runs before listeners start and can resume after interruption. Dry
-runs skip it. Existing tenant URLs, tokens and resource IDs remain valid.
-Restoring an older server requires the matching pre-upgrade database backup.
+it. Use Enterprise to upgrade a database with active directory sync. The shared
+migration moves existing SCIM credentials and preferences into `directoryconfig`
+and users and groups into `directorydata`, both keyed by Space ID. It runs
+before listeners start and can resume after interruption. Dry runs skip the
+migration. Existing tenant URLs, tokens and resource IDs remain valid. Restoring
+an older server requires the matching pre-upgrade database backup.
 
 The first startup also assigns a UUID to each existing Space membership and
 group, including those in Spaces without directory sync. These IDs are
 independent of SCIM resource IDs. Vault access and member signatures continue to
 use Padloc account IDs.
 
-Only the active Space owner can manage directory sync in an updated client.
-Rotating the token invalidates the old one immediately. Update the identity
-provider with the replacement token. Disabling sync revokes the token and keeps
-the directory for reactivation. Deleting the Space removes both records. Servers
-advertise `directorySync` only when a provider is configured. If the provider is
-removed or the server switches to the community edition, the Space owner can
-still view previous activity and disable the saved connection. Issuing or
-viewing tokens requires the enterprise SCIM provider.
+Only the active Space owner can manage directory sync. Enterprise advertises
+`directorySync` only when a provider is configured. Issuing or viewing tokens
+requires the SCIM provider. Rotating the token invalidates the old one
+immediately. Update the identity provider with the replacement token.
+
+### Switching to Community
+
+Community checks for saved connections and legacy Spaces with SCIM enabled
+before running migrations. Both normal startup and a dry run fail if any
+connection is active, even when both sync scopes are off.
+
+1.  In Enterprise, have the owner of each connected Space turn off **Enable
+    Directory Sync** in Space settings. If the provider is unavailable, start
+    Enterprise with `PL_DIRECTORY_PROVIDERS=` (an empty value). Owners can still
+    view recent activity and disconnect without starting a SCIM listener.
+2.  Stop all Enterprise instances using the database. Remove Enterprise-only
+    settings, including `PL_DIRECTORY_PROVIDERS`.
+3.  Run `npm run server:start-dry` against the same database to check readiness,
+    then start Community. Avoid running both editions against the same database.
+
+Disabling sync revokes the token and refreshes the Space revision on member
+accounts in one transaction. The roster, identity links and activity remain
+available for reconnection. Members who were suspended when sync was disabled
+stay suspended until an owner reviews their access. Deleting a Space in either
+edition removes its saved directory data.
 
 ### Membership and recovery
 
@@ -136,10 +151,11 @@ enterprise server workspace, without the admin portal.
 
 ## Interfaces and licensing
 
-Community code defines the wire models and service interfaces. Enterprise code
-implements them and supplies services to the reusable community runtime. The
-community runtime never imports this workspace. Tests cover configuration
-isolation, composition, directory synchronization, and audit storage.
+Community code defines the wire models and server extension points. Enterprise
+supplies the controller that enforces directory rules and resolves Space
+revisions for account responses. The community runtime never imports this
+workspace. Tests cover configuration isolation, composition, directory
+synchronization, and audit storage.
 
 The [Padloc Enterprise Source License](../../../LICENSE-ENTERPRISE.txt) covers
 the enterprise server code. The Docker image includes the enterprise and

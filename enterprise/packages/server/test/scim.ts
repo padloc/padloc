@@ -3,7 +3,7 @@ import { assert } from "chai";
 import { request, Server } from "http";
 import { AddressInfo } from "net";
 import { Org } from "@padloc/core/src/org";
-import { DirectoryActivity } from "@padloc/server/src/directory";
+import { DirectoryActivity } from "../src/directory-store";
 import { ScimConfig, ScimDirectory } from "../src/scim-data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { bytesToBase64 } from "@padloc/core/src/encoding";

@@ -4,6 +4,8 @@ import { assert } from "chai";
 import { rejects } from "assert";
 import { Account } from "@padloc/core/src/account";
 import { Auth, AuthType } from "@padloc/core/src/auth";
+import { Controller, Server } from "@padloc/core/src/server";
+import { EnterpriseController } from "../src/controller";
 import { Session } from "@padloc/core/src/session";
 import { Org, OrgMember, OrgMemberStatus } from "@padloc/core/src/org";
 import { ChangeLogEntry } from "@padloc/core/src/logging";
@@ -20,6 +22,12 @@ import { ApiProvisioner } from "../src/provisioning/api";
 import { StripeProvisioner } from "../src/provisioning/stripe";
 import { AccountProvisioning, OrgProvisioning } from "@padloc/core/src/provisioning";
 import { getIdFromEmail } from "@padloc/core/src/util";
+
+function directoryFor(server: Server) {
+    const controller = server.makeController({ id: "directory-test" });
+    if (!(controller instanceof EnterpriseController)) throw Error("Enterprise controller expected");
+    return controller.directory;
+}
 
 function memoryConfig<T extends PadlocConfig>(config: T): T {
     config.data.backend = "memory";
@@ -89,7 +97,7 @@ suite("Server edition separation", () => {
 
     test("community runtime has no enterprise services", async () => {
         const server = await init(memoryConfig(new PadlocConfig()), undefined, { dryRun: true });
-        assert.isUndefined(server.directory?.update);
+        assert.strictEqual(server.makeController({ id: "community" }).constructor, Controller);
         assert.isUndefined(server.changeLogger);
         assert.isUndefined(server.requestLogger);
         assert.isFalse(server.authServers.some((auth) => auth.supportsType(AuthType.Oauth)));
@@ -234,14 +242,14 @@ suite("Server edition separation", () => {
             const server = await init(config, new EnterpriseExtension(config), { dryRun: true });
             assert.instanceOf(server.provisioner, DirectoryProvisioner);
             assert.isTrue(server.authServers.some((auth) => auth.supportsType(AuthType.Oauth)));
-            assert.isDefined(server.directory);
+            const directory = directoryFor(server);
             const org = new Org();
             org.id = "org";
             const params = new UpdateDirectorySettingsParams({ orgId: org.id });
-            const settings = await server.directory!.update!(params);
+            const settings = await directory.update!(params);
             assert.equal(settings.url, "https://directory.example.test/org");
             assert.isNotEmpty(settings.secretToken);
-            assert.equal((await server.directory!.update!(params)).secretToken, settings.secretToken);
+            assert.equal((await directory.update!(params)).secretToken, settings.secretToken);
 
             const storage = server.changeLogger!.wrap(server.storage, { id: "test" });
             await storage.save(org);
@@ -275,7 +283,7 @@ suite("Server edition separation", () => {
         const server = await init(config, new EnterpriseExtension(config), { dryRun: true });
         const org = new Org();
         org.id = "org";
-        await server.directory!.update!(new UpdateDirectorySettingsParams({ orgId: org.id }));
+        await directoryFor(server).update!(new UpdateDirectorySettingsParams({ orgId: org.id }));
         org.members = [
             new OrgMember({ accountId: "owner", email: "owner@example.test", status: OrgMemberStatus.Active }),
         ];
@@ -296,7 +304,7 @@ suite("Server edition separation", () => {
         const org = Object.assign(new Org(), { id: "prefs" });
         await server.storage.save(org);
         const sync = new DirectorySync(server.makeController({ id: "prefs-test" }));
-        const directory = server.directory!;
+        const directory = directoryFor(server);
         const user = { email: "person@example.test", active: true };
         const group = { name: "Team", members: [] };
         await directory.update!(new UpdateDirectorySettingsParams({ orgId: org.id, syncMembers: false }));

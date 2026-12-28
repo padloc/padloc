@@ -1,25 +1,20 @@
-import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
-import {
-    DirectoryConnection,
-    DirectoryData,
-    DirectoryActivity,
-    DirectoryLinks,
-    DirectoryRevision,
-} from "../src/directory";
-import { MigratingScimDirectory } from "../src/directory-migration";
-import { migrateSpaces } from "../src/space-migration";
 import { suite, test } from "mocha";
 import { rejects } from "assert";
+import { mock } from "node:test";
 import { assert } from "chai";
 import { Auth, AuthType } from "@padloc/core/src/auth";
 import { Account } from "@padloc/core/src/account";
+import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
+import { Storable } from "@padloc/core/src/storage";
 import { Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
 import { Session } from "@padloc/core/src/session";
 import { ErrorCode } from "@padloc/core/src/error";
 import { BasicProvisioner, Provisioning, OrgProvisioning } from "@padloc/core/src/provisioning";
 import { PadlocConfig } from "../src/config";
+import { assertDirectorySyncDisabled } from "../src/directory";
 import { validateCommunityConfig } from "../src/extensions";
 import { init } from "../src/runtime";
+import { PostgresConfig, PostgresStorage } from "../src/storage/postgres";
 
 async function organizationController() {
     const config = new PadlocConfig();
@@ -119,6 +114,9 @@ suite("Community edition capabilities", () => {
         }
         assert.isFalse((await controller.getDirectorySettings(org.id)).enabled);
         assert.isUndefined((await server.storage.get(Org, org.id)).toRaw().directory);
+        org.members[0].status = OrgMemberStatus.Suspended;
+        await server.storage.save(org);
+        await rejects(controller.getDirectorySettings(org.id), { code: ErrorCode.INSUFFICIENT_PERMISSIONS });
     });
 
     test("rolls back account summaries when a Space rename fails without directory sync", async () => {
@@ -142,64 +140,60 @@ suite("Community edition capabilities", () => {
         assert.equal((await storage.get(Org, org.id)).name, org.name);
     });
 
-    test("status, revocation and cleanup work without knowing the provider's data format", async () => {
+    test("account and Space reads use no directory storage in Community", async () => {
         const { controller, org, server } = await organizationController();
-        const { storage } = server;
-        const config = Object.assign(new DirectoryConnection(org.id), {
-            provider: "other",
-            url: "private",
-            secret: { opaque: true },
+        const account = controller.context.account!;
+        account.orgs = [org.info];
+        const get = server.storage.get.bind(server.storage);
+        const kinds: string[] = [];
+        server.storage.get = async (cls, id) => {
+            kinds.push((cls instanceof Storable ? cls : new cls()).kind);
+            return get(cls, id);
+        };
+        assert.strictEqual(await controller.getAccount(), account);
+        assert.equal((await controller.getOrg(org.id)).id, org.id);
+        assert.deepEqual(kinds, ["org"]);
+        assert.isFalse((await controller.getAuthInfo()).supportsDirectorySync);
+        await rejects(controller.rotateDirectoryToken(org.id), { code: ErrorCode.NOT_SUPPORTED });
+        await rejects(controller.disableDirectorySync(org.id), { code: ErrorCode.NOT_SUPPORTED });
+    });
+
+    test("the PostgreSQL check detects legacy sync without creating a directory table", async () => {
+        const storage = new PostgresStorage(new PostgresConfig());
+        const queried: string[] = [];
+        mock.method(storage["schemaPool"], "query", async () => assert.fail("unexpected schema change"));
+        mock.method(storage["_pool"], "query", async (sql: string, args: string[]) => {
+            if (sql.includes("to_regclass")) {
+                queried.push(args[0]);
+                return { rows: [{ name: args[0] === "org" ? "org" : null }] };
+            }
+            assert.include(sql, "FROM org WHERE data->'directory'->>'syncProvider' = 'scim'");
+            return { rows: [{ data: new Org().toRaw() }] };
         });
-        await storage.save(config);
-        await storage.save(Object.assign(new DirectoryData(org.id), { payload: "private" }));
-        await storage.save(new DirectoryLinks(org.id));
-        await storage.save(new DirectoryRevision(org.id));
-        const activity = new DirectoryActivity(org.id);
-        activity.lastUpdate = new Date().toISOString();
-        await storage.save(activity);
-        const status = await controller.getDirectorySettings(org.id);
-        assert.equal(status.provider, config.provider);
-        assert.equal(status.lastUpdate, activity.lastUpdate);
-        assert.isEmpty(status.secretToken);
-        assert.isEmpty(status.url);
-        assert.isFalse(status.canRotate);
-        await controller.disableDirectorySync(org.id);
-        await rejects(storage.get(DirectoryConnection, org.id), { code: ErrorCode.NOT_FOUND });
-        assert.isDefined(await storage.get(DirectoryData, org.id));
-        await controller.deleteOrg(org.id);
-        for (const record of [DirectoryData, DirectoryActivity, DirectoryLinks, DirectoryRevision]) {
-            await rejects(storage.get(record, org.id), { code: ErrorCode.NOT_FOUND });
+        try {
+            await rejects(assertDirectorySyncDisabled(storage), /disable Directory Sync/);
+            assert.deepEqual(queried, ["directoryconfig", "org"]);
+        } finally {
+            mock.reset();
+            await storage.close();
         }
     });
 
-    test("preserves existing sync during edits and permits revocation without disclosing credentials", async () => {
+    test("retained records allow Community startup and are deleted with their Space", async () => {
         const { controller, org, server } = await organizationController();
-        const legacy = Object.assign(org, {
-            directory: {
-                syncProvider: "scim",
-                syncMembers: true,
-                syncGroups: false,
-                scim: { secret: "AQID", url: "https://scim.example.test/org" },
-            },
-        });
-        await server.storage.save(legacy);
-        await server.storage.save(
-            new OrgProvisioning({ orgId: org.id, metaData: { scim: { users: [{ id: "original" }], groups: [] } } })
+        const { storage } = server;
+        const records = ["directorydata", "directorylinks", "directoryactivity", "directoryrevision"].map(
+            (kind) =>
+                new (class extends Storable {
+                    id = org.id;
+                    get kind() {
+                        return kind;
+                    }
+                })()
         );
-        await migrateSpaces(server.storage);
-        const renamed = await controller.getOrg(org.id);
-        renamed.name = "New name";
-        await controller.updateOrg(renamed);
-        assert.isFalse((await controller.getAuthInfo()).supportsDirectorySync);
-        const settings = await controller.getDirectorySettings(org.id);
-        assert.isTrue(settings.enabled);
-        assert.isEmpty(settings.secretToken);
-        assert.isFalse(settings.canRotate);
-        await rejects(controller.rotateDirectoryToken(org.id), { code: ErrorCode.NOT_SUPPORTED });
-        assert.isFalse(settings.syncGroups);
-        assert.notProperty(await server.storage.get(DirectoryConnection, org.id), "secret");
-        await controller.disableDirectorySync(org.id);
-        assert.isFalse((await controller.getDirectorySettings(org.id)).enabled);
-        assert.deepEqual((await server.storage.get(MigratingScimDirectory, org.id)).users, [{ id: "original" }]);
+        for (const record of records) await storage.save(record);
+        await assertDirectorySyncDisabled(storage);
+        await controller.deleteOrg(org.id);
+        for (const record of records) await rejects(storage.get(record, org.id), { code: ErrorCode.NOT_FOUND });
     });
 });

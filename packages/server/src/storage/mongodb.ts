@@ -186,6 +186,10 @@ export class MongoDBStorage implements Storage {
         });
     }
 
+    async close() {
+        await this._client.close();
+    }
+
     async checkHealth() {
         await this._db.command({ ping: 1 }, { timeoutMS: 4000 });
     }
@@ -242,7 +246,8 @@ export class MongoDBStorage implements Storage {
     ): Promise<T[]> {
         const kind = new cls().kind;
 
-        const collection = await this._getCollection(kind);
+        // A missing collection already reads as empty. Startup checks must not create it.
+        const collection = this._db.collection<MongoRecord>(kind);
         const filter = query ? queryToMongoFilter(query) : {};
         const options = {
             limit,
@@ -254,8 +259,6 @@ export class MongoDBStorage implements Storage {
                 [orderBy]: orderByDirection === "desc" ? -1 : 1,
             };
         }
-
-        console.log(JSON.stringify(filter, null, 4), options);
 
         const rows = await this.command((session) => collection.find(filter, { ...options, session }).toArray());
 

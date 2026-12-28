@@ -1,6 +1,6 @@
 import { AsBytes } from "@padloc/core/src/encoding";
 import { OrgID } from "@padloc/core/src/org";
-import { DirectoryConnection, DirectoryData } from "@padloc/server/src/directory";
+import { DirectoryConnection, DirectoryData } from "./directory-store";
 
 export class ScimConfig extends DirectoryConnection {
     provider = "scim";

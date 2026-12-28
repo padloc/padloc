@@ -8,6 +8,7 @@ import { Org } from "@padloc/core/src/org";
 import { AccountProvisioning, OrgProvisioning, ProvisioningStatus } from "@padloc/core/src/provisioning";
 import { getIdFromEmail } from "@padloc/core/src/util";
 import { init } from "@padloc/server/src/runtime";
+import { EnterpriseController } from "../src/controller";
 import { EnterpriseConfig } from "../src/config";
 import { DirectoryProvisioner } from "../src/provisioning/directory";
 import { ScimServer } from "../src/scim";
@@ -31,7 +32,9 @@ suite("Directory provisioning scope", () => {
         const scim = provisioner.providers[0] as ScimServer;
         const org = new Org();
         org.id = orgId;
-        const settings = await server.directory!.update!(new UpdateDirectorySettingsParams({ orgId }));
+        const controller = server.makeController({ id: "directory-test" });
+        assert.ok(controller instanceof EnterpriseController);
+        const settings = await controller.directory.update!(new UpdateDirectorySettingsParams({ orgId }));
         await storage.save(org);
         await storage.save(new OrgProvisioning({ orgId }));
 

@@ -3,7 +3,7 @@ import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { Org, OrgID } from "@padloc/core/src/org";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { getOptional, Storage } from "@padloc/core/src/storage";
-import { DirectoryConnection, DirectoryStore } from "@padloc/server/src/directory";
+import { DirectoryConnection, DirectoryStore } from "./directory-store";
 import { directoryLinks } from "./directory-links";
 import { ScimConfig, ScimDirectory, scimEmail } from "./scim-data";
 

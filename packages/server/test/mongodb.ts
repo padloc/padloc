@@ -42,9 +42,23 @@ suite("MongoDB server storage", () => {
         config.data.mongodb = new MongoDBStorageConfig();
         config.attachments.backend = "memory";
         mock.method(MongoClient.prototype, "connect", async () => {});
+        mock.method(Collection.prototype, "find", () => ({ toArray: async () => [] }));
     });
 
     afterEach(() => mock.reset());
+
+    test("Community checks for a saved connection without creating collections and closes on refusal", async () => {
+        mock.method(Db.prototype, "command", async () => ({ setName: "rs0" }));
+        const close = mock.method(MongoClient.prototype, "close");
+        const create = mock.method(Db.prototype, "createCollection", async () => assert.fail("unexpected write"));
+        mock.method(Collection.prototype, "find", function (this: Collection) {
+            assert.equal(this.collectionName, "directoryconfig");
+            return { toArray: async () => [{ id: "org", syncMembers: false, syncGroups: false }] };
+        });
+        await assert.rejects(init(config, undefined, { dryRun: true }), /disable Directory Sync/);
+        assert.equal(create.mock.callCount(), 0);
+        assert.equal(close.mock.callCount(), 1);
+    });
 
     test("rejects standalone data storage even without SCIM and closes the client", async () => {
         mock.method(Db.prototype, "command", async () => ({ ok: 1 }));

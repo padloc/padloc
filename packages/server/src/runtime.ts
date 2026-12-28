@@ -1,5 +1,5 @@
 import { BatchStorage } from "./storage/transaction";
-import { DirectoryStore } from "./directory";
+import { assertDirectorySyncDisabled, deleteDirectoryData } from "./directory";
 import { migrateSpaces } from "./space-migration";
 import { ServerExtension, validateCommunityConfig } from "./extensions";
 import { Server } from "@padloc/core/src/server";
@@ -283,6 +283,14 @@ export async function init(
     if (backend instanceof MongoDBStorage) await backend.requireTransactions();
     const storage: Storage =
         backend instanceof LevelDBStorage || backend instanceof MemoryStorage ? new BatchStorage(backend) : backend;
+    if (!extension) {
+        try {
+            await assertDirectorySyncDisabled(storage);
+        } catch (error) {
+            if ("close" in backend) await backend.close();
+            throw error;
+        }
+    }
     const logger = await initLogger(config.logging, extension);
     const attachmentStorage = await initAttachmentStorage(config.attachments);
     const services = extension ? await extension.initialize(storage, { dryRun }) : {};
@@ -318,7 +326,7 @@ export async function init(
         geoip,
         services.changeLogger,
         services.requestLogger,
-        services.directory || new DirectoryStore(storage),
+        { createController: services.createController, deleteOrgData: (id) => deleteDirectoryData(storage, id) },
         legacyServer
     );
 

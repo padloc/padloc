@@ -1,12 +1,21 @@
 import { AsBytes, base64ToBytes } from "@padloc/core/src/encoding";
 import { Org, OrgID } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
-import { getOptional, Storage } from "@padloc/core/src/storage";
+import { getOptional, Storable, Storage } from "@padloc/core/src/storage";
 import { emailKey } from "@padloc/core/src/util";
-import { DirectoryConnection, DirectoryData, DirectoryLinks } from "./directory";
 import { LegacyScimUser, legacyEmail, projectUser, projectGroup } from "./scim-migration";
 
-class MigratingScimConfig extends DirectoryConnection {
+// These write-only migration shapes match the Enterprise storage format.
+class MigratingScimConfig extends Storable {
+    get kind() {
+        return "directoryconfig";
+    }
+    constructor(public id: OrgID = "") {
+        super();
+    }
+
+    syncMembers = true;
+    syncGroups = true;
     provider = "scim";
     url = "";
 
@@ -16,16 +25,31 @@ class MigratingScimConfig extends DirectoryConnection {
 
 // Both editions migrate the roster. Only the enterprise server can apply
 // pending suspensions, possibly on a later startup.
-export class MigratingScimDirectory extends DirectoryData {
+export class MigratingScimDirectory extends Storable {
+    get kind() {
+        return "directorydata";
+    }
+
     constructor(
-        id: OrgID = "",
+        public id: OrgID = "",
         public users: LegacyScimUser[] = [],
         public groups: { id?: string; displayName: string }[] = []
     ) {
-        super(id);
+        super();
     }
 
     pendingDeactivations?: boolean = undefined;
+}
+
+class MigratingDirectoryLinks extends Storable {
+    get kind() {
+        return "directorylinks";
+    }
+    constructor(public id: OrgID = "") {
+        super();
+    }
+    users: { id: string; email: string; memberId: string; accountId?: string }[] = [];
+    groups: { id: string; name: string; groupId: string }[] = [];
 }
 
 // Read the old field only during migration. It is never accepted by the org API.
@@ -42,11 +66,19 @@ class LegacyOrg extends Org {
     } = undefined;
 }
 
+export async function hasLegacyDirectory(storage: Storage) {
+    const entries = await storage.list(LegacyOrg, {
+        query: { path: "directory.syncProvider", value: "scim" },
+        limit: 1,
+    });
+    return entries.length > 0;
+}
+
 // Match the original embedded roster to Space entries once. Subsequent
 // changes use the persisted local IDs, even if a name or email is reused.
 async function migrateDirectoryLinks(storage: Storage, org: Org, roster: MigratingScimDirectory) {
-    if (await getOptional(storage, DirectoryLinks, org.id)) return;
-    const links = new DirectoryLinks(org.id);
+    if (await getOptional(storage, MigratingDirectoryLinks, org.id)) return;
+    const links = new MigratingDirectoryLinks(org.id);
     const members = new Map(org.members.map((m) => [emailKey(m.email), m]));
     const groups = new Map(org.groups.map((g) => [g.name, g]));
     for (const user of roster.users) {
@@ -87,7 +119,7 @@ export async function migrateDirectorySettings(storage: Storage) {
         if (!orgs.length) break;
         for (const org of orgs) {
             const directory = org.directory!;
-            if (directory.syncProvider === "scim" && !(await getOptional(storage, DirectoryConnection, org.id))) {
+            if (directory.syncProvider === "scim" && !(await getOptional(storage, MigratingScimConfig, org.id))) {
                 const config = new MigratingScimConfig(org.id);
                 const secret = directory.scim?.secret || directory.scim?.secretToken;
                 if (!secret) {

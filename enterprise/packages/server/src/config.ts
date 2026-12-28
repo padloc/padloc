@@ -44,6 +44,13 @@ export class DirectoryConfig extends Config {
 
     @ConfigParam(ScimServerConfig)
     scim = new ScimServerConfig();
+
+    fromEnv(env: Record<string, string>, prefix = "PL_") {
+        super.fromEnv(env, prefix);
+        // An explicitly empty list starts Enterprise without a SCIM listener.
+        if (env[prefix + "PROVIDERS"] === "") this.providers = [];
+        return this;
+    }
 }
 
 export class ChangeLogConfig extends ChangeLoggerConfig {

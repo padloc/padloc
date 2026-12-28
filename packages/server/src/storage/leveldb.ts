@@ -25,6 +25,10 @@ export class LevelDBStorage implements Storage {
         this._db = level(`${this.config.dir}`);
     }
 
+    async close() {
+        await this._db.close();
+    }
+
     async checkHealth() {
         try {
             await this._db.get("__padloc_healthcheck__");
