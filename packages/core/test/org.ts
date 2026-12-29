@@ -10,7 +10,7 @@ suite("Org", () => {
     let org = new Org();
     org.name = "My Organization";
 
-    test("4.x clients preserve membership, account and group IDs independently", () => {
+    test("serialization preserves membership, account and group IDs independently", () => {
         const space = new Org();
         const member = new OrgMember({
             id: "membership",
@@ -22,8 +22,10 @@ suite("Org", () => {
         space.groups = [
             new Group({ id: "group", name: "Team", members: [{ email: member.email, accountId: member.accountId }] }),
         ];
-        const raw = space.toRaw("4.4.0");
-        assert.deepEqual(raw, space.toRaw("4.0.0"));
+        const raw = space.toRaw();
+        assert.equal(raw.version, "4.0.0");
+        assert.equal(raw.members[0].version, raw.version);
+        assert.equal(raw.groups[0].version, raw.version);
         const restored = new Org().fromRaw(raw);
         assert.equal(restored.members[0].id, member.id);
         assert.equal(restored.members[0].accountId, member.accountId);

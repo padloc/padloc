@@ -21,12 +21,7 @@ export class ChangeLoggingStorage implements Storage {
     ) {}
 
     async save<T extends Storable>(obj: T) {
-        if (
-            !this._config.enabled ||
-            obj.kind.startsWith("directory") ||
-            obj.kind === "scimdirectory" ||
-            this._config.excludeKinds.includes(obj.kind)
-        ) {
+        if (!this._config.enabled || obj.kind.startsWith("directory") || this._config.excludeKinds.includes(obj.kind)) {
             return this._storage.save(obj);
         }
 
@@ -47,12 +42,7 @@ export class ChangeLoggingStorage implements Storage {
 
     async delete<T extends Storable>(obj: T) {
         await this._storage.delete(obj);
-        if (
-            !this._config.enabled ||
-            obj.kind.startsWith("directory") ||
-            obj.kind === "scimdirectory" ||
-            this._config.excludeKinds.includes(obj.kind)
-        ) {
+        if (!this._config.enabled || obj.kind.startsWith("directory") || this._config.excludeKinds.includes(obj.kind)) {
             return;
         }
         await this._changeLogStorage.save(new ChangeLogEntry(this._context, "delete", obj));

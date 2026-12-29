@@ -63,7 +63,7 @@ suite("Community edition capabilities", () => {
     test("rejects enterprise configuration rather than silently ignoring it", () => {
         for (const key of [
             "PL_DIRECTORY_SCIM_PORT",
-            "PL_SERVER_SCIM_SERVER_URL",
+            "PL_DIRECTORY_SCIM_URL",
             "PL_AUTH_OAUTH_CLIENT_ID",
             "PL_CHANGE_LOG_ENABLED",
             "PL_REQUEST_LOG_ENABLED",
@@ -177,7 +177,7 @@ suite("Community edition capabilities", () => {
         });
         try {
             await rejects(assertDirectorySyncDisabled(storage), /disable Directory Sync/);
-            assert.deepEqual(queried, ["directoryconfig", "org"]);
+            assert.deepEqual(queried, ["directoryconfig", "databasemigration", "org"]);
         } finally {
             mock.reset();
             await storage.close();

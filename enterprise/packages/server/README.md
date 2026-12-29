@@ -26,6 +26,11 @@ their existing `PL_DIRECTORY_*`, `PL_AUTH_OAUTH_*`, `PL_PROVISIONING_*`,
 the enterprise edition. Audit logging remains opt-in with
 `PL_CHANGE_LOG_ENABLED=true` and `PL_REQUEST_LOG_ENABLED=true`.
 
+Set `PL_DIRECTORY_SCIM_URL` to the public SCIM base URL, including any path
+prefix. The SCIM listener expects that prefix on incoming requests and Padloc
+appends the Space ID to this URL for new connections. Existing connections
+retain their saved tenant URLs.
+
 Only `PL_PROVISIONING_BACKEND=basic` is available in the community server. The
 enterprise server also accepts `api`, `stripe`, `directory`, and `oauth`:
 
@@ -73,9 +78,10 @@ immediately. Update the identity provider with the replacement token.
 
 ### Switching to Community
 
-Community checks for saved connections and legacy Spaces with SCIM enabled
-before running migrations. Both normal startup and a dry run fail if any
-connection is active, even when both sync scopes are off.
+Community always checks for saved connections. Until the settings migration
+finishes, it also checks for SCIM settings on legacy Spaces. Both normal startup
+and a dry run fail if any connection is active, even when both sync scopes are
+off.
 
 1.  In Enterprise, have the owner of each connected Space turn off **Enable
     Directory Sync** in Space settings. If the provider is unavailable, start

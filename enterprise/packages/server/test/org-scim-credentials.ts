@@ -17,6 +17,7 @@ import { Request } from "@padloc/core/src/transport";
 import { DirectoryActivity, DirectoryLinks } from "../src/directory-store";
 import { ScimConfig, ScimDirectory } from "../src/scim-data";
 import { MigratingScimDirectory } from "@padloc/server/src/directory-migration";
+import { DatabaseMigration } from "@padloc/server/src/migrations";
 import { migrateSpaces } from "@padloc/server/src/space-migration";
 import { init } from "@padloc/server/src/runtime";
 import { DirectoryConflict, DirectorySync } from "../src/directory";
@@ -190,8 +191,15 @@ suite("Organization SCIM credentials", () => {
         await server.storage.save(policy);
         const config = new EnterpriseConfig().fromEnv({ PL_DIRECTORY_PROVIDERS: "" });
         const services = await new EnterpriseExtension(config).initialize(server.storage, { dryRun: false });
+        assert.deepEqual(await server.storage.list(DatabaseMigration), [], "dry runs must not mark migrations");
         await migrateSpaces(server.storage);
+        assert.deepEqual((await server.storage.list(DatabaseMigration)).map((m) => m.id).sort(), [
+            "directory-rosters-v1",
+            "directory-settings-v1",
+            "member-and-group-ids",
+        ]);
         await services.onServerCreated!(server);
+        await server.storage.get(DatabaseMigration, "directory-deactivations-v1");
         const offline = services.createController!(server, controller().context);
         assert.ok((await offline.getOrg(org.id)).getMember({ accountId: "member" })?.directorySuspended);
         await offline.disableDirectorySync(org.id);
@@ -237,8 +245,13 @@ suite("Organization SCIM credentials", () => {
         assert.equal(settings.connectionId, "scim:org");
         assert.equal(settings.secretToken, secret);
         assert.equal(settings.recentErrors.length, 1);
+        const list = server.storage.list.bind(server.storage);
+        server.storage.list = async () => {
+            throw new Error("unexpected migration scan");
+        };
         await migrateSpaces(server.storage);
         await finishDirectoryMigration(server.storage);
+        server.storage.list = list;
         assert.equal((await api.getOrg(org.id)).revision, migrated.revision);
         assert.equal((await api.getDirectorySettings(org.id)).recentErrors.length, 1);
     });

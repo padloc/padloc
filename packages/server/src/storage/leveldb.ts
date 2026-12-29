@@ -100,8 +100,11 @@ export class LevelDBStorage implements Storage {
                         if (!query || filterByQuery(item, query)) {
                             results.push(item);
                         }
-                    } catch (e) {
-                        console.error(`Failed to load ${key} (Error: ${e})`);
+                    } catch (error) {
+                        // A partial result could mark an incomplete migration as finished.
+                        const code = error instanceof Err ? error.code : ErrorCode.ENCODING_ERROR;
+                        reject(new Err(code, `Failed to load ${key}`, { error }));
+                        stream.destroy();
                     }
                 })
                 .on("error", (err: Error) => reject(err))

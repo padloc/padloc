@@ -55,14 +55,10 @@ export class EnterpriseExtension implements ServerExtension {
             }
         }
 
-        // Preserve the existing explicit PL_SERVER_SCIM_SERVER_URL override.
-        if (!process.env.PL_SERVER_SCIM_SERVER_URL) {
-            config.server.scimServerUrl = config.directory.scim.url;
-        }
         const providers = config.directory.providers.map(() => new ScimServer(config.directory.scim, storage));
         // Owners must be able to disconnect even after the provider has been removed.
         const directory = providers.length
-            ? new ScimDirectoryService(storage, config.server.scimServerUrl)
+            ? new ScimDirectoryService(storage, config.directory.scim.url)
             : new DirectoryStore(storage);
         const services: ServerServices = {
             capabilities: directory.update ? ["directorySync"] : [],

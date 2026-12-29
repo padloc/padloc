@@ -18,6 +18,7 @@ import { init } from "@padloc/server/src/runtime";
 import { EnterpriseConfig } from "../src/config";
 import { EnterpriseExtension } from "../src/services";
 import { ScimServer } from "../src/scim";
+import { ScimDirectory } from "../src/scim-data";
 import { DirectorySync } from "../src/directory";
 import { DirectoryProvisioner } from "../src/provisioning/directory";
 import { OauthProvisioner } from "../src/provisioning/oauth";
@@ -292,7 +293,7 @@ suite("Server edition separation", () => {
                 PL_PROVISIONING_BACKEND: "directory",
                 PL_CHANGE_LOG_ENABLED: "true",
                 PL_REQUEST_LOG_ENABLED: "true",
-                PL_DIRECTORY_SCIM_URL: "https://directory.example.test",
+                PL_DIRECTORY_SCIM_URL: "https://directory.example.test/scim/",
             })
         );
         config.changeLog.storage = new DataStorageConfig({ backend: "memory" });
@@ -310,12 +311,15 @@ suite("Server edition separation", () => {
             org.id = "org";
             const params = new UpdateDirectorySettingsParams({ orgId: org.id });
             const settings = await directory.update!(params);
-            assert.equal(settings.url, "https://directory.example.test/org");
+            assert.equal(settings.url, "https://directory.example.test/scim/org");
             assert.isNotEmpty(settings.secretToken);
             assert.equal((await directory.update!(params)).secretToken, settings.secretToken);
 
             const storage = server.changeLogger!.wrap(server.storage, { id: "test" });
             await storage.save(org);
+            const roster = new ScimDirectory(org.id, [{ id: "user" }]);
+            await storage.save(roster);
+            await storage.delete(roster);
             assert.lengthOf(await server.changeLogger!.list(), 1);
             const request = new Request();
             request.method = "updateOrg";

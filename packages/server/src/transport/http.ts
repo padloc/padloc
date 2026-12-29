@@ -144,9 +144,8 @@ export class HTTPReceiver implements Receiver {
                         const req = new Request().fromRaw(unmarshal(body));
                         const ipAddress = httpReq.headers["x-forwarded-for"] || httpReq.socket?.remoteAddress;
                         req.ipAddress = Array.isArray(ipAddress) ? ipAddress[0] : ipAddress;
-                        const clientVersion = (req.device && req.device.appVersion) || undefined;
                         const res = await handler(req);
-                        const resBody = marshal(res.toRaw(clientVersion));
+                        const resBody = marshal(res.toRaw());
                         httpRes.setHeader("Content-Type", "application/json; charset=utf-8");
                         httpRes.setHeader("Content-Length", Buffer.byteLength(resBody));
                         httpRes.write(resBody);

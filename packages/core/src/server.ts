@@ -250,15 +250,13 @@ export class Controller extends API {
             throw new Err(ErrorCode.INVALID_REQUEST);
         }
 
-        const clientVersion = (req.device && req.device.appVersion) || undefined;
-
         const param = req.params && req.params[0];
 
         const input = def.input && param ? new def.input().fromRaw(param) : param;
 
         const result = await (this[def.method as keyof this] as (input: any) => Promise<any>)(input);
 
-        const toRaw = (obj: any) => (obj instanceof Serializable ? obj.toRaw(clientVersion) : obj);
+        const toRaw = (obj: any) => (obj instanceof Serializable ? obj.toRaw() : obj);
 
         return Array.isArray(result) ? result.map(toRaw) : toRaw(result);
     }

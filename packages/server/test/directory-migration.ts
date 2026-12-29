@@ -10,7 +10,8 @@ import { assertDirectorySyncDisabled } from "../src/directory";
 import { PadlocConfig } from "../src/config";
 import { init } from "../src/runtime";
 import { MigratingScimDirectory } from "../src/directory-migration";
-import { migrateSpaces, migrateEntryIds } from "../src/space-migration";
+import { DatabaseMigration } from "../src/migrations";
+import { migrateSpaces } from "../src/space-migration";
 import { BatchStorage } from "../src/storage/transaction";
 import { LevelDBStorage, LevelDBStorageConfig } from "../src/storage/leveldb";
 
@@ -34,11 +35,15 @@ suite("Space ID migration", () => {
             if (value.id === "100") throw new Error("interrupted");
             await save(value);
         };
-        await assert.rejects(migrateEntryIds(storage), /interrupted/);
+        await assert.rejects(migrateSpaces(storage), /interrupted/);
+        assert.deepEqual(
+            (await storage.list(DatabaseMigration)).map((m) => m.id),
+            ["directory-settings-v1"]
+        );
         const first = await storage.get(Org, "000");
         assert.ok(first.members[0].id && first.groups[0].id);
         storage.save = save;
-        await migrateEntryIds(storage);
+        await migrateSpaces(storage);
         assert.equal((await storage.get(Org, "000")).toJSON(), first.toJSON());
         const ids = new Set<string>();
         for (const space of await storage.list(Org)) {
@@ -52,11 +57,27 @@ suite("Space ID migration", () => {
         storage.save = async () => {
             throw new Error("unexpected migration write");
         };
-        await migrateEntryIds(storage);
+        await migrateSpaces(storage);
     });
 });
 
 suite("Directory migration on disk", () => {
+    test("an unreadable record prevents completion until it can be migrated", async () => {
+        const dir = await mkdtemp(join(tmpdir(), "padloc-unreadable-"));
+        const db = new LevelDBStorage(Object.assign(new LevelDBStorageConfig(), { dir }));
+        try {
+            await db["_db"].put("org_test", "unreadable");
+            await assert.rejects(migrateSpaces(db), /Failed to load org_test/);
+            assert.deepEqual(await db.list(DatabaseMigration), []);
+            await db.save(Object.assign(new Org(), { id: "test", groups: [new Group({ name: "Team" })] }));
+            await migrateSpaces(db);
+            assert.ok((await db.get(Org, "test")).groups[0].id);
+        } finally {
+            await db.close();
+            await rm(dir, { recursive: true, force: true });
+        }
+    });
+
     test("Community startup refuses legacy and migrated connections before modifying the database", async () => {
         const dir = await mkdtemp(join(tmpdir(), "padloc-downgrade-"));
         const config = new PadlocConfig();
@@ -135,9 +156,10 @@ suite("Directory migration on disk", () => {
         }
     });
 
-    test("projects the embedded roster once before writing it to disk", async () => {
+    test("projects the embedded roster once and skips all completed scans after reopening", async () => {
         const dir = await mkdtemp(join(tmpdir(), "padloc-dir-scrub-"));
-        const db = new LevelDBStorage(Object.assign(new LevelDBStorageConfig(), { dir }));
+        const config = Object.assign(new LevelDBStorageConfig(), { dir });
+        let db = new LevelDBStorage(config);
         try {
             const users = [
                 {
@@ -165,6 +187,11 @@ suite("Directory migration on disk", () => {
                 { id: "user", name: { formatted: "Test" }, emails: [{ value: "user@example.test" }] },
             ]);
             assert.deepEqual(record.groups, [{ id: "team", displayName: "Team", members: [{ value: "user" }] }]);
+            await db.close();
+            db = new LevelDBStorage(config);
+            db.list = async () => {
+                throw Error("unexpected migration scan");
+            };
             db.save = async () => {
                 throw Error("unexpected migration write");
             };
@@ -214,6 +241,11 @@ suite("Directory migration on disk", () => {
             await assert.rejects(assertDirectorySyncDisabled(db), /disable Directory Sync/);
             await db["_db"].del("directoryconfig_" + id);
             await migrateSpaces(db);
+            const list = db.list.bind(db);
+            db.list = (cls, options) => {
+                assert.notEqual(new cls().kind, "org", "completed migration should skip the legacy Space scan");
+                return list(cls, options);
+            };
             await assertDirectorySyncDisabled(db);
         } finally {
             await db["_db"].close();

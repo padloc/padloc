@@ -114,8 +114,8 @@ export class Config extends Serializable {
         return vars;
     }
 
-    toRaw(version?: string) {
-        const raw = super.toRaw(version);
+    toRaw() {
+        const raw = super.toRaw();
         for (const { prop, secret } of this._paramDefinitions) {
             if (secret) {
                 raw[prop] = "[secret redacted]";

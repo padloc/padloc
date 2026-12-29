@@ -238,7 +238,7 @@ suite("Vault sync integrity", () => {
         const encrypted = await api.getVault(vault.id);
         assert.equal(encrypted.requiresPasskeySupport, true);
         assert.equal(encrypted.toJSON().includes(passkey.privateKey), false);
-        const { requiresPasskeySupport: _requiresPasskeySupport, ...legacyUpdate } = encrypted.toRaw("4.3.1");
+        const { requiresPasskeySupport: _requiresPasskeySupport, ...legacyUpdate } = encrypted.toRaw();
         assert.equal(legacyUpdate.version, "4.0.0");
         await assert.rejects(updateVault(legacyUpdate), {
             code: ErrorCode.UNSUPPORTED_VERSION,

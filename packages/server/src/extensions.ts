@@ -27,7 +27,7 @@ export interface ServerExtension {
 export function validateCommunityConfig(config: PadlocConfig, env: NodeJS.ProcessEnv = process.env) {
     const enterpriseSetting = Object.keys(env).find(
         (key) =>
-            /^(PL_DIRECTORY_|PL_SERVER_SCIM_SERVER_URL$|PL_AUTH_OAUTH_|PL_LOGGING_BETTER_STACK_)/.test(key) ||
+            /^(PL_DIRECTORY_|PL_AUTH_OAUTH_|PL_LOGGING_BETTER_STACK_)/.test(key) ||
             (key.startsWith("PL_PROVISIONING_") &&
                 key !== "PL_PROVISIONING_BACKEND" &&
                 !key.startsWith("PL_PROVISIONING_BASIC_")) ||

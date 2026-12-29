@@ -3,7 +3,10 @@ import { Org, OrgID } from "@padloc/core/src/org";
 import { OrgProvisioning } from "@padloc/core/src/provisioning";
 import { getOptional, Storable, Storage } from "@padloc/core/src/storage";
 import { emailKey } from "@padloc/core/src/util";
+import { DatabaseMigration } from "./migrations";
 import { LegacyScimUser, legacyEmail, projectUser, projectGroup } from "./scim-migration";
+
+export const DIRECTORY_SETTINGS_MIGRATION = "directory-settings-v1";
 
 // These write-only migration shapes match the Enterprise storage format.
 class MigratingScimConfig extends Storable {
@@ -67,6 +70,14 @@ class LegacyOrg extends Org {
 }
 
 export async function hasLegacyDirectory(storage: Storage) {
+    // Community checks this before startup and during dry runs. Use list so
+    // checking an unmigrated database never creates a table or collection.
+    const [completed] = await storage.list(DatabaseMigration, {
+        query: { path: "id", value: DIRECTORY_SETTINGS_MIGRATION },
+        limit: 1,
+    });
+    if (completed) return false;
+
     const entries = await storage.list(LegacyOrg, {
         query: { path: "directory.syncProvider", value: "scim" },
         limit: 1,

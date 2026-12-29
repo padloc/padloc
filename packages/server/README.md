@@ -16,6 +16,18 @@ SCIM settings. See
 [Switching to Community](../../enterprise/packages/server/README.md#switching-to-community)
 for the downgrade steps and how to disconnect without a running provider.
 
+## Database migrations
+
+Back up the database and start one server instance to run migrations before
+starting additional instances. Migrations run before the server accepts traffic.
+Dry runs skip them.
+
+Use `runDatabaseMigration` with a stable, unique ID for each step. The server
+records completion in `databasemigration` after the step succeeds. An
+interrupted step runs again on the next startup, so it must tolerate partial
+progress. When restoring a backup, restore these records together with the data
+they describe.
+
 ## How to use
 
 ### Through Docker

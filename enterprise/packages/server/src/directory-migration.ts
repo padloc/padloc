@@ -2,14 +2,18 @@ import { Org } from "@padloc/core/src/org";
 import { getOptional, Storage } from "@padloc/core/src/storage";
 import { DirectoryConnection } from "./directory-store";
 import { MigratingScimDirectory } from "@padloc/server/src/directory-migration";
+import { runDatabaseMigration } from "@padloc/server/src/migrations";
 import { legacyEmail } from "@padloc/server/src/scim-migration";
 import { directoryLinks } from "./directory-links";
 import { DirectoryChanges } from "./directory";
 import { recordActivity, writeDirectory } from "./directory-writer";
 
-// Old servers stored inactive users without suspending their Space
-// memberships. Replay those lifecycle changes once before accepting traffic.
-export async function finishDirectoryMigration(storage: Storage) {
+export function finishDirectoryMigration(storage: Storage) {
+    return runDatabaseMigration(storage, "directory-deactivations-v1", applyPendingDeactivations);
+}
+
+// Old servers stored inactive users without suspending their Space memberships.
+async function applyPendingDeactivations(storage: Storage) {
     for (;;) {
         const pending = await storage.list(MigratingScimDirectory, {
             query: { path: "pendingDeactivations", value: true },
