@@ -40,6 +40,17 @@ Padloc** regardless of saved matches. Filling requires a click or keyboard
 shortcut. If the picker cannot fit or verify visibility, use the toolbar.
 Standard builds omit the frame.
 
+### Form recognition
+
+Keep site heuristics in `src/autofill/detection/`. Its public entry point
+observes a single group of controls and proposes a sign-in step. The DOM scanner
+owns the scan limits, field grouping, destination and visibility checks. The
+writer rechecks the selected controls and original values before each write. A
+recognition result alone cannot authorize a fill.
+
+Run the detector fixtures and mutation checks from the extension directory with
+`npm run test:detection`.
+
 ### Diagnosing sign-in forms
 
 For local development, set `PL_EXTENSION_AUTOFILL_DEBUG=1` and a loopback
@@ -55,17 +66,29 @@ The snapshot contains only status codes. It stays in the isolated script and
 doesn't write to the page, log automatically or contact the extension worker.
 Diagnostics are off by default.
 
-### Inline passkey demo
+### Harbor test site
 
-With the local Chromium experiment and a passkey-capable local Padloc server,
-run `node packages/server/scripts/passkey-demo/server.mjs` and open
-[Harbor](http://localhost:3219/). Unlock the test vault and choose **Create
-passkey**. Save it in Padloc. Choose **Sign in with passkey** to start a
-site-initiated WebAuthn request in the extension popup, or focus **Email
-address** and choose **Use Passkey** to test conditional autofill. Cancelling
-the explicit request restores autofill. Create a second passkey to test
-switching accounts. The server verifies the assertion and keeps registrations in
-memory until it stops. Remove test passkeys from the vault separately.
+Harbor is a standalone WebAuthn and TOTP test server. Its HTTP autofill policy
+lives in `test/harbor/` and requires an explicit Chromium development build with
+a loopback Padloc API. Enabling the inline picker alone leaves HTTP autofill
+disabled. For example, with a test API on port 3218, run
+
+```sh
+PL_SERVER_URL=http://127.0.0.1:3218 PL_EXTENSION_HARBOR=1 PL_EXTENSION_INLINE_PICKER=1 npm run web-extension:build
+node packages/server/scripts/passkey-demo/server.mjs
+```
+
+Omit `PL_EXTENSION_INLINE_PICKER` for toolbar and sidebar testing alone. Use
+`PL_EXTENSION_HARBOR=1` when running the worker tests against this build.
+
+Load the unpacked test build and open [Harbor](http://localhost:3219/). Unlock
+the test vault and choose **Create passkey**. Save it in Padloc. Choose **Sign
+in with passkey** to start a site-initiated WebAuthn request in the extension
+popup, or focus **Email address** and choose **Use Passkey** to test conditional
+autofill. Cancelling the explicit request restores autofill. Create a second
+passkey to test switching accounts. The server verifies the assertion and keeps
+registrations in memory until it stops. Remove test passkeys from the vault
+separately.
 
 To test password autofill alongside the passkey, add one fictional **Password**
 field to the Harbor item. Keep the saved username and exact
@@ -79,12 +102,11 @@ Password** field on the Harbor item. Fill the code from Padloc, then choose
 **Verify code**. Harbor checks the current 30-second code in the browser. **Back
 to sign-in** starts a fresh passkey request.
 
-Only the experimental local Chromium build allows autofill on the demo's HTTP
-origin through the inline picker, sidebar and toolbar popup. It requires the
-root path and a same-origin POST form. Login fills require a single username and
-password. The separate code step accepts only the public demo key. Another local
-process could serve this address if the demo stops. Use only synthetic
-credentials.
+Only the Harbor build allows autofill on the demo's HTTP origin through the
+inline picker, sidebar and toolbar popup. It requires the root path and a
+same-origin POST form. Login fills require a single username and password. The
+separate code step accepts only the public demo key. Another local process could
+serve this address if the demo stops. Use only synthetic credentials.
 
 On supported sites, passkey sign-in requires a pending conditional request and a
 username input marked for WebAuthn. **Use Passkey** signs in immediately.

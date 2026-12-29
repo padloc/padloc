@@ -3,12 +3,13 @@ import { parseTotpSetup, normalizeTotpSecret } from "@padloc/core/src/otp";
 import { credentialVaults, loginIdentifiers } from "@padloc/core/src/autofill";
 import { Field, FieldType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { demoKey, matchesItem, pickerOrigin } from "./options";
+import { testSite } from "./test-site";
+import { matchesItem, pickerOrigin } from "./options";
 
 export function parseSetup(value: string, manual: boolean, origin: string) {
     if (pickerOrigin(origin) !== origin) return;
     const result = parseTotpSetup(value, manual);
-    if (origin.startsWith("http:") && result?.secret !== demoKey) return;
+    if (origin.startsWith("http:") && !testSite(origin)?.acceptsSecret(result?.secret)) return;
     return result;
 }
 

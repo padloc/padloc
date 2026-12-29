@@ -304,10 +304,6 @@
     "Вимкнути синхронізацію каталогу? Учасники більше не синхронізуватимуться й не додаватимуться автоматично."
   ],
   [
-    "Confirm",
-    "Підтвердити"
-  ],
-  [
     "Enable Directory Sync",
     "Увімкнути синхронізацію каталогу"
   ],
@@ -1128,6 +1124,10 @@
     "Недійсний QR-код"
   ],
   [
+    "Open",
+    "Відкрити"
+  ],
+  [
     "Unable to open this link. Please check the address and try again.",
     "Не вдалося відкрити посилання. Перевірте адресу й спробуйте ще раз."
   ],
@@ -1136,16 +1136,12 @@
     "Не вдалося відкрити посилання"
   ],
   [
-    "New Item",
-    "Новий запис"
-  ],
-  [
     "Open Note",
     "Відкрити нотатку"
   ],
   [
-    "Open",
-    "Відкрити"
+    "New Item",
+    "Новий запис"
   ],
   [
     "Sign In",
@@ -1844,10 +1840,6 @@
     "Браузер заблокував спливне вікно. Відкрити {0} у новій вкладці?"
   ],
   [
-    "Open",
-    "Відкрити"
-  ],
-  [
     "Allow pop-ups for this site in your browser, then try again.",
     "Дозвольте спливні вікна для цього сайту в браузері й спробуйте ще раз."
   ],
@@ -2276,138 +2268,6 @@
     "Показувати приховані значення, як-от паролі й номери кредитних карток, коли наводите на них вказівник."
   ],
   [
-    "Could not open passkey verification.",
-    "Не вдалося відкрити вікно підтвердження особи для ключів доступу."
-  ],
-  [
-    "Passkey Verification",
-    "Підтвердження особи для ключів доступу"
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "Не вдалося змінити режим перегляду. Спробуйте ще раз."
-  ],
-  [
-    "Open Padloc In",
-    "Де відкривати Padloc"
-  ],
-  [
-    "Auto-Fill Button",
-    "Кнопка автозаповнення"
-  ],
-  [
-    "Extension",
-    "Розширення"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "Виберіть, де відкривати Padloc після натискання значка розширення на панелі інструментів або вибору пункту «Відкрити в Padloc» у меню автозаповнення."
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "Виберіть, де відкривати Padloc після натискання значка розширення на панелі інструментів."
-  ],
-  [
-    "Popup",
-    "Спливне вікно"
-  ],
-  [
-    "Sidebar",
-    "Бічна панель"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "Кнопка автозаповнення з’являється поруч із підтримуваними полями на сторінці. Вона дає змогу швидко вводити імена користувачів, паролі й коди 2FA, не відкриваючи Padloc."
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "Кнопка автозаповнення з’являється поруч із підтримуваними полями на сторінці й відкриває Padloc."
-  ],
-  [
-    "Hide Button",
-    "Приховати кнопку"
-  ],
-  [
-    "Expand on Click",
-    "Розгортати після натискання"
-  ],
-  [
-    "Expand on Focus",
-    "Розгортати при фокусуванні на полі"
-  ],
-  [
-    "Always",
-    "Завжди"
-  ],
-  [
-    "On focus",
-    "У фокусі"
-  ],
-  [
-    "Autofill From App",
-    "Автозаповнення з програми"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "Вводьте імена користувачів, паролі й коди 2FA в підтримувані поля безпосередньо з програми."
-  ],
-  [
-    "Enable Auto-Fill",
-    "Увімкнути автозаповнення"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "Вбудовані форми входу"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "Видаліть усі дозволи для вбудованих форм у цьому браузері. Перш ніж заповнити форму з іншого джерела, Padloc знову запитає дозволу."
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "Не вдалося видалити дозволи. Спробуйте ще раз."
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "Дозволи для вбудованих форм видалено."
-  ],
-  [
-    "Clear Approvals",
-    "Видалити дозволи"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "Кожен, хто має доступ до вашого розблокованого сховища, може використовувати ваші ключі доступу, навіть якщо сайт вимагає підтвердження особи."
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "Виберіть, як Padloc підтверджуватиме вашу особу, коли цього вимагає сайт. Це налаштування діє лише в цьому браузері й не змінює способу розблокування Padloc."
-  ],
-  [
-    "No extra verification",
-    "Без додаткової перевірки"
-  ],
-  [
-    "Use biometric verification",
-    "Використовувати біометричну перевірку"
-  ],
-  [
-    "Require Master Password",
-    "Вимагати головний пароль"
-  ],
-  [
-    "Badge",
-    "Індикатор"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "Показувати кількість відповідних записів на значку на панелі інструментів."
-  ],
-  [
-    "Enable Badge",
-    "Увімкнути індикатор"
-  ],
-  [
     "Please enter your current password!",
     "Введіть поточний пароль!"
   ],
@@ -2746,6 +2606,10 @@
   [
     "Export...",
     "Експортувати…"
+  ],
+  [
+    "Extension",
+    "Розширення"
   ],
   [
     "Add Tag",
@@ -3116,52 +2980,8 @@
     "Перевірте сторінку та підключення до мережі й спробуйте ще раз."
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "На цю сторінку вбудовано форму входу з іншого джерела."
-  ],
-  [
-    "Allow this form to receive data from the following item?",
-    "Дозволити цій формі отримувати дані з наведеного нижче запису?"
-  ],
-  [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "Якщо вибрати «Завжди дозволяти», у цьому браузері можна буде підставляти імена користувачів, паролі й коди з цього запису для цієї пари сайтів."
-  ],
-  [
-    "Allow embedded sign-in?",
-    "Дозволити вхід через вбудовану форму?"
-  ],
-  [
-    "Allow Once",
-    "Дозволити один раз"
-  ],
-  [
-    "Always Allow",
-    "Завжди дозволяти"
-  ],
-  [
     "Use Passkey",
     "Використати ключ доступу"
-  ],
-  [
-    "Fill Login",
-    "Вставити дані для входу"
-  ],
-  [
-    "Fill password",
-    "Вставити пароль"
-  ],
-  [
-    "Fill code",
-    "Вставити код"
-  ],
-  [
-    "Fill email",
-    "Вставити електронну адресу"
-  ],
-  [
-    "Fill username",
-    "Вставити ім’я користувача"
   ],
   [
     "Fill {0}",
@@ -3194,6 +3014,50 @@
   [
     "Open In Padloc",
     "Відкрити в Padloc"
+  ],
+  [
+    "Fill Login",
+    "Вставити дані для входу"
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "На цю сторінку вбудовано форму входу з іншого джерела."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Дозволити цій формі отримувати дані з наведеного нижче запису?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Якщо вибрати «Завжди дозволяти», у цьому браузері можна буде підставляти імена користувачів, паролі й коди з цього запису для цієї пари сайтів."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Дозволити вхід через вбудовану форму?"
+  ],
+  [
+    "Allow Once",
+    "Дозволити один раз"
+  ],
+  [
+    "Always Allow",
+    "Завжди дозволяти"
+  ],
+  [
+    "Fill password",
+    "Вставити пароль"
+  ],
+  [
+    "Fill code",
+    "Вставити код"
+  ],
+  [
+    "Fill email",
+    "Вставити електронну адресу"
+  ],
+  [
+    "Fill username",
+    "Вставити ім’я користувача"
   ],
   [
     "Add Authenticator",
@@ -3284,6 +3148,10 @@
     "Вибрати іншого постачальника"
   ],
   [
+    "Passkey Verification",
+    "Підтвердження особи для ключів доступу"
+  ],
+  [
     "Verify with Device",
     "Підтвердити за допомогою пристрою"
   ],
@@ -3292,8 +3160,24 @@
     "Не вдалося підтвердити особу. Спробуйте ще раз."
   ],
   [
+    "No extra verification",
+    "Без додаткової перевірки"
+  ],
+  [
+    "Use biometric verification",
+    "Використовувати біометричну перевірку"
+  ],
+  [
+    "Require Master Password",
+    "Вимагати головний пароль"
+  ],
+  [
     "Verify to create a passkey",
     "Підтвердьте особу, щоб створити ключ доступу"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Кожен, хто має доступ до вашого розблокованого сховища, може використовувати ваші ключі доступу, навіть якщо сайт вимагає підтвердження особи."
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -4016,14 +3900,6 @@
     "Збережіть або скасуйте зміни, перш ніж змінити режим перегляду."
   ],
   [
-    "Add Authenticator in Padloc",
-    "Додати засіб автентифікації в Padloc"
-  ],
-  [
-    "Show autofill options",
-    "Показати варіанти автозаповнення"
-  ],
-  [
     "Please Log In",
     "Увійдіть"
   ],
@@ -4038,6 +3914,122 @@
   [
     "Create New Item",
     "Створити новий запис"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Не вдалося відкрити вікно підтвердження особи для ключів доступу."
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Не вдалося змінити режим перегляду. Спробуйте ще раз."
+  ],
+  [
+    "Open Padloc In",
+    "Де відкривати Padloc"
+  ],
+  [
+    "Auto-Fill Button",
+    "Кнопка автозаповнення"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Виберіть, де відкривати Padloc після натискання значка розширення на панелі інструментів або вибору пункту «Відкрити в Padloc» у меню автозаповнення."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Виберіть, де відкривати Padloc після натискання значка розширення на панелі інструментів."
+  ],
+  [
+    "Popup",
+    "Спливне вікно"
+  ],
+  [
+    "Sidebar",
+    "Бічна панель"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Кнопка автозаповнення з’являється поруч із підтримуваними полями на сторінці. Вона дає змогу швидко вводити імена користувачів, паролі й коди 2FA, не відкриваючи Padloc."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Кнопка автозаповнення з’являється поруч із підтримуваними полями на сторінці й відкриває Padloc."
+  ],
+  [
+    "Hide Button",
+    "Приховати кнопку"
+  ],
+  [
+    "Expand on Click",
+    "Розгортати після натискання"
+  ],
+  [
+    "Expand on Focus",
+    "Розгортати при фокусуванні на полі"
+  ],
+  [
+    "Always",
+    "Завжди"
+  ],
+  [
+    "On focus",
+    "У фокусі"
+  ],
+  [
+    "Autofill From App",
+    "Автозаповнення з програми"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Вводьте імена користувачів, паролі й коди 2FA в підтримувані поля безпосередньо з програми."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Увімкнути автозаповнення"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Вбудовані форми входу"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Видаліть усі дозволи для вбудованих форм у цьому браузері. Перш ніж заповнити форму з іншого джерела, Padloc знову запитає дозволу."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Не вдалося видалити дозволи. Спробуйте ще раз."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Дозволи для вбудованих форм видалено."
+  ],
+  [
+    "Clear Approvals",
+    "Видалити дозволи"
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Виберіть, як Padloc підтверджуватиме вашу особу, коли цього вимагає сайт. Це налаштування діє лише в цьому браузері й не змінює способу розблокування Padloc."
+  ],
+  [
+    "Badge",
+    "Індикатор"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Показувати кількість відповідних записів на значку на панелі інструментів."
+  ],
+  [
+    "Enable Badge",
+    "Увімкнути індикатор"
+  ],
+  [
+    "Add Authenticator in Padloc",
+    "Додати засіб автентифікації в Padloc"
+  ],
+  [
+    "Show autofill options",
+    "Показати варіанти автозаповнення"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

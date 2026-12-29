@@ -304,10 +304,6 @@
     "Vil du deaktivere katalogsynkronisering? Medlemmerne bliver ikke længere synkroniseret og klargjort automatisk."
   ],
   [
-    "Confirm",
-    "Bekræft"
-  ],
-  [
     "Enable Directory Sync",
     "Aktivér katalogsynkronisering"
   ],
@@ -1128,6 +1124,10 @@
     "Ugyldig QR-kode"
   ],
   [
+    "Open",
+    "Åbn"
+  ],
+  [
     "Unable to open this link. Please check the address and try again.",
     "Kunne ikke åbne linket. Kontrollér adressen, og prøv igen."
   ],
@@ -1136,16 +1136,12 @@
     "Kunne ikke åbne linket"
   ],
   [
-    "New Item",
-    "Nyt element"
-  ],
-  [
     "Open Note",
     "Åbn note"
   ],
   [
-    "Open",
-    "Åbn"
+    "New Item",
+    "Nyt element"
   ],
   [
     "Sign In",
@@ -1844,10 +1840,6 @@
     "Din browser blokerede et pop op-vindue. Vil du åbne {0} i en ny fane?"
   ],
   [
-    "Open",
-    "Åbn"
-  ],
-  [
     "Allow pop-ups for this site in your browser, then try again.",
     "Tillad pop op-vinduer for dette websted i din browser, og prøv igen."
   ],
@@ -2276,138 +2268,6 @@
     "Vis skjulte værdier som adgangskoder og kreditkortnumre, når du holder markøren over dem."
   ],
   [
-    "Could not open passkey verification.",
-    "Bekræftelse af adgangsnøgler kunne ikke åbnes."
-  ],
-  [
-    "Passkey Verification",
-    "Bekræftelse af adgangsnøgler"
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "Kunne ikke skifte visning. Prøv igen."
-  ],
-  [
-    "Open Padloc In",
-    "Åbn Padloc i"
-  ],
-  [
-    "Auto-Fill Button",
-    "Knap til automatisk udfyldning"
-  ],
-  [
-    "Extension",
-    "Udvidelse"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "Vælg, hvor Padloc skal åbnes, når du klikker på udvidelsens ikon på værktøjslinjen eller vælger »Åbn i Padloc« i menuen til automatisk udfyldning."
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "Vælg, hvor Padloc skal åbnes, når du klikker på udvidelsens ikon på værktøjslinjen."
-  ],
-  [
-    "Popup",
-    "Pop op-vindue"
-  ],
-  [
-    "Sidebar",
-    "Sidepanel"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "Knappen til automatisk udfyldning vises ud for understøttede felter på siden. Du kan hurtigt udfylde brugernavne, adgangskoder og 2FA-koder uden at åbne Padloc."
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "Knappen til automatisk udfyldning vises ud for understøttede felter på siden og åbner Padloc."
-  ],
-  [
-    "Hide Button",
-    "Skjul knap"
-  ],
-  [
-    "Expand on Click",
-    "Udvid ved klik"
-  ],
-  [
-    "Expand on Focus",
-    "Udvid ved fokus"
-  ],
-  [
-    "Always",
-    "Altid"
-  ],
-  [
-    "On focus",
-    "Ved fokus"
-  ],
-  [
-    "Autofill From App",
-    "Automatisk udfyldning fra appen"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "Udfyld brugernavne, adgangskoder og 2FA-koder i understøttede felter fra appen."
-  ],
-  [
-    "Enable Auto-Fill",
-    "Aktivér automatisk udfyldning"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "Indlejrede loginformularer"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "Fjern alle godkendelser af indlejrede formularer i denne browser. Padloc spørger igen, før en formular fra en anden oprindelse udfyldes."
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "Kunne ikke fjerne godkendelserne. Prøv igen."
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "Godkendelser af indlejrede formularer er fjernet."
-  ],
-  [
-    "Clear Approvals",
-    "Fjern godkendelser"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "Alle med adgang til din ulåste boks kan bruge dine adgangsnøgler, selv når et websted kræver bekræftelse."
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "Vælg, hvordan Padloc bekræfter din identitet, når et websted kræver det. Indstillingen gælder kun for denne browser og ændrer ikke, hvordan du låser Padloc op."
-  ],
-  [
-    "No extra verification",
-    "Ingen ekstra bekræftelse"
-  ],
-  [
-    "Use biometric verification",
-    "Brug biometrisk bekræftelse"
-  ],
-  [
-    "Require Master Password",
-    "Kræv hovedadgangskode"
-  ],
-  [
-    "Badge",
-    "Mærke"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "Vis antallet af matchende elementer på ikonet på værktøjslinjen."
-  ],
-  [
-    "Enable Badge",
-    "Vis mærke"
-  ],
-  [
     "Please enter your current password!",
     "Indtast din nuværende adgangskode."
   ],
@@ -2746,6 +2606,10 @@
   [
     "Export...",
     "Eksportér…"
+  ],
+  [
+    "Extension",
+    "Udvidelse"
   ],
   [
     "Add Tag",
@@ -3116,52 +2980,8 @@
     "Kontrollér siden og din forbindelse, og prøv igen."
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "Denne side indeholder en indlejret loginformular fra en anden oprindelse."
-  ],
-  [
-    "Allow this form to receive data from the following item?",
-    "Må denne formular modtage data fra følgende element?"
-  ],
-  [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "Med »Tillad altid« kan du udfylde brugernavne, adgangskoder og koder fra dette element for denne kombination af to websteder i denne browser."
-  ],
-  [
-    "Allow embedded sign-in?",
-    "Tillad login via den indlejrede formular?"
-  ],
-  [
-    "Allow Once",
-    "Tillad én gang"
-  ],
-  [
-    "Always Allow",
-    "Tillad altid"
-  ],
-  [
     "Use Passkey",
     "Brug adgangsnøgle"
-  ],
-  [
-    "Fill Login",
-    "Udfyld login"
-  ],
-  [
-    "Fill password",
-    "Udfyld adgangskode"
-  ],
-  [
-    "Fill code",
-    "Udfyld kode"
-  ],
-  [
-    "Fill email",
-    "Udfyld mailadresse"
-  ],
-  [
-    "Fill username",
-    "Udfyld brugernavn"
   ],
   [
     "Fill {0}",
@@ -3194,6 +3014,50 @@
   [
     "Open In Padloc",
     "Åbn i Padloc"
+  ],
+  [
+    "Fill Login",
+    "Udfyld login"
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "Denne side indeholder en indlejret loginformular fra en anden oprindelse."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Må denne formular modtage data fra følgende element?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Med »Tillad altid« kan du udfylde brugernavne, adgangskoder og koder fra dette element for denne kombination af to websteder i denne browser."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Tillad login via den indlejrede formular?"
+  ],
+  [
+    "Allow Once",
+    "Tillad én gang"
+  ],
+  [
+    "Always Allow",
+    "Tillad altid"
+  ],
+  [
+    "Fill password",
+    "Udfyld adgangskode"
+  ],
+  [
+    "Fill code",
+    "Udfyld kode"
+  ],
+  [
+    "Fill email",
+    "Udfyld mailadresse"
+  ],
+  [
+    "Fill username",
+    "Udfyld brugernavn"
   ],
   [
     "Add Authenticator",
@@ -3284,6 +3148,10 @@
     "Brug en anden udbyder"
   ],
   [
+    "Passkey Verification",
+    "Bekræftelse af adgangsnøgler"
+  ],
+  [
     "Verify with Device",
     "Bekræft med enhed"
   ],
@@ -3292,8 +3160,24 @@
     "Bekræftelsen mislykkedes. Prøv igen."
   ],
   [
+    "No extra verification",
+    "Ingen ekstra bekræftelse"
+  ],
+  [
+    "Use biometric verification",
+    "Brug biometrisk bekræftelse"
+  ],
+  [
+    "Require Master Password",
+    "Kræv hovedadgangskode"
+  ],
+  [
     "Verify to create a passkey",
     "Bekræft din identitet for at oprette en adgangsnøgle"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Alle med adgang til din ulåste boks kan bruge dine adgangsnøgler, selv når et websted kræver bekræftelse."
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -4016,14 +3900,6 @@
     "Gem eller annuller dine ændringer, før du skifter visning."
   ],
   [
-    "Add Authenticator in Padloc",
-    "Tilføj godkendelsesmetode i Padloc"
-  ],
-  [
-    "Show autofill options",
-    "Vis indstillinger for automatisk udfyldning"
-  ],
-  [
     "Please Log In",
     "Log ind"
   ],
@@ -4038,6 +3914,122 @@
   [
     "Create New Item",
     "Opret nyt element"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Bekræftelse af adgangsnøgler kunne ikke åbnes."
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Kunne ikke skifte visning. Prøv igen."
+  ],
+  [
+    "Open Padloc In",
+    "Åbn Padloc i"
+  ],
+  [
+    "Auto-Fill Button",
+    "Knap til automatisk udfyldning"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Vælg, hvor Padloc skal åbnes, når du klikker på udvidelsens ikon på værktøjslinjen eller vælger »Åbn i Padloc« i menuen til automatisk udfyldning."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Vælg, hvor Padloc skal åbnes, når du klikker på udvidelsens ikon på værktøjslinjen."
+  ],
+  [
+    "Popup",
+    "Pop op-vindue"
+  ],
+  [
+    "Sidebar",
+    "Sidepanel"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Knappen til automatisk udfyldning vises ud for understøttede felter på siden. Du kan hurtigt udfylde brugernavne, adgangskoder og 2FA-koder uden at åbne Padloc."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Knappen til automatisk udfyldning vises ud for understøttede felter på siden og åbner Padloc."
+  ],
+  [
+    "Hide Button",
+    "Skjul knap"
+  ],
+  [
+    "Expand on Click",
+    "Udvid ved klik"
+  ],
+  [
+    "Expand on Focus",
+    "Udvid ved fokus"
+  ],
+  [
+    "Always",
+    "Altid"
+  ],
+  [
+    "On focus",
+    "Ved fokus"
+  ],
+  [
+    "Autofill From App",
+    "Automatisk udfyldning fra appen"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Udfyld brugernavne, adgangskoder og 2FA-koder i understøttede felter fra appen."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Aktivér automatisk udfyldning"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Indlejrede loginformularer"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Fjern alle godkendelser af indlejrede formularer i denne browser. Padloc spørger igen, før en formular fra en anden oprindelse udfyldes."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Kunne ikke fjerne godkendelserne. Prøv igen."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Godkendelser af indlejrede formularer er fjernet."
+  ],
+  [
+    "Clear Approvals",
+    "Fjern godkendelser"
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Vælg, hvordan Padloc bekræfter din identitet, når et websted kræver det. Indstillingen gælder kun for denne browser og ændrer ikke, hvordan du låser Padloc op."
+  ],
+  [
+    "Badge",
+    "Mærke"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Vis antallet af matchende elementer på ikonet på værktøjslinjen."
+  ],
+  [
+    "Enable Badge",
+    "Vis mærke"
+  ],
+  [
+    "Add Authenticator in Padloc",
+    "Tilføj godkendelsesmetode i Padloc"
+  ],
+  [
+    "Show autofill options",
+    "Vis indstillinger for automatisk udfyldning"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

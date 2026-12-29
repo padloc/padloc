@@ -1,3 +1,4 @@
+import { testSite } from "../autofill/test-site";
 import {
     AssertionResponse,
     CeremonyResult,
@@ -8,7 +9,6 @@ import {
     pageChannel,
     PasskeyRequest,
     RegistrationResponse,
-    passkeyDemoOrigin,
     relyingParty,
     toBase64Url,
 } from "./protocol";
@@ -199,7 +199,7 @@ async function conditionalGet(
         !request ||
         !isPasskeyRequest(request) ||
         !relyingParty(location.origin, request.rpId) ||
-        (location.protocol !== "https:" && !passkeyDemoOrigin(location.origin))
+        (location.protocol !== "https:" && !testSite(location.origin))
     )
         return native(options);
     options.signal?.throwIfAborted();

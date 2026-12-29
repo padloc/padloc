@@ -304,10 +304,6 @@
     ""
   ],
   [
-    "Confirm",
-    ""
-  ],
-  [
     "Enable Directory Sync",
     ""
   ],
@@ -1128,6 +1124,10 @@
     ""
   ],
   [
+    "Open",
+    ""
+  ],
+  [
     "Unable to open this link. Please check the address and try again.",
     ""
   ],
@@ -1136,15 +1136,11 @@
     ""
   ],
   [
-    "New Item",
-    ""
-  ],
-  [
     "Open Note",
     ""
   ],
   [
-    "Open",
+    "New Item",
     ""
   ],
   [
@@ -1844,10 +1840,6 @@
     ""
   ],
   [
-    "Open",
-    ""
-  ],
-  [
     "Allow pop-ups for this site in your browser, then try again.",
     ""
   ],
@@ -2276,138 +2268,6 @@
     ""
   ],
   [
-    "Could not open passkey verification.",
-    ""
-  ],
-  [
-    "Passkey Verification",
-    ""
-  ],
-  [
-    "Could not switch views. Please try again.",
-    ""
-  ],
-  [
-    "Open Padloc In",
-    ""
-  ],
-  [
-    "Auto-Fill Button",
-    ""
-  ],
-  [
-    "Extension",
-    ""
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
-  ],
-  [
-    "Popup",
-    ""
-  ],
-  [
-    "Sidebar",
-    ""
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
-  ],
-  [
-    "Hide Button",
-    ""
-  ],
-  [
-    "Expand on Click",
-    ""
-  ],
-  [
-    "Expand on Focus",
-    ""
-  ],
-  [
-    "Always",
-    ""
-  ],
-  [
-    "On focus",
-    ""
-  ],
-  [
-    "Autofill From App",
-    ""
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
-  ],
-  [
-    "Enable Auto-Fill",
-    ""
-  ],
-  [
-    "Embedded Sign-In Forms",
-    ""
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    ""
-  ],
-  [
-    "Embedded form approvals cleared.",
-    ""
-  ],
-  [
-    "Clear Approvals",
-    ""
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    ""
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
-  ],
-  [
-    "No extra verification",
-    ""
-  ],
-  [
-    "Use biometric verification",
-    ""
-  ],
-  [
-    "Require Master Password",
-    ""
-  ],
-  [
-    "Badge",
-    ""
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    ""
-  ],
-  [
-    "Enable Badge",
-    ""
-  ],
-  [
     "Please enter your current password!",
     ""
   ],
@@ -2745,6 +2605,10 @@
   ],
   [
     "Export...",
+    ""
+  ],
+  [
+    "Extension",
     ""
   ],
   [
@@ -3116,51 +2980,7 @@
     ""
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    ""
-  ],
-  [
-    "Allow this form to receive data from the following item?",
-    ""
-  ],
-  [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    ""
-  ],
-  [
-    "Allow embedded sign-in?",
-    ""
-  ],
-  [
-    "Allow Once",
-    ""
-  ],
-  [
-    "Always Allow",
-    ""
-  ],
-  [
     "Use Passkey",
-    ""
-  ],
-  [
-    "Fill Login",
-    ""
-  ],
-  [
-    "Fill password",
-    ""
-  ],
-  [
-    "Fill code",
-    ""
-  ],
-  [
-    "Fill email",
-    ""
-  ],
-  [
-    "Fill username",
     ""
   ],
   [
@@ -3193,6 +3013,50 @@
   ],
   [
     "Open In Padloc",
+    ""
+  ],
+  [
+    "Fill Login",
+    ""
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    ""
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    ""
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    ""
+  ],
+  [
+    "Allow embedded sign-in?",
+    ""
+  ],
+  [
+    "Allow Once",
+    ""
+  ],
+  [
+    "Always Allow",
+    ""
+  ],
+  [
+    "Fill password",
+    ""
+  ],
+  [
+    "Fill code",
+    ""
+  ],
+  [
+    "Fill email",
+    ""
+  ],
+  [
+    "Fill username",
     ""
   ],
   [
@@ -3284,6 +3148,10 @@
     ""
   ],
   [
+    "Passkey Verification",
+    ""
+  ],
+  [
     "Verify with Device",
     ""
   ],
@@ -3292,7 +3160,23 @@
     ""
   ],
   [
+    "No extra verification",
+    ""
+  ],
+  [
+    "Use biometric verification",
+    ""
+  ],
+  [
+    "Require Master Password",
+    ""
+  ],
+  [
     "Verify to create a passkey",
+    ""
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
     ""
   ],
   [
@@ -4016,14 +3900,6 @@
     ""
   ],
   [
-    "Add Authenticator in Padloc",
-    ""
-  ],
-  [
-    "Show autofill options",
-    ""
-  ],
-  [
     "Please Log In",
     ""
   ],
@@ -4037,6 +3913,122 @@
   ],
   [
     "Create New Item",
+    ""
+  ],
+  [
+    "Could not open passkey verification.",
+    ""
+  ],
+  [
+    "Could not switch views. Please try again.",
+    ""
+  ],
+  [
+    "Open Padloc In",
+    ""
+  ],
+  [
+    "Auto-Fill Button",
+    ""
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    ""
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    ""
+  ],
+  [
+    "Popup",
+    ""
+  ],
+  [
+    "Sidebar",
+    ""
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    ""
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    ""
+  ],
+  [
+    "Hide Button",
+    ""
+  ],
+  [
+    "Expand on Click",
+    ""
+  ],
+  [
+    "Expand on Focus",
+    ""
+  ],
+  [
+    "Always",
+    ""
+  ],
+  [
+    "On focus",
+    ""
+  ],
+  [
+    "Autofill From App",
+    ""
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    ""
+  ],
+  [
+    "Enable Auto-Fill",
+    ""
+  ],
+  [
+    "Embedded Sign-In Forms",
+    ""
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    ""
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    ""
+  ],
+  [
+    "Embedded form approvals cleared.",
+    ""
+  ],
+  [
+    "Clear Approvals",
+    ""
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    ""
+  ],
+  [
+    "Badge",
+    ""
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    ""
+  ],
+  [
+    "Enable Badge",
+    ""
+  ],
+  [
+    "Add Authenticator in Padloc",
+    ""
+  ],
+  [
+    "Show autofill options",
     ""
   ],
   [

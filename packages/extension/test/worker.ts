@@ -29,6 +29,7 @@ const extensionScheme = isSafari
 const buildDirectory =
     process.env.PL_EXTENSION_TEST_DIR ||
     resolve(__dirname, browserTarget === "chromium" ? "../dist" : `../dist-${browserTarget}`);
+const harbor = process.env.PL_EXTENSION_HARBOR === "1";
 const inlinePicker = browserTarget === "chromium" && existsSync(resolve(buildDirectory, "inline.html"));
 const webcrypto = require("crypto").webcrypto;
 Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true });
@@ -320,7 +321,7 @@ describe("built MV3 worker lifecycle", function () {
             ],
         });
         vault.items.update(emailLogin);
-        if (inlinePicker) {
+        if (inlinePicker || harbor) {
             const userName = "alex@example.test";
             vault.items.update(
                 new VaultItem({
@@ -628,7 +629,7 @@ describe("built MV3 worker lifecycle", function () {
                 for (const other of [url + "other", url + "?query", "http://localhost:3220/", "http://example.com/"]) {
                     assert.deepEqual((await open(other)).messages, []);
                 }
-                if (!inlinePicker) {
+                if (!harbor) {
                     assert.deepEqual((await open(url)).messages, []);
                     continue;
                 }
@@ -2002,44 +2003,51 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(await grant(), false);
             tab.url = top.url = "http://localhost:3219/";
             top.origin = "http://localhost:3219";
-            assert.equal((await worker.message({ type: "inlineLabel" }, top)).shortcuts, false);
-            assert.ok((await connect(await grant())).closed);
-            worker.setAction("login");
-            worker.setRequest({ ...request, rpId: "localhost" });
-            const demo = await connect(await grant());
-            const [passkey, login] = demo.messages[0].rows;
-            assert.equal(passkey.name, "Harbor Demo");
-            assert.ok(passkey.passkey && !passkey.login);
-            assert.equal(login.name, passkey.name);
-            assert.equal(passkey.methodLabel, "Passkey");
-            assert.equal(login.methodLabel, "Password");
-            assert.equal(demo.messages[0].openLabel, "View Item");
-            assert.ok(login.login && login.field);
-            assert.doesNotMatch(JSON.stringify(demo.messages), /harbor-password/);
-            demo.onMessage.emit(login.login);
-            await flush();
-            assert.deepEqual({ ...worker.fills.pop() }, { username: "alex@example.test", password: "harbor-password" });
-            worker.setRequest(undefined);
-            worker.setFocused("password");
-            const single = await connect(await grant());
-            assert.equal(single.messages[0].rows.length, 1);
-            single.onMessage.emit(single.messages[0].rows[0].field);
-            await flush();
-            assert.deepEqual({ ...worker.fills.pop() }, { password: "harbor-password" });
-            worker.setAction("totp");
-            worker.setFocused("totp");
-            const demoCode = await connect(await grant());
-            const { rows } = demoCode.messages[0];
-            assert.equal(rows.length, 1);
-            assert.equal(rows[0].fieldLabel, "Fill Demo code");
-            assert.equal(rows[0].login, undefined);
-            assert.doesNotMatch(JSON.stringify(demoCode.messages), /harbor-password|GEZDG|JBSWY/);
-            demoCode.onMessage.emit(rows[0].field);
-            await flush();
-            const values = worker.fills.pop();
-            assert.deepEqual(Object.keys(values), ["totp"]);
-            assert.match(values.totp, /^\d{6}$/);
-            assert.equal(worker.fills.length, before);
+            if (!harbor) {
+                assert.equal(await grant(), false);
+            } else {
+                assert.equal((await worker.message({ type: "inlineLabel" }, top)).shortcuts, false);
+                assert.ok((await connect(await grant())).closed);
+                worker.setAction("login");
+                worker.setRequest({ ...request, rpId: "localhost" });
+                const demo = await connect(await grant());
+                const [passkey, login] = demo.messages[0].rows;
+                assert.equal(passkey.name, "Harbor Demo");
+                assert.ok(passkey.passkey && !passkey.login);
+                assert.equal(login.name, passkey.name);
+                assert.equal(passkey.methodLabel, "Passkey");
+                assert.equal(login.methodLabel, "Password");
+                assert.equal(demo.messages[0].openLabel, "View Item");
+                assert.ok(login.login && login.field);
+                assert.doesNotMatch(JSON.stringify(demo.messages), /harbor-password/);
+                demo.onMessage.emit(login.login);
+                await flush();
+                assert.deepEqual(
+                    { ...worker.fills.pop() },
+                    { username: "alex@example.test", password: "harbor-password" }
+                );
+                worker.setRequest(undefined);
+                worker.setFocused("password");
+                const single = await connect(await grant());
+                assert.equal(single.messages[0].rows.length, 1);
+                single.onMessage.emit(single.messages[0].rows[0].field);
+                await flush();
+                assert.deepEqual({ ...worker.fills.pop() }, { password: "harbor-password" });
+                worker.setAction("totp");
+                worker.setFocused("totp");
+                const demoCode = await connect(await grant());
+                const { rows } = demoCode.messages[0];
+                assert.equal(rows.length, 1);
+                assert.equal(rows[0].fieldLabel, "Fill Demo code");
+                assert.equal(rows[0].login, undefined);
+                assert.doesNotMatch(JSON.stringify(demoCode.messages), /harbor-password|GEZDG|JBSWY/);
+                demoCode.onMessage.emit(rows[0].field);
+                await flush();
+                const values = worker.fills.pop();
+                assert.deepEqual(Object.keys(values), ["totp"]);
+                assert.match(values.totp, /^\d{6}$/);
+                assert.equal(worker.fills.length, before);
+            }
             tab.url = top.url = "http://localhost:3219/other";
             assert.equal(await grant(), false);
             tab.url = top.url = original;
@@ -3513,6 +3521,17 @@ describe(`${browserTarget} MV3 package`, () => {
         const directory = buildDirectory;
         const manifest = JSON.parse(readFileSync(resolve(directory, "manifest.json"), "utf8"));
         assert.equal(manifest.manifest_version, 3);
+        assert.equal(
+            manifest.content_scripts.some(
+                (script: any) => script.js.includes("content.js") && script.matches.includes("http://localhost/*")
+            ),
+            harbor
+        );
+        for (const script of ["content.js", "background.js", "passkey-page.js"]) {
+            const bundle = readFileSync(resolve(directory, script), "utf8");
+            assert.equal(bundle.includes("http://localhost:3219"), harbor, script);
+            if (!harbor) assert.ok(!bundle.includes("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"), script);
+        }
         if (browserTarget !== "firefox") {
             assert.equal(manifest.background.service_worker, "background.js");
         } else {
@@ -3532,7 +3551,7 @@ describe(`${browserTarget} MV3 package`, () => {
                 manifest.web_accessible_resources.find((g: any) => g.resources.includes("inline.html")),
                 {
                     resources: ["inline.html"],
-                    matches: ["https://*/*", "http://localhost/*"],
+                    matches: harbor ? ["https://*/*", "http://localhost/*"] : ["https://*/*"],
                 }
             );
         if (!isSafari) {

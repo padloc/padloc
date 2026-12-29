@@ -1,16 +1,18 @@
-import { passkeyDemoOrigin, ceremonyTimeout } from "./passkeys/protocol";
+import { testSite } from "./autofill/test-site";
+import { ceremonyTimeout } from "./passkeys/protocol";
 import { observeConditional } from "./passkeys/conditional";
 import { ShortcutTarget } from "./autofill/shortcut";
 import { installInlineLauncher } from "./autofill/inline";
 import browser, { Runtime } from "webextension-polyfill";
-import { SidebarTarget, loginStep, focusedRole, allowsText } from "./autofill/sidebar-target";
+import { SidebarTarget, focusedRole } from "./autofill/sidebar-target";
 import { InputHighlight } from "./autofill/highlight";
-import { prepare, detectLogin, supportsPasskeyAutofill } from "./autofill/dom";
+import { prepare } from "./autofill/write";
+import { loginStep, allowsManualIdentifier, detectLogin, supportsPasskeyAutofill } from "./autofill/dom";
 import { fieldPort, sidebarPath, fillPort, lifetime, Role } from "./autofill/protocol";
 import { locateFrame, watchFrame, verifyVisible, observeFrames } from "./autofill/frame-visibility";
 
 const embedded = window !== window.top;
-function install(demo: boolean) {
+function install() {
     if (!embedded && process.env.PL_EXTENSION_BROWSER === "chromium") observeFrames();
     let locate: ((token: string, nonce: string) => number[][] | undefined) | undefined;
     const sidebar = new SidebarTarget();
@@ -72,7 +74,7 @@ function install(demo: boolean) {
         if (data?.type === "readTotpSetup" || data?.type === "confirmTotpSetup") {
             const view = sender.url?.split("#")[0];
             if (view !== browser.runtime.getURL("popup.html") && view !== browser.runtime.getURL(sidebarPath)) return;
-            if (demo && !passkeyDemoOrigin(location.href)) return;
+            if (site && !testSite(location.href)) return;
             return Promise.resolve(
                 data.type === "readTotpSetup"
                     ? launcher.setup.read(data.url)
@@ -83,8 +85,7 @@ function install(demo: boolean) {
         if (data?.type !== "prepareFill" || typeof data.token !== "string") return;
         if ([data.role, data.shortcutToken, data.sidebarToken, data.inlineToken].filter(Boolean).length > 1)
             return Promise.resolve(false);
-        if (demo && (data.role || data.shortcutToken || !passkeyDemoOrigin(location.href)))
-            return Promise.resolve(false);
+        if (site && (data.role || data.shortcutToken || !testSite(location.href))) return Promise.resolve(false);
         const inline = data.inlineToken ? launcher.claim(data.inlineToken) : undefined;
         if (data.inlineToken && !inline) return Promise.resolve(false);
         const shortcut = data.shortcutToken ? shortcuts.claim(data.shortcutToken) : undefined;
@@ -119,7 +120,7 @@ function install(demo: boolean) {
             action,
             documentUrl: url,
             focused: focusedRole(targets),
-            allowText: !embedded && !role && !shortcut && !inline && allowsText(targets),
+            allowText: !embedded && !role && !shortcut && !inline && allowsManualIdentifier(targets),
             request: pending?.request,
         });
         const highlight = new InputHighlight();
@@ -184,16 +185,10 @@ function install(demo: boolean) {
                     (!msg.manualText &&
                         inline.approved() &&
                         (msg.assertion ? inline.acceptsPasskey() : inline.accepts(msg.values, msg.only)))) &&
-                (!demo ||
-                    (action === "login" && (!!msg.assertion || (!!msg.values && !msg.values.totp))) ||
-                    (action === "totp" &&
-                        !msg.assertion &&
-                        !msg.only &&
-                        /^\d{6}$/.test(msg.values?.totp) &&
-                        Object.keys(msg.values).length === 1)) &&
+                (!site || site.allowsFill(action, msg)) &&
                 (verifying || !panel || panel.valid()) &&
                 (!shortcut || (!msg.assertion && !msg.manualText)) &&
-                (!msg.manualText || (!role && allowsText(targets))) &&
+                (!msg.manualText || (!role && allowsManualIdentifier(targets))) &&
                 Date.now() < Math.min(until, msg.expires);
             const result = !valid
                 ? "changed"
@@ -213,8 +208,8 @@ function install(demo: boolean) {
     });
 }
 
-const demo = !!passkeyDemoOrigin(location.href);
-if (!embedded && (location.protocol === "https:" || demo) && self.isSecureContext) install(demo);
+const site = testSite(location.href);
+if (!embedded && (location.protocol === "https:" || site) && self.isSecureContext) install();
 else if (
     embedded &&
     process.env.PL_EXTENSION_BROWSER === "chromium" &&
@@ -228,7 +223,7 @@ else if (
     void browser.runtime
         .sendMessage({ type: "loginFrame" })
         .then((ok) => {
-            if (ok === true) install(false);
+            if (ok === true) install();
         })
         .catch(() => {});
 }

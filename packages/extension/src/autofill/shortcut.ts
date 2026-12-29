@@ -1,5 +1,6 @@
 import { fillKey, FillKey } from "./keys";
-import { detectLogin, prepare, sameTargets, Targets, visible } from "./dom";
+import { prepare } from "./write";
+import { detectLogin, sameTargets, Targets, visible } from "./dom";
 import type { Outcome, Values } from "./protocol";
 
 export type ShortcutAction = "username" | "password" | "login";

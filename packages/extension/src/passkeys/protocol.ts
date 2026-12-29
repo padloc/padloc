@@ -139,12 +139,6 @@ export function isPasskeyRequest(message: unknown): message is PasskeyRequest {
     return request.operation === "get" && isCredentialIds(request.allowCredentials);
 }
 
-// Only the local Chromium experiment serves a WebAuthn demo over loopback.
-export function passkeyDemoOrigin(url: string) {
-    const origin = "http://localhost:3219";
-    if (process.env.PL_EXTENSION_INLINE_PICKER === "1" && (url === origin || url === origin + "/")) return origin;
-}
-
 export function relyingParty(origin: string | undefined, rpId?: string): string | null {
     if (!origin) return null;
     try {

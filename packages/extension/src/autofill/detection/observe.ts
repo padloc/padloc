@@ -1,3 +1,4 @@
+import { fieldForm, isPostForm } from "../form-controls";
 import {
     actionPurpose,
     compatibleHeadings,
@@ -12,45 +13,7 @@ import {
     signInSubmit,
     standaloneLogin,
     usernameHint,
-} from "./login-intent";
-
-// An input in a form-associated custom element has no native input.form.
-// Bind it to the outer form for grouping, destination checks and stale writes.
-export function fieldForm(input: HTMLInputElement) {
-    if (input.form) return input.form;
-    const root = input.getRootNode();
-    return root instanceof ShadowRoot ? root.host.closest("form") : null;
-}
-
-// Shared only while examining a single group synchronously. A fresh scan or
-// a write always reads the native form collection again.
-export type ControlLists = Map<HTMLFormElement, Element[]>;
-export function formControls(form: HTMLFormElement, lists?: ControlLists) {
-    const known = lists?.get(form);
-    if (known) return known;
-    // The native getter avoids controls named "elements". Image submitters
-    // are omitted from this collection but can also override method and URL.
-    const controls: HTMLFormControlsCollection = Object.getOwnPropertyDescriptor(
-        HTMLFormElement.prototype,
-        "elements"
-    )!.get!.call(form);
-    if (controls.length > 200) return;
-    const root = form.getRootNode() as Document | ShadowRoot;
-    const images = root.querySelectorAll<HTMLInputElement>('input[type="image"]');
-    if (images.length > 200) return;
-    const all = [...Array.from(controls), ...Array.from(images).filter((image) => image.form === form)];
-    lists?.set(form, all);
-    return all;
-}
-
-// Arbitrary text is a separate manual override and still requires a POST form.
-export function isPostForm(input: HTMLInputElement, lists?: ControlLists) {
-    const form = input.form;
-    if (form?.getAttribute("method")?.toLowerCase() !== "post") return false;
-    return !!formControls(form, lists)?.every(
-        (el) => !el.hasAttribute("formmethod") || el.getAttribute("formmethod")?.toLowerCase() === "post"
-    );
-}
+} from "./intent";
 
 function label(input: HTMLInputElement, pairedSignIn = false) {
     const root = input.getRootNode() as Document | ShadowRoot;
@@ -90,7 +53,11 @@ function autocomplete(input: HTMLInputElement) {
     return input.getAttribute("autocomplete")?.trim() || "";
 }
 
-export function readIdentifier(input: HTMLInputElement, description = label(input), lists?: ControlLists) {
+export function readIdentifier(
+    input: HTMLInputElement,
+    description = label(input),
+    post: (input: HTMLInputElement) => boolean = isPostForm
+) {
     const { type, name, id, multiple } = input;
     const hint = autocomplete(input);
     return identifier({
@@ -101,7 +68,7 @@ export function readIdentifier(input: HTMLInputElement, description = label(inpu
         hint,
         label: description,
         nativeForm: !!input.form,
-        post: type === "text" && name === "username" && hint === "email" && isPostForm(input, lists),
+        post: type === "text" && name === "username" && hint === "email" && post(input),
     });
 }
 
@@ -287,6 +254,17 @@ export function inactivePassword(el: Element, partner: HTMLInputElement) {
     return false;
 }
 
+// Only set aside a single-choice locale control. An account picker, a
+// payment selector or an unknown autocomplete hint still makes the step ambiguous.
+export function localeSelector(el: Element) {
+    if (el.localName !== "select" || el.hasAttribute("multiple") || el.closest("[contenteditable]")) return false;
+    const hint = el.getAttribute("autocomplete")?.trim() || "";
+    if (/^(?:country(?:-name)?|language)$/i.test(hint)) return true;
+    if (!/^(?:off|on)?$/i.test(hint)) return false;
+    const name = el.getAttribute("name") || el.id || el.getAttribute("aria-label") || "";
+    return /^(?:country(?:[ /_-]?(?:code|region))?|language|locale)$/i.test(name);
+}
+
 // Only exclude a known auxiliary control when deliberately unmounted by CSS.
 // Hidden inputs with user-entered data or an unrelated purpose still count.
 export function inactiveAuxiliary(el: Element) {
@@ -390,14 +368,11 @@ type Candidates =
           helper?: HTMLInputElement;
           extras?: HTMLInputElement[];
           auxiliary: boolean;
-          inactive: Set<Element>;
       }
     | Rejection;
 
 // Narrow the group before reading labels or walking any nearby prompts.
-function candidates(inputs: HTMLInputElement[]): Candidates {
-    if (inputs.some((input) => /(?:^|\s)new-password(?:$|\s)/i.test(autocomplete(input))))
-        return { reason: "new-password" };
+function candidates(inputs: readonly HTMLInputElement[]): Candidates {
     const inactive = new Set<Element>(inputs.filter(inactiveAuxiliary));
     const fields = inputs.filter((input) => !inactive.has(input));
     const auxiliary = inactive.size > 0;
@@ -413,23 +388,21 @@ function candidates(inputs: HTMLInputElement[]): Candidates {
         if (pair.length !== 2) return ambiguous();
         // Both remaining fields must pass normal eligibility. Do not retry
         // with a single identifier if the password is unavailable.
-        return { first: pair[0], second: pair[1], extras, auxiliary, inactive };
+        return { first: pair[0], second: pair[1], extras, auxiliary };
     }
     const helper = fields.length === 2 ? fields.find((input, i) => inactivePassword(input, fields[1 - i])) : undefined;
     if (helper) inactive.add(helper);
     const [first, second] = fields.filter((input) => !inactive.has(input));
-    // A shared outer form must not join unrelated shadow controls into a pair.
-    if (second && first.getRootNode() !== second.getRootNode()) return { reason: "different-roots" };
 
-    return { first, second, helper, auxiliary, inactive };
+    return { first, second, helper, auxiliary };
 }
 
 // One synchronous group observation. Keep all labels, including those of
 // inactive controls, for negative purpose checks. Never snapshot input values.
-export function observeLogin(inputs: HTMLInputElement[]) {
+export function observeLogin(inputs: readonly HTMLInputElement[], post?: (input: HTMLInputElement) => boolean) {
     const group = candidates(inputs);
     if ("reason" in group) return group;
-    const { first, second, auxiliary, helper, inactive, extras } = group;
+    const { first, second, auxiliary, helper, extras } = group;
     const form = fieldForm(first);
     const submitters = form?.querySelectorAll<HTMLButtonElement | HTMLInputElement>(
         "button:not([type]),button[type=submit],input[type=submit]"
@@ -450,8 +423,8 @@ export function observeLogin(inputs: HTMLInputElement[]) {
     const pairedSignIn = second?.type === "password" && signIn;
     if (second && extras && !compatibleExtras(first, second, extras, pairedSignIn)) return ambiguous();
     const labels = inputs.map((input) => label(input, pairedSignIn));
-    const lists: ControlLists = new Map();
-    const field = readIdentifier(first, labels[inputs.indexOf(first)], lists);
+
+    const field = readIdentifier(first, labels[inputs.indexOf(first)], post);
     const single = !second && first.type !== "password" && !field.explicitUsername;
     const explicitLogin =
         pairedSignIn && field.explicitUsername && autocomplete(second).toLowerCase() === "current-password";
@@ -483,5 +456,5 @@ export function observeLogin(inputs: HTMLInputElement[]) {
                   }
                 : undefined,
     };
-    return { first, second, facts, controls: { inactive, lists } };
+    return { first, second, facts };
 }

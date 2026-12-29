@@ -1,4 +1,4 @@
-import type { LoginStep } from "./protocol";
+import type { LoginStep } from "@padloc/core/src/autofill";
 
 // These hints identify the purpose of a step. They never authorize a target,
 // exclude a competing control or establish that a form is safe to fill.
@@ -100,13 +100,7 @@ export type LoginFacts = {
 };
 
 export type Rejection = {
-    reason:
-        | "new-password"
-        | "ambiguous-fields"
-        | "different-roots"
-        | "other-purpose"
-        | "unconfirmed-helper"
-        | "no-login-evidence";
+    reason: "ambiguous-fields" | "other-purpose" | "unconfirmed-helper" | "no-login-evidence";
 };
 
 type Recognition = { step: LoginStep; isolated: boolean } | Rejection;

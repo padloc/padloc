@@ -1,8 +1,8 @@
+import { testSite } from "./test-site";
 import { popupFocused } from "../popup-focus";
 import {
     ceremonyTimeout,
     AssertionResponse,
-    passkeyDemoOrigin,
     isPasskeyRequest,
     passkeyOrigin,
     PasskeyRequest,
@@ -73,10 +73,10 @@ export class FillTransport {
         const { id, url, windowId } = tab;
         if (windowId === undefined || id === undefined || !url || !tab.active) return;
         const origin = pickerOrigin(url);
-        const demo = !!passkeyDemoOrigin(url);
-        if (!origin || (demo && (role || shortcutToken))) return;
+        const site = testSite(url);
+        if (!origin || (site && (role || shortcutToken))) return;
         const generation = this.generation(windowId);
-        if (frame && (role || shortcutToken || demo || !(await children(tab)).some((f) => sameFrame(f, frame)))) return;
+        if (frame && (role || shortcutToken || site || !(await children(tab)).some((f) => sameFrame(f, frame)))) return;
         if (this.generations.get(windowId) !== generation) return;
         const token = crypto.randomUUID();
         const name = fillPort + token;
@@ -140,14 +140,7 @@ export class FillTransport {
                             ? raw
                             : undefined;
                     const { focused, allowText } = message as { focused?: Role; allowText?: boolean };
-                    if (
-                        demo &&
-                        (allowText ||
-                            (action === "totp"
-                                ? focused !== undefined && focused !== "totp"
-                                : action !== "login" ||
-                                  (focused !== undefined && focused !== "username" && focused !== "password")))
-                    ) {
+                    if (site && !site.allowsStep(action, focused, allowText)) {
                         port.disconnect();
                         resolve(undefined);
                         return;

@@ -25,7 +25,7 @@ assert.ok(!chromium.permissions.includes("nativeMessaging"));
 assert.deepEqual(safari.content_scripts, [
     {
         matches: ["https://*/*", "http://localhost/*"],
-        js: ["passkey-bridge.js", "content.js"],
+        js: ["passkey-bridge.js"],
         run_at: "document_start",
     },
     {
@@ -34,13 +34,13 @@ assert.deepEqual(safari.content_scripts, [
         run_at: "document_start",
         world: "MAIN",
     },
+    { matches: ["https://*/*"], js: ["content.js"], run_at: "document_start" },
 ]);
 assert.ok(chromium.permissions.includes("webNavigation"));
 assert.deepEqual(chromium.content_scripts, [
-    { ...safari.content_scripts[0], js: ["passkey-bridge.js"] },
+    safari.content_scripts[0],
     safari.content_scripts[1],
     { matches: ["https://*/*"], js: ["content.js"], run_at: "document_start", all_frames: true },
-    { matches: ["http://localhost/*"], js: ["content.js"], run_at: "document_start" },
 ]);
 const experiment = createManifest({
     browserTarget: "chromium",
@@ -48,7 +48,17 @@ const experiment = createManifest({
     inlinePicker: true,
 });
 assert.deepEqual(experiment.permissions, chromium.permissions);
-assert.deepEqual(experiment.web_accessible_resources, [
+assert.deepEqual(experiment.content_scripts, chromium.content_scripts);
+assert.deepEqual(experiment.web_accessible_resources, [{ resources: ["inline.html"], matches: ["https://*/*"] }]);
+const demo = { browserTarget: "chromium", serverUrl: "http://127.0.0.1:3218", inlinePicker: true, harbor: true };
+assert.throws(() => createManifest({ ...demo, browserTarget: "firefox" }), /loopback/);
+assert.throws(() => createManifest({ ...demo, serverUrl: "https://vault.example" }), /loopback/);
+const harbor = createManifest(demo);
+assert.deepEqual(harbor.content_scripts, [
+    ...chromium.content_scripts,
+    { matches: ["http://localhost/*"], js: ["content.js"], run_at: "document_start" },
+]);
+assert.deepEqual(harbor.web_accessible_resources, [
     { resources: ["inline.html"], matches: ["https://*/*", "http://localhost/*"] },
 ]);
 const firefox = build("firefox");

@@ -9,8 +9,10 @@ const { version } = require("./package.json");
 
 const serverUrl = process.env.PL_SERVER_URL || `http://0.0.0.0:${process.env.PL_SERVER_PORT || 3000}`;
 const browserTarget = process.env.PL_EXTENSION_BROWSER || "chromium";
+const harbor = process.env.PL_EXTENSION_HARBOR === "1";
 const inlinePicker = process.env.PL_EXTENSION_INLINE_PICKER === "1";
 const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(new URL(serverUrl).hostname);
+if (harbor && process.env.NODE_ENV === "production") throw new Error("Harbor requires a development build.");
 if (inlinePicker && (browserTarget !== "chromium" || !loopback)) {
     throw new Error("The experimental inline picker requires Chromium and a local test server.");
 }
@@ -21,6 +23,7 @@ const browserManifest = createManifest({
     browserTarget,
     serverUrl,
     inlinePicker,
+    harbor,
     firefoxId: process.env.PL_WEB_EXTENSION_FIREFOX_ID,
     webauthnRpId: process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID,
 });
@@ -88,6 +91,7 @@ const ui = {
             PL_EXTENSION_BROWSER: browserTarget,
             PL_EXTENSION_AUTOFILL_DEBUG: "0",
             PL_EXTENSION_INLINE_PICKER: "0",
+            PL_EXTENSION_HARBOR: "0",
             PL_WEB_EXTENSION_FIREFOX_ID: process.env.PL_WEB_EXTENSION_FIREFOX_ID || "",
             PL_WEB_EXTENSION_WEBAUTHN_RP_ID: process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID || "",
             PL_FIREFOX_VERIFICATION_ORIGIN: process.env.PL_WEB_EXTENSION_FIREFOX_ID
@@ -141,6 +145,8 @@ const ui = {
         ),
         {
             apply(compiler) {
+                if (harbor && compiler.options.mode !== "development")
+                    throw new Error("Harbor requires a development build.");
                 compiler.hooks.emit.tapPromise("Web Extension Manifest", async (compilation) => {
                     const jsonString = JSON.stringify(
                         {

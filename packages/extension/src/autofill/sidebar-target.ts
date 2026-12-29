@@ -7,33 +7,17 @@ import {
     detectLogin,
     loginAttributes,
     onLoginAnimationEnd,
-    prepare,
+    allowsManualIdentifier,
     resolveLogin,
     sameTargets,
     supportsPasskeyAutofill,
     Targets,
 } from "./dom";
-import { readIdentifier, isPostForm } from "./login-observation";
-import { FieldFocus, LoginStep, Role, SidebarDestination } from "./protocol";
-
-export function loginStep(targets: Targets): LoginStep {
-    if (targets.username && targets.password) return "login";
-    if (targets.username) return readIdentifier(targets.username).emailOnly ? "email" : "username";
-    return targets.password ? "password" : "totp";
-}
+import { prepare } from "./write";
+import { FieldFocus, Role, SidebarDestination } from "./protocol";
 
 export function focusedRole(targets: Targets, field = activeField()) {
     return field && (Object.keys(targets) as Role[]).find((role) => targets[role] === field);
-}
-
-// A password focus cannot authorize a different destination.
-export function allowsText(targets: Targets) {
-    if (location.protocol !== "https:" || !targets.username || focusedRole(targets) !== "username") return false;
-    if (!targets.password) {
-        const { account, emailOnly } = readIdentifier(targets.username);
-        if (!account || emailOnly) return false;
-    }
-    return isPostForm(targets.username);
 }
 
 // Observe sign-in controls only while an unlocked sidebar is connected.
@@ -195,7 +179,7 @@ export class SidebarTarget {
             this.current = { token, field, url, targets, write, claimed: false };
             const focus: FieldFocus = { token, action: step };
             if (focused) focus.focused = focused;
-            if (allowsText(targets)) focus.allowText = true;
+            if (allowsManualIdentifier(targets)) focus.allowText = true;
             const user = targets.username;
             if (this.request && user && supportsPasskeyAutofill(user)) focus.request = this.request;
             port.postMessage(focus);

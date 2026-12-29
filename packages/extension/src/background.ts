@@ -1,14 +1,11 @@
-import { children, verifyTopNavigation } from "./autofill/frame-navigation";
-import { configureToolbar, openToolbarPopup, persistentRoute, routeKey, ViewRoute } from "./view";
-import { passkeyDemoOrigin } from "./passkeys/protocol";
-import type { ShortcutAction } from "./autofill/shortcut";
-import { chromiumSidePanel, closePanel } from "./autofill/side-panel";
-import { LoginPicker, refreshLoginVault } from "./autofill/picker";
+import { configureToolbar, openToolbarPopup, persistentRoute, routeKey } from "./view";
+import { chromiumSidePanel } from "./autofill/side-panel";
+import { LoginActions, refreshLoginVault } from "./autofill/login-actions";
+import { LoginPicker } from "./autofill/picker";
 import { credentialVaults, manualRole, matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { FillTransport } from "./autofill/transport";
 import { fillWarning } from "./autofill/feedback";
-import { LauncherLabels, Role, sidebarPath, isSidebarDestination, SidebarDestination } from "./autofill/protocol";
-
+import { Role, isSidebarDestination } from "./autofill/protocol";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
@@ -20,24 +17,36 @@ import { uuid } from "@padloc/core/src/util";
 import { BackgroundPlatform } from "./background-platform";
 import { FetchSender } from "./fetch";
 import { isMessage, Message } from "./message";
-import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "./unlock-state";
+import { autoLockAlarm, isValidUnlockState } from "./unlock-state";
 import { preferences } from "./preferences";
-import { ExtensionSessionStorage, restrictStorageAccess } from "./storage";
+import { restrictStorageAccess } from "./storage";
 import { managePort } from "./passkeys/verification-protocol";
 import { LocalVerification } from "./passkeys/local-verification";
 import { PasskeyProvider } from "./passkeys/provider";
+import { VaultSession } from "./vault-session";
+import { WorkerNavigation } from "./worker-navigation";
 
 setPlatform(new BackgroundPlatform());
 
 class ExtensionBackground {
     app = new App(new FetchSender(process.env.PL_SERVER_URL!));
-    private _unlockStateStore = new UnlockStateStore(new ExtensionSessionStorage(), browser.alarms);
+    private _session = new VaultSession(
+        this.app,
+        async (all) => {
+            this._navigation.clear();
+            this._picker.cancel();
+            this._verification.cancel();
+            this._passkeys.cancelAll(all);
+            await this._biometricHandoff.cancel();
+        },
+        () => this._update()
+    );
     private _biometricHandoff = new BiometricHandoff(browser, uuid);
     private _verification = new LocalVerification(
         browser,
         (id) =>
             this._run(async () =>
-                (await this._restoreUnlockState())?.unlockId === id ? this.app.account || undefined : undefined
+                (await this._session.restore())?.unlockId === id ? this.app.account || undefined : undefined
             ),
         () => this.app.remembersMasterKey
     );
@@ -45,34 +54,31 @@ class ExtensionBackground {
         browser,
         this.app,
         (fn) => this._run(fn),
-        async () => (await this._restoreUnlockState())?.unlockId,
+        async () => (await this._session.restore())?.unlockId,
         (request) => this._verification.request(request),
         async () => !!this.app.account && this._verification.usesSession(this.app.account)
     );
     private _fills = new FillTransport();
     private _picker = new LoginPicker(
-        this.app,
-        this._fills,
-        this._passkeys,
-        (fn) => this._run(fn),
-        () => this._restoreUnlockState(),
-        () => this._view === "popup"
+        new LoginActions(
+            this.app,
+            this._fills,
+            this._passkeys,
+            (fn) => this._run(fn),
+            () => this._session.restore()
+        )
     );
     private get _view() {
         return preferences.current.openPadlocIn;
     }
 
-    private _viewRoutes = new Map<number, { sidebar: boolean; unlockId: string; expires: number; route: ViewRoute }>();
-    private _popupDestinations = new Map<
-        number,
-        {
-            url: string;
-            windowId: number;
-            unlockId: string;
-            expires: number;
-            destination: SidebarDestination;
-        }
-    >();
+    private _navigation = new WorkerNavigation(
+        this._picker,
+        this._session,
+        () => this._ready,
+        (tab, result) => this._warnTab(tab, result),
+        () => this._reportError()
+    );
     private _fields = new Map<
         string,
         {
@@ -88,15 +94,8 @@ class ExtensionBackground {
             unlockId: string;
         }
     >();
-    private _launcherDocuments = new Map<number, Set<string>>();
     private _warnings = new Map<number, ReturnType<typeof setTimeout>>();
     private _refreshQueued = false;
-    private _rememberLauncher(tabId: number, documentId: string) {
-        const ids = this._launcherDocuments.get(tabId) || new Set<string>();
-        if (ids.size >= 32) ids.clear();
-        ids.add(documentId);
-        this._launcherDocuments.set(tabId, ids);
-    }
     private _darkIcon = false;
     private _queue: Promise<unknown> = Promise.resolve();
     private _ready: Promise<void>;
@@ -110,7 +109,8 @@ class ExtensionBackground {
                 if (
                     sender?.id !== browser.runtime.id ||
                     sender.tab ||
-                    (!this._isSidebar(sender) && sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html"))
+                    (!this._navigation.isSidebar(sender) &&
+                        sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html"))
                 )
                     return port.disconnect();
                 const manage = (message: unknown) => {
@@ -121,7 +121,7 @@ class ExtensionBackground {
                         (mode !== "session" && mode !== "biometric" && mode !== "password")
                     )
                         return port.disconnect();
-                    void this._run(() => this._restoreUnlockState())
+                    void this._run(() => this._session.restore())
                         .then((unlock) =>
                             unlock
                                 ? this._verification.request({ unlockId: unlock.unlockId, accountId, port, mode })
@@ -154,11 +154,12 @@ class ExtensionBackground {
                     (process.env.PL_EXTENSION_INLINE_PICKER === "1" && msg.type === "beginInline"))
             ) {
                 if (msg.type === "loginFrame")
-                    return this._frame(sender)
+                    return this._navigation
+                        .frame(sender)
                         .then(Boolean)
                         .catch(() => false);
                 if (msg.type === "beginInline")
-                    return this._run(() => this._inline(sender, "beginInline")).catch(() => false);
+                    return this._run(() => this._navigation.inline(sender, "beginInline")).catch(() => false);
                 if (msg.type === "fillShortcut") {
                     if (sender.frameId !== 0) return;
                     if (
@@ -170,7 +171,9 @@ class ExtensionBackground {
                     )
                         return;
                     const shortcut = { token: msg.token, action: msg.action } as const;
-                    return this._run(() => this._inline(sender, "fillShortcut", shortcut)).catch(() => false);
+                    return this._run(() => this._navigation.inline(sender, "fillShortcut", shortcut)).catch(
+                        () => false
+                    );
                 }
                 if ("destination" in msg && msg.destination !== undefined) {
                     if (
@@ -179,11 +182,11 @@ class ExtensionBackground {
                         !isSidebarDestination(msg.destination)
                     )
                         return;
-                    return this._inline(sender, msg.type, undefined, msg.destination).catch(() => false);
+                    return this._navigation.inline(sender, msg.type, undefined, msg.destination).catch(() => false);
                 }
-                return this._inline(sender, msg.type).catch(() => false);
+                return this._navigation.inline(sender, msg.type).catch(() => false);
             }
-            const sidebar = this._isSidebar(sender);
+            const sidebar = this._navigation.isSidebar(sender);
             if (
                 !isMessage(msg) ||
                 sender.id !== browser.runtime.id ||
@@ -195,13 +198,12 @@ class ExtensionBackground {
                 if (!sidebar || process.env.PL_EXTENSION_BROWSER !== "chromium" || !chromiumSidePanel?.close) return;
                 // The popup requests its unlock state as it loads, so keep
                 // this handoff outside the serialized vault queue.
-                return this._switchToPopup(msg.windowId).catch(() => false);
+                return this._navigation.switchToPopup(msg.windowId).catch(() => false);
             }
             if (["loggedOut", "locked", "unlocked"].includes(msg.type)) {
                 this._verification.cancel();
                 this._picker.cancel();
-                this._viewRoutes.clear();
-                this._popupDestinations.clear();
+                this._navigation.clear();
             }
             // popup.html is also a trusted extension page when opened in a
             // browser tab. Content scripts have the host page's sender URL,
@@ -212,10 +214,10 @@ class ExtensionBackground {
                 return this._run(async () => {
                     if (msg.type === "abortBiometricHandoff") {
                         const pending = await this._biometricHandoff.abort(msg.token, sender.tab?.id);
-                        if (pending && pending.accountId === this.app.account?.id) await this._lock();
+                        if (pending && pending.accountId === this.app.account?.id) await this._session.lock();
                         return pending;
                     }
-                    const unlock = await this._restoreUnlockState();
+                    const unlock = await this._session.restore();
                     if (!unlock || unlock.unlockId !== msg.unlockId) return false;
                     return this._biometricHandoff.complete(msg.token, sender.tab?.id, this.app.account?.id);
                 }).then((pending) => (pending ? this._biometricHandoff.reopen(pending) : false));
@@ -229,8 +231,7 @@ class ExtensionBackground {
             });
         }
         browser.tabs.onRemoved.addListener((id) => {
-            this._launcherDocuments.delete(id);
-            this._popupDestinations.delete(id);
+            this._navigation.removeTab(id);
             this._clearWarning(id);
         });
         browser.storage.onChanged.addListener((changes, area) => {
@@ -241,20 +242,19 @@ class ExtensionBackground {
             if (changed.includes("openPadlocIn"))
                 void configureToolbar(browser, this._view).catch(() => this._reportError());
             if (changed.includes("extensionBadge")) this._refresh();
-            if (changed.includes("openPadlocIn") || changed.includes("extensionInline")) this._refreshLaunchers();
+            if (changed.includes("openPadlocIn") || changed.includes("extensionInline"))
+                this._navigation.refreshLaunchers();
         });
         browser.tabs.onUpdated.addListener((id, change, tab) => {
             if (!change.url && change.status !== "loading") return;
             this._clearWarning(id);
-            this._popupDestinations.delete(id);
+            this._navigation.removeTab(id);
             if (!tab.active) return;
-            if (tab.windowId !== undefined) this._viewRoutes.delete(tab.windowId);
+            if (tab.windowId !== undefined) this._navigation.invalidateWindow(tab.windowId);
             this._refresh();
         });
         const invalidateWindow = (windowId: number) => {
-            this._viewRoutes.delete(windowId);
-            for (const [tabId, pending] of this._popupDestinations)
-                if (pending.windowId === windowId) this._popupDestinations.delete(tabId);
+            this._navigation.invalidateWindow(windowId);
             this._picker.cancel(windowId);
         };
         browser.tabs.onActivated.addListener(({ windowId }) => {
@@ -297,203 +297,6 @@ class ExtensionBackground {
         this._refresh();
     }
 
-    private _isSidebar(sender: Runtime.MessageSender) {
-        return (
-            process.env.PL_EXTENSION_BROWSER !== "safari" &&
-            !sender.tab &&
-            sender.url?.split("#")[0] === browser.runtime.getURL(sidebarPath)
-        );
-    }
-
-    private async _switchToPopup(windowId: number) {
-        await this._ready;
-        if (!(await browser.windows.get(windowId)).focused) return false;
-        await configureToolbar(browser, "popup");
-        await closePanel(windowId);
-        if (!(await browser.windows.get(windowId)).focused) return false;
-        await openToolbarPopup(browser, windowId);
-        return true;
-    }
-
-    private _refreshLaunchers() {
-        this._launcherDocuments.clear();
-        // Background tabs refresh when they become visible. Send no site or vault data.
-        void browser.tabs
-            .query({ active: true })
-            .then((tabs) => {
-                for (const tab of tabs) {
-                    if (
-                        tab.id !== undefined &&
-                        tab.url &&
-                        (tab.url.startsWith("https://") || passkeyDemoOrigin(tab.url))
-                    )
-                        void browser.tabs
-                            .sendMessage(
-                                tab.id,
-                                { type: "refreshLauncher" },
-                                browser.webNavigation && process.env.PL_EXTENSION_BROWSER === "chromium"
-                                    ? {}
-                                    : { frameId: 0 }
-                            )
-                            .catch(() => {});
-                }
-            })
-            .catch(() => this._reportError());
-    }
-
-    private async _frame(sender: Runtime.MessageSender) {
-        const { documentId, origin, documentLifecycle } = sender as Runtime.MessageSender & {
-            documentId?: string;
-            origin?: string;
-            documentLifecycle?: string;
-        };
-        if (!sender.tab || !sender.frameId || !documentId || documentLifecycle !== "active") return;
-        return (await children(sender.tab)).find(
-            (frame) =>
-                frame.documentId === documentId &&
-                frame.frameId === sender.frameId &&
-                frame.url === sender.url &&
-                frame.origin === origin
-        );
-    }
-
-    private async _inline(
-        sender: Runtime.MessageSender,
-        operation: string,
-        shortcut?: { token: string; action: ShortcutAction },
-        destination?: SidebarDestination
-    ) {
-        const { tab } = sender;
-        const url = tab?.url ?? (sender.frameId === 0 ? sender.url : undefined);
-        const { origin, documentId, documentLifecycle } = sender as Runtime.MessageSender & {
-            origin?: string;
-            documentId?: string;
-            documentLifecycle?: string;
-        };
-        if (
-            !tab ||
-            tab.id === undefined ||
-            !url ||
-            !sender.url ||
-            (shortcut && passkeyDemoOrigin(url)) ||
-            !origin ||
-            (loginOrigin(sender.url) || passkeyDemoOrigin(sender.url)) !== origin ||
-            (documentLifecycle && documentLifecycle !== "active") ||
-            (sender.frameId === 0 && url !== sender.url && !(await verifyTopNavigation(sender, url)))
-        )
-            return false;
-        const sidebar = process.env.PL_EXTENSION_BROWSER === "chromium" ? chromiumSidePanel : undefined;
-        if (operation === "openFromField") {
-            if (!tab.active || tab.url !== url || tab.windowId === undefined) return false;
-            // Do not await storage or tab queries here. Chrome needs the original
-            // gesture. Only a document cleared to show the icon can use it.
-            const authorized =
-                documentId &&
-                this._launcherDocuments.get(tab.id)?.has(documentId) &&
-                preferences.current.extensionInline !== "never";
-            if ((destination || sender.frameId) && !authorized) return false;
-            if (authorized && !sender.frameId) this._launcherDocuments.get(tab.id)?.delete(documentId!);
-            if (sidebar && authorized && this._view === "sidebar") {
-                try {
-                    await sidebar.open({ windowId: tab.windowId });
-                    return "sidebar";
-                } catch {
-                    // A disabled panel or a lost gesture can still use the popup.
-                }
-            }
-        }
-        const frame = sender.frameId ? await this._frame(sender) : undefined;
-        if (sender.frameId && !frame) return false;
-        await this._ready;
-        const { extensionInline } = preferences.current;
-        const useSidebar = sidebar && documentId && this._view === "sidebar";
-        if (
-            (extensionInline !== "always" && extensionInline !== "focus" && extensionInline !== "click") ||
-            (!useSidebar && !browser.action.openPopup)
-        )
-            return false;
-        if (process.env.PL_EXTENSION_BROWSER === "firefox") {
-            const { version } = await browser.runtime.getBrowserInfo();
-            if (!(parseInt(version, 10) >= 149)) return false;
-        }
-        if (shortcut || operation === "beginInline") {
-            if (!tab.active || tab.url !== url || tab.windowId === undefined) return false;
-            const active = await browser.tabs.get(tab.id);
-            if (
-                !active.active ||
-                active.url !== url ||
-                active.windowId !== tab.windowId ||
-                !(await browser.windows.get(tab.windowId)).focused
-            )
-                return false;
-            if (!shortcut) {
-                if (!documentId || documentLifecycle !== "active") return false;
-                const token = await this._picker.grant(active, documentId, frame);
-                if (token && sidebar) this._rememberLauncher(tab.id, documentId);
-                return token;
-            }
-            const result = await this._picker
-                .shortcut(active, shortcut.token, shortcut.action)
-                .catch(() => "changed" as const);
-            if (result === "partial" || result === "changed") this._warnTab(active, result);
-            return result;
-        }
-        if (operation === "inlineLabel") {
-            if ((useSidebar || frame) && documentId) this._rememberLauncher(tab.id, documentId);
-            if (process.env.PL_EXTENSION_INLINE_PICKER === "1") {
-                return {
-                    visibility: "always",
-                    expand: extensionInline === "click" ? "click" : "focus",
-                    setup: frame ? "" : $l("Add Authenticator in Padloc"),
-                    shortcuts: !frame && !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
-                    open: $l("Show autofill options"),
-                } satisfies LauncherLabels;
-            }
-            return {
-                visibility: extensionInline === "click" ? "always" : extensionInline,
-                setup: frame ? "" : $l("Add Authenticator in Padloc"),
-                shortcuts: !frame && !passkeyDemoOrigin(origin) && (await this._picker.shortcutsEnabled(origin)),
-                open: useSidebar ? $l("Open in sidebar") : $l("Open Padloc"),
-            } satisfies LauncherLabels;
-        }
-        // Also handles cold worker restarts after the launcher was rendered.
-        const active = await browser.tabs.get(tab.id);
-        if (
-            !browser.action.openPopup ||
-            !active.active ||
-            active.url !== url ||
-            active.windowId === undefined ||
-            active.windowId !== tab.windowId ||
-            !(await browser.windows.get(active.windowId)).focused
-        )
-            return false;
-        const tabId = tab.id;
-        let pending;
-        if (destination) {
-            const unlock = await this._unlockStateStore.read();
-            if (!unlock || !isValidUnlockState(unlock, this.app.account?.id)) return false;
-            pending = {
-                url,
-                windowId: active.windowId,
-                unlockId: unlock.unlockId,
-                expires: Date.now() + 5000,
-                destination,
-            };
-            this._popupDestinations.set(tabId, pending);
-            const link = pending;
-            setTimeout(() => {
-                if (this._popupDestinations.get(tabId) === link) this._popupDestinations.delete(tabId);
-            }, 5000);
-        }
-        try {
-            await openToolbarPopup(browser, active.windowId);
-            return true;
-        } catch {
-            if (this._popupDestinations.get(tabId) === pending) this._popupDestinations.delete(tabId);
-            return false;
-        }
-    }
-
     private async _initialize() {
         await restrictStorageAccess();
         await preferences.load(browser.storage.local, this.app.state);
@@ -526,85 +329,9 @@ class ExtensionBackground {
         this._refreshQueued = true;
         this._run(async () => {
             this._refreshQueued = false;
-            await this._restoreUnlockState();
+            await this._session.restore();
             await this._update();
         }).catch(() => this._reportError());
-    }
-
-    private async _restoreUnlockState(): Promise<UnlockState | null> {
-        const unlockState = await this._unlockStateStore.read();
-        if (!unlockState) {
-            if (!this.app.state.locked) {
-                await this._lock(false);
-            }
-            return null;
-        }
-        if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-            await this._lock(false);
-            return null;
-        }
-        try {
-            if (this.app.state.locked) {
-                // The popup already synchronizes. Restoring a worker must not
-                // start a second sync that could race a lock or a popup save.
-                await this.app.unlockWithMasterKey(base64ToBytes(unlockState.masterKey), false);
-            }
-            // Crypto/storage operations can outlast the deadline too.
-            if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-                await this._lock(false);
-                return null;
-            }
-        } catch (e) {
-            await this._lock(false);
-            return null;
-        }
-        await this._unlockStateStore.schedule(unlockState);
-        return unlockState;
-    }
-
-    private async _lock(includeLockedRequests = true) {
-        this._viewRoutes.clear();
-        this._picker.cancel();
-        this._verification.cancel();
-        this._passkeys.cancelAll(includeLockedRequests);
-        await this._biometricHandoff.cancel();
-        await this._unlockStateStore.clear();
-        await this.app.lock();
-        await browser.runtime.sendMessage({ type: "unlockStateCleared" }).catch(() => {});
-        await this._update();
-    }
-
-    private async _rememberUnlock(accountId: string, masterKey: string) {
-        const unlockState = new UnlockState({
-            unlockId: await uuid(),
-            accountId,
-            masterKey,
-            lastActivity: Date.now(),
-            expiresAt: null,
-        });
-        if (!(await this._touch(unlockState))) return;
-        await this._update();
-        return unlockState.unlockId;
-    }
-
-    private async _touch(unlockState: UnlockState) {
-        // An awaited browser API can resume after sleep, past the old deadline.
-        if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-            await this._lock();
-            return null;
-        }
-        unlockState.lastActivity = Date.now();
-        unlockState.expiresAt = lockDeadline(this.app.settings, unlockState.lastActivity);
-        if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-            await this._lock();
-            return null;
-        }
-        await this._unlockStateStore.write(unlockState);
-        if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-            await this._lock();
-            return null;
-        }
-        return unlockState;
     }
 
     private async _handleMessage(msg: Message, sender: Runtime.MessageSender) {
@@ -620,7 +347,7 @@ class ExtensionBackground {
                 return this._biometricHandoff.valid(msg.token, sender.tab?.id, this.app.account?.id);
             case "locked":
             case "loggedOut":
-                await this._lock();
+                await this._session.lock();
                 await this.app.load(false);
                 break;
             case "unlocked": {
@@ -635,92 +362,38 @@ class ExtensionBackground {
                     return null;
                 }
                 await this.app.unlockWithMasterKey(base64ToBytes(msg.masterKey), false);
-                const id = await this._rememberUnlock(msg.accountId, msg.masterKey);
+                const id = await this._session.remember(msg.accountId, msg.masterKey);
                 if (id) void browser.runtime.sendMessage({ type: "unlockStateAvailable" }).catch(() => {});
                 return id ? { id } : null;
             }
             case "requestMasterKey": {
-                const unlockState = await this._restoreUnlockState();
+                const unlockState = await this._session.restore();
                 if (!unlockState) {
                     return null;
                 }
-                if (!this._isSidebar(sender) && !(await this._touch(unlockState))) {
+                if (!this._navigation.isSidebar(sender) && !(await this._session.touch(unlockState))) {
                     return null;
                 }
                 return { id: unlockState.unlockId, masterKey: unlockState.masterKey };
             }
             case "rememberViewRoute":
-            case "takeViewRoute": {
-                const sidebar = this._isSidebar(sender);
-                if (sender.tab || (!sidebar && sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html")))
-                    return;
-                const { windowId, unlockId } = msg;
-                if ((await this._restoreUnlockState())?.unlockId !== unlockId) return;
-                // Only an explicit switch overrides automatic suggestions. Keep
-                // search and item context in memory for the opposite view once.
-                if (msg.type === "rememberViewRoute") {
-                    const route = { path: msg.path, params: msg.params };
-                    const entry = { sidebar: !sidebar, unlockId, route, expires: Date.now() + 5000 };
-                    this._viewRoutes.set(windowId, entry);
-                    setTimeout(() => {
-                        if (this._viewRoutes.get(windowId) === entry) this._viewRoutes.delete(windowId);
-                    }, 5000);
-                    return true;
-                }
-                const entry = this._viewRoutes.get(windowId);
-                if (entry?.sidebar !== sidebar || entry.unlockId !== unlockId) return;
-                this._viewRoutes.delete(windowId);
-                if (entry.expires > Date.now()) return entry.route;
-                return;
-            }
-            case "popupDestination": {
-                if (sender.tab || sender.url?.split("#")[0] !== browser.runtime.getURL("popup.html")) return;
-                const link = this._popupDestinations.get(msg.tabId);
-                if (!link || link.unlockId !== msg.unlockId) return;
-                this._popupDestinations.delete(msg.tabId);
-                const tab = await browser.tabs.get(msg.tabId);
-                const unlock = await this._restoreUnlockState();
-                if (
-                    unlock?.unlockId !== msg.unlockId ||
-                    !tab.active ||
-                    tab.url !== link.url ||
-                    tab.windowId !== link.windowId ||
-                    Date.now() >= link.expires
-                )
-                    return;
-                if (typeof link.destination === "string") return link.destination;
-                const itemId = await this._picker.resolveInlineItem(
-                    msg.tabId,
-                    link.destination.itemToken,
-                    msg.unlockId
-                );
-                return itemId ? { itemId } : undefined;
-            }
+            case "takeViewRoute":
+            case "popupDestination":
             case "resolveInlineItem":
-                if (!this._isSidebar(sender)) return null;
-                return this._picker.resolveInlineItem(msg.tabId, msg.token, msg.unlockId);
+                return this._navigation.route(msg, sender);
             case "validateUnlock":
-                return (await this._restoreUnlockState())?.unlockId === msg.unlockId;
+                return (await this._session.restore())?.unlockId === msg.unlockId;
             case "activity": {
-                const unlockState = await this._restoreUnlockState();
+                const unlockState = await this._session.restore();
                 // A delayed popup message cannot revive an expired/older unlock state.
                 if (!unlockState || unlockState.unlockId !== msg.unlockId) {
                     return false;
                 }
-                return !!(await this._touch(unlockState));
+                return !!(await this._session.touch(unlockState));
             }
             case "state-changed": {
-                await this.app.load(false);
-                const unlockState = await this._restoreUnlockState();
-                if (unlockState) {
-                    unlockState.expiresAt = lockDeadline(this.app.settings, unlockState.lastActivity);
-                    if (!isValidUnlockState(unlockState, this.app.account?.id)) {
-                        await this._lock();
-                    } else {
-                        await this._unlockStateStore.write(unlockState);
-                    }
-                }
-                this._refreshLaunchers();
+                await this._session.reload();
+                this._navigation.refreshLaunchers();
                 break;
             }
             default:
@@ -742,7 +415,7 @@ class ExtensionBackground {
             ref.windowId !== tab.windowId ||
             !tab.url ||
             loginOrigin(tab.url) !== ref.origin ||
-            (await this._restoreUnlockState())?.unlockId !== ref.unlockId
+            (await this._session.restore())?.unlockId !== ref.unlockId
         )
             return;
         const session = await this._fills.prepare(tab, { role: ref.role });
@@ -758,7 +431,7 @@ class ExtensionBackground {
             const field = item.fields[ref.index];
             if (!field || manualRole(field.type) !== ref.role) return;
             const value = await field.transform();
-            const unlock = await this._restoreUnlockState();
+            const unlock = await this._session.restore();
             if (!value || !unlock || unlock.unlockId !== ref.unlockId) return;
             const outcome = await session.deliver(
                 { values: { [ref.role]: value } },
@@ -834,15 +507,8 @@ class ExtensionBackground {
             });
         } else {
             const origin = tab?.url && loginOrigin(tab.url);
-            const unlock = await this._unlockStateStore.read();
-            if (
-                tab?.id === undefined ||
-                tab.windowId === undefined ||
-                !origin ||
-                !unlock ||
-                !isValidUnlockState(unlock, this.app.account?.id)
-            )
-                return;
+            const unlockId = await this._session.currentId();
+            if (tab?.id === undefined || tab.windowId === undefined || !origin || !unlockId) return;
             for (const vault of credentialVaults(this.app)) {
                 for (const item of vault.items) {
                     if (!matchesLogin(item, origin) || !item.fields.some((field) => manualRole(field.type))) continue;
@@ -850,7 +516,7 @@ class ExtensionBackground {
                     // Reconstruct the same opaque reference only for the same
                     // unlock, tab, site and item revision.
                     const binding = JSON.stringify([
-                        unlock.unlockId,
+                        unlockId,
                         tab.id,
                         tab.windowId,
                         origin,
@@ -876,7 +542,7 @@ class ExtensionBackground {
                             index,
                             updated: item.updated.getTime(),
                             role,
-                            unlockId: unlock.unlockId,
+                            unlockId,
                         });
                         await browser.contextMenus.create({ parentId, id, title: field.name, contexts: ["editable"] });
                     }

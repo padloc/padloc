@@ -1,3 +1,4 @@
+import { testSite } from "../autofill/test-site";
 import { credentialVaults } from "@padloc/core/src/autofill";
 import { savePasskey, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { Passkey } from "@padloc/core/src/passkey";
@@ -17,7 +18,6 @@ import {
     ceremonyTimeout,
     isPasskeyRequest,
     PasskeyRequest,
-    passkeyDemoOrigin,
     relyingParty,
     passkeyOrigin,
 } from "./protocol";
@@ -214,9 +214,7 @@ export class PasskeyProvider {
 
     private _conditionalMatches(origin: string, request: Extract<PasskeyRequest, { operation: "get" }>) {
         const rpId = relyingParty(origin, request.rpId);
-        return rpId && (origin.startsWith("https://") || passkeyDemoOrigin(origin))
-            ? this._matches({ rpId, request })
-            : [];
+        return rpId && (origin.startsWith("https://") || testSite(origin)) ? this._matches({ rpId, request }) : [];
     }
 
     conditionalChoices(origin: string, request: Extract<PasskeyRequest, { operation: "get" }>) {

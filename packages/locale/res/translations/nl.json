@@ -304,10 +304,6 @@
     "Wil je adreslijstsynchronisatie uitschakelen? Leden worden dan niet meer automatisch gesynchroniseerd en toegevoegd."
   ],
   [
-    "Confirm",
-    "Bevestigen"
-  ],
-  [
     "Enable Directory Sync",
     "Adreslijstsynchronisatie inschakelen"
   ],
@@ -1128,6 +1124,10 @@
     "Ongeldige QR-code"
   ],
   [
+    "Open",
+    "Openen"
+  ],
+  [
     "Unable to open this link. Please check the address and try again.",
     "Kan deze link niet openen. Controleer het adres en probeer het opnieuw."
   ],
@@ -1136,16 +1136,12 @@
     "Openen van link mislukt"
   ],
   [
-    "New Item",
-    "Nieuw item"
-  ],
-  [
     "Open Note",
     "Notitie openen"
   ],
   [
-    "Open",
-    "Openen"
+    "New Item",
+    "Nieuw item"
   ],
   [
     "Sign In",
@@ -1844,10 +1840,6 @@
     "Je browser heeft een pop-up geblokkeerd. Wil je {0} openen in een nieuw tabblad?"
   ],
   [
-    "Open",
-    "Openen"
-  ],
-  [
     "Allow pop-ups for this site in your browser, then try again.",
     "Sta in je browser pop-ups voor deze site toe en probeer het opnieuw."
   ],
@@ -2276,138 +2268,6 @@
     "Toon afgeschermde waarden zoals wachtwoorden en creditcardnummers wanneer je er met de muis overheen beweegt."
   ],
   [
-    "Could not open passkey verification.",
-    "De verificatie van passkeys kon niet worden geopend."
-  ],
-  [
-    "Passkey Verification",
-    "Verificatie van passkeys"
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "Kan niet van weergave wisselen. Probeer het opnieuw."
-  ],
-  [
-    "Open Padloc In",
-    "Padloc openen in"
-  ],
-  [
-    "Auto-Fill Button",
-    "Knop voor automatisch invullen"
-  ],
-  [
-    "Extension",
-    "Extensie"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "Kies waar Padloc wordt geopend wanneer je op het extensiepictogram in de werkbalk klikt of ‘Openen in Padloc’ kiest in het menu voor automatisch invullen."
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "Kies waar Padloc wordt geopend wanneer je op het extensiepictogram in de werkbalk klikt."
-  ],
-  [
-    "Popup",
-    "Pop-up"
-  ],
-  [
-    "Sidebar",
-    "Zijbalk"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "De knop voor automatisch invullen verschijnt naast ondersteunde velden op de pagina. Hiermee kun je snel gebruikersnamen, wachtwoorden en 2FA-codes invullen zonder Padloc te openen."
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "De knop voor automatisch invullen verschijnt naast ondersteunde velden op de pagina en opent Padloc."
-  ],
-  [
-    "Hide Button",
-    "Knop verbergen"
-  ],
-  [
-    "Expand on Click",
-    "Uitvouwen bij klikken"
-  ],
-  [
-    "Expand on Focus",
-    "Uitvouwen bij focus"
-  ],
-  [
-    "Always",
-    "Altijd"
-  ],
-  [
-    "On focus",
-    "Bij focus"
-  ],
-  [
-    "Autofill From App",
-    "Automatisch invullen vanuit de app"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "Vul vanuit de app gebruikersnamen, wachtwoorden en 2FA-codes in ondersteunde velden in."
-  ],
-  [
-    "Enable Auto-Fill",
-    "Automatisch invullen inschakelen"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "Ingesloten aanmeldformulieren"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "Wis alle toestemmingen voor ingesloten formulieren in deze browser. Padloc vraagt opnieuw toestemming voordat het een formulier van een andere oorsprong invult."
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "Kan de toestemmingen niet wissen. Probeer het opnieuw."
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "De toestemmingen voor ingesloten formulieren zijn gewist."
-  ],
-  [
-    "Clear Approvals",
-    "Toestemmingen wissen"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "Iedereen met toegang tot je ontgrendelde kluis kan je passkeys gebruiken, ook als een website verificatie vereist."
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "Kies hoe Padloc je identiteit verifieert als een website dat vereist. Deze instelling geldt alleen voor deze browser en verandert niets aan de manier waarop je Padloc ontgrendelt."
-  ],
-  [
-    "No extra verification",
-    "Geen extra verificatie"
-  ],
-  [
-    "Use biometric verification",
-    "Biometrische verificatie gebruiken"
-  ],
-  [
-    "Require Master Password",
-    "Hoofdwachtwoord vereisen"
-  ],
-  [
-    "Badge",
-    "Badge"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "Het aantal overeenkomende items op het werkbalkpictogram tonen."
-  ],
-  [
-    "Enable Badge",
-    "Badge inschakelen"
-  ],
-  [
     "Please enter your current password!",
     "Voer je huidige wachtwoord in."
   ],
@@ -2746,6 +2606,10 @@
   [
     "Export...",
     "Exporteren…"
+  ],
+  [
+    "Extension",
+    "Extensie"
   ],
   [
     "Add Tag",
@@ -3116,52 +2980,8 @@
     "Controleer de pagina en je verbinding en probeer het opnieuw."
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "Deze pagina bevat een ingesloten aanmeldformulier van een andere oorsprong."
-  ],
-  [
-    "Allow this form to receive data from the following item?",
-    "Mag dit formulier gegevens uit het volgende item ontvangen?"
-  ],
-  [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "Met ‘Altijd toestaan’ kun je in deze browser gebruikersnamen, wachtwoorden en codes uit dit item invullen voor deze combinatie van twee sites."
-  ],
-  [
-    "Allow embedded sign-in?",
-    "Aanmelden via het ingesloten formulier toestaan?"
-  ],
-  [
-    "Allow Once",
-    "Eenmalig toestaan"
-  ],
-  [
-    "Always Allow",
-    "Altijd toestaan"
-  ],
-  [
     "Use Passkey",
     "Passkey gebruiken"
-  ],
-  [
-    "Fill Login",
-    "Inloggegevens invullen"
-  ],
-  [
-    "Fill password",
-    "Wachtwoord invullen"
-  ],
-  [
-    "Fill code",
-    "Code invullen"
-  ],
-  [
-    "Fill email",
-    "E-mailadres invullen"
-  ],
-  [
-    "Fill username",
-    "Gebruikersnaam invullen"
   ],
   [
     "Fill {0}",
@@ -3194,6 +3014,50 @@
   [
     "Open In Padloc",
     "Openen in Padloc"
+  ],
+  [
+    "Fill Login",
+    "Inloggegevens invullen"
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "Deze pagina bevat een ingesloten aanmeldformulier van een andere oorsprong."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Mag dit formulier gegevens uit het volgende item ontvangen?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Met ‘Altijd toestaan’ kun je in deze browser gebruikersnamen, wachtwoorden en codes uit dit item invullen voor deze combinatie van twee sites."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Aanmelden via het ingesloten formulier toestaan?"
+  ],
+  [
+    "Allow Once",
+    "Eenmalig toestaan"
+  ],
+  [
+    "Always Allow",
+    "Altijd toestaan"
+  ],
+  [
+    "Fill password",
+    "Wachtwoord invullen"
+  ],
+  [
+    "Fill code",
+    "Code invullen"
+  ],
+  [
+    "Fill email",
+    "E-mailadres invullen"
+  ],
+  [
+    "Fill username",
+    "Gebruikersnaam invullen"
   ],
   [
     "Add Authenticator",
@@ -3284,6 +3148,10 @@
     "Andere aanbieder gebruiken"
   ],
   [
+    "Passkey Verification",
+    "Verificatie van passkeys"
+  ],
+  [
     "Verify with Device",
     "Verifiëren met apparaat"
   ],
@@ -3292,8 +3160,24 @@
     "Verificatie mislukt. Probeer het opnieuw."
   ],
   [
+    "No extra verification",
+    "Geen extra verificatie"
+  ],
+  [
+    "Use biometric verification",
+    "Biometrische verificatie gebruiken"
+  ],
+  [
+    "Require Master Password",
+    "Hoofdwachtwoord vereisen"
+  ],
+  [
     "Verify to create a passkey",
     "Verifieer je identiteit om een passkey te maken"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Iedereen met toegang tot je ontgrendelde kluis kan je passkeys gebruiken, ook als een website verificatie vereist."
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -4016,14 +3900,6 @@
     "Sla je wijzigingen op of maak ze ongedaan voordat je van weergave wisselt."
   ],
   [
-    "Add Authenticator in Padloc",
-    "Authenticator toevoegen in Padloc"
-  ],
-  [
-    "Show autofill options",
-    "Opties voor automatisch invullen tonen"
-  ],
-  [
     "Please Log In",
     "Meld je aan"
   ],
@@ -4038,6 +3914,122 @@
   [
     "Create New Item",
     "Nieuw item maken"
+  ],
+  [
+    "Could not open passkey verification.",
+    "De verificatie van passkeys kon niet worden geopend."
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Kan niet van weergave wisselen. Probeer het opnieuw."
+  ],
+  [
+    "Open Padloc In",
+    "Padloc openen in"
+  ],
+  [
+    "Auto-Fill Button",
+    "Knop voor automatisch invullen"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Kies waar Padloc wordt geopend wanneer je op het extensiepictogram in de werkbalk klikt of ‘Openen in Padloc’ kiest in het menu voor automatisch invullen."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Kies waar Padloc wordt geopend wanneer je op het extensiepictogram in de werkbalk klikt."
+  ],
+  [
+    "Popup",
+    "Pop-up"
+  ],
+  [
+    "Sidebar",
+    "Zijbalk"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "De knop voor automatisch invullen verschijnt naast ondersteunde velden op de pagina. Hiermee kun je snel gebruikersnamen, wachtwoorden en 2FA-codes invullen zonder Padloc te openen."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "De knop voor automatisch invullen verschijnt naast ondersteunde velden op de pagina en opent Padloc."
+  ],
+  [
+    "Hide Button",
+    "Knop verbergen"
+  ],
+  [
+    "Expand on Click",
+    "Uitvouwen bij klikken"
+  ],
+  [
+    "Expand on Focus",
+    "Uitvouwen bij focus"
+  ],
+  [
+    "Always",
+    "Altijd"
+  ],
+  [
+    "On focus",
+    "Bij focus"
+  ],
+  [
+    "Autofill From App",
+    "Automatisch invullen vanuit de app"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Vul vanuit de app gebruikersnamen, wachtwoorden en 2FA-codes in ondersteunde velden in."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Automatisch invullen inschakelen"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Ingesloten aanmeldformulieren"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Wis alle toestemmingen voor ingesloten formulieren in deze browser. Padloc vraagt opnieuw toestemming voordat het een formulier van een andere oorsprong invult."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Kan de toestemmingen niet wissen. Probeer het opnieuw."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "De toestemmingen voor ingesloten formulieren zijn gewist."
+  ],
+  [
+    "Clear Approvals",
+    "Toestemmingen wissen"
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Kies hoe Padloc je identiteit verifieert als een website dat vereist. Deze instelling geldt alleen voor deze browser en verandert niets aan de manier waarop je Padloc ontgrendelt."
+  ],
+  [
+    "Badge",
+    "Badge"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Het aantal overeenkomende items op het werkbalkpictogram tonen."
+  ],
+  [
+    "Enable Badge",
+    "Badge inschakelen"
+  ],
+  [
+    "Add Authenticator in Padloc",
+    "Authenticator toevoegen in Padloc"
+  ],
+  [
+    "Show autofill options",
+    "Opties voor automatisch invullen tonen"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",

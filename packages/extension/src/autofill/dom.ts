@@ -1,17 +1,7 @@
-import { classifyLogin, type Rejection } from "./login-intent";
-import {
-    type ControlLists,
-    readIdentifier,
-    fieldForm,
-    formControls,
-    inactiveAuxiliary,
-    inactivePassword,
-    isPostForm,
-    observeLogin,
-} from "./login-observation";
-import { passkeyDemoOrigin } from "../passkeys/protocol";
-import { isLoginEmail } from "@padloc/core/src/login-email";
-import { LoginStep, Role, Values, Outcome } from "./protocol";
+import { recognize, identifierKind, isAuxiliaryControl, type Proposal } from "./detection";
+import { fieldForm, formControls, isPostForm, type ControlLists } from "./form-controls";
+import { testSite } from "./test-site";
+import type { LoginStep, Role } from "./protocol";
 
 export function supportsPasskeyAutofill(input: HTMLInputElement) {
     return /(?:^|\s)webauthn\s*$/i.test(input.getAttribute("autocomplete") || "");
@@ -121,9 +111,9 @@ export function onLoginAnimationEnd(schedule: () => void, signal?: AbortSignal) 
     }
 }
 
-type GroupControls = { inactive: Set<Element>; lists: ControlLists };
-
 type FieldRejection =
+    | "different-roots"
+    | "new-password"
     | "unavailable-field"
     | "unsafe-destination"
     | "scan-limit"
@@ -131,19 +121,8 @@ type FieldRejection =
     | "not-visible"
     | "role-mismatch";
 
-// Only set aside a single-choice locale control. An account picker, a
-// payment selector or an unknown autocomplete hint still makes the step ambiguous.
-function localeSelector(el: Element) {
-    if (el.localName !== "select" || el.hasAttribute("multiple") || el.closest("[contenteditable]")) return false;
-    const hint = el.getAttribute("autocomplete")?.trim() || "";
-    if (/^(?:country(?:-name)?|language)$/i.test(hint)) return true;
-    if (!/^(?:off|on)?$/i.test(hint)) return false;
-    const name = el.getAttribute("name") || el.id || el.getAttribute("aria-label") || "";
-    return /^(?:country(?:[ /_-]?(?:code|region))?|language|locale)$/i.test(name);
-}
-
-function extraControl(el: Element, input: HTMLInputElement, host?: Element, inactive?: Set<Element>) {
-    if (el === input || el === host || inactive?.has(el)) return false;
+function extraControl(el: Element, input: HTMLInputElement, host?: Element) {
+    if (el === input || el === host) return false;
     // Output elements belong to form.elements but only display status.
     if (el.localName === "output") return !!el.closest("[contenteditable]") || !!el.querySelector("[contenteditable]");
     if (host && el.localName.includes("-") && el.getAttribute("type") === "submit") return false;
@@ -153,25 +132,25 @@ function extraControl(el: Element, input: HTMLInputElement, host?: Element, inac
         )
     )
         return false;
-    return !localeSelector(el) && !inactivePassword(el, input) && !inactiveAuxiliary(el);
+    return !isAuxiliaryControl(el, input);
 }
 
 function formRejection(
     input: HTMLInputElement,
     isolatedStep: boolean,
-    group?: GroupControls
+    lists?: ControlLists
 ): FieldRejection | undefined {
     const form = fieldForm(input);
     const root = input.getRootNode();
     const host = !input.form && root instanceof ShadowRoot ? root.host : undefined;
     if (host?.matches("[disabled],[readonly],[form],[formaction],:disabled")) return "unavailable-field";
-    const demo = passkeyDemoOrigin(location.href);
-    if (demo && (!form || !isPostForm(input, group?.lists))) return "unsafe-destination";
+    const site = testSite(location.href);
+    if (site && (!form || !isPostForm(input, lists))) return "unsafe-destination";
     if (!form) return;
     const safe = (action: string) => {
         try {
             const url = new URL(action, document.baseURI);
-            if (demo) return url.href === demo + "/";
+            if (site) return url.href === site.origin + "/";
             return url.protocol === "https:" && url.origin === location.origin && !url.username && !url.password;
         } catch {
             return false;
@@ -180,12 +159,12 @@ function formRejection(
     // The site owns submission. Check every possible destination independently
     // of the method, including submit buttons associated from outside the form.
     if (!safe(form.getAttribute("action") || location.href)) return "unsafe-destination";
-    const controls = formControls(form, group?.lists);
+    const controls = formControls(form, lists);
     if (!controls) return "scan-limit";
     for (const el of controls) {
         const action = el.getAttribute("formaction");
         if (action !== null && !safe(action || location.href)) return "unsafe-destination";
-        if (isolatedStep && extraControl(el, input, host, group?.inactive)) return "extra-control";
+        if (isolatedStep && extraControl(el, input, host)) return "extra-control";
     }
 }
 
@@ -203,11 +182,11 @@ function matchesRole(input: HTMLInputElement, role: Role) {
     );
 }
 
-function fieldRejection(
+export function fieldRejection(
     input: HTMLInputElement,
     role: Role,
     isolatedStep: boolean,
-    group?: GroupControls
+    lists?: ControlLists
 ): FieldRejection | undefined {
     if (
         !input.isConnected ||
@@ -217,7 +196,7 @@ function fieldRejection(
         (input.type === "email" && input.multiple)
     )
         return "unavailable-field";
-    const reason = formRejection(input, isolatedStep, group);
+    const reason = formRejection(input, isolatedStep, lists);
     if (reason) return reason;
     if (!visible(input)) return "not-visible";
     if (!matchesRole(input, role)) return "role-mismatch";
@@ -234,109 +213,39 @@ export function sameTargets(original: Targets, current?: Targets) {
     );
 }
 
-export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputElement, approved?: () => boolean) {
-    const fields = (Object.keys(targets) as Role[]).map((role) => {
-        const input = targets[role]!;
-        const form = fieldForm(input);
-        return {
-            role,
-            input,
-            form,
-            action: form?.getAttribute("action"),
-            method: form?.getAttribute("method"),
-            type: input.type,
-            name: input.name,
-            hint: input.getAttribute("autocomplete"),
-        };
-    });
-    const emailStep =
-        automatic && fields.length === 1 && !!targets.username && readIdentifier(targets.username).emailOnly;
-    const valid = ({ input, role, form, action, method, type, name, hint }: (typeof fields)[number]) =>
-        fieldForm(input) === form &&
-        form?.getAttribute("action") === action &&
-        form?.getAttribute("method") === method &&
-        input.type === type &&
-        input.name === name &&
-        input.getAttribute("autocomplete") === hint &&
-        !fieldRejection(input, role, emailStep);
-    if (!fields.length || !fields.every(valid)) return;
-    // Keep this snapshot in the isolated document. A selection can replace
-    // only the values present when the suggestion was prepared.
-    const original: Values = {};
-    for (const { role, input } of fields) original[role] = input.value;
-    const sameGroup = (expected: Values) => {
-        if (!fields.every(({ role, input }) => input.value === expected[role])) return false;
-        if (!automatic) return true;
-        const current = resolveLogin(anchor);
-        return (
-            "targets" in current &&
-            emailStep === (current.step === "email") &&
-            Object.keys(current.targets).length === fields.length &&
-            fields.every((field) => current.targets[field.role] === field.input && valid(field))
-        );
-    };
-    const write = (values: Values, only?: "username" | "password"): Outcome => {
-        // Partial fills still bind and revalidate both original controls.
-        if (
-            only !== undefined &&
-            ((only !== "username" && only !== "password") ||
-                !automatic ||
-                !targets.username ||
-                !targets.password ||
-                Object.keys(values).length !== 1 ||
-                !values[only])
-        )
-            return "changed";
-        if (
-            targets.username &&
-            !targets.password &&
-            (targets.username.type === "email" || emailStep) &&
-            (!isLoginEmail(values.username) || Object.keys(values).length !== 1)
-        )
-            return "changed";
-        const selected = only ? fields.filter(({ role }) => role === only) : fields;
-        const ready = (field: (typeof fields)[number]) => {
-            const { role, input } = field;
-            const value = values[role];
-            return value && valid(field) && (input.maxLength < 0 || value.length <= input.maxLength);
-        };
-        const expected = { ...original };
-        if (!sameGroup(expected) || !selected.every(ready)) return "changed";
-        let written = false;
-        for (const field of selected) {
-            // A site can move a field or change focus synchronously in its
-            // username input handler. Check the picker again before each write.
-            if (!sameGroup(expected) || !ready(field) || (approved && !approved()))
-                return written ? "partial" : "changed";
-            const { input, role } = field;
-            const value = values[role]!;
-            if (input.value === value) continue;
-            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
-            expected[role] = value;
-            written = true;
-            input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
-            input.dispatchEvent(new Event("change", { bubbles: true }));
-            if (!input.isConnected || input.value !== value) return "partial";
-        }
-        return "filled";
-    };
-    return Object.assign(write, { unchanged: () => sameGroup(original) });
+export function loginStep(targets: Targets): LoginStep {
+    if (targets.username && targets.password) return "login";
+    if (targets.username) return identifierKind(targets.username) === "email" ? "email" : "username";
+    return targets.password ? "password" : "totp";
+}
+
+export function allowsManualIdentifier(targets: Targets) {
+    const { username, password } = targets;
+    if (location.protocol !== "https:" || !username || activeField() !== username) return false;
+    return (!!password || identifierKind(username) === "account") && isPostForm(username);
 }
 
 type Match = { step: LoginStep; targets: Targets };
-export type Detection = Match | Rejection | { reason: FieldRejection };
+export type Detection = Match | Extract<Proposal, { reason: string }> | { reason: FieldRejection };
 
 // Recognition alone never authorizes a fill. Validate every member of the
 // proposed group with the same checks as prepare(). Never downgrade a
 // rejected pair to a single field just because one member was ineligible.
 function detectGroup(inputs: HTMLInputElement[]): Detection {
-    const observation = observeLogin(inputs);
-    if ("reason" in observation) return observation;
-    const match = classifyLogin(observation.facts);
-    if ("reason" in match) return match;
-
-    const { first, second, controls } = observation;
-    const { step, isolated } = match;
+    // A replacement recognizer cannot discard a new-password field from a
+    // mixed group or change the list used for destination checks.
+    if (inputs.some((input) => /(?:^|\s)new-password(?:$|\s)/i.test(input.getAttribute("autocomplete") || "")))
+        return { reason: "new-password" };
+    const lists: ControlLists = new Map();
+    const proposal = recognize(inputs, (input) => isPostForm(input, lists));
+    if ("reason" in proposal) return proposal;
+    const { first, second, step, isolated } = proposal;
+    if (
+        !inputs.includes(first) ||
+        (step === "login" ? !second || second === first || !inputs.includes(second) : !!second)
+    )
+        return { reason: "ambiguous-fields" };
+    if (second && first.getRootNode() !== second.getRootNode()) return { reason: "different-roots" };
     const targets: Targets =
         step === "login"
             ? { username: first, password: second }
@@ -344,7 +253,7 @@ function detectGroup(inputs: HTMLInputElement[]): Detection {
             ? { username: first }
             : { [step]: first };
     for (const role of Object.keys(targets) as Role[]) {
-        const reason = fieldRejection(targets[role]!, role, isolated, controls);
+        const reason = fieldRejection(targets[role]!, role, step === "email" || isolated, lists);
         if (reason) return { reason };
     }
     return { step, targets };

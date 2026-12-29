@@ -304,10 +304,6 @@
     "Möchtest du die Verzeichnissynchronisierung deaktivieren? Deine Mitglieder werden dann nicht mehr automatisch synchronisiert und bereitgestellt."
   ],
   [
-    "Confirm",
-    "Bestätigen"
-  ],
-  [
     "Enable Directory Sync",
     "Verzeichnissynchronisierung aktivieren"
   ],
@@ -1128,6 +1124,10 @@
     "Ungültiger QR-Code"
   ],
   [
+    "Open",
+    "Öffnen"
+  ],
+  [
     "Unable to open this link. Please check the address and try again.",
     "Der Link konnte nicht geöffnet werden. Prüfe die Adresse und versuche es erneut."
   ],
@@ -1136,16 +1136,12 @@
     "Link konnte nicht geöffnet werden"
   ],
   [
-    "New Item",
-    "Neuer Eintrag"
-  ],
-  [
     "Open Note",
     "Notiz öffnen"
   ],
   [
-    "Open",
-    "Öffnen"
+    "New Item",
+    "Neuer Eintrag"
   ],
   [
     "Sign In",
@@ -1844,10 +1840,6 @@
     "Dein Browser hat ein Pop-up blockiert. Möchtest du {0} in einem neuen Tab öffnen?"
   ],
   [
-    "Open",
-    "Öffnen"
-  ],
-  [
     "Allow pop-ups for this site in your browser, then try again.",
     "Erlaube in deinem Browser Pop-ups für diese Website und versuche es erneut."
   ],
@@ -2276,138 +2268,6 @@
     "Zeige verdeckte Werte wie Passwörter und Kreditkartennummern an, wenn du mit der Maus darüberfährst."
   ],
   [
-    "Could not open passkey verification.",
-    "Die Passkey-Verifizierung konnte nicht geöffnet werden."
-  ],
-  [
-    "Passkey Verification",
-    "Passkey-Verifizierung"
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "Die Ansicht konnte nicht gewechselt werden. Bitte versuche es erneut."
-  ],
-  [
-    "Open Padloc In",
-    "Padloc öffnen in"
-  ],
-  [
-    "Auto-Fill Button",
-    "Schaltfläche zum automatischen Ausfüllen"
-  ],
-  [
-    "Extension",
-    "Erweiterung"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "Wähle, wo sich Padloc öffnet, wenn du in der Symbolleiste auf das Erweiterungssymbol klickst oder im Menü zum automatischen Ausfüllen „In Padloc öffnen“ wählst."
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "Wähle, wo sich Padloc öffnet, wenn du in der Symbolleiste auf das Erweiterungssymbol klickst."
-  ],
-  [
-    "Popup",
-    "Popup"
-  ],
-  [
-    "Sidebar",
-    "Seitenleiste"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "Die Schaltfläche zum automatischen Ausfüllen erscheint neben unterstützten Eingabefeldern auf der Seite. Damit kannst du Benutzernamen, Passwörter und 2FA-Codes schnell einfügen, ohne Padloc zu öffnen."
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "Die Schaltfläche zum automatischen Ausfüllen erscheint neben unterstützten Eingabefeldern auf der Seite und öffnet Padloc."
-  ],
-  [
-    "Hide Button",
-    "Schaltfläche ausblenden"
-  ],
-  [
-    "Expand on Click",
-    "Bei Klick ausklappen"
-  ],
-  [
-    "Expand on Focus",
-    "Bei Fokus ausklappen"
-  ],
-  [
-    "Always",
-    "Immer"
-  ],
-  [
-    "On focus",
-    "Bei Fokus"
-  ],
-  [
-    "Autofill From App",
-    "Automatisch aus der App ausfüllen"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "Füge Benutzernamen, Passwörter und 2FA-Codes direkt aus der App in unterstützte Felder ein."
-  ],
-  [
-    "Enable Auto-Fill",
-    "Automatisches Ausfüllen aktivieren"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "Eingebettete Anmeldeformulare"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "Lösche alle Freigaben für eingebettete Formulare in diesem Browser. Padloc fragt dich erneut, bevor es ein Formular mit einem anderen Ursprung ausfüllt."
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "Die Freigaben konnten nicht gelöscht werden. Bitte versuche es erneut."
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "Die Freigaben für eingebettete Formulare wurden gelöscht."
-  ],
-  [
-    "Clear Approvals",
-    "Freigaben löschen"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "Wer Zugriff auf deinen entsperrten Tresor hat, kann deine Passkeys verwenden, auch wenn eine Website eine Verifizierung verlangt."
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "Wähle, wie Padloc deine Identität bestätigt, wenn eine Website dies verlangt. Diese Einstellung gilt nur für diesen Browser und ändert nichts daran, wie du Padloc entsperrst."
-  ],
-  [
-    "No extra verification",
-    "Keine zusätzliche Verifizierung"
-  ],
-  [
-    "Use biometric verification",
-    "Biometrische Verifizierung verwenden"
-  ],
-  [
-    "Require Master Password",
-    "Masterpasswort verlangen"
-  ],
-  [
-    "Badge",
-    "Zähler"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "Anzahl der passenden Einträge auf dem Symbol in der Symbolleiste anzeigen."
-  ],
-  [
-    "Enable Badge",
-    "Zähler aktivieren"
-  ],
-  [
     "Please enter your current password!",
     "Bitte gib dein aktuelles Passwort ein!"
   ],
@@ -2746,6 +2606,10 @@
   [
     "Export...",
     "Exportieren..."
+  ],
+  [
+    "Extension",
+    "Erweiterung"
   ],
   [
     "Add Tag",
@@ -3116,52 +2980,8 @@
     "Überprüfe die Seite und deine Verbindung und versuche es erneut."
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "Diese Seite enthält ein eingebettetes Anmeldeformular mit einem anderen Ursprung."
-  ],
-  [
-    "Allow this form to receive data from the following item?",
-    "Darf dieses Formular Daten aus dem folgenden Eintrag erhalten?"
-  ],
-  [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "Mit „Immer erlauben“ kannst du in diesem Browser für dieses Website-Paar Benutzernamen, Passwörter und Codes aus diesem Eintrag einfügen."
-  ],
-  [
-    "Allow embedded sign-in?",
-    "Eingebettete Anmeldung erlauben?"
-  ],
-  [
-    "Allow Once",
-    "Einmal erlauben"
-  ],
-  [
-    "Always Allow",
-    "Immer erlauben"
-  ],
-  [
     "Use Passkey",
     "Passkey verwenden"
-  ],
-  [
-    "Fill Login",
-    "Anmeldedaten einfügen"
-  ],
-  [
-    "Fill password",
-    "Passwort einfügen"
-  ],
-  [
-    "Fill code",
-    "Code einfügen"
-  ],
-  [
-    "Fill email",
-    "E-Mail einfügen"
-  ],
-  [
-    "Fill username",
-    "Benutzernamen einfügen"
   ],
   [
     "Fill {0}",
@@ -3194,6 +3014,50 @@
   [
     "Open In Padloc",
     "In Padloc öffnen"
+  ],
+  [
+    "Fill Login",
+    "Anmeldedaten einfügen"
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "Diese Seite enthält ein eingebettetes Anmeldeformular mit einem anderen Ursprung."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Darf dieses Formular Daten aus dem folgenden Eintrag erhalten?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Mit „Immer erlauben“ kannst du in diesem Browser für dieses Website-Paar Benutzernamen, Passwörter und Codes aus diesem Eintrag einfügen."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Eingebettete Anmeldung erlauben?"
+  ],
+  [
+    "Allow Once",
+    "Einmal erlauben"
+  ],
+  [
+    "Always Allow",
+    "Immer erlauben"
+  ],
+  [
+    "Fill password",
+    "Passwort einfügen"
+  ],
+  [
+    "Fill code",
+    "Code einfügen"
+  ],
+  [
+    "Fill email",
+    "E-Mail einfügen"
+  ],
+  [
+    "Fill username",
+    "Benutzernamen einfügen"
   ],
   [
     "Add Authenticator",
@@ -3284,6 +3148,10 @@
     "Anderen Anbieter verwenden"
   ],
   [
+    "Passkey Verification",
+    "Passkey-Verifizierung"
+  ],
+  [
     "Verify with Device",
     "Mit Gerät verifizieren"
   ],
@@ -3292,8 +3160,24 @@
     "Verifizierung fehlgeschlagen. Bitte versuche es erneut."
   ],
   [
+    "No extra verification",
+    "Keine zusätzliche Verifizierung"
+  ],
+  [
+    "Use biometric verification",
+    "Biometrische Verifizierung verwenden"
+  ],
+  [
+    "Require Master Password",
+    "Masterpasswort verlangen"
+  ],
+  [
     "Verify to create a passkey",
     "Identität bestätigen, um einen Passkey zu erstellen"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Wer Zugriff auf deinen entsperrten Tresor hat, kann deine Passkeys verwenden, auch wenn eine Website eine Verifizierung verlangt."
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -4016,14 +3900,6 @@
     "Speichere oder verwirf deine Änderungen, bevor du die Ansicht wechselst."
   ],
   [
-    "Add Authenticator in Padloc",
-    "Authentifizierungsmethode in Padloc hinzufügen"
-  ],
-  [
-    "Show autofill options",
-    "Optionen zum automatischen Ausfüllen anzeigen"
-  ],
-  [
     "Please Log In",
     "Bitte anmelden"
   ],
@@ -4038,6 +3914,122 @@
   [
     "Create New Item",
     "Neuen Eintrag erstellen"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Die Passkey-Verifizierung konnte nicht geöffnet werden."
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Die Ansicht konnte nicht gewechselt werden. Bitte versuche es erneut."
+  ],
+  [
+    "Open Padloc In",
+    "Padloc öffnen in"
+  ],
+  [
+    "Auto-Fill Button",
+    "Schaltfläche zum automatischen Ausfüllen"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Wähle, wo sich Padloc öffnet, wenn du in der Symbolleiste auf das Erweiterungssymbol klickst oder im Menü zum automatischen Ausfüllen „In Padloc öffnen“ wählst."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Wähle, wo sich Padloc öffnet, wenn du in der Symbolleiste auf das Erweiterungssymbol klickst."
+  ],
+  [
+    "Popup",
+    "Popup"
+  ],
+  [
+    "Sidebar",
+    "Seitenleiste"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Die Schaltfläche zum automatischen Ausfüllen erscheint neben unterstützten Eingabefeldern auf der Seite. Damit kannst du Benutzernamen, Passwörter und 2FA-Codes schnell einfügen, ohne Padloc zu öffnen."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Die Schaltfläche zum automatischen Ausfüllen erscheint neben unterstützten Eingabefeldern auf der Seite und öffnet Padloc."
+  ],
+  [
+    "Hide Button",
+    "Schaltfläche ausblenden"
+  ],
+  [
+    "Expand on Click",
+    "Bei Klick ausklappen"
+  ],
+  [
+    "Expand on Focus",
+    "Bei Fokus ausklappen"
+  ],
+  [
+    "Always",
+    "Immer"
+  ],
+  [
+    "On focus",
+    "Bei Fokus"
+  ],
+  [
+    "Autofill From App",
+    "Automatisch aus der App ausfüllen"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Füge Benutzernamen, Passwörter und 2FA-Codes direkt aus der App in unterstützte Felder ein."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Automatisches Ausfüllen aktivieren"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Eingebettete Anmeldeformulare"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Lösche alle Freigaben für eingebettete Formulare in diesem Browser. Padloc fragt dich erneut, bevor es ein Formular mit einem anderen Ursprung ausfüllt."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Die Freigaben konnten nicht gelöscht werden. Bitte versuche es erneut."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Die Freigaben für eingebettete Formulare wurden gelöscht."
+  ],
+  [
+    "Clear Approvals",
+    "Freigaben löschen"
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Wähle, wie Padloc deine Identität bestätigt, wenn eine Website dies verlangt. Diese Einstellung gilt nur für diesen Browser und ändert nichts daran, wie du Padloc entsperrst."
+  ],
+  [
+    "Badge",
+    "Zähler"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Anzahl der passenden Einträge auf dem Symbol in der Symbolleiste anzeigen."
+  ],
+  [
+    "Enable Badge",
+    "Zähler aktivieren"
+  ],
+  [
+    "Add Authenticator in Padloc",
+    "Authentifizierungsmethode in Padloc hinzufügen"
+  ],
+  [
+    "Show autofill options",
+    "Optionen zum automatischen Ausfüllen anzeigen"
   ],
   [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
