@@ -89,6 +89,7 @@ export type LoginFacts = {
     action: string;
     first: ReturnType<typeof identifier>;
     paired: boolean;
+    hasInactiveExtras: boolean;
     auxiliary: boolean;
     helper: boolean;
     form?: { heading: string; submitName: string; context?: EmailContext };
@@ -176,7 +177,7 @@ function emailFirst({ action, titles, back }: EmailContext, emailOnly: boolean) 
     );
 }
 
-function formIntent({ purpose, names, action, first, paired, form, standaloneLogin }: LoginFacts) {
+function formIntent({ purpose, names, action, first, paired, hasInactiveExtras, form, standaloneLogin }: LoginFacts) {
     const intent = [purpose, names, action].join(" ");
     if (otherPurpose.test(intent) || registration.test(purpose)) return;
     const single = !paired && first.type !== "password";
@@ -189,7 +190,7 @@ function formIntent({ purpose, names, action, first, paired, form, standaloneLog
     if (registration.test(names) || registration.test(action)) {
         if (!combined && !(single && first.explicitUsername && signIn.test(action))) return;
     }
-    if (combined && unrelated.test(intent)) return;
+    if ((combined || hasInactiveExtras) && unrelated.test(intent)) return;
     if (!single || first.explicitUsername) return { identifier: single };
     const login = /sign[ _-]?in|log[ _-]?in/i.test(intent);
     const emailLogin = login && first.type === "email";

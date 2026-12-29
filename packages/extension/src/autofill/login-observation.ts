@@ -83,9 +83,13 @@ function promptText(el: HTMLElement) {
         .slice(0, 100);
 }
 
+function autocomplete(input: HTMLInputElement) {
+    return input.getAttribute("autocomplete")?.trim() || "";
+}
+
 export function readIdentifier(input: HTMLInputElement, description = label(input), lists?: ControlLists) {
     const { type, name, id, multiple } = input;
-    const hint = input.getAttribute("autocomplete")?.trim() || "";
+    const hint = autocomplete(input);
     return identifier({
         type,
         name,
@@ -220,7 +224,7 @@ function collapsedContainer(parent: Element, style: CSSStyleDeclaration, field: 
 
 export function inactivePassword(el: Element, emailStep = false) {
     if (!(el instanceof HTMLInputElement) || el.type !== "password" || el.value || !el.parentElement) return false;
-    const hint = el.getAttribute("autocomplete")?.trim().toLowerCase() || "";
+    const hint = autocomplete(el).toLowerCase();
     if (!["", "current-password", "password", "off"].includes(hint)) return false;
     const style = getComputedStyle(el);
     if (style.display === "none") return emailStep || hint !== "off" || (!el.name && !el.id);
@@ -266,6 +270,10 @@ export function inactiveAuxiliary(el: Element) {
         const mirror = usernameHint.test(hint) && el.tabIndex === -1 && el.getAttribute("aria-hidden") === "true";
         if (!captcha && !mirror) return false;
     } else if (!el.matches("select") || !/^phone[-_]?code$/i.test(el.getAttribute("name") || "")) return false;
+    return hiddenByDisplay(el);
+}
+
+function hiddenByDisplay(el: Element) {
     let node: Element | null = el;
     for (let depth = 0; node && depth < 8 && node.localName !== "form"; depth++, node = node.parentElement) {
         if (getComputedStyle(node).display === "none") return true;
@@ -273,24 +281,79 @@ export function inactiveAuxiliary(el: Element) {
     return false;
 }
 
-function hints(input: HTMLInputElement) {
-    return (input.getAttribute("autocomplete") || "").toLowerCase().split(/\s+/);
+// Only consider an extra field inactive when it has no rendered box and CSS
+// removes it from layout. A failed hit test, opacity or size alone never counts.
+function inactivePairField(input: HTMLInputElement) {
+    return !input.getClientRects().length && hiddenByDisplay(input) && !input.value && !input.validity.badInput;
 }
 
-function isHiddenTextField(input: HTMLInputElement) {
+function codeField(input: HTMLInputElement) {
     return (
-        input.type === "text" &&
-        input.hidden &&
-        !input.hasAttribute("autocomplete") &&
-        getComputedStyle(input).display === "none"
+        ["text", "tel", "number"].includes(input.type) &&
+        /^(?:section-\S+\s+)?one-time-code$/i.test(autocomplete(input))
     );
 }
+
+// Some forms mirror the submitted pair in a single hidden container and
+// keep an alternative phone entry step. Never discard a lone password.
+function mirrorsPair(extras: HTMLInputElement[], username: HTMLInputElement) {
+    const mirrors = extras.filter((el) => el.type !== "tel" || !!autocomplete(el));
+    const [user, secret] = mirrors;
+    return (
+        mirrors.length === 2 &&
+        user.type === username.type &&
+        secret.type === "password" &&
+        !!user.parentElement &&
+        user.parentElement === secret.parentElement &&
+        getComputedStyle(user.parentElement).display === "none" &&
+        /^_?username$/i.test(user.name) &&
+        /^_?password$/i.test(secret.name) &&
+        !autocomplete(user) &&
+        /^(?:off)?$/i.test(autocomplete(secret))
+    );
+}
+
+function compatibleExtras(
+    username: HTMLInputElement,
+    password: HTMLInputElement,
+    extras: HTMLInputElement[],
+    signIn: boolean
+) {
+    if (!["text", "email", "tel"].includes(username.type) || password.type !== "password") return false;
+    const userHint = autocomplete(username);
+    const passwordHint = autocomplete(password);
+    const marked = usernameHint.test(userHint);
+    const current = /^(?:section-\S+\s+)?current-password(?:\s+webauthn)?$/i.test(passwordHint);
+    // Explicit login pairs can coexist with empty text traps or a later code step.
+    if (marked && current && extras.every((el) => (el.type === "text" && !autocomplete(el)) || codeField(el)))
+        return true;
+
+    if (!signIn) return false;
+    if (current && (marked || (username.type === "email" && /^email$/i.test(userHint))))
+        return mirrorsPair(extras, username);
+
+    // Without autocomplete, require independent names for the pair and
+    // evidence that the one extra control belongs to a later code step.
+    const [extra] = extras;
+    const namedCode = /^(?:two[-_]?factor|2fa|totp|otp)(?:[-_]?(?:code|field))?$/i;
+    return (
+        extras.length === 1 &&
+        !userHint &&
+        !passwordHint &&
+        /^username(?:[-_]?field)?$/i.test(username.name) &&
+        /^password(?:[-_]?field)?$/i.test(password.name) &&
+        (codeField(extra) || (extra.type === "text" && !autocomplete(extra) && namedCode.test(extra.name || extra.id)))
+    );
+}
+
+const ambiguous = (): Rejection => ({ reason: "ambiguous-fields" });
 
 type Candidates =
     | {
           first: HTMLInputElement;
           second?: HTMLInputElement;
           helper?: HTMLInputElement;
+          extras?: HTMLInputElement[];
           auxiliary: boolean;
           inactive: Set<Element>;
       }
@@ -298,19 +361,24 @@ type Candidates =
 
 // Narrow the group before reading labels or walking any nearby prompts.
 function candidates(inputs: HTMLInputElement[]): Candidates {
-    if (inputs.some((input) => hints(input).includes("new-password"))) return { reason: "new-password" };
+    if (inputs.some((input) => /(?:^|\s)new-password(?:$|\s)/i.test(autocomplete(input))))
+        return { reason: "new-password" };
     const inactive = new Set<Element>(inputs.filter(inactiveAuxiliary));
-    let fields = inputs.filter((input) => !inactive.has(input));
+    const fields = inputs.filter((input) => !inactive.has(input));
     const auxiliary = inactive.size > 0;
-    if (!fields.length || (auxiliary && fields.length > 2)) return { reason: "ambiguous-fields" };
+    if (!fields.length || (auxiliary && fields.length > 2)) return ambiguous();
     if (fields.length > 2) {
-        fields = fields.filter((input) => !isHiddenTextField(input));
-        if (
-            fields.length !== 2 ||
-            !hints(fields[0]).includes("username") ||
-            !hints(fields[1]).includes("current-password")
-        )
-            return { reason: "ambiguous-fields" };
+        // At most a pair, its two mirrors and a phone alternative. Require
+        // one native form, so external or shadow fields cannot be dismissed.
+        const form = fields[0].form;
+        if (fields.length > 5 || !form || fields.some((el) => el.form !== form || el.closest("form") !== form))
+            return ambiguous();
+        const extras = fields.filter(inactivePairField);
+        const pair = fields.filter((el) => !extras.includes(el));
+        if (pair.length !== 2) return ambiguous();
+        // Both remaining fields must pass normal eligibility. Do not retry
+        // with a single identifier if the password is unavailable.
+        return { first: pair[0], second: pair[1], extras, auxiliary, inactive };
     }
     const emailPair = fields.some((input) => input.type === "email");
     const helper = fields.length === 2 ? fields.find((input) => inactivePassword(input, emailPair)) : undefined;
@@ -327,7 +395,7 @@ function candidates(inputs: HTMLInputElement[]): Candidates {
 export function observeLogin(inputs: HTMLInputElement[]) {
     const group = candidates(inputs);
     if ("reason" in group) return group;
-    const { first, second, auxiliary, helper, inactive } = group;
+    const { first, second, auxiliary, helper, inactive, extras } = group;
     const form = fieldForm(first);
     const submitters = form?.querySelectorAll<HTMLButtonElement | HTMLInputElement>(
         "button:not([type]),button[type=submit],input[type=submit]"
@@ -342,6 +410,7 @@ export function observeLogin(inputs: HTMLInputElement[]) {
         submit.form === form &&
         action === promptText(submit) &&
         signInAction(action, nearbyHeadings(form));
+    if (second && extras && !compatibleExtras(first, second, extras, pairedSignIn)) return ambiguous();
     const labels = inputs.map((input) => label(input, pairedSignIn));
     const lists: ControlLists = new Map();
     const field = readIdentifier(first, labels[inputs.indexOf(first)], lists);
@@ -349,6 +418,7 @@ export function observeLogin(inputs: HTMLInputElement[]) {
     const facts: LoginFacts = {
         first: field,
         paired: !!second,
+        hasInactiveExtras: !!extras,
         auxiliary,
         helper: !!helper,
         purpose: [formPurpose(form?.id || "", pairedSignIn), form?.getAttribute("action"), ...labels].join(" "),

@@ -2876,16 +2876,32 @@ describe(`${browserTarget} MV3 package`, () => {
         try {
             runInContext(readFileSync(resolve(buildDirectory, "content.js"), "utf8"), dom.getInternalVMContext());
             await wait();
+            const diagnostics = window.padlocAutofillDiagnostics;
+            assert.equal(
+                typeof diagnostics,
+                process.env.PL_EXTENSION_AUTOFILL_DEBUG === "1" ? "function" : "undefined"
+            );
+            const snapshot = () => JSON.parse(JSON.stringify(diagnostics()));
             const pair = '<form><input name="user"><label><input type="password" name="password"></label></form>';
             const hit = document.elementFromPoint;
             document.elementFromPoint = () => document.body;
             document.body.innerHTML = pair + pair;
             await wait(160);
             assert.equal(icons().length, 0, "an animation can temporarily obscure a login");
+            if (diagnostics) {
+                assert.deepEqual(snapshot(), {
+                    selection: "no-target",
+                    groups: [{ reason: "not-visible" }, { reason: "not-visible" }],
+                });
+            }
             document.elementFromPoint = hit;
             document.querySelector("form")!.dispatchEvent(new window.Event("animationend"));
             await wait(160);
             assert.equal(icons().length, 4);
+            if (diagnostics) {
+                const placed = { step: "login", icons: { username: "placed", password: "placed" } };
+                assert.deepEqual(snapshot(), { selection: "ambiguous-forms", groups: [placed, placed] });
+            }
             assert.equal(document.activeElement, document.body);
             const first = icons()[0];
             assert.equal(first.style.left, "118px", "prefer the inside trailing edge");
@@ -2937,6 +2953,16 @@ describe(`${browserTarget} MV3 package`, () => {
                 "none",
                 "keep adjacent controls usable when both spots are occupied"
             );
+            if (diagnostics) {
+                const count = requests.length;
+                password.value = "private";
+                assert.deepEqual(snapshot(), {
+                    selection: "login",
+                    groups: [{ step: "login", icons: { username: "not-mounted", password: "no-room-for-icon" } }],
+                });
+                password.value = "";
+                assert.equal(requests.length, count, "diagnostics never contact the worker");
+            }
             const label = password.closest("label")!;
             label.getBoundingClientRect = () =>
                 ({ left: 0, right: 194, top: 36, bottom: 78, width: 194, height: 42 } as DOMRect);

@@ -10,11 +10,12 @@ const { version } = require("./package.json");
 const serverUrl = process.env.PL_SERVER_URL || `http://0.0.0.0:${process.env.PL_SERVER_PORT || 3000}`;
 const browserTarget = process.env.PL_EXTENSION_BROWSER || "chromium";
 const inlinePicker = process.env.PL_EXTENSION_INLINE_PICKER === "1";
-if (
-    inlinePicker &&
-    (browserTarget !== "chromium" || !["127.0.0.1", "localhost", "[::1]"].includes(new URL(serverUrl).hostname))
-) {
+const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(new URL(serverUrl).hostname);
+if (inlinePicker && (browserTarget !== "chromium" || !loopback)) {
     throw new Error("The experimental inline picker requires Chromium and a local test server.");
+}
+if (process.env.PL_EXTENSION_AUTOFILL_DEBUG === "1" && (!loopback || process.env.NODE_ENV === "production")) {
+    throw new Error("Autofill diagnostics require a development build and a loopback test server.");
 }
 const browserManifest = createManifest({
     browserTarget,
@@ -85,6 +86,7 @@ const ui = {
             PL_GEOIP_ATTRIBUTION_URL: "",
             PL_APP_NAME: name,
             PL_EXTENSION_BROWSER: browserTarget,
+            PL_EXTENSION_AUTOFILL_DEBUG: "0",
             PL_EXTENSION_INLINE_PICKER: "0",
             PL_WEB_EXTENSION_FIREFOX_ID: process.env.PL_WEB_EXTENSION_FIREFOX_ID || "",
             PL_WEB_EXTENSION_WEBAUTHN_RP_ID: process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID || "",

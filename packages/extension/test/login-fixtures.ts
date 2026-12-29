@@ -3,6 +3,16 @@ import type { Detection } from "../src/autofill/dom";
 type Outcome = Extract<Detection, { step: string }>["step"] | Extract<Detection, { reason: string }>["reason"];
 
 const pair = '<input autocomplete="username"><input type="password" autocomplete="current-password">';
+const namedPair = '<input name="username-field"><input type="password" name="password-field">';
+const code = '<input autocomplete="one-time-code">';
+const hidden = (controls: string) => '<div style="display:none">' + controls + "</div>";
+const mirrorUser = '<input type="email" name="_username">';
+const mirrorPassword = '<input type="password" name="_password" autocomplete="off">';
+const alternate = (mirror = hidden(mirrorUser + mirrorPassword)) =>
+    hidden('<input type="tel">') +
+    '<input type="email" autocomplete="email"><input type="password" autocomplete="current-password">' +
+    mirror +
+    "<button>Log in</button>";
 const address = '<input type="email">';
 const next = "<button>Continue</button>";
 const heading = "<h1>Sign in</h1>";
@@ -14,6 +24,16 @@ const emailStep = (extra = "") => "<main>" + heading + form(address + extra + ne
 export const loginFixtures: [name: string, html: string, expected: Outcome][] = [
     ["explicit pair", form(pair), "login"],
     ["explicit pair with a hidden honeypot", form(pair + "<input hidden>"), "login"],
+    ["empty text traps hidden by a parent", form(pair + hidden("<input><input>")), "login"],
+    ["later code step", form(pair + hidden("<label>Code" + code + "</label>")), "login"],
+    ["explicit pair and hidden code", form(pair + '<input autocomplete="one-time-code" hidden>'), "login"],
+    [
+        "named pair and later second factor",
+        form(namedPair + hidden('<input id="twofactor-field">') + "<button>Log in</button>"),
+        "login",
+    ],
+    ["named pair with explicit code", form(namedPair + hidden(code) + "<button>Sign in</button>"), "login"],
+    ["alternative phone and grouped mirrors", form(alternate()), "login"],
     ["two controls without a form", "<div>" + pair + "</div>", "login"],
     ["sectioned username", form('<input autocomplete="section-a username webauthn">'), "username"],
     ["password step", form('<input type="password" autocomplete="current-password">'), "password"],
@@ -112,7 +132,50 @@ export const loginFixtures: [name: string, html: string, expected: Outcome][] = 
     ["subdomain destination", form(pair, 'action="https://login.example.com"'), "unsafe-destination"],
     ["script destination", form(pair, 'action="javascript:void(0)"'), "unsafe-destination"],
     ["second password", form('<input><input type="password"><input type="password">'), "ambiguous-fields"],
-    ["competing code", form(pair + '<input autocomplete="one-time-code" hidden>'), "ambiguous-fields"],
+    ["competing code", form(pair + code), "ambiguous-fields"],
+    ["hidden payment control", form(pair + hidden('<input autocomplete="cc-number">')), "ambiguous-fields"],
+    ["hidden reset control", form(pair + hidden('<input name="reset">')), "other-purpose"],
+    ["unrelated hidden control", form(pair + hidden('<input name="billing">')), "other-purpose"],
+    ["hidden registration label", form(pair + hidden("<label>Sign up<input></label>")), "other-purpose"],
+    [
+        "hidden new password alongside login",
+        form(pair + hidden('<input type="password" autocomplete="new-password">')),
+        "new-password",
+    ],
+    [
+        "hidden submit override",
+        form(pair + hidden(code + '<button formaction="https://other.example">Next</button>')),
+        "unsafe-destination",
+    ],
+    ["hidden control with data", form(pair + hidden('<input value="already set">')), "ambiguous-fields"],
+    [
+        "unmarked pair and later code without a login action",
+        form(namedPair + hidden('<input name="otp">')),
+        "ambiguous-fields",
+    ],
+    ["live newsletter alongside hidden fields", form(pair + hidden(code) + address), "ambiguous-fields"],
+    [
+        "mirrors in separate containers",
+        form(alternate(hidden(mirrorUser) + hidden(mirrorPassword))),
+        "ambiguous-fields",
+    ],
+    [
+        "extra control outside native form",
+        form(pair, 'id="login"') + hidden('<input form="login">'),
+        "ambiguous-fields",
+    ],
+    [
+        "hidden extra and hidden password cannot authorize a username",
+        form(
+            '<input autocomplete="username">' + hidden('<input type="password" autocomplete="current-password">' + code)
+        ),
+        "ambiguous-fields",
+    ],
+    [
+        "unavailable pair member with hidden extra",
+        form(pair.replace('type="password"', 'type="password" disabled') + hidden(code)),
+        "unavailable-field",
+    ],
     [
         "unmarked first field and hidden control",
         form('<input><input type="password" autocomplete="current-password"><input hidden>'),

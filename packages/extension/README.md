@@ -40,6 +40,21 @@ Padloc** regardless of saved matches. Filling requires a click or keyboard
 shortcut. If the picker cannot fit or verify visibility, use the toolbar.
 Standard builds omit the frame.
 
+### Diagnosing sign-in forms
+
+For local development, set `PL_EXTENSION_AUTOFILL_DEBUG=1` and a loopback
+`PL_SERVER_URL` when building. In the page's DevTools console, select Padloc's
+content script context for the relevant frame and run
+`padlocAutofillDiagnostics()`. Each call reports the current selection and
+candidate groups in scan order. For example, `ambiguous-fields` means a group
+was rejected, while `no-room-for-icon` means Padloc recognized the field but
+couldn't place the button. `not-mounted` means there is no launcher for the
+field, which can happen when the button is disabled or requires focus.
+
+The snapshot contains only status codes. It stays in the isolated script and
+doesn't write to the page, log automatically or contact the extension worker.
+Diagnostics are off by default.
+
 ### Inline passkey demo
 
 With the local Chromium experiment and a passkey-capable local Padloc server,

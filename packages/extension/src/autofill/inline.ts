@@ -1,7 +1,15 @@
 import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { mountSurface, Surface } from "./surface";
-import { containsInput, detectLogin, loginAttributes, scanLoginForms, onLoginAnimationEnd, sameTargets } from "./dom";
+import {
+    containsInput,
+    detectLogin,
+    loginAttributes,
+    resolveLogin,
+    scanLoginForms,
+    onLoginAnimationEnd,
+    sameTargets,
+} from "./dom";
 import { fits, launcherPlacement } from "./placement";
 import { TotpLauncher } from "./totp-launcher";
 import type { ShortcutTarget } from "./shortcut";
@@ -77,6 +85,26 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     };
     let timer: number | undefined;
     const buttons = new Map<HTMLInputElement, ReturnType<typeof show>>();
+    if (process.env.PL_EXTENSION_AUTOFILL_DEBUG === "1") {
+        // On demand in the isolated content script only. Return fixed codes,
+        // never DOM references, page strings, field values or vault state.
+        Object.defineProperty(globalThis, "padlocAutofillDiagnostics", {
+            value: () => {
+                const selection = resolveLogin();
+                const groups = Array.from(scanLoginForms(), (group) => {
+                    if ("reason" in group) return { reason: group.reason };
+                    const icons = Object.entries(group.targets).map(([role, field]) => {
+                        const button = buttons.get(field);
+                        if (!button?.connected()) return [role, "not-mounted"];
+                        const position = launcherPlacement(field, button.host);
+                        return [role, "reason" in position ? position.reason : "placed"];
+                    });
+                    return { step: group.step, icons: Object.fromEntries(icons) };
+                });
+                return { selection: "reason" in selection ? selection.reason : selection.step, groups };
+            },
+        });
+    }
     const changes = new MutationObserver((records) => {
         if (timer !== undefined) return;
         // Ignore unrelated animations on pages with no detected controls.

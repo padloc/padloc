@@ -1777,9 +1777,61 @@ describe("autofill document", () => {
         assert.equal(password.value, values.password);
         assert.equal(trap.value, "");
     });
+    it("only fills the visible pair and invalidates it when a later step becomes active", () => {
+        document.body.innerHTML = `<form>
+            <section hidden><input type="tel"></section>
+            <input type="email" autocomplete="email"><input type="password" autocomplete="current-password">
+            <div style="display:none"><input type="email" name="_username"><input type="password" name="_password" autocomplete="off"></div>
+            <button>Log in</button></form>`;
+        const [phone, username, password, mirror, secret] = Array.from(document.querySelectorAll("input"));
+        const targets = detectLogin();
+        assert.deepEqual(targets, { username, password });
+        const stale = prepare(targets!, true)!;
+        for (const extra of [phone, mirror, secret]) {
+            assert.equal(detectLogin(extra), undefined);
+            extra.value = "1";
+            assert.equal(stale.unchanged(), false);
+            extra.value = "";
+        }
+        const values = { username: "test@example.com", password: "example" };
+        phone.parentElement!.hidden = false;
+        assert.equal(stale(values), "changed");
+        assert.equal(username.value, "");
+        phone.parentElement!.hidden = true;
+        assert.equal(prepare(targets!, true)!(values), "filled");
+        assert.deepEqual(
+            [phone, username, password, mirror, secret].map((el) => el.value),
+            ["", values.username, values.password, "", ""]
+        );
+    });
+
+    it("withholds the password if an ignored code field changes after the username write", () => {
+        for (const change of ["reveal", "populate", "destination"]) {
+            document.body.innerHTML = `<form>
+                <input autocomplete="username"><input type="password" autocomplete="current-password">
+                <div hidden><input autocomplete="one-time-code"></div></form>`;
+            const [username, password, code] = Array.from(document.querySelectorAll("input"));
+            const write = prepare(detectLogin()!, true)!;
+            username.addEventListener("input", () => {
+                if (change === "reveal") code.parentElement!.hidden = false;
+                if (change === "populate") code.value = "123";
+                if (change === "destination") code.setAttribute("formaction", "https://other.example");
+            });
+            assert.equal(write({ username: "demo", password: "example" }), "partial", change);
+            assert.equal(password.value, "");
+        }
+    });
+
     it("keeps ambiguous inputs and hidden credential fields out of automatic detection", () => {
         for (const extra of [
             '<input type="text">',
+            '<input aria-hidden="true" tabindex="-1">',
+            "<input disabled>",
+            "<input readonly>",
+            '<input style="width:0;height:0">',
+            '<input style="opacity:0" autocomplete="one-time-code">',
+            '<input style="position:absolute;left:-2000px">',
+            '<input style="visibility:hidden">',
             '<input type="text" hidden style="display:block">',
             '<input type="text" hidden autocomplete="username">',
             '<input type="password" hidden autocomplete="new-password">',
