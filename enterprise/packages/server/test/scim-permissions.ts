@@ -52,10 +52,10 @@ suite("SCIM permission matrix", () => {
         };
         scim.subscribe({
             userCreated: record("POST Users"),
-            userUpdated: record("PATCH Users"),
+            userUpdated: record("UPDATE Users"),
             userDeleted: record("DELETE Users"),
             groupCreated: record("POST Groups"),
-            groupUpdated: record("PATCH Groups"),
+            groupUpdated: record("UPDATE Groups"),
             groupDeleted: record("DELETE Groups"),
         });
         server = scim["_createServer"]();
@@ -99,7 +99,9 @@ suite("SCIM permission matrix", () => {
         const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/target/`;
         for (const [method, path, status] of [
             ["POST", "Unknown", 404],
-            ["PUT", "Users", 405],
+            ["PUT", "Users", 400],
+            ["PUT", "Groups/group", 404],
+            ["OPTIONS", "Users", 405],
         ] as const) {
             const response = await fetch(base + path, {
                 method,
@@ -132,10 +134,12 @@ suite("SCIM permission matrix", () => {
             ["GET", "", undefined, 200],
             ["GET", "/" + id, undefined, 200],
             ["POST", "", create, 201],
+            ["PUT", "/" + id, { userName: "target@example.test", active: false }, 200],
             ["PATCH", "/" + id, patch, 200],
             ["DELETE", "/" + id, undefined, 204],
         ] as const) {
             if (!resource && (method !== "GET" || suffix)) continue;
+            if (method === "PUT" && !users) continue;
             covered.add(method + " /" + resource);
             suite(method + " /" + resource + suffix, () => {
                 for (const { name, token, query, denied } of credentials) {
@@ -176,7 +180,8 @@ suite("SCIM permission matrix", () => {
                             }
                             return;
                         }
-                        assert.deepEqual(events, [`target:${method} ${resource}`]);
+                        const update = method === "PATCH" || method === "PUT";
+                        assert.deepEqual(events, [`target:${update ? "UPDATE" : method} ${resource}`]);
                         const records = (await storage.get(ScimDirectory<any, any>, "target"))[collection];
                         if (method === "POST") {
                             assert.equal(records.length, 2);
@@ -185,7 +190,7 @@ suite("SCIM permission matrix", () => {
                                 users ? records[1].userName : records[1].displayName,
                                 users ? "new@example.test" : "New"
                             );
-                        } else if (method === "PATCH") {
+                        } else if (update) {
                             assert.equal(records[0][change.path], change.value);
                         } else {
                             assert.deepEqual(records, []);

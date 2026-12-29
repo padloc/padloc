@@ -120,6 +120,106 @@ suite("Directory writes", () => {
         });
     }
 
+    test("SCIM names follow the supplied profile, including when a roster is replayed", async () => {
+        const { send, read, configure } = await setup();
+        const name = { givenName: "Ada", familyName: "Lovelace" };
+        const created = await send("POST", "Users", { userName: email, name, displayName: "Ada L." });
+        assert.equal(created.status, 201);
+        assert.equal((await read()).getMember({ email })!.name, "Ada L.");
+        const path = "Users/" + created.data.id;
+        const replace = async (attribute: string, value: string) => {
+            const body = { Operations: [{ op: "replace", path: attribute, value }] };
+            assert.equal((await send("PATCH", path, body)).status, 200);
+        };
+        await replace("displayName", "   ");
+        assert.equal((await read()).getMember({ email })!.name, "Ada Lovelace");
+        await replace("name.givenName", "Augusta");
+        assert.equal((await read()).getMember({ email })!.name, "Augusta Lovelace");
+        await replace("name.formatted", "Countess");
+        assert.equal((await read()).getMember({ email })!.name, "Countess");
+
+        await configure(false, false);
+        const other = "new@example.test";
+        assert.equal(
+            (await send("POST", "Users", { userName: other, name: { ...name, formatted: null } })).status,
+            201
+        );
+        await configure();
+        assert.equal((await read()).getMember({ email: other })!.name, "Ada Lovelace");
+    });
+
+    test("a profile with no name uses the email for a new member and keeps an existing member's name", async () => {
+        const { send, read } = await setup();
+        const other = "new@example.test";
+        assert.equal((await send("POST", "Users", { userName: other })).status, 201);
+        assert.equal((await read()).getMember({ email: other })!.name, other);
+
+        const { data } = await send("POST", "Users", { ...user, displayName: "Alternative" });
+        assert.equal((await read()).getMember({ email })!.name, user.name.formatted);
+        assert.equal((await send("PUT", "Users/" + data.id, { userName: email })).status, 200);
+        assert.equal((await read()).getMember({ email })!.name, user.name.formatted);
+    });
+
+    test("user PUT replaces profile fields but preserves identity, access state and server metadata", async () => {
+        const { send, read, owner, roster } = await setup();
+        const { data } = await send("POST", "Users", { ...user, active: false, externalId: "old" });
+        const path = "Users/" + data.id;
+        const memberId = (await read()).getMember({ email })!.id;
+        const replacement = {
+            userName: email,
+            displayName: "Updated",
+            id: "discard",
+            schemas: ["discard"],
+            meta: { created: "discard", location: "discard" },
+            password: "discard",
+            groups: [{ value: "discard" }],
+        };
+        const updated = await send("PUT", path, replacement);
+        assert.equal(updated.status, 200);
+        assert.deepEqual(updated.data, {
+            userName: email,
+            displayName: "Updated",
+            active: false,
+            id: data.id,
+            schemas: data.schemas,
+            meta: { ...data.meta, lastModified: updated.data.meta.lastModified },
+        });
+        assert.deepEqual((await send("GET", path)).data, updated.data);
+        assert.ok(!(await roster()).toJSON().includes("discard"));
+        const org = await read();
+        const member = org.getMember({ email })!;
+        assert.equal(member.id, memberId);
+        assert.equal(member.name, "Updated");
+        assert.ok(org.isSuspended({ email }));
+        assert.deepEqual((await send("PUT", path, replacement)).data, updated.data);
+        assert.equal((await read()).revision, org.revision);
+        const activity = await owner.getDirectorySettings("org");
+        assert.equal(activity.lastOperation, "user.update");
+        assert.equal(activity.lastOutcome, "unchanged");
+        assert.equal((await send("PUT", path, user)).status, 200);
+        assert.ok((await read()).canWrite({ id: "vault" }, { email }));
+    });
+
+    test("user PUT rejects missing resources, invalid profiles and email changes without changing the roster", async () => {
+        const { send, read, owner } = await setup();
+        const { data } = await send("POST", "Users", user);
+        const path = "Users/" + data.id;
+        const revision = (await read()).revision;
+        assert.equal((await send("PUT", "Users", user)).status, 400);
+        assert.equal((await send("PUT", "Users/unknown", user)).status, 404);
+        for (const body of [
+            { displayName: "Missing email" },
+            { ...user, name: { formatted: 42 } },
+            { ...user, active: "false" },
+            { ...user, emails: [{ value: "other@example.test" }] },
+        ]) {
+            assert.equal((await send("PUT", path, body)).status, 400);
+        }
+        assert.deepEqual((await send("GET", "Users")).data.Resources, [data]);
+        assert.equal((await read()).revision, revision);
+        assert.equal((await owner.getDirectorySettings("org")).recentErrors[0].operation, "PUT /Users");
+    });
+
     test("deactivation suspends Space access, reactivation only restores directory suspensions", async () => {
         const { send, read, owner } = await setup();
         const { data } = await send("POST", "Users", user);
@@ -355,6 +455,7 @@ suite("Directory writes", () => {
         for (const [method, body] of [
             ["DELETE", undefined],
             ["PATCH", active(false)],
+            ["PUT", { userName: ownerEmail, active: false }],
         ] as const) {
             assert.equal((await send(method, "Users/" + data.id, body)).status, 409);
             assert.equal((await storage.get(AccountProvisioning, id)).toJSON(), before.toJSON());

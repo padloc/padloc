@@ -10,7 +10,7 @@ import { createRequestServer, readJsonObject } from "@padloc/server/src/transpor
 import type { DirectoryProvider, DirectorySubscriber, DirectoryUser, DirectoryGroup } from "../provider";
 import { DirectoryConflict } from "../sync";
 import { recordActivity, writeDirectory } from "../writer";
-import { projectUser, projectGroup, ScimConfig, ScimDirectory, scimEmail } from "./data";
+import { projectUser, projectGroup, ScimConfig, ScimDirectory, scimEmail, scimName, ScimUserIdentity } from "./data";
 
 export class ScimServerConfig extends Config {
     @ConfigParam()
@@ -19,23 +19,10 @@ export class ScimServerConfig extends Config {
     port: number = 5000;
 }
 
-interface ScimUserEmail {
-    value: string;
-    type: "work" | "home" | "other";
-    primary?: boolean;
-}
-
-interface ScimUserName {
-    formatted: string;
-    givenName?: string;
-    familyName?: string;
-}
-
-export interface ScimUser {
+export interface ScimUser extends ScimUserIdentity {
     id?: string;
     schemas: ["urn:ietf:params:scim:schemas:core:2.0:User"];
     externalId?: string;
-    userName?: string;
     active: boolean;
     meta: {
         resourceType: "User";
@@ -44,9 +31,6 @@ export interface ScimUser {
         location: string;
         version?: string;
     };
-    name: ScimUserName;
-    displayName?: string;
-    emails?: ScimUserEmail[];
 }
 
 interface ScimUserPatchOperation {
@@ -103,6 +87,7 @@ interface ScimGroupPatch {
 type ScimOrg = ScimDirectory<ScimUser, ScimGroup>;
 
 interface ScimWrite {
+    method: "POST" | "PUT" | "PATCH" | "DELETE";
     config: ScimConfig;
     scimOrg: ScimOrg;
     objectId?: string;
@@ -175,7 +160,7 @@ export class ScimServer implements DirectoryProvider {
         return {
             id: user.id,
             email: scimEmail(user),
-            name: user.name?.formatted,
+            name: scimName(user),
             active: user.active ?? true,
             externalId: user.externalId,
         };
@@ -206,11 +191,10 @@ export class ScimServer implements DirectoryProvider {
                 user.name?.formatted,
                 user.name?.givenName,
                 user.name?.familyName,
-            ].some((value) => value !== undefined && typeof value !== "string")
+            ].some((value) => value != null && typeof value !== "string")
         )
             return "Invalid user attribute.";
-        if (user.name !== undefined && (!user.name || typeof user.name !== "object" || Array.isArray(user.name)))
-            return "Invalid name.";
+        if (user.name != null && (typeof user.name !== "object" || Array.isArray(user.name))) return "Invalid name.";
         if (
             user.emails !== undefined &&
             (!Array.isArray(user.emails) ||
@@ -227,10 +211,6 @@ export class ScimServer implements DirectoryProvider {
         if (partial) return null;
         if (!scimEmail(user)?.trim()) {
             return "User must contain email";
-        }
-
-        if (typeof user.name?.formatted !== "string" || !user.name.formatted) {
-            return "User must contain name.formatted";
         }
 
         return null;
@@ -400,49 +380,54 @@ export class ScimServer implements DirectoryProvider {
         return newUser;
     }
 
-    private async _handleScimUsersPatch(write: ScimWrite) {
-        const { scimOrg, objectId, body } = write;
-        const orgId = scimOrg.id;
-        const patchData = body as ScimUserPatch;
+    private _applyUserPatch(user: ScimUser, patchData: ScimUserPatch) {
         const validationError = this._validateScimUserPatchData(patchData);
         if (validationError) throw new ScimWriteError(400, validationError);
-
-        let userToUpdate = scimOrg.users.find((user) => user.id === objectId);
-
-        if (!userToUpdate) {
-            throw new ScimWriteError(404, "A user with this id does not exist.");
-        }
-
-        const original = projectUser(userToUpdate);
-        const previousEmail = scimEmail(userToUpdate);
-        const index = scimOrg.users.indexOf(userToUpdate);
         for (const operation of patchData.Operations) {
             if (operation.path) {
-                setPath(userToUpdate, operation.path, operation.value);
+                setPath(user, operation.path, operation.value);
             } else {
-                for (const path of Object.keys(operation.value)) {
-                    setPath(userToUpdate, (path as ScimUserPatchOperation["path"])!, operation.value[path]);
+                for (const [path, value] of Object.entries(operation.value)) {
+                    setPath(user, path, value);
                 }
             }
         }
+    }
 
-        const invalid = this._validateScimUser(userToUpdate, true);
+    private async _handleScimUsersUpdate(write: ScimWrite) {
+        const { scimOrg, objectId, body, method } = write;
+        const index = scimOrg.users.findIndex((user) => user.id === objectId);
+        if (index < 0) throw new ScimWriteError(404, "A user with this id does not exist.");
+
+        const original = projectUser(scimOrg.users[index]);
+        let candidate: ScimUser;
+        if (method === "PUT") {
+            // Replace the writable profile. Only an explicit active flag can restore access.
+            const { id, schemas, meta } = original;
+            candidate = { active: original.active ?? true, ...body, id, schemas, meta };
+        } else {
+            candidate = projectUser(original);
+            this._applyUserPatch(candidate, body as ScimUserPatch);
+        }
+
+        const invalid = this._validateScimUser(candidate, method === "PATCH");
         if (invalid) throw new ScimWriteError(400, invalid);
-        userToUpdate = scimOrg.users[index] = projectUser(userToUpdate);
-        if (previousEmail && emailKey(scimEmail(userToUpdate)) !== emailKey(previousEmail)) {
+        const updated = projectUser(candidate);
+        const previousEmail = scimEmail(original);
+        if (previousEmail && emailKey(scimEmail(updated)) !== emailKey(previousEmail)) {
             throw new ScimWriteError(400, "Changing the email of an existing directory user is not supported.");
         }
-        if (isDeepStrictEqual(original, userToUpdate)) {
+        if (isDeepStrictEqual(original, updated)) {
             write.unchanged = true;
-            return userToUpdate;
+            return original;
         }
         for (const handler of this._subscribers) {
-            await handler.userUpdated(this._toDirectoryUser(userToUpdate), orgId);
+            await handler.userUpdated(this._toDirectoryUser(updated), scimOrg.id);
         }
 
-        userToUpdate.meta = { ...userToUpdate.meta, lastModified: new Date().toISOString() };
-
-        return userToUpdate;
+        updated.meta = { ...updated.meta, lastModified: new Date().toISOString() };
+        scimOrg.users[index] = updated;
+        return updated;
     }
 
     private async _handleScimUsersDelete({ scimOrg, config, objectId }: ScimWrite) {
@@ -644,7 +629,8 @@ export class ScimServer implements DirectoryProvider {
         { method: "POST", resource: "Groups", handle: this._handleScimGroupsPost },
         { method: "POST", resource: "Users", handle: this._handleScimUsersPost },
         { method: "PATCH", resource: "Groups", handle: this._handleScimGroupsPatch },
-        { method: "PATCH", resource: "Users", handle: this._handleScimUsersPatch },
+        { method: "PATCH", resource: "Users", handle: this._handleScimUsersUpdate },
+        { method: "PUT", resource: "Users", handle: this._handleScimUsersUpdate },
         { method: "DELETE", resource: "Groups", handle: this._handleScimGroupsDelete },
         { method: "DELETE", resource: "Users", handle: this._handleScimUsersDelete },
     ] as const;
@@ -670,7 +656,7 @@ export class ScimServer implements DirectoryProvider {
         if (!config) return;
 
         const requestLabel = route.method + " /" + route.resource;
-        const action = { POST: "create", PATCH: "update", DELETE: "delete" }[route.method];
+        const action = { POST: "create", PATCH: "update", PUT: "update", DELETE: "delete" }[route.method];
         const operation = (route.resource === "Users" ? "user" : "group") + "." + action;
         let changed = true;
         let result: ScimUser | ScimGroup | void;
@@ -687,7 +673,7 @@ export class ScimServer implements DirectoryProvider {
                 }
                 const scimOrg = await this._getScimOrg(orgId);
                 const handle: (write: ScimWrite) => Promise<ScimUser | ScimGroup | void> = route.handle;
-                const write: ScimWrite = { config: current, scimOrg, objectId, body };
+                const write: ScimWrite = { method: route.method, config: current, scimOrg, objectId, body };
                 const record = await handle.call(this, write);
                 changed = !write.unchanged;
                 if (changed) await this.storage.save(scimOrg);

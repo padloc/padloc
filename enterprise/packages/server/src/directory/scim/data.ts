@@ -16,11 +16,22 @@ export class ScimDirectory<User = unknown, Group = unknown> extends DirectoryDat
     }
 }
 
-interface ScimUserIdentity {
-    active?: boolean;
-    id?: string;
+export interface ScimUserIdentity {
     userName?: string;
+    name?: { formatted?: string; givenName?: string; familyName?: string };
+    displayName?: string;
     emails?: { value: string; primary?: boolean; type?: string }[];
+}
+
+// Derive the member name without storing a synthetic formatted value that
+// would take precedence over later changes to the provider's attributes.
+export function scimName({ name, displayName }: ScimUserIdentity) {
+    return (
+        name?.formatted?.trim() ||
+        displayName?.trim() ||
+        [name?.givenName?.trim(), name?.familyName?.trim()].filter(Boolean).join(" ") ||
+        undefined
+    );
 }
 
 export function scimEmail(user: ScimUserIdentity) {

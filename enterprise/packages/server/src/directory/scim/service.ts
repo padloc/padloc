@@ -6,7 +6,7 @@ import { getOptional, Storage } from "@padloc/core/src/storage";
 import { directoryLinks } from "../links";
 import { DirectoryConnection, DirectoryStore } from "../store";
 import { DirectoryChanges, DirectoryConflict } from "../sync";
-import { ScimConfig, ScimDirectory, scimEmail } from "./data";
+import { ScimConfig, ScimDirectory, scimEmail, scimName } from "./data";
 import type { ScimUser, ScimGroup } from "./server";
 
 export class ScimDirectoryService extends DirectoryStore {
@@ -54,7 +54,7 @@ export class ScimDirectoryService extends DirectoryStore {
             complete: false,
             users: roster.users.flatMap((user) =>
                 user.id && scimEmail(user)
-                    ? [{ id: user.id, email: scimEmail(user), name: user.name?.formatted, active: user.active ?? true }]
+                    ? [{ id: user.id, email: scimEmail(user), name: scimName(user), active: user.active ?? true }]
                     : []
             ),
             groups: roster.groups.flatMap((group) =>

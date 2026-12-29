@@ -106,6 +106,35 @@ export function scimTests(db: ReturnType<typeof storageFixture>) {
             });
         });
 
+        test("an Okta-style profile without a formatted name can be created and replaced atomically", async () => {
+            await withScim(db.server, async (send) => {
+                const profile = {
+                    userName: email,
+                    name: { givenName: "Ada", familyName: "Silva" },
+                    displayName: "Ada Silva",
+                    emails: [{ primary: true, type: "work", value: email }],
+                    active: true,
+                };
+                const user = await send(secretToken, "POST", "Users", 201, profile);
+                const path = "Users/" + user.id;
+                const replacement = {
+                    ...profile,
+                    displayName: "Ada Park",
+                    name: { ...profile.name, familyName: "Park" },
+                };
+                await send("invalid", "PUT", path, 401, replacement);
+                await withFailedSave(db.server.storage, "directorydata", () =>
+                    send(secretToken, "PUT", path, 500, replacement)
+                );
+                assert.deepEqual(await send(secretToken, "GET", path, 200), user);
+                assert.equal((await owner.getOrg(orgId)).getMember({ email })?.name, "Ada Silva");
+                const updated = await send(secretToken, "PUT", path, 200, replacement);
+                assert.equal(updated.id, user.id);
+                assert.equal(updated.name.familyName, "Park");
+                assert.equal((await owner.getOrg(orgId)).getMember({ email })?.name, "Ada Park");
+            });
+        });
+
         test("keeps concurrent directory writes and rejects stale Space edits", async () => {
             const stale = await owner.getOrg(orgId);
             await withScim(db.server, async (send) => {
