@@ -86,6 +86,7 @@ function startWorker(
     let allowText = false;
     let request: unknown;
     let badge = "";
+    let fillResult = "filled";
     const toolbar: boolean[] = [];
     const browser = {
         runtime: {
@@ -149,7 +150,7 @@ function startWorker(
                         if (data.verifyPasskey) return onMessage.emit("verificationReady");
                         if ("preview" in data) return previews.push(data);
                         fills.push(data.values || data.assertion);
-                        onMessage.emit("filled");
+                        onMessage.emit(fillResult);
                     },
                     disconnect: () => {},
                 });
@@ -164,6 +165,7 @@ function startWorker(
             },
         },
         windows: {
+            onFocusChanged: event(),
             get: async () => ({ focused: true }),
             getLastFocused: async () => ({ id: tab.windowId }),
             remove: async (_id: number) => {},
@@ -251,6 +253,7 @@ function startWorker(
         setManualText: (allowed: boolean) => (allowText = allowed),
         setAction: (value: string) => (action = value),
         setFocused: (value: string | undefined) => (focused = value),
+        setFillResult: (value: string) => (fillResult = value),
         get badge() {
             return badge;
         },
@@ -1868,6 +1871,9 @@ describe("built MV3 worker lifecycle", function () {
         assert.ok((await connect(once, { ...frame, frameId: 0 })).closed);
         assert.ok((await connect(once, { ...frame, tab: { ...tab, id: 22 } })).closed);
         const opened = await connect(once);
+        worker.browser.tabs.onActivated.emit({ windowId: tab.windowId + 1, tabId: 99 });
+        await flush();
+        assert.ok(!opened.closed, "another window must not cancel the picker");
         assert.equal(opened.messages[0].rows.length, 1);
         assert.equal(opened.messages[0].rows[0].name, "Example Login");
         assert.equal(opened.messages[0].rows[0].icon, "web");
@@ -1877,7 +1883,8 @@ describe("built MV3 worker lifecycle", function () {
             /test-login|test-only-secret|JBSWY|unlockId|masterKey|test-vault|test-item/
         );
         assert.ok((await connect(once)).closed, "cannot replay grant");
-        opened.onDisconnect.emit();
+        worker.browser.tabs.onActivated.emit({ windowId: tab.windowId, tabId: 99 });
+        assert.ok(opened.closed, "a tab switch in the same window cancels the picker");
         assert.ok((await connect(await grant({ ...top, documentId: "previous" }))).closed);
         const expired = await grant();
         clock.now += 5001;
@@ -1885,6 +1892,24 @@ describe("built MV3 worker lifecycle", function () {
         clock.now -= 5001;
         const before = worker.fills.length;
         const activity = session[unlockStateKey].lastActivity;
+        try {
+            for (const result of ["partial", "changed"]) {
+                worker.setFillResult(result);
+                const view = await connect(await grant());
+                const choice = view.messages[0].rows[0].login;
+                view.onMessage.emit(choice);
+                await flush();
+                const warning = view.messages[1].warning;
+                assert.equal(warning.title, result === "partial" ? "Auto-Fill Incomplete" : "Couldn’t Auto-Fill");
+                assert.doesNotMatch(JSON.stringify(warning), /test-login|test-only-secret|Example Login/);
+                view.onMessage.emit(choice);
+                await flush();
+                assert.equal(worker.fills.length, before + 1);
+                worker.fills.pop();
+            }
+        } finally {
+            worker.setFillResult("filled");
+        }
         for (const action of ["username", "password", "login", "inactive", "unknown", "disconnect"]) {
             worker.setFocused(action === "password" ? "password" : "username");
             const view = await connect(await grant());

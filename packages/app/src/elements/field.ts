@@ -56,6 +56,9 @@ export class FieldElement extends LitElement {
     field: Field;
 
     @property({ attribute: false })
+    autofillFocused = false;
+
+    @property({ attribute: false })
     moveRow?: (to: number) => void;
 
     @property({ attribute: false })
@@ -79,8 +82,11 @@ export class FieldElement extends LitElement {
     @query(".value-input")
     private _valueInput: Input | Textarea;
 
-    @query(".drawer")
-    private _drawer: Drawer;
+    @state()
+    private _hovered = false;
+
+    @state()
+    private _drawerFocused = false;
 
     @singleton("pl-note-dialog")
     private _noteDialog: NoteDialog;
@@ -109,10 +115,7 @@ export class FieldElement extends LitElement {
         actions.push({
             icon: "edit",
             label: $l("Edit"),
-            action: () => {
-                this.dispatchEvent(new CustomEvent("edit"));
-                this._drawer.collapsed = true;
-            },
+            action: () => this.dispatchEvent(new CustomEvent("edit")),
         });
 
         if (this._fieldDef.mask && !app.settings.unmaskFieldsOnHover) {
@@ -189,15 +192,15 @@ export class FieldElement extends LitElement {
     }
 
     private _mouseenter = (event: MouseEvent) => {
+        this._hovered = true;
         if (event.isTrusted && !this.editing && this._fieldDef.mask && app.settings.unmaskFieldsOnHover) {
             void fieldHover.start(this, (visible) => (this._hoverRevealed = visible));
         }
-        this._drawer.collapsed = this.editing;
     };
 
     private _mouseleave = () => {
+        this._hovered = false;
         fieldHover.end(this);
-        this._drawer.collapsed = true;
     };
 
     private async _updateSuggestions() {
@@ -564,11 +567,9 @@ export class FieldElement extends LitElement {
 
             <pl-drawer
                 class="drawer"
-                collapsed
-                @focusin=${() => (this._drawer.collapsed = this.editing)}
-                @focusout=${() => {
-                    if (!this.matches(":hover")) this._drawer.collapsed = true;
-                }}
+                .collapsed=${this.editing || !(this.autofillFocused || this._hovered || this._drawerFocused)}
+                @focusin=${() => (this._drawerFocused = true)}
+                @focusout=${() => (this._drawerFocused = false)}
             >
                 <div class="end-justifying horizontal wrapping layout">
                     <slot name="autofill"></slot>

@@ -15,6 +15,7 @@ import { LoginPicker, refreshLoginVault } from "./autofill/picker";
 import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { FillTransport } from "./autofill/transport";
+import { fillWarning } from "./autofill/feedback";
 import { LauncherLabels, Role, sidebarPath, isSidebarDestination, SidebarDestination } from "./autofill/protocol";
 import { manualRole } from "./autofill/options";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -84,6 +85,9 @@ class ExtensionBackground {
     private _fields = new Map<
         string,
         {
+            tabId: number;
+            windowId: number;
+            origin: string;
             vaultId: string;
             itemId: string;
             index: number;
@@ -94,6 +98,8 @@ class ExtensionBackground {
         }
     >();
     private _launcherDocuments = new Map<number, Set<string>>();
+    private _warnings = new Map<number, ReturnType<typeof setTimeout>>();
+    private _refreshQueued = false;
     private _rememberLauncher(tabId: number, documentId: string) {
         const ids = this._launcherDocuments.get(tabId) || new Set<string>();
         if (ids.size >= 32) ids.clear();
@@ -234,6 +240,7 @@ class ExtensionBackground {
         browser.tabs.onRemoved.addListener((id) => {
             this._launcherDocuments.delete(id);
             this._popupDestinations.delete(id);
+            this._clearWarning(id);
         });
         browser.storage.onChanged.addListener((changes, area) => {
             // The popup may close before its debounced state-changed message.
@@ -261,17 +268,26 @@ class ExtensionBackground {
             this._refreshLaunchers();
         });
         browser.tabs.onUpdated.addListener((id, change, tab) => {
-            if (change?.url || change?.status === "loading") {
-                this._popupDestinations.delete(id);
-                if (tab?.active && tab.windowId !== undefined) this._viewRoutes.delete(tab.windowId);
-            }
+            if (!change.url && change.status !== "loading") return;
+            this._clearWarning(id);
+            this._popupDestinations.delete(id);
+            if (!tab.active) return;
+            if (tab.windowId !== undefined) this._viewRoutes.delete(tab.windowId);
             this._refresh();
         });
-        browser.tabs.onActivated.addListener((info) => {
-            this._viewRoutes.delete(info.windowId);
-            this._popupDestinations.clear();
-            this._picker.cancel();
+        const invalidateWindow = (windowId: number) => {
+            this._viewRoutes.delete(windowId);
+            for (const [tabId, pending] of this._popupDestinations)
+                if (pending.windowId === windowId) this._popupDestinations.delete(tabId);
+            this._picker.cancel(windowId);
+        };
+        browser.tabs.onActivated.addListener(({ windowId }) => {
+            invalidateWindow(windowId);
             this._refresh();
+        });
+        browser.windows.onRemoved?.addListener(invalidateWindow);
+        browser.windows.onFocusChanged?.addListener((windowId) => {
+            if (windowId >= 0) this._refresh();
         });
         browser.contextMenus.onClicked.addListener((info: Menus.OnClickData, tab?: Tabs.Tab) => {
             if (info.menuItemId === "openPopup") {
@@ -287,9 +303,10 @@ class ExtensionBackground {
                 return;
             }
             if (!tab?.active || info.frameId !== 0 || !info.pageUrl || tab.url !== info.pageUrl) return;
-            void this._run(() => this._contextMenuClicked(String(info.menuItemId), tab)).catch(() =>
-                this._reportError()
-            );
+            void this._run(async () => {
+                const result = await this._contextMenuClicked(String(info.menuItemId), tab).catch(() => undefined);
+                if (result !== "filled") this._warnTab(tab, result ?? "changed");
+            }).catch(() => this._reportError());
         });
         browser.alarms.onAlarm.addListener((alarm) => {
             if (alarm.name === autoLockAlarm) {
@@ -439,7 +456,11 @@ class ExtensionBackground {
                 if (token && sidebar) this._rememberLauncher(tab.id, documentId);
                 return token;
             }
-            return this._picker.shortcut(active, shortcut.token, shortcut.action);
+            const result = await this._picker
+                .shortcut(active, shortcut.token, shortcut.action)
+                .catch(() => "changed" as const);
+            if (result === "partial" || result === "changed") this._warnTab(active, result);
+            return result;
         }
         if (operation === "inlineLabel") {
             if ((useSidebar || frame) && documentId) this._rememberLauncher(tab.id, documentId);
@@ -524,7 +545,10 @@ class ExtensionBackground {
     }
 
     private _refresh() {
+        if (this._refreshQueued) return;
+        this._refreshQueued = true;
         this._run(async () => {
+            this._refreshQueued = false;
             await this._restoreUnlockState();
             await this._update();
         }).catch(() => this._reportError());
@@ -735,7 +759,15 @@ class ExtensionBackground {
 
     private async _contextMenuClicked(menuItemId: string, tab: Tabs.Tab) {
         const ref = this._fields.get(menuItemId);
-        if (!ref || (await this._restoreUnlockState())?.unlockId !== ref.unlockId) return;
+        if (
+            !ref ||
+            ref.tabId !== tab.id ||
+            ref.windowId !== tab.windowId ||
+            !tab.url ||
+            loginOrigin(tab.url) !== ref.origin ||
+            (await this._restoreUnlockState())?.unlockId !== ref.unlockId
+        )
+            return;
         const session = await this._fills.prepare(tab, { role: ref.role });
         if (!session) return;
         try {
@@ -756,15 +788,36 @@ class ExtensionBackground {
                 unlock.expiresAt,
                 () => lookup() === item && isValidUnlockState(unlock, this.app.account?.id)
             );
-            if (outcome === "filled") await this.app.updateLastUsed(item);
+            if (outcome === "filled") await this.app.updateLastUsed(item).catch(() => {});
+            return outcome;
         } finally {
             session.close();
         }
     }
 
-    private async _getCountForTab() {
-        const tab = await this._getActiveTab();
-        return tab?.url ? this.app.state.index.matchUrl(tab.url) : 0;
+    private _clearWarning(tabId: number) {
+        clearTimeout(this._warnings.get(tabId));
+        this._warnings.delete(tabId);
+    }
+
+    // Shortcuts and the context menu have no picker in which to show an error.
+    // Give feedback in browser chrome without exposing any details to the page.
+    private _warnTab(tab: Tabs.Tab, result: "partial" | "changed") {
+        const tabId = tab.id;
+        if (tabId === undefined) return;
+        this._clearWarning(tabId);
+        const { title, message } = fillWarning(result);
+        this._warnings.set(
+            tabId,
+            setTimeout(() => {
+                this._clearWarning(tabId);
+                void browser.action.setBadgeText({ tabId, text: "" }).catch(() => {});
+                void browser.action.setTitle({ tabId, title: "" }).catch(() => {});
+                this._refresh();
+            }, 6000)
+        );
+        void browser.action.setBadgeText({ tabId, text: "!" }).catch(() => {});
+        void browser.action.setTitle({ tabId, title: [title, message].join(" — ") }).catch(() => {});
     }
 
     private _updateIcon() {
@@ -772,8 +825,15 @@ class ExtensionBackground {
     }
 
     private async _update() {
-        const count = await this._getCountForTab();
-        await browser.action.setBadgeText({ text: count && this.app.settings.extensionBadge ? count.toString() : "" });
+        const tab = await this._getActiveTab();
+        const count = tab?.url ? await this.app.state.index.matchUrl(tab.url) : 0;
+        if (tab?.id !== undefined && !this._warnings.has(tab.id)) {
+            await browser.action.setBadgeText({
+                tabId: tab.id,
+                text: count && this.app.settings.extensionBadge ? count.toString() : "",
+            });
+            await browser.action.setTitle({ tabId: tab.id, title: "" });
+        }
         // Safari controls the badge color; tolerate hosts without the color API.
         await browser.action.setBadgeBackgroundColor?.({ color: "#ff6666" });
         await this._updateIcon();
@@ -796,10 +856,16 @@ class ExtensionBackground {
                 contexts: ["editable"],
             });
         } else {
-            const tab = await this._getActiveTab();
             const origin = tab?.url && loginOrigin(tab.url);
             const unlock = await this._unlockStateStore.read();
-            if (!tab || !origin || !unlock || !isValidUnlockState(unlock, this.app.account?.id)) return;
+            if (
+                tab?.id === undefined ||
+                tab.windowId === undefined ||
+                !origin ||
+                !unlock ||
+                !isValidUnlockState(unlock, this.app.account?.id)
+            )
+                return;
             for (const vault of passkeyVaults(this.app)) {
                 for (const item of vault.items) {
                     if (!matchesLogin(item, origin) || !item.fields.some((field) => manualRole(field.type))) continue;
@@ -809,6 +875,7 @@ class ExtensionBackground {
                     const binding = JSON.stringify([
                         unlock.unlockId,
                         tab.id,
+                        tab.windowId,
                         origin,
                         vault.id,
                         vault.revision,
@@ -823,6 +890,9 @@ class ExtensionBackground {
                         if (!role || !field.value) continue;
                         const id = parentId + "/" + index + "/" + role;
                         this._fields.set(id, {
+                            tabId: tab.id,
+                            windowId: tab.windowId,
+                            origin,
                             vaultId: vault.id,
                             revision: vault.revision,
                             itemId: item.id,

@@ -32,6 +32,7 @@ function start(event: MessageEvent) {
     const open = document.querySelector<Button>("#open")!;
     let ended = false;
     let busy = false;
+    let showingWarning = false;
     let pending: { id: string; fromPage: boolean } | undefined;
     const bindings = new Map<FillKey, { el: Button; id: string }>();
     let pressed: Button | undefined;
@@ -161,9 +162,27 @@ function start(event: MessageEvent) {
         },
         true
     );
-    port.onDisconnect.addListener(finish);
+    port.onDisconnect.addListener(() => {
+        if (!showingWarning) finish();
+    });
     port.onMessage.addListener((message) => {
-        const data = message as InlineData;
+        const data = message as InlineData | { warning: { title: string; message: string } };
+        if ("warning" in data) {
+            if (!busy || pending || !active(true)) return finish();
+            // This is a terminal result from the worker. Discard all actions
+            // and account labels, retaining only the dismiss control.
+            showingWarning = true;
+            bindings.clear();
+            const title = document.createElement("bdi");
+            title.textContent = data.warning.title;
+            const warning = new PlIcon();
+            warning.icon = "warning";
+            header.replaceChildren(warning, title, close);
+            actions.setAttribute("role", "alert");
+            actions.textContent = data.warning.message;
+            setTimeout(finish, 6000);
+            return;
+        }
         if (ended || expires || data.origin !== event.origin || Date.now() >= data.expires) return finish();
         expires = data.expires;
         enabledAt = performance.now() + 275;

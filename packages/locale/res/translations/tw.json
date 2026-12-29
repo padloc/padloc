@@ -4,8 +4,16 @@
     "確定"
   ],
   [
+    "Success",
+    ""
+  ],
+  [
     "Something Went Wrong",
     "發生錯誤"
+  ],
+  [
+    "Confirm",
+    "確認"
   ],
   [
     "Menu",
@@ -2272,7 +2280,15 @@
     ""
   ],
   [
+    "Passkey Verification",
+    ""
+  ],
+  [
     "Could not switch views. Please try again.",
+    ""
+  ],
+  [
+    "Open Padloc In",
     ""
   ],
   [
@@ -2282,10 +2298,6 @@
   [
     "Extension",
     "擴充功能"
-  ],
-  [
-    "Open Padloc In",
-    ""
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
@@ -2352,15 +2364,15 @@
     ""
   ],
   [
+    "Could not clear approvals. Please try again.",
+    ""
+  ],
+  [
     "Embedded form approvals cleared.",
     ""
   ],
   [
     "Clear Approvals",
-    ""
-  ],
-  [
-    "Passkey Verification",
     ""
   ],
   [
@@ -3088,12 +3100,20 @@
     "網站"
   ],
   [
+    "Auto-Fill Incomplete",
+    ""
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "表單只填寫了一部分。請先檢查頁面再繼續。"
   ],
   [
-    "The page changed or the request expired. Reopen Padloc to try again.",
-    "頁面已變更或要求已過期。請重新開啟 Padloc 再試一次。"
+    "Couldn’t Auto-Fill",
+    ""
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    ""
   ],
   [
     "This page embeds a sign-in form from another origin.",

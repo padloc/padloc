@@ -20,6 +20,7 @@ import { formatDateFromNow, formatTheme } from "../lib/util";
 import { until } from "lit/directives/until.js";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import "./icon";
+import { matchingSiteIcon } from "./item-icon";
 import { fontWeightWithIcon } from "../styles/mixins";
 
 @customElement("pl-menu")
@@ -405,16 +406,15 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
             <pl-scroller class="stretch">
                 <pl-list itemSelector=".menu-item">
-                    ${currentHost
+                    ${currentHost && count.currentHost
                         ? html`
                               <div
                                   class="menu-item"
                                   role="link"
                                   @click=${() => this._goTo("items", { host: true })}
                                   aria-selected=${this.selected === "host"}
-                                  ?hidden=${!count.currentHost}
                               >
-                                  <pl-icon icon="web"></pl-icon>
+                                  ${matchingSiteIcon(this.state.context.browser?.url)}
 
                                   <div class="stretch ellipsis">${currentHost}</div>
 

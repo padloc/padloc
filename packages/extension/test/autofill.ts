@@ -18,6 +18,7 @@ import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
 import { startFieldDrag } from "@padloc/app/src/lib/field-drag";
 import { Vault } from "@padloc/core/src/vault";
 import { detailActions } from "@padloc/app/src/lib/item-autofill";
+import { faviconForUrl, itemIcon } from "@padloc/app/src/lib/item-icon";
 import { canAutofill, listActions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole, allowsText } from "../src/autofill/sidebar-target";
@@ -320,6 +321,41 @@ describe("sidebar hover reveal", () => {
     });
 });
 
+describe("suggestion favicons", () => {
+    it("uses only the hostname for both active origins and saved addresses without a scheme", () => {
+        const expected = "https://icons.duckduckgo.com/ip3/example.com.ico";
+        for (const address of [
+            "https://Example.com:8443",
+            "example.com/login?next=https://other.com",
+            "*.example.com",
+        ]) {
+            assert.equal(faviconForUrl(address), expected);
+        }
+        const item = new VaultItem({
+            fields: [new Field({ type: FieldType.Url, value: "example.com/a?key=private" })],
+        });
+        assert.equal(itemIcon(item, true, "example.com").favicon, expected);
+        assert.equal(itemIcon(item, true, "other.com").favicon, undefined);
+        assert.equal(itemIcon(item, false).favicon, undefined);
+    });
+
+    it("skips missing, invalid, local and credential-bearing addresses", () => {
+        for (const url of [
+            undefined,
+            "not a URL",
+            "http://localhost:3219",
+            "127.0.0.1",
+            "vault.internal",
+            "demo.test",
+            "http://[::1]",
+            "https://user:password@example.com",
+            "file://example.com/path",
+        ]) {
+            assert.equal(faviconForUrl(url), undefined);
+        }
+    });
+});
+
 describe("active tab list", () => {
     const origin = "https://example.com";
     function fixture() {
@@ -441,6 +477,50 @@ describe("active tab list", () => {
         assert.equal(detailActions(actions, item, displayed, fields), undefined);
         app.getVault = () => undefined;
         actions.rows.get(item)!.login!.run({} as MouseEvent, "detail");
+    });
+
+    it("tracks the sidebar detail drawer separately from the full login suggestion", () => {
+        const { app, item, data } = fixture();
+        const fields = item.fields.map((field) => new Field({ ...field }));
+        const displayed = { id: item.id, updated: item.updated.getTime() };
+        const fail = () => assert.fail("Focus must never trigger a fill");
+        const detail = (focused?: "username" | "password", pageFocused = true) => {
+            const suggestions = { ...data, focused, bindings: [...data.bindings].reverse() };
+            const actions = listActions(app, suggestions, fail, undefined, pageFocused);
+            return detailActions(actions, item, displayed, fields)!;
+        };
+        assert.equal(detail("username").focusedField, fields[1]);
+        const password = detail("password");
+        assert.equal(password.focusedField, fields[3]);
+        assert.equal(password.suggested, item);
+        assert.equal(detail().focusedField, undefined);
+        const blurred = detail("password", false);
+        assert.equal(blurred.focusedField, undefined);
+        assert.ok(blurred.fields.has(fields[3]));
+    });
+
+    it("expands compatible single-step fields but leaves manual text choices to the user", () => {
+        const { app, item, data } = fixture();
+        const fail = () => assert.fail("Focus must never trigger a fill");
+        const email = listActions(app, { ...data, action: "email" }, fail);
+        assert.equal(email.rows.get(item)?.focusedField, item.fields[2]);
+        const binding = data.bindings[1];
+        item.fields[1].type = FieldType.Text;
+        const text = listActions(app, { ...data, action: "username", bindings: [binding] }, fail);
+        assert.ok(text.rows.get(item)?.fields.has(item.fields[1]));
+        assert.equal(text.rows.get(item)?.focusedField, undefined);
+        item.fields[1].type = FieldType.Totp;
+        const code = listActions(
+            app,
+            {
+                ...data,
+                action: "totp",
+                focused: "totp",
+                bindings: [{ ...binding, action: "totp" }],
+            },
+            fail
+        );
+        assert.equal(code.rows.get(item)?.focusedField, item.fields[1]);
     });
 
     it("binds the Harbor login and individual fields even when the username has focus", () => {

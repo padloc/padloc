@@ -1,4 +1,6 @@
 import { itemIcon } from "@padloc/app/src/lib/item-icon";
+import { refreshCredentialVault } from "../vault-access";
+import { fillWarning } from "./feedback";
 import type { VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { FieldType } from "@padloc/core/src/item";
@@ -69,9 +71,7 @@ type Candidate = {
 export async function refreshLoginVault(app: App, id: string) {
     const vault = passkeyVaults(app).find((v) => v.id === id);
     if (!vault) return false;
-    if (!vault.org) return true;
-    const refreshed = await app.syncVault({ id });
-    return !!refreshed && !refreshed.error;
+    return !vault.org || refreshCredentialVault(app, vault);
 }
 
 export class LoginPicker {
@@ -176,10 +176,12 @@ export class LoginPicker {
         return grant.token;
     }
 
-    cancel() {
-        this.details.clear();
-        this.grants.clear();
-        this.transport.cancel();
+    cancel(windowId?: number) {
+        for (const [tab, link] of this.details)
+            if (windowId === undefined || link.windowId === windowId) this.details.delete(tab);
+        for (const [tab, grant] of this.grants)
+            if (windowId === undefined || grant.windowId === windowId) this.grants.delete(tab);
+        this.transport.cancel(windowId);
     }
 
     connect(port: Runtime.Port) {
@@ -300,10 +302,7 @@ export class LoginPicker {
         const allowed = new Map<string, Candidate>();
         // A focus event must never trigger a lookup for another saved site.
         const host = new URL(target.origin).hostname;
-        const favicons =
-            this.app.settings.favicons &&
-            /^[a-z0-9.-]+\.[a-z]{2,}$/.test(host) &&
-            !/\.(?:local|localhost|internal|test)$/.test(host);
+        const favicons = this.app.settings.favicons;
         const details = new Map<string, { itemId: string; vaultId: string }>();
         const header = (item: VaultItem, vaultId: string) => {
             const itemToken = crypto.randomUUID();
@@ -478,13 +477,22 @@ export class LoginPicker {
                     port.onMessage.removeListener(choose);
                     const ref = typeof key === "string" && allowed.get(key);
                     if (!ref) return close();
+                    // Delivery closes the document session before its result
+                    // resolves. Keep only the frame port for the final status.
+                    target.onClose = undefined;
                     void this.run(async (): Promise<ChoiceResult> => {
                         if ((await active()) && !closed && target.active)
                             return this.choose(target, unlock.unlockId, ref, "inline");
                         return "changed";
                     })
                         .then(finishChoice)
-                        .then(close, close);
+                        .catch(() => "changed" as const)
+                        .then((result) => {
+                            if (!closed && result !== "filled" && ref.action !== "passkey")
+                                port.postMessage({ warning: fillWarning(result) });
+                        })
+                        .finally(close)
+                        .catch(() => {});
                 };
                 port.onMessage.addListener(choose);
                 port.postMessage({

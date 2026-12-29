@@ -180,7 +180,24 @@ suite("Website passkey credentials", () => {
                 ["required", "during"],
                 ["required", "expired"],
                 ["required", "replaced"],
+                ["preferred", "shared-offline"],
+                ["preferred", "shared-lost"],
+                ["preferred", "shared-revoked"],
+                ["preferred", "shared-current"],
+                ["preferred", "private-offline"],
             ]) {
+                let refreshes = 0;
+                let allowed = true;
+                Object.assign(vault, { org: session.startsWith("shared-") ? { id: "org" } : undefined });
+                Object.assign(app, {
+                    getOrg: () => ({ canRead: () => allowed, isSuspended: () => false }),
+                    syncVault: async () => {
+                        refreshes++;
+                        if (session.endsWith("-offline") || (session === "shared-lost" && refreshes > 1)) return null;
+                        if (session === "shared-revoked" && refreshes > 1) allowed = false;
+                        return vault;
+                    },
+                });
                 const locked = session === "locked" || session === "locked-click";
                 let unlockId: string | undefined = locked ? undefined : "existing";
                 const sessionMode = session === "session" || session === "mode-changed";
@@ -286,6 +303,19 @@ suite("Website passkey credentials", () => {
                     });
                 });
                 assert.equal(checks, verification === "required" && !locked && !sessionMode ? 1 : 0);
+                if (session === "shared-offline") {
+                    assert.equal(result.status, "native");
+                    assert.deepEqual(prompts, []);
+                    continue;
+                }
+                if (session.startsWith("shared-")) {
+                    assert.equal(refreshes, 2);
+                    if (session !== "shared-current") {
+                        assert.ok(clicked);
+                        assert.equal(result.status, "cancel");
+                        continue;
+                    }
+                }
                 if (["expired", "replaced", "during", "cancel", "mode-changed"].includes(session)) {
                     assert.equal(result.status, "cancel");
                     continue;

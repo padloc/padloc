@@ -17,35 +17,46 @@ import { sameFrame } from "./frames";
 
 export class FillTransport {
     async discover(tab: Tabs.Tab) {
-        const generation = this.generation;
+        if (tab.windowId === undefined) return;
+        const generation = this.generation(tab.windowId);
         const top = await this.prepare(tab);
-        if (top?.focused || this.generation !== generation) return top;
+        if (top?.focused || this.generations.get(tab.windowId) !== generation) return top;
         const frames = await children(tab);
-        if (!frames.length || frames.length > 8 || this.generation !== generation) return top;
+        if (!frames.length || frames.length > 8 || this.generations.get(tab.windowId) !== generation) return top;
         const sessions = [top, ...(await Promise.all(frames.map((frame) => this.prepare(tab, { frame }))))].filter(
             (s): s is FillSession => !!s?.active
         );
         const focused = sessions.filter((session) => session.focused);
         const candidates = focused.length ? focused : sessions;
-        const selected = this.generation === generation && candidates.length === 1 ? candidates[0] : undefined;
+        const selected =
+            this.generations.get(tab.windowId) === generation && candidates.length === 1 ? candidates[0] : undefined;
         for (const session of sessions) if (session !== selected) session.close();
         return selected;
     }
-    private probes = new Map<string, (port?: Runtime.Port) => void>();
-    private generation = 0;
+    private probes = new Map<string, { windowId: number; finish: (port?: Runtime.Port) => void }>();
+    private generations = new Map<number, symbol>();
     private sessions = new Set<FillSession>();
+
+    private generation(windowId: number) {
+        const token = this.generations.get(windowId) ?? Symbol();
+        this.generations.set(windowId, token);
+        return token;
+    }
 
     connect(port: Runtime.Port) {
         if (!port.name.startsWith(fillPort)) return;
         const accept = this.probes.get(port.name);
-        if (accept) accept(port);
+        if (accept) accept.finish(port);
         else port.disconnect();
     }
 
-    cancel() {
-        this.generation++;
-        for (const reject of this.probes.values()) reject();
-        for (const session of this.sessions) session.close();
+    cancel(windowId?: number) {
+        if (windowId === undefined) this.generations.clear();
+        else this.generations.delete(windowId);
+        for (const probe of this.probes.values())
+            if (windowId === undefined || probe.windowId === windowId) probe.finish();
+        for (const session of this.sessions)
+            if (windowId === undefined || session.windowId === windowId) session.close();
     }
 
     async prepare(
@@ -64,8 +75,9 @@ export class FillTransport {
         const origin = pickerOrigin(url);
         const demo = !!passkeyDemoOrigin(url);
         if (!origin || (demo && (role || shortcutToken))) return;
-        const generation = this.generation;
+        const generation = this.generation(windowId);
         if (frame && (role || shortcutToken || demo || !(await children(tab)).some((f) => sameFrame(f, frame)))) return;
+        if (this.generations.get(windowId) !== generation) return;
         const token = crypto.randomUUID();
         const name = fillPort + token;
         return new Promise<FillSession | undefined>((resolve) => {
@@ -107,7 +119,7 @@ export class FillTransport {
                         documentUrl !== (frame?.url ?? url) ||
                         (!frame && sender.url !== url && !(await verifyTopNavigation(sender, url))) ||
                         (frame && !(await verifyFrame(id, url, frame, token))) ||
-                        this.generation !== generation ||
+                        this.generations.get(windowId) !== generation ||
                         !action ||
                         !["login", "username", "email", "password", "totp"].includes(action) ||
                         (role && role !== action)
@@ -159,7 +171,7 @@ export class FillTransport {
                 };
                 port.onMessage.addListener(ready);
             };
-            this.probes.set(name, finish);
+            this.probes.set(name, { windowId, finish });
             // This probe has no secrets. Only the responding document's own port
             // can receive values, even if a navigation reuses the same frame ID.
             void browser.tabs

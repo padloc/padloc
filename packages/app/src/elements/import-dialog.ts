@@ -501,7 +501,7 @@ export class ImportDialog extends Dialog<File, void> {
                 data.format === imp.CSV ? await imp.mapCSV(data.rows!, this._columns, this._header) : data.items;
             if (request === this._request && items.length) this._preview = { items, vault };
         } catch (error) {
-            if (request === this._request) await alert(error.message, { type: "warning" });
+            if (request === this._request) await alert(error.message, { title: $l("Import Data"), type: "warning" });
         } finally {
             if (request === this._request) this.loading = false;
         }
@@ -521,7 +521,7 @@ export class ImportDialog extends Dialog<File, void> {
                 type: "success",
             });
         } catch (error) {
-            await alert(error.message, { type: "warning" });
+            await alert(error.message, { title: $l("Import Data"), type: "warning" });
         } finally {
             this.loading = this.preventDismiss = false;
         }

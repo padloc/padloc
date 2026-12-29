@@ -9,6 +9,7 @@ import { openAutofillSignIn } from "../passkeys/dialog";
 import type { VerificationDialog } from "../passkeys/verify";
 import type { VerificationMessage } from "../passkeys/verification-protocol";
 import { listActions } from "./list";
+import { fillWarning } from "./feedback";
 import { matchesItem } from "./options";
 import { sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";
 
@@ -123,12 +124,8 @@ export class ListSession {
                 if (!this.field) window.close();
                 else this.refresh();
             } else {
-                await alert(
-                    data.result === "partial"
-                        ? $l("Only part of the form was filled. Check the page before continuing.")
-                        : $l("The page changed or the request expired. Reopen Padloc to try again."),
-                    { type: "warning" }
-                );
+                const { title, message } = fillWarning(data.result);
+                await alert(message, { title, type: "warning" });
                 this.refresh();
             }
             return;

@@ -26,7 +26,7 @@ import { css, html, LitElement, nothing } from "lit";
 import { cache } from "lit/directives/cache.js";
 import { keyed } from "lit-html/directives/keyed.js";
 import { Button } from "./button";
-import "./item-icon";
+import { matchingSiteIcon } from "./item-icon";
 import { iconForAudit, noItemsTextForAudit, titleTextForAudit } from "../lib/audit";
 import { singleton } from "../lib/singleton";
 import { NoteDialog } from "./note-dialog";
@@ -55,6 +55,8 @@ export interface ItemActions {
     login?: ItemAction;
     passkeys: (ItemAction & { account: string })[];
     fields: Map<Field, ItemAction>;
+    // The detail drawer follows the input even when Fill Login is the primary suggestion.
+    focusedField?: Field;
     suggested?: FillTarget;
 }
 
@@ -1020,6 +1022,8 @@ export class ItemsList extends StateMixin(LitElement) {
 
     @state()
     private _listItems: ListItem[] = [];
+
+    private _matchedUrl?: string;
     // @property()
     // private _firstVisibleIndex: number = 0;
     // @property()
@@ -1046,6 +1050,11 @@ export class ItemsList extends StateMixin(LitElement) {
 
     private _updateItems = debounce(() => {
         this._listItems = this._getItems();
+        // Keep the icon tied to these results while a tab change is debounced.
+        this._matchedUrl =
+            this.filter?.host && !this._filterInput?.value && this._listItems.length
+                ? this.state.context.browser?.url
+                : undefined;
     }, 50);
 
     private _updateFilterParam() {
@@ -1182,10 +1191,6 @@ export class ItemsList extends StateMixin(LitElement) {
                 --input-focus-color: transparent;
             }
 
-            .header-icon {
-                height: 1.3em;
-            }
-
             main {
                 position: relative;
                 flex: 1;
@@ -1303,7 +1308,6 @@ export class ItemsList extends StateMixin(LitElement) {
                   title: this.state.context.browser?.url ? new URL(this.state.context.browser.url).host : "",
                   superTitle: "",
                   icon: "web",
-                  iconUrl: this.state.context.browser?.favIconUrl,
               }
             : vault
             ? { title: vault.name, superTitle: org ? org.name : "", icon: "vaults" }
@@ -1323,8 +1327,8 @@ export class ItemsList extends StateMixin(LitElement) {
                     <div
                         class="half-margined fill-horizontally horizontal spacing start-aligning layout text-left-aligning"
                     >
-                        ${heading.iconUrl
-                            ? html` <img .src=${heading.iconUrl} class="header-icon" /> `
+                        ${heading.icon === "web"
+                            ? matchingSiteIcon(this._matchedUrl)
                             : html` <pl-icon icon="${heading.icon}"></pl-icon> `}
                         <div class="stretch collapse">
                             ${heading.superTitle

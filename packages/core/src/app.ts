@@ -1441,10 +1441,10 @@ export class App {
     }
 
     /** Synchronize the given [[Vault]] */
-    async syncVault(vault: { id: VaultID; name?: string; revision?: string }): Promise<Vault> {
+    async syncVault(vault: { id: VaultID; name?: string; revision?: string }): Promise<Vault | null> {
         // Edits saved while locking stay local until a later sync can upload them.
         if (this._locking || this.state.locked) {
-            return this.getVault(vault.id)!;
+            return this.getVault(vault.id) || null;
         }
         return this._queueSync(vault, (vault: { id: VaultID }) => this._syncVault(vault));
     }

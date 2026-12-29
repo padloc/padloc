@@ -165,6 +165,7 @@ async function preview() {
     progress.textContent = "Preparing shared vaults…";
     for (const [label, id] of vaults) {
         const vault = await app.syncVault({ id });
+        if (!vault) throw new Error("Could not load the shared vault.");
         vault.items.update(
             ...logins[label].map(
                 (name) =>

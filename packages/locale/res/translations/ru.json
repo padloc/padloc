@@ -4,8 +4,16 @@
     "OK"
   ],
   [
+    "Success",
+    ""
+  ],
+  [
     "Something Went Wrong",
     "Что-то пошло не так"
+  ],
+  [
+    "Confirm",
+    "Подтвердить"
   ],
   [
     "Menu",
@@ -2272,7 +2280,15 @@
     ""
   ],
   [
+    "Passkey Verification",
+    ""
+  ],
+  [
     "Could not switch views. Please try again.",
+    ""
+  ],
+  [
+    "Open Padloc In",
     ""
   ],
   [
@@ -2282,10 +2298,6 @@
   [
     "Extension",
     "Расширение"
-  ],
-  [
-    "Open Padloc In",
-    ""
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
@@ -2352,15 +2364,15 @@
     ""
   ],
   [
+    "Could not clear approvals. Please try again.",
+    ""
+  ],
+  [
     "Embedded form approvals cleared.",
     ""
   ],
   [
     "Clear Approvals",
-    ""
-  ],
-  [
-    "Passkey Verification",
     ""
   ],
   [
@@ -3088,12 +3100,20 @@
     "Сайт"
   ],
   [
+    "Auto-Fill Incomplete",
+    ""
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     "Форма заполнена частично. Проверьте страницу, прежде чем продолжить."
   ],
   [
-    "The page changed or the request expired. Reopen Padloc to try again.",
-    "Страница изменилась или время запроса истекло. Снова откройте Padloc и повторите попытку."
+    "Couldn’t Auto-Fill",
+    ""
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    ""
   ],
   [
     "This page embeds a sign-in form from another origin.",

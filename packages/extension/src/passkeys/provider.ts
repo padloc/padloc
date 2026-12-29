@@ -23,6 +23,7 @@ import {
 
 import { pickerPort } from "../autofill/protocol";
 import { popupFocused } from "../popup-focus";
+import { refreshCredentialVault } from "../vault-access";
 import type { VerifyRequest } from "./local-verification";
 
 interface Ceremony {
@@ -41,6 +42,7 @@ interface Ceremony {
     popupTimer?: ReturnType<typeof setTimeout>;
     accountId?: string;
     unlockId?: string;
+    availableVaults?: Set<string>;
     prompt?: Runtime.Port;
     approving?: boolean;
 }
@@ -181,19 +183,30 @@ export class PasskeyProvider {
         ceremony.unlockId = unlockId;
         ceremony.useSession = ceremony.request.userVerification !== "discouraged" && (await this._usesSession());
         // Force a refresh even when the cached vault revisions look current.
-        await Promise.all(this._app.vaults.map(({ id }) => this._app.syncVault({ id })));
+        const available = new Set<string>();
+        await Promise.all(
+            this._app.vaults.map(async (vault) => {
+                if (await refreshCredentialVault(this._app, vault)) available.add(vault.id);
+            })
+        );
         if (!(await this._isCurrent(ceremony))) return false;
+        ceremony.availableVaults = available;
         return ceremony.request.operation === "create"
-            ? passkeyVaults(this._app, true).length > 0
+            ? this._vaults(ceremony, true).length > 0
             : this._matches(ceremony).length > 0;
     }
 
-    private _matches({ rpId, request }: Pick<Ceremony, "rpId" | "request">) {
-        return passkeyVaults(this._app).flatMap((vault) =>
+    private _vaults({ availableVaults }: Pick<Ceremony, "availableVaults">, write = false) {
+        return passkeyVaults(this._app, write).filter((vault) => !availableVaults || availableVaults.has(vault.id));
+    }
+
+    private _matches(ceremony: Pick<Ceremony, "rpId" | "request" | "availableVaults">) {
+        const { rpId, request } = ceremony;
+        return this._vaults(ceremony).flatMap((vault) =>
             matchingPasskeys(vault.items, rpId, request).map((match) => ({
                 ...match,
                 vault,
-                id: JSON.stringify([vault.id, match.item.id, match.passkey.credentialId]),
+                id: JSON.stringify([vault.id, match.item.id, match.passkey.credentialId, match.item.updated.getTime()]),
             }))
         );
     }
@@ -263,8 +276,7 @@ export class PasskeyProvider {
             const initial = lookup();
             if (!initial || !(await current())) return;
             // Apply the same refresh and unlock checks as an explicit assertion.
-            const refreshed = await this._app.syncVault({ id: initial.vault.id });
-            if (initial.vault.org && !refreshed) return;
+            if (!(await refreshCredentialVault(this._app, initial.vault))) return;
             if ((useSession && !(await this._usesSession())) || !(await current())) return;
             const match = lookup();
             if (!match || match.passkey.userName !== initial.passkey.userName || match.item.name !== initial.item.name)
@@ -280,9 +292,9 @@ export class PasskeyProvider {
         return required ? this._run(sign) : sign();
     }
 
-    private _destinations(rpId: string, userName: string) {
-        return passkeyVaults(this._app, true).flatMap((vault) =>
-            registrationItems(vault.items, rpId, userName).map((item) => ({
+    private _destinations(ceremony: Ceremony, userName: string) {
+        return this._vaults(ceremony, true).flatMap((vault) =>
+            registrationItems(vault.items, ceremony.rpId, userName).map((item) => ({
                 ...item,
                 vault,
                 itemId: item.id,
@@ -360,12 +372,12 @@ export class PasskeyProvider {
                 details.userName = request.userName;
                 details.itemName = request.rpName?.trim() || ceremony.rpId;
                 details.favicon = ceremony.favicon;
-                details.vaults = passkeyVaults(this._app, true).map((vault) => ({
+                details.vaults = this._vaults(ceremony, true).map((vault) => ({
                     value: vault.id,
                     label: vault.label,
                     shared: !!vault.org,
                 }));
-                details.choices = this._destinations(ceremony.rpId, request.userName).map(
+                details.choices = this._destinations(ceremony, request.userName).map(
                     ({ id, name, icon, description, vault }) => ({ id, name, icon, description, shared: !!vault.org })
                 );
             } else {
@@ -524,22 +536,30 @@ export class PasskeyProvider {
             const name = typeof itemName === "string" ? itemName.trim() : "";
             if (!choice && !name) throw new Error();
             const match = choice
-                ? this._destinations(rpId, request.userName).find((item) => item.id === choice)
+                ? this._destinations(ceremony, request.userName).find((item) => item.id === choice)
                 : undefined;
             const target = match
                 ? { vaultId: match.vault.id, itemId: match.itemId }
                 : !choice && typeof vaultId === "string"
                 ? { vaultId, origin, name }
                 : undefined;
-            if (!target) throw new Error();
+            if (!target || !this._vaults(ceremony, true).some((vault) => vault.id === target.vaultId))
+                throw new Error();
             const credential = await createPasskey(request, origin, rpId, verified, async (passkey) => {
                 if (!(await this._isCurrent(ceremony))) throw new Error();
                 savedItem = await savePasskey(this._app, passkey, target);
             });
             result = { status: "success", credential };
         } else {
-            const match = this._matches(ceremony).find(({ id }) => id === choice);
-            if (!match || !(await this._isCurrent(ceremony))) {
+            const lookup = () => this._matches(ceremony).find(({ id }) => id === choice);
+            const initial = lookup();
+            if (!initial || (initial.vault.org && !(await refreshCredentialVault(this._app, initial.vault)))) {
+                return this._finish(ceremony, { status: "cancel" });
+            }
+            // Approval can follow a long verification prompt. Resolve the same
+            // credential again only after refreshing access to its shared vault.
+            const match = lookup();
+            if (!match || !(await this._isCurrent(ceremony)) || (ceremony.useSession && !(await this._usesSession()))) {
                 this._finish(ceremony, { status: "cancel" });
                 return;
             }

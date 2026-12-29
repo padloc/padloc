@@ -482,7 +482,10 @@ export class ExtensionApp extends App {
                 // A view switch destroys the document. Honor the app's normal
                 // unsaved-change guards without passing draft values between views.
                 if (window.dispatchEvent(new Event("beforeunload", { cancelable: true }))) return true;
-                void alert($l("Save or cancel your changes before switching views."), { type: "warning" });
+                void alert($l("Save or cancel your changes before switching views."), {
+                    title: $l("Changes"),
+                    type: "warning",
+                });
                 return false;
             };
             view.getRoute = () => {

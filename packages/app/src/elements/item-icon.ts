@@ -1,9 +1,15 @@
 import "./icon";
-import { itemIcon } from "../lib/item-icon";
+import { faviconForUrl, itemIcon } from "../lib/item-icon";
 import type { VaultItem } from "@padloc/core/src/item";
 import { LitElement, html, css } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { app } from "../globals";
+
+export function matchingSiteIcon(matchedUrl?: string) {
+    const favicon =
+        app.settings.favicons && matchedUrl === app.state.context.browser?.url ? faviconForUrl(matchedUrl) : undefined;
+    return html`<pl-item-icon icon="web" .favicon=${favicon}></pl-item-icon>`;
+}
 
 @customElement("pl-item-icon")
 export class ItemIcon extends LitElement {
@@ -60,7 +66,14 @@ export class ItemIcon extends LitElement {
     render() {
         return html`
             ${this._favIcon
-                ? html` <img .src=${this._favIcon} @error=${() => (this._favIcon = undefined)} /> `
+                ? html`
+                      <img
+                          alt=""
+                          referrerpolicy="no-referrer"
+                          .src=${this._favIcon}
+                          @error=${() => (this._favIcon = undefined)}
+                      />
+                  `
                 : html` <pl-icon .icon=${this.icon || this._icon}></pl-icon> `}
         `;
     }

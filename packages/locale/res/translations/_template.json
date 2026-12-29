@@ -4,7 +4,15 @@
     ""
   ],
   [
+    "Success",
+    ""
+  ],
+  [
     "Something Went Wrong",
+    ""
+  ],
+  [
+    "Confirm",
     ""
   ],
   [
@@ -2272,7 +2280,15 @@
     ""
   ],
   [
+    "Passkey Verification",
+    ""
+  ],
+  [
     "Could not switch views. Please try again.",
+    ""
+  ],
+  [
+    "Open Padloc In",
     ""
   ],
   [
@@ -2281,10 +2297,6 @@
   ],
   [
     "Extension",
-    ""
-  ],
-  [
-    "Open Padloc In",
     ""
   ],
   [
@@ -2352,15 +2364,15 @@
     ""
   ],
   [
+    "Could not clear approvals. Please try again.",
+    ""
+  ],
+  [
     "Embedded form approvals cleared.",
     ""
   ],
   [
     "Clear Approvals",
-    ""
-  ],
-  [
-    "Passkey Verification",
     ""
   ],
   [
@@ -3088,11 +3100,19 @@
     ""
   ],
   [
+    "Auto-Fill Incomplete",
+    ""
+  ],
+  [
     "Only part of the form was filled. Check the page before continuing.",
     ""
   ],
   [
-    "The page changed or the request expired. Reopen Padloc to try again.",
+    "Couldn’t Auto-Fill",
+    ""
+  ],
+  [
+    "Check the page and your connection, then try again.",
     ""
   ],
   [

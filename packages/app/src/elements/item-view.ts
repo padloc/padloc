@@ -753,6 +753,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                                 : undefined}
                                             .field=${field}
                                             .editing=${this._editing}
+                                            .autofillFocused=${actions?.focusedField === field}
                                             .auditResults=${this._item?.auditResults.filter(
                                                 (auditResult) => auditResult.fieldIndex === index
                                             ) || []}

@@ -75,12 +75,13 @@ export function listActions(
                 row.fields.set(field, fill(label));
                 if (
                     pageFocused &&
-                    row.suggested !== item &&
                     !option.manualText &&
                     ref.action === data.focused &&
-                    (!row.suggested || field.type === FieldType.Username)
-                )
-                    row.suggested = field;
+                    (!row.focusedField || field.type === FieldType.Username)
+                ) {
+                    row.focusedField = field;
+                    if (!row.login) row.suggested = field;
+                }
             }
         }
         result.rows.set(item, row);

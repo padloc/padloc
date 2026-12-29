@@ -23,6 +23,7 @@ export function detailActions(
         if (saved.name !== field.name || saved.type !== field.type || saved.value !== field.value) return;
         const action = row.fields.get(saved);
         if (action) result.fields.set(field, action);
+        if (row.focusedField === saved) result.focusedField = field;
         if (row.suggested === saved) result.suggested = field;
     }
     return result;

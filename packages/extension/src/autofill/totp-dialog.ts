@@ -155,7 +155,8 @@ export async function offerSetup(app: App, tab: Tabs.Tab, unlockId: string, curr
         );
     };
     const warn = (message: string) => {
-        if (current() && !Dialog.openDialogs.size) void alert(message, { type: "warning" });
+        if (current() && !Dialog.openDialogs.size)
+            void alert(message, { title: $l("Add Authenticator"), type: "warning" });
     };
     try {
         const parsed = parseSetup(await decode(value).catch(() => ""), manual, origin);

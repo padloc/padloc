@@ -63,7 +63,10 @@ export class SettingsExtension extends StateMixin(LitElement) {
         try {
             await getPlatform().passkeyVerification?.manage(id, mode);
         } catch {
-            await alert($l("Could not open passkey verification."), { type: "warning" });
+            await alert($l("Could not open passkey verification."), {
+                title: $l("Passkey Verification"),
+                type: "warning",
+            });
         } finally {
             await this._readMode();
             this._changing = false;
@@ -78,7 +81,10 @@ export class SettingsExtension extends StateMixin(LitElement) {
             await view.open(select.value);
         } catch {
             select.value = view.preferred;
-            await alert($l("Could not switch views. Please try again."), { type: "warning" });
+            await alert($l("Could not switch views. Please try again."), {
+                title: $l("Open Padloc In"),
+                type: "warning",
+            });
         }
     }
 
@@ -187,8 +193,17 @@ export class SettingsExtension extends StateMixin(LitElement) {
                               <pl-button
                                   class="wide"
                                   @click=${async () => {
-                                      await getPlatform().clearFrameApprovals?.();
-                                      await alert($l("Embedded form approvals cleared."));
+                                      const title = $l("Embedded Sign-In Forms");
+                                      try {
+                                          await getPlatform().clearFrameApprovals!();
+                                      } catch {
+                                          await alert($l("Could not clear approvals. Please try again."), {
+                                              title,
+                                              type: "warning",
+                                          });
+                                          return;
+                                      }
+                                      await alert($l("Embedded form approvals cleared."), { title, type: "success" });
                                   }}
                                   >${$l("Clear Approvals")}</pl-button
                               >
