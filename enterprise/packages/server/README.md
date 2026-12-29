@@ -157,6 +157,13 @@ revisions for account responses. The community runtime never imports this
 workspace. Tests cover configuration isolation, composition, directory
 synchronization, and audit storage.
 
+Provisioners return account and Space policies. Use `Server.getProvisioning()`
+in request handlers to apply the running server's capabilities to those
+policies. Declare optional features in `requiredCapabilities` in
+[`provisioning.ts`](../../../packages/core/src/provisioning.ts) and register
+their capabilities when initializing the corresponding services. A missing
+capability hides and disables the feature without changing the saved plan.
+
 The [Padloc Enterprise Source License](../../../LICENSE-ENTERPRISE.txt) covers
 the enterprise server code. The Docker image includes the enterprise and
 community licenses.

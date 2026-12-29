@@ -14,7 +14,7 @@ import { AccountProvisioning, OrgProvisioning, Provisioning } from "@padloc/core
 import { Session } from "@padloc/core/src/session";
 import { getOptional } from "@padloc/core/src/storage";
 import { getIdFromEmail } from "@padloc/core/src/util";
-import { Controller } from "@padloc/core/src/server";
+import { Controller, Server } from "@padloc/core/src/server";
 import { assertDirectorySyncDisabled } from "@padloc/server/src/directory";
 import { DirectoryLinks, DirectoryRevision } from "../src/directory-store";
 import { ScimConfig, ScimDirectory } from "../src/scim-data";
@@ -94,6 +94,32 @@ suite("Directory writes", () => {
         return { send, storage, read, roster, owner, configure, sync, scim, settings, server };
     }
 
+    // Keep the database and session, but resolve capabilities and policy on the new server.
+    async function withoutProvider({ server, context }: Controller) {
+        const config = new EnterpriseConfig().fromEnv({ PL_DIRECTORY_PROVIDERS: "" });
+        const services = await new EnterpriseExtension(config).initialize(server.storage, { dryRun: true });
+        const offline = new Server(
+            config.server,
+            server.storage,
+            server.messenger,
+            server.logger,
+            services.authServers,
+            server.attachmentStorage,
+            services.provisioner,
+            server.geoip,
+            services.changeLogger,
+            services.requestLogger,
+            { createController: services.createController },
+            undefined,
+            services.capabilities
+        );
+        const { email, id: accountId } = context.account!;
+        return offline.makeController({
+            ...context,
+            provisioning: await offline.getProvisioning({ email, accountId }, context.session),
+        });
+    }
+
     test("deactivation suspends Space access, reactivation only restores directory suspensions", async () => {
         const { send, read, owner } = await setup();
         const { data } = await send("POST", "Users", user);
@@ -121,15 +147,15 @@ suite("Directory writes", () => {
         const { data } = await send("POST", "Users", user);
         const group = await send("POST", "Groups", { displayName: "Design", members: [{ value: data.id }] });
         await assert.rejects(assertDirectorySyncDisabled(storage), /disable Directory Sync/);
-        const config = new EnterpriseConfig().fromEnv({ PL_DIRECTORY_PROVIDERS: "" });
-        const services = await new EnterpriseExtension(config).initialize(storage, { dryRun: true });
-        const offline = services.createController!(server, owner.context);
+        const offline = await withoutProvider(owner);
         const status = await offline.getDirectorySettings("org");
         assert.ok(status.enabled && status.lastUpdate);
         assert.equal(status.secretToken, "");
         assert.equal(status.url, "");
         assert.equal(status.canRotate, false);
-        assert.equal((await offline.getAuthInfo()).supportsDirectorySync, false);
+        const info = await offline.getAuthInfo();
+        assert.equal(info.supportsDirectorySync, false);
+        assert.ok(info.provisioning.orgs[0].features.directorySync.hidden);
         await assert.rejects(offline.updateDirectorySettings(new UpdateDirectorySettingsParams({ orgId: "org" })), {
             code: ErrorCode.NOT_SUPPORTED,
         });
@@ -165,11 +191,9 @@ suite("Directory writes", () => {
     });
 
     test("edits without a provider preserve identity and prevent a later automatic reactivation", async () => {
-        const { send, read, owner, storage, server } = await setup();
+        const { send, read, owner, storage } = await setup();
         const { data } = await send("POST", "Users", { ...user, active: false });
-        const config = new EnterpriseConfig().fromEnv({ PL_DIRECTORY_PROVIDERS: "" });
-        const services = await new EnterpriseExtension(config).initialize(storage, { dryRun: true });
-        const offline = services.createController!(server, owner.context);
+        const offline = await withoutProvider(owner);
         const account = await storage.get(Account, "member");
         account.email = "moved@example.test";
         await storage.save(account);

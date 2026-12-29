@@ -327,7 +327,8 @@ export async function init(
         services.changeLogger,
         services.requestLogger,
         { createController: services.createController, deleteOrgData: (id) => deleteDirectoryData(storage, id) },
-        legacyServer
+        legacyServer,
+        services.capabilities
     );
 
     if (!dryRun) {

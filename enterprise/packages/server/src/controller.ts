@@ -22,12 +22,6 @@ export class EnterpriseController extends Controller {
         return this._edits.has(org) ? this._edits.get(org) : this.directory.managed(org.id);
     }
 
-    async getAuthInfo() {
-        const info = await super.getAuthInfo();
-        if (this.directory.update) info.serverCapabilities.push("directorySync");
-        return info;
-    }
-
     // Directory events update one revision marker instead of rewriting every
     // account. Never persist these projected revisions on the request account.
     private async _accountResponse(account: Account) {

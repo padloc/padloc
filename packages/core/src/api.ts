@@ -12,7 +12,7 @@ import { RequestProgress } from "./transport";
 import { AuthPurpose, AuthType, AuthenticatorInfo, Auth, AccountStatus, AuthRequestStatus } from "./auth";
 import { KeyStoreEntry, KeyStoreEntryInfo } from "./key-store";
 import { DeviceInfo } from "./platform";
-import { Provisioning, AccountProvisioning } from "./provisioning";
+import { Provisioning, AccountProvisioning, ServerCapability } from "./provisioning";
 import { StorageListOptions, StorageQuery } from "./storage";
 import { ChangeLogEntry, RequestLogEntry } from "./logging";
 
@@ -340,7 +340,7 @@ export class GetKeyStoreEntryParams extends Serializable {
 
 export class AuthInfo extends Serializable {
     /** Older servers omit this list. */
-    serverCapabilities: string[] = [];
+    serverCapabilities: ServerCapability[] = [];
 
     get supportsPasskeys() {
         return this.serverCapabilities.includes("passkeys");

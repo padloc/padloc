@@ -65,7 +65,7 @@ import { ChangeLogEntry, ChangeLogger, Logger, RequestLogEntry, RequestLogger, V
 import { PBES2Container } from "./container";
 import { KeyStoreEntry } from "./key-store";
 import { Config, ConfigParam } from "./config";
-import { Provisioner, Provisioning, ProvisioningStatus, StubProvisioner } from "./provisioning";
+import { Provisioner, Provisioning, ProvisioningStatus, ServerCapability, StubProvisioner } from "./provisioning";
 
 /** Server configuration */
 export class ServerConfig extends Config {
@@ -238,7 +238,7 @@ export class Controller extends API {
             auth.sessions.push(session.info);
         }
 
-        ctx.provisioning = await this.provisioner.getProvisioning(auth, session);
+        ctx.provisioning = await this.server.getProvisioning(auth, session);
 
         await Promise.all([this.storage.save(session), this.storage.save(auth)]);
     }
@@ -344,7 +344,7 @@ export class Controller extends API {
         data,
     }: StartAuthRequestParams): Promise<StartAuthRequestResponse> {
         const auth = (this.context.auth = await this._getAuth(email));
-        const provisioning = (this.context.provisioning = await this.provisioner.getProvisioning(auth));
+        const provisioning = (this.context.provisioning = await this.server.getProvisioning(auth));
 
         const authenticators = await this._getAuthenticators(auth);
 
@@ -485,7 +485,7 @@ export class Controller extends API {
         const deviceTrusted =
             auth && this.context.device && auth.trustedDevices.some(({ id }) => id === this.context.device!.id);
 
-        const provisioning = await this.provisioner.getProvisioning(auth);
+        const provisioning = await this.server.getProvisioning(auth);
 
         this.log("account.completeAuthRequest", {
             authRequest: {
@@ -632,7 +632,7 @@ export class Controller extends API {
         // Fetch the account in question
         const acc = (this.context.account = await this.storage.get(Account, account));
         const auth = (this.context.auth = await this._getAuth(acc.email));
-        this.context.provisioning = await this.provisioner.getProvisioning(auth);
+        this.context.provisioning = await this.server.getProvisioning(auth);
 
         // Get the pending SRP context for the given account
         const srpSession = auth.srpSessions.find((s) => s.id === srpId);
@@ -747,7 +747,7 @@ export class Controller extends API {
         }
 
         const auth = (this.context.auth = await this._getAuth(account.email));
-        this.context.provisioning = await this.provisioner.getProvisioning(auth);
+        this.context.provisioning = await this.server.getProvisioning(auth);
 
         // Make sure that no account with this email exists and that the email is not blocked from signing up
         if (auth.account) {
@@ -830,7 +830,7 @@ export class Controller extends API {
         }
 
         return new AuthInfo({
-            serverCapabilities: ["passkeys"],
+            serverCapabilities: [...this.server.capabilities],
             trustedDevices: auth.trustedDevices,
             authenticators: auth.authenticators,
             mfaOrder: auth.mfaOrder,
@@ -938,7 +938,7 @@ export class Controller extends API {
 
         // Find the existing auth information for this email address
         const auth = (this.context.auth = await this._getAuth(email));
-        this.context.provisioning = await this.provisioner.getProvisioning(auth);
+        this.context.provisioning = await this.server.getProvisioning(auth);
 
         if (!auth.account) {
             throw new Err(ErrorCode.NOT_FOUND, serverMessage("There is no account with this email address!"));
@@ -1939,7 +1939,7 @@ export class Controller extends API {
 
     async getLegacyData({ email, verify }: GetLegacyDataParams) {
         const auth = (this.context.auth = await this._getAuth(email));
-        this.context.provisioning = await this.provisioner.getProvisioning(auth);
+        this.context.provisioning = await this.server.getProvisioning(auth);
 
         if (verify) {
             await this._useAuthToken({ email, token: verify, purpose: AuthPurpose.GetLegacyData });
@@ -2385,6 +2385,8 @@ export interface ServerHooks {
  * them access to encrypted information.
  */
 export class Server {
+    readonly capabilities: ReadonlySet<ServerCapability>;
+
     constructor(
         public config: ServerConfig,
         public storage: Storage,
@@ -2399,8 +2401,17 @@ export class Server {
         public changeLogger?: ChangeLogger,
         public requestLogger?: RequestLogger,
         public readonly hooks: ServerHooks = {},
-        public legacyServer?: LegacyServer
-    ) {}
+        public legacyServer?: LegacyServer,
+        additionalCapabilities: readonly ServerCapability[] = []
+    ) {
+        this.capabilities = new Set<ServerCapability>(["passkeys", ...additionalCapabilities]);
+    }
+
+    /** Apply server restrictions after the backend has resolved the account and Space policies. */
+    async getProvisioning(...args: Parameters<Provisioner["getProvisioning"]>) {
+        const provisioning = await this.provisioner.getProvisioning(...args);
+        return provisioning.withCapabilities(this.capabilities);
+    }
 
     private _requestQueue = new Map<AccountID | OrgID, Promise<void>>();
 

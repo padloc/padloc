@@ -1,11 +1,12 @@
 import { AuthServer, AuthType } from "@padloc/core/src/auth";
 import { ChangeLogger, Logger, RequestLogger } from "@padloc/core/src/logging";
-import { Provisioner } from "@padloc/core/src/provisioning";
+import { Provisioner, ServerCapability } from "@padloc/core/src/provisioning";
 import { Server, ServerHooks } from "@padloc/core/src/server";
 import { Storage } from "@padloc/core/src/storage";
 import { EnterpriseLoggingBackend, PadlocConfig } from "./config";
 
 export interface ServerServices {
+    capabilities?: readonly ServerCapability[];
     authServers?: AuthServer[];
     provisioner?: Provisioner;
     createController?: ServerHooks["createController"];

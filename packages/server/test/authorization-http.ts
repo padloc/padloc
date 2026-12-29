@@ -201,6 +201,18 @@ suite("Authorization over HTTP", () => {
         assert.deepEqual(new API().handlerDefinitions.map((d) => d.method).sort(), Object.keys(policies).sort());
     });
 
+    test("Community hides unsupported features for both the owner and members", async () => {
+        for (const client of [owner, member]) {
+            const info = await client.getAuthInfo();
+            assert.deepEqual(info.serverCapabilities, ["passkeys"]);
+            assert.ok(info.supportsPasskeys);
+            assert.ok(!info.supportsDirectorySync);
+            const { directorySync, addGroup } = info.provisioning.orgs[0].features;
+            assert.ok(directorySync.hidden && directorySync.disabled);
+            assert.ok(!addGroup.hidden && !addGroup.disabled);
+        }
+    });
+
     test("retired v3 methods are not registered", async () => {
         for (const method of [
             "requestMFACode",

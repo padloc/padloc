@@ -84,15 +84,20 @@ suite("Community edition capabilities", () => {
     });
 
     test("hides directory sync while preserving basic sharing capabilities", async () => {
-        const { server, org } = await organizationController();
+        const { server, controller, org } = await organizationController();
         assert.instanceOf(server.provisioner, BasicProvisioner);
         const account = await server.storage.get(Account, "owner");
         account.orgs = [org.info];
         await server.storage.save(account);
         // Existing provisioning records can still advertise directory sync.
         await server.storage.save(new OrgProvisioning({ orgId: org.id }));
-        const result = await server.provisioner.getProvisioning({ email: account.email, accountId: account.id });
-        const features = result.orgs[0].features;
+        const params = { email: account.email, accountId: account.id };
+        const policy = await server.provisioner.getProvisioning(params);
+        assert.isFalse(policy.orgs[0].features.directorySync.disabled);
+        controller.context.provisioning = await server.getProvisioning(params);
+        const info = await controller.getAuthInfo();
+        assert.deepEqual(info.serverCapabilities, ["passkeys"]);
+        const features = info.provisioning.orgs[0].features;
         assert.isTrue(features.directorySync.disabled);
         assert.isTrue(features.directorySync.hidden);
         assert.isFalse(features.addMember.disabled);

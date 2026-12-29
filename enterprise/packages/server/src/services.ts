@@ -65,6 +65,7 @@ export class EnterpriseExtension implements ServerExtension {
             ? new ScimDirectoryService(storage, config.server.scimServerUrl)
             : new DirectoryStore(storage);
         const services: ServerServices = {
+            capabilities: directory.update ? ["directorySync"] : [],
             authServers: config.auth.types.includes(AuthType.Oauth) ? [new OauthServer(config.auth.oauth!)] : [],
             createController: (server, context) => new EnterpriseController(server, context, directory),
         };
@@ -100,7 +101,6 @@ export class EnterpriseExtension implements ServerExtension {
             default:
                 throw new Error(`Unsupported provisioning backend: ${config.provisioning.backend}`);
         }
-        provisioner.directorySyncEnabled = providers.length > 0;
         services.provisioner = provisioner;
 
         // Disabling capture must not remove access to previously recorded audit entries.
