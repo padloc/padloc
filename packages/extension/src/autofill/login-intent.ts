@@ -3,6 +3,8 @@ import type { LoginStep } from "./protocol";
 // These hints identify the purpose of a step. They never authorize a target,
 // exclude a competing control or establish that a form is safe to fill.
 export const usernameHint = /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i;
+export const signInSubmit = /^(?:log|sign)[ _-]?in$/i;
+export const nextSubmit = /^next$/i;
 const emailHint = /^(?:section-\S+\s+)?email(?:\s+webauthn)?$/i;
 const signIn = /^(?:sign|log)[ _-]?in\b/i;
 const jointPhrase =
@@ -10,7 +12,7 @@ const jointPhrase =
 const registration = /sign[ _-]?up|register|creat(e|ing) (an? )?account/i;
 const otherPurpose = /reset|new[ _-]?pass|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i;
 const unrelated = /newsletter|contact|recover|payment|checkout|billing|invite|coupon|promo|marketing|mailing list/i;
-const advance = /^(?:continue(?: with e-?mail)?|next|(?:log|sign) in(?: with password)?|get a one-time login code)$/i;
+const advance = /^(?:continue|next|(?:log|sign) in(?: with password)?|get a one-time login code)$/i;
 const email = /\be-?mail\b/i;
 const phone = /\b(phone|mobile|tel)\b/i;
 
@@ -78,8 +80,8 @@ export function identifier(field: FieldFacts) {
     };
 }
 
-export type EmailContext = {
-    action: "advance" | "continue-with-email" | "joint" | "email-with-sso" | "sign-in";
+export type IdentifierContext = {
+    action: "advance" | "continue-with-email" | "joint" | "sign-in";
     titles: string[];
     back: string;
 };
@@ -93,7 +95,7 @@ export type LoginFacts = {
     hasInactiveExtras: boolean;
     auxiliary: boolean;
     helper: boolean;
-    form?: { heading: string; submitName: string; context?: EmailContext };
+    form?: { heading: string; submitName: string; context?: IdentifierContext };
     standaloneLogin: boolean;
 };
 
@@ -109,12 +111,12 @@ export type Rejection = {
 
 type Recognition = { step: LoginStep; isolated: boolean } | Rejection;
 
-// A shared form ID alone cannot distinguish the two modes. Require
-// an explicit sign-in submitter and no conflicting form heading.
-export function signInAction(text: string, headings?: string[]) {
-    return /^(?:log|sign)[ _-]?in$/i.test(text) && !!headings && !headings.some((title) => conflicts(title, false));
+export function compatibleHeadings(headings?: string[]) {
+    return !!headings && !headings.some((title) => conflicts(title, false));
 }
 
+// A shared form ID alone cannot distinguish the two modes. Require
+// an explicit sign-in submitter and no conflicting form heading.
 export function formPurpose(id: string, pairedSignIn: boolean) {
     return pairedSignIn && /^(?:sign[-_]?up[-_]?(?:sign|log)[-_]?in|(?:sign|log)[-_]?in[-_]?sign[-_]?up)$/i.test(id)
         ? ""
@@ -146,7 +148,7 @@ export function standaloneLogin(labels: string[], titles: string[], loginAddress
             labels.some((label) => /^continue$/i.test(label))
         );
     }
-    const action = emailAction(labels, true);
+    const action = identifierAction(labels, true);
     if (!action) return;
     if (titles.some((text) => loginPrompt(text, true))) return true;
     if (
@@ -178,26 +180,20 @@ function conflicts(text: string, emailOnly: boolean) {
     );
 }
 
-export function emailAction(actions: string[], emailOnly: boolean): EmailContext["action"] | undefined {
+export function identifierAction(actions: string[], emailOnly: boolean): IdentifierContext["action"] | undefined {
     if (actions.some((text) => conflicts(text, emailOnly))) return;
     if (emailOnly && actions.some(jointLogin)) return "joint";
     if (actions.some((text) => /^continue with e-?mail$/i.test(text))) {
         return emailOnly && actions.some((text) => /^(?:sign|log) in with sso$/i.test(text))
-            ? "email-with-sso"
+            ? "sign-in"
             : "continue-with-email";
     }
     if (actions.some((text) => advance.test(text) || (emailOnly && /^weiter$/i.test(text)))) return "advance";
 }
 
-function emailFirst({ action, titles, back }: EmailContext, emailOnly: boolean) {
+function confirmsIdentifier({ action, titles, back }: IdentifierContext, emailOnly: boolean) {
     if (titles.some((text) => conflicts(text, emailOnly))) return false;
-    if (
-        action === "joint" ||
-        action === "email-with-sso" ||
-        action === "sign-in" ||
-        titles.some((text) => loginPrompt(text, emailOnly))
-    )
-        return true;
+    if (action === "joint" || action === "sign-in" || titles.some((text) => loginPrompt(text, emailOnly))) return true;
     return (
         action === "continue-with-email" &&
         titles.some((text) => email.test(text)) &&
@@ -220,7 +216,7 @@ function formIntent({ purpose, names, action, first, paired, hasInactiveExtras, 
     }
     if ((combined || hasInactiveExtras) && unrelated.test(intent)) return;
     if (!single || first.explicitUsername) return { identifier: single };
-    const login = /sign[ _-]?in|log[ _-]?in/i.test(intent);
+    const login = /(?:sign|log)[ _-]?in/i.test(intent);
     const emailLogin = login && first.type === "email";
     if (!form) return { identifier: emailLogin || (standaloneLogin && !unrelated.test(intent)) };
 
@@ -230,9 +226,9 @@ function formIntent({ purpose, names, action, first, paired, hasInactiveExtras, 
         (registration.test(heading) && !loginPrompt(heading, first.emailOnly) && !combined)
     )
         return;
-    const username = first.labeledUsername && /^sign[ _-]?in$/i.test(submitName) && /^next$/i.test(action);
+    const username = first.labeledUsername && /^sign[ _-]?in$/i.test(submitName) && nextSubmit.test(action);
     const contact = first.contact && (signIn.test(heading) || login) && /^continue\b/i.test(action);
-    const firstStep = !!context && !unrelated.test(intent) && emailFirst(context, first.emailOnly);
+    const firstStep = !!context && !unrelated.test(intent) && confirmsIdentifier(context, first.emailOnly);
     if (combined && !firstStep) return;
     return {
         identifier: emailLogin || username || contact || (first.address && login) || firstStep,

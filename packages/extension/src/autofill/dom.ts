@@ -93,6 +93,18 @@ export const loginAttributes = [
     "style",
 ];
 
+export function isLoginInput(node: EventTarget | null): node is HTMLInputElement {
+    return node instanceof HTMLInputElement && ["password", "text", "email", "tel", "number"].includes(node.type);
+}
+
+// Keep unsupported inputs distinct from no focus. They must not cause a
+// fallback to a different form in the sidebar.
+export function activeField() {
+    let field = document.activeElement;
+    while (field?.shadowRoot?.activeElement) field = field.shadowRoot.activeElement;
+    return field instanceof HTMLInputElement ? field : undefined;
+}
+
 export function containsInput(node: EventTarget | null) {
     return node instanceof Element && (node.matches("input") || !!node.querySelector("input"));
 }
@@ -254,12 +266,12 @@ export function prepare(targets: Targets, automatic = false, anchor?: HTMLInputE
     const sameGroup = (expected: Values) => {
         if (!fields.every(({ role, input }) => input.value === expected[role])) return false;
         if (!automatic) return true;
-        const current = detectLogin(anchor);
+        const current = resolveLogin(anchor);
         return (
-            !!current &&
-            (!targets.username || !!targets.password || emailStep === readIdentifier(targets.username).emailOnly) &&
-            Object.keys(current).length === fields.length &&
-            fields.every((field) => current[field.role] === field.input && valid(field))
+            "targets" in current &&
+            emailStep === (current.step === "email") &&
+            Object.keys(current.targets).length === fields.length &&
+            fields.every((field) => current.targets[field.role] === field.input && valid(field))
         );
     };
     const write = (values: Values, only?: "username" | "password"): Outcome => {
@@ -339,7 +351,7 @@ function detectGroup(inputs: HTMLInputElement[]): Detection {
 
 // Keep diagnostic codes in the isolated document. No page text or field
 // values are included in rejections or sent to the extension worker.
-export function* scanLoginForms(): Generator<Detection> {
+export function* scanLoginForms(anchor?: HTMLInputElement): Generator<Detection> {
     const groups = new Map<Element, HTMLInputElement[]>();
     let budget = 5000,
         controls = 0;
@@ -349,11 +361,7 @@ export function* scanLoginForms(): Generator<Detection> {
         for (let node = walker.nextNode() as Element | null; node; node = walker.nextNode() as Element | null) {
             if (--budget < 0) return false;
             if (node.shadowRoot && !collect(node.shadowRoot, depth + 1)) return false;
-            if (
-                !(node instanceof HTMLInputElement) ||
-                !["password", "text", "email", "tel", "number"].includes(node.type)
-            )
-                continue;
+            if (!isLoginInput(node)) continue;
             if (++controls > 200) return false;
             const owner =
                 fieldForm(node) ||
@@ -371,17 +379,20 @@ export function* scanLoginForms(): Generator<Detection> {
         yield { reason: "scan-limit" };
         return;
     }
-    for (const group of groups.values()) yield detectGroup(group);
+    // An explicit field cannot use a different group. Keep the full
+    // collection pass above so limits and form ownership still apply.
+    for (const group of groups.values()) {
+        if (!anchor || group.includes(anchor)) yield detectGroup(group);
+    }
 }
 
 // The launcher may show several forms. A fill must resolve just one,
 // and an explicit anchor must belong to it even when there is only one.
 export function resolveLogin(anchor?: HTMLInputElement): Match | { reason: "ambiguous-forms" | "no-target" } {
-    let focus = anchor || document.activeElement;
-    while (focus?.shadowRoot?.activeElement) focus = focus.shadowRoot.activeElement;
+    const focus = anchor || activeField();
     let single: Match | undefined;
     let count = 0;
-    for (const result of scanLoginForms()) {
+    for (const result of scanLoginForms(anchor)) {
         if ("reason" in result) continue;
         if (Object.values(result.targets).some((input) => input === focus)) return result;
         single = result;

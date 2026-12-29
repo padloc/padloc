@@ -2,8 +2,10 @@ import browser from "webextension-polyfill";
 import appIcon from "!!raw-loader!assets/app-icon.svg";
 import { mountSurface, Surface } from "./surface";
 import {
+    activeField,
     containsInput,
     detectLogin,
+    isLoginInput,
     loginAttributes,
     resolveLogin,
     scanLoginForms,
@@ -126,12 +128,11 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
         // An always-visible icon can be clicked before focus, even on a page
         // with several forms. Bind to that field and check for focus redirects.
         if (!field.matches(":focus") && labels.visibility === "always") {
-            if (!Object.values(detectLogin(field) || {}).includes(field)) return;
+            if (!detectLogin(field)) return;
             field.focus({ preventScroll: true });
         }
         const targets = detectLogin(field);
-        if (!field.matches(":focus") || !document.hasFocus() || !targets || !Object.values(targets).includes(field))
-            return;
+        if (!field.matches(":focus") || !document.hasFocus() || !targets) return;
         attempted = field;
         closePicker();
         if (labels.visibility === "focus") clear();
@@ -160,10 +161,8 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
                 for (const field of Object.values(group.targets)) fields.add(field);
             }
         } else if (document.hasFocus()) {
-            let field = document.activeElement;
-            while (field?.shadowRoot?.activeElement) field = field.shadowRoot.activeElement;
-            if (field instanceof HTMLInputElement && Object.values(detectLogin(field) || {}).includes(field))
-                fields.add(field);
+            const field = activeField();
+            if (field && detectLogin(field)) fields.add(field);
         }
 
         // Do not observe our own DOM writes or recreate icons under the pointer.
@@ -276,12 +275,7 @@ export function installInlineLauncher(sidebar: SidebarTarget, shortcuts: Shortcu
     document.addEventListener(
         "focusin",
         (event) => {
-            const field = event.composedPath()[0];
-            if (
-                field instanceof HTMLInputElement &&
-                ["text", "email", "tel", "password", "number"].includes(field.type)
-            )
-                void refresh();
+            if (isLoginInput(event.composedPath()[0])) void refresh();
         },
         true
     );

@@ -2,6 +2,7 @@ import type { AssertionRequest } from "../passkeys/protocol";
 import { InputHighlight } from "./highlight";
 import type { Runtime } from "webextension-polyfill";
 import {
+    activeField,
     containsInput,
     detectLogin,
     loginAttributes,
@@ -33,12 +34,6 @@ export function allowsText(targets: Targets) {
         if (!account || emailOnly) return false;
     }
     return isPostForm(targets.username);
-}
-
-function activeField() {
-    let field = document.activeElement;
-    while (field?.shadowRoot?.activeElement) field = field.shadowRoot.activeElement;
-    return field instanceof HTMLInputElement ? field : undefined;
 }
 
 // Observe sign-in controls only while an unlocked sidebar is connected.

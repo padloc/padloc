@@ -1,14 +1,16 @@
 import {
     actionPurpose,
-    emailAction,
-    EmailContext,
-    Rejection,
-    identifier,
-    LoginFacts,
+    compatibleHeadings,
     formPurpose,
-    signInAction,
-    standaloneLogin,
+    identifier,
+    identifierAction,
+    type IdentifierContext,
+    type LoginFacts,
     loginPrompt,
+    nextSubmit,
+    type Rejection,
+    signInSubmit,
+    standaloneLogin,
     usernameHint,
 } from "./login-intent";
 
@@ -116,7 +118,7 @@ function identifierContext(
     input: HTMLInputElement,
     emailOnly: boolean,
     emailSignIn: boolean
-): EmailContext | undefined {
+): IdentifierContext | undefined {
     if (input.form !== form || !form.contains(input)) return;
     const buttons = form.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLAnchorElement>(
         "button,input[type=submit],a[role=button]:not([href],[formaction],[form])"
@@ -129,7 +131,7 @@ function identifierContext(
                 : emailOnly && button.closest("form") === form
         )
         .map(promptText);
-    const action = emailAction(actions, emailOnly);
+    const action = identifierAction(actions, emailOnly);
     if (!action) return;
     const seen = new Set<HTMLElement>();
     let node: HTMLElement | null = form;
@@ -154,7 +156,7 @@ function identifierContext(
         }
         if (node.matches("main,section,dialog,[role=dialog],[role=form]")) break;
     }
-    if (action === "joint" || action === "email-with-sso") return { action, titles: [], back: "" };
+    if (action === "joint" || action === "sign-in") return { action, titles: [], back: "" };
     if (emailSignIn && action === "advance") return { action: "sign-in", titles: [], back: "" };
 }
 
@@ -434,16 +436,18 @@ export function observeLogin(inputs: HTMLInputElement[]) {
     );
     const submit = submitters?.[0];
     const action = (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80);
+    // Only read rendered text and headings when the submitter can supply login evidence.
+    const loginLabel = (second?.type === "password" || first.type === "text" || !!helper) && signInSubmit.test(action);
+    const nextLabel = first.type === "text" && nextSubmit.test(action);
     const visibleSubmit =
-        (second?.type === "password" || first.type === "text" || !!helper) &&
+        (loginLabel || nextLabel) &&
         !!form &&
         submitters?.length === 1 &&
         !!submit &&
         submit.form === form &&
-        !!action &&
         action === promptText(submit);
-    const signInSubmit = visibleSubmit && signInAction(action, nearbyHeadings(form));
-    const pairedSignIn = second?.type === "password" && signInSubmit;
+    const signIn = visibleSubmit && loginLabel && compatibleHeadings(nearbyHeadings(form));
+    const pairedSignIn = second?.type === "password" && signIn;
     if (second && extras && !compatibleExtras(first, second, extras, pairedSignIn)) return ambiguous();
     const labels = inputs.map((input) => label(input, pairedSignIn));
     const lists: ControlLists = new Map();
@@ -451,9 +455,8 @@ export function observeLogin(inputs: HTMLInputElement[]) {
     const single = !second && first.type !== "password" && !field.explicitUsername;
     const explicitLogin =
         pairedSignIn && field.explicitUsername && autocomplete(second).toLowerCase() === "current-password";
-    const usernameStep =
-        (field.mixedLogin && signInSubmit) || (field.labeledUsername && visibleSubmit && /^next$/i.test(action));
-    const emailSignIn = field.address && signInSubmit && !!helper && getComputedStyle(helper).display === "none";
+    const usernameStep = (field.mixedLogin && signIn) || (field.labeledUsername && visibleSubmit && nextLabel);
+    const emailSignIn = field.address && signIn && !!helper && getComputedStyle(helper).display === "none";
     const facts: LoginFacts = {
         first: field,
         paired: !!second,

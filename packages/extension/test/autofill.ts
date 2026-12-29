@@ -1958,6 +1958,39 @@ describe("autofill document", () => {
         first.focus();
         assert.equal(detectLogin()?.username, first);
     });
+    it("skips unrelated form layout checks for an explicit field and irrelevant submit labels during a full scan", () => {
+        const login =
+            '<form><h2>Sign in</h2><input autocomplete="username"><input type="password"><button>Log in</button></form>';
+        document.body.innerHTML =
+            '<form><h2>Search</h2><input name="search"><button>Search</button></form>' + login + login;
+        const [search, other, selected] = Array.from(document.forms);
+        const username = selected.querySelector("input")!;
+        const styled = new Set<Element>();
+        const read = getComputedStyle;
+        Object.defineProperty(globalThis, "getComputedStyle", {
+            value: (element: Element) => {
+                styled.add(element);
+                return read(element);
+            },
+        });
+        assert.equal(detectLogin(username)?.username, username);
+        assert.ok(!Array.from(styled).some((el) => other.contains(el)));
+        assert.deepEqual(resolveLogin(), { reason: "ambiguous-forms" });
+        assert.ok(styled.has(other.querySelector("h2")!));
+        assert.ok(!styled.has(search.querySelector("button")!));
+        assert.ok(!styled.has(search.querySelector("h2")!));
+    });
+    it("keeps document limits and external controls in scope for an explicit field", () => {
+        const pair = '<form id="login"><input autocomplete="username"><input type="password"></form>';
+        for (const extra of ["<input>".repeat(199), "<hr>".repeat(5000)]) {
+            document.body.innerHTML = pair + extra;
+            const username = document.querySelector("input")!;
+            assert.deepEqual(Array.from(scanLoginForms(username)), [{ reason: "scan-limit" }]);
+            assert.equal(detectLogin(username), undefined);
+        }
+        document.body.innerHTML = pair + '<input form="login" autocomplete="new-password">';
+        assert.deepEqual(Array.from(scanLoginForms(document.querySelector("input")!)), [{ reason: "new-password" }]);
+    });
     it("leaves submission to the site but checks the form and every submit destination", () => {
         for (const method of ["", "get", "post", "dialog", "invalid"]) {
             document.body.innerHTML = `<form id="login"><input name="user"><input type="password" name="password"></form>
@@ -2913,6 +2946,23 @@ describe("autofill document", () => {
         assert.equal(password.value, "secret");
         assert.equal(form.outerHTML, original);
         disconnect();
+    });
+    it("invalidates a pending fill when the same input switches between username and email", () => {
+        document.body.innerHTML =
+            '<form><h1>Log in</h1><input name="username" placeholder="Username"><button>Next</button></form>';
+        const username = document.querySelector("input")!;
+        for (const [label, step] of [
+            ["Email", "email"],
+            ["Username", "username"],
+        ]) {
+            const write = prepare(detectLogin(username)!, true, username)!;
+            assert.ok(write.unchanged());
+            username.placeholder = label;
+            assert.deepEqual(resolveLogin(username), { step, targets: { username } });
+            assert.ok(!write.unchanged());
+            assert.equal(write({ username: "test@example.com" }), "changed");
+            assert.equal(username.value, "");
+        }
     });
     it("rechecks the original email step when the form changes while the picker is open", () => {
         document.body.innerHTML = '<form><input type="email" name="user" autocomplete="username"></form>';
