@@ -2161,7 +2161,7 @@ describe("built MV3 worker lifecycle", function () {
         };
         const other = { ...personal, field: "field3", fieldLabel: "Fill Member ID", login: "login3" };
         const passkey = { name: "Harbor", icon: "web", account: "Alex", passkeyLabel: "Use Passkey", passkey: "pick" };
-        const mixed = { ...passkey, methodLabel: "Passkey" };
+        const mixed = { ...passkey, methodLabel: "Passkey", favicon: "https://icons.example.test/login.ico" };
         const second = { ...passkey, account: "Sam", passkey: "second" };
         const password = { ...personal, name: "Harbor", methodLabel: "Password" };
         for (const key of ["none", "field", "login", "locked", "empty", "single", "passkey", "multiple", "keysOnly"]) {
@@ -2324,7 +2324,17 @@ describe("built MV3 worker lifecycle", function () {
                     );
                     if (key !== "passkey") continue;
                     assert.deepEqual(actions(), ["Use Passkey · Alex", "Open In Padloc"]);
-                    assert.ok(doc.querySelector('#item-icon pl-icon[icon="web"]'));
+                    const badge = doc.querySelector("#item-icon")!.shadowRoot!;
+                    const image = badge.querySelector("img")!;
+                    assert.equal(image.getAttribute("referrerpolicy"), "no-referrer");
+                    assert.ok(image.hidden);
+                    image.dispatchEvent(new win.Event("load"));
+                    await new Promise<void>((resolve) => setImmediate(resolve));
+                    assert.equal(image.hidden, false);
+                    image.dispatchEvent(new win.Event("error"));
+                    await new Promise<void>((resolve) => setImmediate(resolve));
+                    assert.ok(image.hidden);
+                    assert.ok(badge.querySelector('pl-icon[icon="web"]'));
                     assert.equal(doc.querySelector("kbd"), null);
                     now = 400;
                     for (const key of ["field", "login"]) {
@@ -2334,7 +2344,9 @@ describe("built MV3 worker lifecycle", function () {
                     select.selectedIndex = 1;
                     select.dispatchEvent(new win.Event("change"));
                     await new Promise<void>((resolve) => setImmediate(resolve));
-                    assert.ok(doc.querySelector('pl-select > #item-icon pl-icon[icon="login"]'));
+                    assert.ok(
+                        doc.querySelector("pl-select > #item-icon")?.shadowRoot?.querySelector('pl-icon[icon="login"]')
+                    );
                     assert.equal(control.shadowRoot!.querySelector(".fallback bdi")!.textContent, "Work");
                     assert.deepEqual(actions(), ["Fill <Work email> · Work", "Open In Padloc"]);
                     continue;

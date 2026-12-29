@@ -1,4 +1,4 @@
-import "./icon";
+import "./site-icon";
 import { faviconForUrl, itemIcon } from "../lib/item-icon";
 import type { VaultItem } from "@padloc/core/src/item";
 import { LitElement, html, css } from "lit";
@@ -26,56 +26,17 @@ export class ItemIcon extends LitElement {
     @property({ type: Boolean })
     disableFavicon = false;
 
-    @state()
-    private _icon: string;
-
-    @state()
-    private _favIcon?: string;
-
-    static styles = [
-        css`
-            :host {
-                display: flex;
-                border-radius: 0.25em;
-                overflow: hidden;
-            }
-
-            img {
-                width: 1.3em;
-                height: 1.3em;
-                filter: var(--favicon-filter, none);
-            }
-        `,
-    ];
-
-    async updated(changes: Map<string, unknown>) {
-        if (changes.has("favicon")) this._favIcon = this.favicon;
-        if (!changes.has("item") && !changes.has("disableFavicon")) {
-            return;
+    static styles = css`
+        :host {
+            display: flex;
         }
-
-        const item = this.item;
-        if (!item) {
-            return;
-        }
-
-        const { icon, favicon } = itemIcon(item, !this.disableFavicon && app.settings.favicons);
-        this._icon = icon;
-        this._favIcon = favicon;
-    }
+    `;
 
     render() {
-        return html`
-            ${this._favIcon
-                ? html`
-                      <img
-                          alt=""
-                          referrerpolicy="no-referrer"
-                          .src=${this._favIcon}
-                          @error=${() => (this._favIcon = undefined)}
-                      />
-                  `
-                : html` <pl-icon .icon=${this.icon || this._icon}></pl-icon> `}
-        `;
+        const saved = this.item && itemIcon(this.item, !this.disableFavicon && app.settings.favicons);
+        return html`<pl-site-icon
+            .icon=${this.icon || saved?.icon || "web"}
+            .favicon=${saved ? saved.favicon : this.favicon}
+        ></pl-site-icon>`;
     }
 }
