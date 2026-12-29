@@ -74,19 +74,8 @@ export class Settings extends Serializable {
     unmaskListFieldsOnHover = false;
     /** Toggle favicons */
     favicons = true;
-    /** Enable badge on web extension icon */
-    extensionBadge = true;
-    extensionInline: "always" | "focus" | "click" | "never" = "focus";
-    extensionInlineAction: "sidebar" | "popup" = "sidebar";
-    extensionAutofillFromApp = true;
     /** Unmask Fields on hover */
     unmaskFieldsOnHover = true;
-
-    protected _fromRaw(raw: any) {
-        super._fromRaw(raw);
-        // Keep the previous toggle's behavior, including an explicit opt-out.
-        if (typeof raw.extensionInline === "boolean") this.extensionInline = raw.extensionInline ? "focus" : "never";
-    }
 }
 
 export interface HashedItem {
@@ -1066,7 +1055,7 @@ export class App {
         const account = this.account;
         const authInfo = await this.api.getAuthInfo();
         // Pin only from an authenticated response, never from cached account metadata.
-        const verifier = getPlatform().passkeyVerification;
+        const verifier = getPlatform().reusePlatformCredential;
         if (verifier && account && this.account === account && !account.locked) {
             const saved = this.state.rememberedMasterKey;
             const bound =
@@ -1081,7 +1070,7 @@ export class App {
                 ? authInfo.authenticators.find((auth) => auth.id === saved.authenticatorId)?.platformCredential
                 : undefined;
             // A local storage failure must not block synchronization or vault unlock.
-            await verifier.reuse(account, credential).catch(() => {});
+            await verifier(account, credential).catch(() => {});
         }
 
         // Older servers and existing invites may omit the acceptance status.

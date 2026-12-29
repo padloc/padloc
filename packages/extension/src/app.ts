@@ -9,13 +9,15 @@ import { Dialog } from "@padloc/app/src/elements/dialog";
 import { App } from "@padloc/app/src/elements/app";
 import { debounce } from "@padloc/core/src/util";
 import { bytesToBase64, base64ToBytes } from "@padloc/core/src/encoding";
-import { appAutofillChange, restrictStorageAccess } from "./storage";
+import "./settings";
+import { preferences } from "./preferences";
+import { restrictStorageAccess } from "./storage";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import { PasskeyApprovalDialog, verifyInline } from "./passkeys/dialog";
 
 import { Sidebar, isSidebar, viewButton, extensionView } from "./sidebar";
-import { canRestorePath, persistentRoute, preferredView, routeKey, viewKey } from "./view";
+import { canRestorePath, persistentRoute, routeKey } from "./view";
 import { pickerOrigin } from "./autofill/options";
 import { offerSetup } from "./autofill/totp-dialog";
 import { canAutofill, isItemDetail } from "./autofill/list";
@@ -134,7 +136,7 @@ export class ExtensionApp extends App {
                 ? (role, detailItemId) => {
                       let active = true;
                       void this._checkSidebar().then((valid) => {
-                          if (valid && active && current(detailItemId) && this.app.settings.extensionAutofillFromApp)
+                          if (valid && active && current(detailItemId) && preferences.current.extensionAutofillFromApp)
                               this._sidebar?.highlight(field.token, role);
                       });
                       return () => {
@@ -302,9 +304,13 @@ export class ExtensionApp extends App {
 
     private _onSettingsChanged = (changes: Record<string, browser.Storage.StorageChange>, area: string) => {
         if (area !== "local" || location.search) return;
-        const enabled = appAutofillChange(this.app.state, changes);
-        if (enabled === undefined) return;
-        this.app.settings.extensionAutofillFromApp = enabled;
+        const changed = preferences.update(changes);
+        if (!changed) return;
+        if (extensionView) extensionView.preferred = preferences.current.openPadlocIn;
+        if (!changed.includes("extensionAutofillFromApp")) {
+            this.app.publish();
+            return;
+        }
         this._savedCode = undefined;
         this._listSession?.close();
         this.app.publish();
@@ -436,6 +442,7 @@ export class ExtensionApp extends App {
 
     async load() {
         await restrictStorageAccess();
+        await preferences.load(browser.storage.local, this.app.state);
         const passkeyApprovalToken = this._passkeyApprovalToken;
         const verifyToken = this._verificationToken;
         // Firefox's separate authentication window requires an explicit click.
@@ -494,14 +501,8 @@ export class ExtensionApp extends App {
                 if (!canRestorePath(path)) return;
                 return { path, params, unlockId: this._unlockId };
             };
-            const update = (value: unknown) => {
-                view.preferred = preferredView(value, this.app.settings.extensionInlineAction);
-                this.app.publish();
-            };
-            update((await browser.storage.local.get(viewKey))[viewKey]);
-            browser.storage.onChanged.addListener((changes, area) => {
-                if (area === "local" && changes[viewKey]) update(changes[viewKey].newValue);
-            });
+            view.preferred = preferences.current.openPadlocIn;
+            this.app.publish();
         }
 
         if (this.app.state.locked) {

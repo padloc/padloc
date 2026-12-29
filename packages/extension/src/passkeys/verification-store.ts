@@ -1,5 +1,5 @@
 import type { Storage } from "webextension-polyfill";
-import type { PasskeyVerificationMode } from "@padloc/core/src/platform";
+import type { PasskeyVerificationMode } from "./verification-protocol";
 import type { Account } from "@padloc/core/src/account";
 import type { PlatformCredential } from "@padloc/core/src/auth";
 import { SimpleContainer } from "@padloc/core/src/container";

@@ -1,14 +1,11 @@
 import type browser from "webextension-polyfill";
 import { chromiumSidePanel } from "./autofill/side-panel";
 
-export type ExtensionView = "popup" | "sidebar";
+import { savePreferences, type ExtensionView } from "./preferences";
 export interface ViewRoute {
     path: string;
     params: Record<string, string>;
 }
-// Independent of the encrypted app snapshot. A popup can be destroyed as soon
-// as the browser focuses the panel, before a queued app.save() could finish.
-export const viewKey = "openPadlocIn";
 // Keep the original RouterState key so updates also clean up previously saved searches.
 export const routeKey = "routerstate_";
 
@@ -38,11 +35,6 @@ export function persistentRoute(route: unknown): ViewRoute {
         if (typeof input.report === "string") params.report = input.report;
     }
     return { path: path === "unlock" || canRestorePath(path) ? path : "", params };
-}
-
-export function preferredView(value: unknown, legacy: ExtensionView): ExtensionView {
-    if (value === "popup" || value === "sidebar") return value;
-    return process.env.PL_EXTENSION_BROWSER === "chromium" ? legacy : "popup";
 }
 
 export async function configureToolbar(api: typeof browser, view: ExtensionView) {
@@ -101,7 +93,7 @@ export function createViewSwitcher(
                 // Focusing the panel may immediately destroy this popup.
                 const route = next !== current ? this.getRoute() : undefined;
                 const saved = Promise.all([
-                    api.storage.local.set({ [viewKey]: next }),
+                    savePreferences(api.storage.local, { openPadlocIn: next }),
                     route && api.runtime.sendMessage({ type: "rememberViewRoute", windowId, ...route }),
                 ]);
                 if (next === current) {
@@ -126,7 +118,7 @@ export function createViewSwitcher(
                 this.preferred = next;
             } catch (error) {
                 this.preferred = previous;
-                await api.storage.local.set({ [viewKey]: previous });
+                await savePreferences(api.storage.local, { openPadlocIn: previous });
                 throw error;
             } finally {
                 switching = false;

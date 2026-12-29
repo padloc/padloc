@@ -1,7 +1,6 @@
-import { extensionView } from "./sidebar";
 import { PublicKeyAuthClient } from "@padloc/core/src/auth/public-key";
 import { StartRegisterAuthenticatorResponse, StartAuthRequestResponse } from "@padloc/core/src/api";
-import type { PasskeyVerificationMode } from "@padloc/core/src/platform";
+import type { PasskeyVerificationMode } from "./passkeys/verification-protocol";
 import type { Account } from "@padloc/core/src/account";
 import { StubBiometricKeyStore } from "@padloc/core/src/platform";
 import { SafariBiometricKeyStore } from "./safari-biometric";
@@ -31,10 +30,9 @@ export class ExtensionPlatform extends WebPlatform {
             const { manageVerification } = await import("./passkeys/verify");
             await manageVerification(accountId, mode);
         },
-        reuse: this.verificationStore.reuse.bind(this.verificationStore),
     };
     storage = new ExtensionLocalStorage();
-    extensionView = extensionView;
+    reusePlatformCredential = this.verificationStore.reuse.bind(this.verificationStore);
     clearFrameApprovals =
         process.env.PL_EXTENSION_BROWSER === "chromium"
             ? async () => {

@@ -1,7 +1,7 @@
 import { ceremonyTimeout } from "./protocol";
 import type browser from "webextension-polyfill";
 import type { Runtime } from "webextension-polyfill";
-import type { PasskeyVerificationMode } from "@padloc/core/src/platform";
+import type { PasskeyVerificationMode } from "./verification-protocol";
 import type { Account } from "@padloc/core/src/account";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { checkPassword, checkDevice, registerLocal } from "./verification";

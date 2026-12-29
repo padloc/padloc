@@ -1,3 +1,4 @@
+import { preferences } from "../preferences";
 import { itemIcon } from "@padloc/app/src/lib/item-icon";
 import { refreshCredentialVault } from "../vault-access";
 import { fillWarning } from "./feedback";
@@ -218,7 +219,7 @@ export class LoginPicker {
                 }
                 const target = session;
                 const unlockId = unlock.unlockId;
-                const refs = this.candidates(target, target.allowText, this.app.settings.extensionAutofillFromApp);
+                const refs = this.candidates(target, target.allowText, preferences.current.extensionAutofillFromApp);
                 if (!refs.size) {
                     target.close();
                     port.postMessage({ origin: target.origin, action: target.action, bindings: [] });
@@ -231,7 +232,7 @@ export class LoginPicker {
                     if (id && typeof id === "object" && "preview" in id) {
                         const role = id.preview;
                         if (role === null) return target.preview(null);
-                        if (!isPreviewRole(role) || !roles.has(role) || !this.app.settings.extensionAutofillFromApp)
+                        if (!isPreviewRole(role) || !roles.has(role) || !preferences.current.extensionAutofillFromApp)
                             return;
                         void this.run(async () => {
                             if (closed || version !== generation || !target.active) return;
@@ -241,7 +242,7 @@ export class LoginPicker {
                             if (
                                 !closed &&
                                 version === generation &&
-                                this.app.settings.extensionAutofillFromApp &&
+                                preferences.current.extensionAutofillFromApp &&
                                 isValidUnlockState(state, this.app.account?.id) &&
                                 active.active &&
                                 active.windowId === tab.windowId &&
@@ -422,7 +423,7 @@ export class LoginPicker {
                         !tab.active ||
                         tab.url !== grant.url ||
                         tab.windowId !== grant.windowId ||
-                        this.app.settings.extensionInline === "never" ||
+                        preferences.current.extensionInline === "never" ||
                         !(await browser.windows.get(grant.windowId)).focused
                     )
                         return;
@@ -561,7 +562,7 @@ export class LoginPicker {
                 const refs = this.candidates(
                     { origin, action: field.action, request: field.frame ? undefined : field.request },
                     !field.frame && field.allowText === true,
-                    this.app.settings.extensionAutofillFromApp
+                    preferences.current.extensionAutofillFromApp
                 );
                 const choose = (id: unknown) => {
                     port.onMessage.removeListener(choose);
@@ -794,7 +795,7 @@ export class LoginPicker {
     ): Promise<Outcome> {
         const picker = source && source !== "inline" && source.name === pickerPort ? source : undefined;
         // Inline actions and keyboard shortcuts are independent of the app preference.
-        const allowed = () => !source || source === "inline" || this.app.settings.extensionAutofillFromApp;
+        const allowed = () => !source || source === "inline" || preferences.current.extensionAutofillFromApp;
         if (!allowed()) return "changed";
         const unlock = await this.restore();
         if (!unlock || unlock.unlockId !== unlockId) return "changed";

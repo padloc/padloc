@@ -108,12 +108,7 @@ suite("Local passkey verification", () => {
             save: async () => {},
         };
         const platform = getPlatform();
-        platform.passkeyVerification = {
-            mode: async () => "password",
-            subscribe: () => () => {},
-            manage: async () => {},
-            reuse: store.reuse.bind(store),
-        };
+        platform.reusePlatformCredential = store.reuse.bind(store);
         try {
             await App.prototype.fetchAuthInfo.call(app as unknown as App);
             assert.deepEqual(await store.read(account, origin), credential);
@@ -121,7 +116,7 @@ suite("Local passkey verification", () => {
             await App.prototype.fetchAuthInfo.call(app as unknown as App);
             assert.equal(await store.read(account, origin), null);
         } finally {
-            delete platform.passkeyVerification;
+            delete platform.reusePlatformCredential;
         }
     });
 

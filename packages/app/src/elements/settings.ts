@@ -17,7 +17,7 @@ import "./settings-tools";
 import "./settings-account";
 import "./settings-display";
 import "./settings-billing";
-import "./settings-extension";
+
 import "./settings-tags";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 
@@ -30,13 +30,12 @@ export class Settings extends StateMixin(Routing(View)) {
     @state()
     private _page?: string;
 
-    private get _isWebExtension() {
-        // Not very clean, but it'll do for now
-        return this.app.state.device.description.includes("extension");
+    private get _hasExtensionSettings() {
+        return !!customElements.get("pl-settings-extension");
     }
 
     handleRoute([page]: [string]) {
-        if (page && !this._pages.includes(page)) {
+        if (page && (!this._pages.includes(page) || (page === "extension" && !this._hasExtensionSettings))) {
             this.redirect(`settings`);
             return;
         }
@@ -131,7 +130,7 @@ export class Settings extends StateMixin(Routing(View)) {
                                     class="menu-item horizontal layout"
                                     aria-selected=${this._page === "extension"}
                                     @click=${() => this.go("settings/extension")}
-                                    ?hidden=${!this._isWebExtension}
+                                    ?hidden=${!this._hasExtensionSettings}
                                 >
                                     <pl-icon icon="extension"></pl-icon>
                                     <div class="stretch ellipsis">${$l("Extension")}</div>
@@ -193,10 +192,9 @@ export class Settings extends StateMixin(Routing(View)) {
 
                     <pl-settings-billing class="fullbleed" ?hidden=${this._page !== "billing"}></pl-settings-billing>
 
-                    <pl-settings-extension
-                        class="fullbleed"
-                        ?hidden=${this._page !== "extension"}
-                    ></pl-settings-extension>
+                    ${this._hasExtensionSettings && this._page === "extension"
+                        ? html`<pl-settings-extension class="fullbleed"></pl-settings-extension>`
+                        : ""}
                 </div>
             </div>
         `;

@@ -1,23 +1,28 @@
-import type { Select } from "./select";
-import "./select";
-import { alert } from "../lib/dialog";
-import type { Settings } from "@padloc/core/src/app";
-import "./button";
-import "./scroller";
+import type { Select } from "@padloc/app/src/elements/select";
+import "@padloc/app/src/elements/select";
+import { alert } from "@padloc/app/src/lib/dialog";
+import browser from "webextension-polyfill";
+import { inlinePicker, preferences, savePreferences, type InlineMode } from "./preferences";
+import { extensionView } from "./sidebar";
+import type { ExtensionPlatform } from "./platform";
+import type { PasskeyVerificationMode } from "./passkeys/verification-protocol";
+import "@padloc/app/src/elements/button";
+import "@padloc/app/src/elements/scroller";
 import { html, LitElement } from "lit";
-import { StateMixin } from "../mixins/state";
-import { router } from "../globals";
+import { StateMixin } from "@padloc/app/src/mixins/state";
+import { router } from "@padloc/app/src/globals";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { getPlatform, type PasskeyVerificationMode } from "@padloc/core/src/platform";
+import { getPlatform } from "@padloc/core/src/platform";
 import { customElement, state } from "lit/decorators.js";
-import { shared } from "../styles";
-import type { ToggleButton } from "./toggle-button";
-import "./toggle-button";
-import "./icon";
+import { shared } from "@padloc/app/src/styles";
+import type { ToggleButton } from "@padloc/app/src/elements/toggle-button";
+import "@padloc/app/src/elements/toggle-button";
+import "@padloc/app/src/elements/icon";
 
 @customElement("pl-settings-extension")
 export class SettingsExtension extends StateMixin(LitElement) {
     static styles = [shared];
+    private readonly platform = getPlatform() as ExtensionPlatform;
 
     @state() private _mode?: PasskeyVerificationMode;
     @state() private _changing = false;
@@ -27,7 +32,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
 
     protected stateChanged() {
         super.stateChanged();
-        const verification = getPlatform().passkeyVerification;
+        const verification = this.platform.passkeyVerification;
         const id = verification && !this.state.locked ? this.app.account?.id : undefined;
         if (id === this._watching) return;
         this._unsubscribe?.();
@@ -46,7 +51,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
 
     private async _readMode() {
         const account = this.app.account;
-        const platform = getPlatform().passkeyVerification;
+        const platform = this.platform.passkeyVerification;
         if (!platform || !account || account.locked) return;
         const version = ++this._readVersion;
         const mode = await platform.mode(account, this.app.remembersMasterKey);
@@ -61,7 +66,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
         select.value = this._mode;
         this._changing = true;
         try {
-            await getPlatform().passkeyVerification?.manage(id, mode);
+            await this.platform.passkeyVerification?.manage(id, mode);
         } catch {
             await alert($l("Could not open passkey verification."), {
                 title: $l("Passkey Verification"),
@@ -75,7 +80,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
 
     private async _changeView(e: Event) {
         const select = e.currentTarget as Select<"popup" | "sidebar">;
-        const view = getPlatform().extensionView;
+        const view = extensionView;
         if (!select.value || !view) return;
         try {
             await view.open(select.value);
@@ -89,10 +94,9 @@ export class SettingsExtension extends StateMixin(LitElement) {
     }
 
     render() {
-        const picker =
-            process.env.PL_EXTENSION_BROWSER === "chromium" && process.env.PL_EXTENSION_INLINE_PICKER === "1";
-        const mode = this.state.settings.extensionInline;
-        const view = getPlatform().extensionView;
+        const picker = inlinePicker;
+        const mode = preferences.current.extensionInline;
+        const view = extensionView;
         const label = $l("Auto-Fill Button");
         return html`
             <div class="fullbleed vertical layout stretch background">
@@ -156,14 +160,10 @@ export class SettingsExtension extends StateMixin(LitElement) {
                                       { value: "focus", label: $l("On focus") },
                                       { value: "never", label: $l("Never") },
                                   ]}
-                            .value=${picker && mode === "always"
-                                ? "focus"
-                                : !picker && mode === "click"
-                                ? "always"
-                                : mode}
+                            .value=${mode}
                             @change=${(e: Event) => {
-                                const extensionInline = (e.currentTarget as Select<Settings["extensionInline"]>).value;
-                                if (extensionInline) void this.app.setSettings({ extensionInline });
+                                const extensionInline = (e.currentTarget as Select<InlineMode>).value;
+                                if (extensionInline) void savePreferences(browser.storage.local, { extensionInline });
                             }}
                         ></pl-select>
                     </section>
@@ -173,16 +173,16 @@ export class SettingsExtension extends StateMixin(LitElement) {
                             ${$l("Fill supported usernames, passwords and 2FA codes from within the app.")}
                         </div>
                         <pl-toggle-button
-                            .active=${this.state.settings.extensionAutofillFromApp}
+                            .active=${preferences.current.extensionAutofillFromApp}
                             .label=${$l("Enable Auto-Fill")}
                             @change=${(e: Event) =>
-                                this.app.setSettings({
+                                savePreferences(browser.storage.local, {
                                     extensionAutofillFromApp: (e.currentTarget as ToggleButton).active,
                                 })}
                             reverse
                         ></pl-toggle-button>
                     </section>
-                    ${getPlatform().clearFrameApprovals
+                    ${this.platform.clearFrameApprovals
                         ? html`<section class="vertically-margined">
                               <h2 class="padded uppercase semibold section-title">${$l("Embedded Sign-In Forms")}</h2>
                               <div class="padded small subtle">
@@ -195,7 +195,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
                                   @click=${async () => {
                                       const title = $l("Embedded Sign-In Forms");
                                       try {
-                                          await getPlatform().clearFrameApprovals!();
+                                          await this.platform.clearFrameApprovals!();
                                       } catch {
                                           await alert($l("Could not clear approvals. Please try again."), {
                                               title,
@@ -209,7 +209,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
                               >
                           </section>`
                         : ""}
-                    ${getPlatform().passkeyVerification
+                    ${this.platform.passkeyVerification
                         ? html`<section class="vertically-margined">
                               <h2 class="padded uppercase semibold section-title">${$l("Passkey Verification")}</h2>
                               <div class="padded small subtle">
@@ -240,10 +240,12 @@ export class SettingsExtension extends StateMixin(LitElement) {
                             ${$l("Show the number of matching items on the toolbar icon.")}
                         </div>
                         <pl-toggle-button
-                            .active=${this.state.settings.extensionBadge}
+                            .active=${preferences.current.extensionBadge}
                             .label=${$l("Enable Badge")}
                             @change=${(e: Event) =>
-                                this.app.setSettings({ extensionBadge: (e.currentTarget as ToggleButton).active })}
+                                savePreferences(browser.storage.local, {
+                                    extensionBadge: (e.currentTarget as ToggleButton).active,
+                                })}
                             reverse
                         ></pl-toggle-button>
                     </section>

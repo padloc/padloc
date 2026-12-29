@@ -1,13 +1,5 @@
 import { children, verifyTopNavigation } from "./autofill/frame-navigation";
-import {
-    configureToolbar,
-    openToolbarPopup,
-    persistentRoute,
-    preferredView,
-    routeKey,
-    viewKey,
-    ViewRoute,
-} from "./view";
+import { configureToolbar, openToolbarPopup, persistentRoute, routeKey, ViewRoute } from "./view";
 import { passkeyDemoOrigin } from "./passkeys/protocol";
 import type { ShortcutAction } from "./autofill/shortcut";
 import { chromiumSidePanel, closePanel } from "./autofill/side-panel";
@@ -23,14 +15,15 @@ import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
 import browser, { Menus, Runtime, Tabs } from "webextension-polyfill";
 import { setPlatform } from "@padloc/core/src/platform";
-import { App, Settings } from "@padloc/core/src/app";
+import { App } from "@padloc/core/src/app";
 import { base64ToBytes, bytesToBase64 } from "@padloc/core/src/encoding";
 import { uuid } from "@padloc/core/src/util";
 import { BackgroundPlatform } from "./background-platform";
 import { FetchSender } from "./fetch";
 import { isMessage, Message } from "./message";
 import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "./unlock-state";
-import { appAutofillChange, ExtensionSessionStorage, restrictStorageAccess } from "./storage";
+import { preferences } from "./preferences";
+import { ExtensionSessionStorage, restrictStorageAccess } from "./storage";
 import { managePort } from "./passkeys/verification-protocol";
 import { LocalVerification } from "./passkeys/local-verification";
 import { PasskeyProvider } from "./passkeys/provider";
@@ -66,9 +59,8 @@ class ExtensionBackground {
         () => this._restoreUnlockState(),
         () => this._view === "popup"
     );
-    private _storedView: unknown;
     private get _view() {
-        return preferredView(this._storedView, this.app.settings.extensionInlineAction);
+        return preferences.current.openPadlocIn;
     }
 
     private _viewRoutes = new Map<number, { sidebar: boolean; unlockId: string; expires: number; route: ViewRoute }>();
@@ -245,27 +237,12 @@ class ExtensionBackground {
         browser.storage.onChanged.addListener((changes, area) => {
             // The popup may close before its debounced state-changed message.
             if (area !== "local") return;
-            if (changes[viewKey] && changes[viewKey].newValue !== changes[viewKey].oldValue) {
-                this._storedView = changes[viewKey].newValue;
+            const changed = preferences.update(changes);
+            if (!changed) return;
+            if (changed.includes("openPadlocIn"))
                 void configureToolbar(browser, this._view).catch(() => this._reportError());
-                this._refreshLaunchers();
-            }
-            const state = this.app.state;
-            const enabled = appAutofillChange(state, changes);
-            if (enabled !== undefined) this.app.settings.extensionAutofillFromApp = enabled;
-            const change = changes[`${state.kind}_${state.id}`];
-            type StoredState = { settings?: { extensionInline?: unknown; extensionInlineAction?: unknown } };
-            const before = (change?.oldValue as StoredState | undefined)?.settings;
-            const after = (change?.newValue as StoredState | undefined)?.settings;
-            if (
-                before?.extensionInline === after?.extensionInline &&
-                before?.extensionInlineAction === after?.extensionInlineAction
-            )
-                return;
-            const settings = after ? new Settings().fromRaw(after) : new Settings();
-            this.app.settings.extensionInline = settings.extensionInline;
-            this.app.settings.extensionInlineAction = settings.extensionInlineAction;
-            this._refreshLaunchers();
+            if (changed.includes("extensionBadge")) this._refresh();
+            if (changed.includes("openPadlocIn") || changed.includes("extensionInline")) this._refreshLaunchers();
         });
         browser.tabs.onUpdated.addListener((id, change, tab) => {
             if (!change.url && change.status !== "loading") return;
@@ -414,7 +391,7 @@ class ExtensionBackground {
             const authorized =
                 documentId &&
                 this._launcherDocuments.get(tab.id)?.has(documentId) &&
-                this.app.settings.extensionInline !== "never";
+                preferences.current.extensionInline !== "never";
             if ((destination || sender.frameId) && !authorized) return false;
             if (authorized && !sender.frameId) this._launcherDocuments.get(tab.id)?.delete(documentId!);
             if (sidebar && authorized && this._view === "sidebar") {
@@ -429,7 +406,7 @@ class ExtensionBackground {
         const frame = sender.frameId ? await this._frame(sender) : undefined;
         if (sender.frameId && !frame) return false;
         await this._ready;
-        const { extensionInline } = this.app.settings;
+        const { extensionInline } = preferences.current;
         const useSidebar = sidebar && documentId && this._view === "sidebar";
         if (
             (extensionInline !== "always" && extensionInline !== "focus" && extensionInline !== "click") ||
@@ -520,13 +497,14 @@ class ExtensionBackground {
 
     private async _initialize() {
         await restrictStorageAccess();
-        const saved = await browser.storage.local.get([viewKey, routeKey]);
+        await preferences.load(browser.storage.local, this.app.state);
+        const saved = await browser.storage.local.get(routeKey);
         const legacy = saved[routeKey];
         if (legacy && typeof legacy === "object" && "kind" in legacy && legacy.kind === "routerstate") {
             await browser.storage.local.set({ [routeKey]: persistentRoute(legacy) });
         }
         await this.app.load(false);
-        this._storedView = saved[viewKey];
+
         await configureToolbar(browser, this._view).catch(() => this._reportError());
     }
 
@@ -830,7 +808,7 @@ class ExtensionBackground {
         if (tab?.id !== undefined && !this._warnings.has(tab.id)) {
             await browser.action.setBadgeText({
                 tabId: tab.id,
-                text: count && this.app.settings.extensionBadge ? count.toString() : "",
+                text: count && preferences.current.extensionBadge ? count.toString() : "",
             });
             await browser.action.setTitle({ tabId: tab.id, title: "" });
         }

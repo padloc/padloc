@@ -1,3 +1,4 @@
+import { preferences } from "../preferences";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
 import type { LoginAction } from "@padloc/core/src/autofill";
@@ -48,7 +49,7 @@ export class ListSession {
     // Rebind only the same item versions, without asking for another fill.
     rebind() {
         if (this.closed || !this.suggestions || this.app.state.locked) return;
-        const suggestions = this.app.settings.extensionAutofillFromApp
+        const suggestions = preferences.current.extensionAutofillFromApp
             ? this.suggestions
             : { ...this.suggestions, bindings: this.suggestions.bindings.filter((ref) => ref.action === "passkey") };
         const actions = listActions(
@@ -149,7 +150,7 @@ export class ListSession {
             !this.closed &&
             !this.busy &&
             this.current(detailItemId) &&
-            this.app.settings.extensionAutofillFromApp &&
+            preferences.current.extensionAutofillFromApp &&
             document.hasFocus() &&
             document.visibilityState === "visible"
         ) {
@@ -170,7 +171,7 @@ export class ListSession {
             !event.isTrusted ||
             this.busy ||
             this.closed ||
-            (!this.app.settings.extensionAutofillFromApp &&
+            (!preferences.current.extensionAutofillFromApp &&
                 !this.suggestions?.bindings.some((binding) => binding.id === id && binding.action === "passkey")) ||
             !this.current(detailItemId) ||
             !document.hasFocus() ||

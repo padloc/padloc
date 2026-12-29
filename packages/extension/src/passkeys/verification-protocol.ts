@@ -1,4 +1,4 @@
-import type { PasskeyVerificationMode } from "@padloc/core/src/platform";
+export type PasskeyVerificationMode = "session" | "biometric" | "password";
 export const verificationPort = "padloc-verification:";
 export const managePort = "padloc-manage-verification";
 export const verificationPath = (token: string) => "popup.html?verify=" + token;

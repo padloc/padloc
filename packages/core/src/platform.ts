@@ -74,24 +74,12 @@ export class StubBiometricKeyStore {
     }
 }
 
-export type PasskeyVerificationMode = "session" | "biometric" | "password";
-
 /**
  * Generic interface for various platform APIs
  */
 export interface Platform {
-    passkeyVerification?: {
-        mode(account: Account, enrolled: boolean): Promise<PasskeyVerificationMode>;
-        manage(accountId: string, mode: PasskeyVerificationMode): Promise<void>;
-        subscribe(accountId: string, changed: () => void): () => void;
-        reuse(account: Account, credential?: PlatformCredential): Promise<void>;
-    };
-    /** Available in the extension's main views when the browser supports both. */
-    clearFrameApprovals?: () => Promise<void>;
-    extensionView?: {
-        preferred: "popup" | "sidebar";
-        open(view: "popup" | "sidebar"): Promise<void>;
-    };
+    /** Refresh a device enrollment from authenticated account data only. */
+    reusePlatformCredential?: (account: Account, credential?: PlatformCredential) => Promise<void>;
 
     /** Copies the given `text` to the system clipboard */
     setClipboard(text: string): Promise<void>;

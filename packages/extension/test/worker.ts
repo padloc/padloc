@@ -20,13 +20,16 @@ if (Number(process.versions.node.split(".")[0]) < 18) {
 }
 const browserTarget = process.env.PL_EXTENSION_BROWSER || "chromium";
 const isSafari = browserTarget === "safari";
-const inlinePicker = browserTarget === "chromium" && existsSync(resolve(__dirname, "../dist/inline.html"));
+
 const extensionScheme = isSafari
     ? "safari-web-extension"
     : browserTarget === "firefox"
     ? "moz-extension"
     : "chrome-extension";
-const buildDirectory = resolve(__dirname, browserTarget === "chromium" ? "../dist" : `../dist-${browserTarget}`);
+const buildDirectory =
+    process.env.PL_EXTENSION_TEST_DIR ||
+    resolve(__dirname, browserTarget === "chromium" ? "../dist" : `../dist-${browserTarget}`);
+const inlinePicker = browserTarget === "chromium" && existsSync(resolve(buildDirectory, "inline.html"));
 const webcrypto = require("crypto").webcrypto;
 Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true });
 const { WebCryptoProvider } = require("@padloc/app/src/lib/crypto");
@@ -348,7 +351,7 @@ describe("built MV3 worker lifecycle", function () {
             account: account.id,
             key: new Uint8Array(32),
         });
-        state.settings.extensionBadge = true;
+
         await state.index.fromItems([item, passwordOnly, emailLogin]);
         stateKey = `${state.kind}_${state.id}`;
         local = { [stateKey]: state.toRaw() };
@@ -1258,10 +1261,14 @@ describe("built MV3 worker lifecycle", function () {
         });
     });
 
+    function setPreference(key: string, newValue: unknown) {
+        const oldValue = local[key];
+        local[key] = newValue;
+        worker.browser.storage.onChanged.emit({ [key]: { oldValue, newValue } }, "local");
+    }
+
     function setAppAutofill(enabled: boolean) {
-        const oldValue = { settings: { ...local[stateKey].settings } };
-        local[stateKey].settings.extensionAutofillFromApp = enabled;
-        worker.browser.storage.onChanged.emit({ [stateKey]: { oldValue, newValue: local[stateKey] } }, "local");
+        setPreference("extensionAutofillFromApp", enabled);
     }
 
     it("revokes existing popup and sidebar fills and stops offering fields when disabled", async () => {
@@ -1571,16 +1578,14 @@ describe("built MV3 worker lifecycle", function () {
             ["click", "always"],
             ["never", undefined],
         ] as const) {
-            const oldValue = { settings: { ...local[stateKey].settings } };
             const count = worker.notifications.length;
-            local[stateKey].settings.extensionInline = setting;
-            worker.browser.storage.onChanged.emit({ [stateKey]: { oldValue, newValue: local[stateKey] } }, "local");
+            setPreference("extensionInline", setting);
             const labels = await label();
             assert.equal(labels?.visibility, isSafari ? undefined : visibility);
             if (inlinePicker && visibility) assert.equal(labels.expand, setting === "click" ? "click" : "focus");
             assert.ok(worker.notifications.slice(count).some((msg) => msg.type === "refreshLauncher"));
         }
-        local[stateKey].settings.extensionInline = true;
+        setPreference("extensionInline", true);
         await worker.message({ type: "state-changed" });
         const labels = await label();
         if (isSafari) assert.equal(labels, false);
@@ -1771,7 +1776,7 @@ describe("built MV3 worker lifecycle", function () {
                     panels.push(windowId);
                 };
                 await label();
-                local[stateKey].settings.extensionInlineAction = "popup";
+                setPreference("openPadlocIn", "popup");
                 await worker.message({ type: "state-changed" });
                 assert.equal((await label()).open, inlinePicker ? "Show autofill options" : "Open Padloc");
                 assert.equal(await open(), true);
@@ -1799,7 +1804,7 @@ describe("built MV3 worker lifecycle", function () {
                     assert.equal(await worker.message(take), "browseItems");
                     assert.equal(await worker.message(take), undefined);
                 }
-                local[stateKey].settings.extensionInline = "never";
+                setPreference("extensionInline", "never");
                 await worker.message({ type: "state-changed" });
                 assert.equal(await open(), false);
                 assert.equal(popups, inlinePicker ? 3 : 2);
@@ -1809,8 +1814,8 @@ describe("built MV3 worker lifecycle", function () {
         } finally {
             action.openPopup = original;
             sidePanel.open = originalPanel;
-            local[stateKey].settings.extensionInline = "focus";
-            local[stateKey].settings.extensionInlineAction = "sidebar";
+            setPreference("extensionInline", "focus");
+            setPreference("openPadlocIn", "sidebar");
             await worker.message({ type: "state-changed" });
         }
     });
@@ -2459,13 +2464,13 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(await press("login", { frameId: 1 }), undefined);
             assert.equal(await press("login", { origin: "https://other.example" }), false);
             assert.equal(await press("login", { tab: { ...tab, active: false } }), false);
-            const mode = local[stateKey].settings.extensionInline;
+            const mode = local.extensionInline;
             try {
-                local[stateKey].settings.extensionInline = "never";
+                setPreference("extensionInline", "never");
                 await worker.message({ type: "state-changed" });
                 assert.equal(await press("login"), false);
             } finally {
-                local[stateKey].settings.extensionInline = mode;
+                setPreference("extensionInline", mode);
                 await worker.message({ type: "state-changed" });
             }
             tab.url = "https://multiple.example/login";

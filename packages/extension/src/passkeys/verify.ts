@@ -1,4 +1,4 @@
-import type { PasskeyVerificationMode } from "@padloc/core/src/platform";
+import type { PasskeyVerificationMode } from "./verification-protocol";
 import browser, { Runtime } from "webextension-polyfill";
 import { startAuthentication, startRegistration, WebAuthnAbortService } from "@simplewebauthn/browser";
 import { html, nothing } from "lit";

@@ -3,7 +3,8 @@ import jsQR from "jsqr";
 import sharp from "sharp";
 import { setupCandidate } from "../src/autofill/totp-launcher";
 import { parseSetup, destinations, saveSetup } from "../src/autofill/totp-setup";
-import { Settings, type App } from "@padloc/core/src/app";
+import type { App } from "@padloc/core/src/app";
+import { ExtensionPreferences, normalizePreferences } from "../src/preferences";
 import { Passkey } from "@padloc/core/src/passkey";
 import { readFileSync } from "fs";
 import { resolve } from "path";
@@ -109,19 +110,51 @@ describe("embedded login destinations", () => {
     });
 });
 
-describe("in-app autofill preference", () => {
-    it("defaults to on regardless of the previous highlight preference and preserves an explicit opt-out", () => {
-        assert.equal(new Settings().extensionAutofillFromApp, true);
+describe("extension preferences", () => {
+    it("migrates only missing keys and ignores stale app snapshots", async () => {
         for (const enabled of [true, false]) {
-            const settings = new Settings().fromRaw({ extensionHighlight: enabled, extensionInline: "click" });
-            assert.equal(settings.extensionAutofillFromApp, true);
-            settings.extensionAutofillFromApp = false;
-            const raw = settings.toRaw();
-            assert.ok(!("extensionHighlight" in raw));
-            const loaded = new Settings().fromRaw({ ...raw, extensionHighlight: enabled });
-            assert.equal(loaded.extensionAutofillFromApp, false);
-            assert.equal(loaded.extensionInline, "click");
+            assert.equal(normalizePreferences({ extensionHighlight: enabled }).extensionAutofillFromApp, true);
+            const state = { kind: "appstate", id: "app-state" };
+            const legacy = {
+                extensionInline: false,
+                extensionBadge: false,
+                extensionInlineAction: "sidebar",
+                extensionAutofillFromApp: false,
+            };
+            const data: Record<string, unknown> = { "appstate_app-state": { settings: legacy }, openPadlocIn: "popup" };
+            const local = {
+                get: async (keys: string | string[]) =>
+                    Object.fromEntries(
+                        [keys]
+                            .flat()
+                            .filter((key) => key in data)
+                            .map((key) => [key, data[key]])
+                    ),
+                set: async (changes: Record<string, unknown>) => {
+                    Object.assign(data, changes);
+                },
+            };
+            const prefs = new ExtensionPreferences();
+            await prefs.load(local as any, state);
+            assert.deepEqual(prefs.current, {
+                extensionInline: "never",
+                extensionBadge: false,
+                openPadlocIn: "popup",
+                extensionAutofillFromApp: false,
+            });
+            legacy.extensionAutofillFromApp = true;
+            const another = new ExtensionPreferences();
+            await another.load(local as any, state);
+            assert.equal(another.current.extensionAutofillFromApp, false);
+            another.update({ extensionAutofillFromApp: { newValue: true } });
+            assert.equal(another.current.extensionAutofillFromApp, true);
         }
+    });
+    it("maps legacy button preferences to supported controls", () => {
+        assert.equal(normalizePreferences({ extensionInline: true }).extensionInline, "focus");
+        assert.equal(normalizePreferences({ extensionInline: "click" }, true).extensionInline, "click");
+        assert.equal(normalizePreferences({ extensionInline: "click" }, false).extensionInline, "always");
+        assert.equal(normalizePreferences({ extensionInline: "always" }, true).extensionInline, "focus");
     });
 });
 
