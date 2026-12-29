@@ -288,6 +288,74 @@
     "Space maken"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Wil je adreslijstsynchronisatie via SCIM inschakelen voor deze Space? Je krijgt een unieke URL die je op je Active Directory- of LDAP-server kunt instellen om leden te synchroniseren en automatisch toe te voegen."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Wil je adreslijstsynchronisatie uitschakelen? Leden worden dan niet meer automatisch gesynchroniseerd en toegevoegd."
+  ],
+  [
+    "Confirm",
+    "Bevestigen"
+  ],
+  [
+    "Enable Directory Sync",
+    "Adreslijstsynchronisatie inschakelen"
+  ],
+  [
+    "Disable Directory Sync",
+    "Adreslijstsynchronisatie uitschakelen"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Het huidige SCIM-token werkt meteen niet meer. Stel het nieuwe token in bij je identiteitsprovider om de synchronisatie te hervatten."
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM-token vernieuwen"
+  ],
+  [
+    "Copy {0}",
+    "{0} kopiëren"
+  ],
+  [
+    "Show secret token",
+    "Geheim token tonen"
+  ],
+  [
+    "Hide secret token",
+    "Geheim token verbergen"
+  ],
+  [
+    "Recent sync errors",
+    "Recente synchronisatiefouten"
+  ],
+  [
+    "Last directory update",
+    "Laatste update van adreslijst"
+  ],
+  [
+    "No updates recorded",
+    "Geen updates geregistreerd"
+  ],
+  [
+    "Directory Sync",
+    "Adreslijstsynchronisatie"
+  ],
+  [
+    "Tenant URL",
+    "Tenant-URL"
+  ],
+  [
+    "Secret Token",
+    "Geheim token"
+  ],
+  [
+    "Retry",
+    "Opnieuw proberen"
+  ],
+  [
     "Export Data",
     "Gegevens exporteren"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Deze persoon heeft ook de volgende bevestigingscode nodig. Deel die apart met de ontvanger."
-  ],
-  [
-    "Confirm",
-    "Bevestigen"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Sleutels vernieuwen mislukt"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Wil je adreslijstsynchronisatie via SCIM inschakelen voor deze Space? Je krijgt een unieke URL die je op je Active Directory- of LDAP-server kunt instellen om leden te synchroniseren en automatisch toe te voegen."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Wil je adreslijstsynchronisatie uitschakelen? Leden worden dan niet meer automatisch gesynchroniseerd en toegevoegd."
-  ],
-  [
-    "Enable Directory Sync",
-    "Adreslijstsynchronisatie inschakelen"
-  ],
-  [
-    "Disable Directory Sync",
-    "Adreslijstsynchronisatie uitschakelen"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Het huidige SCIM-token werkt meteen niet meer. Stel het nieuwe token in bij je identiteitsprovider om de synchronisatie te hervatten."
-  ],
-  [
-    "Rotate SCIM Token",
-    "SCIM-token vernieuwen"
-  ],
-  [
     "Security",
     "Beveiliging"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Naam van Space wijzigen"
-  ],
-  [
-    "Copy {0}",
-    "{0} kopiëren"
-  ],
-  [
-    "Show secret token",
-    "Geheim token tonen"
-  ],
-  [
-    "Hide secret token",
-    "Geheim token verbergen"
-  ],
-  [
-    "Recent sync errors",
-    "Recente synchronisatiefouten"
-  ],
-  [
-    "Last directory update",
-    "Laatste update van adreslijst"
-  ],
-  [
-    "No updates recorded",
-    "Geen updates geregistreerd"
-  ],
-  [
-    "Directory Sync",
-    "Adreslijstsynchronisatie"
-  ],
-  [
-    "Retry",
-    "Opnieuw proberen"
-  ],
-  [
-    "Tenant URL",
-    "Tenant-URL"
-  ],
-  [
-    "Secret Token",
-    "Geheim token"
   ],
   [
     "Successfully created {0} invites!",

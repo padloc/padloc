@@ -288,6 +288,74 @@
     "Space oluştur"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Bu Space için SCIM ile dizin eşitlemeyi etkinleştirmek istiyor musunuz? Üyeleri eşitlemek ve eklemek için Active Directory veya LDAP sunucunuza gireceğiniz benzersiz bir URL alacaksınız."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Dizin eşitlemeyi devre dışı bırakmak istiyor musunuz? Üyeleriniz artık otomatik olarak eşitlenmeyecek ve sağlanmayacak."
+  ],
+  [
+    "Confirm",
+    "Onayla"
+  ],
+  [
+    "Enable Directory Sync",
+    "Dizin Eşitlemeyi Etkinleştir"
+  ],
+  [
+    "Disable Directory Sync",
+    "Dizin Eşitlemeyi Devre Dışı Bırak"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Geçerli SCIM belirteci hemen devre dışı kalacak. Eşitlemeye devam etmek için kimlik sağlayıcınızın ayarlarına yeni belirteci girin."
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM belirtecini yenile"
+  ],
+  [
+    "Copy {0}",
+    "{0} kopyala"
+  ],
+  [
+    "Show secret token",
+    "Gizli belirteci göster"
+  ],
+  [
+    "Hide secret token",
+    "Gizli belirteci gizle"
+  ],
+  [
+    "Recent sync errors",
+    "Son eşitleme hataları"
+  ],
+  [
+    "Last directory update",
+    "Son dizin güncellemesi"
+  ],
+  [
+    "No updates recorded",
+    "Kayıtlı güncelleme yok"
+  ],
+  [
+    "Directory Sync",
+    "Dizin Eşitleme"
+  ],
+  [
+    "Tenant URL",
+    "Kiracı URL’si"
+  ],
+  [
+    "Secret Token",
+    "Gizli Belirteç"
+  ],
+  [
+    "Retry",
+    "Tekrar Dene"
+  ],
+  [
     "Export Data",
     "Verileri Dışa Aktar"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Davet edilen kişiye aşağıdaki onay kodunu ayrıca iletin:"
-  ],
-  [
-    "Confirm",
-    "Onayla"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Anahtarlar Yenilenemedi"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Bu Space için SCIM ile dizin eşitlemeyi etkinleştirmek istiyor musunuz? Üyeleri eşitlemek ve eklemek için Active Directory veya LDAP sunucunuza gireceğiniz benzersiz bir URL alacaksınız."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Dizin eşitlemeyi devre dışı bırakmak istiyor musunuz? Üyeleriniz artık otomatik olarak eşitlenmeyecek ve sağlanmayacak."
-  ],
-  [
-    "Enable Directory Sync",
-    "Dizin Eşitlemeyi Etkinleştir"
-  ],
-  [
-    "Disable Directory Sync",
-    "Dizin Eşitlemeyi Devre Dışı Bırak"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Geçerli SCIM belirteci hemen devre dışı kalacak. Eşitlemeye devam etmek için kimlik sağlayıcınızın ayarlarına yeni belirteci girin."
-  ],
-  [
-    "Rotate SCIM Token",
-    "SCIM belirtecini yenile"
-  ],
-  [
     "Security",
     "Güvenlik"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Space adını değiştir"
-  ],
-  [
-    "Copy {0}",
-    "{0} kopyala"
-  ],
-  [
-    "Show secret token",
-    "Gizli belirteci göster"
-  ],
-  [
-    "Hide secret token",
-    "Gizli belirteci gizle"
-  ],
-  [
-    "Recent sync errors",
-    "Son eşitleme hataları"
-  ],
-  [
-    "Last directory update",
-    "Son dizin güncellemesi"
-  ],
-  [
-    "No updates recorded",
-    "Kayıtlı güncelleme yok"
-  ],
-  [
-    "Directory Sync",
-    "Dizin Eşitleme"
-  ],
-  [
-    "Retry",
-    "Tekrar Dene"
-  ],
-  [
-    "Tenant URL",
-    "Kiracı URL’si"
-  ],
-  [
-    "Secret Token",
-    "Gizli Belirteç"
   ],
   [
     "Successfully created {0} invites!",

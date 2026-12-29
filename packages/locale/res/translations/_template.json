@@ -288,6 +288,74 @@
     ""
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    ""
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    ""
+  ],
+  [
+    "Confirm",
+    ""
+  ],
+  [
+    "Enable Directory Sync",
+    ""
+  ],
+  [
+    "Disable Directory Sync",
+    ""
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    ""
+  ],
+  [
+    "Rotate SCIM Token",
+    ""
+  ],
+  [
+    "Copy {0}",
+    ""
+  ],
+  [
+    "Show secret token",
+    ""
+  ],
+  [
+    "Hide secret token",
+    ""
+  ],
+  [
+    "Recent sync errors",
+    ""
+  ],
+  [
+    "Last directory update",
+    ""
+  ],
+  [
+    "No updates recorded",
+    ""
+  ],
+  [
+    "Directory Sync",
+    ""
+  ],
+  [
+    "Tenant URL",
+    ""
+  ],
+  [
+    "Secret Token",
+    ""
+  ],
+  [
+    "Retry",
+    ""
+  ],
+  [
     "Export Data",
     ""
   ],
@@ -793,10 +861,6 @@
   ],
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
-    ""
-  ],
-  [
-    "Confirm",
     ""
   ],
   [
@@ -1748,30 +1812,6 @@
     ""
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    ""
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    ""
-  ],
-  [
-    "Enable Directory Sync",
-    ""
-  ],
-  [
-    "Disable Directory Sync",
-    ""
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    ""
-  ],
-  [
-    "Rotate SCIM Token",
-    ""
-  ],
-  [
     "Security",
     ""
   ],
@@ -1793,46 +1833,6 @@
   ],
   [
     "Change Space Name",
-    ""
-  ],
-  [
-    "Copy {0}",
-    ""
-  ],
-  [
-    "Show secret token",
-    ""
-  ],
-  [
-    "Hide secret token",
-    ""
-  ],
-  [
-    "Recent sync errors",
-    ""
-  ],
-  [
-    "Last directory update",
-    ""
-  ],
-  [
-    "No updates recorded",
-    ""
-  ],
-  [
-    "Directory Sync",
-    ""
-  ],
-  [
-    "Retry",
-    ""
-  ],
-  [
-    "Tenant URL",
-    ""
-  ],
-  [
-    "Secret Token",
     ""
   ],
   [

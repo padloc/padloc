@@ -288,6 +288,74 @@
     "Opprett Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Vil du aktivere katalogsynkronisering via SCIM for dette Space? Du får en unik nettadresse som du angir på Active Directory- eller LDAP-serveren for å synkronisere og klargjøre medlemmer."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vil du deaktivere katalogsynkronisering? Medlemmene blir ikke lenger synkronisert og klargjort automatisk."
+  ],
+  [
+    "Confirm",
+    "Bekreft"
+  ],
+  [
+    "Enable Directory Sync",
+    "Aktiver katalogsynkronisering"
+  ],
+  [
+    "Disable Directory Sync",
+    "Deaktiver katalogsynkronisering"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Det nåværende SCIM-tokenet slutter å fungere umiddelbart. Legg inn det nye tokenet hos identitetsleverandøren din for å gjenoppta synkroniseringen."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Bytt SCIM-token"
+  ],
+  [
+    "Copy {0}",
+    "Kopier {0}"
+  ],
+  [
+    "Show secret token",
+    "Vis hemmelig token"
+  ],
+  [
+    "Hide secret token",
+    "Skjul hemmelig token"
+  ],
+  [
+    "Recent sync errors",
+    "Nylige synkroniseringsfeil"
+  ],
+  [
+    "Last directory update",
+    "Siste katalogoppdatering"
+  ],
+  [
+    "No updates recorded",
+    "Ingen registrerte oppdateringer"
+  ],
+  [
+    "Directory Sync",
+    "Katalogsynkronisering"
+  ],
+  [
+    "Tenant URL",
+    "URL for leier"
+  ],
+  [
+    "Secret Token",
+    "Hemmelig token"
+  ],
+  [
+    "Retry",
+    "Prøv igjen"
+  ],
+  [
     "Export Data",
     "Eksporter data"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Personen trenger også denne bekreftelseskoden. Send den separat:"
-  ],
-  [
-    "Confirm",
-    "Bekreft"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Nøkkelbyttet mislyktes"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Vil du aktivere katalogsynkronisering via SCIM for dette Space? Du får en unik nettadresse som du angir på Active Directory- eller LDAP-serveren for å synkronisere og klargjøre medlemmer."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Vil du deaktivere katalogsynkronisering? Medlemmene blir ikke lenger synkronisert og klargjort automatisk."
-  ],
-  [
-    "Enable Directory Sync",
-    "Aktiver katalogsynkronisering"
-  ],
-  [
-    "Disable Directory Sync",
-    "Deaktiver katalogsynkronisering"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Det nåværende SCIM-tokenet slutter å fungere umiddelbart. Legg inn det nye tokenet hos identitetsleverandøren din for å gjenoppta synkroniseringen."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Bytt SCIM-token"
-  ],
-  [
     "Security",
     "Sikkerhet"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Endre navn på Space"
-  ],
-  [
-    "Copy {0}",
-    "Kopier {0}"
-  ],
-  [
-    "Show secret token",
-    "Vis hemmelig token"
-  ],
-  [
-    "Hide secret token",
-    "Skjul hemmelig token"
-  ],
-  [
-    "Recent sync errors",
-    "Nylige synkroniseringsfeil"
-  ],
-  [
-    "Last directory update",
-    "Siste katalogoppdatering"
-  ],
-  [
-    "No updates recorded",
-    "Ingen registrerte oppdateringer"
-  ],
-  [
-    "Directory Sync",
-    "Katalogsynkronisering"
-  ],
-  [
-    "Retry",
-    "Prøv igjen"
-  ],
-  [
-    "Tenant URL",
-    "URL for leier"
-  ],
-  [
-    "Secret Token",
-    "Hemmelig token"
   ],
   [
     "Successfully created {0} invites!",

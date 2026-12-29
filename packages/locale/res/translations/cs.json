@@ -288,6 +288,74 @@
     "Vytvořit Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Zapnout pro tento Space synchronizaci adresáře přes SCIM? Získáte jedinečnou adresu URL, kterou zadáte na serveru Active Directory nebo LDAP pro synchronizaci a přidávání členů."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vypnout synchronizaci adresáře? Členové se už nebudou automaticky synchronizovat ani přidávat."
+  ],
+  [
+    "Confirm",
+    "Potvrdit"
+  ],
+  [
+    "Enable Directory Sync",
+    "Zapnout synchronizaci adresáře"
+  ],
+  [
+    "Disable Directory Sync",
+    "Vypnout synchronizaci adresáře"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Současný token SCIM okamžitě přestane fungovat. Chcete-li obnovit synchronizaci, nastavte u svého poskytovatele identity nový token."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Obnovit token SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Kopírovat {0}"
+  ],
+  [
+    "Show secret token",
+    "Zobrazit tajný token"
+  ],
+  [
+    "Hide secret token",
+    "Skrýt tajný token"
+  ],
+  [
+    "Recent sync errors",
+    "Nedávné chyby synchronizace"
+  ],
+  [
+    "Last directory update",
+    "Poslední aktualizace adresáře"
+  ],
+  [
+    "No updates recorded",
+    "Nebyly zaznamenány žádné aktualizace"
+  ],
+  [
+    "Directory Sync",
+    "Synchronizace adresáře"
+  ],
+  [
+    "Tenant URL",
+    "URL tenanta"
+  ],
+  [
+    "Secret Token",
+    "Tajný token"
+  ],
+  [
+    "Retry",
+    "Zkusit znovu"
+  ],
+  [
     "Export Data",
     "Exportovat data"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Pozvaná osoba potřebuje také následující potvrzovací kód. Předejte jí ho odděleně od pozvánky:"
-  ],
-  [
-    "Confirm",
-    "Potvrdit"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Výměna klíčů se nezdařila"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Zapnout pro tento Space synchronizaci adresáře přes SCIM? Získáte jedinečnou adresu URL, kterou zadáte na serveru Active Directory nebo LDAP pro synchronizaci a přidávání členů."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Vypnout synchronizaci adresáře? Členové se už nebudou automaticky synchronizovat ani přidávat."
-  ],
-  [
-    "Enable Directory Sync",
-    "Zapnout synchronizaci adresáře"
-  ],
-  [
-    "Disable Directory Sync",
-    "Vypnout synchronizaci adresáře"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Současný token SCIM okamžitě přestane fungovat. Chcete-li obnovit synchronizaci, nastavte u svého poskytovatele identity nový token."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Obnovit token SCIM"
-  ],
-  [
     "Security",
     "Zabezpečení"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Změnit název Space"
-  ],
-  [
-    "Copy {0}",
-    "Kopírovat {0}"
-  ],
-  [
-    "Show secret token",
-    "Zobrazit tajný token"
-  ],
-  [
-    "Hide secret token",
-    "Skrýt tajný token"
-  ],
-  [
-    "Recent sync errors",
-    "Nedávné chyby synchronizace"
-  ],
-  [
-    "Last directory update",
-    "Poslední aktualizace adresáře"
-  ],
-  [
-    "No updates recorded",
-    "Nebyly zaznamenány žádné aktualizace"
-  ],
-  [
-    "Directory Sync",
-    "Synchronizace adresáře"
-  ],
-  [
-    "Retry",
-    "Zkusit znovu"
-  ],
-  [
-    "Tenant URL",
-    "URL tenanta"
-  ],
-  [
-    "Secret Token",
-    "Tajný token"
   ],
   [
     "Successfully created {0} invites!",

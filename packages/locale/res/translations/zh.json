@@ -288,6 +288,74 @@
     "创建 Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "要为此 Space 启用 SCIM 目录同步吗？您将获得一个专属网址，可将其配置到 Active Directory 或 LDAP 服务器，用于同步成员和预配账户。"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "要停用目录同步吗？系统将不再自动同步成员和预配账户。"
+  ],
+  [
+    "Confirm",
+    "确认"
+  ],
+  [
+    "Enable Directory Sync",
+    "启用目录同步"
+  ],
+  [
+    "Disable Directory Sync",
+    "停用目录同步"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "当前 SCIM 令牌将立即失效。请在身份提供商的设置中输入新令牌以恢复同步。"
+  ],
+  [
+    "Rotate SCIM Token",
+    "更换 SCIM 令牌"
+  ],
+  [
+    "Copy {0}",
+    "复制{0}"
+  ],
+  [
+    "Show secret token",
+    "显示机密令牌"
+  ],
+  [
+    "Hide secret token",
+    "隐藏机密令牌"
+  ],
+  [
+    "Recent sync errors",
+    "最近的同步错误"
+  ],
+  [
+    "Last directory update",
+    "目录上次更新时间"
+  ],
+  [
+    "No updates recorded",
+    "暂无更新记录"
+  ],
+  [
+    "Directory Sync",
+    "目录同步"
+  ],
+  [
+    "Tenant URL",
+    "租户 URL"
+  ],
+  [
+    "Secret Token",
+    "私密令牌"
+  ],
+  [
+    "Retry",
+    "重试"
+  ],
+  [
     "Export Data",
     "导出数据"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "受邀者还需要以下确认码，请单独发送给对方："
-  ],
-  [
-    "Confirm",
-    "确认"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "密钥轮换失败"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "要为此 Space 启用 SCIM 目录同步吗？您将获得一个专属网址，可将其配置到 Active Directory 或 LDAP 服务器，用于同步成员和预配账户。"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "要停用目录同步吗？系统将不再自动同步成员和预配账户。"
-  ],
-  [
-    "Enable Directory Sync",
-    "启用目录同步"
-  ],
-  [
-    "Disable Directory Sync",
-    "停用目录同步"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "当前 SCIM 令牌将立即失效。请在身份提供商的设置中输入新令牌以恢复同步。"
-  ],
-  [
-    "Rotate SCIM Token",
-    "更换 SCIM 令牌"
-  ],
-  [
     "Security",
     "安全"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "更改 Space 名称"
-  ],
-  [
-    "Copy {0}",
-    "复制{0}"
-  ],
-  [
-    "Show secret token",
-    "显示机密令牌"
-  ],
-  [
-    "Hide secret token",
-    "隐藏机密令牌"
-  ],
-  [
-    "Recent sync errors",
-    "最近的同步错误"
-  ],
-  [
-    "Last directory update",
-    "目录上次更新时间"
-  ],
-  [
-    "No updates recorded",
-    "暂无更新记录"
-  ],
-  [
-    "Directory Sync",
-    "目录同步"
-  ],
-  [
-    "Retry",
-    "重试"
-  ],
-  [
-    "Tenant URL",
-    "租户 URL"
-  ],
-  [
-    "Secret Token",
-    "私密令牌"
   ],
   [
     "Successfully created {0} invites!",

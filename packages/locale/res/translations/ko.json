@@ -288,6 +288,74 @@
     "Space 만들기"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "이 Space에서 SCIM을 통한 디렉터리 동기화를 사용하시겠습니까? 멤버 동기화 및 프로비저닝을 위해 Active Directory 또는 LDAP 서버에 입력할 고유 URL이 제공됩니다."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "디렉터리 동기화를 사용 중지하시겠습니까? 멤버 자동 동기화 및 프로비저닝이 중지됩니다."
+  ],
+  [
+    "Confirm",
+    "확인"
+  ],
+  [
+    "Enable Directory Sync",
+    "디렉터리 동기화 활성화"
+  ],
+  [
+    "Disable Directory Sync",
+    "디렉터리 동기화 비활성화"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "현재 SCIM 토큰은 즉시 무효화됩니다. 동기화를 다시 시작하려면 ID 공급자에서 새 토큰을 설정하세요."
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM 토큰 재발급"
+  ],
+  [
+    "Copy {0}",
+    "{0} 복사"
+  ],
+  [
+    "Show secret token",
+    "비밀 토큰 표시"
+  ],
+  [
+    "Hide secret token",
+    "비밀 토큰 숨기기"
+  ],
+  [
+    "Recent sync errors",
+    "최근 동기화 오류"
+  ],
+  [
+    "Last directory update",
+    "마지막 디렉터리 업데이트"
+  ],
+  [
+    "No updates recorded",
+    "기록된 업데이트 없음"
+  ],
+  [
+    "Directory Sync",
+    "디렉터리 동기화"
+  ],
+  [
+    "Tenant URL",
+    "테넌트 URL"
+  ],
+  [
+    "Secret Token",
+    "비밀 토큰"
+  ],
+  [
+    "Retry",
+    "다시 시도"
+  ],
+  [
     "Export Data",
     "데이터 내보내기"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "아래 확인 코드도 필요합니다. 초대받은 사람에게 코드를 별도로 전달하세요."
-  ],
-  [
-    "Confirm",
-    "확인"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "키 교체 실패"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "이 Space에서 SCIM을 통한 디렉터리 동기화를 사용하시겠습니까? 멤버 동기화 및 프로비저닝을 위해 Active Directory 또는 LDAP 서버에 입력할 고유 URL이 제공됩니다."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "디렉터리 동기화를 사용 중지하시겠습니까? 멤버 자동 동기화 및 프로비저닝이 중지됩니다."
-  ],
-  [
-    "Enable Directory Sync",
-    "디렉터리 동기화 활성화"
-  ],
-  [
-    "Disable Directory Sync",
-    "디렉터리 동기화 비활성화"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "현재 SCIM 토큰은 즉시 무효화됩니다. 동기화를 다시 시작하려면 ID 공급자에서 새 토큰을 설정하세요."
-  ],
-  [
-    "Rotate SCIM Token",
-    "SCIM 토큰 재발급"
-  ],
-  [
     "Security",
     "보안"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Space 이름 변경"
-  ],
-  [
-    "Copy {0}",
-    "{0} 복사"
-  ],
-  [
-    "Show secret token",
-    "비밀 토큰 표시"
-  ],
-  [
-    "Hide secret token",
-    "비밀 토큰 숨기기"
-  ],
-  [
-    "Recent sync errors",
-    "최근 동기화 오류"
-  ],
-  [
-    "Last directory update",
-    "마지막 디렉터리 업데이트"
-  ],
-  [
-    "No updates recorded",
-    "기록된 업데이트 없음"
-  ],
-  [
-    "Directory Sync",
-    "디렉터리 동기화"
-  ],
-  [
-    "Retry",
-    "다시 시도"
-  ],
-  [
-    "Tenant URL",
-    "테넌트 URL"
-  ],
-  [
-    "Secret Token",
-    "비밀 토큰"
   ],
   [
     "Successfully created {0} invites!",

@@ -288,6 +288,74 @@
     "Crear Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "¿Quieres activar la sincronización de directorios mediante SCIM para este Space? Recibirás una URL única para tu servidor de Active Directory o LDAP que te permitirá sincronizar y aprovisionar miembros."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "¿Quieres desactivar la sincronización de directorios? Tus miembros ya no se sincronizarán ni se aprovisionarán automáticamente."
+  ],
+  [
+    "Confirm",
+    "Confirmar"
+  ],
+  [
+    "Enable Directory Sync",
+    "Activar sincronización de directorios"
+  ],
+  [
+    "Disable Directory Sync",
+    "Desactivar sincronización de directorios"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "El token SCIM actual dejará de funcionar de inmediato. Para reanudar la sincronización, introduce el nuevo token en la configuración de tu proveedor de identidad."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Renovar token SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Copiar {0}"
+  ],
+  [
+    "Show secret token",
+    "Mostrar token secreto"
+  ],
+  [
+    "Hide secret token",
+    "Ocultar token secreto"
+  ],
+  [
+    "Recent sync errors",
+    "Errores de sincronización recientes"
+  ],
+  [
+    "Last directory update",
+    "Última actualización del directorio"
+  ],
+  [
+    "No updates recorded",
+    "No se han registrado actualizaciones"
+  ],
+  [
+    "Directory Sync",
+    "Sincronización de directorios"
+  ],
+  [
+    "Tenant URL",
+    "URL del inquilino"
+  ],
+  [
+    "Secret Token",
+    "Token secreto"
+  ],
+  [
+    "Retry",
+    "Reintentar"
+  ],
+  [
     "Export Data",
     "Exportar datos"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "También necesitará este código de confirmación. Comunícaselo por separado:"
-  ],
-  [
-    "Confirm",
-    "Confirmar"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Error al renovar las claves"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "¿Quieres activar la sincronización de directorios mediante SCIM para este Space? Recibirás una URL única para tu servidor de Active Directory o LDAP que te permitirá sincronizar y aprovisionar miembros."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "¿Quieres desactivar la sincronización de directorios? Tus miembros ya no se sincronizarán ni se aprovisionarán automáticamente."
-  ],
-  [
-    "Enable Directory Sync",
-    "Activar sincronización de directorios"
-  ],
-  [
-    "Disable Directory Sync",
-    "Desactivar sincronización de directorios"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "El token SCIM actual dejará de funcionar de inmediato. Para reanudar la sincronización, introduce el nuevo token en la configuración de tu proveedor de identidad."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Renovar token SCIM"
-  ],
-  [
     "Security",
     "Seguridad"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Cambiar el nombre del Space"
-  ],
-  [
-    "Copy {0}",
-    "Copiar {0}"
-  ],
-  [
-    "Show secret token",
-    "Mostrar token secreto"
-  ],
-  [
-    "Hide secret token",
-    "Ocultar token secreto"
-  ],
-  [
-    "Recent sync errors",
-    "Errores de sincronización recientes"
-  ],
-  [
-    "Last directory update",
-    "Última actualización del directorio"
-  ],
-  [
-    "No updates recorded",
-    "No se han registrado actualizaciones"
-  ],
-  [
-    "Directory Sync",
-    "Sincronización de directorios"
-  ],
-  [
-    "Retry",
-    "Reintentar"
-  ],
-  [
-    "Tenant URL",
-    "URL del inquilino"
-  ],
-  [
-    "Secret Token",
-    "Token secreto"
   ],
   [
     "Successfully created {0} invites!",

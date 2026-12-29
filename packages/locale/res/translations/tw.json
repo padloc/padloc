@@ -288,6 +288,74 @@
     "建立 Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "要為此 Space 啟用 SCIM 目錄同步嗎？您將取得專屬網址，可在 Active Directory 或 LDAP 伺服器上設定以同步及佈建成員。"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "要停用目錄同步嗎？系統將不再自動同步及佈建成員。"
+  ],
+  [
+    "Confirm",
+    "確認"
+  ],
+  [
+    "Enable Directory Sync",
+    "啟用目錄同步"
+  ],
+  [
+    "Disable Directory Sync",
+    "停用目錄同步"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "目前的 SCIM 權杖將立即失效。請在身分識別提供者的設定中輸入新權杖，以恢復同步。"
+  ],
+  [
+    "Rotate SCIM Token",
+    "更換 SCIM 權杖"
+  ],
+  [
+    "Copy {0}",
+    "複製{0}"
+  ],
+  [
+    "Show secret token",
+    "顯示秘密權杖"
+  ],
+  [
+    "Hide secret token",
+    "隱藏秘密權杖"
+  ],
+  [
+    "Recent sync errors",
+    "最近的同步錯誤"
+  ],
+  [
+    "Last directory update",
+    "目錄上次更新時間"
+  ],
+  [
+    "No updates recorded",
+    "尚無更新紀錄"
+  ],
+  [
+    "Directory Sync",
+    "目錄同步"
+  ],
+  [
+    "Tenant URL",
+    "租用戶 URL"
+  ],
+  [
+    "Secret Token",
+    "秘密權杖"
+  ],
+  [
+    "Retry",
+    "重試"
+  ],
+  [
     "Export Data",
     "匯出資料"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "受邀者也需要以下確認碼，請另外傳送給對方："
-  ],
-  [
-    "Confirm",
-    "確認"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "金鑰輪替失敗"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "要為此 Space 啟用 SCIM 目錄同步嗎？您將取得專屬網址，可在 Active Directory 或 LDAP 伺服器上設定以同步及佈建成員。"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "要停用目錄同步嗎？系統將不再自動同步及佈建成員。"
-  ],
-  [
-    "Enable Directory Sync",
-    "啟用目錄同步"
-  ],
-  [
-    "Disable Directory Sync",
-    "停用目錄同步"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "目前的 SCIM 權杖將立即失效。請在身分識別提供者的設定中輸入新權杖，以恢復同步。"
-  ],
-  [
-    "Rotate SCIM Token",
-    "更換 SCIM 權杖"
-  ],
-  [
     "Security",
     "安全"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "變更 Space 名稱"
-  ],
-  [
-    "Copy {0}",
-    "複製{0}"
-  ],
-  [
-    "Show secret token",
-    "顯示秘密權杖"
-  ],
-  [
-    "Hide secret token",
-    "隱藏秘密權杖"
-  ],
-  [
-    "Recent sync errors",
-    "最近的同步錯誤"
-  ],
-  [
-    "Last directory update",
-    "目錄上次更新時間"
-  ],
-  [
-    "No updates recorded",
-    "尚無更新紀錄"
-  ],
-  [
-    "Directory Sync",
-    "目錄同步"
-  ],
-  [
-    "Retry",
-    "重試"
-  ],
-  [
-    "Tenant URL",
-    "租用戶 URL"
-  ],
-  [
-    "Secret Token",
-    "秘密權杖"
   ],
   [
     "Successfully created {0} invites!",

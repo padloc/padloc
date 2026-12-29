@@ -288,6 +288,74 @@
     "Δημιουργία Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Να ενεργοποιηθεί ο συγχρονισμός καταλόγου μέσω SCIM για αυτό το Space; Θα λάβετε μια μοναδική διεύθυνση URL για τον διακομιστή Active Directory ή LDAP, ώστε να συγχρονίζετε και να προσθέτετε μέλη."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Να απενεργοποιηθεί ο συγχρονισμός καταλόγου; Τα μέλη δεν θα συγχρονίζονται και δεν θα προστίθενται πλέον αυτόματα."
+  ],
+  [
+    "Confirm",
+    "Επιβεβαίωση"
+  ],
+  [
+    "Enable Directory Sync",
+    "Ενεργοποίηση συγχρονισμού καταλόγου"
+  ],
+  [
+    "Disable Directory Sync",
+    "Απενεργοποίηση συγχρονισμού καταλόγου"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Το τρέχον διακριτικό SCIM θα πάψει να λειτουργεί αμέσως. Για να συνεχιστεί ο συγχρονισμός, καταχωρίστε το νέο διακριτικό στον πάροχο ταυτότητάς σας."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Ανανέωση διακριτικού SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Αντιγραφή {0}"
+  ],
+  [
+    "Show secret token",
+    "Εμφάνιση μυστικού διακριτικού"
+  ],
+  [
+    "Hide secret token",
+    "Απόκρυψη μυστικού διακριτικού"
+  ],
+  [
+    "Recent sync errors",
+    "Πρόσφατα σφάλματα συγχρονισμού"
+  ],
+  [
+    "Last directory update",
+    "Τελευταία ενημέρωση καταλόγου"
+  ],
+  [
+    "No updates recorded",
+    "Δεν έχουν καταγραφεί ενημερώσεις"
+  ],
+  [
+    "Directory Sync",
+    "Συγχρονισμός καταλόγου"
+  ],
+  [
+    "Tenant URL",
+    "URL μισθωτή"
+  ],
+  [
+    "Secret Token",
+    "Μυστικό διακριτικό"
+  ],
+  [
+    "Retry",
+    "Δοκιμάστε ξανά"
+  ],
+  [
     "Export Data",
     "Εξαγωγή δεδομένων"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Θα χρειαστεί επίσης ο ακόλουθος κωδικός επιβεβαίωσης. Στείλτε τον χωριστά από την πρόσκληση:"
-  ],
-  [
-    "Confirm",
-    "Επιβεβαίωση"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Αποτυχία αντικατάστασης κλειδιών"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Να ενεργοποιηθεί ο συγχρονισμός καταλόγου μέσω SCIM για αυτό το Space; Θα λάβετε μια μοναδική διεύθυνση URL για τον διακομιστή Active Directory ή LDAP, ώστε να συγχρονίζετε και να προσθέτετε μέλη."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Να απενεργοποιηθεί ο συγχρονισμός καταλόγου; Τα μέλη δεν θα συγχρονίζονται και δεν θα προστίθενται πλέον αυτόματα."
-  ],
-  [
-    "Enable Directory Sync",
-    "Ενεργοποίηση συγχρονισμού καταλόγου"
-  ],
-  [
-    "Disable Directory Sync",
-    "Απενεργοποίηση συγχρονισμού καταλόγου"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Το τρέχον διακριτικό SCIM θα πάψει να λειτουργεί αμέσως. Για να συνεχιστεί ο συγχρονισμός, καταχωρίστε το νέο διακριτικό στον πάροχο ταυτότητάς σας."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Ανανέωση διακριτικού SCIM"
-  ],
-  [
     "Security",
     "Ασφάλεια"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Αλλαγή ονόματος Space"
-  ],
-  [
-    "Copy {0}",
-    "Αντιγραφή {0}"
-  ],
-  [
-    "Show secret token",
-    "Εμφάνιση μυστικού διακριτικού"
-  ],
-  [
-    "Hide secret token",
-    "Απόκρυψη μυστικού διακριτικού"
-  ],
-  [
-    "Recent sync errors",
-    "Πρόσφατα σφάλματα συγχρονισμού"
-  ],
-  [
-    "Last directory update",
-    "Τελευταία ενημέρωση καταλόγου"
-  ],
-  [
-    "No updates recorded",
-    "Δεν έχουν καταγραφεί ενημερώσεις"
-  ],
-  [
-    "Directory Sync",
-    "Συγχρονισμός καταλόγου"
-  ],
-  [
-    "Retry",
-    "Δοκιμάστε ξανά"
-  ],
-  [
-    "Tenant URL",
-    "URL μισθωτή"
-  ],
-  [
-    "Secret Token",
-    "Μυστικό διακριτικό"
   ],
   [
     "Successfully created {0} invites!",

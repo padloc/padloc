@@ -288,6 +288,74 @@
     "Créer un Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Voulez-vous activer la synchronisation d’annuaire via SCIM pour ce Space ? Vous recevrez une URL unique à fournir à votre serveur Active Directory ou LDAP pour synchroniser et provisionner les membres."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Voulez-vous désactiver la synchronisation d’annuaire ? Vos membres ne seront plus synchronisés ni provisionnés automatiquement."
+  ],
+  [
+    "Confirm",
+    "Confirmer"
+  ],
+  [
+    "Enable Directory Sync",
+    "Activer la synchronisation d’annuaire"
+  ],
+  [
+    "Disable Directory Sync",
+    "Désactiver la synchronisation d’annuaire"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Le jeton SCIM actuel cessera immédiatement de fonctionner. Pour reprendre la synchronisation, renseignez le nouveau jeton auprès de votre fournisseur d’identité."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Renouveler le jeton SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Copier {0}"
+  ],
+  [
+    "Show secret token",
+    "Afficher le jeton secret"
+  ],
+  [
+    "Hide secret token",
+    "Masquer le jeton secret"
+  ],
+  [
+    "Recent sync errors",
+    "Erreurs de synchronisation récentes"
+  ],
+  [
+    "Last directory update",
+    "Dernière mise à jour de l’annuaire"
+  ],
+  [
+    "No updates recorded",
+    "Aucune mise à jour enregistrée"
+  ],
+  [
+    "Directory Sync",
+    "Synchronisation d’annuaire"
+  ],
+  [
+    "Tenant URL",
+    "URL du locataire"
+  ],
+  [
+    "Secret Token",
+    "Jeton secret"
+  ],
+  [
+    "Retry",
+    "Réessayer"
+  ],
+  [
     "Export Data",
     "Exporter les données"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "La personne invitée aura aussi besoin du code de confirmation suivant. Communiquez-le-lui séparément :"
-  ],
-  [
-    "Confirm",
-    "Confirmer"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Échec du renouvellement des clés"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Voulez-vous activer la synchronisation d’annuaire via SCIM pour ce Space ? Vous recevrez une URL unique à fournir à votre serveur Active Directory ou LDAP pour synchroniser et provisionner les membres."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Voulez-vous désactiver la synchronisation d’annuaire ? Vos membres ne seront plus synchronisés ni provisionnés automatiquement."
-  ],
-  [
-    "Enable Directory Sync",
-    "Activer la synchronisation d’annuaire"
-  ],
-  [
-    "Disable Directory Sync",
-    "Désactiver la synchronisation d’annuaire"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Le jeton SCIM actuel cessera immédiatement de fonctionner. Pour reprendre la synchronisation, renseignez le nouveau jeton auprès de votre fournisseur d’identité."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Renouveler le jeton SCIM"
-  ],
-  [
     "Security",
     "Sécurité"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Modifier le nom du Space"
-  ],
-  [
-    "Copy {0}",
-    "Copier {0}"
-  ],
-  [
-    "Show secret token",
-    "Afficher le jeton secret"
-  ],
-  [
-    "Hide secret token",
-    "Masquer le jeton secret"
-  ],
-  [
-    "Recent sync errors",
-    "Erreurs de synchronisation récentes"
-  ],
-  [
-    "Last directory update",
-    "Dernière mise à jour de l’annuaire"
-  ],
-  [
-    "No updates recorded",
-    "Aucune mise à jour enregistrée"
-  ],
-  [
-    "Directory Sync",
-    "Synchronisation d’annuaire"
-  ],
-  [
-    "Retry",
-    "Réessayer"
-  ],
-  [
-    "Tenant URL",
-    "URL du locataire"
-  ],
-  [
-    "Secret Token",
-    "Jeton secret"
   ],
   [
     "Successfully created {0} invites!",

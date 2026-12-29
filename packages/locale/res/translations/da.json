@@ -288,6 +288,74 @@
     "Opret Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Vil du aktivere katalogsynkronisering via SCIM for dette Space? Du får en unik URL, som du angiver på din Active Directory- eller LDAP-server for at synkronisere og klargøre medlemmer."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vil du deaktivere katalogsynkronisering? Medlemmerne bliver ikke længere synkroniseret og klargjort automatisk."
+  ],
+  [
+    "Confirm",
+    "Bekræft"
+  ],
+  [
+    "Enable Directory Sync",
+    "Aktivér katalogsynkronisering"
+  ],
+  [
+    "Disable Directory Sync",
+    "Deaktivér katalogsynkronisering"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Det nuværende SCIM-token holder straks op med at virke. Angiv det nye token hos din identitetsudbyder for at genoptage synkroniseringen."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Udskift SCIM-token"
+  ],
+  [
+    "Copy {0}",
+    "Kopiér {0}"
+  ],
+  [
+    "Show secret token",
+    "Vis hemmeligt token"
+  ],
+  [
+    "Hide secret token",
+    "Skjul hemmeligt token"
+  ],
+  [
+    "Recent sync errors",
+    "Seneste synkroniseringsfejl"
+  ],
+  [
+    "Last directory update",
+    "Seneste katalogopdatering"
+  ],
+  [
+    "No updates recorded",
+    "Ingen registrerede opdateringer"
+  ],
+  [
+    "Directory Sync",
+    "Katalogsynkronisering"
+  ],
+  [
+    "Tenant URL",
+    "URL til lejer"
+  ],
+  [
+    "Secret Token",
+    "Hemmeligt token"
+  ],
+  [
+    "Retry",
+    "Prøv igen"
+  ],
+  [
     "Export Data",
     "Eksportér data"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Personen skal også bruge følgende bekræftelseskode. Send den separat:"
-  ],
-  [
-    "Confirm",
-    "Bekræft"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Udskiftning af nøgler mislykkedes"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Vil du aktivere katalogsynkronisering via SCIM for dette Space? Du får en unik URL, som du angiver på din Active Directory- eller LDAP-server for at synkronisere og klargøre medlemmer."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Vil du deaktivere katalogsynkronisering? Medlemmerne bliver ikke længere synkroniseret og klargjort automatisk."
-  ],
-  [
-    "Enable Directory Sync",
-    "Aktivér katalogsynkronisering"
-  ],
-  [
-    "Disable Directory Sync",
-    "Deaktivér katalogsynkronisering"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Det nuværende SCIM-token holder straks op med at virke. Angiv det nye token hos din identitetsudbyder for at genoptage synkroniseringen."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Udskift SCIM-token"
-  ],
-  [
     "Security",
     "Sikkerhed"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Skift navn på Space"
-  ],
-  [
-    "Copy {0}",
-    "Kopiér {0}"
-  ],
-  [
-    "Show secret token",
-    "Vis hemmeligt token"
-  ],
-  [
-    "Hide secret token",
-    "Skjul hemmeligt token"
-  ],
-  [
-    "Recent sync errors",
-    "Seneste synkroniseringsfejl"
-  ],
-  [
-    "Last directory update",
-    "Seneste katalogopdatering"
-  ],
-  [
-    "No updates recorded",
-    "Ingen registrerede opdateringer"
-  ],
-  [
-    "Directory Sync",
-    "Katalogsynkronisering"
-  ],
-  [
-    "Retry",
-    "Prøv igen"
-  ],
-  [
-    "Tenant URL",
-    "URL til lejer"
-  ],
-  [
-    "Secret Token",
-    "Hemmeligt token"
   ],
   [
     "Successfully created {0} invites!",

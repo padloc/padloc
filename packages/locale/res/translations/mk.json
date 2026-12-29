@@ -288,6 +288,74 @@
     "Создај Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Дали сакате да вклучите синхронизација на директориумот преку SCIM за овој Space? Ќе добиете единствена URL-адреса за вашиот Active Directory или LDAP сервер за синхронизација и додавање членови."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Да се исклучи синхронизацијата на директориумот? Членовите веќе нема автоматски да се синхронизираат и додаваат."
+  ],
+  [
+    "Confirm",
+    "Потврди"
+  ],
+  [
+    "Enable Directory Sync",
+    "Вклучи синхронизација на директориумот"
+  ],
+  [
+    "Disable Directory Sync",
+    "Исклучи синхронизација на директориумот"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Тековниот токен за SCIM веднаш ќе престане да работи. За да продолжи синхронизацијата, внесете го новиот токен кај вашиот давател на услуги за идентитет."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Обнови го токенот за SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Копирај {0}"
+  ],
+  [
+    "Show secret token",
+    "Прикажи го тајниот токен"
+  ],
+  [
+    "Hide secret token",
+    "Скриј го тајниот токен"
+  ],
+  [
+    "Recent sync errors",
+    "Неодамнешни грешки при синхронизацијата"
+  ],
+  [
+    "Last directory update",
+    "Последно ажурирање на директориумот"
+  ],
+  [
+    "No updates recorded",
+    "Нема евидентирани ажурирања"
+  ],
+  [
+    "Directory Sync",
+    "Синхронизација на директориумот"
+  ],
+  [
+    "Tenant URL",
+    "URL на клиентот"
+  ],
+  [
+    "Secret Token",
+    "Таен токен"
+  ],
+  [
+    "Retry",
+    "Обиди се повторно"
+  ],
+  [
     "Export Data",
     "Извези податоци"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "За потврда е потребен и следниов код. Испратете го одделно од поканата:"
-  ],
-  [
-    "Confirm",
-    "Потврди"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Ротацијата на клучевите не успеа"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Дали сакате да вклучите синхронизација на директориумот преку SCIM за овој Space? Ќе добиете единствена URL-адреса за вашиот Active Directory или LDAP сервер за синхронизација и додавање членови."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Да се исклучи синхронизацијата на директориумот? Членовите веќе нема автоматски да се синхронизираат и додаваат."
-  ],
-  [
-    "Enable Directory Sync",
-    "Вклучи синхронизација на директориумот"
-  ],
-  [
-    "Disable Directory Sync",
-    "Исклучи синхронизација на директориумот"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Тековниот токен за SCIM веднаш ќе престане да работи. За да продолжи синхронизацијата, внесете го новиот токен кај вашиот давател на услуги за идентитет."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Обнови го токенот за SCIM"
-  ],
-  [
     "Security",
     "Безбедност"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Промени име на Space"
-  ],
-  [
-    "Copy {0}",
-    "Копирај {0}"
-  ],
-  [
-    "Show secret token",
-    "Прикажи го тајниот токен"
-  ],
-  [
-    "Hide secret token",
-    "Скриј го тајниот токен"
-  ],
-  [
-    "Recent sync errors",
-    "Неодамнешни грешки при синхронизацијата"
-  ],
-  [
-    "Last directory update",
-    "Последно ажурирање на директориумот"
-  ],
-  [
-    "No updates recorded",
-    "Нема евидентирани ажурирања"
-  ],
-  [
-    "Directory Sync",
-    "Синхронизација на директориумот"
-  ],
-  [
-    "Retry",
-    "Обиди се повторно"
-  ],
-  [
-    "Tenant URL",
-    "URL на клиентот"
-  ],
-  [
-    "Secret Token",
-    "Таен токен"
   ],
   [
     "Successfully created {0} invites!",

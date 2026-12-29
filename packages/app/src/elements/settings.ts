@@ -5,11 +5,10 @@ import { narrowWidth } from "../styles/config";
 import { View } from "./view";
 import "./icon";
 import "./randomart";
-import { Scroller } from "./scroller";
 import "./scroller";
 import "./button";
 import "./list";
-import { customElement, query, state } from "lit/decorators.js";
+import { customElement, state } from "lit/decorators.js";
 import { css, html } from "lit";
 import "./select";
 import { Routing } from "../mixins/routing";
@@ -31,9 +30,6 @@ export class Settings extends StateMixin(Routing(View)) {
     @state()
     private _page?: string;
 
-    @query(".menu > pl-scroller")
-    private _menuScroller?: Scroller;
-
     private get _isWebExtension() {
         // Not very clean, but it'll do for now
         return this.app.state.device.description.includes("extension");
@@ -51,9 +47,6 @@ export class Settings extends StateMixin(Routing(View)) {
         }
 
         this._page = page;
-        if (page === "security" && this._menuScroller?.scrollTop) {
-            this._menuScroller.scrollImmediately(-this._menuScroller.scrollTop);
-        }
     }
 
     shouldUpdate() {
@@ -63,14 +56,8 @@ export class Settings extends StateMixin(Routing(View)) {
     static styles = [
         ...View.styles,
         css`
-            .menu > pl-scroller {
-                /* Only the inner list should scroll, not the wrapper around its shadows. */
-                min-height: 0;
-                overflow: clip;
-            }
-
             nav {
-                padding: var(--spacing);
+                padding-inline: var(--spacing);
             }
 
             .menu-item {

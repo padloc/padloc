@@ -288,6 +288,74 @@
     "Создать Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Включить синхронизацию каталогов через SCIM для этого Space? Вы получите уникальный URL для настройки синхронизации и добавления участников на сервере Active Directory или LDAP."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Отключить синхронизацию каталогов? Участники больше не будут синхронизироваться и добавляться автоматически."
+  ],
+  [
+    "Confirm",
+    "Подтвердить"
+  ],
+  [
+    "Enable Directory Sync",
+    "Включить синхронизацию каталогов"
+  ],
+  [
+    "Disable Directory Sync",
+    "Отключить синхронизацию каталогов"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Текущий токен SCIM сразу перестанет действовать. Чтобы возобновить синхронизацию, укажите новый токен в настройках поставщика удостоверений."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Заменить токен SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Копировать {0}"
+  ],
+  [
+    "Show secret token",
+    "Показать секретный токен"
+  ],
+  [
+    "Hide secret token",
+    "Скрыть секретный токен"
+  ],
+  [
+    "Recent sync errors",
+    "Последние ошибки синхронизации"
+  ],
+  [
+    "Last directory update",
+    "Последнее обновление каталога"
+  ],
+  [
+    "No updates recorded",
+    "Обновления не зарегистрированы"
+  ],
+  [
+    "Directory Sync",
+    "Синхронизация каталогов"
+  ],
+  [
+    "Tenant URL",
+    "URL клиента"
+  ],
+  [
+    "Secret Token",
+    "Секретный токен"
+  ],
+  [
+    "Retry",
+    "Повторить"
+  ],
+  [
     "Export Data",
     "Экспортировать данные"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Также понадобится следующий код подтверждения. Передайте его отдельно от приглашения:"
-  ],
-  [
-    "Confirm",
-    "Подтвердить"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Не удалось сменить ключи"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Включить синхронизацию каталогов через SCIM для этого Space? Вы получите уникальный URL для настройки синхронизации и добавления участников на сервере Active Directory или LDAP."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Отключить синхронизацию каталогов? Участники больше не будут синхронизироваться и добавляться автоматически."
-  ],
-  [
-    "Enable Directory Sync",
-    "Включить синхронизацию каталогов"
-  ],
-  [
-    "Disable Directory Sync",
-    "Отключить синхронизацию каталогов"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Текущий токен SCIM сразу перестанет действовать. Чтобы возобновить синхронизацию, укажите новый токен в настройках поставщика удостоверений."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Заменить токен SCIM"
-  ],
-  [
     "Security",
     "Безопасность"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Изменить название Space"
-  ],
-  [
-    "Copy {0}",
-    "Копировать {0}"
-  ],
-  [
-    "Show secret token",
-    "Показать секретный токен"
-  ],
-  [
-    "Hide secret token",
-    "Скрыть секретный токен"
-  ],
-  [
-    "Recent sync errors",
-    "Последние ошибки синхронизации"
-  ],
-  [
-    "Last directory update",
-    "Последнее обновление каталога"
-  ],
-  [
-    "No updates recorded",
-    "Обновления не зарегистрированы"
-  ],
-  [
-    "Directory Sync",
-    "Синхронизация каталогов"
-  ],
-  [
-    "Retry",
-    "Повторить"
-  ],
-  [
-    "Tenant URL",
-    "URL клиента"
-  ],
-  [
-    "Secret Token",
-    "Секретный токен"
   ],
   [
     "Successfully created {0} invites!",

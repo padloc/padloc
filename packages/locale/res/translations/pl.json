@@ -288,6 +288,74 @@
     "Utwórz Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Czy chcesz włączyć synchronizację katalogów przez SCIM dla tego Space? Otrzymasz unikalny adres URL do skonfigurowania na serwerze Active Directory lub LDAP w celu synchronizacji i dodawania członków."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Wyłączyć synchronizację katalogów? Członkowie nie będą już automatycznie synchronizowani ani dodawani."
+  ],
+  [
+    "Confirm",
+    "Potwierdź"
+  ],
+  [
+    "Enable Directory Sync",
+    "Włącz synchronizację katalogów"
+  ],
+  [
+    "Disable Directory Sync",
+    "Wyłącz synchronizację katalogów"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Obecny token SCIM natychmiast przestanie działać. Aby wznowić synchronizację, wprowadź nowy token w ustawieniach dostawcy tożsamości."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Wymień token SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Kopiuj {0}"
+  ],
+  [
+    "Show secret token",
+    "Pokaż tajny token"
+  ],
+  [
+    "Hide secret token",
+    "Ukryj tajny token"
+  ],
+  [
+    "Recent sync errors",
+    "Ostatnie błędy synchronizacji"
+  ],
+  [
+    "Last directory update",
+    "Ostatnia aktualizacja katalogu"
+  ],
+  [
+    "No updates recorded",
+    "Brak zarejestrowanych aktualizacji"
+  ],
+  [
+    "Directory Sync",
+    "Synchronizacja katalogów"
+  ],
+  [
+    "Tenant URL",
+    "Adres URL dzierżawy"
+  ],
+  [
+    "Secret Token",
+    "Sekretny token"
+  ],
+  [
+    "Retry",
+    "Spróbuj ponownie"
+  ],
+  [
     "Export Data",
     "Eksportuj dane"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Potrzebny będzie też poniższy kod potwierdzający. Przekaż go osobno:"
-  ],
-  [
-    "Confirm",
-    "Potwierdź"
   ],
   [
     "Add Member",
@@ -1748,30 +1812,6 @@
     "Nie udało się zmienić kluczy"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Czy chcesz włączyć synchronizację katalogów przez SCIM dla tego Space? Otrzymasz unikalny adres URL do skonfigurowania na serwerze Active Directory lub LDAP w celu synchronizacji i dodawania członków."
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Wyłączyć synchronizację katalogów? Członkowie nie będą już automatycznie synchronizowani ani dodawani."
-  ],
-  [
-    "Enable Directory Sync",
-    "Włącz synchronizację katalogów"
-  ],
-  [
-    "Disable Directory Sync",
-    "Wyłącz synchronizację katalogów"
-  ],
-  [
-    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
-    "Obecny token SCIM natychmiast przestanie działać. Aby wznowić synchronizację, wprowadź nowy token w ustawieniach dostawcy tożsamości."
-  ],
-  [
-    "Rotate SCIM Token",
-    "Wymień token SCIM"
-  ],
-  [
     "Security",
     "Bezpieczeństwo"
   ],
@@ -1794,46 +1834,6 @@
   [
     "Change Space Name",
     "Zmień nazwę Space"
-  ],
-  [
-    "Copy {0}",
-    "Kopiuj {0}"
-  ],
-  [
-    "Show secret token",
-    "Pokaż tajny token"
-  ],
-  [
-    "Hide secret token",
-    "Ukryj tajny token"
-  ],
-  [
-    "Recent sync errors",
-    "Ostatnie błędy synchronizacji"
-  ],
-  [
-    "Last directory update",
-    "Ostatnia aktualizacja katalogu"
-  ],
-  [
-    "No updates recorded",
-    "Brak zarejestrowanych aktualizacji"
-  ],
-  [
-    "Directory Sync",
-    "Synchronizacja katalogów"
-  ],
-  [
-    "Retry",
-    "Spróbuj ponownie"
-  ],
-  [
-    "Tenant URL",
-    "Adres URL dzierżawy"
-  ],
-  [
-    "Secret Token",
-    "Sekretny token"
   ],
   [
     "Successfully created {0} invites!",
