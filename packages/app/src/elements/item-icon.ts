@@ -43,6 +43,7 @@ export class ItemIcon extends LitElement {
             img {
                 width: 1.3em;
                 height: 1.3em;
+                filter: var(--favicon-filter, none);
             }
         `,
     ];

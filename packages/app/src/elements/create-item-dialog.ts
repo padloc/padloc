@@ -8,7 +8,7 @@ import { Dialog } from "./dialog";
 import "./button";
 import { customElement, query, state } from "lit/decorators.js";
 import { css, html } from "lit";
-import "./icon";
+import "./item-icon";
 import { checkFeatureDisabled } from "../lib/provisioning";
 
 @customElement("pl-create-item-dialog")
@@ -37,11 +37,6 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
             :host {
                 --pl-dialog-max-width: 26em;
             }
-
-            .template-icon {
-                width: 1.2em;
-                height: 1.2em;
-            }
         `,
     ];
 
@@ -65,7 +60,7 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
                         .options=${templates.map((template) => {
                             const label = template.toString();
                             const icon = template.iconSrc
-                                ? html`<img class="template-icon" src=${template.iconSrc} alt="" />`
+                                ? html`<pl-item-icon icon=${template.icon} favicon=${template.iconSrc}></pl-item-icon>`
                                 : template.icon;
                             return { value: template, label, content: optionRow(icon, label) };
                         })}
