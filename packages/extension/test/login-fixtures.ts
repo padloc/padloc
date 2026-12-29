@@ -21,6 +21,39 @@ export const loginFixtures: [name: string, html: string, expected: Outcome][] = 
     ["email without intent", form(address), "no-login-evidence"],
     ["nearby login heading", emailStep(), "email"],
     [
+        "shared form with explicit login",
+        form(pair + '<input type="submit" value="Sign in">', 'id="SignupSignin"'),
+        "login",
+    ],
+    ["shared form without login action", form(pair + next, 'id="SignupSignin"'), "other-purpose"],
+    [
+        "shared form with a registration heading",
+        form("<h1>Create an account</h1>" + pair + "<button>Sign in</button>", 'id="SignupSignin"'),
+        "other-purpose",
+    ],
+    ["shared registration form", form(pair + "<button>Sign up</button>", 'id="SignupSignin"'), "other-purpose"],
+    [
+        "shared form with conflicting submitters",
+        form(pair + "<button>Sign in</button><button>Register</button>", 'id="SignupSignin"'),
+        "other-purpose",
+    ],
+    [
+        "registration destination",
+        form(pair + "<button>Sign in</button>", 'id="SignupSignin" action="/register"'),
+        "other-purpose",
+    ],
+    ["registration id", form(pair + "<button>Sign in</button>", 'id="Signup"'), "other-purpose"],
+    [
+        "email alongside login with SSO",
+        form(address + "<button>Continue with email</button><button>Log in with SSO</button>"),
+        "email",
+    ],
+    [
+        "email alongside registration with SSO",
+        form(address + "<button>Continue with email</button><button>Sign up with SSO</button>"),
+        "no-login-evidence",
+    ],
+    [
         "joint step with a non-navigating action",
         form("<p>Sign up or log in</p>" + address + '<a role="button">Continue with email</a>'),
         "email",
@@ -97,6 +130,7 @@ export const loginFixtures: [name: string, html: string, expected: Outcome][] = 
 ];
 
 export const emailFirstFixtures = [
+    ["<h1>Enter your email to sign in or create an account</h1>", address, "Continue"],
     [
         "<h2>Log in to your account</h2>",
         '<label>Email Address<input name="username" autocomplete="email"></label>',

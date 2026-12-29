@@ -1875,6 +1875,29 @@ describe("autofill document", () => {
         assert.deepEqual(launcherPlacement(field, host), { left: 154, top: 38 });
     });
 
+    it("keeps the launcher clear of adjacent controls, including on short and RTL inputs", () => {
+        document.body.innerHTML = '<div><input type="password"><button type="button">Reveal</button><a>Help</a></div>';
+        const field = document.querySelector("input")!;
+        const reveal = document.querySelector("button")!;
+        const host = document.createElement("span");
+        const box = (left: number, width: number, height: number) =>
+            ({ left, top: 60 - height / 2, bottom: 60 + height / 2, right: left + width, width, height } as DOMRect);
+        field.getBoundingClientRect = () => box(50, 290, 17);
+        reveal.getBoundingClientRect = () => box(352, 32, 32);
+        const blocked = document.querySelector("a")!;
+        document.elementsFromPoint = (x) => [host, x >= 352 && x <= 384 ? reveal : document.body];
+        assert.deepEqual(launcherPlacement(field, host), { left: 388, top: 47 });
+        document.elementsFromPoint = (x) => [host, x < 50 ? document.body : x <= 384 ? reveal : blocked];
+        assert.deepEqual(launcherPlacement(field, host), { left: 20, top: 47 });
+        document.elementsFromPoint = () => [host, blocked];
+        assert.deepEqual(launcherPlacement(field, host), { reason: "no-room-for-icon" });
+        field.style.direction = "rtl";
+        field.getBoundingClientRect = () => box(100, 290, 40);
+        reveal.getBoundingClientRect = () => box(60, 36, 36);
+        document.elementsFromPoint = (x) => [host, x > 55 ? reveal : document.body];
+        assert.deepEqual(launcherPlacement(field, host), { left: 30, top: 47 });
+    });
+
     it("requires focus to choose between recognized forms", () => {
         document.body.innerHTML = '<form><input><input type="password"></form>'.repeat(2);
         assert.deepEqual(resolveLogin(), { reason: "ambiguous-forms" });
@@ -2111,6 +2134,48 @@ describe("autofill document", () => {
                 assert.equal(stale({ username: "other@example.com" }), "changed");
                 assert.equal(detectLogin(), undefined);
             }
+        }
+    });
+
+    it("requires a local login action and independent evidence for a standalone email field", () => {
+        const field = '<input type="text" autocomplete="email" aria-label="Work email">';
+        const title = "<h1>Log in to your account</h1>";
+        const next = "<button>Next</button>";
+        for (const html of [
+            field + next,
+            title + field,
+            title + field + "<button hidden>Next</button>",
+            title + field + next + "<button>Register</button>",
+            title + field + next + '<button formaction="/submit">Help</button>',
+            title + "<section>" + field + next + "</section>",
+            title + field + next + "<textarea></textarea>",
+            title + field + next + "<div contenteditable></div>",
+            title + field.replace("Work email", "Billing email") + next,
+            title + field.replace("email", "off") + next,
+            "<h1>Reset password</h1>" + field + next,
+            "<h1>Welcome back</h1>" + field + next,
+        ]) {
+            document.body.innerHTML = "<main>" + html + "</main>";
+            assert.equal(detectLogin(), undefined, html);
+        }
+        for (const html of [
+            title + "<div>".repeat(7) + field + "</div>".repeat(7) + next,
+            "<h1>Welcome to Example</h1>" +
+                field.replace("<input", '<input id="loginEmail"') +
+                "<button>Continue</button>",
+        ]) {
+            document.body.innerHTML = "<main>" + html + "</main>";
+            const username = document.querySelector("input")!;
+            const targets = detectLogin()!;
+            assert.deepEqual(targets, { username });
+            assert.equal(allowsText(targets), false);
+            const write = prepare(targets, true)!;
+            assert.equal(write({ username: "handle" }), "changed");
+            assert.equal(write({ username: "test@example.com", password: "secret" }), "changed");
+            assert.equal(write({ username: "test@example.com" }), "filled");
+            const stale = prepare(targets, true)!;
+            document.querySelector("button")!.textContent = "Subscribe";
+            assert.equal(stale({ username: "next@example.com" }), "changed");
         }
     });
 
@@ -2566,6 +2631,16 @@ describe("autofill document", () => {
         <button type="submit">Log in</button><a href="#">Reset password</a></form>`;
         const [username, password] = Array.from(document.querySelectorAll("input"));
         assert.deepEqual(detectLogin(), { username, password });
+    });
+    it("requires an explicit login submitter to separate a recovery link from an unmarked password label", () => {
+        document.body.innerHTML =
+            '<form><input type="email"><label>Password <a href="/forgot">Forgot your password?</a><input type="password" autocomplete="off"></label><button>Login</button></form>';
+        const targets = detectLogin()!;
+        assert.ok(targets.password);
+        const stale = prepare(targets, true)!;
+        document.querySelector("button")!.textContent = "Continue";
+        assert.equal(detectLogin(), undefined);
+        assert.equal(stale({ username: "test@example.com", password: "secret" }), "changed");
     });
     it("distinguishes a linked recovery action inside a current-password label from a recovery form", () => {
         document.body.innerHTML = `<form>

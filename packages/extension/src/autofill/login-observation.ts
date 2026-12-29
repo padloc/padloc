@@ -4,7 +4,9 @@ import {
     Rejection,
     identifier,
     LoginFacts,
-    providerChoices,
+    formPurpose,
+    signInAction,
+    standaloneLogin,
     loginPrompt,
     usernameHint,
 } from "./login-intent";
@@ -47,7 +49,7 @@ export function isPostForm(input: HTMLInputElement, lists?: ControlLists) {
     );
 }
 
-function label(input: HTMLInputElement) {
+function label(input: HTMLInputElement, pairedSignIn = false) {
     const root = input.getRootNode() as Document | ShadowRoot;
     const ids = input.getAttribute("aria-labelledby")?.trim().split(/\s+/, 3) || [];
     const text = (element?: Element | null) => {
@@ -55,7 +57,8 @@ function label(input: HTMLInputElement) {
         const content = raw.slice(0, 80);
         // A recovery link may share a label with the current password.
         // Keep plain recovery prompts and any other negative signals intact.
-        if (input.type !== "password" || input.getAttribute("autocomplete") !== "current-password") return content;
+        if (input.type !== "password" || (!pairedSignIn && input.getAttribute("autocomplete") !== "current-password"))
+            return content;
         const link = element?.querySelector("a[href]")?.textContent?.trim();
         if (!link || !/^forgot (your )?password\??$/i.test(link)) return content;
         const remaining = raw.replace(link, "").trim();
@@ -95,6 +98,12 @@ export function readIdentifier(input: HTMLInputElement, description = label(inpu
     });
 }
 
+function headingText(el: HTMLElement) {
+    // A role attribute must never turn typed data into a login prompt.
+    if (el instanceof HTMLInputElement || el.closest("button,a,nav,footer") || el.querySelector("a,button")) return "";
+    return promptText(el);
+}
+
 // Stop at the nearest heading or sign-in paragraph. Wider scopes include
 // inner nodes again, so read each prompt at most once in this observation.
 function emailContext(form: HTMLFormElement, input: HTMLInputElement, emailOnly: boolean): EmailContext | undefined {
@@ -125,10 +134,8 @@ function emailContext(form: HTMLFormElement, input: HTMLInputElement, emailOnly:
         for (const prompt of Array.from(candidates)) {
             if (seen.has(prompt)) continue;
             seen.add(prompt);
-            if (prompt.closest("a,button,nav,footer") || prompt.querySelector("a,button")) continue;
-            // A role attribute must never turn typed data into a login prompt.
             if (prompt instanceof HTMLInputElement) return;
-            const text = promptText(prompt);
+            const text = headingText(prompt);
             if (text && (prompt.localName !== "p" || loginPrompt(text, emailOnly))) titles.push(text);
         }
         if (titles.length) {
@@ -137,28 +144,36 @@ function emailContext(form: HTMLFormElement, input: HTMLInputElement, emailOnly:
         }
         if (node.matches("main,section,dialog,[role=dialog],[role=form]")) break;
     }
-    if (action === "joint") return { action, titles: [], back: "" };
+    if (action === "joint" || action === "email-with-sso") return { action, titles: [], back: "" };
 }
 
-// Without a form only inspect the immediate provider choices around a
-// WebAuthn email field. Never search the entire page for login vocabulary.
-function nearbyProviders(input: HTMLInputElement) {
+function nearbyHeadings(node: Element) {
+    const headings = node.querySelectorAll<HTMLElement>("h1,h2,h3,[role=heading]");
+    if (headings.length <= 6) return Array.from(headings, headingText).filter(Boolean);
+}
+
+// A standalone email needs a local action and independent login evidence.
+// Never combine controls from different forms or climb out of a dialog.
+function nearbyLogin(input: HTMLInputElement, loginAddress: boolean) {
     let node = input.parentElement;
     const labels = new Map<HTMLButtonElement, string>();
-    for (let depth = 0; node && node !== document.body && depth < 6; depth++, node = node.parentElement) {
+    for (let depth = 0; node && node !== document.body && depth < 8; depth++, node = node.parentElement) {
         if (
-            node.querySelector("form,textarea,select") ||
+            node.querySelector("form,textarea,select,[contenteditable],[formaction]") ||
             node.querySelectorAll("input:not([type=hidden])").length !== 1
         )
             return false;
         const buttons = node.querySelectorAll("button");
         if (buttons.length > 10) return false;
         for (const button of Array.from(buttons)) {
-            if (button.form || button.hasAttribute("formaction")) return false;
-            if (!labels.has(button)) labels.set(button, button.textContent?.trim().slice(0, 80) || "");
+            if (button.form || button.hasAttribute("form")) return false;
+            if (!labels.has(button)) labels.set(button, promptText(button));
         }
-        const decision = providerChoices(Array.from(labels.values()));
+        const titles = nearbyHeadings(node);
+        if (!titles) return false;
+        const decision = standaloneLogin(Array.from(labels.values()), titles, loginAddress);
         if (decision !== undefined) return decision;
+        if (node.matches("main,section,dialog,[role=dialog],[role=form]")) break;
     }
     return false;
 }
@@ -314,20 +329,32 @@ export function observeLogin(inputs: HTMLInputElement[]) {
     if ("reason" in group) return group;
     const { first, second, auxiliary, helper, inactive } = group;
     const form = fieldForm(first);
-    const labels = inputs.map(label);
+    const submitters = form?.querySelectorAll<HTMLButtonElement | HTMLInputElement>(
+        "button:not([type]),button[type=submit],input[type=submit]"
+    );
+    const submit = submitters?.[0];
+    const action = (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80);
+    const pairedSignIn =
+        second?.type === "password" &&
+        !!form &&
+        submitters?.length === 1 &&
+        !!submit &&
+        submit.form === form &&
+        action === promptText(submit) &&
+        signInAction(action, nearbyHeadings(form));
+    const labels = inputs.map((input) => label(input, pairedSignIn));
     const lists: ControlLists = new Map();
     const field = readIdentifier(first, labels[inputs.indexOf(first)], lists);
-    const submit = form?.querySelector("button:not([type]),button[type=submit],input[type=submit]");
     const single = !second && first.type !== "password" && !field.explicitUsername;
     const facts: LoginFacts = {
         first: field,
         paired: !!second,
         auxiliary,
         helper: !!helper,
-        purpose: [form?.id, form?.getAttribute("action"), ...labels].join(" "),
+        purpose: [formPurpose(form?.id || "", pairedSignIn), form?.getAttribute("action"), ...labels].join(" "),
         names: inputs.map((input) => [input.id, input.name].join(" ")).join(" "),
-        action: (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80),
-        providers: !form && single && field.providerStep && nearbyProviders(first),
+        action,
+        standaloneLogin: !form && single && field.standaloneEmail && nearbyLogin(first, field.loginAddress),
         form:
             form && single
                 ? {

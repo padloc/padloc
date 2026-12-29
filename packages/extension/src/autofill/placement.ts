@@ -111,23 +111,28 @@ export function outline(anchor: Bounds, panel: Bounds, progress: number) {
     );
 }
 
+function underlying(x: number, y: number, host: HTMLElement) {
+    let hit = document.elementsFromPoint(x, y).find((el) => el !== host);
+    for (let depth = 0; hit?.shadowRoot && depth < 10; depth++) {
+        const inner = hit.shadowRoot.elementFromPoint(x, y);
+        if (!inner || inner === hit) break;
+        hit = inner;
+    }
+    return hit;
+}
+
 // Ignore our own overlay when checking for controls under the launcher.
 export function fits(left: number, top: number, width: number, host: HTMLElement, field?: HTMLInputElement) {
-    if (left < 0 || left + width > innerWidth || top + 26 > innerHeight) return false;
+    if (left < 0 || left + width > innerWidth || top < 0 || top + 26 > innerHeight) return false;
     for (const x of [left + 4, left + width / 2, left + width - 4]) {
         for (const y of [top + 5, top + 13, top + 21]) {
-            let hit = document.elementsFromPoint(x, y).find((el) => el !== host);
-            for (let depth = 0; hit?.shadowRoot && depth < 10; depth++) {
-                const inner = hit.shadowRoot.elementFromPoint(x, y);
-                if (!inner || inner === hit) break;
-                hit = inner;
-            }
+            const hit = underlying(x, y, host);
             if (
                 field
                     ? hit !== field
                     : !hit ||
                       hit.closest(
-                          "button,a,input,select,textarea,[role=button],[tabindex]:not([tabindex='-1']),iframe,img,video"
+                          "button,a,input,select,textarea,[role=button],[tabindex]:not([tabindex='-1']),iframe,img,video,[contenteditable],html > span"
                       )
             )
                 return false;
@@ -150,17 +155,24 @@ export function launcherPlacement(
     const top = Math.max(0, rect.top + (rect.height - 26) / 2);
     const inset = rtl ? rect.left + 6 : rect.right - width - 6;
     // Keep the center clear for the visibility check immediately before a fill.
-    const inside = rect.height >= 26 && rect.width / 2 > width + 6 && fits(inset, top, width, host, field);
-    let left = inside ? inset : rtl ? rect.left - width - 4 : rect.right + 4;
-    if (!inside && !fits(left, top, width, host)) {
-        // A floating label may wrap both the input and a reveal control.
-        // Stay next to the field and never cover the neighboring control.
-        const label = field.closest("label")?.getBoundingClientRect();
-        if (!label || label.top > rect.top || label.bottom < rect.bottom) return { reason: "no-room-for-icon" };
-        const extension = rtl ? rect.left - label.left : label.right - rect.right;
-        if (extension <= 0 || extension > 56) return { reason: "no-room-for-icon" };
-        left = rtl ? label.left - width - 4 : label.right + 4;
-        if (!fits(left, top, width, host)) return { reason: "no-room-for-icon" };
+    if (rect.height >= width && rect.width / 2 > width + 6 && fits(inset, top, width, host, field))
+        return { left: inset, top };
+
+    const outside = (box: Bounds) => (rtl ? box.left - width - 4 : box.right + 4);
+    const edge = outside(rect);
+    if (fits(edge, top, width, host)) return { left: edge, top };
+
+    // Reveal controls can sit next to a short input or inside its label.
+    // Only step around an adjacent control, never across a second field.
+    const neighbor = underlying(edge + width / 2, top + width / 2, host)?.closest('button,[role="button"]');
+    for (const element of [neighbor, field.closest("label")]) {
+        if (!element) continue;
+        const box = element.getBoundingClientRect();
+        const left = outside(box);
+        const distance = rtl ? edge - left : left - edge;
+        if (distance > 0 && distance <= 56 && fits(left, top, width, host)) return { left, top };
     }
-    return { left, top };
+    const opposite = rtl ? rect.right + 4 : rect.left - width - 4;
+    if (fits(opposite, top, width, host)) return { left: opposite, top };
+    return { reason: "no-room-for-icon" };
 }

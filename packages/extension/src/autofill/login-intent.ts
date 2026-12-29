@@ -6,7 +6,7 @@ export const usernameHint = /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i;
 const emailHint = /^(?:section-\S+\s+)?email(?:\s+webauthn)?$/i;
 const signIn = /^(?:sign|log)[ _-]?in\b/i;
 const jointPhrase =
-    /\b(?:(?:sign|log) ?in or (?:sign ?up|join|register)|(?:sign ?up|join|register) or (?:log|sign) ?in|an(?:zu)?melden oder (?:zu )?registrieren|registrieren oder an(?:zu)?melden)\b/i;
+    /\b(?:(?:sign|log) ?in or (?:sign ?up|join|register|create an? account)|(?:sign ?up|join|register) or (?:log|sign) ?in|an(?:zu)?melden oder (?:zu )?registrieren|registrieren oder an(?:zu)?melden)\b/i;
 const registration = /sign[ _-]?up|register|creat(e|ing) (an? )?account/i;
 const otherPurpose = /reset|new[ _-]?pass|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i;
 const unrelated = /newsletter|contact|recover|payment|checkout|billing|invite|coupon|promo|marketing|mailing list/i;
@@ -70,12 +70,15 @@ export function identifier(field: FieldFacts) {
             (username || inferred || (name === "username" && (address ? emailToken : hint === "email" && post))),
         emailOnly: address || inferred || contact || (labeled && !named) || (text && name !== "username" && emailToken),
         emailStep: (address && addressHint) || labeled,
-        providerStep: address && emailLabel && /^email\s+webauthn$/i.test(hint),
+        standaloneEmail:
+            emailLabel &&
+            ((address && /^email\s+webauthn$/i.test(hint)) || (text && emailToken && name !== "username")),
+        loginAddress: [name, id].some((part) => /^login[-_]?email$/i.test(part)),
     };
 }
 
 export type EmailContext = {
-    action: "advance" | "continue-with-email" | "joint";
+    action: "advance" | "continue-with-email" | "joint" | "email-with-sso";
     titles: string[];
     back: string;
 };
@@ -89,7 +92,7 @@ export type LoginFacts = {
     auxiliary: boolean;
     helper: boolean;
     form?: { heading: string; submitName: string; context?: EmailContext };
-    providers: boolean;
+    standaloneLogin: boolean;
 };
 
 export type Rejection = {
@@ -104,14 +107,30 @@ export type Rejection = {
 
 type Recognition = { step: LoginStep; isolated: boolean } | Rejection;
 
-// Stop at the first positive or conflicting provider group.
-export function providerChoices(labels: string[]) {
-    if (labels.some((text) => otherPurpose.test(text) || registration.test(text))) return false;
+// A shared form ID alone cannot distinguish the two modes. Require
+// an explicit sign-in submitter and no conflicting form heading.
+export function signInAction(text: string, headings?: string[]) {
+    return /^(?:log|sign)[ _-]?in$/i.test(text) && !!headings && !headings.some((title) => conflicts(title, false));
+}
+
+export function formPurpose(id: string, pairedSignIn: boolean) {
+    return pairedSignIn && /^(?:sign[-_]?up[-_]?(?:sign|log)[-_]?in|(?:sign|log)[-_]?in[-_]?sign[-_]?up)$/i.test(id)
+        ? ""
+        : id;
+}
+
+// Stop at the nearest heading, provider group or conflicting action.
+export function standaloneLogin(labels: string[], titles: string[], loginAddress: boolean) {
+    if ([...labels, ...titles].some((text) => conflicts(text, true))) return false;
+    const action = emailAction(labels, true);
+    if (!action) return;
+    if (titles.some((text) => loginPrompt(text, true))) return true;
     if (
         labels.some((text) => /^continue$/i.test(text)) &&
         labels.some((text) => /^(?:continue|sign in) with \S/i.test(text))
     )
         return true;
+    if (titles.length) return loginAddress && titles.some((text) => /^welcome (?:to|back)\b/i.test(text));
 }
 
 // Only an email-only step can use a joint sign-in/registration prompt.
@@ -138,13 +157,18 @@ function conflicts(text: string, emailOnly: boolean) {
 export function emailAction(actions: string[], emailOnly: boolean): EmailContext["action"] | undefined {
     if (actions.some((text) => conflicts(text, emailOnly))) return;
     if (emailOnly && actions.some(jointLogin)) return "joint";
-    if (actions.some((text) => /^continue with e-?mail$/i.test(text))) return "continue-with-email";
+    if (actions.some((text) => /^continue with e-?mail$/i.test(text))) {
+        return emailOnly && actions.some((text) => /^(?:sign|log) in with sso$/i.test(text))
+            ? "email-with-sso"
+            : "continue-with-email";
+    }
     if (actions.some((text) => advance.test(text) || (emailOnly && /^weiter$/i.test(text)))) return "advance";
 }
 
 function emailFirst({ action, titles, back }: EmailContext, emailOnly: boolean) {
     if (titles.some((text) => conflicts(text, emailOnly))) return false;
-    if (action === "joint" || titles.some((text) => loginPrompt(text, emailOnly))) return true;
+    if (action === "joint" || action === "email-with-sso" || titles.some((text) => loginPrompt(text, emailOnly)))
+        return true;
     return (
         action === "continue-with-email" &&
         titles.some((text) => email.test(text)) &&
@@ -152,7 +176,7 @@ function emailFirst({ action, titles, back }: EmailContext, emailOnly: boolean) 
     );
 }
 
-function formIntent({ purpose, names, action, first, paired, form, providers }: LoginFacts) {
+function formIntent({ purpose, names, action, first, paired, form, standaloneLogin }: LoginFacts) {
     const intent = [purpose, names, action].join(" ");
     if (otherPurpose.test(intent) || registration.test(purpose)) return;
     const single = !paired && first.type !== "password";
@@ -169,7 +193,7 @@ function formIntent({ purpose, names, action, first, paired, form, providers }: 
     if (!single || first.explicitUsername) return { identifier: single };
     const login = /sign[ _-]?in|log[ _-]?in/i.test(intent);
     const emailLogin = login && first.type === "email";
-    if (!form) return { identifier: emailLogin || providers };
+    if (!form) return { identifier: emailLogin || (standaloneLogin && !unrelated.test(intent)) };
 
     const { heading, submitName, context } = form;
     if (
