@@ -31,6 +31,7 @@
         "start": "cd ../../../packages/server && ts-node --project ../../enterprise/packages/server/tsconfig.json ../../enterprise/packages/server/src/init.ts",
         "start-dry": "cd ../../../packages/server && ts-node --project ../../enterprise/packages/server/tsconfig.json ../../enterprise/packages/server/src/init.ts --dryrun",
         "dev": "cd ../../../packages/server && node --watch --no-experimental-strip-types -r ts-node/register ../../enterprise/packages/server/src/init.ts",
-        "test": "tsc --noEmit && mocha --no-experimental-strip-types -r ts-node/register test/*.ts --timeout 5000"
+        "test": "tsc --noEmit && mocha --no-experimental-strip-types -r ts-node/register test/*.ts --timeout 5000",
+        "test:storage": "mocha --no-experimental-strip-types -r ts-node/register test/storage.ts"
     }
 }

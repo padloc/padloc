@@ -28,6 +28,23 @@ interrupted step runs again on the next startup, so it must tolerate partial
 progress. When restoring a backup, restore these records together with the data
 they describe.
 
+## Storage integration tests
+
+From the repository root, `npm test` runs the shared storage, migration, and
+SCIM tests against memory and LevelDB. To include PostgreSQL 16 and a
+single-node MongoDB 8 replica set, start Docker with Compose support for
+`up --wait` and run one of these commands.
+
+```sh
+npm run test:storage           # All four backends
+npm run test:storage:postgres  # PostgreSQL only
+npm run test:storage:mongodb   # MongoDB only
+```
+
+The runner starts an isolated Compose project on a temporary loopback port,
+creates an empty database per test, and removes the containers and volumes after
+the suite. No application database configuration is required.
+
 ## How to use
 
 ### Through Docker

@@ -1,14 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import {
-    ClientSession,
-    MongoClient,
-    Db,
-    Collection,
-    CreateCollectionOptions,
-    ObjectId,
-    Filter,
-    FindOptions,
-} from "mongodb";
+import { ClientSession, MongoClient, Db, Collection, ObjectId, Filter, FindOptions } from "mongodb";
 import { Storage, Storable, StorableConstructor, StorageListOptions, StorageQuery } from "@padloc/core/src/storage";
 import { Err, ErrorCode } from "@padloc/core/src/error";
 import path from "path";
@@ -105,38 +96,34 @@ export class MongoDBStorage implements Storage {
     }
 
     private async _getCollection(kind: string) {
+        // Let the first write create an ordinary collection in its own transaction.
+        // Creating it separately after a snapshot read causes a write conflict.
+        if (!this.config.maxSize) return this._db.collection<MongoRecord>(kind);
+
         if (!this._collections.has(kind)) {
-            this._collections.set(
-                kind,
-                new Promise(async (resolve, reject) => {
-                    try {
-                        const exists = await this._db.listCollections({ name: kind }).hasNext();
-
-                        if (!exists) {
-                            const opts: CreateCollectionOptions = {
-                                writeConcern: { w: this.config.acknowledgeWrites ? 1 : -1 },
-                            };
-                            if (this.config.maxSize) {
-                                opts.capped = true;
-                                opts.size = this.config.maxSize;
-                                opts.max = this.config.maxDocuments;
-                            }
-                            try {
-                                await this._db.createCollection(kind, opts);
-                            } catch (error) {
-                                if (error.codeName !== "NamespaceExists") throw error;
-                            }
-                        }
-                        resolve(this._db.collection<MongoRecord>(kind));
-                    } catch (e) {
-                        this._collections.delete(kind);
-                        reject(e);
-                    }
-                })
-            );
+            const collection = this._openCappedCollection(kind, this.config.maxSize).catch((error) => {
+                this._collections.delete(kind);
+                throw error;
+            });
+            this._collections.set(kind, collection);
         }
-
         return this._collections.get(kind)!;
+    }
+
+    private async _openCappedCollection(kind: string, size: number) {
+        if (!(await this._db.listCollections({ name: kind }).hasNext())) {
+            try {
+                await this._db.createCollection(kind, {
+                    capped: true,
+                    size,
+                    max: this.config.maxDocuments,
+                    writeConcern: { w: this.config.acknowledgeWrites ? 1 : 0 },
+                });
+            } catch (error) {
+                if (error.codeName !== "NamespaceExists") throw error;
+            }
+        }
+        return this._db.collection<MongoRecord>(kind);
     }
 
     async init() {

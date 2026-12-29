@@ -1,11 +1,8 @@
-/// <reference types="mocha" />
-import { cryptoProviderSpec } from "@padloc/core/lib/spec/crypto.js";
-import { WebCryptoProvider } from "../../dist/crypto.js";
-
-const provider = new WebCryptoProvider();
-
-const spec = cryptoProviderSpec(provider);
+import { assert } from "chai";
+import { suite, test } from "mocha";
+import { cryptoProviderSpec } from "@padloc/core/src/spec/crypto";
+import { WebCryptoProvider } from "../../src/lib/crypto";
 
 suite("WebCryptoProvider", () => {
-    spec(test, chai.assert);
+    cryptoProviderSpec(new WebCryptoProvider())(test, assert);
 });
