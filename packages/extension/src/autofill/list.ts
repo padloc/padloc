@@ -1,8 +1,8 @@
 import type { App } from "@padloc/core/src/app";
-import type { LoginAction } from "@padloc/core/src/autofill";
-import { FieldType } from "@padloc/core/src/item";
+import { preferredLoginOptions, type LoginAction, type LoginOption } from "@padloc/core/src/autofill";
+import { FieldType, type VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
-import type { ActiveTabActions, ItemAction, ItemActions } from "@padloc/app/src/elements/items-list";
+import type { ActiveTabActions, ItemAction, ItemActions } from "@padloc/app/src/lib/item-autofill";
 import { Suggestions } from "./protocol";
 import { loginOptions } from "./options";
 
@@ -25,7 +25,11 @@ export function listActions(
     highlight?: (role: LoginAction, detailItemId?: string) => () => void,
     pageFocused = true
 ): ActiveTabActions {
-    const result: ActiveTabActions = { rows: new Map(), additionalItems: [] };
+    const result: ActiveTabActions = { rows: new Map(), origin: data.origin, additionalItems: [] };
+    // Index each exact item revision once per rebind. A later sync must recheck it.
+    const options = new Map<VaultItem, Map<number | undefined, LoginOption>>();
+    const manual = new Map<VaultItem, Map<number | undefined, LoginOption>>();
+    const focused = new Map<VaultItem, LoginOption[]>();
     for (const ref of data.bindings) {
         const vault = app.getVault(ref.vaultId);
         const item = vault?.items.get(ref.itemId);
@@ -48,10 +52,15 @@ export function listActions(
                 data.focused === "username" &&
                 ref.index !== undefined &&
                 item.fields[ref.index]?.type === FieldType.Text;
-            const option = loginOptions(item, data.origin, data.action, allowText).find(
-                (entry) => entry.action === ref.action && entry.index === ref.index
-            );
-            if (!option) continue;
+            const cache = allowText ? manual : options;
+            let indexed = cache.get(item);
+            if (!indexed) {
+                const choices = loginOptions(item, data.origin, data.action, allowText);
+                indexed = new Map(choices.map((option) => [option.index, option]));
+                cache.set(item, indexed);
+            }
+            const option = indexed.get(ref.index);
+            if (!option || option.action !== ref.action) continue;
             const role = ref.action;
             const fill = (label: string) => {
                 const button = action(label);
@@ -73,18 +82,23 @@ export function listActions(
                         ? $l("Fill email")
                         : $l("Fill username");
                 row.fields.set(field, fill(label));
-                if (
-                    pageFocused &&
-                    !option.manualText &&
-                    ref.action === data.focused &&
-                    (!row.focusedField || field.type === FieldType.Username)
-                ) {
-                    row.focusedField = field;
-                    if (!row.login) row.suggested = field;
+                if (pageFocused && ref.action === data.focused) {
+                    if (!focused.has(item)) focused.set(item, []);
+                    focused.get(item)!.push(option);
                 }
             }
         }
         result.rows.set(item, row);
+    }
+    for (const [item, choices] of focused) {
+        const preferred = preferredLoginOptions(item, choices, data.focused);
+        const first = preferred[0];
+        if (first?.index === undefined) continue;
+        const row = result.rows.get(item)!;
+        // The list highlights a choice but still requires an explicit click.
+        const selected = item.fields[first.index].type === FieldType.Username ? preferred[preferred.length - 1] : first;
+        row.focusedField = item.fields[selected.index!];
+        if (!row.login) row.suggested = row.focusedField;
     }
     return result;
 }

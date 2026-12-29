@@ -30,6 +30,9 @@ export class Menu extends Routing(StateMixin(LitElement)) {
     @property({ attribute: false })
     extraNavigationAction?: TemplateResult;
 
+    @property({ attribute: false })
+    matchingItemCount = 0;
+
     @property()
     selected: string;
 
@@ -406,7 +409,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
             <pl-scroller class="stretch">
                 <pl-list itemSelector=".menu-item">
-                    ${currentHost && count.currentHost
+                    ${currentHost && this.matchingItemCount
                         ? html`
                               <div
                                   class="menu-item"
@@ -418,7 +421,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
                                   <div class="stretch ellipsis">${currentHost}</div>
 
-                                  <div class="small subtle">${count.currentHost}</div>
+                                  <div class="small subtle">${this.matchingItemCount}</div>
                               </div>
                           `
                         : ""}

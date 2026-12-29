@@ -5,8 +5,13 @@ import "./item-icon";
 import "./popover";
 import { until } from "lit/directives/until.js";
 import { keyed } from "lit-html/directives/keyed.js";
-import type { ActiveTabActions, ItemAction } from "./items-list";
-import { detailActions } from "../lib/item-autofill";
+import {
+    detailActions,
+    ActionPreview,
+    actionTitle,
+    type ActiveTabActions,
+    type ItemAction,
+} from "../lib/item-autofill";
 import { repeat } from "lit/directives/repeat.js";
 import {
     VaultItemID,
@@ -32,7 +37,7 @@ import "./icon";
 import { Input } from "./input";
 import { TagsInput } from "./tags-input";
 import { MoveItemsDialog } from "./move-items-dialog";
-import { fieldActionLabel, FieldElement, fieldHeaderStyles } from "./field";
+import { FieldElement, fieldHeaderStyles } from "./field";
 import "./field";
 import { GeneratorDialog } from "./generator-dialog";
 import { AttachmentDialog } from "./attachment-dialog";
@@ -57,7 +62,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     activeTabActions?: ActiveTabActions;
 
     private _displayedItem?: { id: string; updated: number };
-    private _preview?: { button: HTMLElement; clear: () => void };
+    private readonly _preview = new ActionPreview("detail");
 
     @property()
     itemId: VaultItemID = "";
@@ -148,7 +153,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         [id, mode]: [string, string],
         { action, actionIndex, ...routerParams }: { [prop: string]: string }
     ) {
-        this._endPreview();
+        this._preview.clear();
         this._displayedItem = undefined;
         this.itemId = id;
 
@@ -438,64 +443,47 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
     }
 
-    private _endPreview = () => {
-        this._preview?.clear();
-        this._preview = undefined;
-    };
-
     updated() {
-        if (!this.active || !this._preview?.button.isConnected) this._endPreview();
+        this._preview.check(this.active);
     }
 
     disconnectedCallback() {
-        this._endPreview();
+        this._preview.clear();
         super.disconnectedCallback();
     }
 
-    private _autofillButton(
-        action: ItemAction,
-        kind: "login" | "passkey" | "field",
-        suggested: boolean,
-        account?: string
-    ) {
-        const field = kind === "field";
-        const title = account ? `${action.label} · ${account}` : action.label;
+    private _fieldAction(action?: ItemAction, primary = false) {
+        if (!action) return;
+        return {
+            id: action.id,
+            icon: "field",
+            label: $l("Fill Field"),
+            title: action.label,
+            primary,
+            preview: (event: PointerEvent) => this._preview.start(event, action),
+            clear: this._preview.clear,
+            action: (_: string, event: MouseEvent) => this._preview.run(event, action),
+        };
+    }
+
+    private _autofillButton(action: ItemAction, kind: "login" | "passkey", suggested: boolean, account?: string) {
+        const title = actionTitle(action, account);
         return keyed(
             action.id,
-            html`
-                <pl-button
-                    class="small ${field ? "slim" : ""} ${suggested ? "primary" : field ? "transparent" : ""}"
-                    slot=${field ? "autofill" : nothing}
-                    .label=${title}
-                    title=${title}
-                    @pointerenter=${(event: PointerEvent) => {
-                        this._endPreview();
-                        if (event.isTrusted && event.pointerType === "mouse" && action.highlight) {
-                            this._preview = {
-                                button: event.currentTarget as HTMLElement,
-                                clear: action.highlight("detail"),
-                            };
-                        }
-                    }}
-                    @pointerleave=${this._endPreview}
-                    @pointercancel=${this._endPreview}
-                    @click=${(event: MouseEvent) => {
-                        event.stopPropagation();
-                        this._endPreview();
-                        action.run(event, "detail");
-                    }}
-                >
-                    ${field
-                        ? fieldActionLabel("field", $l("Fill Field"))
-                        : html`
-                              <pl-icon icon=${kind} class="right-margined"></pl-icon>
-                              <div class="ellipsis">
-                                  ${action.label}
-                                  ${account ? html`<bdi class="block small ellipsis">${account}</bdi>` : nothing}
-                              </div>
-                          `}
-                </pl-button>
-            `
+            html` <pl-button
+                class="small ${suggested ? "primary" : ""}"
+                .label=${title}
+                title=${title}
+                @pointerenter=${(event: PointerEvent) => this._preview.start(event, action)}
+                @pointerleave=${this._preview.clear}
+                @pointercancel=${this._preview.clear}
+                @click=${(event: MouseEvent) => this._preview.run(event, action)}
+            >
+                <pl-icon icon=${kind} class="right-margined"></pl-icon>
+                <div class="ellipsis">
+                    ${action.label} ${account ? html`<bdi class="block small ellipsis">${account}</bdi>` : nothing}
+                </div>
+            </pl-button>`
         );
     }
 
@@ -753,7 +741,11 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                                 : undefined}
                                             .field=${field}
                                             .editing=${this._editing}
-                                            .autofillFocused=${actions?.focusedField === field}
+                                            .actionFocused=${actions?.focusedField === field}
+                                            .extraAction=${this._fieldAction(
+                                                actions?.fields.get(field),
+                                                actions?.suggested === field
+                                            )}
                                             .auditResults=${this._item?.auditResults.filter(
                                                 (auditResult) => auditResult.fieldIndex === index
                                             ) || []}
@@ -764,15 +756,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                             @dragstart=${(e: DragEvent) => this._dragstart(e, index)}
                                             @drop=${(e: DragEvent) => this._drop(e)}
                                             @edit=${() => this.edit("editField", index)}
-                                        >
-                                            ${actions?.fields.has(field)
-                                                ? this._autofillButton(
-                                                      actions.fields.get(field)!,
-                                                      "field",
-                                                      actions.suggested === field
-                                                  )
-                                                : nothing}
-                                        </pl-field>
+                                        ></pl-field>
                                     `
                                 )}
                             </pl-list>

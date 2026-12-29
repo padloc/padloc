@@ -458,9 +458,6 @@ export class App {
             passkeys: 0,
             recent: 0,
             total: 0,
-            currentHost: this.state.context.browser?.url
-                ? this.getItemsForUrl(this.state.context.browser.url).length
-                : 0,
             report: 0,
         };
 

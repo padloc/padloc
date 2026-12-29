@@ -1,3 +1,5 @@
+import { keyed } from "lit-html/directives/keyed.js";
+import { nothing } from "lit";
 import { rowActions, rowActionStyles } from "./row-actions";
 import { Field, FieldType, FIELD_DEFS, AuditResult, AuditType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -38,13 +40,35 @@ export const fieldHeaderStyles = css`
     }
 `;
 
-export function fieldActionLabel(icon: string, label: string) {
-    return html`
-        <div class="half-spacing center-aligning horizontal layout">
-            <pl-icon icon=${icon}></pl-icon>
-            <div>${label}</div>
-        </div>
-    `;
+interface DrawerAction {
+    id?: string;
+    icon: string;
+    label: string;
+    title?: string;
+    primary?: boolean;
+    action: (value: string, event: MouseEvent) => void;
+    preview?: (event: PointerEvent) => void;
+    clear?: () => void;
+}
+
+function drawerButton(action: DrawerAction, value: string) {
+    return keyed(
+        action.id,
+        html`<pl-button
+            class="small slim ${action.primary ? "primary" : "transparent"}"
+            title=${action.title ?? nothing}
+            .label=${action.title || action.label}
+            @click=${(event: MouseEvent) => action.action(value, event)}
+            @pointerenter=${action.preview ?? nothing}
+            @pointerleave=${action.clear ?? nothing}
+            @pointercancel=${action.clear ?? nothing}
+        >
+            <div class="half-spacing center-aligning horizontal layout">
+                <pl-icon icon=${action.icon}></pl-icon>
+                <div>${action.label}</div>
+            </div>
+        </pl-button>`
+    );
 }
 
 @customElement("pl-field")
@@ -56,7 +80,10 @@ export class FieldElement extends LitElement {
     field: Field;
 
     @property({ attribute: false })
-    autofillFocused = false;
+    actionFocused = false;
+
+    @property({ attribute: false })
+    extraAction?: DrawerAction;
 
     @property({ attribute: false })
     moveRow?: (to: number) => void;
@@ -96,7 +123,7 @@ export class FieldElement extends LitElement {
     }
 
     private get _fieldActions() {
-        const actions = [...(this._fieldDef.actions || [])];
+        const actions: DrawerAction[] = [...(this._fieldDef.actions || [])];
 
         if (this.field.type === FieldType.Note) {
             actions.push({
@@ -126,6 +153,7 @@ export class FieldElement extends LitElement {
             });
         }
 
+        if (this.extraAction && !this.editing) actions.unshift(this.extraAction);
         return actions;
     }
 
@@ -304,8 +332,7 @@ export class FieldElement extends LitElement {
                 cursor: grabbing;
             }
 
-            .drawer pl-button,
-            slot[name="autofill"]::slotted(pl-button) {
+            .drawer pl-button {
                 min-width: 7em;
             }
 
@@ -567,19 +594,12 @@ export class FieldElement extends LitElement {
 
             <pl-drawer
                 class="drawer"
-                .collapsed=${this.editing || !(this.autofillFocused || this._hovered || this._drawerFocused)}
+                .collapsed=${this.editing || !(this.actionFocused || this._hovered || this._drawerFocused)}
                 @focusin=${() => (this._drawerFocused = true)}
                 @focusout=${() => (this._drawerFocused = false)}
             >
                 <div class="end-justifying horizontal wrapping layout">
-                    <slot name="autofill"></slot>
-                    ${this._fieldActions.map(
-                        ({ icon, action, label }) => html`
-                            <pl-button class="transparent small slim" @click=${() => action(this.field.value)}>
-                                ${fieldActionLabel(icon, label)}
-                            </pl-button>
-                        `
-                    )}
+                    ${this._fieldActions.map((action) => drawerButton(action, this.field.value))}
                 </div>
             </pl-drawer>
         `;

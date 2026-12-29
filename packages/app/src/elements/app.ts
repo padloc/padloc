@@ -40,6 +40,7 @@ import {
     displayProvisioning,
     getDefaultStatusLabel,
 } from "../lib/provisioning";
+import { tabSuggestions, type ActiveTabActions } from "../lib/item-autofill";
 import { ItemsView } from "./items";
 import { wait, throttle } from "@padloc/core/src/util";
 import { auditVaults } from "../lib/audit";
@@ -91,6 +92,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
     @query("pl-items")
     protected _items: ItemsView;
+
+    @state()
+    protected _activeTabActions?: ActiveTabActions;
+
+    protected get _matchingItems() {
+        return tabSuggestions(this.app, this._activeTabActions);
+    }
 
     protected readonly _startupUnlock = new StartupUnlock(
         this.load().then(
@@ -672,6 +680,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 <div class="wrapper">
                     <pl-menu
                         .extraNavigationAction=${this._extraNavigationAction(true)}
+                        .matchingItemCount=${this._matchingItems.length}
                         ?expanded=${this._menuOpen}
                         @pointerenter=${(e: PointerEvent) => {
                             if (e.pointerType === "mouse") (e.currentTarget as HTMLElement).classList.add("hovering");
@@ -689,7 +698,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
                         <pl-org-view ?hidden=${this._page !== "orgs"}></pl-org-view>
 
-                        <pl-items ?hidden=${this._page !== "items"}></pl-items>
+                        <pl-items
+                            .activeTabActions=${this._activeTabActions}
+                            ?hidden=${this._page !== "items"}
+                        ></pl-items>
 
                         <pl-generator-view ?hidden=${this._page !== "generator"}></pl-generator-view>
 

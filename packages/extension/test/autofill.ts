@@ -19,7 +19,7 @@ import type { Runtime } from "webextension-polyfill";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
 import { startFieldDrag } from "@padloc/app/src/lib/field-drag";
 import { Vault } from "@padloc/core/src/vault";
-import { detailActions } from "@padloc/app/src/lib/item-autofill";
+import { tabSuggestions, ActionPreview, detailActions } from "@padloc/app/src/lib/item-autofill";
 import { faviconForUrl, itemIcon } from "@padloc/app/src/lib/item-icon";
 import { canAutofill, listActions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
@@ -401,6 +401,59 @@ describe("active tab list", () => {
         );
         row.passkeys[1].run({} as MouseEvent);
         assert.deepEqual(calls, ["sam"]);
+    });
+
+    it("merges passkey-only matches once and drops them on lock, item replacement or origin change", () => {
+        const { app, item, data } = fixture();
+        item.passkeys = [Object.assign(new Passkey(), { userName: "alex" })];
+        const actions = listActions(
+            app,
+            { ...data, bindings: [{ ...data.bindings[0], action: "passkey", passkeyName: "alex" }] },
+            () => {}
+        );
+        const entry = actions.additionalItems[0];
+        const matches: typeof actions.additionalItems = [];
+        const context = { browser: { url: origin } };
+        const state = { locked: false, context };
+        const host = { state, getItemsForUrl: () => [...matches] } as unknown as App;
+        assert.deepEqual(tabSuggestions(host, actions), [entry]);
+        matches.push(entry);
+        assert.deepEqual(tabSuggestions(host, actions), [entry]);
+        matches.push({ ...entry, item: new VaultItem({ id: "other" }) });
+        assert.equal(tabSuggestions(host, actions).length, 2);
+        state.locked = true;
+        assert.deepEqual(tabSuggestions(host, actions), []);
+        state.locked = false;
+        matches.length = 0;
+        context.browser.url = "https://other.example";
+        assert.deepEqual(tabSuggestions(host, actions), []);
+        context.browser.url = origin;
+        entry.vault.items.update(new VaultItem({ id: item.id, updated: new Date(item.updated.getTime() + 1) }));
+        assert.deepEqual(tabSuggestions(host, actions), []);
+    });
+
+    it("clears mouse previews before an action and on removal, ignoring untrusted hover", () => {
+        const calls: string[] = [];
+        const action = {
+            id: "x",
+            label: "Fill",
+            run: () => calls.push("run"),
+            highlight: (source?: string) => {
+                calls.push(source || "list");
+                return () => calls.push("clear");
+            },
+        };
+        const button = { isConnected: true };
+        const hover = (isTrusted: boolean) =>
+            ({ isTrusted, pointerType: "mouse", currentTarget: button } as unknown as PointerEvent);
+        const preview = new ActionPreview("detail");
+        preview.start(hover(false), action);
+        preview.start(hover(true), action);
+        preview.run({ stopPropagation() {} } as MouseEvent, action);
+        preview.start(hover(true), action);
+        button.isConnected = false;
+        preview.check();
+        assert.deepEqual(calls, ["detail", "clear", "run", "detail", "clear"]);
     });
 
     it("only accepts detail actions on the exact read-only item route", () => {

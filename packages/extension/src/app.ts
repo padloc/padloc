@@ -46,6 +46,7 @@ export class ExtensionApp extends App {
         this._sidebar = undefined;
         this._listSession?.close();
         this._listSession = undefined;
+        this._activeTabActions = undefined;
     }
 
     private _browsingAll = false;
@@ -54,13 +55,12 @@ export class ExtensionApp extends App {
         this._closeMenu();
         this._browsingAll = false;
         this._items?.resetList();
-        const actions = this._items?.activeTabActions;
-        const matches = this._matchingItems.length || actions?.additionalItems.length;
+        const matches = this._matchingItems.length;
         this.go("items", matches ? { host: "true" } : {});
 
         // A popup probe can expire while browsing another view. The sidebar
         // keeps its own live subscription to the active document.
-        if (!isSidebar && !actions && this.router.path === "items") void this._offerLogin();
+        if (!isSidebar && !this._activeTabActions && this.router.path === "items") void this._offerLogin();
     }
 
     private _showMatches(destination?: SidebarNavigation) {
@@ -116,11 +116,11 @@ export class ExtensionApp extends App {
                         }
                     }
                 }
-                this._items.activeTabActions = actions;
+                const firstPasskeyMatch = actions?.additionalItems.length && !this._matchingItems.length;
+                this._activeTabActions = actions;
                 if (
-                    actions?.additionalItems.length &&
+                    firstPasskeyMatch &&
                     !this._browsingAll &&
-                    !this._matchingItems.length &&
                     this.router.path === "items" &&
                     !this.router.params.search
                 )
@@ -434,10 +434,6 @@ export class ExtensionApp extends App {
         if (this.app.state.loggedIn) {
             this.router.go("unlock");
         }
-    }
-
-    private get _matchingItems() {
-        return this.app.state.context.browser?.url ? this.app.getItemsForUrl(this.app.state.context.browser.url) : [];
     }
 
     async load() {

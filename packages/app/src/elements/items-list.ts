@@ -7,6 +7,15 @@ import { translate as $l } from "@padloc/locale/src/translate";
 import { debounce, wait } from "@padloc/core/src/util";
 import { AttachmentInfo } from "@padloc/core/src/attachment";
 import { StateMixin } from "../mixins/state";
+import {
+    ActionPreview,
+    actionTitle,
+    tabSuggestions,
+    type FillTarget,
+    type ItemAction,
+    type ActiveTabActions,
+    type ItemActions,
+} from "../lib/item-autofill";
 import { fieldHover } from "../lib/hover-reveal";
 import { setClipboard } from "../lib/clipboard";
 import { app, router } from "../globals";
@@ -39,32 +48,6 @@ export interface ListItem {
     firstInSection?: boolean;
     lastInSection?: boolean;
     warning?: boolean;
-}
-
-export interface ItemAction {
-    id: string;
-    label: string;
-    run: (event: MouseEvent | KeyboardEvent, source?: "detail") => void;
-    highlight?: (source?: "detail") => () => void;
-}
-
-// Use the item itself for Fill Login so only one matching row is highlighted.
-type FillTarget = Field | VaultItem | ItemAction;
-
-export interface ItemActions {
-    login?: ItemAction;
-    passkeys: (ItemAction & { account: string })[];
-    fields: Map<Field, ItemAction>;
-    // The detail drawer follows the input even when Fill Login is the primary suggestion.
-    focusedField?: Field;
-    suggested?: FillTarget;
-}
-
-// The extension owns the short-lived fill session. Keep it out of persisted
-// app state and out of lists other than the active tab's matches.
-export interface ActiveTabActions {
-    rows: Map<VaultItem, ItemActions>;
-    additionalItems: ListItem[];
 }
 
 export interface ItemsFilter {
@@ -133,15 +116,12 @@ export class VaultItemListItem extends LitElement {
     @state()
     private _revealedField?: Field;
 
-    private _clearHighlight?: () => void;
+    private readonly _actionPreview = new ActionPreview();
 
     private _startPreview(event: PointerEvent, field: FillTarget, action?: ItemAction) {
         if (!this.activeTab) return;
         this.preview?.(field);
-        if (action?.highlight && event.isTrusted && event.pointerType === "mouse") {
-            this._clearHighlight?.();
-            this._clearHighlight = action.highlight();
-        }
+        this._actionPreview.start(event, action);
     }
 
     private _endPreview() {
@@ -150,8 +130,7 @@ export class VaultItemListItem extends LitElement {
     }
 
     private _endHover() {
-        this._clearHighlight?.();
-        this._clearHighlight = undefined;
+        this._actionPreview.clear();
         fieldHover.end(this);
     }
 
@@ -197,6 +176,7 @@ export class VaultItemListItem extends LitElement {
     }
 
     updated(changes: Map<string, unknown>) {
+        this._actionPreview.check(this.activeTab);
         if (this.showFields && (changes.has("highlighted") || changes.has("item"))) {
             if (changes.has("item")) this._scroller.scrollLeft = 0;
             const target = this._scroller.querySelector<HTMLElement>("[data-highlighted]");
@@ -237,41 +217,50 @@ export class VaultItemListItem extends LitElement {
         this._scroller.scrollLeft = field ? field.offsetLeft - buttonLeft - buttonWidth + scrollerLeft : 0;
     }
 
-    private async _clickField(item: VaultItem, index: number, e: Event) {
-        e.stopPropagation();
+    private _fieldAction(item: VaultItem, index: number) {
         if (this.importPreview) return;
-
         const field = item.fields[index];
 
-        if (field.type === FieldType.Url) {
-            if (openFieldUrl(field.value)) {
+        if (field.type === FieldType.Url)
+            return {
+                label: $l("Open"),
+                run: async () => {
+                    if (openFieldUrl(field.value)) {
+                        app.updateLastUsed(item);
+                    } else {
+                        await alert($l("Unable to open this link. Please check the address and try again."), {
+                            title: $l("Couldn’t Open Link"),
+                            type: "warning",
+                        });
+                    }
+                },
+            };
+
+        if (field.type === FieldType.Note)
+            return {
+                label: $l("Open Note"),
+                run: async () => {
+                    const value = await this._noteDialog.show(field.value);
+                    if (value !== field.value) {
+                        field.value = value;
+                        await app.updateItem(item, { fields: item.fields });
+                    }
+                },
+            };
+
+        return {
+            label: $l("Copy"),
+            run: async (e: MouseEvent) => {
+                const fieldEl = e.currentTarget as HTMLElement;
+                setClipboard(await field.transform(), `${item.name} / ${field.name}`);
+                fieldEl.classList.add("copied");
+                setTimeout(() => fieldEl.classList.remove("copied"), 1000);
                 app.updateLastUsed(item);
-            } else {
-                await alert($l("Unable to open this link. Please check the address and try again."), {
-                    title: $l("Couldn’t Open Link"),
-                    type: "warning",
-                });
-            }
-            return;
-        }
-
-        if (field.type === FieldType.Note) {
-            const value = await this._noteDialog.show(field.value);
-            if (value !== field.value) {
-                field.value = value;
-                await app.updateItem(item, { fields: item.fields });
-            }
-            return;
-        }
-
-        const fieldEl = e.currentTarget as HTMLElement;
-        setClipboard(await field.transform(), `${item.name} / ${field.name}`);
-        fieldEl.classList.add("copied");
-        setTimeout(() => fieldEl.classList.remove("copied"), 1000);
-        app.updateLastUsed(item);
-        this.dispatchEvent(
-            new CustomEvent("field-clicked", { detail: { item, index }, composed: true, bubbles: true })
-        );
+                this.dispatchEvent(
+                    new CustomEvent("field-clicked", { detail: { item, index }, composed: true, bubbles: true })
+                );
+            },
+        };
     }
 
     private _dragFieldStart({ item }: ListItem, index: number, event: DragEvent) {
@@ -663,49 +652,47 @@ export class VaultItemListItem extends LitElement {
 
     private _renderFields() {
         const { item, vault } = this;
-        const canHover = !isTouch() && !this.auditType;
+        const canHover = !this.importPreview && !isTouch() && !this.auditType;
         const login = this.actions?.login;
         const passkeys = this.actions?.passkeys || [];
         const flag = (label: string) =>
             html`<span aria-hidden="true" class="fill-flag uppercase ellipsis">${label}</span>`;
-        const fieldFlag = (type: FieldType) => {
-            if (type === FieldType.Note) return flag($l("Open Note"));
-            if (type === FieldType.Url) return flag($l("Open"));
-            return flag($l("Copy"));
-        };
+
         const renderAction = (action: ItemAction, target: FillTarget, account?: string) => {
             const passkey = target !== item;
             const highlighted = this.highlighted === target;
-            const title = [action.label, account].filter(Boolean).join(" · ");
-            return html`<button
-                type="button"
-                class="item-field login-action hover click"
-                ?data-highlighted=${highlighted}
-                title=${title}
-                aria-label=${[title, item.name].filter(Boolean).join(" · ")}
-                @pointerenter=${(e: PointerEvent) => this._startPreview(e, target, action)}
-                @pointerleave=${this._endPreview}
-                @pointercancel=${this._endPreview}
-                @focus=${() => this.preview?.(target)}
-                @blur=${() => this.preview?.()}
-                @keydown=${(e: KeyboardEvent) => e.stopPropagation()}
-                @click=${(e: MouseEvent) => {
-                    e.stopPropagation();
-                    this._endHover();
-                    action.run(e);
-                }}
-            >
-                ${highlighted ? flag(passkey ? $l("Sign In") : $l("Fill")) : nothing}
-                <span class="item-field-label">
-                    <pl-icon icon=${passkey ? "passkey" : "login"} class="inline"></pl-icon>
-                    <span class="ellipsis"
-                        >${action.label}
-                        ${account && passkeys.length > 1
-                            ? html`<bdi class="block small ellipsis">${account}</bdi>`
-                            : nothing}
+            const title = actionTitle(action, account);
+            return keyed(
+                action.id,
+                html`<button
+                    type="button"
+                    class="item-field login-action hover click"
+                    ?data-highlighted=${highlighted}
+                    title=${title}
+                    aria-label=${[title, item.name].filter(Boolean).join(" · ")}
+                    @pointerenter=${(e: PointerEvent) => this._startPreview(e, target, action)}
+                    @pointerleave=${this._endPreview}
+                    @pointercancel=${this._endPreview}
+                    @focus=${() => this.preview?.(target)}
+                    @blur=${() => this.preview?.()}
+                    @keydown=${(e: KeyboardEvent) => e.stopPropagation()}
+                    @click=${(e: MouseEvent) => {
+                        fieldHover.end(this);
+                        this._actionPreview.run(e, action);
+                    }}
+                >
+                    ${highlighted ? flag(passkey ? $l("Sign In") : $l("Fill")) : nothing}
+                    <span class="item-field-label">
+                        <pl-icon icon=${passkey ? "passkey" : "login"} class="inline"></pl-icon>
+                        <span class="ellipsis"
+                            >${action.label}
+                            ${account && passkeys.length > 1
+                                ? html`<bdi class="block small ellipsis">${account}</bdi>`
+                                : nothing}
+                        </span>
                     </span>
-                </span>
-            </button>`;
+                </button>`
+            );
         };
         return html`
             <div class="field-strip">
@@ -738,7 +725,8 @@ export class VaultItemListItem extends LitElement {
                     ${item.fields.map((f: Field, i: number) => {
                         const action = this.actions?.fields.get(f);
                         const highlight = !!action && this.highlighted === f;
-                        const hoverFlag = canHover && !action;
+                        const fallback = action ? undefined : this._fieldAction(item, i);
+                        const hoverFlag = canHover && !!fallback;
                         const field = html`
                             <div
                                 class="item-field hover click"
@@ -758,7 +746,7 @@ export class VaultItemListItem extends LitElement {
                                     if (!action || ![" ", "Enter"].includes(e.key)) return;
                                     e.stopPropagation();
                                     e.preventDefault();
-                                    if (!e.repeat) action.run(e);
+                                    if (!e.repeat) this._actionPreview.run(e, action);
                                 }}
                                 ?data-flagged=${this.auditType &&
                                 item.auditResults.some(
@@ -775,17 +763,19 @@ export class VaultItemListItem extends LitElement {
                                 @pointerleave=${this._endPreview}
                                 @pointercancel=${this._endPreview}
                                 @click=${(e: MouseEvent) => {
-                                    if (!action) return this._clickField(item, i, e);
-                                    e.stopPropagation();
-                                    this._endHover();
-                                    action.run(e);
+                                    if (!action) {
+                                        e.stopPropagation();
+                                        return fallback?.run(e);
+                                    }
+                                    fieldHover.end(this);
+                                    this._actionPreview.run(e, action);
                                 }}
                                 draggable=${this.importPreview ? "false" : "true"}
                                 @dragstart=${this.importPreview
                                     ? nothing
                                     : (e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
                             >
-                                ${highlight ? flag($l("Fill")) : hoverFlag ? fieldFlag(f.type) : nothing}
+                                ${highlight ? flag($l("Fill")) : hoverFlag ? flag(fallback!.label) : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="${f.icon}"></pl-icon>
@@ -807,7 +797,7 @@ export class VaultItemListItem extends LitElement {
                         `;
                         // If a suggestion expires during a press, replace the target so
                         // releasing the pointer cannot turn a fill into a clipboard copy.
-                        return this.activeTab ? keyed(!!action, field) : field;
+                        return this.activeTab ? keyed(action?.id, field) : field;
                     })}
                     ${item.attachments.map(
                         (a) => html`
@@ -1582,10 +1572,7 @@ export class ItemsList extends StateMixin(LitElement) {
                 [...vault.items].filter((item) => filterByString(filter || "", item)).map((item) => ({ vault, item }))
             );
         } else if (host) {
-            items = this.app.getItemsForUrl(this.app.state.context.browser?.url!);
-            for (const extra of this.activeTabActions?.additionalItems || []) {
-                if (!items.some(({ item }) => item === extra.item)) items.push(extra);
-            }
+            items = tabSuggestions(this.app, this.activeTabActions);
         } else {
             for (const vault of this.state.vaults) {
                 // Filter by vault

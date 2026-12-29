@@ -1,7 +1,8 @@
 import { View } from "./view";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
-import { ItemsList, ItemsFilter, ActiveTabActions } from "./items-list";
+import type { ActiveTabActions } from "../lib/item-autofill";
+import { ItemsList, ItemsFilter } from "./items-list";
 import "./item-view";
 import { customElement, property, query } from "lit/decorators.js";
 import { PaneSplit } from "./pane-split";

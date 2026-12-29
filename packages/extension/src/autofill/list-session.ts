@@ -2,7 +2,7 @@ import { preferences } from "../preferences";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
 import type { LoginAction } from "@padloc/core/src/autofill";
-import type { ActiveTabActions } from "@padloc/app/src/elements/items-list";
+import type { ActiveTabActions } from "@padloc/app/src/lib/item-autofill";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { html } from "lit";
 import { alert } from "@padloc/app/src/lib/dialog";
