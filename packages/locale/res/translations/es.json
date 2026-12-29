@@ -5,7 +5,7 @@
   ],
   [
     "Success",
-    ""
+    "Éxito"
   ],
   [
     "Something Went Wrong",
@@ -945,7 +945,7 @@
   ],
   [
     "Fill Field",
-    ""
+    "Rellenar campo"
   ],
   [
     "No item selected.",
@@ -1140,28 +1140,28 @@
     "Nuevo elemento"
   ],
   [
-    "Click to expand",
-    ""
+    "Open Note",
+    "Abrir nota"
   ],
   [
-    "Click to open",
-    ""
+    "Open",
+    "Abrir"
   ],
   [
-    "Click to copy",
-    "Clic para copiar"
+    "Sign In",
+    "Iniciar sesión"
   ],
   [
-    "Click to Sign In",
-    ""
-  ],
-  [
-    "Click to fill",
-    "Clic para rellenar"
+    "Fill",
+    "Rellenar"
   ],
   [
     "copied",
     "copiado"
+  ],
+  [
+    "Open Preview",
+    "Abrir vista previa"
   ],
   [
     "No Fields",
@@ -2277,23 +2277,23 @@
   ],
   [
     "Could not open passkey verification.",
-    ""
+    "No se pudo abrir la verificación de claves de acceso."
   ],
   [
     "Passkey Verification",
-    ""
+    "Verificación de claves de acceso"
   ],
   [
     "Could not switch views. Please try again.",
-    ""
+    "No se pudo cambiar de vista. Vuelve a intentarlo."
   ],
   [
     "Open Padloc In",
-    ""
+    "Abrir Padloc en"
   ],
   [
     "Auto-Fill Button",
-    ""
+    "Botón de autorrelleno"
   ],
   [
     "Extension",
@@ -2301,39 +2301,39 @@
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
+    "Elige dónde se abre Padloc al hacer clic en el icono de la extensión en la barra de herramientas o al seleccionar «Abrir en Padloc» en el menú de autorrelleno."
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
+    "Elige dónde se abre Padloc al hacer clic en el icono de la extensión en la barra de herramientas."
   ],
   [
     "Popup",
-    ""
+    "Ventana emergente"
   ],
   [
     "Sidebar",
-    ""
+    "Barra lateral"
   ],
   [
     "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
+    "El botón de autorrelleno aparece junto a los campos compatibles de la página. Te permite rellenar rápidamente nombres de usuario, contraseñas y códigos de 2FA sin abrir Padloc."
   ],
   [
     "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
+    "El botón de autorrelleno aparece junto a los campos compatibles de la página y abre Padloc."
   ],
   [
     "Hide Button",
-    ""
+    "Ocultar botón"
   ],
   [
     "Expand on Click",
-    ""
+    "Desplegar al hacer clic"
   ],
   [
     "Expand on Focus",
-    ""
+    "Desplegar al enfocar el campo"
   ],
   [
     "Always",
@@ -2345,55 +2345,55 @@
   ],
   [
     "Autofill From App",
-    ""
+    "Autorrelleno desde la aplicación"
   ],
   [
     "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
+    "Rellena los campos compatibles con nombres de usuario, contraseñas y códigos de 2FA desde la aplicación."
   ],
   [
     "Enable Auto-Fill",
-    ""
+    "Activar el autorrelleno"
   ],
   [
     "Embedded Sign-In Forms",
-    ""
+    "Formularios de inicio de sesión integrados"
   ],
   [
     "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
+    "Borra todos los permisos concedidos a formularios integrados en este navegador. Padloc volverá a preguntarte antes de rellenar un formulario de otro origen."
   ],
   [
     "Could not clear approvals. Please try again.",
-    ""
+    "No se pudieron borrar los permisos. Vuelve a intentarlo."
   ],
   [
     "Embedded form approvals cleared.",
-    ""
+    "Se han borrado los permisos de los formularios integrados."
   ],
   [
     "Clear Approvals",
-    ""
+    "Borrar permisos"
   ],
   [
     "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    ""
+    "Cualquiera que tenga acceso a tu almacén desbloqueado podrá usar tus claves de acceso, incluso cuando un sitio web exija verificación."
   ],
   [
     "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
+    "Elige cómo verifica Padloc tu identidad cuando un sitio web lo exige. Este ajuste solo se aplica a este navegador y no cambia la forma de desbloquear Padloc."
   ],
   [
     "No extra verification",
-    ""
+    "Sin verificación adicional"
   ],
   [
     "Use biometric verification",
-    ""
+    "Usar verificación biométrica"
   ],
   [
     "Require Master Password",
-    ""
+    "Exigir la contraseña maestra"
   ],
   [
     "Badge",
@@ -2401,7 +2401,7 @@
   ],
   [
     "Show the number of matching items on the toolbar icon.",
-    ""
+    "Mostrar el número de elementos coincidentes en el icono de la barra de herramientas."
   ],
   [
     "Enable Badge",
@@ -3101,7 +3101,7 @@
   ],
   [
     "Auto-Fill Incomplete",
-    ""
+    "Autorrelleno incompleto"
   ],
   [
     "Only part of the form was filled. Check the page before continuing.",
@@ -3109,39 +3109,39 @@
   ],
   [
     "Couldn’t Auto-Fill",
-    ""
+    "No se pudo completar el autorrelleno"
   ],
   [
     "Check the page and your connection, then try again.",
-    ""
+    "Comprueba la página y tu conexión y vuelve a intentarlo."
   ],
   [
     "This page embeds a sign-in form from another origin.",
-    ""
+    "Esta página incluye un formulario de inicio de sesión de otro origen."
   ],
   [
     "Allow this form to receive data from the following item?",
-    ""
+    "¿Permitir que este formulario reciba datos del siguiente elemento?"
   ],
   [
     "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    ""
+    "Con «Permitir siempre» podrás rellenar nombres de usuario, contraseñas y códigos de este elemento para esta combinación de dos sitios en este navegador."
   ],
   [
     "Allow embedded sign-in?",
-    ""
+    "¿Permitir el inicio de sesión integrado?"
   ],
   [
     "Allow Once",
-    ""
+    "Permitir una vez"
   ],
   [
     "Always Allow",
-    ""
+    "Permitir siempre"
   ],
   [
     "Use Passkey",
-    ""
+    "Usar clave de acceso"
   ],
   [
     "Fill Login",
@@ -3165,11 +3165,11 @@
   ],
   [
     "Fill {0}",
-    ""
+    "Rellenar {0}"
   ],
   [
     "Open in popup",
-    ""
+    "Abrir en una ventana emergente"
   ],
   [
     "Open in sidebar",
@@ -3177,31 +3177,31 @@
   ],
   [
     "No matching items found",
-    ""
+    "No se han encontrado elementos coincidentes"
   ],
   [
     "Create Item",
-    ""
+    "Crear elemento"
   ],
   [
     "Browse Items",
-    ""
+    "Explorar elementos"
   ],
   [
     "View Item",
-    ""
+    "Ver elemento"
   ],
   [
     "Open In Padloc",
-    ""
+    "Abrir en Padloc"
   ],
   [
     "Add Authenticator",
-    ""
+    "Añadir autenticador"
   ],
   [
     "Save authenticator in Padloc?",
-    ""
+    "¿Guardar el autenticador en Padloc?"
   ],
   [
     "Save to",
@@ -3209,27 +3209,27 @@
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
-    ""
+    "Todas las personas con acceso a este almacén compartido podrán generar códigos."
   ],
   [
     "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
-    ""
+    "Padloc no pudo leer una clave de configuración compatible. Comprueba que el autenticador use SHA-1 y genere un código de seis dígitos cada 30 segundos."
   ],
   [
     "No editable vault is available for this authenticator.",
-    ""
+    "No hay ningún almacén editable disponible para este autenticador."
   ],
   [
     "Could not refresh the shared vault. Try again.",
-    ""
+    "No se pudo actualizar el almacén compartido. Vuelve a intentarlo."
   ],
   [
     "The page or item changed. Start setup again.",
-    ""
+    "La página o el elemento ha cambiado. Vuelve a iniciar la configuración."
   ],
   [
     "Could not confirm the authenticator was saved. Check your vault before trying again.",
-    ""
+    "No se pudo confirmar que se guardara el autenticador. Comprueba tu almacén antes de volver a intentarlo."
   ],
   [
     "One-Time Password",
@@ -3254,10 +3254,6 @@
   [
     "Save Passkey",
     "Guardar clave de acceso"
-  ],
-  [
-    "Sign In",
-    "Iniciar sesión"
   ],
   [
     "Save passkey in Padloc?",
@@ -3289,31 +3285,31 @@
   ],
   [
     "Verify with Device",
-    ""
+    "Verificar con el dispositivo"
   ],
   [
     "Verification failed. Please try again.",
-    ""
+    "La verificación ha fallado. Vuelve a intentarlo."
   ],
   [
     "Verify to create a passkey",
-    ""
+    "Verifica tu identidad para crear una clave de acceso"
   ],
   [
     "Use your device to verify passkey requests in this browser.",
-    ""
+    "Usa tu dispositivo para verificar las solicitudes de claves de acceso en este navegador."
   ],
   [
     "Enter your master password to change verification settings.",
-    ""
+    "Introduce tu contraseña maestra para cambiar los ajustes de verificación."
   ],
   [
     "Verify with Master Password",
-    ""
+    "Verificar con la contraseña maestra"
   ],
   [
     "Enable Device Verification",
-    ""
+    "Activar la verificación con el dispositivo"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -4017,15 +4013,15 @@
   ],
   [
     "Save or cancel your changes before switching views.",
-    ""
+    "Guarda o descarta los cambios antes de cambiar de vista."
   ],
   [
     "Add Authenticator in Padloc",
-    ""
+    "Añadir autenticador en Padloc"
   ],
   [
     "Show autofill options",
-    ""
+    "Mostrar opciones de autorrelleno"
   ],
   [
     "Please Log In",

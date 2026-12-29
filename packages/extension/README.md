@@ -106,13 +106,12 @@ passkey requests still use the approval popup.
 Grant the extension access to the site and reload existing tabs. The Vaults
 button returns to the active site's suggestions when available. This view shows
 fields even when they are hidden in other lists. Choose **Fill Login** for a
-pair, or select an individual field marked **Click to fill**. Selecting a field
-replaces only that input, even if it already contains a value. Choosing **Fill
-Login** can replace both inputs. Padloc checks that the original inputs and
-their values still match the suggestion before writing. For split sign-ins,
-choose a field at each step. Fields without a fill action retain their normal
-behavior, such as copying a value or opening a note. Padloc never submits the
-form.
+pair, or select an individual field marked **Fill**. Selecting a field replaces
+only that input, even if it already contains a value. Choosing **Fill Login**
+can replace both inputs. Padloc checks that the original inputs and their values
+still match the suggestion before writing. For split sign-ins, choose a field at
+each step. Fields without a fill action retain their normal behavior, such as
+copying a value or opening a note. Padloc never submits the form.
 
 The sidebar keeps the full Padloc app beside the page and follows the active
 tab. When Padloc finds a single sign-in form, you can fill compatible fields
@@ -120,11 +119,11 @@ before focusing an input. **Fill Login** is also available for a username and
 password pair. If several forms match, focus an input to choose the form.
 Focusing either input highlights **Fill Login** when a complete pair is
 available. Otherwise, Padloc suggests the matching field. Fields that copy to
-the clipboard show **Click to copy** on hover. Hover or tab to another
-compatible field to preview that choice. Use the item title to open the item as
-usual. When a site offers conditional passkey autofill on a WebAuthn input,
-**Use Passkey** appears beside **Fill Login** for compatible items. Choosing it
-signs in with the selected passkey without filling the password.
+the clipboard show **Copy** on hover. Hover or tab to another compatible field
+to preview that choice. Use the item title to open the item as usual. When a
+site offers conditional passkey autofill on a WebAuthn input, **Use Passkey**
+appears beside **Fill Login** for compatible items. Choosing it signs in with
+the selected passkey without filling the password.
 
 Changing tabs or navigating invalidates the previous field selection. The
 sidebar shares the extension's unlock session. Website focus changes and

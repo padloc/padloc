@@ -5,7 +5,7 @@
   ],
   [
     "Success",
-    ""
+    "Klart"
   ],
   [
     "Something Went Wrong",
@@ -945,7 +945,7 @@
   ],
   [
     "Fill Field",
-    ""
+    "Fyll i fält"
   ],
   [
     "No item selected.",
@@ -1140,28 +1140,28 @@
     "Ny post"
   ],
   [
-    "Click to expand",
-    ""
+    "Open Note",
+    "Öppna anteckning"
   ],
   [
-    "Click to open",
-    ""
+    "Open",
+    "Öppna"
   ],
   [
-    "Click to copy",
-    "Klicka för att kopiera"
+    "Sign In",
+    "Logga in"
   ],
   [
-    "Click to Sign In",
-    ""
-  ],
-  [
-    "Click to fill",
-    "Klicka för att fylla i"
+    "Fill",
+    "Fyll i"
   ],
   [
     "copied",
     "kopierat"
+  ],
+  [
+    "Open Preview",
+    "Öppna förhandsvisning"
   ],
   [
     "No Fields",
@@ -2277,23 +2277,23 @@
   ],
   [
     "Could not open passkey verification.",
-    ""
+    "Det gick inte att öppna verifieringen av passnycklar."
   ],
   [
     "Passkey Verification",
-    ""
+    "Verifiering av passnycklar"
   ],
   [
     "Could not switch views. Please try again.",
-    ""
+    "Det gick inte att byta vy. Försök igen."
   ],
   [
     "Open Padloc In",
-    ""
+    "Öppna Padloc i"
   ],
   [
     "Auto-Fill Button",
-    ""
+    "Knapp för autofyll"
   ],
   [
     "Extension",
@@ -2301,39 +2301,39 @@
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
+    "Välj var Padloc ska öppnas när du klickar på tilläggets ikon i verktygsfältet eller väljer ”Öppna i Padloc” i menyn för autofyll."
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
+    "Välj var Padloc ska öppnas när du klickar på tilläggets ikon i verktygsfältet."
   ],
   [
     "Popup",
-    ""
+    "Popupfönster"
   ],
   [
     "Sidebar",
-    ""
+    "Sidofält"
   ],
   [
     "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
+    "Knappen för autofyll visas bredvid de fält på sidan som stöds. Du kan snabbt fylla i användarnamn, lösenord och 2FA-koder utan att öppna Padloc."
   ],
   [
     "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
+    "Knappen för autofyll visas bredvid de fält på sidan som stöds och öppnar Padloc."
   ],
   [
     "Hide Button",
-    ""
+    "Dölj knapp"
   ],
   [
     "Expand on Click",
-    ""
+    "Expandera vid klick"
   ],
   [
     "Expand on Focus",
-    ""
+    "Expandera vid fokus"
   ],
   [
     "Always",
@@ -2345,55 +2345,55 @@
   ],
   [
     "Autofill From App",
-    ""
+    "Autofyll från appen"
   ],
   [
     "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
+    "Fyll i användarnamn, lösenord och 2FA-koder i fält som stöds direkt från appen."
   ],
   [
     "Enable Auto-Fill",
-    ""
+    "Aktivera autofyll"
   ],
   [
     "Embedded Sign-In Forms",
-    ""
+    "Inbäddade inloggningsformulär"
   ],
   [
     "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
+    "Ta bort alla godkännanden för inbäddade formulär i den här webbläsaren. Padloc frågar igen innan ett formulär med ett annat ursprung fylls i."
   ],
   [
     "Could not clear approvals. Please try again.",
-    ""
+    "Det gick inte att ta bort godkännandena. Försök igen."
   ],
   [
     "Embedded form approvals cleared.",
-    ""
+    "Godkännandena för inbäddade formulär har tagits bort."
   ],
   [
     "Clear Approvals",
-    ""
+    "Ta bort godkännanden"
   ],
   [
     "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    ""
+    "Alla som har tillgång till ditt upplåsta valv kan använda dina passnycklar, även när en webbplats kräver verifiering."
   ],
   [
     "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
+    "Välj hur Padloc verifierar din identitet när en webbplats kräver det. Inställningen gäller bara den här webbläsaren och påverkar inte hur du låser upp Padloc."
   ],
   [
     "No extra verification",
-    ""
+    "Ingen extra verifiering"
   ],
   [
     "Use biometric verification",
-    ""
+    "Använd biometrisk verifiering"
   ],
   [
     "Require Master Password",
-    ""
+    "Kräv huvudlösenord"
   ],
   [
     "Badge",
@@ -2401,7 +2401,7 @@
   ],
   [
     "Show the number of matching items on the toolbar icon.",
-    ""
+    "Visa antalet matchande poster på ikonen i verktygsfältet."
   ],
   [
     "Enable Badge",
@@ -3101,7 +3101,7 @@
   ],
   [
     "Auto-Fill Incomplete",
-    ""
+    "Autofyll slutfördes bara delvis"
   ],
   [
     "Only part of the form was filled. Check the page before continuing.",
@@ -3109,39 +3109,39 @@
   ],
   [
     "Couldn’t Auto-Fill",
-    ""
+    "Autofyll misslyckades"
   ],
   [
     "Check the page and your connection, then try again.",
-    ""
+    "Kontrollera sidan och din anslutning och försök sedan igen."
   ],
   [
     "This page embeds a sign-in form from another origin.",
-    ""
+    "Den här sidan har ett inbäddat inloggningsformulär med ett annat ursprung."
   ],
   [
     "Allow this form to receive data from the following item?",
-    ""
+    "Vill du tillåta att formuläret tar emot uppgifter från följande post?"
   ],
   [
     "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    ""
+    "Med ”Tillåt alltid” kan du fylla i användarnamn, lösenord och koder från den här posten för den här kombinationen av två webbplatser i den här webbläsaren."
   ],
   [
     "Allow embedded sign-in?",
-    ""
+    "Tillåta inloggning via det inbäddade formuläret?"
   ],
   [
     "Allow Once",
-    ""
+    "Tillåt en gång"
   ],
   [
     "Always Allow",
-    ""
+    "Tillåt alltid"
   ],
   [
     "Use Passkey",
-    ""
+    "Använd passnyckel"
   ],
   [
     "Fill Login",
@@ -3165,11 +3165,11 @@
   ],
   [
     "Fill {0}",
-    ""
+    "Fyll i {0}"
   ],
   [
     "Open in popup",
-    ""
+    "Öppna i popupfönster"
   ],
   [
     "Open in sidebar",
@@ -3177,31 +3177,31 @@
   ],
   [
     "No matching items found",
-    ""
+    "Inga matchande poster hittades"
   ],
   [
     "Create Item",
-    ""
+    "Skapa post"
   ],
   [
     "Browse Items",
-    ""
+    "Bläddra bland poster"
   ],
   [
     "View Item",
-    ""
+    "Visa post"
   ],
   [
     "Open In Padloc",
-    ""
+    "Öppna i Padloc"
   ],
   [
     "Add Authenticator",
-    ""
+    "Lägg till autentiseringsmetod"
   ],
   [
     "Save authenticator in Padloc?",
-    ""
+    "Spara autentiseringsmetoden i Padloc?"
   ],
   [
     "Save to",
@@ -3209,27 +3209,27 @@
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
-    ""
+    "Alla som har tillgång till det här delade valvet kommer att kunna generera koder."
   ],
   [
     "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
-    ""
+    "Padloc kunde inte läsa en konfigurationsnyckel som stöds. Kontrollera att autentiseringsmetoden använder SHA-1 och genererar en sexsiffrig kod var 30:e sekund."
   ],
   [
     "No editable vault is available for this authenticator.",
-    ""
+    "Det finns inget redigerbart valv för den här autentiseringsmetoden."
   ],
   [
     "Could not refresh the shared vault. Try again.",
-    ""
+    "Det gick inte att uppdatera det delade valvet. Försök igen."
   ],
   [
     "The page or item changed. Start setup again.",
-    ""
+    "Sidan eller posten har ändrats. Börja om med konfigurationen."
   ],
   [
     "Could not confirm the authenticator was saved. Check your vault before trying again.",
-    ""
+    "Det gick inte att bekräfta att autentiseringsmetoden sparades. Kontrollera valvet innan du försöker igen."
   ],
   [
     "One-Time Password",
@@ -3254,10 +3254,6 @@
   [
     "Save Passkey",
     "Spara passnyckel"
-  ],
-  [
-    "Sign In",
-    "Logga in"
   ],
   [
     "Save passkey in Padloc?",
@@ -3289,31 +3285,31 @@
   ],
   [
     "Verify with Device",
-    ""
+    "Verifiera med enheten"
   ],
   [
     "Verification failed. Please try again.",
-    ""
+    "Verifieringen misslyckades. Försök igen."
   ],
   [
     "Verify to create a passkey",
-    ""
+    "Verifiera din identitet för att skapa en passnyckel"
   ],
   [
     "Use your device to verify passkey requests in this browser.",
-    ""
+    "Använd enheten för att verifiera förfrågningar om passnycklar i den här webbläsaren."
   ],
   [
     "Enter your master password to change verification settings.",
-    ""
+    "Ange ditt huvudlösenord för att ändra verifieringsinställningarna."
   ],
   [
     "Verify with Master Password",
-    ""
+    "Verifiera med huvudlösenord"
   ],
   [
     "Enable Device Verification",
-    ""
+    "Aktivera verifiering med enheten"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -4017,15 +4013,15 @@
   ],
   [
     "Save or cancel your changes before switching views.",
-    ""
+    "Spara eller ångra ändringarna innan du byter vy."
   ],
   [
     "Add Authenticator in Padloc",
-    ""
+    "Lägg till autentiseringsmetod i Padloc"
   ],
   [
     "Show autofill options",
-    ""
+    "Visa alternativ för autofyll"
   ],
   [
     "Please Log In",

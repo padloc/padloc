@@ -5,7 +5,7 @@
   ],
   [
     "Success",
-    ""
+    "Başarılı"
   ],
   [
     "Something Went Wrong",
@@ -945,7 +945,7 @@
   ],
   [
     "Fill Field",
-    ""
+    "Alanı doldur"
   ],
   [
     "No item selected.",
@@ -1140,28 +1140,28 @@
     "Yeni Kayıt"
   ],
   [
-    "Click to expand",
-    ""
+    "Open Note",
+    "Notu aç"
   ],
   [
-    "Click to open",
-    ""
+    "Open",
+    "Aç"
   ],
   [
-    "Click to copy",
-    "Kopyalamak için tıklayın"
+    "Sign In",
+    "Giriş Yap"
   ],
   [
-    "Click to Sign In",
-    ""
-  ],
-  [
-    "Click to fill",
-    "Doldurmak için tıklayın"
+    "Fill",
+    "Doldur"
   ],
   [
     "copied",
     "kopyalandı"
+  ],
+  [
+    "Open Preview",
+    "Önizlemeyi aç"
   ],
   [
     "No Fields",
@@ -2277,23 +2277,23 @@
   ],
   [
     "Could not open passkey verification.",
-    ""
+    "Geçiş anahtarı doğrulaması açılamadı."
   ],
   [
     "Passkey Verification",
-    ""
+    "Geçiş anahtarı doğrulaması"
   ],
   [
     "Could not switch views. Please try again.",
-    ""
+    "Görünüm değiştirilemedi. Lütfen tekrar deneyin."
   ],
   [
     "Open Padloc In",
-    ""
+    "Padloc’un açılacağı yer"
   ],
   [
     "Auto-Fill Button",
-    ""
+    "Otomatik doldurma düğmesi"
   ],
   [
     "Extension",
@@ -2301,39 +2301,39 @@
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
+    "Araç çubuğundaki uzantı simgesine tıkladığınızda veya otomatik doldurma menüsünden “Padloc’ta aç” seçeneğini belirlediğinizde Padloc’un nerede açılacağını seçin."
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
+    "Araç çubuğundaki uzantı simgesine tıkladığınızda Padloc’un nerede açılacağını seçin."
   ],
   [
     "Popup",
-    ""
+    "Açılır pencere"
   ],
   [
     "Sidebar",
-    ""
+    "Kenar çubuğu"
   ],
   [
     "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
+    "Otomatik doldurma düğmesi, sayfadaki desteklenen alanların yanında görünür. Padloc’u açmadan kullanıcı adlarını, parolaları ve 2FA kodlarını hızla doldurabilirsiniz."
   ],
   [
     "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
+    "Otomatik doldurma düğmesi, sayfadaki desteklenen alanların yanında görünür ve Padloc’u açar."
   ],
   [
     "Hide Button",
-    ""
+    "Düğmeyi gizle"
   ],
   [
     "Expand on Click",
-    ""
+    "Tıklayınca genişlet"
   ],
   [
     "Expand on Focus",
-    ""
+    "Alana odaklanınca genişlet"
   ],
   [
     "Always",
@@ -2345,55 +2345,55 @@
   ],
   [
     "Autofill From App",
-    ""
+    "Uygulamadan otomatik doldurma"
   ],
   [
     "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
+    "Desteklenen alanlara kullanıcı adlarını, parolaları ve 2FA kodlarını doğrudan uygulamadan girin."
   ],
   [
     "Enable Auto-Fill",
-    ""
+    "Otomatik doldurmayı etkinleştir"
   ],
   [
     "Embedded Sign-In Forms",
-    ""
+    "Gömülü giriş formları"
   ],
   [
     "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
+    "Bu tarayıcıda gömülü formlara verilen tüm izinleri kaldırın. Padloc, farklı bir kaynaktan gelen bir formu doldurmadan önce yeniden izin isteyecek."
   ],
   [
     "Could not clear approvals. Please try again.",
-    ""
+    "İzinler kaldırılamadı. Lütfen tekrar deneyin."
   ],
   [
     "Embedded form approvals cleared.",
-    ""
+    "Gömülü form izinleri kaldırıldı."
   ],
   [
     "Clear Approvals",
-    ""
+    "İzinleri kaldır"
   ],
   [
     "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    ""
+    "Kilidi açık kasanıza erişebilen herkes, bir web sitesi doğrulama gerektirse bile geçiş anahtarlarınızı kullanabilir."
   ],
   [
     "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
+    "Bir web sitesi gerektirdiğinde Padloc’un kimliğinizi nasıl doğrulayacağını seçin. Bu ayar yalnızca bu tarayıcı için geçerlidir ve Padloc’un kilidini açma şeklinizi değiştirmez."
   ],
   [
     "No extra verification",
-    ""
+    "Ek doğrulama yok"
   ],
   [
     "Use biometric verification",
-    ""
+    "Biyometrik doğrulama kullan"
   ],
   [
     "Require Master Password",
-    ""
+    "Ana parola iste"
   ],
   [
     "Badge",
@@ -2401,7 +2401,7 @@
   ],
   [
     "Show the number of matching items on the toolbar icon.",
-    ""
+    "Araç çubuğundaki simgede eşleşen kayıt sayısını göster."
   ],
   [
     "Enable Badge",
@@ -3101,7 +3101,7 @@
   ],
   [
     "Auto-Fill Incomplete",
-    ""
+    "Otomatik doldurma yarım kaldı"
   ],
   [
     "Only part of the form was filled. Check the page before continuing.",
@@ -3109,39 +3109,39 @@
   ],
   [
     "Couldn’t Auto-Fill",
-    ""
+    "Otomatik doldurma başarısız oldu"
   ],
   [
     "Check the page and your connection, then try again.",
-    ""
+    "Sayfayı ve bağlantınızı kontrol edip tekrar deneyin."
   ],
   [
     "This page embeds a sign-in form from another origin.",
-    ""
+    "Bu sayfada farklı bir kaynaktan gelen gömülü bir giriş formu var."
   ],
   [
     "Allow this form to receive data from the following item?",
-    ""
+    "Bu formun aşağıdaki kayıttan veri almasına izin verilsin mi?"
   ],
   [
     "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    ""
+    "“Her zaman izin ver” seçeneği, bu tarayıcıda aynı iki site birlikte kullanıldığında bu kayıttaki kullanıcı adlarını, parolaları ve kodları doldurmanızı sağlar."
   ],
   [
     "Allow embedded sign-in?",
-    ""
+    "Gömülü form üzerinden girişe izin verilsin mi?"
   ],
   [
     "Allow Once",
-    ""
+    "Bir kez izin ver"
   ],
   [
     "Always Allow",
-    ""
+    "Her zaman izin ver"
   ],
   [
     "Use Passkey",
-    ""
+    "Geçiş anahtarı kullan"
   ],
   [
     "Fill Login",
@@ -3165,11 +3165,11 @@
   ],
   [
     "Fill {0}",
-    ""
+    "{0} alanını doldur"
   ],
   [
     "Open in popup",
-    ""
+    "Açılır pencerede aç"
   ],
   [
     "Open in sidebar",
@@ -3177,31 +3177,31 @@
   ],
   [
     "No matching items found",
-    ""
+    "Eşleşen kayıt bulunamadı"
   ],
   [
     "Create Item",
-    ""
+    "Kayıt oluştur"
   ],
   [
     "Browse Items",
-    ""
+    "Kayıtlara göz at"
   ],
   [
     "View Item",
-    ""
+    "Kaydı görüntüle"
   ],
   [
     "Open In Padloc",
-    ""
+    "Padloc’ta aç"
   ],
   [
     "Add Authenticator",
-    ""
+    "Doğrulayıcı ekle"
   ],
   [
     "Save authenticator in Padloc?",
-    ""
+    "Doğrulayıcı Padloc’a kaydedilsin mi?"
   ],
   [
     "Save to",
@@ -3209,27 +3209,27 @@
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
-    ""
+    "Bu paylaşılan kasaya erişebilen herkes kod üretebilecek."
   ],
   [
     "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
-    ""
+    "Padloc desteklenen bir kurulum anahtarı okuyamadı. Doğrulayıcının SHA-1 kullandığını ve her 30 saniyede bir altı basamaklı kod ürettiğini kontrol edin."
   ],
   [
     "No editable vault is available for this authenticator.",
-    ""
+    "Bu doğrulayıcı için düzenleyebileceğiniz bir kasa yok."
   ],
   [
     "Could not refresh the shared vault. Try again.",
-    ""
+    "Paylaşılan kasa yenilenemedi. Tekrar deneyin."
   ],
   [
     "The page or item changed. Start setup again.",
-    ""
+    "Sayfa veya kayıt değişti. Kurulumu yeniden başlatın."
   ],
   [
     "Could not confirm the authenticator was saved. Check your vault before trying again.",
-    ""
+    "Doğrulayıcının kaydedildiği doğrulanamadı. Tekrar denemeden önce kasanızı kontrol edin."
   ],
   [
     "One-Time Password",
@@ -3254,10 +3254,6 @@
   [
     "Save Passkey",
     "Geçiş Anahtarını Kaydet"
-  ],
-  [
-    "Sign In",
-    "Giriş Yap"
   ],
   [
     "Save passkey in Padloc?",
@@ -3289,31 +3285,31 @@
   ],
   [
     "Verify with Device",
-    ""
+    "Cihazla doğrula"
   ],
   [
     "Verification failed. Please try again.",
-    ""
+    "Doğrulama başarısız oldu. Lütfen tekrar deneyin."
   ],
   [
     "Verify to create a passkey",
-    ""
+    "Geçiş anahtarı oluşturmak için kimliğinizi doğrulayın"
   ],
   [
     "Use your device to verify passkey requests in this browser.",
-    ""
+    "Bu tarayıcıdaki geçiş anahtarı isteklerini doğrulamak için cihazınızı kullanın."
   ],
   [
     "Enter your master password to change verification settings.",
-    ""
+    "Doğrulama ayarlarını değiştirmek için ana parolanızı girin."
   ],
   [
     "Verify with Master Password",
-    ""
+    "Ana parolayla doğrula"
   ],
   [
     "Enable Device Verification",
-    ""
+    "Cihazla doğrulamayı etkinleştir"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -4017,15 +4013,15 @@
   ],
   [
     "Save or cancel your changes before switching views.",
-    ""
+    "Görünümü değiştirmeden önce değişikliklerinizi kaydedin veya iptal edin."
   ],
   [
     "Add Authenticator in Padloc",
-    ""
+    "Padloc’a doğrulayıcı ekle"
   ],
   [
     "Show autofill options",
-    ""
+    "Otomatik doldurma seçeneklerini göster"
   ],
   [
     "Please Log In",

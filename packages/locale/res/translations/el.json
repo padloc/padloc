@@ -5,7 +5,7 @@
   ],
   [
     "Success",
-    ""
+    "Επιτυχία"
   ],
   [
     "Something Went Wrong",
@@ -945,7 +945,7 @@
   ],
   [
     "Fill Field",
-    ""
+    "Συμπλήρωση πεδίου"
   ],
   [
     "No item selected.",
@@ -1140,28 +1140,28 @@
     "Νέο στοιχείο"
   ],
   [
-    "Click to expand",
-    ""
+    "Open Note",
+    "Άνοιγμα σημείωσης"
   ],
   [
-    "Click to open",
-    ""
+    "Open",
+    "Άνοιγμα"
   ],
   [
-    "Click to copy",
-    "Κλικ για αντιγραφή"
+    "Sign In",
+    "Σύνδεση"
   ],
   [
-    "Click to Sign In",
-    ""
-  ],
-  [
-    "Click to fill",
-    "Κλικ για συμπλήρωση"
+    "Fill",
+    "Συμπλήρωση"
   ],
   [
     "copied",
     "αντιγράφηκε"
+  ],
+  [
+    "Open Preview",
+    "Άνοιγμα προεπισκόπησης"
   ],
   [
     "No Fields",
@@ -2277,23 +2277,23 @@
   ],
   [
     "Could not open passkey verification.",
-    ""
+    "Δεν ήταν δυνατό το άνοιγμα της επαλήθευσης κλειδιών πρόσβασης."
   ],
   [
     "Passkey Verification",
-    ""
+    "Επαλήθευση κλειδιών πρόσβασης"
   ],
   [
     "Could not switch views. Please try again.",
-    ""
+    "Δεν ήταν δυνατή η αλλαγή προβολής. Δοκιμάστε ξανά."
   ],
   [
     "Open Padloc In",
-    ""
+    "Άνοιγμα του Padloc σε"
   ],
   [
     "Auto-Fill Button",
-    ""
+    "Κουμπί αυτόματης συμπλήρωσης"
   ],
   [
     "Extension",
@@ -2301,39 +2301,39 @@
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
+    "Επιλέξτε πού θα ανοίγει το Padloc όταν κάνετε κλικ στο εικονίδιο της επέκτασης στη γραμμή εργαλείων ή επιλέγετε «Άνοιγμα στο Padloc» από το μενού αυτόματης συμπλήρωσης."
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
+    "Επιλέξτε πού θα ανοίγει το Padloc όταν κάνετε κλικ στο εικονίδιο της επέκτασης στη γραμμή εργαλείων."
   ],
   [
     "Popup",
-    ""
+    "Αναδυόμενο παράθυρο"
   ],
   [
     "Sidebar",
-    ""
+    "Πλαϊνή γραμμή"
   ],
   [
     "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
+    "Το κουμπί αυτόματης συμπλήρωσης εμφανίζεται δίπλα στα υποστηριζόμενα πεδία της σελίδας. Σας επιτρέπει να συμπληρώνετε γρήγορα ονόματα χρήστη, κωδικούς πρόσβασης και κωδικούς 2FA χωρίς να ανοίγετε το Padloc."
   ],
   [
     "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
+    "Το κουμπί αυτόματης συμπλήρωσης εμφανίζεται δίπλα στα υποστηριζόμενα πεδία της σελίδας και ανοίγει το Padloc."
   ],
   [
     "Hide Button",
-    ""
+    "Απόκρυψη κουμπιού"
   ],
   [
     "Expand on Click",
-    ""
+    "Ανάπτυξη με κλικ"
   ],
   [
     "Expand on Focus",
-    ""
+    "Ανάπτυξη κατά την εστίαση"
   ],
   [
     "Always",
@@ -2345,55 +2345,55 @@
   ],
   [
     "Autofill From App",
-    ""
+    "Αυτόματη συμπλήρωση από την εφαρμογή"
   ],
   [
     "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
+    "Συμπληρώστε ονόματα χρήστη, κωδικούς πρόσβασης και κωδικούς 2FA στα υποστηριζόμενα πεδία μέσα από την εφαρμογή."
   ],
   [
     "Enable Auto-Fill",
-    ""
+    "Ενεργοποίηση αυτόματης συμπλήρωσης"
   ],
   [
     "Embedded Sign-In Forms",
-    ""
+    "Ενσωματωμένες φόρμες σύνδεσης"
   ],
   [
     "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
+    "Διαγράψτε όλες τις εγκρίσεις για ενσωματωμένες φόρμες σε αυτό το πρόγραμμα περιήγησης. Το Padloc θα σας ρωτήσει ξανά πριν συμπληρώσει φόρμα από άλλη προέλευση."
   ],
   [
     "Could not clear approvals. Please try again.",
-    ""
+    "Δεν ήταν δυνατή η διαγραφή των εγκρίσεων. Δοκιμάστε ξανά."
   ],
   [
     "Embedded form approvals cleared.",
-    ""
+    "Οι εγκρίσεις για ενσωματωμένες φόρμες διαγράφηκαν."
   ],
   [
     "Clear Approvals",
-    ""
+    "Διαγραφή εγκρίσεων"
   ],
   [
     "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    ""
+    "Όποιος έχει πρόσβαση στο ξεκλείδωτο θησαυροφυλάκιό σας μπορεί να χρησιμοποιήσει τα κλειδιά πρόσβασής σας, ακόμη και όταν ένας ιστότοπος απαιτεί επαλήθευση."
   ],
   [
     "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
+    "Επιλέξτε πώς θα επαληθεύει το Padloc την ταυτότητά σας όταν το απαιτεί ένας ιστότοπος. Η ρύθμιση ισχύει μόνο για αυτό το πρόγραμμα περιήγησης και δεν αλλάζει τον τρόπο που ξεκλειδώνετε το Padloc."
   ],
   [
     "No extra verification",
-    ""
+    "Χωρίς πρόσθετη επαλήθευση"
   ],
   [
     "Use biometric verification",
-    ""
+    "Χρήση βιομετρικής επαλήθευσης"
   ],
   [
     "Require Master Password",
-    ""
+    "Απαίτηση κύριου κωδικού πρόσβασης"
   ],
   [
     "Badge",
@@ -2401,7 +2401,7 @@
   ],
   [
     "Show the number of matching items on the toolbar icon.",
-    ""
+    "Εμφάνιση του αριθμού των στοιχείων που ταιριάζουν στο εικονίδιο της γραμμής εργαλείων."
   ],
   [
     "Enable Badge",
@@ -3101,7 +3101,7 @@
   ],
   [
     "Auto-Fill Incomplete",
-    ""
+    "Η αυτόματη συμπλήρωση δεν ολοκληρώθηκε"
   ],
   [
     "Only part of the form was filled. Check the page before continuing.",
@@ -3109,39 +3109,39 @@
   ],
   [
     "Couldn’t Auto-Fill",
-    ""
+    "Αποτυχία αυτόματης συμπλήρωσης"
   ],
   [
     "Check the page and your connection, then try again.",
-    ""
+    "Ελέγξτε τη σελίδα και τη σύνδεσή σας και δοκιμάστε ξανά."
   ],
   [
     "This page embeds a sign-in form from another origin.",
-    ""
+    "Η σελίδα ενσωματώνει μια φόρμα σύνδεσης από άλλη προέλευση."
   ],
   [
     "Allow this form to receive data from the following item?",
-    ""
+    "Να επιτραπεί στη φόρμα να λάβει δεδομένα από το παρακάτω στοιχείο;"
   ],
   [
     "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    ""
+    "Με την επιλογή «Να επιτρέπεται πάντα» μπορείτε να συμπληρώνετε ονόματα χρήστη, κωδικούς πρόσβασης και κωδικούς από αυτό το στοιχείο για το συγκεκριμένο ζεύγος ιστοτόπων σε αυτό το πρόγραμμα περιήγησης."
   ],
   [
     "Allow embedded sign-in?",
-    ""
+    "Να επιτραπεί η σύνδεση μέσω της ενσωματωμένης φόρμας;"
   ],
   [
     "Allow Once",
-    ""
+    "Να επιτραπεί μία φορά"
   ],
   [
     "Always Allow",
-    ""
+    "Να επιτρέπεται πάντα"
   ],
   [
     "Use Passkey",
-    ""
+    "Χρήση κλειδιού πρόσβασης"
   ],
   [
     "Fill Login",
@@ -3165,11 +3165,11 @@
   ],
   [
     "Fill {0}",
-    ""
+    "Συμπλήρωση πεδίου «{0}»"
   ],
   [
     "Open in popup",
-    ""
+    "Άνοιγμα σε αναδυόμενο παράθυρο"
   ],
   [
     "Open in sidebar",
@@ -3177,31 +3177,31 @@
   ],
   [
     "No matching items found",
-    ""
+    "Δεν βρέθηκαν στοιχεία που να ταιριάζουν"
   ],
   [
     "Create Item",
-    ""
+    "Δημιουργία στοιχείου"
   ],
   [
     "Browse Items",
-    ""
+    "Περιήγηση στα στοιχεία"
   ],
   [
     "View Item",
-    ""
+    "Προβολή στοιχείου"
   ],
   [
     "Open In Padloc",
-    ""
+    "Άνοιγμα στο Padloc"
   ],
   [
     "Add Authenticator",
-    ""
+    "Προσθήκη μέσου ελέγχου ταυτότητας"
   ],
   [
     "Save authenticator in Padloc?",
-    ""
+    "Να αποθηκευτεί το μέσο ελέγχου ταυτότητας στο Padloc;"
   ],
   [
     "Save to",
@@ -3209,27 +3209,27 @@
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
-    ""
+    "Όσοι έχουν πρόσβαση σε αυτό το κοινόχρηστο θησαυροφυλάκιο θα μπορούν να δημιουργούν κωδικούς."
   ],
   [
     "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
-    ""
+    "Το Padloc δεν μπόρεσε να διαβάσει υποστηριζόμενο κλειδί ρύθμισης. Βεβαιωθείτε ότι το μέσο ελέγχου ταυτότητας χρησιμοποιεί SHA-1 και παράγει εξαψήφιο κωδικό κάθε 30 δευτερόλεπτα."
   ],
   [
     "No editable vault is available for this authenticator.",
-    ""
+    "Δεν υπάρχει διαθέσιμο θησαυροφυλάκιο που μπορείτε να επεξεργαστείτε για αυτό το μέσο ελέγχου ταυτότητας."
   ],
   [
     "Could not refresh the shared vault. Try again.",
-    ""
+    "Δεν ήταν δυνατή η ανανέωση του κοινόχρηστου θησαυροφυλακίου. Δοκιμάστε ξανά."
   ],
   [
     "The page or item changed. Start setup again.",
-    ""
+    "Η σελίδα ή το στοιχείο άλλαξε. Ξεκινήστε τη ρύθμιση από την αρχή."
   ],
   [
     "Could not confirm the authenticator was saved. Check your vault before trying again.",
-    ""
+    "Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης του μέσου ελέγχου ταυτότητας. Ελέγξτε το θησαυροφυλάκιό σας πριν δοκιμάσετε ξανά."
   ],
   [
     "One-Time Password",
@@ -3254,10 +3254,6 @@
   [
     "Save Passkey",
     "Αποθήκευση κλειδιού πρόσβασης"
-  ],
-  [
-    "Sign In",
-    "Σύνδεση"
   ],
   [
     "Save passkey in Padloc?",
@@ -3289,31 +3285,31 @@
   ],
   [
     "Verify with Device",
-    ""
+    "Επαλήθευση με τη συσκευή"
   ],
   [
     "Verification failed. Please try again.",
-    ""
+    "Η επαλήθευση απέτυχε. Δοκιμάστε ξανά."
   ],
   [
     "Verify to create a passkey",
-    ""
+    "Επαληθεύστε την ταυτότητά σας για να δημιουργήσετε κλειδί πρόσβασης"
   ],
   [
     "Use your device to verify passkey requests in this browser.",
-    ""
+    "Χρησιμοποιήστε τη συσκευή σας για να επαληθεύετε αιτήματα κλειδιών πρόσβασης σε αυτό το πρόγραμμα περιήγησης."
   ],
   [
     "Enter your master password to change verification settings.",
-    ""
+    "Εισαγάγετε τον κύριο κωδικό πρόσβασής σας για να αλλάξετε τις ρυθμίσεις επαλήθευσης."
   ],
   [
     "Verify with Master Password",
-    ""
+    "Επαλήθευση με κύριο κωδικό πρόσβασης"
   ],
   [
     "Enable Device Verification",
-    ""
+    "Ενεργοποίηση επαλήθευσης μέσω συσκευής"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -4017,15 +4013,15 @@
   ],
   [
     "Save or cancel your changes before switching views.",
-    ""
+    "Αποθηκεύστε ή ακυρώστε τις αλλαγές σας πριν αλλάξετε προβολή."
   ],
   [
     "Add Authenticator in Padloc",
-    ""
+    "Προσθήκη μέσου ελέγχου ταυτότητας στο Padloc"
   ],
   [
     "Show autofill options",
-    ""
+    "Εμφάνιση επιλογών αυτόματης συμπλήρωσης"
   ],
   [
     "Please Log In",

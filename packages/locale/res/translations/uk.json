@@ -5,7 +5,7 @@
   ],
   [
     "Success",
-    ""
+    "Готово"
   ],
   [
     "Something Went Wrong",
@@ -945,7 +945,7 @@
   ],
   [
     "Fill Field",
-    ""
+    "Заповнити поле"
   ],
   [
     "No item selected.",
@@ -1140,28 +1140,28 @@
     "Новий запис"
   ],
   [
-    "Click to expand",
-    ""
+    "Open Note",
+    "Відкрити нотатку"
   ],
   [
-    "Click to open",
-    ""
+    "Open",
+    "Відкрити"
   ],
   [
-    "Click to copy",
-    "Натисніть, щоб скопіювати"
+    "Sign In",
+    "Увійти"
   ],
   [
-    "Click to Sign In",
-    ""
-  ],
-  [
-    "Click to fill",
-    "Натисніть, щоб заповнити"
+    "Fill",
+    "Заповнити"
   ],
   [
     "copied",
     "скопійовано"
+  ],
+  [
+    "Open Preview",
+    "Відкрити попередній перегляд"
   ],
   [
     "No Fields",
@@ -2277,23 +2277,23 @@
   ],
   [
     "Could not open passkey verification.",
-    ""
+    "Не вдалося відкрити вікно підтвердження особи для ключів доступу."
   ],
   [
     "Passkey Verification",
-    ""
+    "Підтвердження особи для ключів доступу"
   ],
   [
     "Could not switch views. Please try again.",
-    ""
+    "Не вдалося змінити режим перегляду. Спробуйте ще раз."
   ],
   [
     "Open Padloc In",
-    ""
+    "Де відкривати Padloc"
   ],
   [
     "Auto-Fill Button",
-    ""
+    "Кнопка автозаповнення"
   ],
   [
     "Extension",
@@ -2301,39 +2301,39 @@
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
+    "Виберіть, де відкривати Padloc після натискання значка розширення на панелі інструментів або вибору пункту «Відкрити в Padloc» у меню автозаповнення."
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
+    "Виберіть, де відкривати Padloc після натискання значка розширення на панелі інструментів."
   ],
   [
     "Popup",
-    ""
+    "Спливне вікно"
   ],
   [
     "Sidebar",
-    ""
+    "Бічна панель"
   ],
   [
     "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
+    "Кнопка автозаповнення з’являється поруч із підтримуваними полями на сторінці. Вона дає змогу швидко вводити імена користувачів, паролі й коди 2FA, не відкриваючи Padloc."
   ],
   [
     "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
+    "Кнопка автозаповнення з’являється поруч із підтримуваними полями на сторінці й відкриває Padloc."
   ],
   [
     "Hide Button",
-    ""
+    "Приховати кнопку"
   ],
   [
     "Expand on Click",
-    ""
+    "Розгортати після натискання"
   ],
   [
     "Expand on Focus",
-    ""
+    "Розгортати при фокусуванні на полі"
   ],
   [
     "Always",
@@ -2345,55 +2345,55 @@
   ],
   [
     "Autofill From App",
-    ""
+    "Автозаповнення з програми"
   ],
   [
     "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
+    "Вводьте імена користувачів, паролі й коди 2FA в підтримувані поля безпосередньо з програми."
   ],
   [
     "Enable Auto-Fill",
-    ""
+    "Увімкнути автозаповнення"
   ],
   [
     "Embedded Sign-In Forms",
-    ""
+    "Вбудовані форми входу"
   ],
   [
     "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
+    "Видаліть усі дозволи для вбудованих форм у цьому браузері. Перш ніж заповнити форму з іншого джерела, Padloc знову запитає дозволу."
   ],
   [
     "Could not clear approvals. Please try again.",
-    ""
+    "Не вдалося видалити дозволи. Спробуйте ще раз."
   ],
   [
     "Embedded form approvals cleared.",
-    ""
+    "Дозволи для вбудованих форм видалено."
   ],
   [
     "Clear Approvals",
-    ""
+    "Видалити дозволи"
   ],
   [
     "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    ""
+    "Кожен, хто має доступ до вашого розблокованого сховища, може використовувати ваші ключі доступу, навіть якщо сайт вимагає підтвердження особи."
   ],
   [
     "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
+    "Виберіть, як Padloc підтверджуватиме вашу особу, коли цього вимагає сайт. Це налаштування діє лише в цьому браузері й не змінює способу розблокування Padloc."
   ],
   [
     "No extra verification",
-    ""
+    "Без додаткової перевірки"
   ],
   [
     "Use biometric verification",
-    ""
+    "Використовувати біометричну перевірку"
   ],
   [
     "Require Master Password",
-    ""
+    "Вимагати головний пароль"
   ],
   [
     "Badge",
@@ -2401,7 +2401,7 @@
   ],
   [
     "Show the number of matching items on the toolbar icon.",
-    ""
+    "Показувати кількість відповідних записів на значку на панелі інструментів."
   ],
   [
     "Enable Badge",
@@ -3101,7 +3101,7 @@
   ],
   [
     "Auto-Fill Incomplete",
-    ""
+    "Заповнено не всі поля"
   ],
   [
     "Only part of the form was filled. Check the page before continuing.",
@@ -3109,39 +3109,39 @@
   ],
   [
     "Couldn’t Auto-Fill",
-    ""
+    "Не вдалося автоматично заповнити поля"
   ],
   [
     "Check the page and your connection, then try again.",
-    ""
+    "Перевірте сторінку та підключення до мережі й спробуйте ще раз."
   ],
   [
     "This page embeds a sign-in form from another origin.",
-    ""
+    "На цю сторінку вбудовано форму входу з іншого джерела."
   ],
   [
     "Allow this form to receive data from the following item?",
-    ""
+    "Дозволити цій формі отримувати дані з наведеного нижче запису?"
   ],
   [
     "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    ""
+    "Якщо вибрати «Завжди дозволяти», у цьому браузері можна буде підставляти імена користувачів, паролі й коди з цього запису для цієї пари сайтів."
   ],
   [
     "Allow embedded sign-in?",
-    ""
+    "Дозволити вхід через вбудовану форму?"
   ],
   [
     "Allow Once",
-    ""
+    "Дозволити один раз"
   ],
   [
     "Always Allow",
-    ""
+    "Завжди дозволяти"
   ],
   [
     "Use Passkey",
-    ""
+    "Використати ключ доступу"
   ],
   [
     "Fill Login",
@@ -3165,11 +3165,11 @@
   ],
   [
     "Fill {0}",
-    ""
+    "Заповнити поле «{0}»"
   ],
   [
     "Open in popup",
-    ""
+    "Відкрити у спливному вікні"
   ],
   [
     "Open in sidebar",
@@ -3177,31 +3177,31 @@
   ],
   [
     "No matching items found",
-    ""
+    "Відповідних записів не знайдено"
   ],
   [
     "Create Item",
-    ""
+    "Створити запис"
   ],
   [
     "Browse Items",
-    ""
+    "Переглянути записи"
   ],
   [
     "View Item",
-    ""
+    "Переглянути запис"
   ],
   [
     "Open In Padloc",
-    ""
+    "Відкрити в Padloc"
   ],
   [
     "Add Authenticator",
-    ""
+    "Додати засіб автентифікації"
   ],
   [
     "Save authenticator in Padloc?",
-    ""
+    "Зберегти засіб автентифікації в Padloc?"
   ],
   [
     "Save to",
@@ -3209,27 +3209,27 @@
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
-    ""
+    "Усі, хто має доступ до цього спільного сховища, зможуть генерувати коди."
   ],
   [
     "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
-    ""
+    "Padloc не зміг зчитати підтримуваний ключ налаштування. Переконайтеся, що засіб автентифікації використовує SHA-1 і генерує шестизначний код кожні 30 секунд."
   ],
   [
     "No editable vault is available for this authenticator.",
-    ""
+    "Немає сховища, до якого ви можете додати цей засіб автентифікації."
   ],
   [
     "Could not refresh the shared vault. Try again.",
-    ""
+    "Не вдалося оновити спільне сховище. Спробуйте ще раз."
   ],
   [
     "The page or item changed. Start setup again.",
-    ""
+    "Сторінка або запис змінилися. Почніть налаштування спочатку."
   ],
   [
     "Could not confirm the authenticator was saved. Check your vault before trying again.",
-    ""
+    "Не вдалося підтвердити збереження засобу автентифікації. Перевірте сховище, перш ніж повторити спробу."
   ],
   [
     "One-Time Password",
@@ -3254,10 +3254,6 @@
   [
     "Save Passkey",
     "Зберегти ключ доступу"
-  ],
-  [
-    "Sign In",
-    "Увійти"
   ],
   [
     "Save passkey in Padloc?",
@@ -3289,31 +3285,31 @@
   ],
   [
     "Verify with Device",
-    ""
+    "Підтвердити за допомогою пристрою"
   ],
   [
     "Verification failed. Please try again.",
-    ""
+    "Не вдалося підтвердити особу. Спробуйте ще раз."
   ],
   [
     "Verify to create a passkey",
-    ""
+    "Підтвердьте особу, щоб створити ключ доступу"
   ],
   [
     "Use your device to verify passkey requests in this browser.",
-    ""
+    "Використовуйте пристрій для підтвердження запитів на використання ключів доступу в цьому браузері."
   ],
   [
     "Enter your master password to change verification settings.",
-    ""
+    "Введіть головний пароль, щоб змінити налаштування перевірки."
   ],
   [
     "Verify with Master Password",
-    ""
+    "Підтвердити головним паролем"
   ],
   [
     "Enable Device Verification",
-    ""
+    "Увімкнути перевірку за допомогою пристрою"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -4017,15 +4013,15 @@
   ],
   [
     "Save or cancel your changes before switching views.",
-    ""
+    "Збережіть або скасуйте зміни, перш ніж змінити режим перегляду."
   ],
   [
     "Add Authenticator in Padloc",
-    ""
+    "Додати засіб автентифікації в Padloc"
   ],
   [
     "Show autofill options",
-    ""
+    "Показати варіанти автозаповнення"
   ],
   [
     "Please Log In",

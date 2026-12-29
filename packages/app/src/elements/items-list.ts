@@ -669,9 +669,9 @@ export class VaultItemListItem extends LitElement {
         const flag = (label: string) =>
             html`<span aria-hidden="true" class="fill-flag uppercase ellipsis">${label}</span>`;
         const fieldFlag = (type: FieldType) => {
-            if (type === FieldType.Note) return flag($l("Click to expand"));
-            if (type === FieldType.Url) return flag($l("Click to open"));
-            return flag($l("Click to copy"));
+            if (type === FieldType.Note) return flag($l("Open Note"));
+            if (type === FieldType.Url) return flag($l("Open"));
+            return flag($l("Copy"));
         };
         const renderAction = (action: ItemAction, target: FillTarget, account?: string) => {
             const passkey = target !== item;
@@ -695,7 +695,7 @@ export class VaultItemListItem extends LitElement {
                     action.run(e);
                 }}
             >
-                ${highlighted ? flag(passkey ? $l("Click to Sign In") : $l("Click to fill")) : nothing}
+                ${highlighted ? flag(passkey ? $l("Sign In") : $l("Fill")) : nothing}
                 <span class="item-field-label">
                     <pl-icon icon=${passkey ? "passkey" : "login"} class="inline"></pl-icon>
                     <span class="ellipsis"
@@ -785,7 +785,7 @@ export class VaultItemListItem extends LitElement {
                                     ? nothing
                                     : (e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
                             >
-                                ${highlight ? flag($l("Click to fill")) : hoverFlag ? fieldFlag(f.type) : nothing}
+                                ${highlight ? flag($l("Fill")) : hoverFlag ? fieldFlag(f.type) : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="${f.icon}"></pl-icon>
@@ -816,7 +816,7 @@ export class VaultItemListItem extends LitElement {
                                 ?data-hover-flag=${canHover}
                                 @click=${(e: MouseEvent) => this._openAttachment(a, item, e)}
                             >
-                                ${canHover ? flag($l("Click to open")) : nothing}
+                                ${canHover ? flag($l("Open Preview")) : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="attachment"></pl-icon>

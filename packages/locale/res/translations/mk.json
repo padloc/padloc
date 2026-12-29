@@ -5,7 +5,7 @@
   ],
   [
     "Success",
-    ""
+    "Успешно"
   ],
   [
     "Something Went Wrong",
@@ -945,7 +945,7 @@
   ],
   [
     "Fill Field",
-    ""
+    "Пополни поле"
   ],
   [
     "No item selected.",
@@ -1140,28 +1140,28 @@
     "Нова ставка"
   ],
   [
-    "Click to expand",
-    ""
+    "Open Note",
+    "Отвори белешка"
   ],
   [
-    "Click to open",
-    ""
+    "Open",
+    "Отвори"
   ],
   [
-    "Click to copy",
-    "Кликнете за копирање"
+    "Sign In",
+    "Најави се"
   ],
   [
-    "Click to Sign In",
-    ""
-  ],
-  [
-    "Click to fill",
-    "Кликнете за пополнување"
+    "Fill",
+    "Пополни"
   ],
   [
     "copied",
     "копирано"
+  ],
+  [
+    "Open Preview",
+    "Отвори преглед"
   ],
   [
     "No Fields",
@@ -2277,23 +2277,23 @@
   ],
   [
     "Could not open passkey verification.",
-    ""
+    "Не може да се отвори потврдата за клучеви за пристап."
   ],
   [
     "Passkey Verification",
-    ""
+    "Потврда за клучеви за пристап"
   ],
   [
     "Could not switch views. Please try again.",
-    ""
+    "Не може да се смени приказот. Обидете се повторно."
   ],
   [
     "Open Padloc In",
-    ""
+    "Отвори го Padloc во"
   ],
   [
     "Auto-Fill Button",
-    ""
+    "Копче за автоматско пополнување"
   ],
   [
     "Extension",
@@ -2301,39 +2301,39 @@
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
+    "Изберете каде да се отвора Padloc кога ќе кликнете на иконата на додатокот во лентата со алатки или ќе изберете „Отвори во Padloc“ од менито за автоматско пополнување."
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
+    "Изберете каде да се отвора Padloc кога ќе кликнете на иконата на додатокот во лентата со алатки."
   ],
   [
     "Popup",
-    ""
+    "Скокачки прозорец"
   ],
   [
     "Sidebar",
-    ""
+    "Странична лента"
   ],
   [
     "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
+    "Копчето за автоматско пополнување се појавува до поддржаните полиња на страницата. Овозможува брзо пополнување на кориснички имиња, лозинки и кодови за 2FA без да го отворате Padloc."
   ],
   [
     "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
+    "Копчето за автоматско пополнување се појавува до поддржаните полиња на страницата и го отвора Padloc."
   ],
   [
     "Hide Button",
-    ""
+    "Скриј го копчето"
   ],
   [
     "Expand on Click",
-    ""
+    "Прошири при клик"
   ],
   [
     "Expand on Focus",
-    ""
+    "Прошири при фокусирање"
   ],
   [
     "Always",
@@ -2345,55 +2345,55 @@
   ],
   [
     "Autofill From App",
-    ""
+    "Автоматско пополнување од апликацијата"
   ],
   [
     "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
+    "Пополнувајте кориснички имиња, лозинки и кодови за 2FA во поддржаните полиња директно од апликацијата."
   ],
   [
     "Enable Auto-Fill",
-    ""
+    "Овозможи автоматско пополнување"
   ],
   [
     "Embedded Sign-In Forms",
-    ""
+    "Вградени обрасци за најава"
   ],
   [
     "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
+    "Отстранете ги сите одобренија за вградени обрасци во овој прелистувач. Padloc повторно ќе побара одобрение пред да пополни образец од друго потекло."
   ],
   [
     "Could not clear approvals. Please try again.",
-    ""
+    "Одобренијата не може да се отстранат. Обидете се повторно."
   ],
   [
     "Embedded form approvals cleared.",
-    ""
+    "Одобренијата за вградени обрасци се отстранети."
   ],
   [
     "Clear Approvals",
-    ""
+    "Отстрани ги одобренијата"
   ],
   [
     "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    ""
+    "Секој што има пристап до вашиот отклучен сеф може да ги користи вашите клучеви за пристап, дури и кога веб-страницата бара потврда на идентитетот."
   ],
   [
     "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
+    "Изберете како Padloc да го потврди вашиот идентитет кога тоа го бара некоја веб-страница. Поставката важи само за овој прелистувач и не го менува начинот на кој го отклучувате Padloc."
   ],
   [
     "No extra verification",
-    ""
+    "Без дополнителна потврда"
   ],
   [
     "Use biometric verification",
-    ""
+    "Користи биометриска потврда"
   ],
   [
     "Require Master Password",
-    ""
+    "Барај главна лозинка"
   ],
   [
     "Badge",
@@ -2401,7 +2401,7 @@
   ],
   [
     "Show the number of matching items on the toolbar icon.",
-    ""
+    "Прикажи го бројот на соодветни ставки на иконата во лентата со алатки."
   ],
   [
     "Enable Badge",
@@ -3101,7 +3101,7 @@
   ],
   [
     "Auto-Fill Incomplete",
-    ""
+    "Автоматското пополнување не е целосно"
   ],
   [
     "Only part of the form was filled. Check the page before continuing.",
@@ -3109,39 +3109,39 @@
   ],
   [
     "Couldn’t Auto-Fill",
-    ""
+    "Автоматското пополнување не успеа"
   ],
   [
     "Check the page and your connection, then try again.",
-    ""
+    "Проверете ги страницата и врската, па обидете се повторно."
   ],
   [
     "This page embeds a sign-in form from another origin.",
-    ""
+    "На оваа страница е вграден образец за најава од друго потекло."
   ],
   [
     "Allow this form to receive data from the following item?",
-    ""
+    "Да се дозволи овој образец да прима податоци од следнава ставка?"
   ],
   [
     "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    ""
+    "Со „Секогаш дозволувај“ може да пополнувате кориснички имиња, лозинки и кодови од оваа ставка за овој пар веб-локации во овој прелистувач."
   ],
   [
     "Allow embedded sign-in?",
-    ""
+    "Да се дозволи најава преку вградениот образец?"
   ],
   [
     "Allow Once",
-    ""
+    "Дозволи еднаш"
   ],
   [
     "Always Allow",
-    ""
+    "Секогаш дозволувај"
   ],
   [
     "Use Passkey",
-    ""
+    "Користи клуч за пристап"
   ],
   [
     "Fill Login",
@@ -3165,11 +3165,11 @@
   ],
   [
     "Fill {0}",
-    ""
+    "Пополни го полето „{0}“"
   ],
   [
     "Open in popup",
-    ""
+    "Отвори во скокачки прозорец"
   ],
   [
     "Open in sidebar",
@@ -3177,31 +3177,31 @@
   ],
   [
     "No matching items found",
-    ""
+    "Не се пронајдени соодветни ставки"
   ],
   [
     "Create Item",
-    ""
+    "Создај ставка"
   ],
   [
     "Browse Items",
-    ""
+    "Прелистај ги ставките"
   ],
   [
     "View Item",
-    ""
+    "Прикажи ставка"
   ],
   [
     "Open In Padloc",
-    ""
+    "Отвори во Padloc"
   ],
   [
     "Add Authenticator",
-    ""
+    "Додај автентикатор"
   ],
   [
     "Save authenticator in Padloc?",
-    ""
+    "Да се зачува автентикаторот во Padloc?"
   ],
   [
     "Save to",
@@ -3209,27 +3209,27 @@
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
-    ""
+    "Секој што има пристап до овој споделен сеф ќе може да генерира кодови."
   ],
   [
     "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
-    ""
+    "Padloc не успеа да прочита поддржан клуч за поставување. Проверете дали автентикаторот користи SHA-1 и генерира шестцифрен код на секои 30 секунди."
   ],
   [
     "No editable vault is available for this authenticator.",
-    ""
+    "Нема достапен сеф што можете да го уредувате за овој автентикатор."
   ],
   [
     "Could not refresh the shared vault. Try again.",
-    ""
+    "Споделениот сеф не може да се освежи. Обидете се повторно."
   ],
   [
     "The page or item changed. Start setup again.",
-    ""
+    "Страницата или ставката е променета. Почнете го поставувањето одново."
   ],
   [
     "Could not confirm the authenticator was saved. Check your vault before trying again.",
-    ""
+    "Не може да се потврди дека автентикаторот е зачуван. Проверете го сефот пред да се обидете повторно."
   ],
   [
     "One-Time Password",
@@ -3254,10 +3254,6 @@
   [
     "Save Passkey",
     "Зачувај клуч за пристап"
-  ],
-  [
-    "Sign In",
-    "Најави се"
   ],
   [
     "Save passkey in Padloc?",
@@ -3289,31 +3285,31 @@
   ],
   [
     "Verify with Device",
-    ""
+    "Потврди со уред"
   ],
   [
     "Verification failed. Please try again.",
-    ""
+    "Потврдата не успеа. Обидете се повторно."
   ],
   [
     "Verify to create a passkey",
-    ""
+    "Потврдете го идентитетот за да создадете клуч за пристап"
   ],
   [
     "Use your device to verify passkey requests in this browser.",
-    ""
+    "Користете го уредот за да ги потврдувате барањата за клучеви за пристап во овој прелистувач."
   ],
   [
     "Enter your master password to change verification settings.",
-    ""
+    "Внесете ја главната лозинка за да ги смените поставувањата за потврда на идентитетот."
   ],
   [
     "Verify with Master Password",
-    ""
+    "Потврди со главна лозинка"
   ],
   [
     "Enable Device Verification",
-    ""
+    "Овозможи потврда со уред"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -4017,15 +4013,15 @@
   ],
   [
     "Save or cancel your changes before switching views.",
-    ""
+    "Зачувајте ги или отфрлете ги промените пред да го смените приказот."
   ],
   [
     "Add Authenticator in Padloc",
-    ""
+    "Додај автентикатор во Padloc"
   ],
   [
     "Show autofill options",
-    ""
+    "Прикажи опции за автоматско пополнување"
   ],
   [
     "Please Log In",

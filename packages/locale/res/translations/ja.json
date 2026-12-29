@@ -5,7 +5,7 @@
   ],
   [
     "Success",
-    ""
+    "完了"
   ],
   [
     "Something Went Wrong",
@@ -945,7 +945,7 @@
   ],
   [
     "Fill Field",
-    ""
+    "フィールドに入力"
   ],
   [
     "No item selected.",
@@ -1140,28 +1140,28 @@
     "新規アイテム"
   ],
   [
-    "Click to expand",
-    ""
+    "Open Note",
+    "メモを開く"
   ],
   [
-    "Click to open",
-    ""
+    "Open",
+    "開く"
   ],
   [
-    "Click to copy",
-    "クリックでコピー"
+    "Sign In",
+    "ログイン"
   ],
   [
-    "Click to Sign In",
-    ""
-  ],
-  [
-    "Click to fill",
-    "クリックで入力"
+    "Fill",
+    "入力"
   ],
   [
     "copied",
     "コピーしました"
+  ],
+  [
+    "Open Preview",
+    "プレビューを開く"
   ],
   [
     "No Fields",
@@ -2277,23 +2277,23 @@
   ],
   [
     "Could not open passkey verification.",
-    ""
+    "パスキーの本人確認画面を開けませんでした。"
   ],
   [
     "Passkey Verification",
-    ""
+    "パスキーの本人確認"
   ],
   [
     "Could not switch views. Please try again.",
-    ""
+    "表示を切り替えられませんでした。もう一度お試しください。"
   ],
   [
     "Open Padloc In",
-    ""
+    "Padloc を開く場所"
   ],
   [
     "Auto-Fill Button",
-    ""
+    "自動入力ボタン"
   ],
   [
     "Extension",
@@ -2301,39 +2301,39 @@
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
+    "ツールバーの拡張機能アイコンをクリックしたとき、または自動入力メニューから「Padloc で開く」を選んだときに、Padloc をどこで開くかを選択します。"
   ],
   [
     "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
+    "ツールバーの拡張機能アイコンをクリックしたときに、Padloc をどこで開くかを選択します。"
   ],
   [
     "Popup",
-    ""
+    "ポップアップ"
   ],
   [
     "Sidebar",
-    ""
+    "サイドバー"
   ],
   [
     "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
+    "ページ内の対応する入力欄の横に自動入力ボタンが表示されます。Padloc を開かずに、ユーザー名、パスワード、2FA コードをすばやく入力できます。"
   ],
   [
     "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
+    "ページ内の対応する入力欄の横に自動入力ボタンが表示されます。クリックすると Padloc が開きます。"
   ],
   [
     "Hide Button",
-    ""
+    "ボタンを非表示"
   ],
   [
     "Expand on Click",
-    ""
+    "クリック時に展開"
   ],
   [
     "Expand on Focus",
-    ""
+    "入力欄にフォーカスしたときに展開"
   ],
   [
     "Always",
@@ -2345,55 +2345,55 @@
   ],
   [
     "Autofill From App",
-    ""
+    "アプリからの自動入力"
   ],
   [
     "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
+    "アプリから直接、対応する入力欄にユーザー名、パスワード、2FA コードを入力します。"
   ],
   [
     "Enable Auto-Fill",
-    ""
+    "自動入力を有効にする"
   ],
   [
     "Embedded Sign-In Forms",
-    ""
+    "埋め込みログインフォーム"
   ],
   [
     "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
+    "このブラウザーで埋め込みフォームに与えた許可をすべて取り消します。異なるオリジンのフォームに入力する前に、Padloc が再度許可を求めます。"
   ],
   [
     "Could not clear approvals. Please try again.",
-    ""
+    "許可を取り消せませんでした。もう一度お試しください。"
   ],
   [
     "Embedded form approvals cleared.",
-    ""
+    "埋め込みフォームへの許可を取り消しました。"
   ],
   [
     "Clear Approvals",
-    ""
+    "許可を取り消す"
   ],
   [
     "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    ""
+    "保管庫のロックが解除されていると、サイトが本人確認を求める場合でも、その保管庫にアクセスできる人なら誰でもあなたのパスキーを使用できます。"
   ],
   [
     "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
+    "サイトから本人確認を求められたときに Padloc が使用する確認方法を選択します。この設定はこのブラウザーにのみ適用され、Padloc のロック解除方法には影響しません。"
   ],
   [
     "No extra verification",
-    ""
+    "追加の本人確認なし"
   ],
   [
     "Use biometric verification",
-    ""
+    "生体認証を使用"
   ],
   [
     "Require Master Password",
-    ""
+    "マスターパスワードを必須にする"
   ],
   [
     "Badge",
@@ -2401,7 +2401,7 @@
   ],
   [
     "Show the number of matching items on the toolbar icon.",
-    ""
+    "ツールバーのアイコンに一致するアイテムの数を表示します。"
   ],
   [
     "Enable Badge",
@@ -3101,7 +3101,7 @@
   ],
   [
     "Auto-Fill Incomplete",
-    ""
+    "一部の項目が自動入力されませんでした"
   ],
   [
     "Only part of the form was filled. Check the page before continuing.",
@@ -3109,39 +3109,39 @@
   ],
   [
     "Couldn’t Auto-Fill",
-    ""
+    "自動入力に失敗しました"
   ],
   [
     "Check the page and your connection, then try again.",
-    ""
+    "ページと接続状況を確認して、もう一度お試しください。"
   ],
   [
     "This page embeds a sign-in form from another origin.",
-    ""
+    "このページには異なるオリジンのログインフォームが埋め込まれています。"
   ],
   [
     "Allow this form to receive data from the following item?",
-    ""
+    "このフォームに次のアイテムのデータを渡してもよろしいですか？"
   ],
   [
     "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    ""
+    "「常に許可」を選ぶと、このブラウザーではこの 2 つのサイトの組み合わせに対して、このアイテムのユーザー名、パスワード、コードを入力できるようになります。"
   ],
   [
     "Allow embedded sign-in?",
-    ""
+    "埋め込みフォームでのログインを許可しますか？"
   ],
   [
     "Allow Once",
-    ""
+    "今回のみ許可"
   ],
   [
     "Always Allow",
-    ""
+    "常に許可"
   ],
   [
     "Use Passkey",
-    ""
+    "パスキーを使用"
   ],
   [
     "Fill Login",
@@ -3165,11 +3165,11 @@
   ],
   [
     "Fill {0}",
-    ""
+    "{0}を入力"
   ],
   [
     "Open in popup",
-    ""
+    "ポップアップで開く"
   ],
   [
     "Open in sidebar",
@@ -3177,31 +3177,31 @@
   ],
   [
     "No matching items found",
-    ""
+    "一致するアイテムが見つかりません"
   ],
   [
     "Create Item",
-    ""
+    "アイテムを作成"
   ],
   [
     "Browse Items",
-    ""
+    "アイテムを探す"
   ],
   [
     "View Item",
-    ""
+    "アイテムを表示"
   ],
   [
     "Open In Padloc",
-    ""
+    "Padloc で開く"
   ],
   [
     "Add Authenticator",
-    ""
+    "認証手段を追加"
   ],
   [
     "Save authenticator in Padloc?",
-    ""
+    "認証手段を Padloc に保存しますか？"
   ],
   [
     "Save to",
@@ -3209,27 +3209,27 @@
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
-    ""
+    "この共有保管庫にアクセスできる全員がコードを生成できるようになります。"
   ],
   [
     "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
-    ""
+    "Padloc で対応する設定キーを読み取れませんでした。認証手段が SHA-1 を使用し、30 秒ごとに 6 桁のコードを生成することを確認してください。"
   ],
   [
     "No editable vault is available for this authenticator.",
-    ""
+    "この認証手段を保存できる編集可能な保管庫がありません。"
   ],
   [
     "Could not refresh the shared vault. Try again.",
-    ""
+    "共有保管庫を更新できませんでした。もう一度お試しください。"
   ],
   [
     "The page or item changed. Start setup again.",
-    ""
+    "ページまたはアイテムが変更されました。設定を最初からやり直してください。"
   ],
   [
     "Could not confirm the authenticator was saved. Check your vault before trying again.",
-    ""
+    "認証手段が保存されたかどうかを確認できませんでした。もう一度試す前に保管庫を確認してください。"
   ],
   [
     "One-Time Password",
@@ -3254,10 +3254,6 @@
   [
     "Save Passkey",
     "パスキーを保存"
-  ],
-  [
-    "Sign In",
-    "ログイン"
   ],
   [
     "Save passkey in Padloc?",
@@ -3289,31 +3285,31 @@
   ],
   [
     "Verify with Device",
-    ""
+    "デバイスで本人確認"
   ],
   [
     "Verification failed. Please try again.",
-    ""
+    "本人確認に失敗しました。もう一度お試しください。"
   ],
   [
     "Verify to create a passkey",
-    ""
+    "パスキーを作成するために本人確認を行ってください"
   ],
   [
     "Use your device to verify passkey requests in this browser.",
-    ""
+    "このブラウザーでパスキーの使用を求められたときに、デバイスで本人確認を行います。"
   ],
   [
     "Enter your master password to change verification settings.",
-    ""
+    "本人確認の設定を変更するには、マスターパスワードを入力してください。"
   ],
   [
     "Verify with Master Password",
-    ""
+    "マスターパスワードで本人確認"
   ],
   [
     "Enable Device Verification",
-    ""
+    "デバイスでの本人確認を有効にする"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -4017,15 +4013,15 @@
   ],
   [
     "Save or cancel your changes before switching views.",
-    ""
+    "表示を切り替える前に、変更を保存または破棄してください。"
   ],
   [
     "Add Authenticator in Padloc",
-    ""
+    "Padloc に認証手段を追加"
   ],
   [
     "Show autofill options",
-    ""
+    "自動入力のオプションを表示"
   ],
   [
     "Please Log In",
