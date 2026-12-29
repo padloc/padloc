@@ -7,7 +7,7 @@ import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import { Context, Controller, Server } from "@padloc/core/src/server";
 import { inTransaction } from "@padloc/core/src/storage";
 import { emailKey } from "@padloc/core/src/util";
-import { DirectoryStore, ManagedDirectoryEntries } from "./directory-store";
+import { DirectoryStore, ManagedDirectoryEntries } from "./directory/store";
 
 export class EnterpriseController extends Controller {
     constructor(server: Server, context: Context, readonly directory: DirectoryStore) {

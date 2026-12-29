@@ -36,3 +36,7 @@ export interface DirectorySubscriber {
 export interface DirectoryProvider {
     subscribe(sub: DirectorySubscriber): void;
 }
+
+// This policy is called by the shared writer after validating Space ownership.
+// It must never subscribe directly to a protocol adapter.
+export type DirectoryAccountPolicy = Pick<DirectorySubscriber, "userUpdated" | "userDeleted">;

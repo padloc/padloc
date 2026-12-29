@@ -14,17 +14,17 @@ import { OrgProvisioning, Provisioning } from "@padloc/core/src/provisioning";
 import { Server } from "@padloc/core/src/server";
 import { Session } from "@padloc/core/src/session";
 import { Request } from "@padloc/core/src/transport";
-import { DirectoryActivity, DirectoryLinks } from "../src/directory-store";
-import { ScimConfig, ScimDirectory } from "../src/scim-data";
+import { DirectoryActivity, DirectoryLinks } from "../src/directory/store";
+import { ScimConfig, ScimDirectory } from "../src/directory/scim/data";
 import { MigratingScimDirectory } from "@padloc/server/src/directory-migration";
 import { DatabaseMigration } from "@padloc/server/src/migrations";
 import { migrateSpaces } from "@padloc/server/src/space-migration";
 import { init } from "@padloc/server/src/runtime";
-import { DirectoryConflict, DirectorySync } from "../src/directory";
-import { finishDirectoryMigration } from "../src/directory-migration";
+import { DirectoryConflict, DirectorySync } from "../src/directory/sync";
+import { finishDirectoryMigration } from "../src/directory/scim/migration";
 import { EnterpriseConfig } from "../src/config";
 import { EnterpriseExtension } from "../src/services";
-import { ScimServer, ScimServerConfig } from "../src/scim";
+import { ScimServer, ScimServerConfig } from "../src/directory/scim/server";
 
 suite("Organization SCIM credentials", () => {
     const previousPlatform = getPlatform();

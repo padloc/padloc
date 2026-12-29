@@ -11,9 +11,9 @@ import { Controller, Server } from "@padloc/core/src/server";
 import { Session } from "@padloc/core/src/session";
 import { getOptional, Storage } from "@padloc/core/src/storage";
 import { assertDirectorySyncDisabled } from "@padloc/server/src/directory";
-import { DirectorySync } from "../../src/directory";
-import { DirectoryLinks, DirectoryRevision } from "../../src/directory-store";
-import { ScimServer, ScimServerConfig } from "../../src/scim";
+import { DirectorySync } from "../../src/directory/sync";
+import { DirectoryLinks, DirectoryRevision } from "../../src/directory/store";
+import { ScimServer, ScimServerConfig } from "../../src/directory/scim/server";
 import { storageFixture, withFailedSave } from "./fixture";
 
 const orgId = "space";

@@ -3,13 +3,13 @@ import { assert } from "chai";
 import { request, Server } from "http";
 import { AddressInfo } from "net";
 import { Org } from "@padloc/core/src/org";
-import { DirectoryActivity } from "../src/directory-store";
-import { ScimConfig, ScimDirectory } from "../src/scim-data";
+import { DirectoryActivity } from "../src/directory/store";
+import { ScimConfig, ScimDirectory } from "../src/directory/scim/data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { NodePlatform } from "@padloc/server/src/platform/node";
-import { ScimServer, ScimServerConfig } from "../src/scim";
+import { ScimServer, ScimServerConfig } from "../src/directory/scim/server";
 
 suite("SCIM GET authentication", () => {
     let server: Server;

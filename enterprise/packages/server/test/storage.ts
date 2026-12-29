@@ -7,9 +7,9 @@ import { getOptional, inTransaction, Storable } from "@padloc/core/src/storage";
 import { assertDirectorySyncDisabled } from "@padloc/server/src/directory";
 import { DatabaseMigration } from "@padloc/server/src/migrations";
 import { migrateSpaces } from "@padloc/server/src/space-migration";
-import { finishDirectoryMigration } from "../src/directory-migration";
-import { DirectoryLinks } from "../src/directory-store";
-import { ScimConfig } from "../src/scim-data";
+import { finishDirectoryMigration } from "../src/directory/scim/migration";
+import { DirectoryLinks } from "../src/directory/store";
+import { ScimConfig } from "../src/directory/scim/data";
 import { selectedBackends, storageFixture, withFailedSave } from "./storage/fixture";
 import { scimTests } from "./storage/scim";
 

@@ -11,7 +11,7 @@ import { init } from "@padloc/server/src/runtime";
 import { EnterpriseController } from "../src/controller";
 import { EnterpriseConfig } from "../src/config";
 import { DirectoryProvisioner } from "../src/provisioning/directory";
-import { ScimServer } from "../src/scim";
+import { ScimServer } from "../src/directory/scim/server";
 import { EnterpriseExtension } from "../src/services";
 
 suite("Directory provisioning scope", () => {

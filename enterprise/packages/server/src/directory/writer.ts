@@ -1,6 +1,6 @@
 import { getOptional, Storage, inTransaction } from "@padloc/core/src/storage";
 import { ErrorCode } from "@padloc/core/src/error";
-import { DirectoryActivity, DirectoryConnection } from "./directory-store";
+import { DirectoryActivity, DirectoryConnection } from "./store";
 
 // Replay only buffered directory changes. No socket reads, notifications or
 // other external side effects belong inside the retryable callback.

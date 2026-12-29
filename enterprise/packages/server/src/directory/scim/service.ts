@@ -3,12 +3,11 @@ import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { Org, OrgID } from "@padloc/core/src/org";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { getOptional, Storage } from "@padloc/core/src/storage";
-import { DirectoryConnection, DirectoryStore } from "./directory-store";
-import { directoryLinks } from "./directory-links";
-import { ScimConfig, ScimDirectory, scimEmail } from "./scim-data";
-
-import type { ScimUser, ScimGroup } from "./scim";
-import { DirectoryChanges, DirectoryConflict } from "./directory";
+import { directoryLinks } from "../links";
+import { DirectoryConnection, DirectoryStore } from "../store";
+import { DirectoryChanges, DirectoryConflict } from "../sync";
+import { ScimConfig, ScimDirectory, scimEmail } from "./data";
+import type { ScimUser, ScimGroup } from "./server";
 
 export class ScimDirectoryService extends DirectoryStore {
     constructor(storage: Storage, private readonly baseUrl: string) {

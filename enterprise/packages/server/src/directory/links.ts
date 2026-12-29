@@ -1,6 +1,6 @@
 import { Org } from "@padloc/core/src/org";
 import { getOptional, Storage } from "@padloc/core/src/storage";
-import { DirectoryLinks } from "./directory-store";
+import { DirectoryLinks } from "./store";
 
 // A Space may have been edited in Community or with a scope turned off.
 // Resolve local IDs before applying any provider change, including the first

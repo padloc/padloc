@@ -16,13 +16,13 @@ import { getOptional } from "@padloc/core/src/storage";
 import { getIdFromEmail } from "@padloc/core/src/util";
 import { Controller, Server } from "@padloc/core/src/server";
 import { assertDirectorySyncDisabled } from "@padloc/server/src/directory";
-import { DirectoryLinks, DirectoryRevision } from "../src/directory-store";
-import { ScimConfig, ScimDirectory } from "../src/scim-data";
+import { DirectoryLinks, DirectoryRevision } from "../src/directory/store";
+import { ScimConfig, ScimDirectory } from "../src/directory/scim/data";
 import { init } from "@padloc/server/src/runtime";
 import { EnterpriseConfig } from "../src/config";
 import { EnterpriseExtension } from "../src/services";
-import { ScimServer, ScimServerConfig } from "../src/scim";
-import { DirectorySync } from "../src/directory";
+import { ScimServer, ScimServerConfig } from "../src/directory/scim/server";
+import { DirectorySync } from "../src/directory/sync";
 import { DirectoryProvisioner } from "../src/provisioning/directory";
 
 suite("Directory writes", () => {

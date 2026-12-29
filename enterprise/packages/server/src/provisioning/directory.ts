@@ -7,16 +7,12 @@ import {
 import { ConfigParam } from "@padloc/core/src/config";
 import { OrgID } from "@padloc/core/src/org";
 import { Storage } from "@padloc/core/src/storage";
-import { DirectoryProvider, DirectorySubscriber, DirectoryUser } from "../directory-provider";
+import type { DirectoryAccountPolicy, DirectoryProvider, DirectoryUser } from "../directory/provider";
 
 export class DirectoryProvisionerConfig extends BasicProvisionerConfig {
     @ConfigParam("string[]")
     trustedOrgIds: OrgID[] = [];
 }
-
-// This policy is called by the shared writer after validating Space ownership.
-// It must never subscribe directly to a protocol adapter.
-export type DirectoryAccountPolicy = Pick<DirectorySubscriber, "userUpdated" | "userDeleted">;
 
 export class DirectoryProvisioner extends BasicProvisioner implements DirectoryAccountPolicy {
     private readonly trustedOrgIds: Set<OrgID>;

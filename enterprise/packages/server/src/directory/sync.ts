@@ -1,4 +1,3 @@
-import { DirectoryConnection, DirectoryLinks, DirectoryRevision } from "./directory-store";
 import { Org, OrgMember, OrgMemberStatus, Group } from "@padloc/core/src/org";
 import { Controller } from "@padloc/core/src/server";
 import { emailKey, getIdFromEmail, uuid } from "@padloc/core/src/util";
@@ -6,16 +5,17 @@ import { Auth } from "@padloc/core/src/auth";
 import { Account } from "@padloc/core/src/account";
 import { Err, ErrorCode } from "@padloc/core/src/error";
 import { getOptional, Storage } from "@padloc/core/src/storage";
-import {
+import { directoryLinks } from "./links";
+import type {
+    DirectoryAccountPolicy,
     DirectorySubscriber,
     DirectoryUser,
     DirectoryGroup,
     DirectoryProvider,
     DirectorySnapshot,
-} from "./directory-provider";
-import { directoryLinks } from "./directory-links";
-import type { DirectoryAccountPolicy } from "./provisioning/directory";
-import { recordActivity, writeDirectory } from "./directory-writer";
+} from "./provider";
+import { DirectoryConnection, DirectoryLinks, DirectoryRevision } from "./store";
+import { recordActivity, writeDirectory } from "./writer";
 
 export class DirectoryConflict extends Err {
     constructor() {

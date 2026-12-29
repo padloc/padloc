@@ -2,15 +2,15 @@ import { isDeepStrictEqual } from "node:util";
 import { getOptional, Storage } from "@padloc/core/src/storage";
 import { Config, ConfigParam } from "@padloc/core/src/config";
 import { Org, OrgID } from "@padloc/core/src/org";
-import { DirectoryProvider, DirectorySubscriber, DirectoryUser, DirectoryGroup } from "./directory-provider";
 import { IncomingMessage, ServerResponse } from "http";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes } from "@padloc/core/src/encoding";
 import { emailKey, setPath, uuid } from "@padloc/core/src/util";
 import { createRequestServer, readJsonObject } from "@padloc/server/src/transport/http";
-import { projectUser, projectGroup, ScimConfig, ScimDirectory, scimEmail } from "./scim-data";
-import { recordActivity, writeDirectory } from "./directory-writer";
-import { DirectoryConflict } from "./directory";
+import type { DirectoryProvider, DirectorySubscriber, DirectoryUser, DirectoryGroup } from "../provider";
+import { DirectoryConflict } from "../sync";
+import { recordActivity, writeDirectory } from "../writer";
+import { projectUser, projectGroup, ScimConfig, ScimDirectory, scimEmail } from "./data";
 
 export class ScimServerConfig extends Config {
     @ConfigParam()

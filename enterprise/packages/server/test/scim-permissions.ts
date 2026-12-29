@@ -5,10 +5,10 @@ import { afterEach, beforeEach, suite, test } from "mocha";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { Org } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
-import { ScimConfig, ScimDirectory } from "../src/scim-data";
+import { ScimConfig, ScimDirectory } from "../src/directory/scim/data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { NodePlatform } from "@padloc/server/src/platform/node";
-import { ScimServer, ScimServerConfig } from "../src/scim";
+import { ScimServer, ScimServerConfig } from "../src/directory/scim/server";
 
 suite("SCIM permission matrix", () => {
     const target = new Uint8Array(32).fill(1);

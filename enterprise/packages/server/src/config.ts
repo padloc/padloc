@@ -11,7 +11,7 @@ import { DirectoryProvisionerConfig } from "./provisioning/directory";
 import { OauthProvisionerConfig } from "./provisioning/oauth";
 import { ApiProvisionerConfig } from "./provisioning/api";
 import { StripeProvisionerConfig } from "./provisioning/stripe";
-import { ScimServerConfig } from "./scim";
+import { ScimServerConfig } from "./directory/scim/server";
 import { ChangeLoggerConfig, RequestLoggerConfig } from "./logging";
 import { BetterStackLoggerConfig } from "./logging/better-stack";
 
