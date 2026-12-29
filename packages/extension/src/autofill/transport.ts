@@ -12,7 +12,7 @@ import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { fillPort, lifetime, LoginFrame, LoginStep, Outcome, Role, Values } from "./protocol";
 import type { LoginAction } from "@padloc/core/src/autofill";
 import { pickerOrigin } from "./options";
-import { children, documentTarget, verifyFrame } from "./frame-navigation";
+import { children, documentTarget, verifyFrame, verifyTopNavigation } from "./frame-navigation";
 import { sameFrame } from "./frames";
 
 export class FillTransport {
@@ -83,11 +83,11 @@ export class FillTransport {
                     sender.tab.windowId !== windowId ||
                     sender.frameId !== (frame?.frameId ?? 0) ||
                     (frame &&
-                        (sender.documentId !== frame.documentId ||
+                        (sender.url !== frame.url ||
+                            sender.documentId !== frame.documentId ||
                             sender.tab.url !== url ||
                             sender.documentLifecycle !== "active")) ||
                     (inline && sender.documentId !== inline.documentId) ||
-                    sender.url !== (frame?.url ?? url) ||
                     sender.origin !== (frame?.origin ?? origin) ||
                     (sender.documentLifecycle !== undefined && sender.documentLifecycle !== "active")
                 ) {
@@ -102,8 +102,10 @@ export class FillTransport {
                 const ready = async (message: unknown) => {
                     clearTimeout(handshake);
                     port.onMessage.removeListener(ready);
-                    const action = (message as { action?: LoginStep })?.action;
+                    const { action, documentUrl } = (message ?? {}) as { action?: LoginStep; documentUrl?: string };
                     if (
+                        documentUrl !== (frame?.url ?? url) ||
+                        (!frame && sender.url !== url && !(await verifyTopNavigation(sender, url))) ||
                         (frame && !(await verifyFrame(id, url, frame, token))) ||
                         this.generation !== generation ||
                         !action ||

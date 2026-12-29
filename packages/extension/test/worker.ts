@@ -153,7 +153,13 @@ function startWorker(
                     },
                     disconnect: () => {},
                 });
-                onMessage.emit({ action: msg.role || action, focused, allowText, request });
+                onMessage.emit({
+                    action: msg.role || action,
+                    focused,
+                    allowText,
+                    request,
+                    documentUrl: msg.testDocumentUrl ?? msg.testFrame?.url ?? tab.url,
+                });
                 return true;
             },
         },
@@ -749,39 +755,129 @@ describe("built MV3 worker lifecycle", function () {
         }
     });
 
+    async function openSidebarPicker(source: object, changes: object) {
+        const { runtime, tabs } = worker.browser;
+        const tab = await tabs.get();
+        const onMessage = event(),
+            onDisconnect = event(),
+            messages: any[] = [];
+        let closed = false;
+        runtime.onConnect.emit({
+            name: "padloc-sidebar-picker",
+            sender: source,
+            onMessage,
+            onDisconnect,
+            postMessage: (msg: unknown) => messages.push(msg),
+            disconnect: () => {
+                closed = true;
+                onDisconnect.emit();
+            },
+        });
+        onMessage.emit({
+            tabId: tab.id,
+            windowId: tab.windowId,
+            url: tab.url,
+            unlockId: session[unlockStateKey].unlockId,
+            ...changes,
+        });
+        await flush();
+        return { messages, closed, onMessage, onDisconnect };
+    }
+
+    it("requires a live document and an exact current URL after same-document navigation", async function () {
+        if (browserTarget !== "chromium") return this.skip();
+        const { runtime, tabs } = worker.browser;
+        const tab = await tabs.get();
+        const initial = tab.url;
+        const send = tabs.sendMessage;
+        const before = worker.fills.length;
+        const frame = {
+            documentId: "top-document",
+            parentFrameId: -1,
+            frameType: "outermost_frame",
+            documentLifecycle: "active",
+        };
+        let current: object | null;
+        const navigation = {
+            async getFrame({ tabId, frameId }: { tabId: number; frameId: number }) {
+                assert.equal(tabId, tab.id);
+                assert.equal(frameId, 0);
+                return current;
+            },
+        };
+        Object.assign(worker.browser, { webNavigation: navigation });
+        const attempt = async (source: object = {}, documentUrl = tab.url) => {
+            const { messages, onMessage } = await openSidebarPicker(
+                { id: runtime.id, url: runtime.getURL("sidebar.html") },
+                { field: { token: "current-field", action: "login" } }
+            );
+            tabs.sendMessage = (id, msg, opts) =>
+                send(id, { ...msg, testFrame: { url: initial, ...source }, testDocumentUrl: documentUrl }, opts);
+            onMessage.emit(messages[0].bindings.find((item: any) => item.action === "login").id);
+            await flush();
+            return messages[1]?.result;
+        };
+        try {
+            for (const suffix of ["#/signin", "/?next=home", "?flow=1#step"]) {
+                tab.url = initial + suffix;
+                current = { ...frame, url: tab.url };
+                assert.equal(await attempt(), "filled", suffix);
+                assert.deepEqual(JSON.parse(JSON.stringify(worker.fills.pop())), {
+                    username: "test-login",
+                    password: "test-only-secret",
+                });
+            }
+            const active = { ...frame, url: tab.url };
+            const launcher = {
+                id: runtime.id,
+                frameId: 0,
+                tab,
+                url: initial,
+                origin: new URL(initial).origin,
+                documentId: frame.documentId,
+                documentLifecycle: "active",
+            };
+            const label = () => worker.message({ type: "inlineLabel" }, launcher);
+            assert.ok(await label());
+            if (inlinePicker) assert.equal(typeof (await worker.message({ type: "beginInline" }, launcher)), "string");
+            for (const invalid of [
+                null,
+                { ...active, url: initial },
+                { ...active, documentId: "replacement" },
+                { ...active, documentLifecycle: "cached" },
+                { ...active, errorOccurred: true },
+                { ...active, parentFrameId: 0, frameType: "sub_frame" },
+            ]) {
+                current = invalid;
+                assert.equal(await label(), false);
+                assert.equal(await attempt(), "changed");
+            }
+            current = active;
+            for (const source of [
+                { url: "https://other.example/login" },
+                { url: "http://example.com/login" },
+                { documentId: undefined },
+                { documentLifecycle: "prerender" },
+                { tab: { ...tab, url: initial } },
+            ])
+                assert.equal(await attempt(source), "changed");
+            assert.equal(await attempt({}, initial), "changed");
+            assert.equal(worker.fills.length, before);
+        } finally {
+            tab.url = initial;
+            tabs.sendMessage = send;
+            Reflect.deleteProperty(worker.browser, "webNavigation");
+        }
+    });
+
     it("binds sidebar suggestions to the active site and prepares one fill only on selection", async function () {
         if (isSafari) return this.skip();
         const { runtime, tabs } = worker.browser;
         const sender = { id: runtime.id, url: runtime.getURL("sidebar.html#/items") };
         const tab = await tabs.get();
         const field = { token: "local-reference", focused: "password", action: "login" };
-        const start = async (source: object = sender, changes: object = {}) => {
-            const onMessage = event(),
-                onDisconnect = event(),
-                messages: any[] = [];
-            let closed = false;
-            runtime.onConnect.emit({
-                name: "padloc-sidebar-picker",
-                sender: source,
-                onMessage,
-                onDisconnect,
-                postMessage: (msg: unknown) => messages.push(msg),
-                disconnect: () => {
-                    closed = true;
-                    onDisconnect.emit();
-                },
-            });
-            onMessage.emit({
-                tabId: tab.id,
-                windowId: tab.windowId,
-                url: tab.url,
-                unlockId: session[unlockStateKey].unlockId,
-                field,
-                ...changes,
-            });
-            await flush();
-            return { messages, closed, onMessage, onDisconnect };
-        };
+        const start = (source: object = sender, changes: object = {}) =>
+            openSidebarPicker(source, { field, ...changes });
         for (const source of [
             { ...sender, tab },
             { ...sender, id: "foreign" },
@@ -3149,6 +3245,34 @@ describe(`${browserTarget} MV3 package`, () => {
             runtime.onMessage.listeners[0]({ type: "prepareFill", token: "probe" }, { id: runtime.id });
         return { window, inputs, port, replies, prepare, outlined };
     }
+
+    it("binds a fresh fill to the current route and rejects a later history change before writing", async () => {
+        const { window, inputs, port, replies, prepare } = popupLoginFixture();
+        try {
+            window.history.pushState(null, "", "/login#/signin");
+            assert.equal(await prepare(), true);
+            assert.equal(replies[0].documentUrl, window.location.href);
+            window.history.replaceState(null, "", "/login?next=account");
+            const deliver = () => {
+                port.onMessage.emit({ values: { username: "test", password: "example" }, expires: Date.now() + 1000 });
+                return replies[replies.length - 1];
+            };
+            assert.equal(deliver(), "changed");
+            assert.deepEqual(
+                inputs.map((input) => input.value),
+                ["", ""]
+            );
+            assert.equal(await prepare(), true);
+            assert.equal(replies[replies.length - 1].documentUrl, window.location.href);
+            assert.equal(deliver(), "filled");
+            assert.deepEqual(
+                inputs.map((input) => input.value),
+                ["test", "example"]
+            );
+        } finally {
+            window.close();
+        }
+    });
 
     it("allows a pending passkey on populated login and username steps without writing either field", async () => {
         for (const usernameOnly of [false, true]) {

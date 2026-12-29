@@ -117,6 +117,7 @@ function install(demo: boolean) {
             !role && !shortcut && (!inline || inline.field === user) && eligible() ? conditional?.pending : undefined;
         port.postMessage({
             action,
+            documentUrl: url,
             focused: focusedRole(targets),
             allowText: !embedded && !role && !shortcut && !inline && allowsText(targets),
             request: pending?.request,

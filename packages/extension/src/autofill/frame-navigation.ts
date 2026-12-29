@@ -1,6 +1,44 @@
-import browser, { Tabs } from "webextension-polyfill";
+import browser, { Runtime, Tabs } from "webextension-polyfill";
+import { loginOrigin } from "@padloc/core/src/autofill";
 import { loginFrames, sameFrame, NavigationFrame } from "./frames";
 import type { LoginFrame } from "./protocol";
+
+// Chromium can keep the script context's original sender URL after pushState,
+// replaceState or a hash change. Only the same active top document can use the
+// new URL, and only when Chrome independently confirms the entire URL.
+export async function verifyTopNavigation(
+    sender: Runtime.MessageSender & { documentId?: string; documentLifecycle?: string; origin?: string },
+    url: string
+) {
+    const { tab, documentId, origin } = sender;
+    if (
+        process.env.PL_EXTENSION_BROWSER !== "chromium" ||
+        !browser.webNavigation?.getFrame ||
+        sender.frameId !== 0 ||
+        !documentId ||
+        sender.documentLifecycle !== "active" ||
+        tab?.id === undefined ||
+        !tab.active ||
+        tab.url !== url ||
+        !origin ||
+        !url.startsWith("https://") ||
+        !sender.url?.startsWith("https://") ||
+        loginOrigin(url) !== origin ||
+        loginOrigin(sender.url) !== origin
+    )
+        return false;
+    const frame = (await browser.webNavigation
+        .getFrame({ tabId: tab.id, frameId: 0 })
+        .catch(() => null)) as NavigationFrame | null;
+    return (
+        frame?.documentId === documentId &&
+        frame.documentLifecycle === "active" &&
+        frame.frameType === "outermost_frame" &&
+        frame.parentFrameId === -1 &&
+        !frame.errorOccurred &&
+        frame.url === url
+    );
+}
 
 export async function children(tab: Pick<Tabs.Tab, "id" | "url">) {
     if (

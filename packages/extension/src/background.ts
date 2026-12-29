@@ -1,4 +1,4 @@
-import { children } from "./autofill/frame-navigation";
+import { children, verifyTopNavigation } from "./autofill/frame-navigation";
 import {
     configureToolbar,
     openToolbarPopup,
@@ -371,7 +371,7 @@ class ExtensionBackground {
         destination?: SidebarDestination
     ) {
         const { tab } = sender;
-        const url = sender.frameId ? tab?.url : sender.url;
+        const url = tab?.url ?? (sender.frameId === 0 ? sender.url : undefined);
         const { origin, documentId, documentLifecycle } = sender as Runtime.MessageSender & {
             origin?: string;
             documentId?: string;
@@ -382,11 +382,11 @@ class ExtensionBackground {
             tab.id === undefined ||
             !url ||
             !sender.url ||
-            (!sender.frameId && tab.url && url !== sender.url) ||
             (shortcut && passkeyDemoOrigin(url)) ||
             !origin ||
             (loginOrigin(sender.url) || passkeyDemoOrigin(sender.url)) !== origin ||
-            (documentLifecycle && documentLifecycle !== "active")
+            (documentLifecycle && documentLifecycle !== "active") ||
+            (sender.frameId === 0 && url !== sender.url && !(await verifyTopNavigation(sender, url)))
         )
             return false;
         const sidebar = process.env.PL_EXTENSION_BROWSER === "chromium" ? chromiumSidePanel : undefined;
