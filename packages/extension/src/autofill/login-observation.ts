@@ -1,4 +1,5 @@
 import {
+    actionPurpose,
     emailAction,
     EmailContext,
     Rejection,
@@ -110,7 +111,12 @@ function headingText(el: HTMLElement) {
 
 // Stop at the nearest heading or sign-in paragraph. Wider scopes include
 // inner nodes again, so read each prompt at most once in this observation.
-function emailContext(form: HTMLFormElement, input: HTMLInputElement, emailOnly: boolean): EmailContext | undefined {
+function identifierContext(
+    form: HTMLFormElement,
+    input: HTMLInputElement,
+    emailOnly: boolean,
+    emailSignIn: boolean
+): EmailContext | undefined {
     if (input.form !== form || !form.contains(input)) return;
     const buttons = form.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLAnchorElement>(
         "button,input[type=submit],a[role=button]:not([href],[formaction],[form])"
@@ -149,6 +155,7 @@ function emailContext(form: HTMLFormElement, input: HTMLInputElement, emailOnly:
         if (node.matches("main,section,dialog,[role=dialog],[role=form]")) break;
     }
     if (action === "joint" || action === "email-with-sso") return { action, titles: [], back: "" };
+    if (emailSignIn && action === "advance") return { action: "sign-in", titles: [], back: "" };
 }
 
 function nearbyHeadings(node: Element) {
@@ -163,8 +170,9 @@ function nearbyLogin(input: HTMLInputElement, loginAddress: boolean) {
     const labels = new Map<HTMLButtonElement, string>();
     for (let depth = 0; node && node !== document.body && depth < 8; depth++, node = node.parentElement) {
         if (
-            node.querySelector("form,textarea,select,[contenteditable],[formaction]") ||
-            node.querySelectorAll("input:not([type=hidden])").length !== 1
+            node.querySelector("form,textarea,select,[contenteditable],[formaction],input[form]") ||
+            node.querySelectorAll("input:not([type=hidden],[type=checkbox])").length !== 1 ||
+            node.querySelectorAll("input[type=checkbox]").length > 1
         )
             return false;
         const buttons = node.querySelectorAll("button");
@@ -175,7 +183,7 @@ function nearbyLogin(input: HTMLInputElement, loginAddress: boolean) {
         }
         const titles = nearbyHeadings(node);
         if (!titles) return false;
-        const decision = standaloneLogin(Array.from(labels.values()), titles, loginAddress);
+        const decision = standaloneLogin(Array.from(labels.values()), titles, loginAddress, !autocomplete(input));
         if (decision !== undefined) return decision;
         if (node.matches("main,section,dialog,[role=dialog],[role=form]")) break;
     }
@@ -222,13 +230,38 @@ function collapsedContainer(parent: Element, style: CSSStyleDeclaration, field: 
     return height <= 1 && hidden && (skipped || (height === 0 && transparent));
 }
 
-export function inactivePassword(el: Element, emailStep = false) {
+// An absolutely positioned password can escape a clipped ancestor. Require
+// its positioning container to be inside a fully collapsed clipping box.
+function clippedPassword(input: HTMLInputElement, partner: HTMLInputElement) {
+    const container = input.parentElement;
+    const clip = container?.parentElement;
+    if (
+        !clip ||
+        !container ||
+        !input.form ||
+        input.form !== partner.form ||
+        input.tabIndex !== -1 ||
+        input.getAttribute("aria-hidden") !== "true" ||
+        !readIdentifier(partner).address
+    )
+        return false;
+    const positioner = getComputedStyle(container);
+    if (positioner.display === "contents" || positioner.position !== "relative") return false;
+    const { width, height } = clip.getBoundingClientRect();
+    const style = getComputedStyle(clip);
+    return width === 0 && height === 0 && style.display === "block" && ["hidden", "clip"].includes(style.overflow);
+}
+
+export function inactivePassword(el: Element, partner: HTMLInputElement) {
     if (!(el instanceof HTMLInputElement) || el.type !== "password" || el.value || !el.parentElement) return false;
     const hint = autocomplete(el).toLowerCase();
     if (!["", "current-password", "password", "off"].includes(hint)) return false;
     const style = getComputedStyle(el);
+    const emailStep = partner.type === "email";
     if (style.display === "none") return emailStep || hint !== "off" || (!el.name && !el.id);
-    if (style.position === "fixed" || style.position === "absolute") return style.opacity === "0";
+    if (style.position === "fixed") return style.opacity === "0";
+    if (style.position === "absolute")
+        return style.opacity === "0" || (hint === "current-password" && clippedPassword(el, partner));
 
     const rect = el.getBoundingClientRect();
     const field = {
@@ -380,8 +413,7 @@ function candidates(inputs: HTMLInputElement[]): Candidates {
         // with a single identifier if the password is unavailable.
         return { first: pair[0], second: pair[1], extras, auxiliary, inactive };
     }
-    const emailPair = fields.some((input) => input.type === "email");
-    const helper = fields.length === 2 ? fields.find((input) => inactivePassword(input, emailPair)) : undefined;
+    const helper = fields.length === 2 ? fields.find((input, i) => inactivePassword(input, fields[1 - i])) : undefined;
     if (helper) inactive.add(helper);
     const [first, second] = fields.filter((input) => !inactive.has(input));
     // A shared outer form must not join unrelated shadow controls into a pair.
@@ -402,26 +434,37 @@ export function observeLogin(inputs: HTMLInputElement[]) {
     );
     const submit = submitters?.[0];
     const action = (submit instanceof HTMLInputElement ? submit.value : submit?.textContent || "").trim().slice(0, 80);
-    const pairedSignIn =
-        second?.type === "password" &&
+    const visibleSubmit =
+        (second?.type === "password" || first.type === "text" || !!helper) &&
         !!form &&
         submitters?.length === 1 &&
         !!submit &&
         submit.form === form &&
-        action === promptText(submit) &&
-        signInAction(action, nearbyHeadings(form));
+        !!action &&
+        action === promptText(submit);
+    const signInSubmit = visibleSubmit && signInAction(action, nearbyHeadings(form));
+    const pairedSignIn = second?.type === "password" && signInSubmit;
     if (second && extras && !compatibleExtras(first, second, extras, pairedSignIn)) return ambiguous();
     const labels = inputs.map((input) => label(input, pairedSignIn));
     const lists: ControlLists = new Map();
     const field = readIdentifier(first, labels[inputs.indexOf(first)], lists);
     const single = !second && first.type !== "password" && !field.explicitUsername;
+    const explicitLogin =
+        pairedSignIn && field.explicitUsername && autocomplete(second).toLowerCase() === "current-password";
+    const usernameStep =
+        (field.mixedLogin && signInSubmit) || (field.labeledUsername && visibleSubmit && /^next$/i.test(action));
+    const emailSignIn = field.address && signInSubmit && !!helper && getComputedStyle(helper).display === "none";
     const facts: LoginFacts = {
         first: field,
         paired: !!second,
         hasInactiveExtras: !!extras,
         auxiliary,
         helper: !!helper,
-        purpose: [formPurpose(form?.id || "", pairedSignIn), form?.getAttribute("action"), ...labels].join(" "),
+        purpose: [
+            formPurpose(form?.id || "", pairedSignIn),
+            actionPurpose(form?.getAttribute("action") || "", explicitLogin),
+            ...labels,
+        ].join(" "),
         names: inputs.map((input) => [input.id, input.name].join(" ")).join(" "),
         action,
         standaloneLogin: !form && single && field.standaloneEmail && nearbyLogin(first, field.loginAddress),
@@ -430,7 +473,10 @@ export function observeLogin(inputs: HTMLInputElement[]) {
                 ? {
                       heading: form.querySelector("h1,h2,[role=heading]")?.textContent?.trim().slice(0, 80) || "",
                       submitName: submit?.getAttribute("name") || "",
-                      context: field.emailStep ? emailContext(form, first, field.emailOnly) : undefined,
+                      context:
+                          field.emailStep || usernameStep
+                              ? identifierContext(form, first, field.emailOnly, emailSignIn)
+                              : undefined,
                   }
                 : undefined,
     };

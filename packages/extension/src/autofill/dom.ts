@@ -140,7 +140,7 @@ function extraControl(el: Element, input: HTMLInputElement, host?: Element, inac
         )
     )
         return false;
-    return !localeSelector(el) && !inactivePassword(el, input.type === "email") && !inactiveAuxiliary(el);
+    return !localeSelector(el) && !inactivePassword(el, input) && !inactiveAuxiliary(el);
 }
 
 function formRejection(

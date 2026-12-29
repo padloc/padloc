@@ -16,6 +16,12 @@ const alternate = (mirror = hidden(mirrorUser + mirrorPassword)) =>
 const address = '<input type="email">';
 const next = "<button>Continue</button>";
 const heading = "<h1>Sign in</h1>";
+const signIn = "<button>Log in</button>";
+const mixed = '<input name="login" aria-label="Email or username">';
+const named = '<label>Username<input name="username"></label><button>Next</button>';
+const emailLogin = '<input name="email" autocomplete="email webauthn" aria-label="Enter email">';
+const concealed = '<input type="password" style="display:none">';
+const standalone = '<input type="email" placeholder="Your email"><input type="checkbox"><button>Continue</button>';
 const form = (fields: string, attributes = "") => "<form " + attributes + ">" + fields + "</form>";
 const emailStep = (extra = "") => "<main>" + heading + form(address + extra + next) + "</main>";
 
@@ -23,6 +29,25 @@ const emailStep = (extra = "") => "<main>" + heading + form(address + extra + ne
 // group. Expectations cover recognition and eligibility, independent of layout.
 export const loginFixtures: [name: string, html: string, expected: Outcome][] = [
     ["explicit pair", form(pair), "login"],
+    ["login with an origin parameter", form(pair + signIn, 'action="/hh-login?signupOrigin=nav"'), "login"],
+    [
+        "registration mode in login query",
+        form(pair + signIn, 'action="/login?signupOrigin=nav&amp;mode=signup"'),
+        "other-purpose",
+    ],
+    [
+        "registration value in origin parameter",
+        form(pair + signIn, 'action="/login?signupOrigin=register"'),
+        "other-purpose",
+    ],
+    ["registration path with metadata", form(pair + signIn, 'action="/signup?signupOrigin=nav"'), "other-purpose"],
+    ["metadata with no login submitter", form(pair + next, 'action="/login?signupOrigin=nav"'), "other-purpose"],
+    ["metadata with unmarked fields", form(namedPair + signIn, 'action="/login?signupOrigin=nav"'), "other-purpose"],
+    [
+        "login metadata on another origin",
+        form(pair + signIn, 'action="https://other.example/login?signupOrigin=nav"'),
+        "unsafe-destination",
+    ],
     ["explicit pair with a hidden honeypot", form(pair + "<input hidden>"), "login"],
     ["empty text traps hidden by a parent", form(pair + hidden("<input><input>")), "login"],
     ["later code step", form(pair + hidden("<label>Code" + code + "</label>")), "login"],
@@ -40,6 +65,41 @@ export const loginFixtures: [name: string, html: string, expected: Outcome][] = 
     ["code step", form('<input type="tel" autocomplete="one-time-code">'), "totp"],
     ["email without intent", form(address), "no-login-evidence"],
     ["nearby login heading", emailStep(), "email"],
+    [
+        "mixed identifier and sign-in action",
+        "<section><h1>Log in to Example</h1>" + form(mixed + signIn) + "</section>",
+        "username",
+    ],
+    ["mixed identifier missing a heading", form(mixed + signIn), "no-login-evidence"],
+    ["mixed identifier missing a sign-in action", form(heading + mixed + next), "no-login-evidence"],
+    [
+        "named username and nearby login heading",
+        "<section><h2>Log In</h2><div>" + form(named) + "</div></section>",
+        "username",
+    ],
+    ["username outside login scope", heading + "<section>" + form(named) + "</section>", "no-login-evidence"],
+    ["username at registration", form("<h2>Register</h2>" + named), "other-purpose"],
+    ["sign-in button with email and a dormant password", form(emailLogin + concealed + signIn), "email"],
+    ["unconfirmed email helper", form(emailLogin + concealed + next), "unconfirmed-helper"],
+    [
+        "conflicting email action",
+        form(emailLogin + concealed + signIn + '<button type="button">Sign up</button>'),
+        "unconfirmed-helper",
+    ],
+    [
+        "registration with a dormant password",
+        form("<h1>Sign up</h1>" + emailLogin + concealed + signIn),
+        "other-purpose",
+    ],
+    ["standalone address with checkbox", "<main><h2>Sign in with email</h2>" + standalone + "</main>", "email"],
+    ["standalone address with generic heading", "<main>" + heading + standalone + "</main>", "no-login-evidence"],
+    [
+        "standalone address and external checkbox",
+        "<main><h2>Sign in with email</h2>" +
+            standalone.replace('type="checkbox"', 'type="checkbox" form="other"') +
+            "</main>",
+        "no-login-evidence",
+    ],
     [
         "shared form with explicit login",
         form(pair + '<input type="submit" value="Sign in">', 'id="SignupSignin"'),

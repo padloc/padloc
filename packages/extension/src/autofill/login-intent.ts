@@ -6,7 +6,7 @@ export const usernameHint = /^(?:section-\S+\s+)?username(?:\s+webauthn)?$/i;
 const emailHint = /^(?:section-\S+\s+)?email(?:\s+webauthn)?$/i;
 const signIn = /^(?:sign|log)[ _-]?in\b/i;
 const jointPhrase =
-    /\b(?:(?:sign|log) ?in or (?:sign ?up|join|register|create an? account)|(?:sign ?up|join|register) or (?:log|sign) ?in|an(?:zu)?melden oder (?:zu )?registrieren|registrieren oder an(?:zu)?melden)\b/i;
+    /\b(?:(?:sign|log) ?in or (?:sign ?up|join|register|create an? account)|(?:sign ?up|join|register|create an? account) or (?:log|sign) ?in|an(?:zu)?melden oder (?:zu )?registrieren|registrieren oder an(?:zu)?melden)\b/i;
 const registration = /sign[ _-]?up|register|creat(e|ing) (an? )?account/i;
 const otherPurpose = /reset|new[ _-]?pass|change[ _-]?pass|confirm[ _-]?pass|forgot|search|subscribe/i;
 const unrelated = /newsletter|contact|recover|payment|checkout|billing|invite|coupon|promo|marketing|mailing list/i;
@@ -62,6 +62,7 @@ export function identifier(field: FieldFacts) {
         hint,
         explicitUsername: username,
         labeledUsername: named,
+        mixedLogin: text && !hint && name === "login" && /\be-?mail(?: address)? or user ?name\b/i.test(label),
         contact,
         address: (text || address) && emailToken && emailLabel && /^e-?mail$/i.test(name),
         account:
@@ -72,13 +73,13 @@ export function identifier(field: FieldFacts) {
         emailStep: (address && addressHint) || labeled,
         standaloneEmail:
             emailLabel &&
-            ((address && /^email\s+webauthn$/i.test(hint)) || (text && emailToken && name !== "username")),
+            ((address && (!hint || /^email\s+webauthn$/i.test(hint))) || (text && emailToken && name !== "username")),
         loginAddress: [name, id].some((part) => /^login[-_]?email$/i.test(part)),
     };
 }
 
 export type EmailContext = {
-    action: "advance" | "continue-with-email" | "joint" | "email-with-sso";
+    action: "advance" | "continue-with-email" | "joint" | "email-with-sso" | "sign-in";
     titles: string[];
     back: string;
 };
@@ -120,9 +121,31 @@ export function formPurpose(id: string, pairedSignIn: boolean) {
         : id;
 }
 
+// On an explicit login, an origin parameter describes where the visit
+// started. Keep its value and all routing signals, including mode=signup.
+// Destination validation and write-time checks always use the original URL.
+export function actionPurpose(action: string, explicitLogin: boolean) {
+    if (!explicitLogin) return action;
+    const route = action.split("#", 1)[0];
+    const query = route.indexOf("?");
+    if (query < 0 || !/(?:^|[\/_-])(?:log|sign)[_-]?in\/?$/i.test(route.slice(0, query))) return action;
+    return (
+        route.slice(0, query + 1) +
+        route.slice(query + 1).replace(/(^|&)sign[-_]?up[-_]?origin=/gi, "$1=") +
+        action.slice(route.length)
+    );
+}
+
 // Stop at the nearest heading, provider group or conflicting action.
-export function standaloneLogin(labels: string[], titles: string[], loginAddress: boolean) {
+export function standaloneLogin(labels: string[], titles: string[], loginAddress: boolean, unmarked: boolean) {
     if ([...labels, ...titles].some((text) => conflicts(text, true))) return false;
+    if (unmarked) {
+        if (!titles.length) return;
+        return (
+            titles.some((title) => /^(?:sign|log) in with e-?mail$/i.test(title)) &&
+            labels.some((label) => /^continue$/i.test(label))
+        );
+    }
     const action = emailAction(labels, true);
     if (!action) return;
     if (titles.some((text) => loginPrompt(text, true))) return true;
@@ -168,7 +191,12 @@ export function emailAction(actions: string[], emailOnly: boolean): EmailContext
 
 function emailFirst({ action, titles, back }: EmailContext, emailOnly: boolean) {
     if (titles.some((text) => conflicts(text, emailOnly))) return false;
-    if (action === "joint" || action === "email-with-sso" || titles.some((text) => loginPrompt(text, emailOnly)))
+    if (
+        action === "joint" ||
+        action === "email-with-sso" ||
+        action === "sign-in" ||
+        titles.some((text) => loginPrompt(text, emailOnly))
+    )
         return true;
     return (
         action === "continue-with-email" &&

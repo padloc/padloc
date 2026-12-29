@@ -2141,6 +2141,93 @@ describe("autofill document", () => {
             assert.equal(username.value, values.username);
         }
     });
+    it("keeps the complete login destination bound to both fields, including referral parameters", () => {
+        document.body.innerHTML = `<form action="/login?signupOrigin=nav">
+            <input autocomplete="username"><input type="password" autocomplete="current-password">
+            <button>Log in</button></form>`;
+        const form = document.forms[0];
+        const values = { username: "test", password: "example" };
+        const stale = prepare(detectLogin()!, true)!;
+        form.action = "/login?signupOrigin=footer";
+        assert.equal(stale(values), "changed");
+        assert.ok(Array.from(form.querySelectorAll("input")).every((input) => !input.value));
+        assert.equal(prepare(detectLogin()!, true)!(values), "filled");
+    });
+    it("rechecks the local action before filling an inferred identifier", () => {
+        for (const [html, value] of [
+            [
+                '<h1>Log in</h1><form><input name="login" placeholder="Email or username"><button>Sign In</button></form>',
+                "handle",
+            ],
+            [
+                '<h2>Log in</h2><form><label>Username<input name="username"></label><button>Next</button></form>',
+                "handle",
+            ],
+            [
+                '<form><input autocomplete="email webauthn" name="email" placeholder="Enter email"><input type="password" style="display:none"><button>Sign in</button></form>',
+                "test@example.com",
+            ],
+            [
+                '<h2>Sign in with email</h2><input type="email" placeholder="Enter your email address"><input type="checkbox"><button>Continue</button>',
+                "test@example.com",
+            ],
+        ]) {
+            document.body.innerHTML = `<section>${html}</section>`;
+            const username = document.querySelector("input")!;
+            const button = document.querySelector("button")!;
+            const targets = detectLogin(username)!;
+            assert.deepEqual(targets, { username });
+            assert.equal(allowsText(targets), false);
+            const stale = prepare(targets, true)!;
+            const previous = button.textContent;
+            button.textContent = "Create an account";
+            assert.equal(stale({ username: value }), "changed");
+            assert.equal(username.value, "");
+            button.textContent = previous;
+            assert.equal(prepare(targets, true)!({ username: value }), "filled");
+        }
+    });
+    it("only fills an email while a skipped absolute password is fully clipped inside its positioning container", () => {
+        document.body.innerHTML = `<section><h2>Create an account or sign in</h2><form>
+            <input type="text" name="email" autocomplete="email" aria-label="Your email address or profile URL">
+            <div style="overflow:hidden"><label style="position:relative">
+                <input type="password" name="password" autocomplete="current-password" tabindex="-1" aria-hidden="true" style="position:absolute">
+            </label></div><button>Continue</button></form></section>`;
+        const [username, password] = Array.from(document.querySelectorAll("input"));
+        const clip = document.querySelector("div")!;
+        const container = document.querySelector("label")!;
+        let size = 0;
+        clip.getBoundingClientRect = () => ({ height: size, width: size } as DOMRect);
+        const targets = detectLogin(username)!;
+        assert.deepEqual(targets, { username });
+        assert.equal(detectLogin(password), undefined);
+        assert.equal(prepare({ password }), undefined);
+        const fill = () => prepare(targets, true)!;
+        const values = { username: "test@example.com" };
+        assert.equal(fill()({ username: "handle" }), "changed");
+        assert.equal(fill()({ ...values, password: "example" }), "changed");
+        const stale = fill();
+        size = 1;
+        assert.equal(stale(values), "changed");
+        size = 0;
+        for (const [element, attribute, value] of [
+            [clip, "style", "overflow:visible"],
+            [clip, "style", "overflow:hidden;display:contents"],
+            [container, "style", "position:static"],
+            [password, "tabindex", "0"],
+            [password, "autocomplete", "new-password"],
+            [password, "style", "position:fixed"],
+            [username, "autocomplete", "username"],
+        ] as const) {
+            const original = element.getAttribute(attribute)!;
+            element.setAttribute(attribute, value);
+            assert.equal(detectLogin(), undefined, value);
+            element.setAttribute(attribute, original);
+        }
+        assert.equal(username.value, "");
+        assert.equal(fill()(values), "filled");
+        assert.equal(password.value, "");
+    });
     it("requires an explicit sign-in control and a labeled username before inferring a username step", () => {
         document.body.innerHTML = `<form method="post"><label>Username or email address<input name="username"></label>
             <button type="submit" name="signin">Next</button></form>`;
