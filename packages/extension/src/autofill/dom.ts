@@ -10,7 +10,8 @@ import {
     observeLogin,
 } from "./login-observation";
 import { passkeyDemoOrigin } from "../passkeys/protocol";
-import { isLoginEmail, LoginStep, Role, Values, Outcome } from "./protocol";
+import { isLoginEmail } from "@padloc/core/src/login-email";
+import { LoginStep, Role, Values, Outcome } from "./protocol";
 
 export function supportsPasskeyAutofill(input: HTMLInputElement) {
     return /(?:^|\s)webauthn\s*$/i.test(input.getAttribute("autocomplete") || "");

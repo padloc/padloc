@@ -1,4 +1,5 @@
-import { passkeyVaults, savePasskey, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
+import { credentialVaults } from "@padloc/core/src/autofill";
+import { savePasskey, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { Passkey } from "@padloc/core/src/passkey";
 import type { App } from "@padloc/core/src/app";
 import type { VaultItem } from "@padloc/core/src/item";
@@ -197,7 +198,7 @@ export class PasskeyProvider {
     }
 
     private _vaults({ availableVaults }: Pick<Ceremony, "availableVaults">, write = false) {
-        return passkeyVaults(this._app, write).filter((vault) => !availableVaults || availableVaults.has(vault.id));
+        return credentialVaults(this._app, write).filter((vault) => !availableVaults || availableVaults.has(vault.id));
     }
 
     private _matches(ceremony: Pick<Ceremony, "rpId" | "request" | "availableVaults">) {

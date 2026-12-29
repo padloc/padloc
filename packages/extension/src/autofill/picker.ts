@@ -4,14 +4,13 @@ import { refreshCredentialVault } from "../vault-access";
 import { fillWarning } from "./feedback";
 import type { VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { FieldType } from "@padloc/core/src/item";
+
 import type { PasskeyProvider } from "../passkeys/provider";
 import type { ShortcutAction } from "./shortcut";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
-import { loginOrigin } from "@padloc/core/src/autofill";
+import { credentialVaults, preferredLoginOptions, loginOrigin } from "@padloc/core/src/autofill";
 import { loginOptions, Option, pickerOrigin } from "./options";
-import { passkeyVaults } from "@padloc/core/src/passkeys/items";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";
 import {
@@ -70,7 +69,7 @@ type Candidate = {
 // Shared access may have changed since the site menu was built. A cached
 // shared vault alone cannot authorize release when the server is unreachable.
 export async function refreshLoginVault(app: App, id: string) {
-    const vault = passkeyVaults(app).find((v) => v.id === id);
+    const vault = credentialVaults(app).find((v) => v.id === id);
     if (!vault) return false;
     return !vault.org || refreshCredentialVault(app, vault);
 }
@@ -334,14 +333,7 @@ export class LoginPicker {
             const first = group[0];
             const item = this.app.getVault(first.vaultId)?.items.get(first.itemId);
             if (!item) continue;
-            const fields = group.filter((ref) => ref.action === target.focused);
-            const usernames = fields.filter(
-                (ref) =>
-                    ref.action === "username" &&
-                    ref.index !== undefined &&
-                    item.fields[ref.index].type === FieldType.Username
-            );
-            const choices = usernames.length ? usernames : fields;
+            const choices = preferredLoginOptions(item, group, target.focused);
             // Keep ambiguous fields in the extension's full matching list.
             if (choices.length !== 1) continue;
             const field = choices[0];
@@ -621,7 +613,7 @@ export class LoginPicker {
     async shortcutsEnabled(origin: string) {
         if (this.app.state.locked) return (await this.app.state.index.matchHost(new URL(origin).host)) <= 1;
         let found = false;
-        for (const vault of passkeyVaults(this.app)) {
+        for (const vault of credentialVaults(this.app)) {
             for (const item of vault.items) {
                 if (!loginOptions(item, origin, "login").length) continue;
                 if (found) return false;
@@ -651,20 +643,9 @@ export class LoginPicker {
             if (!first) return "choose";
             if (candidates.some((ref) => ref.itemId !== first.itemId || ref.vaultId !== first.vaultId))
                 return "changed";
-            const matches = candidates.filter((ref) => ref.action === action);
-            // A typed username takes precedence over an extra contact email,
-            // just as it does when the full login is selected.
             const item = this.app.getVault(first.vaultId)?.items.get(first.itemId);
-            const usernames =
-                action === "username"
-                    ? matches.filter(
-                          (ref) =>
-                              ref.action === "username" &&
-                              ref.index !== undefined &&
-                              item?.fields[ref.index]?.type === FieldType.Username
-                      )
-                    : [];
-            const choices = usernames.length ? usernames : matches;
+            if (!item) return "changed";
+            const choices = preferredLoginOptions(item, candidates, action);
             if (choices.length !== 1) return "choose";
             return await this.fill(target, unlock.unlockId, choices[0]);
         } finally {
@@ -691,7 +672,7 @@ export class LoginPicker {
         includeFields = true
     ) {
         const refs = new Map<string, Candidate>();
-        for (const vault of includeFields ? passkeyVaults(this.app) : []) {
+        for (const vault of includeFields ? credentialVaults(this.app) : []) {
             for (const item of vault.items) {
                 for (const option of loginOptions(item, target.origin, target.action, allowText)) {
                     const id = crypto.randomUUID();
@@ -802,7 +783,7 @@ export class LoginPicker {
         if (ref.action === "passkey") return "changed";
         if (!target.active || !(await refreshLoginVault(this.app, ref.vaultId))) return "changed";
         const lookup = () =>
-            passkeyVaults(this.app)
+            credentialVaults(this.app)
                 .find((v) => v.id === ref.vaultId && v.revision === ref.revision)
                 ?.items.get(ref.itemId);
         const item = lookup();

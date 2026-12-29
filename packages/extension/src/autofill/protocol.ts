@@ -1,5 +1,5 @@
 import { AssertionRequest, isPasskeyRequest } from "../passkeys/protocol";
-import type { LoginAction } from "@padloc/core/src/autofill";
+import type { LoginAction, LoginStep } from "@padloc/core/src/autofill";
 
 export const framePort = "padloc-inline-picker";
 export const framePath = "inline.html";
@@ -45,8 +45,8 @@ export type InlineData = {
 );
 export const fillPort = "padloc-fill:";
 export const lifetime = 30000;
-export type Role = "password" | "username" | "totp";
-export type LoginStep = LoginAction | "email";
+export type { LoginStep };
+export type Role = Exclude<LoginAction, "login">;
 export type Values = Partial<Record<Role, string>>;
 export type Outcome = "filled" | "changed" | "partial";
 
@@ -60,17 +60,6 @@ export interface LauncherLabels {
     shortcuts: boolean;
     open: string;
     setup: string;
-}
-
-// Only a single email address can be offered for an email-only step.
-// Check in both the picker and the document, without importing vault code there.
-export function isLoginEmail(value: string | undefined) {
-    return (
-        typeof value === "string" &&
-        /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$/i.test(
-            value
-        )
-    );
 }
 
 export const pickerPort = "padloc-login-picker";

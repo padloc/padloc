@@ -1,27 +1,18 @@
 import { passkeyDemoOrigin } from "../passkeys/protocol";
-import { loginPair, loginIdentifiers, loginOrigin, matchesLogin } from "@padloc/core/src/autofill";
-import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
-import { isLoginEmail, LoginStep, Role } from "./protocol";
+import {
+    loginOptions as webOptions,
+    loginIdentifiers,
+    loginOrigin,
+    matchesLogin,
+    type LoginOption as Option,
+    type LoginStep,
+} from "@padloc/core/src/autofill";
+import { FieldType, VaultItem } from "@padloc/core/src/item";
+export type { LoginOption as Option } from "@padloc/core/src/autofill";
 
 // Browser tabs must supply a real URL. Bare hostnames are only for saved fields.
 export function pickerOrigin(url: string) {
     return url.startsWith("https://") ? loginOrigin(url) : passkeyDemoOrigin(url);
-}
-
-export function manualRole(type: FieldType): Role | undefined {
-    if (type === FieldType.Email || type === FieldType.Username) return "username";
-    if (type === FieldType.Password) return "password";
-    if (type === FieldType.Totp) return "totp";
-}
-
-// Worker-only references. Never serialize a Field to either picker.
-export interface Option {
-    action: Role | "login";
-    username?: Field;
-    password?: Field;
-    totp?: Field;
-    index?: number;
-    manualText?: boolean;
 }
 
 // Only the local experiment can match Harbor. Keep HTTP out of the
@@ -58,31 +49,6 @@ function demoOptions(item: VaultItem, step: LoginStep): Option[] {
 }
 
 export function loginOptions(item: VaultItem, origin: string, step: LoginStep, allowText = false): Option[] {
-    if (!matchesItem(item, origin)) return [];
-    if (passkeyDemoOrigin(origin) === origin) return allowText ? [] : demoOptions(item, step);
-    const options: Option[] = [];
-    if (step === "login") {
-        const pair = loginPair(item, origin);
-        if (pair) options.push({ action: "login", ...pair });
-    }
-    const identifiers = loginIdentifiers(item);
-    item.fields.forEach((field, index) => {
-        if (allowText && field.type === FieldType.Text && field.value && (step === "login" || step === "username")) {
-            options.push({ action: "username", index, username: field, manualText: true });
-            return;
-        }
-        const action = manualRole(field.type);
-        if (!action || !field.value) return;
-        if (step === "email") {
-            if (action !== "username" || !isLoginEmail(field.value)) return;
-        } else if (step === "login" ? action === "totp" : action !== step) return;
-        options.push({
-            action,
-            index,
-            username: action === "username" ? field : identifiers.length === 1 ? identifiers[0] : undefined,
-            password: action === "password" ? field : undefined,
-            totp: action === "totp" ? field : undefined,
-        });
-    });
-    return options;
+    if (passkeyDemoOrigin(origin) !== origin) return webOptions(item, origin, step, allowText);
+    return !allowText && matchesItem(item, origin) ? demoOptions(item, step) : [];
 }

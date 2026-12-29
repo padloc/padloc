@@ -1,3 +1,4 @@
+import { credentialVaults } from "@padloc/core/src/autofill";
 import { strict as assert } from "node:assert";
 import { createHash, createPublicKey, verify } from "node:crypto";
 import { decodeCBOR } from "@levischuck/tiny-cbor";
@@ -8,7 +9,7 @@ import { Account, UnlockedAccount } from "@padloc/core/src/account";
 import { App } from "@padloc/core/src/app";
 import { Org, OrgMember, OrgMemberStatus } from "@padloc/core/src/org";
 import { Vault } from "@padloc/core/src/vault";
-import { passkeyVaults, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
+import { matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { suite, test } from "mocha";
 import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
 import { PasskeyProvider } from "../src/passkeys/provider";
@@ -457,16 +458,16 @@ suite("Website passkey credentials", () => {
         });
         app.setState({ account, orgs: [org], vaults });
         assert.deepEqual(
-            passkeyVaults(app).map((v) => v.id),
+            credentialVaults(app).map((v) => v.id),
             ["private", "read", "write"]
         );
         assert.deepEqual(
-            passkeyVaults(app, true).map((v) => v.id),
+            credentialVaults(app, true).map((v) => v.id),
             ["private", "write"]
         );
         member.status = OrgMemberStatus.Suspended;
         assert.deepEqual(
-            passkeyVaults(app).map((v) => v.id),
+            credentialVaults(app).map((v) => v.id),
             ["private"]
         );
     });

@@ -4,12 +4,11 @@ import { passkeyDemoOrigin } from "./passkeys/protocol";
 import type { ShortcutAction } from "./autofill/shortcut";
 import { chromiumSidePanel, closePanel } from "./autofill/side-panel";
 import { LoginPicker, refreshLoginVault } from "./autofill/picker";
-import { matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
-import { passkeyVaults } from "@padloc/core/src/passkeys/items";
+import { credentialVaults, manualRole, matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
 import { FillTransport } from "./autofill/transport";
 import { fillWarning } from "./autofill/feedback";
 import { LauncherLabels, Role, sidebarPath, isSidebarDestination, SidebarDestination } from "./autofill/protocol";
-import { manualRole } from "./autofill/options";
+
 import { translate as $l } from "@padloc/locale/src/translate";
 import { toolbarIcon, watchIconTheme } from "./icon-theme";
 import { BiometricHandoff } from "./biometric-handoff";
@@ -751,7 +750,7 @@ class ExtensionBackground {
         try {
             if (!(await refreshLoginVault(this.app, ref.vaultId))) return;
             const lookup = () =>
-                passkeyVaults(this.app)
+                credentialVaults(this.app)
                     .find((v) => v.id === ref.vaultId && v.revision === ref.revision)
                     ?.items.get(ref.itemId);
             const item = lookup();
@@ -844,7 +843,7 @@ class ExtensionBackground {
                 !isValidUnlockState(unlock, this.app.account?.id)
             )
                 return;
-            for (const vault of passkeyVaults(this.app)) {
+            for (const vault of credentialVaults(this.app)) {
                 for (const item of vault.items) {
                     if (!matchesLogin(item, origin) || !item.fields.some((field) => manualRole(field.type))) continue;
                     // The browser keeps context menus across MV3 worker restarts.
