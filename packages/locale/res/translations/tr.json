@@ -252,22 +252,6 @@
     "Oluştur"
   ],
   [
-    "Current Tab",
-    "Geçerli Sekme"
-  ],
-  [
-    "Username",
-    "Kullanıcı Adı"
-  ],
-  [
-    "Password",
-    "Parola"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Lütfen Space adını girin."
   ],
@@ -940,10 +924,6 @@
     "Tekrar Gönder"
   ],
   [
-    "Fill Field",
-    "Alanı doldur"
-  ],
-  [
     "No item selected.",
     "Kayıt seçilmedi."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Kaydı Sil"
-  ],
-  [
-    "Auto Fill",
-    "Otomatik doldurma"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Yeni Kayıt"
   ],
   [
-    "Sign In",
-    "Giriş Yap"
-  ],
-  [
-    "Fill",
-    "Doldur"
-  ],
-  [
     "copied",
     "kopyalandı"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Son kullanılan kaydınız yok!"
-  ],
-  [
-    "No matching accounts",
-    "Eşleşen hesap yok"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Kimlik doğrulama isteği reddedildi. Lütfen bir sonraki kodun görüntülenmesini bekleyin."
   ],
   [
+    "Username",
+    "Kullanıcı Adı"
+  ],
+  [
     "Website",
     "Web Sitesi"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Geçiş anahtarı kullan"
+  ],
+  [
+    "Password",
+    "Parola"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Geçiş Anahtarını Kaydet"
+  ],
+  [
+    "Sign In",
+    "Giriş Yap"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "{0} adresine e-posta gönderilemedi."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Yeni Kayıt Oluştur"
+  ],
+  [
+    "Current Tab",
+    "Geçerli Sekme"
+  ],
+  [
+    "Fill Field",
+    "Alanı doldur"
+  ],
+  [
+    "Auto Fill",
+    "Otomatik doldurma"
+  ],
+  [
+    "Fill",
+    "Doldur"
+  ],
+  [
+    "No matching accounts",
+    "Eşleşen hesap yok"
   ],
   [
     "Extension",

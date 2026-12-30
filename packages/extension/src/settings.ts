@@ -20,7 +20,7 @@ import type { ToggleButton } from "@padloc/app/src/elements/toggle-button";
 import "@padloc/app/src/elements/toggle-button";
 import "@padloc/app/src/elements/icon";
 
-@customElement("pl-extension-settings-view")
+@customElement("pl-settings")
 export class ExtensionSettingsView extends Settings {
     protected get _pages() {
         return [...super._pages, "extension"];

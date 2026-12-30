@@ -4,8 +4,6 @@ import { vaultLabel } from "./vault-label";
 import "./item-icon";
 import "./popover";
 import { until } from "lit/directives/until.js";
-import { keyed } from "lit-html/directives/keyed.js";
-import { detailActions, ActionPreview, actionTitle, type ItemSuggestions, type ItemAction } from "../lib/item-autofill";
 import { repeat } from "lit/directives/repeat.js";
 import {
     VaultItemID,
@@ -32,31 +30,23 @@ import { Input } from "./input";
 import { TagsInput } from "./tags-input";
 import { MoveItemsDialog } from "./move-items-dialog";
 import { FieldElement, fieldHeaderStyles } from "./field";
-import "./field";
 import { GeneratorDialog } from "./generator-dialog";
-import { AttachmentDialog } from "./attachment-dialog";
+import type { AttachmentDialog } from "./attachment-dialog";
 import { UploadDialog } from "./upload-dialog";
 import { QRDialog } from "./qr-dialog";
 import "./scroller";
 import "./button";
 import "./list";
 import "./attachment";
-import { customElement, property, query, queryAll, state } from "lit/decorators.js";
-import { nothing, css, html, LitElement } from "lit";
+import { property, query, queryAll, state } from "lit/decorators.js";
+import { nothing, css, html, LitElement, type TemplateResult } from "lit";
 import { checkFeatureDisabled } from "../lib/provisioning";
 import { auditVaults } from "../lib/audit";
 import { Popover } from "./popover";
 import { historyByline, HistoryEntryDialog, historyRestoreLabel } from "./history-entry-dialog";
 
-@customElement("pl-item-view")
 export class ItemView extends Routing(StateMixin(LitElement)) {
     routePattern = /^items(?:\/([^\/]+)(?:\/([^\/]+))?)?/;
-
-    @property({ attribute: false })
-    itemActions?: ItemSuggestions["actions"];
-
-    private _displayedItem?: { id: string; updated: number };
-    private readonly _preview = new ActionPreview("detail");
 
     @property()
     itemId: VaultItemID = "";
@@ -71,7 +61,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         return this._editing;
     }
 
-    private get _item() {
+    protected get _item() {
         const found = (this.itemId && app.getItem(this.itemId)) || null;
         return found && found.item;
     }
@@ -90,10 +80,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     }
 
     @state()
-    private _editing: boolean = false;
+    protected _editing: boolean = false;
 
     @state()
-    private _fields: Field[] = [];
+    protected _fields: Field[] = [];
 
     @state()
     private _passkeyOrder?: string[];
@@ -117,7 +107,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     private _addFieldPopover: Popover;
 
     @queryAll("pl-field")
-    private _fieldInputs: FieldElement[];
+    protected _fieldInputs: FieldElement[];
 
     @query("input[type='file']")
     private _fileInput: HTMLInputElement;
@@ -147,8 +137,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         [id, mode]: [string, string],
         { action, actionIndex, ...routerParams }: { [prop: string]: string }
     ) {
-        this._preview.clear();
-        this._displayedItem = undefined;
         this.itemId = id;
 
         if (this.itemId && !this._item) {
@@ -288,18 +276,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                 --button-toggled-weight: var(--font-weight-bold);
             }
 
-            .autofill-actions {
-                display: flex;
-                flex-wrap: wrap;
-                gap: var(--spacing);
-                padding: var(--spacing) var(--spacing) 0;
-            }
-
-            .autofill-actions pl-button {
-                flex: 1 1 auto;
-                min-width: 0;
-            }
-
             .content .fields pl-field.list-item {
                 box-shadow: none;
             }
@@ -437,48 +413,8 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
     }
 
-    updated() {
-        this._preview.check(this.active);
-    }
-
-    disconnectedCallback() {
-        this._preview.clear();
-        super.disconnectedCallback();
-    }
-
-    private _fieldAction(action?: ItemAction, primary = false) {
-        if (!action) return;
-        return {
-            id: action.id,
-            icon: "field",
-            label: $l("Fill Field"),
-            title: action.label,
-            primary,
-            preview: (event: PointerEvent) => this._preview.start(event, action),
-            clear: this._preview.clear,
-            action: (_: string, event: MouseEvent) => this._preview.run(event, action),
-        };
-    }
-
-    private _autofillButton(action: ItemAction, kind: "login" | "passkey", suggested: boolean, account?: string) {
-        const title = actionTitle(action, account);
-        return keyed(
-            action.id,
-            html` <pl-button
-                class="small ${suggested ? "primary" : ""}"
-                .label=${title}
-                title=${title}
-                @pointerenter=${(event: PointerEvent) => this._preview.start(event, action)}
-                @pointerleave=${this._preview.clear}
-                @pointercancel=${this._preview.clear}
-                @click=${(event: MouseEvent) => this._preview.run(event, action)}
-            >
-                <pl-icon icon=${kind} class="right-margined"></pl-icon>
-                <div class="ellipsis">
-                    ${action.label} ${account ? html`<bdi class="block small ellipsis">${account}</bdi>` : nothing}
-                </div>
-            </pl-button>`
-        );
+    protected _renderItemActions(): TemplateResult | typeof nothing {
+        return nothing;
     }
 
     render() {
@@ -493,10 +429,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
 
         const vault = this._vault!;
-        const actions = this._editing
-            ? undefined
-            : detailActions(this.itemActions, this._item, this._displayedItem, this._fields);
-
         const attachments = this._item!.attachments || [];
         const history = this._item!.history || [];
         // A full history may have dropped the original version.
@@ -671,33 +603,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                 <pl-scroller class="stretch">
                     <div class="vertical layout fill-vertically content">
-                        ${actions && (actions.login || actions.passkeys.length)
-                            ? html`
-                                  <div class="vertically-margined">
-                                      <h2 class="section-title section-header">
-                                          <pl-icon icon="login" class="inline small light"></pl-icon>
-                                          ${$l("Auto Fill")}
-                                      </h2>
-                                      <div class="autofill-actions border-top">
-                                          ${actions.passkeys.map((key) =>
-                                              this._autofillButton(
-                                                  key,
-                                                  "passkey",
-                                                  false,
-                                                  actions.passkeys.length > 1 ? key.account : undefined
-                                              )
-                                          )}
-                                          ${actions.login
-                                              ? this._autofillButton(
-                                                    actions.login,
-                                                    "login",
-                                                    actions.suggested === this._item
-                                                )
-                                              : nothing}
-                                      </div>
-                                  </div>
-                              `
-                            : nothing}
+                        ${this._renderItemActions()}
 
                         <div class="vertically-margined">
                             <h2 class="section-title section-header">
@@ -735,11 +641,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                                 : undefined}
                                             .field=${field}
                                             .editing=${this._editing}
-                                            .actionFocused=${actions?.focusedField === field}
-                                            .extraAction=${this._fieldAction(
-                                                actions?.fields.get(field),
-                                                actions?.suggested === field
-                                            )}
                                             .auditResults=${this._item?.auditResults.filter(
                                                 (auditResult) => auditResult.fieldIndex === index
                                             ) || []}
@@ -1033,6 +934,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         this.go(`items/${this.itemId}`, undefined, true, true);
     }
 
+    protected _copyFields(item: VaultItem) {
+        return item.fields.map((field) => new Field({ ...field }));
+    }
+
     private async _itemChanged() {
         this._passkeyOrder = undefined;
         this._removedPasskeys = new Set();
@@ -1041,8 +946,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
         if (this._item) {
             this._nameInput.value = this._item.name;
-            this._displayedItem = { id: this._item.id, updated: this._item.updated.getTime() };
-            this._fields = this._item.fields.map((f) => new Field({ ...f }));
+            this._fields = this._copyFields(this._item);
             this._tagsInput.tags = [...this._item.tags];
             this._expiresAfter = this._item.expiresAfter;
         } else {

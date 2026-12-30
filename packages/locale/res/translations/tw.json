@@ -252,22 +252,6 @@
     "建立"
   ],
   [
-    "Current Tab",
-    "目前的分頁"
-  ],
-  [
-    "Username",
-    "使用者名稱"
-  ],
-  [
-    "Password",
-    "密碼"
-  ],
-  [
-    "URL",
-    "網址"
-  ],
-  [
     "Please enter a Space name!",
     "請輸入 Space 名稱。"
   ],
@@ -940,10 +924,6 @@
     "重新發送"
   ],
   [
-    "Fill Field",
-    "填入欄位"
-  ],
-  [
     "No item selected.",
     "未選取項目。"
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "刪除項目"
-  ],
-  [
-    "Auto Fill",
-    "自動填寫"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "新項目"
   ],
   [
-    "Sign In",
-    "登入"
-  ],
-  [
-    "Fill",
-    "填入"
-  ],
-  [
     "copied",
     "已複製"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "您目前沒有任何近期使用項目。"
-  ],
-  [
-    "No matching accounts",
-    "找不到相符的帳號"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "驗證要求遭拒。請等到下一組驗證碼顯示後再試！"
   ],
   [
+    "Username",
+    "使用者名稱"
+  ],
+  [
     "Website",
     "網站"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "使用通行密鑰"
+  ],
+  [
+    "Password",
+    "密碼"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "儲存通行密鑰"
+  ],
+  [
+    "Sign In",
+    "登入"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "無法寄送電子郵件至 {0}。"
+  ],
+  [
+    "URL",
+    "網址"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "建立新項目"
+  ],
+  [
+    "Current Tab",
+    "目前的分頁"
+  ],
+  [
+    "Fill Field",
+    "填入欄位"
+  ],
+  [
+    "Auto Fill",
+    "自動填寫"
+  ],
+  [
+    "Fill",
+    "填入"
+  ],
+  [
+    "No matching accounts",
+    "找不到相符的帳號"
   ],
   [
     "Extension",

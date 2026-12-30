@@ -252,22 +252,6 @@
     "Opret"
   ],
   [
-    "Current Tab",
-    "Aktuel fane"
-  ],
-  [
-    "Username",
-    "Brugernavn"
-  ],
-  [
-    "Password",
-    "Adgangskode"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Giv dit Space et navn."
   ],
@@ -940,10 +924,6 @@
     "Send igen"
   ],
   [
-    "Fill Field",
-    "Udfyld felt"
-  ],
-  [
     "No item selected.",
     "Intet element valgt."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Slet element"
-  ],
-  [
-    "Auto Fill",
-    "Automatisk udfyldning"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Nyt element"
   ],
   [
-    "Sign In",
-    "Log ind"
-  ],
-  [
-    "Fill",
-    "Udfyld"
-  ],
-  [
     "copied",
     "kopieret"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Du har ikke brugt nogen elementer for nylig."
-  ],
-  [
-    "No matching accounts",
-    "Ingen matchende konti"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Anmodningen om godkendelse blev afvist. Vent til næste tidsinterval."
   ],
   [
+    "Username",
+    "Brugernavn"
+  ],
+  [
     "Website",
     "Websted"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Brug adgangsnøgle"
+  ],
+  [
+    "Password",
+    "Adgangskode"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Gem adgangsnøgle"
+  ],
+  [
+    "Sign In",
+    "Log ind"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Kunne ikke sende mail til {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Opret nyt element"
+  ],
+  [
+    "Current Tab",
+    "Aktuel fane"
+  ],
+  [
+    "Fill Field",
+    "Udfyld felt"
+  ],
+  [
+    "Auto Fill",
+    "Automatisk udfyldning"
+  ],
+  [
+    "Fill",
+    "Udfyld"
+  ],
+  [
+    "No matching accounts",
+    "Ingen matchende konti"
   ],
   [
     "Extension",

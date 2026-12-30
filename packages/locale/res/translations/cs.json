@@ -252,22 +252,6 @@
     "Vytvořit"
   ],
   [
-    "Current Tab",
-    "Aktuální karta"
-  ],
-  [
-    "Username",
-    "Uživatelské jméno"
-  ],
-  [
-    "Password",
-    "Heslo"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Zadejte název Space!"
   ],
@@ -940,10 +924,6 @@
     "Odeslat znovu"
   ],
   [
-    "Fill Field",
-    "Vyplnit pole"
-  ],
-  [
     "No item selected.",
     "Není vybrána žádná položka."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Smazat položku"
-  ],
-  [
-    "Auto Fill",
-    "Automatické vyplňování"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Nová položka"
   ],
   [
-    "Sign In",
-    "Přihlásit se"
-  ],
-  [
-    "Fill",
-    "Vyplnit"
-  ],
-  [
     "copied",
     "zkopírováno"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Nemáte žádné nedávno použité položky!"
-  ],
-  [
-    "No matching accounts",
-    "Žádné odpovídající účty"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Žádost o ověření byla zamítnuta. Počkejte na další kód!"
   ],
   [
+    "Username",
+    "Uživatelské jméno"
+  ],
+  [
     "Website",
     "Web"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Použít přístupový klíč"
+  ],
+  [
+    "Password",
+    "Heslo"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Uložit přístupový klíč"
+  ],
+  [
+    "Sign In",
+    "Přihlásit se"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "E-mail se nepodařilo odeslat na adresu {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Vytvořit novou položku"
+  ],
+  [
+    "Current Tab",
+    "Aktuální karta"
+  ],
+  [
+    "Fill Field",
+    "Vyplnit pole"
+  ],
+  [
+    "Auto Fill",
+    "Automatické vyplňování"
+  ],
+  [
+    "Fill",
+    "Vyplnit"
+  ],
+  [
+    "No matching accounts",
+    "Žádné odpovídající účty"
   ],
   [
     "Extension",

@@ -6,12 +6,10 @@ import { app, router } from "../globals";
 import { Select } from "./select";
 import { Dialog } from "./dialog";
 import "./button";
-import { customElement, query, state } from "lit/decorators.js";
+import { query, state } from "lit/decorators.js";
 import { css, html } from "lit";
-import "./item-icon";
 import { checkFeatureDisabled } from "../lib/provisioning";
 
-@customElement("pl-create-item-dialog")
 export class CreateItemDialog extends Dialog<Vault, VaultItem> {
     @query("#vaultSelect")
     private _vaultSelect: Select<Vault>;
@@ -20,10 +18,10 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
     private _vault: Vault | null = null;
 
     @state()
-    private _template: ItemTemplate = ITEM_TEMPLATES[0];
+    protected _templates: readonly ItemTemplate[] = ITEM_TEMPLATES;
 
     @state()
-    private _suggestedTemplate: ItemTemplate | null = null;
+    private _template = this._templates[0];
 
     private get _org() {
         return this._vault?.org && app.getOrg(this._vault.org.id);
@@ -41,7 +39,6 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
     ];
 
     renderContent() {
-        const templates = this._suggestedTemplate ? [this._suggestedTemplate, ...ITEM_TEMPLATES] : ITEM_TEMPLATES;
         return html`
             ${this.renderHeader($l("New Vault Item"), "add")}
             <div class="dialog-body">
@@ -57,12 +54,9 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
                     <pl-select
                         id="itemTypeSelect"
                         .label=${$l("Item Type")}
-                        .options=${templates.map((template) => {
+                        .options=${this._templates.map((template) => {
                             const label = template.toString();
-                            const icon = template.iconSrc
-                                ? html`<pl-item-icon icon=${template.icon} favicon=${template.iconSrc}></pl-item-icon>`
-                                : template.icon;
-                            return { value: template, label, content: optionRow(icon, label) };
+                            return { value: template, label, content: optionRow(template.icon, label) };
                         })}
                         .value=${this._template}
                         @change=${this._selectTemplate}
@@ -99,7 +93,7 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
 
     private _vaultSelected() {
         this._vault = this._vaultSelect.value;
-        this._template = this._suggestedTemplate || ITEM_TEMPLATES[0];
+        this._template = this._templates[0];
     }
 
     private _selectTemplate(event: Event) {
@@ -143,39 +137,7 @@ export class CreateItemDialog extends Dialog<Vault, VaultItem> {
     async show(vault: Vault = app.mainVault!) {
         await this.updateComplete;
         this._vault = this._vaultSelect.value = app.isEditable(vault) ? vault : null;
-        const { url, favIconUrl } = app.state.context.browser || {};
-        if (url) {
-            const parsedUrl = new URL(url);
-            const hostName = parsedUrl.hostname.replace(/^www\./, "");
-            let name = hostName.split(".").slice(-2).join(".");
-            name = name[0]?.toUpperCase() + name.slice(1);
-            this._suggestedTemplate = {
-                toString: () => name || $l("Current Tab"),
-                name,
-                icon: "web",
-                iconSrc: favIconUrl,
-                fields: [
-                    {
-                        name: $l("Username"),
-                        type: FieldType.Username,
-                        value: "",
-                    },
-                    {
-                        name: $l("Password"),
-                        type: FieldType.Password,
-                        value: "",
-                    },
-                    {
-                        name: $l("URL"),
-                        type: FieldType.Url,
-                        value: parsedUrl.origin,
-                    },
-                ],
-            };
-        } else {
-            this._suggestedTemplate = null;
-        }
-        this._template = this._suggestedTemplate || ITEM_TEMPLATES[0];
+        this._template = this._templates[0];
         return super.show();
     }
 }

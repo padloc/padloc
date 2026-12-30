@@ -254,7 +254,7 @@ export class ImportDialog extends Dialog<File, void> {
                             else this._excluded.add(index);
                             this.requestUpdate();
                         },
-                        { importPreview: true, multiSelect: this._multiSelect, selected: !this._excluded.has(index) }
+                        { preview: true, multiSelect: this._multiSelect, selected: !this._excluded.has(index) }
                     )}
             ></pl-virtual-list>
             <footer class="dialog-actions horizontal evenly stretching spacing layout">

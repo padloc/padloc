@@ -196,14 +196,6 @@ export class StoredMasterKey extends SimpleContainer {
     keyStoreId: string = "";
 }
 
-export interface AppContext {
-    browser?: {
-        title?: string;
-        url?: string;
-        favIconUrl?: string;
-    };
-}
-
 /** Application state */
 export class AppState extends Storable {
     id = "app-state";
@@ -248,8 +240,6 @@ export class AppState extends Storable {
 
     @AsSerializable(StoredMasterKey)
     rememberedMasterKey: StoredMasterKey | null = null;
-
-    context: AppContext = {};
 
     @AsSerializable(Index)
     index: Index = new Index();

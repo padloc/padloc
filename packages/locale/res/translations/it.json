@@ -252,22 +252,6 @@
     "Crea"
   ],
   [
-    "Current Tab",
-    "Scheda corrente"
-  ],
-  [
-    "Username",
-    "Nome utente"
-  ],
-  [
-    "Password",
-    "Password"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Inserisci un nome per lo Space."
   ],
@@ -940,10 +924,6 @@
     "Invia di nuovo"
   ],
   [
-    "Fill Field",
-    "Compila campo"
-  ],
-  [
     "No item selected.",
     "Nessun elemento selezionato."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Elimina elemento"
-  ],
-  [
-    "Auto Fill",
-    "Compilazione automatica"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Nuovo elemento"
   ],
   [
-    "Sign In",
-    "Accedi"
-  ],
-  [
-    "Fill",
-    "Compila"
-  ],
-  [
     "copied",
     "copiato"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Non hai elementi usati di recente!"
-  ],
-  [
-    "No matching accounts",
-    "Nessun account corrispondente"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Richiesta di autenticazione rifiutata. Attendi il prossimo intervallo di tempo."
   ],
   [
+    "Username",
+    "Nome utente"
+  ],
+  [
     "Website",
     "Sito web"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Usa passkey"
+  ],
+  [
+    "Password",
+    "Password"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Salva passkey"
+  ],
+  [
+    "Sign In",
+    "Accedi"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Impossibile inviare l’email a {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Crea elemento"
+  ],
+  [
+    "Current Tab",
+    "Scheda corrente"
+  ],
+  [
+    "Fill Field",
+    "Compila campo"
+  ],
+  [
+    "Auto Fill",
+    "Compilazione automatica"
+  ],
+  [
+    "Fill",
+    "Compila"
+  ],
+  [
+    "No matching accounts",
+    "Nessun account corrispondente"
   ],
   [
     "Extension",

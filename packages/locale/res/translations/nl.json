@@ -252,22 +252,6 @@
     "Maken"
   ],
   [
-    "Current Tab",
-    "Huidig tabblad"
-  ],
-  [
-    "Username",
-    "Gebruikersnaam"
-  ],
-  [
-    "Password",
-    "Wachtwoord"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Geef de Space een naam."
   ],
@@ -940,10 +924,6 @@
     "Opnieuw versturen"
   ],
   [
-    "Fill Field",
-    "Veld invullen"
-  ],
-  [
     "No item selected.",
     "Geen item geselecteerd."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Item verwijderen"
-  ],
-  [
-    "Auto Fill",
-    "Automatisch invullen"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Nieuw item"
   ],
   [
-    "Sign In",
-    "Aanmelden"
-  ],
-  [
-    "Fill",
-    "Invullen"
-  ],
-  [
     "copied",
     "gekopieerd"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Je hebt onlangs geen items gebruikt."
-  ],
-  [
-    "No matching accounts",
-    "Geen passende accounts"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Verificatieverzoek geweigerd. Wacht tot de volgende code beschikbaar is."
   ],
   [
+    "Username",
+    "Gebruikersnaam"
+  ],
+  [
     "Website",
     "Website"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Passkey gebruiken"
+  ],
+  [
+    "Password",
+    "Wachtwoord"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Passkey opslaan"
+  ],
+  [
+    "Sign In",
+    "Aanmelden"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Kan geen e-mail verzenden naar {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Nieuw item maken"
+  ],
+  [
+    "Current Tab",
+    "Huidig tabblad"
+  ],
+  [
+    "Fill Field",
+    "Veld invullen"
+  ],
+  [
+    "Auto Fill",
+    "Automatisch invullen"
+  ],
+  [
+    "Fill",
+    "Invullen"
+  ],
+  [
+    "No matching accounts",
+    "Geen passende accounts"
   ],
   [
     "Extension",

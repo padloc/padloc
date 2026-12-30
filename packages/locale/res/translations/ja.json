@@ -252,22 +252,6 @@
     "作成"
   ],
   [
-    "Current Tab",
-    "現在のタブ"
-  ],
-  [
-    "Username",
-    "ユーザー名"
-  ],
-  [
-    "Password",
-    "パスワード"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Space の名前を入力してください。"
   ],
@@ -940,10 +924,6 @@
     "再送信"
   ],
   [
-    "Fill Field",
-    "フィールドに入力"
-  ],
-  [
     "No item selected.",
     "アイテムが選択されていません。"
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "アイテムを削除"
-  ],
-  [
-    "Auto Fill",
-    "自動入力"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "新規アイテム"
   ],
   [
-    "Sign In",
-    "ログイン"
-  ],
-  [
-    "Fill",
-    "入力"
-  ],
-  [
     "copied",
     "コピーしました"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "最近使用したアイテムはありません。"
-  ],
-  [
-    "No matching accounts",
-    "一致するアカウントがありません"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "認証リクエストが拒否されました。次のコードが表示されるまでお待ちください。"
   ],
   [
+    "Username",
+    "ユーザー名"
+  ],
+  [
     "Website",
     "ウェブサイト"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "パスキーを使用"
+  ],
+  [
+    "Password",
+    "パスワード"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "パスキーを保存"
+  ],
+  [
+    "Sign In",
+    "ログイン"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "{0} にメールを送信できませんでした。"
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "新規アイテムを作成"
+  ],
+  [
+    "Current Tab",
+    "現在のタブ"
+  ],
+  [
+    "Fill Field",
+    "フィールドに入力"
+  ],
+  [
+    "Auto Fill",
+    "自動入力"
+  ],
+  [
+    "Fill",
+    "入力"
+  ],
+  [
+    "No matching accounts",
+    "一致するアカウントがありません"
   ],
   [
     "Extension",

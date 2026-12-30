@@ -18,7 +18,7 @@ import { isSidebar } from "./sidebar";
             document.body.style.width = "100%";
             document.body.style.height = "100vh";
         }
-        const app = document.createElement("pl-extension-app");
+        const app = document.createElement("pl-app");
         if (new URLSearchParams(window.location.search).has("handoff")) {
             // Keep the window unobtrusive while the OS owns authentication.
             // Cancellation and errors return to the locked toolbar popup.

@@ -1,11 +1,11 @@
 import browser, { Tabs } from "webextension-polyfill";
-import { html } from "lit";
-import { state } from "lit/decorators.js";
+import { query, state } from "lit/decorators.js";
 import { App } from "@padloc/app/src/elements/app";
-import { matchingSiteIcon } from "@padloc/app/src/elements/item-icon";
-import type { ItemSuggestions } from "@padloc/app/src/lib/item-autofill";
+import type { ExtensionItemsView } from "./item-elements";
+import type { ExtensionMenu } from "./menu";
+import { activeTabOrigin, setActiveTab } from "./active-tab";
 import { preferences } from "./preferences";
-import { Sidebar, isSidebar, viewButton, extensionView } from "./sidebar";
+import { Sidebar, isSidebar, extensionView } from "./sidebar";
 import { pickerOrigin } from "./autofill/options";
 import { offerSetup } from "./autofill/totp-dialog";
 import { canAutofill, isItemDetail, tabSuggestions, type ActiveTabActions } from "./autofill/list";
@@ -14,6 +14,11 @@ import type { FieldFocus, SidebarNavigation } from "./autofill/protocol";
 
 // Active-tab UI and navigation. The extension app owns unlock and authentication.
 export abstract class SuggestionView extends App {
+    @query("pl-menu")
+    private _menu: ExtensionMenu;
+
+    protected declare _items: ExtensionItemsView;
+
     protected _unlockId?: string;
     protected abstract _checkSidebar: () => Promise<boolean>;
 
@@ -24,34 +29,26 @@ export abstract class SuggestionView extends App {
     @state()
     private _activeTabActions?: ActiveTabActions;
 
-    protected get _itemSuggestions() {
-        return tabSuggestions(this.app, this._activeTabActions);
+    private get _itemSuggestions() {
+        return tabSuggestions(this.app, activeTabOrigin, this._activeTabActions);
     }
 
-    protected _renderMenuItems(suggestions?: ItemSuggestions) {
-        const url = this.state.context.browser?.url;
-        if (!url || !suggestions?.items.length) return { host: undefined };
-        const hostname = new URL(url).hostname.replace(/^www\./, "");
-        return {
-            host: html`
-                ${matchingSiteIcon(url)}
-                <div class="stretch ellipsis">${hostname}</div>
-                <div class="small subtle">${suggestions.items.length}</div>
-            `,
-        };
-    }
-
-    protected _extraNavigationAction(wide = false): ReturnType<typeof viewButton> {
-        return viewButton(wide);
+    updated(changes: Map<string, unknown>) {
+        super.updated(changes);
+        const suggestions = this._itemSuggestions;
+        this._menu.suggestionSummary = suggestions?.summary;
+        this._items.suggestions = suggestions;
     }
 
     protected _stopSidebar() {
+        setActiveTab(undefined);
         this._savedCode = undefined;
         this._sidebar?.stop();
         this._sidebar = undefined;
         this._listSession?.close();
         this._listSession = undefined;
         this._activeTabActions = undefined;
+        this.requestUpdate();
     }
 
     private _browsingAll = false;
@@ -164,8 +161,7 @@ export abstract class SuggestionView extends App {
                 if (!destination && previous && previous.id === tab.id && previous.url === tab.url) return;
                 const initial = !previous;
                 previous = tab;
-                const url = tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined;
-                this.app.state.context.browser = { url };
+                setActiveTab(tab.url);
                 if (!initial || !preservePage || destination) this._showMatches(destination);
                 this.app.publish();
                 void this._offerSetup(id, tab);
@@ -206,9 +202,7 @@ export abstract class SuggestionView extends App {
         }
         const [tab] = await browser.tabs.query({ currentWindow: true, active: true });
         if (!tab || this._unlockId !== id || this.app.state.locked) return;
-        this.app.state.context.browser = {
-            url: tab.url && /^https?:/.test(tab.url) ? new URL(tab.url).origin : undefined,
-        };
+        setActiveTab(tab.url);
         const destination =
             process.env.PL_EXTENSION_INLINE_PICKER === "1"
                 ? ((await browser.runtime.sendMessage({ type: "popupDestination", tabId: tab.id, unlockId: id })) as

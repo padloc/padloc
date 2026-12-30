@@ -1,6 +1,6 @@
 import "./watercolor";
 import { css, html, LitElement, nothing, TemplateResult } from "lit";
-import { customElement, property, state, query } from "lit/decorators.js";
+import { property, state, query } from "lit/decorators.js";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { VaultItem } from "@padloc/core/src/item";
 import { shared, mixins } from "../styles";
@@ -14,13 +14,11 @@ import { ServiceWorker } from "../mixins/service-worker";
 import { alert, confirm, prompt, dialog } from "../lib/dialog";
 import { Dialog } from "./dialog";
 import { CreateOrgDialog } from "./create-org-dialog";
-import { CreateItemDialog } from "./create-item-dialog";
+import type { CreateItemDialog } from "./create-item-dialog";
 import { startFieldDrag } from "../lib/field-drag";
 import { StartupUnlock } from "../lib/startup-unlock";
 import "./icon";
-import "./start";
 import "./org-view";
-import "./settings";
 import "./import-dialog";
 import "./generator-view";
 import { inviteActions, inviteCountStyles } from "./invite-actions";
@@ -28,8 +26,6 @@ import "./invite-recipient-dialog";
 import type { InviteRecipientDialog } from "./invite-recipient-dialog";
 import "./report";
 import "./support";
-import "./menu";
-import type { MenuItems } from "./menu";
 import "./popover";
 import { registerPlatformAuthenticator, supportsPlatformAuthenticator } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
@@ -41,13 +37,11 @@ import {
     displayProvisioning,
     getDefaultStatusLabel,
 } from "../lib/provisioning";
-import type { ItemSuggestions } from "../lib/item-autofill";
-import { ItemsView } from "./items";
+import type { ItemsView } from "./items";
 import { wait, throttle } from "@padloc/core/src/util";
 import { auditVaults } from "../lib/audit";
 import { stringToBase64 } from "@padloc/core/src/encoding";
 
-@customElement("pl-app")
 export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLock(Routing(LitElement)))))) {
     @property({ attribute: false })
     readonly routePattern = /^([^\/]*)(?:\/([^\/]+))?/;
@@ -93,10 +87,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
     @query("pl-items")
     protected _items: ItemsView;
-
-    protected get _itemSuggestions(): ItemSuggestions | undefined {
-        return undefined;
-    }
 
     protected readonly _startupUnlock = new StartupUnlock(
         this.load().then(
@@ -214,30 +204,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 from {
                     opacity: 0;
                 }
-            }
-
-            .start-action {
-                position: absolute;
-                top: var(--spacing);
-                right: var(--spacing);
-                z-index: 6;
-            }
-
-            .start-action button {
-                display: grid;
-                place-items: center;
-                border: 0;
-                background: transparent;
-                border-radius: var(--button-border-radius);
-                color: var(--color-foreground);
-                cursor: pointer;
-                font: inherit;
-                width: 2.75em;
-                height: 2.75em;
-            }
-
-            .start-action button:hover {
-                background: var(--color-shade-1);
             }
 
             :host(:not(.loaded)) {
@@ -361,13 +327,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     top: calc(var(--inset-top) + var(--spacing));
                 }
 
-                .views > :not(.menu-scrim, pl-items, .settings-view, pl-org-view, pl-report) {
+                .views > :not(.menu-scrim, pl-items, pl-settings, pl-org-view, pl-report) {
                     background: var(--color-background);
                     border-radius: var(--border-radius-large);
                     box-shadow: var(--panel-shadow);
                 }
 
-                .views > :is(pl-items, .settings-view, pl-org-view, pl-report) {
+                .views > :is(pl-items, pl-settings, pl-org-view, pl-report) {
                     background: transparent;
                     overflow: visible;
                 }
@@ -538,24 +504,12 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         `,
     ];
 
-    protected _extraNavigationAction(_wide = false): TemplateResult | typeof nothing {
-        return nothing;
-    }
-
-    protected _renderMenuItems(_suggestions?: ItemSuggestions): MenuItems | undefined {
-        return undefined;
-    }
-
-    protected _renderSettings() {
-        return html`<pl-settings class="settings-view" ?hidden=${this._page !== "settings"}></pl-settings>`;
-    }
-
     protected _openVaults() {
         this._closeMenu();
         this.go("items", {});
     }
 
-    private _phoneNav() {
+    protected _phoneNav(extra?: TemplateResult | typeof nothing) {
         const account = app.account;
         if (!account || app.state.locked) return html``;
         const managedOrgs = app.orgs.filter((org) => org.isAdmin(account));
@@ -646,14 +600,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 >
                     <pl-icon icon="settings"></pl-icon>
                 </button>
-                ${this._extraNavigationAction()}
+                ${extra}
             </nav>
         `;
     }
 
     render() {
         const provisioning = app.getAccountProvisioning();
-        const suggestions = this._itemSuggestions;
         return html`
             ${app.offline
                 ? html`
@@ -680,14 +633,9 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             <pl-watercolor aria-hidden="true"></pl-watercolor>
             <div class="main">
                 <pl-start id="startView" .startupUnlock=${this._startupUnlock} active></pl-start>
-                ${!app.account || app.state.locked
-                    ? html`<div class="start-action">${this._extraNavigationAction()}</div>`
-                    : null}
 
                 <div class="wrapper">
                     <pl-menu
-                        .extraNavigationAction=${this._extraNavigationAction(true)}
-                        .extraMenuItems=${this._renderMenuItems(suggestions)}
                         ?expanded=${this._menuOpen}
                         @pointerenter=${(e: PointerEvent) => {
                             if (e.pointerType === "mouse") (e.currentTarget as HTMLElement).classList.add("hovering");
@@ -701,11 +649,11 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     ></pl-menu>
 
                     <div class="views">
-                        ${this._renderSettings()}
+                        <pl-settings ?hidden=${this._page !== "settings"}></pl-settings>
 
                         <pl-org-view ?hidden=${this._page !== "orgs"}></pl-org-view>
 
-                        <pl-items .suggestions=${suggestions} ?hidden=${this._page !== "items"}></pl-items>
+                        <pl-items ?hidden=${this._page !== "items"}></pl-items>
 
                         <pl-generator-view ?hidden=${this._page !== "generator"}></pl-generator-view>
 

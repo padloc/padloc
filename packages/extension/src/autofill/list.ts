@@ -1,9 +1,10 @@
 import type { App } from "@padloc/core/src/app";
 import { preferredLoginOptions, type LoginAction, type LoginOption } from "@padloc/core/src/credential-selection";
-import { FieldType, type VaultItem } from "@padloc/core/src/item";
+import { FieldType, type Field, type VaultItem } from "@padloc/core/src/item";
 import type { Vault } from "@padloc/core/src/vault";
 import { translate as $l } from "@padloc/locale/src/translate";
-import type { ItemAction, ItemActions, ItemSuggestions } from "@padloc/app/src/lib/item-autofill";
+import type { ItemAction, ItemActions, ItemSuggestions } from "./item-actions";
+import { faviconForUrl } from "@padloc/app/src/lib/item-icon";
 import { Suggestions } from "./protocol";
 import { loginOptions } from "./options";
 
@@ -16,13 +17,13 @@ export interface ActiveTabActions {
 // Related hosts are useful for display. Only the current origin's session supplies actions.
 export function tabSuggestions(
     app: Pick<App, "state" | "getItemsForUrl">,
+    url: string | undefined,
     actions?: ActiveTabActions
 ): ItemSuggestions | undefined {
-    const url = app.state.context.browser?.url;
     if (!url || app.state.locked) return;
     const items = app.getItemsForUrl(url);
-    if (!actions || actions.origin !== url) return { items };
-    if (actions.additionalItems.length) {
+    if (actions?.origin !== url) actions = undefined;
+    if (actions?.additionalItems.length) {
         const seen = new Set(items.map(({ item }) => item));
         for (const extra of actions.additionalItems) {
             if (seen.has(extra.item) || extra.vault.items.get(extra.item.id) !== extra.item) continue;
@@ -30,7 +31,12 @@ export function tabSuggestions(
             seen.add(extra.item);
         }
     }
-    return { items, actions: actions.rows };
+    const summary = {
+        title: new URL(url).host,
+        count: items.length,
+        favicon: items.length && app.state.settings.favicons ? faviconForUrl(url) : undefined,
+    };
+    return { summary, items, actions: actions?.rows };
 }
 
 export function isItemDetail(path: string) {
@@ -126,6 +132,34 @@ export function listActions(
         const selected = item.fields[first.index].type === FieldType.Username ? preferred[preferred.length - 1] : first;
         row.focusedField = item.fields[selected.index!];
         if (!row.login) row.suggested = row.focusedField;
+    }
+    return result;
+}
+
+// The detail view edits copies. Only associate them with the worker's exact
+// saved fields while the read-only view still displays that revision.
+export function detailActions(
+    actions: ItemSuggestions["actions"],
+    item: VaultItem,
+    displayed: { id: string; updated: number } | undefined,
+    fields: readonly Field[]
+): ItemActions | undefined {
+    const row = actions?.get(item);
+    if (
+        !row ||
+        displayed?.id !== item.id ||
+        displayed.updated !== item.updated.getTime() ||
+        fields.length !== item.fields.length
+    )
+        return;
+    const result: ItemActions = { ...row, fields: new Map() };
+    for (const [index, field] of fields.entries()) {
+        const saved = item.fields[index];
+        if (saved.name !== field.name || saved.type !== field.type || saved.value !== field.value) return;
+        const action = row.fields.get(saved);
+        if (action) result.fields.set(field, action);
+        if (row.focusedField === saved) result.focusedField = field;
+        if (row.suggested === saved) result.suggested = field;
     }
     return result;
 }

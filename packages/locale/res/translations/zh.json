@@ -252,22 +252,6 @@
     "创建"
   ],
   [
-    "Current Tab",
-    "当前标签页"
-  ],
-  [
-    "Username",
-    "用户名"
-  ],
-  [
-    "Password",
-    "密码"
-  ],
-  [
-    "URL",
-    "网址"
-  ],
-  [
     "Please enter a Space name!",
     "请输入 Space 名称。"
   ],
@@ -940,10 +924,6 @@
     "重新发送"
   ],
   [
-    "Fill Field",
-    "填充字段"
-  ],
-  [
     "No item selected.",
     "未选择项目。"
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "删除项目"
-  ],
-  [
-    "Auto Fill",
-    "自动填充"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "新项目"
   ],
   [
-    "Sign In",
-    "登录"
-  ],
-  [
-    "Fill",
-    "填充"
-  ],
-  [
     "copied",
     "已复制"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "您最近没有使用过任何项目。"
-  ],
-  [
-    "No matching accounts",
-    "没有匹配的账户"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "身份验证请求被拒绝。请等下一个验证码生成后再试！"
   ],
   [
+    "Username",
+    "用户名"
+  ],
+  [
     "Website",
     "网站"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "使用通行密钥"
+  ],
+  [
+    "Password",
+    "密码"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "保存通行密钥"
+  ],
+  [
+    "Sign In",
+    "登录"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "无法向 {0} 发送邮件"
+  ],
+  [
+    "URL",
+    "网址"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "创建新项目"
+  ],
+  [
+    "Current Tab",
+    "当前标签页"
+  ],
+  [
+    "Fill Field",
+    "填充字段"
+  ],
+  [
+    "Auto Fill",
+    "自动填充"
+  ],
+  [
+    "Fill",
+    "填充"
+  ],
+  [
+    "No matching accounts",
+    "没有匹配的账户"
   ],
   [
     "Extension",

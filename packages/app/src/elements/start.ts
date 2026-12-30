@@ -6,10 +6,9 @@ import type { StartupUnlock } from "../lib/startup-unlock";
 import "./unlock";
 import "./recover";
 import "./login-signup";
-import { customElement, property, state } from "lit/decorators.js";
+import { property, state } from "lit/decorators.js";
 import { css, html, LitElement } from "lit";
 
-@customElement("pl-start")
 export class Start extends Routing(StateMixin(LitElement)) {
     readonly routePattern = /^(start|unlock|login|signup|recover)/;
 

@@ -252,22 +252,6 @@
     "Créer"
   ],
   [
-    "Current Tab",
-    "Onglet actuel"
-  ],
-  [
-    "Username",
-    "Nom d’utilisateur"
-  ],
-  [
-    "Password",
-    "Mot de passe"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Saisissez un nom pour le Space."
   ],
@@ -940,10 +924,6 @@
     "Renvoyer"
   ],
   [
-    "Fill Field",
-    "Remplir le champ"
-  ],
-  [
     "No item selected.",
     "Aucun élément sélectionné."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Supprimer l’élément"
-  ],
-  [
-    "Auto Fill",
-    "Remplissage automatique"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Nouvel élément"
   ],
   [
-    "Sign In",
-    "Se connecter"
-  ],
-  [
-    "Fill",
-    "Remplir"
-  ],
-  [
     "copied",
     "copié"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Vous n’avez pas d’éléments récemment utilisés !"
-  ],
-  [
-    "No matching accounts",
-    "Aucun compte correspondant"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Demande d’authentification refusée. Veuillez attendre le prochain intervalle de temps."
   ],
   [
+    "Username",
+    "Nom d’utilisateur"
+  ],
+  [
     "Website",
     "Site web"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Utiliser une clé d’accès"
+  ],
+  [
+    "Password",
+    "Mot de passe"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Enregistrer la clé d’accès"
+  ],
+  [
+    "Sign In",
+    "Se connecter"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Impossible d’envoyer l’e-mail à {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Créer un élément"
+  ],
+  [
+    "Current Tab",
+    "Onglet actuel"
+  ],
+  [
+    "Fill Field",
+    "Remplir le champ"
+  ],
+  [
+    "Auto Fill",
+    "Remplissage automatique"
+  ],
+  [
+    "Fill",
+    "Remplir"
+  ],
+  [
+    "No matching accounts",
+    "Aucun compte correspondant"
   ],
   [
     "Extension",

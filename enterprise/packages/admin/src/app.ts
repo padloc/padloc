@@ -5,7 +5,7 @@ import { Routing } from "@padloc/app/src/mixins/routing";
 import { mixins, shared } from "@padloc/app/src/styles";
 import "@padloc/app/src/elements/button";
 import "@padloc/app/src/elements/icon";
-import "@padloc/app/src/elements/start";
+import { Start } from "@padloc/app/src/elements/start";
 import "@padloc/app/src/elements/logo";
 import { Dialog } from "@padloc/app/src/elements/dialog";
 import "@padloc/app/src/elements/list";
@@ -14,6 +14,8 @@ import { formatTheme } from "@padloc/app/src/lib/util";
 import "./logs";
 import "./accounts";
 import "./orgs";
+
+customElements.define("pl-start", Start);
 
 @customElement("pl-admin-app")
 export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {

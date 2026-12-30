@@ -22,6 +22,7 @@ export interface ItemActions {
 
 // Suggestions are for display. Only explicit actions on the exact item are available.
 export interface ItemSuggestions {
+    summary: { title: string; count: number; favicon?: string };
     items: readonly { item: VaultItem; vault: Vault }[];
     actions?: ReadonlyMap<VaultItem, ItemActions>;
 }
@@ -57,32 +58,4 @@ export class ActionPreview {
         this.clear();
         action.run(event, this.source);
     }
-}
-
-// The detail view edits copies. Only associate them with the worker's exact
-// saved fields while the read-only view still displays that revision.
-export function detailActions(
-    actions: ItemSuggestions["actions"],
-    item: VaultItem,
-    displayed: { id: string; updated: number } | undefined,
-    fields: readonly Field[]
-): ItemActions | undefined {
-    const row = actions?.get(item);
-    if (
-        !row ||
-        displayed?.id !== item.id ||
-        displayed.updated !== item.updated.getTime() ||
-        fields.length !== item.fields.length
-    )
-        return;
-    const result: ItemActions = { ...row, fields: new Map() };
-    for (const [index, field] of fields.entries()) {
-        const saved = item.fields[index];
-        if (saved.name !== field.name || saved.type !== field.type || saved.value !== field.value) return;
-        const action = row.fields.get(saved);
-        if (action) result.fields.set(field, action);
-        if (row.focusedField === saved) result.focusedField = field;
-        if (row.suggested === saved) result.suggested = field;
-    }
-    return result;
 }

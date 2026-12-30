@@ -459,7 +459,6 @@ export interface ItemTemplate {
     name?: string;
     fields: { name: string; value?: string; type: FieldType }[];
     icon: string;
-    iconSrc?: string;
     toString(): string;
     subTitle?: string;
     attachment?: boolean;

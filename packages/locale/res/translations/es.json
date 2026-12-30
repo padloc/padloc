@@ -252,22 +252,6 @@
     "Crear"
   ],
   [
-    "Current Tab",
-    "Pestaña actual"
-  ],
-  [
-    "Username",
-    "Nombre de usuario"
-  ],
-  [
-    "Password",
-    "Contraseña"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Introduce un nombre para el Space."
   ],
@@ -940,10 +924,6 @@
     "Reenviar"
   ],
   [
-    "Fill Field",
-    "Rellenar campo"
-  ],
-  [
     "No item selected.",
     "Ningún elemento seleccionado."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Eliminar elemento"
-  ],
-  [
-    "Auto Fill",
-    "Autorrelleno"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Nuevo elemento"
   ],
   [
-    "Sign In",
-    "Iniciar sesión"
-  ],
-  [
-    "Fill",
-    "Rellenar"
-  ],
-  [
     "copied",
     "copiado"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "¡No tienes ningún elemento usado recientemente!"
-  ],
-  [
-    "No matching accounts",
-    "No hay cuentas coincidentes"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Solicitud de autenticación denegada. Espera al siguiente intervalo de tiempo."
   ],
   [
+    "Username",
+    "Nombre de usuario"
+  ],
+  [
     "Website",
     "Sitio web"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Usar clave de acceso"
+  ],
+  [
+    "Password",
+    "Contraseña"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Guardar clave de acceso"
+  ],
+  [
+    "Sign In",
+    "Iniciar sesión"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "No se pudo enviar el correo a {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Crear elemento"
+  ],
+  [
+    "Current Tab",
+    "Pestaña actual"
+  ],
+  [
+    "Fill Field",
+    "Rellenar campo"
+  ],
+  [
+    "Auto Fill",
+    "Autorrelleno"
+  ],
+  [
+    "Fill",
+    "Rellenar"
+  ],
+  [
+    "No matching accounts",
+    "No hay cuentas coincidentes"
   ],
   [
     "Extension",

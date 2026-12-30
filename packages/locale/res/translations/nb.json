@@ -252,22 +252,6 @@
     "Opprett"
   ],
   [
-    "Current Tab",
-    "Gjeldende fane"
-  ],
-  [
-    "Username",
-    "Brukernavn"
-  ],
-  [
-    "Password",
-    "Passord"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Gi ditt Space et navn."
   ],
@@ -940,10 +924,6 @@
     "Send på nytt"
   ],
   [
-    "Fill Field",
-    "Fyll ut felt"
-  ],
-  [
     "No item selected.",
     "Ingen elementer valgt."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Slett element"
-  ],
-  [
-    "Auto Fill",
-    "Autoutfylling"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Nytt element"
   ],
   [
-    "Sign In",
-    "Logg inn"
-  ],
-  [
-    "Fill",
-    "Fyll ut"
-  ],
-  [
     "copied",
     "kopiert"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Du har ikke brukt noen elementer i det siste."
-  ],
-  [
-    "No matching accounts",
-    "Ingen samsvarende kontoer"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Forespørselen om autentisering ble avvist. Vent til neste tidsintervall."
   ],
   [
+    "Username",
+    "Brukernavn"
+  ],
+  [
     "Website",
     "Nettsted"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Bruk passnøkkel"
+  ],
+  [
+    "Password",
+    "Passord"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Lagre passnøkkel"
+  ],
+  [
+    "Sign In",
+    "Logg inn"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Kunne ikke sende e-post til {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Opprett nytt element"
+  ],
+  [
+    "Current Tab",
+    "Gjeldende fane"
+  ],
+  [
+    "Fill Field",
+    "Fyll ut felt"
+  ],
+  [
+    "Auto Fill",
+    "Autoutfylling"
+  ],
+  [
+    "Fill",
+    "Fyll ut"
+  ],
+  [
+    "No matching accounts",
+    "Ingen samsvarende kontoer"
   ],
   [
     "Extension",

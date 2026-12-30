@@ -252,22 +252,6 @@
     ""
   ],
   [
-    "Current Tab",
-    ""
-  ],
-  [
-    "Username",
-    ""
-  ],
-  [
-    "Password",
-    ""
-  ],
-  [
-    "URL",
-    ""
-  ],
-  [
     "Please enter a Space name!",
     ""
   ],
@@ -940,10 +924,6 @@
     ""
   ],
   [
-    "Fill Field",
-    ""
-  ],
-  [
     "No item selected.",
     ""
   ],
@@ -985,10 +965,6 @@
   ],
   [
     "Delete Item",
-    ""
-  ],
-  [
-    "Auto Fill",
     ""
   ],
   [
@@ -1144,14 +1120,6 @@
     ""
   ],
   [
-    "Sign In",
-    ""
-  ],
-  [
-    "Fill",
-    ""
-  ],
-  [
     "copied",
     ""
   ],
@@ -1193,10 +1161,6 @@
   ],
   [
     "You don't have any recently used items!",
-    ""
-  ],
-  [
-    "No matching accounts",
     ""
   ],
   [
@@ -2956,6 +2920,10 @@
     ""
   ],
   [
+    "Username",
+    ""
+  ],
+  [
     "Website",
     ""
   ],
@@ -2977,6 +2945,10 @@
   ],
   [
     "Use Passkey",
+    ""
+  ],
+  [
+    "Password",
     ""
   ],
   [
@@ -3113,6 +3085,10 @@
   ],
   [
     "Save Passkey",
+    ""
+  ],
+  [
+    "Sign In",
     ""
   ],
   [
@@ -3405,6 +3381,10 @@
   ],
   [
     "Failed to send email to {0}",
+    ""
+  ],
+  [
+    "URL",
     ""
   ],
   [
@@ -3909,6 +3889,26 @@
   ],
   [
     "Create New Item",
+    ""
+  ],
+  [
+    "Current Tab",
+    ""
+  ],
+  [
+    "Fill Field",
+    ""
+  ],
+  [
+    "Auto Fill",
+    ""
+  ],
+  [
+    "Fill",
+    ""
+  ],
+  [
+    "No matching accounts",
     ""
   ],
   [

@@ -252,22 +252,6 @@
     "Criar"
   ],
   [
-    "Current Tab",
-    "Separador atual"
-  ],
-  [
-    "Username",
-    "Nome de utilizador"
-  ],
-  [
-    "Password",
-    "Palavra-passe"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Introduza um nome para o Space."
   ],
@@ -940,10 +924,6 @@
     "Reenviar"
   ],
   [
-    "Fill Field",
-    "Preencher campo"
-  ],
-  [
     "No item selected.",
     "Nenhum item selecionado."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Eliminar item"
-  ],
-  [
-    "Auto Fill",
-    "Preenchimento automático"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Novo item"
   ],
   [
-    "Sign In",
-    "Iniciar sessão"
-  ],
-  [
-    "Fill",
-    "Preencher"
-  ],
-  [
     "copied",
     "copiado"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Não utilizou nenhum item recentemente."
-  ],
-  [
-    "No matching accounts",
-    "Nenhuma conta correspondente"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Pedido de autenticação recusado. Aguarde pelo próximo código."
   ],
   [
+    "Username",
+    "Nome de utilizador"
+  ],
+  [
     "Website",
     "Site"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Usar chave de acesso"
+  ],
+  [
+    "Password",
+    "Palavra-passe"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Guardar chave de acesso"
+  ],
+  [
+    "Sign In",
+    "Iniciar sessão"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Não foi possível enviar o e-mail para {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Criar novo item"
+  ],
+  [
+    "Current Tab",
+    "Separador atual"
+  ],
+  [
+    "Fill Field",
+    "Preencher campo"
+  ],
+  [
+    "Auto Fill",
+    "Preenchimento automático"
+  ],
+  [
+    "Fill",
+    "Preencher"
+  ],
+  [
+    "No matching accounts",
+    "Nenhuma conta correspondente"
   ],
   [
     "Extension",

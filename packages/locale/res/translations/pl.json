@@ -252,22 +252,6 @@
     "Utwórz"
   ],
   [
-    "Current Tab",
-    "Bieżąca karta"
-  ],
-  [
-    "Username",
-    "Nazwa użytkownika"
-  ],
-  [
-    "Password",
-    "Hasło"
-  ],
-  [
-    "URL",
-    "Adres URL"
-  ],
-  [
     "Please enter a Space name!",
     "Wpisz nazwę Space."
   ],
@@ -940,10 +924,6 @@
     "Wyślij ponownie"
   ],
   [
-    "Fill Field",
-    "Wypełnij pole"
-  ],
-  [
     "No item selected.",
     "Nie wybrano żadnego elementu."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Usuń element"
-  ],
-  [
-    "Auto Fill",
-    "Autouzupełnianie"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Nowy element"
   ],
   [
-    "Sign In",
-    "Zaloguj się"
-  ],
-  [
-    "Fill",
-    "Wypełnij"
-  ],
-  [
     "copied",
     "skopiowano"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Nie masz żadnych ostatnio używanych elementów!"
-  ],
-  [
-    "No matching accounts",
-    "Brak pasujących kont"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Odrzucono żądanie uwierzytelnienia. Poczekaj na następny kod."
   ],
   [
+    "Username",
+    "Nazwa użytkownika"
+  ],
+  [
     "Website",
     "Strona internetowa"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Użyj klucza dostępu"
+  ],
+  [
+    "Password",
+    "Hasło"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Zapisz klucz dostępu"
+  ],
+  [
+    "Sign In",
+    "Zaloguj się"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Nie udało się wysłać wiadomości na adres {0}."
+  ],
+  [
+    "URL",
+    "Adres URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Utwórz nowy element"
+  ],
+  [
+    "Current Tab",
+    "Bieżąca karta"
+  ],
+  [
+    "Fill Field",
+    "Wypełnij pole"
+  ],
+  [
+    "Auto Fill",
+    "Autouzupełnianie"
+  ],
+  [
+    "Fill",
+    "Wypełnij"
+  ],
+  [
+    "No matching accounts",
+    "Brak pasujących kont"
   ],
   [
     "Extension",

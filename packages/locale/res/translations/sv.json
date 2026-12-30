@@ -252,22 +252,6 @@
     "Skapa"
   ],
   [
-    "Current Tab",
-    "Aktuell flik"
-  ],
-  [
-    "Username",
-    "Användarnamn"
-  ],
-  [
-    "Password",
-    "Lösenord"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Ange ett namn på ditt Space."
   ],
@@ -940,10 +924,6 @@
     "Skicka igen"
   ],
   [
-    "Fill Field",
-    "Fyll i fält"
-  ],
-  [
     "No item selected.",
     "Ingen post vald."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Ta bort post"
-  ],
-  [
-    "Auto Fill",
-    "Autofyll"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Ny post"
   ],
   [
-    "Sign In",
-    "Logga in"
-  ],
-  [
-    "Fill",
-    "Fyll i"
-  ],
-  [
     "copied",
     "kopierat"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Du har inte använt några poster på sistone."
-  ],
-  [
-    "No matching accounts",
-    "Inga matchande konton"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Begäran om autentisering avvisades. Vänta till nästa tidsintervall."
   ],
   [
+    "Username",
+    "Användarnamn"
+  ],
+  [
     "Website",
     "Webbplats"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Använd passnyckel"
+  ],
+  [
+    "Password",
+    "Lösenord"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Spara passnyckel"
+  ],
+  [
+    "Sign In",
+    "Logga in"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Det gick inte att skicka e-post till {0}."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Skapa ny post"
+  ],
+  [
+    "Current Tab",
+    "Aktuell flik"
+  ],
+  [
+    "Fill Field",
+    "Fyll i fält"
+  ],
+  [
+    "Auto Fill",
+    "Autofyll"
+  ],
+  [
+    "Fill",
+    "Fyll i"
+  ],
+  [
+    "No matching accounts",
+    "Inga matchande konton"
   ],
   [
     "Extension",

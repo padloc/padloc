@@ -252,22 +252,6 @@
     "Erstellen"
   ],
   [
-    "Current Tab",
-    "Aktueller Tab"
-  ],
-  [
-    "Username",
-    "Benutzername"
-  ],
-  [
-    "Password",
-    "Passwort"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Bitte gib einen Namen für den Space ein!"
   ],
@@ -940,10 +924,6 @@
     "Erneut senden"
   ],
   [
-    "Fill Field",
-    "Feld ausfüllen"
-  ],
-  [
     "No item selected.",
     "Kein Eintrag ausgewählt."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Eintrag löschen"
-  ],
-  [
-    "Auto Fill",
-    "Automatisch ausfüllen"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Neuer Eintrag"
   ],
   [
-    "Sign In",
-    "Anmelden"
-  ],
-  [
-    "Fill",
-    "Ausfüllen"
-  ],
-  [
     "copied",
     "kopiert"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Du hast in letzter Zeit keine Einträge verwendet."
-  ],
-  [
-    "No matching accounts",
-    "Keine passenden Konten"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Authentifizierungsanfrage abgelehnt. Bitte warte auf das nächste Zeitfenster!"
   ],
   [
+    "Username",
+    "Benutzername"
+  ],
+  [
     "Website",
     "Website"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Passkey verwenden"
+  ],
+  [
+    "Password",
+    "Passwort"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Passkey speichern"
+  ],
+  [
+    "Sign In",
+    "Anmelden"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "E-Mail an {0} konnte nicht gesendet werden."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Neuen Eintrag erstellen"
+  ],
+  [
+    "Current Tab",
+    "Aktueller Tab"
+  ],
+  [
+    "Fill Field",
+    "Feld ausfüllen"
+  ],
+  [
+    "Auto Fill",
+    "Automatisch ausfüllen"
+  ],
+  [
+    "Fill",
+    "Ausfüllen"
+  ],
+  [
+    "No matching accounts",
+    "Keine passenden Konten"
   ],
   [
     "Extension",

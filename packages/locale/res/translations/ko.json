@@ -252,22 +252,6 @@
     "만들기"
   ],
   [
-    "Current Tab",
-    "현재 탭"
-  ],
-  [
-    "Username",
-    "사용자 이름"
-  ],
-  [
-    "Password",
-    "비밀번호"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Space 이름을 입력하세요."
   ],
@@ -940,10 +924,6 @@
     "다시 보내기"
   ],
   [
-    "Fill Field",
-    "필드 입력"
-  ],
-  [
     "No item selected.",
     "선택한 항목이 없습니다."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "항목 삭제"
-  ],
-  [
-    "Auto Fill",
-    "자동 완성"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "새 항목"
   ],
   [
-    "Sign In",
-    "로그인"
-  ],
-  [
-    "Fill",
-    "입력"
-  ],
-  [
     "copied",
     "복사됨"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "최근에 사용한 항목이 없습니다."
-  ],
-  [
-    "No matching accounts",
-    "일치하는 계정 없음"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "인증 요청이 거부되었습니다. 다음 코드가 표시될 때까지 기다려 주세요."
   ],
   [
+    "Username",
+    "사용자 이름"
+  ],
+  [
     "Website",
     "웹사이트"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "패스키 사용"
+  ],
+  [
+    "Password",
+    "비밀번호"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "패스키 저장"
+  ],
+  [
+    "Sign In",
+    "로그인"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "{0} 주소로 이메일을 보내지 못했습니다."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "새 항목 만들기"
+  ],
+  [
+    "Current Tab",
+    "현재 탭"
+  ],
+  [
+    "Fill Field",
+    "필드 입력"
+  ],
+  [
+    "Auto Fill",
+    "자동 완성"
+  ],
+  [
+    "Fill",
+    "입력"
+  ],
+  [
+    "No matching accounts",
+    "일치하는 계정 없음"
   ],
   [
     "Extension",

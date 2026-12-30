@@ -215,7 +215,7 @@ export class VerificationDialog extends Dialog<void, void> {
 }
 
 export function openVerification(dialog: VerificationDialog, onClose: () => void) {
-    document.querySelector("pl-extension-app")!.appendChild(dialog);
+    document.querySelector("pl-app")!.appendChild(dialog);
     void dialog.show().then(async () => {
         onClose();
         await dialog.updateComplete;

@@ -252,22 +252,6 @@
     "Luo"
   ],
   [
-    "Current Tab",
-    "Nykyinen välilehti"
-  ],
-  [
-    "Username",
-    "Käyttäjätunnus"
-  ],
-  [
-    "Password",
-    "Salasana"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Anna Spacelle nimi."
   ],
@@ -940,10 +924,6 @@
     "Lähetä uudelleen"
   ],
   [
-    "Fill Field",
-    "Täytä kenttä"
-  ],
-  [
     "No item selected.",
     "Tietuetta ei ole valittu."
   ],
@@ -986,10 +966,6 @@
   [
     "Delete Item",
     "Poista tietue"
-  ],
-  [
-    "Auto Fill",
-    "Automaattinen täyttö"
   ],
   [
     "tags",
@@ -1144,14 +1120,6 @@
     "Uusi tietue"
   ],
   [
-    "Sign In",
-    "Kirjaudu sisään"
-  ],
-  [
-    "Fill",
-    "Täytä"
-  ],
-  [
     "copied",
     "kopioitu"
   ],
@@ -1194,10 +1162,6 @@
   [
     "You don't have any recently used items!",
     "Sinulla ei ole viime aikoina käytettyjä tietueita."
-  ],
-  [
-    "No matching accounts",
-    "Ei vastaavia tilejä"
   ],
   [
     "You don't have any items yet.",
@@ -2956,6 +2920,10 @@
     "Todennuspyyntö hylättiin. Odota seuraavan aikavälin alkua."
   ],
   [
+    "Username",
+    "Käyttäjätunnus"
+  ],
+  [
     "Website",
     "Verkkosivusto"
   ],
@@ -2978,6 +2946,10 @@
   [
     "Use Passkey",
     "Käytä pääsyavainta"
+  ],
+  [
+    "Password",
+    "Salasana"
   ],
   [
     "Fill {0}",
@@ -3114,6 +3086,10 @@
   [
     "Save Passkey",
     "Tallenna pääsyavain"
+  ],
+  [
+    "Sign In",
+    "Kirjaudu sisään"
   ],
   [
     "Save passkey in Padloc?",
@@ -3406,6 +3382,10 @@
   [
     "Failed to send email to {0}",
     "Sähköpostin lähetys osoitteeseen {0} epäonnistui."
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3910,6 +3890,26 @@
   [
     "Create New Item",
     "Luo uusi tietue"
+  ],
+  [
+    "Current Tab",
+    "Nykyinen välilehti"
+  ],
+  [
+    "Fill Field",
+    "Täytä kenttä"
+  ],
+  [
+    "Auto Fill",
+    "Automaattinen täyttö"
+  ],
+  [
+    "Fill",
+    "Täytä"
+  ],
+  [
+    "No matching accounts",
+    "Ei vastaavia tilejä"
   ],
   [
     "Extension",

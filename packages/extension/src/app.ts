@@ -1,5 +1,5 @@
 import { translate as $l } from "@padloc/locale/src/translate";
-import { html } from "lit";
+import { customElement } from "lit/decorators.js";
 import { authenticate, getPlatformAuthType } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import { fieldHover } from "@padloc/app/src/lib/hover-reveal";
@@ -9,14 +9,19 @@ import { isMessage, UnlockResponse } from "./message";
 import { Dialog } from "@padloc/app/src/elements/dialog";
 import { debounce } from "@padloc/core/src/util";
 import { bytesToBase64, base64ToBytes } from "@padloc/core/src/encoding";
+import "./menu";
+import "./item-view";
+import "./items-list";
+import "./item-elements";
 import "./settings";
+import "./start";
 import { preferences } from "./preferences";
 import { restrictStorageAccess } from "./storage";
 import { waitForPopupFocus } from "./biometric";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import { PasskeyApprovalDialog, verifyInline } from "./passkeys/dialog";
-import { isSidebar, extensionView } from "./sidebar";
+import { isSidebar, extensionView, viewButton } from "./sidebar";
 import { canRestorePath, persistentRoute, routeKey } from "./view";
 import { isItemDetail } from "./autofill/list";
 import { SuggestionView } from "./suggestion-view";
@@ -27,12 +32,10 @@ const notifyStateChanged = debounce(() => {
     });
 }, 500);
 
+@customElement("pl-app")
 export class ExtensionApp extends SuggestionView {
-    protected _renderSettings() {
-        return html`<pl-extension-settings-view
-            class="settings-view"
-            ?hidden=${this._page !== "settings"}
-        ></pl-extension-settings-view>`;
+    protected _phoneNav() {
+        return super._phoneNav(viewButton());
     }
 
     private _passkeyApproval?: PasskeyApprovalDialog;
@@ -203,16 +206,10 @@ export class ExtensionApp extends SuggestionView {
         if (!valid || this._unlockId !== id || this.app.state.locked || document.hidden) return false;
         // Codes stay readable while the user types them into the focused page.
         this.style.removeProperty("--totp-visibility");
-        if (document.hasFocus()) this.style.removeProperty("--sensitive-field-visibility");
         return true;
     };
 
-    private _concealSecrets = () => {
-        this.style.setProperty("--sensitive-field-visibility", "hidden");
-    };
-
-    private _concealSidebar() {
-        this._concealSecrets();
+    private _concealCodes() {
         this.style.setProperty("--totp-visibility", "hidden");
     }
 
@@ -220,7 +217,7 @@ export class ExtensionApp extends SuggestionView {
         if (isSidebar) {
             if (document.visibilityState === "hidden") {
                 fieldHover.end();
-                this._concealSidebar();
+                this._concealCodes();
                 this._stopSidebar();
             } else
                 void this._checkSidebar().then(() => {
@@ -244,8 +241,7 @@ export class ExtensionApp extends SuggestionView {
         document.addEventListener("visibilitychange", this._visibilityChanged);
         if (isSidebar) {
             fieldHover.validate = this._checkSidebar;
-            this._concealSidebar();
-            window.addEventListener("blur", this._concealSecrets);
+            this._concealCodes();
             window.addEventListener("focus", this._checkSidebar);
         }
         super.connectedCallback();
@@ -263,14 +259,13 @@ export class ExtensionApp extends SuggestionView {
             fieldHover.validate = undefined;
         }
         window.removeEventListener("focus", this._checkSidebar);
-        window.removeEventListener("blur", this._concealSecrets);
         this._stopSidebar();
         super.disconnectedCallback();
     }
 
     private async _lockPopup() {
         this._startupUnlock.cancel();
-        if (isSidebar) this._concealSidebar();
+        if (isSidebar) this._concealCodes();
         fieldHover.end();
         this._stopSidebar();
         this._unlockEpoch++;
@@ -364,8 +359,6 @@ export class ExtensionApp extends SuggestionView {
                 }
             }
         }
-
-        this.app.state.context.browser = {};
 
         const transferred = !savedPasskeyId && (await this._takeViewRoute());
         const routerState = transferred || (await this._getRouterState());
@@ -483,7 +476,7 @@ export class ExtensionApp extends SuggestionView {
     }
 
     _locked() {
-        if (isSidebar) this._concealSidebar();
+        if (isSidebar) this._concealCodes();
         fieldHover.end();
         this._stopSidebar();
         this._unlockEpoch++;
@@ -531,5 +524,3 @@ export class ExtensionApp extends SuggestionView {
         event.currentTarget!.addEventListener("dragend", dragend, { once: true });
     }
 }
-
-customElements.define("pl-extension-app", ExtensionApp);

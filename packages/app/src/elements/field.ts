@@ -1,5 +1,3 @@
-import { keyed } from "lit-html/directives/keyed.js";
-import { nothing } from "lit";
 import { rowActions, rowActionStyles } from "./row-actions";
 import { Field, FieldType, FIELD_DEFS, AuditResult, AuditType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -12,7 +10,7 @@ import "./textarea";
 import "./totp";
 import "./button";
 import { Drawer } from "./drawer";
-import { customElement, property, query, state } from "lit/decorators.js";
+import { property, query, state } from "lit/decorators.js";
 import { css, html, LitElement } from "lit";
 import { generatePassphrase } from "@padloc/core/src/diceware";
 import { randomString, charSets, wait } from "@padloc/core/src/util";
@@ -40,50 +38,12 @@ export const fieldHeaderStyles = css`
     }
 `;
 
-interface DrawerAction {
-    id?: string;
-    icon: string;
-    label: string;
-    title?: string;
-    primary?: boolean;
-    action: (value: string, event: MouseEvent) => void;
-    preview?: (event: PointerEvent) => void;
-    clear?: () => void;
-}
-
-function drawerButton(action: DrawerAction, value: string) {
-    return keyed(
-        action.id,
-        html`<pl-button
-            class="small slim ${action.primary ? "primary" : "transparent"}"
-            title=${action.title ?? nothing}
-            .label=${action.title || action.label}
-            @click=${(event: MouseEvent) => action.action(value, event)}
-            @pointerenter=${action.preview ?? nothing}
-            @pointerleave=${action.clear ?? nothing}
-            @pointercancel=${action.clear ?? nothing}
-        >
-            <div class="half-spacing center-aligning horizontal layout">
-                <pl-icon icon=${action.icon}></pl-icon>
-                <div>${action.label}</div>
-            </div>
-        </pl-button>`
-    );
-}
-
-@customElement("pl-field")
 export class FieldElement extends LitElement {
     @property({ type: Boolean })
     editing: boolean = false;
 
     @property({ attribute: false })
     field: Field;
-
-    @property({ attribute: false })
-    actionFocused = false;
-
-    @property({ attribute: false })
-    extraAction?: DrawerAction;
 
     @property({ attribute: false })
     moveRow?: (to: number) => void;
@@ -123,7 +83,7 @@ export class FieldElement extends LitElement {
     }
 
     private get _fieldActions() {
-        const actions: DrawerAction[] = [...(this._fieldDef.actions || [])];
+        const actions = [...(this._fieldDef.actions || [])];
 
         if (this.field.type === FieldType.Note) {
             actions.push({
@@ -153,8 +113,24 @@ export class FieldElement extends LitElement {
             });
         }
 
-        if (this.extraAction && !this.editing) actions.unshift(this.extraAction);
         return actions;
+    }
+
+    protected get _drawerExpanded() {
+        return this._hovered || this._drawerFocused;
+    }
+
+    protected _renderFieldActions() {
+        return html`${this._fieldActions.map(
+            ({ icon, label, action }) => html`
+                <pl-button class="transparent small slim" .label=${label} @click=${() => action(this.field.value)}>
+                    <div class="half-spacing center-aligning horizontal layout">
+                        <pl-icon icon=${icon}></pl-icon>
+                        <div>${label}</div>
+                    </div>
+                </pl-button>
+            `
+        )}`;
     }
 
     focus() {
@@ -231,6 +207,10 @@ export class FieldElement extends LitElement {
         fieldHover.end(this);
     };
 
+    protected _urlSuggestions(): string[] {
+        return [];
+    }
+
     private async _updateSuggestions() {
         switch (this.field.type) {
             case FieldType.Username:
@@ -243,10 +223,7 @@ export class FieldElement extends LitElement {
                     : [await randomString(16, charSets.alphanum), await generatePassphrase()];
                 break;
             case FieldType.Url:
-                const url = app.state.context.browser?.url;
-                const origin = url && new URL(url).origin;
-                const host = url && new URL(url).host;
-                this._suggestions = !this._valueInput?.value && url && origin ? [origin, url, `*.${host}`] : [];
+                this._suggestions = this._valueInput?.value ? [] : this._urlSuggestions();
                 break;
             default:
                 this._suggestions = null;
@@ -296,10 +273,6 @@ export class FieldElement extends LitElement {
             .value-input,
             .value-display {
                 line-height: 1.4em;
-            }
-
-            .field-value[data-sensitive] {
-                visibility: var(--sensitive-field-visibility, inherit);
             }
 
             .value-input {
@@ -578,11 +551,7 @@ export class FieldElement extends LitElement {
                         </pl-input>
                     </div>
 
-                    <div
-                        class="field-value"
-                        ?data-sensitive=${(this.editing && this.field.type === FieldType.Totp) ||
-                        (this._fieldDef.mask && (this.editing || !this._masked))}
-                    >
+                    <div class="field-value">
                         ${this.editing ? this._renderEditValue() : this._renderDisplayValue()}
                     </div>
                 </div>
@@ -594,13 +563,11 @@ export class FieldElement extends LitElement {
 
             <pl-drawer
                 class="drawer"
-                .collapsed=${this.editing || !(this.actionFocused || this._hovered || this._drawerFocused)}
+                .collapsed=${this.editing || !this._drawerExpanded}
                 @focusin=${() => (this._drawerFocused = true)}
                 @focusout=${() => (this._drawerFocused = false)}
             >
-                <div class="end-justifying horizontal wrapping layout">
-                    ${this._fieldActions.map((action) => drawerButton(action, this.field.value))}
-                </div>
+                <div class="end-justifying horizontal wrapping layout">${this._renderFieldActions()}</div>
             </pl-drawer>
         `;
     }

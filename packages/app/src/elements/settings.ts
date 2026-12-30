@@ -8,7 +8,7 @@ import "./randomart";
 import "./scroller";
 import "./button";
 import "./list";
-import { customElement, state } from "lit/decorators.js";
+import { state } from "lit/decorators.js";
 import { css, html, type TemplateResult } from "lit";
 import "./select";
 import { Routing } from "../mixins/routing";
@@ -21,7 +21,6 @@ import "./settings-billing";
 import "./settings-tags";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 
-@customElement("pl-settings")
 export class Settings extends StateMixin(Routing(View)) {
     readonly routePattern = /^settings(?:\/(\w+))?/;
 

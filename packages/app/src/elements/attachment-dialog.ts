@@ -9,10 +9,9 @@ import { confirm, prompt } from "../lib/dialog";
 import { Dialog } from "./dialog";
 import "./icon";
 import { css, html, TemplateResult } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { property, state } from "lit/decorators.js";
 // import { View } from "./view";
 
-@customElement("pl-attachment-dialog")
 export class AttachmentDialog extends Dialog<{ info?: AttachmentInfo; file?: File; item: VaultItemID }, void> {
     static styles = [
         ...Dialog.styles,
@@ -162,6 +161,10 @@ export class AttachmentDialog extends Dialog<{ info?: AttachmentInfo; file?: Fil
         }
     }
 
+    protected _renderPdf(url: string, _name: string) {
+        return html`<object class="content preview pdf stretch" type="application/pdf" data="${url}"></object>`;
+    }
+
     private async _getPreview(att: Attachment) {
         if (!this.info) {
             return null;
@@ -172,24 +175,7 @@ export class AttachmentDialog extends Dialog<{ info?: AttachmentInfo; file?: Fil
         switch (mType) {
             case "pdf":
                 this._objectUrl = await att.toObjectURL();
-                // MV3 restricts object-src. Extension frames can still display
-                // a locally created PDF blob without relaxing script-src.
-                return app.state.device.runtime === "extension"
-                    ? html`
-                          <iframe
-                              class="content preview pdf stretch"
-                              title="${this.info.name}"
-                              src="${this._objectUrl}"
-                              style="border: 0"
-                          ></iframe>
-                      `
-                    : html`
-                          <object
-                              class="content preview pdf stretch"
-                              type="application/pdf"
-                              data="${this._objectUrl}"
-                          ></object>
-                      `;
+                return this._renderPdf(this._objectUrl, this.info.name);
             case "image":
                 this._objectUrl = await att.toObjectURL();
                 return html`
