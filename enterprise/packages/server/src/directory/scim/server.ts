@@ -75,7 +75,7 @@ export interface ScimGroup {
 
 interface ScimGroupPatchOperation {
     op: "replace" | "Replace" | "add" | "Add" | "remove" | "Remove";
-    path?: "displayName" | "members";
+    path?: "id" | "displayName" | "members";
     value: any;
 }
 
@@ -511,14 +511,7 @@ export class ScimServer implements DirectoryProvider {
                 this._updateGroupAtPath(config, scimOrg, existingGroup, operation.op, operation.path, operation.value);
             } else {
                 for (const path of Object.keys(operation.value)) {
-                    this._updateGroupAtPath(
-                        config,
-                        scimOrg,
-                        existingGroup,
-                        operation.op,
-                        path as ScimGroupPatchOperation["path"],
-                        operation.value[path]
-                    );
+                    this._updateGroupAtPath(config, scimOrg, existingGroup, operation.op, path, operation.value[path]);
                 }
             }
         }
@@ -735,6 +728,8 @@ export class ScimServer implements DirectoryProvider {
         value: unknown
     ) {
         const op = operation.toLowerCase();
+        // Okta echoes the immutable group ID when replacing the display name.
+        if (path === "id" && op === "replace" && value === group.id) return;
         if (path === "displayName" && op === "replace" && typeof value === "string") {
             group.displayName = value;
             return;
