@@ -75,7 +75,8 @@ export const content = css`
         margin-bottom: 0;
     }
 
-    button {
+    button,
+    summary:where(.action-button) {
         position: relative;
         box-sizing: border-box;
         padding: var(--button-padding, 0.7em);
@@ -92,7 +93,8 @@ export const content = css`
         box-shadow: var(--button-shadow);
     }
 
-    button.primary {
+    button.primary,
+    summary:where(.action-button).primary {
         background: var(--button-primary-background, var(--button-background));
         color: var(--button-primary-color, var(--button-color));
     }
