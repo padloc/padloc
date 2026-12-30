@@ -5,7 +5,7 @@ import { authenticate, getPlatformAuthType } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { alert } from "@padloc/app/src/lib/dialog";
-import { isSidebar } from "../lib/sidebar";
+import { isSidebar } from "../globals";
 
 type Host = ReactiveControllerHost & HTMLElement & { readonly app: App };
 

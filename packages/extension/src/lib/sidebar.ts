@@ -1,58 +1,15 @@
-import { children, documentTarget } from "./autofill/frame-navigation";
-import type { LoginFrame } from "./autofill/protocol";
-import { pickerOrigin } from "./autofill/options";
-import "@padloc/app/src/elements/icon";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
-import { html, nothing } from "lit";
-import { translate as $l } from "@padloc/locale/src/translate";
-import { createViewSwitcher } from "./view";
-import { chromiumSidePanel } from "./side-panel";
 import type { LoginAction } from "@padloc/core/src/credential-selection";
+import { children, documentTarget } from "./autofill/frame-navigation";
+import { pickerOrigin } from "./autofill/options";
 import {
     fieldPort,
-    FieldFocus,
+    type FieldFocus,
     isFieldFocus,
     isSidebarDestination,
-    SidebarNavigation,
-    sidebarPath,
+    type LoginFrame,
+    type SidebarNavigation,
 } from "./autofill/protocol";
-
-export const isSidebar = location.pathname === "/" + sidebarPath;
-const current = isSidebar ? "sidebar" : "popup";
-const chromium = process.env.PL_EXTENSION_BROWSER === "chromium" ? chromiumSidePanel : undefined;
-const supported =
-    !location.search &&
-    !!(chromium?.open || (process.env.PL_EXTENSION_BROWSER === "firefox" && browser.sidebarAction?.open));
-export const extensionView = supported
-    ? createViewSwitcher(browser, current, chromium, () => window.close())
-    : undefined;
-
-export function viewButton(wide = false) {
-    if (!extensionView || location.search || (wide && !isSidebar)) return nothing;
-    const label = isSidebar ? $l("Open in popup") : $l("Open in sidebar");
-    const open = async (e: MouseEvent) => {
-        if (!e.isTrusted) return;
-        const button = e.currentTarget as HTMLElement;
-        try {
-            await extensionView.open(isSidebar ? "popup" : "sidebar");
-        } catch {
-            button.title = $l("Retry");
-            button.focus();
-        }
-    };
-    if (wide)
-        return html`<pl-button
-            class="menu-footer-button menu-footer-action round wide-only"
-            title=${label}
-            .label=${label}
-            @click=${open}
-        >
-            <pl-icon icon="popup" class="menu-footer-button-icon"></pl-icon>
-        </pl-button>`;
-    return html`<button type="button" title=${label} aria-label=${label} @click=${open}>
-        <pl-icon icon=${isSidebar ? "popup" : "sidebar"}></pl-icon>
-    </button>`;
-}
 
 // One subscription per eligible document. Switching tabs or navigating drops
 // the previous field immediately, even when both pages have the same URL.

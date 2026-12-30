@@ -1,4 +1,5 @@
-import { createViewSwitcher, persistentRoute } from "../src/lib/view";
+import { createView, persistentRoute } from "../src/lib/view";
+import { createSidebarApi } from "../src/lib/sidebar-api";
 import { strict as assert } from "assert";
 import { Router } from "@padloc/app/src/lib/route";
 const { JSDOM } = require("jsdom");
@@ -61,7 +62,7 @@ describe("extension fragment routing", () => {
 });
 
 describe("switching extension views", () => {
-    const fixture = (current: "popup" | "sidebar", reject = false) => {
+    const fixture = (current: "popup" | "sidebar", reject = false, target = "chromium", canClose = true) => {
         const events: string[] = [];
         const record = async (target: string) => {
             events.push(target);
@@ -70,7 +71,14 @@ describe("switching extension views", () => {
         const api = {
             windows: { getCurrent: async () => ({ id: 42 }) },
             storage: { local: { set: ({ openPadlocIn }: { openPadlocIn: string }) => record("save " + openPadlocIn) } },
-            action: { openPopup: ({ windowId }: { windowId: number }) => record("open popup " + windowId) },
+            action: {
+                openPopup: ({ windowId }: { windowId: number }) => record("open popup " + windowId),
+                setPopup: ({ popup }: { popup: string }) => record("toolbar " + popup),
+            },
+            sidebarAction: {
+                open: () => record("open sidebar"),
+                close: () => record("close sidebar"),
+            },
             runtime: {
                 sendMessage: async ({ type, windowId, ...route }: { type: string; windowId: number }) => {
                     if (type === "rememberViewRoute") {
@@ -83,18 +91,62 @@ describe("switching extension views", () => {
                 },
             },
         };
-        const view = createViewSwitcher(
-            api as any,
-            current,
-            {
-                open: ({ windowId }) => record("open sidebar " + windowId),
-                close: ({ windowId }) => record("close sidebar " + windowId),
-                setPanelBehavior: async () => {},
-            },
-            () => events.push("close popup")
-        );
-        return { view, events };
+        const sidebar = createSidebarApi(api as any, target, {
+            open: ({ windowId }) => record("open sidebar " + windowId),
+            close: canClose ? ({ windowId }) => record("close sidebar " + windowId) : undefined,
+            setPanelBehavior: async () => {},
+        });
+        assert.ok(sidebar);
+        const page = {
+            location: new URL("https://extension.test/" + current + ".html#/items?host=true"),
+            close: () => events.push("close popup"),
+        };
+        const { isSidebar, extensionView: view } = createView(api as any, page, sidebar);
+        assert.equal(isSidebar, current === "sidebar");
+        assert.ok(view);
+        assert.equal(view.preferred, current);
+        return { view, events, sidebar };
     };
+    it("disables switching in dedicated approval, verification and biometric windows", () => {
+        const { sidebar } = fixture("popup");
+        for (const search of ["?passkey=test", "?verify=test", "?biometric=1&handoff=test"]) {
+            const location = new URL("https://extension.test/popup.html" + search);
+            const view = createView({} as any, { location, close() {} }, sidebar);
+            assert.equal(view.extensionView, undefined);
+            assert.equal(view.isSidebar, false);
+        }
+    });
+    it("keeps Safari popup-only even if another sidebar API is present", () => {
+        const api = { sidebarAction: { open: async () => {} } };
+        assert.equal(createSidebarApi(api as any, "safari"), undefined);
+        assert.equal(createSidebarApi({} as any, "firefox"), undefined);
+    });
+    it("opens Firefox's sidebar during the click and restores the popup before closing the sidebar", async () => {
+        const popup = fixture("popup", false, "firefox");
+        const sidebar = fixture("sidebar", false, "firefox");
+        assert.equal(popup.sidebar.canOpenFromPage, false);
+        await Promise.resolve();
+        const opened = popup.view.open("sidebar");
+        assert.deepEqual(popup.events, ["save sidebar", "open sidebar"]);
+        await opened;
+        assert.deepEqual(popup.events, ["save sidebar", "open sidebar", "close popup"]);
+        await sidebar.view.open("popup");
+        assert.deepEqual(sidebar.events, ["save popup", "toolbar popup.html", "open popup 42", "close sidebar"]);
+    });
+    it("keeps Firefox's sidebar open when opening the popup fails", async () => {
+        const { view, events } = fixture("sidebar", true, "firefox");
+        await Promise.resolve();
+        await assert.rejects(view.open("popup"));
+        assert.deepEqual(events, ["save popup", "toolbar popup.html", "open popup 42", "save sidebar"]);
+        assert.equal(view.preferred, "sidebar");
+    });
+    it("opens the popup directly when Chromium cannot close the panel", async () => {
+        const { view, events, sidebar } = fixture("sidebar", false, "chromium", false);
+        assert.equal(sidebar.canOpenFromPage, true);
+        await Promise.resolve();
+        await view.open("popup");
+        assert.deepEqual(events, ["save popup", "open popup 42"]);
+    });
     it("opens the panel during the click and closes the popup only after success", async () => {
         const { view, events } = fixture("popup");
         await Promise.resolve();

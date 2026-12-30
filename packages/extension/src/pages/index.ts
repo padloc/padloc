@@ -1,6 +1,6 @@
 import { setPlatform } from "@padloc/core/src/platform";
 import { ExtensionPlatform } from "../lib/platform";
-import { isSidebar } from "../lib/sidebar";
+import { isSidebar } from "../globals";
 
 (async () => {
     setPlatform(new ExtensionPlatform());

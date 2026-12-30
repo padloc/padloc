@@ -1,4 +1,5 @@
 import { testSite } from "../../lib/autofill/test-site";
+import { restoreTabPopup } from "../../lib/sidebar-api";
 import { credentialVaults } from "@padloc/core/src/credential-selection";
 import { savePasskey, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { Passkey } from "@padloc/core/src/passkey";
@@ -171,10 +172,7 @@ export class PasskeyProvider {
                 ceremony.popupTimer = setTimeout(() => this._finish(ceremony, { status: "native" }), 8000);
             }
         } finally {
-            // Firefox must resume inheriting the toolbar preference after approval.
-            await this._browser.action
-                .setPopup({ tabId, popup: process.env.PL_EXTENSION_BROWSER === "firefox" ? null : "popup.html" })
-                .catch(() => {});
+            await restoreTabPopup(this._browser, tabId).catch(() => {});
             this._openingTabs.delete(tabId);
         }
     }

@@ -3,7 +3,7 @@ import { property } from "lit/decorators.js";
 import { Menu } from "@padloc/app/src/elements/menu";
 import type { ItemSuggestions } from "../lib/autofill/item-actions";
 import "@padloc/app/src/elements/item-icon";
-import { viewButton } from "../lib/sidebar";
+import { viewButton } from "./view-button";
 
 export class ExtensionMenu extends Menu {
     @property({ attribute: false })

@@ -1,6 +1,6 @@
 import { css, html, nothing } from "lit";
 import { Start } from "@padloc/app/src/elements/start";
-import { viewButton } from "../lib/sidebar";
+import { viewButton } from "./view-button";
 
 export class ExtensionStart extends Start {
     static styles = [

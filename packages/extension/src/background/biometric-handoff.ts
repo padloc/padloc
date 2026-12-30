@@ -1,4 +1,4 @@
-import { openToolbarPopup } from "../lib/view";
+import { openToolbarPopup } from "../lib/sidebar-api";
 import type browser from "webextension-polyfill";
 
 const storageKey = "pl_biometricHandoff";

@@ -1,4 +1,5 @@
 import { ceremonyTimeout } from "../../lib/passkeys/protocol";
+import { restoreTabPopup } from "../../lib/sidebar-api";
 import type browser from "webextension-polyfill";
 import type { Runtime } from "webextension-polyfill";
 import type { PasskeyVerificationMode } from "../../lib/passkeys/verification-protocol";
@@ -214,7 +215,7 @@ export class LocalVerification {
                     if (ended || !(await api.tabs.get(intent.tabId)).active) return false;
                     await api.action.openPopup({ windowId: tab.windowId });
                 } finally {
-                    await api.action.setPopup({ tabId: intent.tabId, popup: "popup.html" }).catch(() => {});
+                    await restoreTabPopup(api, intent.tabId).catch(() => {});
                 }
                 if (!port) {
                     // A popup that never connects must not block other requests.

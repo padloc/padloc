@@ -1,7 +1,7 @@
 import { children, verifyTopNavigation } from "../lib/autofill/frame-navigation";
-import { configureToolbar, openToolbarPopup, ViewRoute } from "../lib/view";
+import type { ViewRoute } from "../lib/view";
 import { testSite } from "../lib/autofill/test-site";
-import { chromiumSidePanel, closePanel } from "../lib/side-panel";
+import { createSidebarApi, openToolbarPopup } from "../lib/sidebar-api";
 import { LoginPicker } from "./autofill/picker";
 import { pickerOrigin } from "../lib/autofill/options";
 import { LauncherLabels, sidebarPath, type ShortcutAction, SidebarDestination } from "../lib/autofill/protocol";
@@ -13,6 +13,8 @@ import { VaultSession } from "./vault-session";
 
 // A handoff is a one-shot link bound to its destination window, tab and unlock.
 export class WorkerNavigation {
+    readonly sidebar = createSidebarApi(browser);
+
     constructor(
         private _picker: LoginPicker,
         private _session: VaultSession,
@@ -56,18 +58,16 @@ export class WorkerNavigation {
         this._launcherDocuments.set(tabId, ids);
     }
     isSidebar(sender: Runtime.MessageSender) {
-        return (
-            process.env.PL_EXTENSION_BROWSER !== "safari" &&
-            !sender.tab &&
-            sender.url?.split("#")[0] === browser.runtime.getURL(sidebarPath)
-        );
+        return !!this.sidebar && !sender.tab && sender.url?.split("#")[0] === browser.runtime.getURL(sidebarPath);
     }
 
     async switchToPopup(windowId: number) {
+        const sidebar = this.sidebar;
+        if (!sidebar?.switchViaWorker || !sidebar.close) return false;
         await this.ready();
         if (!(await browser.windows.get(windowId)).focused) return false;
-        await configureToolbar(browser, "popup");
-        await closePanel(windowId);
+        await sidebar.configureToolbar(false);
+        await sidebar.close(windowId);
         if (!(await browser.windows.get(windowId)).focused) return false;
         await openToolbarPopup(browser, windowId);
         return true;
@@ -136,7 +136,7 @@ export class WorkerNavigation {
             (sender.frameId === 0 && url !== sender.url && !(await verifyTopNavigation(sender, url)))
         )
             return false;
-        const sidebar = process.env.PL_EXTENSION_BROWSER === "chromium" ? chromiumSidePanel : undefined;
+        const sidebar = this.sidebar?.canOpenFromPage ? this.sidebar : undefined;
         if (operation === "openFromField") {
             if (!tab.active || tab.url !== url || tab.windowId === undefined) return false;
             // Do not await storage or tab queries here. Chrome needs the original
@@ -149,7 +149,7 @@ export class WorkerNavigation {
             if (authorized && !sender.frameId) this._launcherDocuments.get(tab.id)?.delete(documentId!);
             if (sidebar && authorized && preferences.current.openPadlocIn === "sidebar") {
                 try {
-                    await sidebar.open({ windowId: tab.windowId });
+                    await sidebar.open(tab.windowId);
                     return "sidebar";
                 } catch {
                     // A disabled panel or a lost gesture can still use the popup.

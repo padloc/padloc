@@ -4,7 +4,7 @@ import "@padloc/app/src/elements/select";
 import { alert } from "@padloc/app/src/lib/dialog";
 import browser from "webextension-polyfill";
 import { inlinePicker, preferences, savePreferences, type InlineMode } from "../lib/preferences";
-import { extensionView } from "../lib/sidebar";
+import { extensionView } from "../globals";
 import type { ExtensionPlatform } from "../lib/platform";
 import type { PasskeyVerificationMode } from "../lib/passkeys/verification-protocol";
 import "@padloc/app/src/elements/button";

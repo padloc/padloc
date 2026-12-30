@@ -8,7 +8,7 @@ import { customElement, state, query } from "lit/decorators.js";
 import { Dialog } from "@padloc/app/src/elements/dialog";
 import type { PasswordInput } from "@padloc/app/src/elements/password-input";
 import "@padloc/app/src/elements/password-input";
-import { isSidebar } from "../lib/sidebar";
+import { isSidebar } from "../globals";
 import { credentialPrompt, credentialStyles } from "./credential-dialog";
 import { VerificationMessage, managePort, VerificationPrompt } from "../lib/passkeys/verification-protocol";
 

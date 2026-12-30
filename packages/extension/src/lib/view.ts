@@ -1,7 +1,8 @@
 import type browser from "webextension-polyfill";
-import { chromiumSidePanel } from "./side-panel";
-
+import { sidebarPath } from "./autofill/protocol";
+import { createSidebarApi, type SidebarApi, switchToPopup } from "./sidebar-api";
 import { savePreferences, type ExtensionView } from "./preferences";
+
 export interface ViewRoute {
     path: string;
     params: Record<string, string>;
@@ -37,35 +38,21 @@ export function persistentRoute(route: unknown): ViewRoute {
     return { path: path === "unlock" || canRestorePath(path) ? path : "", params };
 }
 
-export async function configureToolbar(api: typeof browser, view: ExtensionView) {
-    if (process.env.PL_EXTENSION_BROWSER === "chromium") {
-        // Keep the native popup registered for explicit WebAuthn approvals.
-        await chromiumSidePanel?.setPanelBehavior({ openPanelOnActionClick: view === "sidebar" });
-    } else if (process.env.PL_EXTENSION_BROWSER === "firefox" && typeof api.sidebarAction?.open === "function") {
-        // Firefox dispatches action.onClicked only if there is no popup.
-        await api.action.setPopup({ popup: view === "sidebar" ? "" : "popup.html" });
-    }
-}
-
-// Firefox's sidebar toolbar action has no default popup. Override just
-// this window while opening a fallback or finishing biometric unlock.
-export async function openToolbarPopup(api: typeof browser, windowId: number) {
-    if (process.env.PL_EXTENSION_BROWSER !== "firefox" || !api.sidebarAction?.open)
-        return api.action.openPopup({ windowId });
-    await api.action.setPopup({ windowId, popup: "popup.html" });
-    try {
-        await api.action.openPopup({ windowId });
-    } finally {
-        await api.action.setPopup({ windowId, popup: null });
-    }
-}
-
-export function createViewSwitcher(
+export function createView(
     api: typeof browser,
-    current: ExtensionView,
-    panel: typeof chromiumSidePanel,
-    closePopup: () => void
+    page: { location: Pick<Location, "pathname" | "search">; close(): void },
+    sidebar = createSidebarApi(api)
 ) {
+    const isSidebar = page.location.pathname === "/" + sidebarPath;
+    // Dedicated approval and biometric windows must stay in their original view.
+    const extensionView =
+        !page.location.search && sidebar
+            ? createViewSwitcher(api, isSidebar ? "sidebar" : "popup", sidebar, () => page.close())
+            : undefined;
+    return { isSidebar, extensionView };
+}
+
+function createViewSwitcher(api: typeof browser, current: ExtensionView, sidebar: SidebarApi, closePopup: () => void) {
     // Capture this before a click. Waiting for a query during a gesture can
     // prevent the browser from opening the panel.
     let windowId: number | undefined;
@@ -99,21 +86,11 @@ export function createViewSwitcher(
                 if (next === current) {
                     await saved;
                 } else if (next === "sidebar") {
-                    const opened = panel ? panel.open({ windowId }) : api.sidebarAction.open();
-                    await Promise.all([saved, opened]);
+                    await Promise.all([saved, sidebar.open(windowId)]);
                     closePopup();
-                } else if (panel?.close) {
-                    // Closing the sidebar destroys this document. The worker
-                    // must finish the switch after Chrome restores page focus.
-                    await saved;
-                    if (!(await api.runtime.sendMessage({ type: "switchToPopup", windowId })))
-                        throw new Error("Could not open toolbar popup");
                 } else {
                     await saved;
-                    if (!panel) await configureToolbar(api, "popup");
-                    await api.action.openPopup({ windowId });
-                    // Chrome before 141 cannot dismiss its own side panel.
-                    if (!panel) await api.sidebarAction.close().catch(() => {});
+                    await switchToPopup(api, sidebar, windowId);
                 }
                 this.preferred = next;
             } catch (error) {

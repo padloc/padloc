@@ -1,5 +1,5 @@
-import { configureToolbar, openToolbarPopup, persistentRoute, routeKey } from "../lib/view";
-import { chromiumSidePanel } from "../lib/side-panel";
+import { persistentRoute, routeKey } from "../lib/view";
+import { listenForSidebarClicks, openToolbarPopup } from "../lib/sidebar-api";
 import { LoginActions, refreshLoginVault } from "./autofill/login-actions";
 import { LoginPicker } from "./autofill/picker";
 import { credentialVaults, manualRole, matchesLogin, loginOrigin } from "@padloc/core/src/credential-selection";
@@ -192,7 +192,7 @@ class ExtensionBackground {
                 return;
             }
             if (msg.type === "switchToPopup") {
-                if (!sidebar || process.env.PL_EXTENSION_BROWSER !== "chromium" || !chromiumSidePanel?.close) return;
+                if (!sidebar || !this._navigation.sidebar?.switchViaWorker) return;
                 // The popup requests its unlock state as it loads, so keep
                 // this handoff outside the serialized vault queue.
                 return this._navigation.switchToPopup(msg.windowId).catch(() => false);
@@ -221,12 +221,7 @@ class ExtensionBackground {
             }
             return this._run(() => this._handleMessage(msg, sender));
         });
-        if (process.env.PL_EXTENSION_BROWSER === "firefox" && browser.sidebarAction?.open) {
-            browser.action.onClicked.addListener(() => {
-                // Firefox requires this call directly in the toolbar gesture.
-                void browser.sidebarAction.open().catch(() => this._reportError());
-            });
-        }
+        listenForSidebarClicks(browser, () => this._reportError());
         browser.tabs.onRemoved.addListener((id) => {
             this._navigation.removeTab(id);
             this._clearWarning(id);
@@ -237,7 +232,9 @@ class ExtensionBackground {
             const changed = preferences.update(changes);
             if (!changed) return;
             if (changed.includes("openPadlocIn"))
-                void configureToolbar(browser, this._view).catch(() => this._reportError());
+                void this._navigation.sidebar
+                    ?.configureToolbar(this._view === "sidebar")
+                    .catch(() => this._reportError());
             if (changed.includes("extensionBadge")) this._refresh();
             if (changed.includes("openPadlocIn") || changed.includes("extensionInline"))
                 this._navigation.refreshLaunchers();
@@ -267,10 +264,9 @@ class ExtensionBackground {
                 if (
                     tab?.windowId !== undefined &&
                     this._view === "sidebar" &&
-                    chromiumSidePanel &&
-                    process.env.PL_EXTENSION_BROWSER === "chromium"
+                    this._navigation.sidebar?.canOpenFromPage
                 )
-                    void chromiumSidePanel.open({ windowId: tab.windowId }).catch(() => this._reportError());
+                    void this._navigation.sidebar.open(tab.windowId).catch(() => this._reportError());
                 else if (tab?.windowId !== undefined && typeof browser.action.openPopup === "function")
                     void openToolbarPopup(browser, tab.windowId).catch(() => this._reportError());
                 return;
@@ -304,7 +300,7 @@ class ExtensionBackground {
         }
         await this.app.load(false);
 
-        await configureToolbar(browser, this._view).catch(() => this._reportError());
+        await this._navigation.sidebar?.configureToolbar(this._view === "sidebar").catch(() => this._reportError());
     }
 
     private _run<T>(fn: () => Promise<T>): Promise<T> {
