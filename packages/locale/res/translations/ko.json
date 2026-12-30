@@ -16,10 +16,6 @@
     "확인"
   ],
   [
-    "Menu",
-    "메뉴"
-  ],
-  [
     "Vaults & Items",
     "보관함 및 항목"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "공유 Space 만들기"
+  ],
+  [
+    "Menu",
+    "메뉴"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "생체 인증 잠금 해제를 시작하지 못했습니다."
   ],
   [
+    "Current Tab",
+    "현재 탭"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "보기를 전환하기 전에 변경 사항을 저장하거나 취소하세요."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "새 항목 만들기"
-  ],
-  [
-    "Current Tab",
-    "현재 탭"
   ],
   [
     "Fill Field",

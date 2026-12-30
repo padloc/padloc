@@ -41,6 +41,7 @@ const ui = {
             ? { "icon-theme": resolve(__dirname, "src/pages/icon-theme-document.ts") }
             : {}),
         ...(inlinePicker ? { inline: resolve(__dirname, "src/pages/inline/frame.ts") } : {}),
+        "startup-theme": resolve(__dirname, "src/pages/startup-theme.ts"),
         popup: resolve(__dirname, "src/pages/index.ts"),
         content: resolve(__dirname, "src/content/index.ts"),
         "passkey-page": resolve(__dirname, "src/content/passkeys/page.ts"),
@@ -154,9 +155,9 @@ const ui = {
                         {
                             ...browserManifest,
                             version: `${process.env.PL_VENDOR_VERSION || version}.${process.env.RELEASE_BUILD || "0"}`,
-                            ...(browserTarget === "safari"
-                                ? {}
-                                : { version_name: process.env.PL_VENDOR_VERSION || version }),
+                            ...(browserTarget === "chromium"
+                                ? { version_name: process.env.PL_VENDOR_VERSION || version }
+                                : {}),
                             name: web_extension?.name || name,
                             description: web_extension?.description || `${name} Browser Extension`,
                         },

@@ -125,15 +125,16 @@ edits before switching views. Chromium uses the previous inline button
 preference (Sidebar by default). Firefox defaults to Popup. Website-initiated
 passkey requests still use the approval popup.
 
-Grant the extension access to the site and reload existing tabs. The Vaults
-button returns to the active site's suggestions when available. This view shows
-fields even when they are hidden in other lists. Choose **Fill Login** for a
-pair, or select an individual field marked **Fill**. Selecting a field replaces
-only that input, even if it already contains a value. Choosing **Fill Login**
-can replace both inputs. Padloc checks that the original inputs and their values
-still match the suggestion before writing. For split sign-ins, choose a field at
-each step. Fields without a fill action retain their normal behavior, such as
-copying a value or opening a note. Padloc never submits the form.
+Grant the extension access to the site and reload existing tabs. **Current Tab**
+opens the active site's suggestions, including an empty list when no items
+match. **Vaults & Items** opens all vaults. The current tab list shows fields
+even when they are hidden in other lists. Choose **Fill Login** for a pair, or
+select an individual field marked **Fill**. Selecting a field replaces only that
+input, even if it already contains a value. Choosing **Fill Login** can replace
+both inputs. Padloc checks that the original inputs and their values still match
+the suggestion before writing. For split sign-ins, choose a field at each step.
+Fields without a fill action retain their normal behavior, such as copying a
+value or opening a note. Padloc never submits the form.
 
 The sidebar keeps the full Padloc app beside the page and follows the active
 tab. When Padloc finds a single sign-in form, you can fill compatible fields

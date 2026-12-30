@@ -16,10 +16,6 @@
     "Confirmer"
   ],
   [
-    "Menu",
-    "Menu"
-  ],
-  [
     "Vaults & Items",
     "Coffres-forts et éléments"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Créer un Space partagé"
+  ],
+  [
+    "Menu",
+    "Menu"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Impossible de lancer le déverrouillage biométrique."
   ],
   [
+    "Current Tab",
+    "Onglet actuel"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Enregistrez ou annulez vos modifications avant de changer de vue."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Créer un élément"
-  ],
-  [
-    "Current Tab",
-    "Onglet actuel"
   ],
   [
     "Fill Field",

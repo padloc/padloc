@@ -100,6 +100,7 @@ export class ExtensionVaultItemListItem extends VaultItemListItem {
         const passkeys = this.actions?.passkeys || [];
         const renderAction = (action: ItemAction, target: FillTarget, account?: string) => {
             const passkey = target !== item;
+            const icon = passkey ? "passkey" : "login";
             const highlighted = this.highlighted === target;
             const title = actionTitle(action, account);
             return keyed(
@@ -121,9 +122,9 @@ export class ExtensionVaultItemListItem extends VaultItemListItem {
                         this._actionPreview.run(e, action);
                     }}
                 >
-                    ${highlighted ? this._flag(passkey ? $l("Sign In") : $l("Fill")) : nothing}
+                    ${highlighted ? this._flag(icon, passkey ? $l("Sign In") : $l("Fill")) : nothing}
                     <span class="item-field-label">
-                        <pl-icon icon=${passkey ? "passkey" : "login"} class="inline"></pl-icon>
+                        <pl-icon icon=${icon} class="inline"></pl-icon>
                         <span class="ellipsis"
                             >${action.label}
                             ${account && passkeys.length > 1
@@ -174,7 +175,7 @@ export class ExtensionVaultItemListItem extends VaultItemListItem {
                     draggable="true"
                     @dragstart=${(event: DragEvent) => this._dragFieldStart(index, event)}
                 >
-                    ${highlighted ? this._flag($l("Fill")) : nothing} ${this._renderFieldValue(field)}
+                    ${highlighted ? this._flag("field", $l("Fill")) : nothing} ${this._renderFieldValue(field)}
                 </div>
             `
         )}`;
@@ -187,7 +188,6 @@ export interface ExtensionItemsFilter extends ItemsFilter {
 
 export class ExtensionItemsList extends ItemsList {
     declare filter?: ExtensionItemsFilter;
-    private _matchedFavicon?: string;
 
     @property({ attribute: false })
     suggestions?: ItemSuggestions;
@@ -231,15 +231,24 @@ export class ExtensionItemsList extends ItemsList {
             this._previewField = undefined;
             this._suggestionDismissed = false;
         }
-        if (this.filter?.suggested && changes.has("suggestions") && !changes.has("filter")) this.stateChanged();
+        if (this.filter?.suggested && changes.has("suggestions") && !changes.has("filter")) {
+            // Changing focus updates actions directly. Rebuild the virtual list
+            // only when the matching items or vaults actually change.
+            const before = (changes.get("suggestions") as ItemSuggestions | undefined)?.items;
+            const after = this.suggestions?.items;
+            if (
+                !before ||
+                !after ||
+                before.length !== after.length ||
+                after.some(({ item, vault }, i) => item !== before[i].item || vault !== before[i].vault)
+            )
+                this.stateChanged();
+        }
     }
 
     protected _getItems(): ListItem[] {
-        this._matchedFavicon = undefined;
         if (!this.filter?.suggested || this._filterInput?.value) return super._getItems();
         if (this.state.locked || !this.suggestions) return [];
-        // Keep the icon tied to these results while a tab change is debounced.
-        if (this.suggestions.items.length) this._matchedFavicon = this.suggestions.summary.favicon;
         return [...this.suggestions.items];
     }
 
@@ -253,12 +262,9 @@ export class ExtensionItemsList extends ItemsList {
         if (!this.filter?.suggested) return super._heading();
         const site = this.suggestions?.summary;
         return {
-            title: site?.title || "",
+            title: site?.title || $l("Current Tab"),
             superTitle: "",
-            icon: html`<pl-item-icon
-                icon="web"
-                .favicon=${this._matchedFavicon === site?.favicon ? this._matchedFavicon : undefined}
-            ></pl-item-icon>`,
+            icon: html`<pl-item-icon icon="web" .favicon=${site?.favicon}></pl-item-icon>`,
         };
     }
 

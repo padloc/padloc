@@ -16,10 +16,6 @@
     "Vahvista"
   ],
   [
-    "Menu",
-    "Valikko"
-  ],
-  [
     "Vaults & Items",
     "Holvit ja tietueet"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Luo jaettu Space"
+  ],
+  [
+    "Menu",
+    "Valikko"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Biometristä lukituksen avausta ei voitu käynnistää."
   ],
   [
+    "Current Tab",
+    "Nykyinen välilehti"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Tallenna tai hylkää muutokset ennen näkymän vaihtamista."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Luo uusi tietue"
-  ],
-  [
-    "Current Tab",
-    "Nykyinen välilehti"
   ],
   [
     "Fill Field",

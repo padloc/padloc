@@ -18,7 +18,8 @@ export interface ActiveTabActions {
 export function tabSuggestions(
     app: Pick<App, "state" | "getItemsForUrl">,
     url: string | undefined,
-    actions?: ActiveTabActions
+    actions?: ActiveTabActions,
+    favicon?: string
 ): ItemSuggestions | undefined {
     if (!url || app.state.locked) return;
     const items = app.getItemsForUrl(url);
@@ -34,7 +35,7 @@ export function tabSuggestions(
     const summary = {
         title: new URL(url).host,
         count: items.length,
-        favicon: items.length && app.state.settings.favicons ? faviconForUrl(url) : undefined,
+        favicon: app.state.settings.favicons ? favicon ?? (items.length ? faviconForUrl(url) : undefined) : undefined,
     };
     return { summary, items, actions: actions?.rows };
 }

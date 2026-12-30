@@ -3,7 +3,7 @@ import { loginFrames, permissionKey, sameFrame } from "../src/lib/autofill/frame
 import { setupCandidate } from "../src/content/autofill/totp-launcher";
 import { destinations, saveSetup } from "../src/lib/autofill/totp-setup";
 import { AppState, type App } from "@padloc/core/src/app";
-import { activeTabOrigin, setActiveTab } from "../src/lib/active-tab";
+import { activeTabOrigin, setActiveTab, tabIcon } from "../src/lib/active-tab";
 import { ExtensionPreferences, normalizePreferences } from "../src/lib/preferences";
 import { Passkey } from "@padloc/core/src/passkey";
 import { strict as assert } from "assert";
@@ -433,6 +433,24 @@ describe("active tab list", () => {
         assert.equal(tabSuggestions(host, undefined, actions), undefined);
         entry.vault.items.update(new VaultItem({ id: item.id, updated: new Date(item.updated.getTime() + 1) }));
         assert.deepEqual(tabSuggestions(host, origin, actions)?.items, []);
+    });
+
+    it("allows only browser-local icons on a tab with no stored matches", () => {
+        const state = { locked: false, settings: { favicons: true } };
+        const host = { state, getItemsForUrl: () => [] } as unknown as App;
+        const icon = "data:image/png;base64,AAAA";
+        assert.equal(tabIcon(origin, icon), icon);
+        const cache = tabIcon(origin, undefined, "chrome-extension://example/_favicon/");
+        assert.equal(cache, "chrome-extension://example/_favicon/?pageUrl=https%3A%2F%2Fexample.com%2F&size=32");
+        for (const raw of ["https://example.com/image", "data:image/svg+xml;base64,AAAA", "file:///icon"]) {
+            assert.equal(tabIcon(origin, raw), undefined);
+        }
+        const empty = tabSuggestions(host, origin, undefined, icon)!;
+        assert.deepEqual(empty.summary, { title: "example.com", count: 0, favicon: icon });
+        assert.deepEqual(empty.items, []);
+        assert.equal(empty.actions, undefined);
+        state.settings.favicons = false;
+        assert.equal(tabSuggestions(host, origin, undefined, icon)?.summary.favicon, undefined);
     });
 
     it("keeps only the active web origin in memory and drops legacy tab data from app state", () => {
@@ -1304,6 +1322,23 @@ describe("autofill document", () => {
         disconnect();
         window.dispatchEvent(new Event("focus"));
         assert.equal(messages.length, 4);
+    });
+
+    it("keeps a sidebar click bound when Firefox sends focusout before window blur", async () => {
+        document.body.innerHTML = '<form method="post"><input autocomplete="username"><input type="password"></form>';
+        const name = document.querySelector("input")!;
+        name.focus();
+        let focused = true;
+        document.hasFocus = () => focused;
+        const { target, messages, disconnect } = observeSidebar();
+        const { token } = messages[0];
+        name.dispatchEvent(new Event("focusout", { bubbles: true }));
+        focused = false;
+        window.dispatchEvent(new Event("blur"));
+        await new Promise((resolve) => setTimeout(resolve, 125));
+        assert.deepEqual(messages.slice(1), [{ token, pageFocused: false }]);
+        assert.equal(target.claim(token)?.valid(), true);
+        disconnect();
     });
 
     it("observes only the focused field for sidebar suggestions and revokes existing references", async () => {

@@ -16,10 +16,6 @@
     "Potvrdit"
   ],
   [
-    "Menu",
-    "Nabídka"
-  ],
-  [
     "Vaults & Items",
     "Trezory a položky"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Vytvořit sdílený Space"
+  ],
+  [
+    "Menu",
+    "Nabídka"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Biometrické odemykání se nepodařilo spustit."
   ],
   [
+    "Current Tab",
+    "Aktuální karta"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Před přepnutím zobrazení změny uložte nebo zrušte."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Vytvořit novou položku"
-  ],
-  [
-    "Current Tab",
-    "Aktuální karta"
   ],
   [
     "Fill Field",

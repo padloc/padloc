@@ -16,10 +16,6 @@
     "Bestätigen"
   ],
   [
-    "Menu",
-    "Menü"
-  ],
-  [
     "Vaults & Items",
     "Tresore und Einträge"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Gemeinsamen Space erstellen"
+  ],
+  [
+    "Menu",
+    "Menü"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Biometrisches Entsperren konnte nicht gestartet werden."
   ],
   [
+    "Current Tab",
+    "Aktueller Tab"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Speichere oder verwirf deine Änderungen, bevor du die Ansicht wechselst."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Neuen Eintrag erstellen"
-  ],
-  [
-    "Current Tab",
-    "Aktueller Tab"
   ],
   [
     "Fill Field",

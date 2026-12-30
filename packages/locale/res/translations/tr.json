@@ -16,10 +16,6 @@
     "Onayla"
   ],
   [
-    "Menu",
-    "Menü"
-  ],
-  [
     "Vaults & Items",
     "Kasalar ve Kayıtlar"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Paylaşılan bir Space oluştur"
+  ],
+  [
+    "Menu",
+    "Menü"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Biyometrik kilit açma başlatılamadı."
   ],
   [
+    "Current Tab",
+    "Geçerli Sekme"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Görünümü değiştirmeden önce değişikliklerinizi kaydedin veya iptal edin."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Yeni Kayıt Oluştur"
-  ],
-  [
-    "Current Tab",
-    "Geçerli Sekme"
   ],
   [
     "Fill Field",

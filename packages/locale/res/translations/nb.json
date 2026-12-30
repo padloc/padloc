@@ -16,10 +16,6 @@
     "Bekreft"
   ],
   [
-    "Menu",
-    "Meny"
-  ],
-  [
     "Vaults & Items",
     "Hvelv og elementer"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Opprett et delt Space"
+  ],
+  [
+    "Menu",
+    "Meny"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Kunne ikke starte biometrisk opplåsing."
   ],
   [
+    "Current Tab",
+    "Gjeldende fane"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Lagre eller forkast endringene før du bytter visning."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Opprett nytt element"
-  ],
-  [
-    "Current Tab",
-    "Gjeldende fane"
   ],
   [
     "Fill Field",

@@ -16,10 +16,6 @@
     "Bekräfta"
   ],
   [
-    "Menu",
-    "Meny"
-  ],
-  [
     "Vaults & Items",
     "Valv och poster"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Skapa ett delat Space"
+  ],
+  [
+    "Menu",
+    "Meny"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Det gick inte att starta biometrisk upplåsning."
   ],
   [
+    "Current Tab",
+    "Aktuell flik"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Spara eller ångra ändringarna innan du byter vy."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Skapa ny post"
-  ],
-  [
-    "Current Tab",
-    "Aktuell flik"
   ],
   [
     "Fill Field",

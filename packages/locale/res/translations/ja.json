@@ -16,10 +16,6 @@
     "確認"
   ],
   [
-    "Menu",
-    "メニュー"
-  ],
-  [
     "Vaults & Items",
     "保管庫とアイテム"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "共有 Space を作成"
+  ],
+  [
+    "Menu",
+    "メニュー"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "生体認証によるロック解除を開始できませんでした。"
   ],
   [
+    "Current Tab",
+    "現在のタブ"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "表示を切り替える前に、変更を保存または破棄してください。"
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "新規アイテムを作成"
-  ],
-  [
-    "Current Tab",
-    "現在のタブ"
   ],
   [
     "Fill Field",

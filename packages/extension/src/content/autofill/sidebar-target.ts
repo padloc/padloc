@@ -122,7 +122,7 @@ export class SidebarTarget {
             this.highlight.clear();
             events.abort();
             changes.disconnect();
-            clearTimeout(timer);
+            window.clearTimeout(timer);
             this.current = undefined;
             this.stop = undefined;
             this.refreshRequest = undefined;
@@ -188,7 +188,7 @@ export class SidebarTarget {
         const schedule = (delay: number) => {
             this.highlight.clear();
             this.current = undefined;
-            clearTimeout(timer);
+            window.clearTimeout(timer);
             timer = window.setTimeout(update, delay);
         };
         // Revoke the old token immediately, including when a site replaces a
@@ -196,7 +196,7 @@ export class SidebarTarget {
         this.refreshRequest = () => schedule(20);
         // A step can appear without moving focus or inserting new inputs.
         // Keep the token stable across unrelated style changes.
-        const recheck = () => {
+        const recheck = (delay = 100) => {
             if (timer !== undefined || document.visibilityState !== "visible") return;
             timer = window.setTimeout(() => {
                 timer = undefined;
@@ -211,7 +211,7 @@ export class SidebarTarget {
                     return;
                 this.highlight.clear();
                 update();
-            }, 100);
+            }, delay);
         };
         onLoginAnimationEnd(recheck, signal);
         const changes = new window.MutationObserver((records) => {
@@ -227,13 +227,12 @@ export class SidebarTarget {
         });
         changes.observe(document, { childList: true, subtree: true, attributeFilter: loginAttributes });
         const refresh = (event: Event) => {
-            // Moving focus to the browser UI leaves the same input active in
-            // the document. Allow the focus transition to settle first.
-            if (event.type === "focusout" && !document.hasFocus()) {
-                const previous = event.composedPath()[0];
-                queueMicrotask(() => {
-                    if (!signal.aborted && previous !== activeField() && timer === undefined) schedule(20);
-                });
+            // Firefox can dispatch focusout before the window loses focus.
+            // Recheck the settled target instead of invalidating a sidebar click
+            // mid-press. A real switch still revokes on focusin, and claim()
+            // and the writer independently require the exact original input.
+            if (event.type === "focusout") {
+                recheck(20);
                 return;
             }
             schedule(event.type === "input" ? 150 : 20);

@@ -16,10 +16,6 @@
     "Bevestigen"
   ],
   [
-    "Menu",
-    "Menu"
-  ],
-  [
     "Vaults & Items",
     "Kluizen en items"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Gedeelde Space maken"
+  ],
+  [
+    "Menu",
+    "Menu"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Kan de biometrische ontgrendeling niet starten."
   ],
   [
+    "Current Tab",
+    "Huidig tabblad"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Sla je wijzigingen op of maak ze ongedaan voordat je van weergave wisselt."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Nieuw item maken"
-  ],
-  [
-    "Current Tab",
-    "Huidig tabblad"
   ],
   [
     "Fill Field",

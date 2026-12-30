@@ -31,7 +31,7 @@ import { isSidebar } from "../globals";
             progress.setAttribute("aria-live", "polite");
             progress.textContent = "Unlocking…";
             progress.style.cssText =
-                "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:14px system-ui;background:var(--color-background,#fff);color:var(--color-foreground,#222)";
+                "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:14px system-ui;background:inherit;color:inherit";
             document.body.appendChild(progress);
         }
         document.body.appendChild(app);

@@ -192,7 +192,7 @@ class ExtensionBackground {
                 return;
             }
             if (msg.type === "switchToPopup") {
-                if (!sidebar || !this._navigation.sidebar?.switchViaWorker) return;
+                if (!sidebar || !this._navigation.sidebar?.ensureClosed) return;
                 // The popup requests its unlock state as it loads, so keep
                 // this handoff outside the serialized vault queue.
                 return this._navigation.switchToPopup(msg.windowId).catch(() => false);

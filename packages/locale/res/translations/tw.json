@@ -16,10 +16,6 @@
     "確認"
   ],
   [
-    "Menu",
-    "選單"
-  ],
-  [
     "Vaults & Items",
     "密碼庫與項目"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "建立共享 Space"
+  ],
+  [
+    "Menu",
+    "選單"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "無法啟動生物辨識解鎖。"
   ],
   [
+    "Current Tab",
+    "目前的分頁"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "切換檢視模式前，請先儲存或捨棄變更。"
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "建立新項目"
-  ],
-  [
-    "Current Tab",
-    "目前的分頁"
   ],
   [
     "Fill Field",

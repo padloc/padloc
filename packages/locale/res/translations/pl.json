@@ -16,10 +16,6 @@
     "Potwierdź"
   ],
   [
-    "Menu",
-    "Menu"
-  ],
-  [
     "Vaults & Items",
     "Sejfy i elementy"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Utwórz wspólny Space"
+  ],
+  [
+    "Menu",
+    "Menu"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Nie udało się uruchomić odblokowania biometrycznego."
   ],
   [
+    "Current Tab",
+    "Bieżąca karta"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Zapisz lub odrzuć zmiany przed zmianą widoku."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Utwórz nowy element"
-  ],
-  [
-    "Current Tab",
-    "Bieżąca karta"
   ],
   [
     "Fill Field",

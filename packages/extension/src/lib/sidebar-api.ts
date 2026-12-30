@@ -2,10 +2,10 @@ import type browser from "webextension-polyfill";
 
 export interface SidebarApi {
     open(windowId: number): Promise<void>;
-    close?(windowId: number): Promise<void>;
+    ensureClosed?(windowId: number): Promise<void>;
+    closeOnClick?(): Promise<void>;
     configureToolbar(enabled: boolean): Promise<void>;
     readonly canOpenFromPage: boolean;
-    readonly switchViaWorker: boolean;
 }
 
 type PanelWindow = { windowId: number };
@@ -31,21 +31,22 @@ export function createSidebarApi(
     if (target === "chromium" && panel?.open) {
         return {
             open: (windowId) => panel.open({ windowId }),
-            close: panel.close ? (windowId) => closePanel(panel, windowId) : undefined,
+            ensureClosed: panel.close ? (windowId) => closePanel(panel, windowId) : undefined,
             // Keep the native popup registered for explicit WebAuthn approvals.
             configureToolbar: (enabled) => panel.setPanelBehavior({ openPanelOnActionClick: enabled }),
             canOpenFromPage: true,
-            switchViaWorker: !!panel.close,
         };
     }
     if (target === "firefox" && api.sidebarAction?.open) {
         return {
             open: () => api.sidebarAction.open(),
-            close: () => api.sidebarAction.close(),
+            closeOnClick: () => api.sidebarAction.close(),
+            ensureClosed: async (windowId) => {
+                if (await api.sidebarAction.isOpen({ windowId })) throw new Error("Sidebar still open");
+            },
             // Firefox only dispatches action.onClicked when no popup is registered.
             configureToolbar: (enabled) => api.action.setPopup({ popup: enabled ? "" : "popup.html" }),
             canOpenFromPage: false,
-            switchViaWorker: false,
         };
     }
 }
@@ -59,17 +60,35 @@ export function listenForSidebarClicks(api: typeof browser, reportError: () => v
     }
 }
 
-export async function switchToPopup(api: typeof browser, sidebar: SidebarApi, windowId: number) {
-    if (sidebar.switchViaWorker) {
-        // Closing the sidebar destroys this document. The worker must finish the switch.
-        if (!(await api.runtime.sendMessage({ type: "switchToPopup", windowId })))
-            throw new Error("Could not open toolbar popup");
-        return;
+export function createPopupSwitcher(api: typeof browser, sidebar: SidebarApi) {
+    // Older Firefox requires a gesture to open a popup too. Leave the sidebar
+    // intact if the worker cannot finish the switch on its own.
+    let viaWorker = !!sidebar.ensureClosed && !sidebar.closeOnClick;
+    if (sidebar.closeOnClick) {
+        void api.runtime.getBrowserInfo().then(
+            ({ version }) => {
+                viaWorker = parseInt(version, 10) >= 149;
+            },
+            () => {}
+        );
     }
-    // Firefox opens the popup first. Older Chromium versions cannot close the panel.
-    if (sidebar.close) await sidebar.configureToolbar(false);
-    await api.action.openPopup({ windowId });
-    await sidebar.close?.(windowId).catch(() => {});
+    return async (windowId: number, saved: Promise<unknown>) => {
+        if (!viaWorker) {
+            await saved;
+            if (sidebar.closeOnClick) await sidebar.configureToolbar(false);
+            await api.action.openPopup({ windowId });
+            return;
+        }
+        // Firefox must close during the click. Queue the handoff first because
+        // closing destroys this document. Chrome closes from the worker.
+        if (!sidebar.closeOnClick) await saved;
+        const [opened] = await Promise.all([
+            api.runtime.sendMessage({ type: "switchToPopup", windowId }),
+            sidebar.closeOnClick?.(),
+            saved,
+        ]);
+        if (!opened) throw new Error("Could not open toolbar popup");
+    };
 }
 
 // Firefox's sidebar toolbar action has no default popup. Override just

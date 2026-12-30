@@ -62,7 +62,13 @@ describe("extension fragment routing", () => {
 });
 
 describe("switching extension views", () => {
-    const fixture = (current: "popup" | "sidebar", reject = false, target = "chromium", canClose = true) => {
+    const fixture = (
+        current: "popup" | "sidebar",
+        reject = false,
+        target = "chromium",
+        canClose = true,
+        version = "150"
+    ) => {
         const events: string[] = [];
         const record = async (target: string) => {
             events.push(target);
@@ -80,6 +86,7 @@ describe("switching extension views", () => {
                 close: () => record("close sidebar"),
             },
             runtime: {
+                getBrowserInfo: async () => ({ version }),
                 sendMessage: async ({ type, windowId, ...route }: { type: string; windowId: number }) => {
                     if (type === "rememberViewRoute") {
                         assert.deepEqual(route, { path: "settings/extension", params: {}, unlockId: "test" });
@@ -121,7 +128,7 @@ describe("switching extension views", () => {
         assert.equal(createSidebarApi(api as any, "safari"), undefined);
         assert.equal(createSidebarApi({} as any, "firefox"), undefined);
     });
-    it("opens Firefox's sidebar during the click and restores the popup before closing the sidebar", async () => {
+    it("opens and closes Firefox’s sidebar inside the click, handing the popup to the worker", async () => {
         const popup = fixture("popup", false, "firefox");
         const sidebar = fixture("sidebar", false, "firefox");
         assert.equal(popup.sidebar.canOpenFromPage, false);
@@ -130,11 +137,13 @@ describe("switching extension views", () => {
         assert.deepEqual(popup.events, ["save sidebar", "open sidebar"]);
         await opened;
         assert.deepEqual(popup.events, ["save sidebar", "open sidebar", "close popup"]);
-        await sidebar.view.open("popup");
-        assert.deepEqual(sidebar.events, ["save popup", "toolbar popup.html", "open popup 42", "close sidebar"]);
+        sidebar.view.getRoute = () => ({ path: "settings/extension", params: {}, unlockId: "test" });
+        const switching = sidebar.view.open("popup");
+        assert.deepEqual(sidebar.events, ["save popup", "remember route 42", "open via worker 42", "close sidebar"]);
+        await switching;
     });
-    it("keeps Firefox's sidebar open when opening the popup fails", async () => {
-        const { view, events } = fixture("sidebar", true, "firefox");
+    it("keeps the sidebar open on older Firefox when opening the popup fails", async () => {
+        const { view, events } = fixture("sidebar", true, "firefox", true, "148");
         await Promise.resolve();
         await assert.rejects(view.open("popup"));
         assert.deepEqual(events, ["save popup", "toolbar popup.html", "open popup 42", "save sidebar"]);

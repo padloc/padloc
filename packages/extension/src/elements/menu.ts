@@ -1,3 +1,4 @@
+import { translate as $l } from "@padloc/locale/src/translate";
 import { css, html, nothing } from "lit";
 import { property } from "lit/decorators.js";
 import { Menu } from "@padloc/app/src/elements/menu";
@@ -22,7 +23,7 @@ export class ExtensionMenu extends Menu {
         const selected = this.selected === "items" && this.router.params.host === "true";
         const site = this.suggestionSummary;
         return html`
-            ${site?.count && !this.state.locked
+            ${!this.state.locked
                 ? html`
                       <div
                           class="menu-item"
@@ -30,9 +31,11 @@ export class ExtensionMenu extends Menu {
                           @click=${() => this._goTo("items", { host: "true" })}
                           aria-selected=${selected}
                       >
-                          <pl-item-icon icon="web" .favicon=${site.favicon}></pl-item-icon>
-                          <div class="stretch ellipsis">${site.title.replace(/^www\./, "").replace(/:\d+$/, "")}</div>
-                          <div class="small subtle">${site.count}</div>
+                          <pl-item-icon icon="web" .favicon=${site?.favicon}></pl-item-icon>
+                          <div class="stretch ellipsis">
+                              ${site?.title.replace(/^www\./, "").replace(/:\d+$/, "") || $l("Current Tab")}
+                          </div>
+                          <div class="small subtle">${site?.count ?? 0}</div>
                       </div>
                   `
                 : nothing}

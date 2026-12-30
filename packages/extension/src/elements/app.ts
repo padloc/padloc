@@ -15,7 +15,9 @@ import { PasskeyApprovalDialog, verifyInline } from "./passkey-dialog";
 import { extensionView, isSidebar } from "../globals";
 import { viewButton } from "./view-button";
 import { canRestorePath, persistentRoute, routeKey } from "../lib/view";
+import { html } from "lit";
 import { query } from "lit/decorators.js";
+import "@padloc/app/src/elements/site-icon";
 import { App } from "@padloc/app/src/elements/app";
 import { BiometricHandoffController } from "../controllers/biometric-handoff";
 import { SuggestionsController } from "../controllers/suggestions";
@@ -55,17 +57,38 @@ export class ExtensionApp extends App {
         return super._phoneNav(viewButton());
     }
 
+    protected _libraryButtons() {
+        const items = this._page === "items";
+        const selected = this.router.params.host === "true";
+        return html`
+            <button
+                aria-label=${$l("Current Tab")}
+                aria-current=${items && selected ? "page" : "false"}
+                @click=${this._openCurrentTab}
+            >
+                <pl-site-icon icon="web" .favicon=${this._suggestions.favicon}></pl-site-icon>
+            </button>
+            ${this._vaultsButton(items && !selected)}
+        `;
+    }
+
     private _browsingAll = false;
 
     protected _openVaults() {
+        this._browsingAll = true;
+        this._items?.resetList();
+        super._openVaults();
+    }
+
+    private _openCurrentTab() {
         this._closeMenu();
         this._browsingAll = false;
         this._items?.resetList();
-        this.go("items", this._suggestions.hasMatches ? { host: "true" } : {});
+        this.go("items", { host: "true" });
 
-        // A popup probe can expire while browsing another view. The sidebar
-        // keeps its own live subscription to the active document.
-        if (!isSidebar && !this._suggestions.hasActions && this.router.path === "items") void this._offerLogin();
+        // A popup probe can expire while browsing another view. Keep the
+        // selected filter even if the new probe finds no matching accounts.
+        if (!isSidebar && !this._suggestions.hasActions && this.router.path === "items") void this._offerLogin(true);
     }
 
     private _showMatches(destination?: SidebarNavigation) {
@@ -84,8 +107,9 @@ export class ExtensionApp extends App {
         } else if (this._browsingAll) {
             this.router.go("items", {}, true);
             if (destination === "createItem") void this._newItem();
-        } else if (destination || this._suggestions.hasMatches) this.router.go("items", { host: "true" }, true);
-        else if (this.router.params.host) this.router.go("items", {}, true);
+        } else if (destination || this._suggestions.hasMatches || this.router.params.host === "true") {
+            this.router.go("items", { host: "true" }, true);
+        }
     }
 
     private async _takeViewRoute() {
@@ -236,7 +260,28 @@ export class ExtensionApp extends App {
         }
     }
 
+    protected _applyTheme() {
+        // The first Lit update can still be using the default settings.
+        if (document.body.classList.contains("starting")) return;
+        super._applyTheme();
+        const { theme } = this.app.state.settings;
+        const scheme = theme === "auto" ? "" : theme;
+        if (document.documentElement.style.colorScheme === scheme) return;
+        document.documentElement.style.colorScheme = scheme;
+        try {
+            localStorage.setItem("padloc-startup-theme", theme);
+        } catch {
+            // The startup hint is optional. The current view still uses the saved settings.
+        }
+    }
+
     async load() {
+        // Routing may suspend rendering until after the first page opens.
+        // Apply the stored theme as soon as the snapshot is ready.
+        void this.app.loaded.then(() => {
+            document.body.classList.remove("starting");
+            this._applyTheme();
+        });
         await restrictStorageAccess();
         await preferences.load(browser.storage.local, this.app.state);
         const passkeyApprovalToken = this._passkeyApprovalToken;

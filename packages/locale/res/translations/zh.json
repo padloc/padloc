@@ -16,10 +16,6 @@
     "确认"
   ],
   [
-    "Menu",
-    "菜单"
-  ],
-  [
     "Vaults & Items",
     "密码库与项目"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "创建共享 Space"
+  ],
+  [
+    "Menu",
+    "菜单"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "无法启动生物识别解锁。"
   ],
   [
+    "Current Tab",
+    "当前标签页"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "请先保存或放弃更改，再切换视图。"
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "创建新项目"
-  ],
-  [
-    "Current Tab",
-    "当前标签页"
   ],
   [
     "Fill Field",

@@ -112,7 +112,7 @@ function startWorker(
                 toolbar.push(openPanelOnActionClick);
             },
         },
-        sidebarAction: { open: async () => {} },
+        sidebarAction: { open: async () => {}, isOpen: async (_details: { windowId: number }) => false },
         alarms: {
             onAlarm: event(),
             clear: async (name: string) => alarms.delete(name),
@@ -1669,6 +1669,30 @@ describe("built MV3 worker lifecycle", function () {
             assert.equal(await worker.message(take, sidebar), undefined);
         } finally {
             clock.now -= 5001;
+        }
+    });
+
+    it("only opens a Firefox popup for the initiating sidebar after it closes", async () => {
+        if (browserTarget !== "firefox") return;
+        const instance = startWorker({ ...local, openPadlocIn: "popup" }, {}, clock);
+        try {
+            const { runtime, sidebarAction, action, windows } = instance.browser;
+            const sender = { id: runtime.id, url: runtime.getURL("sidebar.html#/items") };
+            const message = { type: "switchToPopup", windowId: 42 };
+            const opened: number[] = [];
+            action.openPopup = async (options) => {
+                opened.push(options!.windowId!);
+            };
+            assert.equal(await instance.message(message, { ...sender, tab: { id: 1 } }), undefined);
+            sidebarAction.isOpen = async () => true;
+            assert.equal(await instance.message(message, sender), false);
+            sidebarAction.isOpen = async ({ windowId }) => windowId !== 42;
+            assert.equal(await instance.message(message, sender), true);
+            windows.get = async () => ({ focused: false });
+            assert.equal(await instance.message(message, sender), false);
+            assert.deepEqual(opened, [42]);
+        } finally {
+            instance.stop();
         }
     });
 
@@ -3519,6 +3543,24 @@ describe(`${browserTarget} MV3 package`, () => {
         assert.equal(listeners.size, 0);
     });
 
+    it("paints the popup and sidebar with the startup theme before loading the app", () => {
+        const script = readFileSync(resolve(buildDirectory, "startup-theme.js"), "utf8");
+        for (const page of isSafari ? ["popup"] : ["popup", "sidebar"]) {
+            const html = readFileSync(resolve(buildDirectory, page + ".html"), "utf8");
+            assert.match(html, /<meta name="color-scheme" content="light dark"/);
+            assert.match(html, /<script src="startup-theme\.js"><\/script>[\s\S]*popup\.js/);
+            assert.match(html, /<body class="starting">/);
+        }
+        for (const theme of ["dark", "light", "auto", "invalid", null]) {
+            const style = { colorScheme: "" };
+            const localStorage = { getItem: () => theme };
+            runInNewContext(script, { document: { documentElement: { style } }, localStorage });
+            assert.equal(style.colorScheme, theme === "light" || theme === "dark" ? theme : "");
+        }
+        // Disabled extension storage must not block startup.
+        runInNewContext(script, {});
+    });
+
     it("declares MV3 APIs and exposes only packaged content-script resources", () => {
         const directory = buildDirectory;
         const manifest = JSON.parse(readFileSync(resolve(directory, "manifest.json"), "utf8"));
@@ -3537,8 +3579,9 @@ describe(`${browserTarget} MV3 package`, () => {
         if (browserTarget !== "firefox") {
             assert.equal(manifest.background.service_worker, "background.js");
         } else {
-            assert.deepEqual(manifest.background, { scripts: ["background.js"], persistent: false });
+            assert.deepEqual(manifest.background, { scripts: ["background.js"] });
         }
+        assert.equal("version_name" in manifest, browserTarget === "chromium");
         assert.equal(manifest.browser_action, undefined);
         assert.ok(manifest.action.default_popup);
         assert.deepEqual(Object.keys(manifest.commands), ["_execute_action"]);

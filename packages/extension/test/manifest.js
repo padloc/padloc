@@ -66,6 +66,7 @@ assert.deepEqual(chromium.side_panel, { default_path: "sidebar.html" });
 assert.ok(chromium.permissions.includes("sidePanel"));
 assert.deepEqual(firefox.sidebar_action, { default_panel: "sidebar.html", open_at_install: false });
 for (const manifest of [chromium, firefox, safari]) {
+    assert.equal(manifest.permissions.includes("favicon"), manifest === chromium);
     assert.equal(manifest.web_accessible_resources, undefined);
     assert.deepEqual(Object.keys(manifest.commands), ["_execute_action"]);
     for (const permission of ["activeTab", "scripting"]) assert.ok(!manifest.permissions.includes(permission));
@@ -78,7 +79,7 @@ for (const manifest of [chromium, firefox, safari]) {
 }
 assert.ok(!firefox.permissions.includes("nativeMessaging"));
 assert.deepEqual(firefox.content_scripts, safari.content_scripts);
-assert.deepEqual(firefox.background, { scripts: ["background.js"], persistent: false });
+assert.deepEqual(firefox.background, { scripts: ["background.js"] });
 assert.equal(firefox.browser_specific_settings.gecko.id, "test@example.com");
 assert.equal(firefox.browser_specific_settings.safari, undefined);
 assert.throws(() => build("unknown"), /PL_EXTENSION_BROWSER/);

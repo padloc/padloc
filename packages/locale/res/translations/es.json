@@ -16,10 +16,6 @@
     "Confirmar"
   ],
   [
-    "Menu",
-    "Menú"
-  ],
-  [
     "Vaults & Items",
     "Almacenes y elementos"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Crear un Space compartido"
+  ],
+  [
+    "Menu",
+    "Menú"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "No se pudo iniciar el desbloqueo biométrico."
   ],
   [
+    "Current Tab",
+    "Pestaña actual"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Guarda o descarta los cambios antes de cambiar de vista."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Crear elemento"
-  ],
-  [
-    "Current Tab",
-    "Pestaña actual"
   ],
   [
     "Fill Field",

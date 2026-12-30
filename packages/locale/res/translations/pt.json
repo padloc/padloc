@@ -16,10 +16,6 @@
     "Confirmar"
   ],
   [
-    "Menu",
-    "Menu"
-  ],
-  [
     "Vaults & Items",
     "Cofres e itens"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Criar Space partilhado"
+  ],
+  [
+    "Menu",
+    "Menu"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Não foi possível iniciar o desbloqueio biométrico."
   ],
   [
+    "Current Tab",
+    "Separador atual"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Guarde ou cancele as alterações antes de mudar de vista."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Criar novo item"
-  ],
-  [
-    "Current Tab",
-    "Separador atual"
   ],
   [
     "Fill Field",

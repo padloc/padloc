@@ -69,10 +69,11 @@ export class Sidebar {
         if (info.windowId === this.windowId) void this.refresh();
     };
 
-    private updated = (id: number, info: { url?: string; status?: string }) => {
+    private updated = (id: number, info: Tabs.OnUpdatedChangeInfoType, tab: Tabs.Tab) => {
         if (id !== this.tabId) return;
         if (info.status === "loading") this.clear();
         else if (info.url || info.status === "complete") void this.refresh();
+        else if ("favIconUrl" in info && this.tab && tab.url === this.tab.url) this.onTab(tab);
     };
 
     highlight(token: string, role?: LoginAction) {

@@ -1,6 +1,6 @@
 import type browser from "webextension-polyfill";
 import { sidebarPath } from "./autofill/protocol";
-import { createSidebarApi, type SidebarApi, switchToPopup } from "./sidebar-api";
+import { createPopupSwitcher, createSidebarApi, type SidebarApi } from "./sidebar-api";
 import { savePreferences, type ExtensionView } from "./preferences";
 
 export interface ViewRoute {
@@ -59,6 +59,7 @@ function createViewSwitcher(api: typeof browser, current: ExtensionView, sidebar
     const ready = api.windows.getCurrent().then((win) => {
         windowId = win.id;
     });
+    const switchToPopup = current === "sidebar" ? createPopupSwitcher(api, sidebar) : undefined;
     let switching = false;
     return {
         preferred: current,
@@ -89,8 +90,7 @@ function createViewSwitcher(api: typeof browser, current: ExtensionView, sidebar
                     await Promise.all([saved, sidebar.open(windowId)]);
                     closePopup();
                 } else {
-                    await saved;
-                    await switchToPopup(api, sidebar, windowId);
+                    await switchToPopup!(windowId, saved);
                 }
                 this.preferred = next;
             } catch (error) {

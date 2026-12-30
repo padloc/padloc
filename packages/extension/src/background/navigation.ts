@@ -63,11 +63,11 @@ export class WorkerNavigation {
 
     async switchToPopup(windowId: number) {
         const sidebar = this.sidebar;
-        if (!sidebar?.switchViaWorker || !sidebar.close) return false;
+        if (!sidebar?.ensureClosed) return false;
         await this.ready();
         if (!(await browser.windows.get(windowId)).focused) return false;
         await sidebar.configureToolbar(false);
-        await sidebar.close(windowId);
+        await sidebar.ensureClosed(windowId);
         if (!(await browser.windows.get(windowId)).focused) return false;
         await openToolbarPopup(browser, windowId);
         return true;

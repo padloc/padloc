@@ -16,10 +16,6 @@
     ""
   ],
   [
-    "Menu",
-    ""
-  ],
-  [
     "Vaults & Items",
     ""
   ],
@@ -33,6 +29,10 @@
   ],
   [
     "Create Shared Space",
+    ""
+  ],
+  [
+    "Menu",
     ""
   ],
   [
@@ -2964,6 +2964,10 @@
     ""
   ],
   [
+    "Current Tab",
+    ""
+  ],
+  [
     "Save or cancel your changes before switching views.",
     ""
   ],
@@ -2973,10 +2977,6 @@
   ],
   [
     "Create New Item",
-    ""
-  ],
-  [
-    "Current Tab",
     ""
   ],
   [

@@ -16,10 +16,6 @@
     "Conferma"
   ],
   [
-    "Menu",
-    "Menu"
-  ],
-  [
     "Vaults & Items",
     "Archivi ed elementi"
   ],
@@ -34,6 +30,10 @@
   [
     "Create Shared Space",
     "Crea uno Space condiviso"
+  ],
+  [
+    "Menu",
+    "Menu"
   ],
   [
     "Security Report",
@@ -2964,6 +2964,10 @@
     "Impossibile avviare lo sblocco biometrico."
   ],
   [
+    "Current Tab",
+    "Scheda corrente"
+  ],
+  [
     "Save or cancel your changes before switching views.",
     "Salva o annulla le modifiche prima di cambiare vista."
   ],
@@ -2974,10 +2978,6 @@
   [
     "Create New Item",
     "Crea elemento"
-  ],
-  [
-    "Current Tab",
-    "Scheda corrente"
   ],
   [
     "Fill Field",

@@ -179,6 +179,7 @@ export class VaultItemListItem extends LitElement {
 
         if (field.type === FieldType.Url)
             return {
+                icon: "web",
                 label: $l("Open"),
                 run: async () => {
                     if (openFieldUrl(field.value)) {
@@ -194,6 +195,7 @@ export class VaultItemListItem extends LitElement {
 
         if (field.type === FieldType.Note)
             return {
+                icon: "note",
                 label: $l("Open Note"),
                 run: async () => {
                     const value = await this._noteDialog.show(field.value);
@@ -205,6 +207,7 @@ export class VaultItemListItem extends LitElement {
             };
 
         return {
+            icon: "copy",
             label: $l("Copy"),
             run: async (e: MouseEvent) => {
                 const fieldEl = e.currentTarget as HTMLElement;
@@ -581,8 +584,10 @@ export class VaultItemListItem extends LitElement {
         `;
     }
 
-    protected _flag(label: string) {
-        return html`<span aria-hidden="true" class="field-flag uppercase ellipsis">${label}</span>`;
+    protected _flag(icon: string, label: string) {
+        return html`<span aria-hidden="true" class="field-flag uppercase ellipsis">
+            <pl-icon class="inline right-half-margined" icon=${icon}></pl-icon>${label}
+        </span>`;
     }
 
     protected _renderFieldValue(f: Field) {
@@ -617,7 +622,7 @@ export class VaultItemListItem extends LitElement {
                 draggable=${this.preview ? "false" : "true"}
                 @dragstart=${this.preview ? nothing : (event: DragEvent) => this._dragFieldStart(index, event)}
             >
-                ${canHover ? this._flag(action.label) : nothing} ${this._renderFieldValue(field)}
+                ${canHover ? this._flag(action.icon, action.label) : nothing} ${this._renderFieldValue(field)}
                 <div class="copied-message"><pl-icon icon="check" class="inline"></pl-icon> ${$l("copied")}</div>
             </div>
         `;
@@ -660,7 +665,7 @@ export class VaultItemListItem extends LitElement {
                                 ?data-hover-flag=${canHover}
                                 @click=${(e: MouseEvent) => this._openAttachment(a, item, e)}
                             >
-                                ${canHover ? this._flag($l("Open Preview")) : nothing}
+                                ${canHover ? this._flag("show", $l("Open Preview")) : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="attachment"></pl-icon>

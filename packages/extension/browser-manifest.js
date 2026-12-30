@@ -31,7 +31,7 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId, inl
         },
     };
     if (browserTarget === "chromium") {
-        result.permissions = [...manifest.permissions, "offscreen", "sidePanel", "webNavigation"];
+        result.permissions = [...manifest.permissions, "offscreen", "sidePanel", "webNavigation", "favicon"];
         if (harbor)
             result.content_scripts.push({
                 matches: ["http://localhost/*"],
@@ -49,7 +49,7 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId, inl
     }
     if (browserTarget === "firefox") {
         result.sidebar_action = { default_panel: "sidebar.html", open_at_install: false };
-        result.background = { scripts: ["background.js"], persistent: false };
+        result.background = { scripts: ["background.js"] };
         result.browser_specific_settings = {
             gecko: { strict_min_version: "128.0", ...(firefoxId ? { id: firefoxId } : {}) },
         };
