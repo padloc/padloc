@@ -75,7 +75,7 @@ async function preview() {
     setPlatform(Object.assign(new WebPlatform(), { storage: new MemoryStorage() }));
     const { app, router } = await import("@padloc/app/src/globals");
     app.api = new Client(app.state, new DirectSender(server));
-    await import("@padloc/app/src/register-extendables");
+    await import("@padloc/app/src/register-elements");
     const view = document.createElement("pl-app");
     await app.loaded;
     const progress = document.createElement("p");

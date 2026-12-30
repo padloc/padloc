@@ -2928,104 +2928,260 @@
     "Сайт"
   ],
   [
-    "Auto-Fill Incomplete",
-    "Заполнены не все поля"
+    "Please Log In",
+    "Войдите в аккаунт"
   ],
   [
-    "Only part of the form was filled. Check the page before continuing.",
-    "Форма заполнена частично. Проверьте страницу, прежде чем продолжить."
+    "Matching items: {0}",
+    "Подходящие записи: {0}"
   ],
   [
-    "Couldn’t Auto-Fill",
-    "Не удалось автоматически заполнить поля"
+    "Matching items: {0} (unlock to view)",
+    "Подходящие записи: {0} (разблокируйте приложение для просмотра)"
   ],
   [
-    "Check the page and your connection, then try again.",
-    "Проверьте страницу и подключение к сети, затем повторите попытку."
+    "Add Authenticator in Padloc",
+    "Добавить аутентификатор в Padloc"
   ],
   [
-    "Use Passkey",
-    "Использовать ключ доступа"
-  ],
-  [
-    "Password",
-    "Пароль"
-  ],
-  [
-    "Fill {0}",
-    "Заполнить поле «{0}»"
-  ],
-  [
-    "Open in popup",
-    "Открыть во всплывающем окне"
+    "Show autofill options",
+    "Показать варианты автозаполнения"
   ],
   [
     "Open in sidebar",
     "Открыть на боковой панели"
   ],
   [
-    "No matching items found",
-    "Подходящих записей не найдено"
+    "Open Padloc",
+    "Открыть Padloc"
   ],
   [
-    "Create Item",
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Биометрическая разблокировка недоступна. Сначала включите её в разделе «Настройки > Безопасность»."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Не удалось запустить биометрическую разблокировку."
+  ],
+  [
+    "Save or cancel your changes before switching views.",
+    "Сохраните или отмените изменения перед переключением режима просмотра."
+  ],
+  [
+    "Changes",
+    "Изменения"
+  ],
+  [
+    "Create New Item",
     "Создать запись"
   ],
   [
-    "Browse Items",
-    "Просмотреть записи"
+    "Current Tab",
+    "Текущая вкладка"
   ],
   [
-    "View Item",
-    "Просмотреть запись"
+    "Fill Field",
+    "Заполнить поле"
   ],
   [
-    "Open In Padloc",
-    "Открыть в Padloc"
+    "Auto Fill",
+    "Автозаполнение"
   ],
   [
-    "Fill Login",
-    "Вставить данные для входа"
+    "Sign In",
+    "Войти"
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "На эту страницу встроена форма входа из другого источника."
+    "Fill",
+    "Заполнить"
   ],
   [
-    "Allow this form to receive data from the following item?",
-    "Разрешить этой форме получать данные из следующей записи?"
+    "No matching accounts",
+    "Нет подходящих аккаунтов"
   ],
   [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "Если выбрать «Всегда разрешать», в этом браузере можно будет подставлять имена пользователей, пароли и коды из этой записи для этой пары сайтов."
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc не удалось выполнить запрос. Проверьте, может ли хранилище синхронизироваться, или выберите другого поставщика."
   ],
   [
-    "Allow embedded sign-in?",
-    "Разрешить вход через встроенную форму?"
+    "Saved passkey to {0}.",
+    "Ключ доступа сохранён в {0}."
   ],
   [
-    "Allow Once",
-    "Разрешить один раз"
+    "Passkey Saved",
+    "Ключ доступа сохранён"
   ],
   [
-    "Always Allow",
-    "Всегда разрешать"
+    "Open Item",
+    "Открыть запись"
   ],
   [
-    "Fill password",
-    "Вставить пароль"
+    "Save Passkey",
+    "Сохранить ключ доступа"
   ],
   [
-    "Fill code",
-    "Вставить код"
+    "Save passkey in Padloc?",
+    "Сохранить ключ доступа в Padloc?"
   ],
   [
-    "Fill email",
-    "Вставить адрес почты"
+    "Use passkey to sign in?",
+    "Войти с помощью ключа доступа?"
   ],
   [
-    "Fill username",
-    "Вставить имя пользователя"
+    "No matching passkeys in Padloc.",
+    "В Padloc нет подходящих ключей доступа."
+  ],
+  [
+    "Save to",
+    "Сохранить в"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Любой пользователь с доступом к этому хранилищу может войти с помощью этого ключа доступа."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Перезапустите расширение Padloc и обновите страницу сайта, чтобы сохранить новую запись под своим названием."
+  ],
+  [
+    "Working…",
+    "Обработка…"
+  ],
+  [
+    "Use Another Provider",
+    "Выбрать другого поставщика"
+  ],
+  [
+    "Extension",
+    "Расширение"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Не удалось открыть окно подтверждения личности для ключей доступа."
+  ],
+  [
+    "Passkey Verification",
+    "Подтверждение личности для ключей доступа"
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Не удалось переключить режим просмотра. Повторите попытку."
+  ],
+  [
+    "Open Padloc In",
+    "Где открывать Padloc"
+  ],
+  [
+    "Auto-Fill Button",
+    "Кнопка автозаполнения"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Выберите, где открывать Padloc при нажатии на значок расширения на панели инструментов или выборе пункта «Открыть в Padloc» в меню автозаполнения."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Выберите, где открывать Padloc при нажатии на значок расширения на панели инструментов."
+  ],
+  [
+    "Popup",
+    "Всплывающее окно"
+  ],
+  [
+    "Sidebar",
+    "Боковая панель"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Кнопка автозаполнения появляется рядом с поддерживаемыми полями на странице. С её помощью можно быстро вводить имена пользователей, пароли и коды 2FA, не открывая Padloc."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Кнопка автозаполнения появляется рядом с поддерживаемыми полями на странице и открывает Padloc."
+  ],
+  [
+    "Hide Button",
+    "Скрыть кнопку"
+  ],
+  [
+    "Expand on Click",
+    "Разворачивать при нажатии"
+  ],
+  [
+    "Expand on Focus",
+    "Разворачивать при фокусе на поле"
+  ],
+  [
+    "Always",
+    "Всегда"
+  ],
+  [
+    "On focus",
+    "При фокусе"
+  ],
+  [
+    "Autofill From App",
+    "Автозаполнение из приложения"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Вводите имена пользователей, пароли и коды 2FA в поддерживаемые поля прямо из приложения."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Включить автозаполнение"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Встроенные формы входа"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Удалите все разрешения для встроенных форм в этом браузере. Перед заполнением формы из другого источника Padloc снова запросит разрешение."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Не удалось удалить разрешения. Повторите попытку."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Разрешения для встроенных форм удалены."
+  ],
+  [
+    "Clear Approvals",
+    "Удалить разрешения"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Любой, у кого есть доступ к вашему разблокированному хранилищу, может использовать ваши ключи доступа, даже если сайт требует подтверждения личности."
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Выберите, как Padloc будет подтверждать вашу личность, когда этого требует сайт. Настройка действует только в этом браузере и не меняет способ разблокировки Padloc."
+  ],
+  [
+    "No extra verification",
+    "Без дополнительной проверки"
+  ],
+  [
+    "Use biometric verification",
+    "Использовать биометрическую проверку"
+  ],
+  [
+    "Require Master Password",
+    "Запрашивать мастер-пароль"
+  ],
+  [
+    "Badge",
+    "Счётчик"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Показывать число подходящих записей на значке на панели инструментов."
+  ],
+  [
+    "Enable Badge",
+    "Показывать счётчик"
   ],
   [
     "Add Authenticator",
@@ -3034,10 +3190,6 @@
   [
     "Save authenticator in Padloc?",
     "Сохранить аутентификатор в Padloc?"
-  ],
-  [
-    "Save to",
-    "Сохранить в"
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
@@ -3064,66 +3216,6 @@
     "Не удалось подтвердить сохранение аутентификатора. Проверьте хранилище, прежде чем повторить попытку."
   ],
   [
-    "One-Time Password",
-    "Одноразовый пароль"
-  ],
-  [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    "Padloc не удалось выполнить запрос. Проверьте, может ли хранилище синхронизироваться, или выберите другого поставщика."
-  ],
-  [
-    "Saved passkey to {0}.",
-    "Ключ доступа сохранён в {0}."
-  ],
-  [
-    "Passkey Saved",
-    "Ключ доступа сохранён"
-  ],
-  [
-    "Open Item",
-    "Открыть запись"
-  ],
-  [
-    "Save Passkey",
-    "Сохранить ключ доступа"
-  ],
-  [
-    "Sign In",
-    "Войти"
-  ],
-  [
-    "Save passkey in Padloc?",
-    "Сохранить ключ доступа в Padloc?"
-  ],
-  [
-    "Use passkey to sign in?",
-    "Войти с помощью ключа доступа?"
-  ],
-  [
-    "No matching passkeys in Padloc.",
-    "В Padloc нет подходящих ключей доступа."
-  ],
-  [
-    "Anyone with access to this vault can sign in with this passkey.",
-    "Любой пользователь с доступом к этому хранилищу может войти с помощью этого ключа доступа."
-  ],
-  [
-    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    "Перезапустите расширение Padloc и обновите страницу сайта, чтобы сохранить новую запись под своим названием."
-  ],
-  [
-    "Working…",
-    "Обработка…"
-  ],
-  [
-    "Use Another Provider",
-    "Выбрать другого поставщика"
-  ],
-  [
-    "Passkey Verification",
-    "Подтверждение личности для ключей доступа"
-  ],
-  [
     "Verify with Device",
     "Подтвердить с помощью устройства"
   ],
@@ -3132,24 +3224,8 @@
     "Не удалось подтвердить личность. Повторите попытку."
   ],
   [
-    "No extra verification",
-    "Без дополнительной проверки"
-  ],
-  [
-    "Use biometric verification",
-    "Использовать биометрическую проверку"
-  ],
-  [
-    "Require Master Password",
-    "Запрашивать мастер-пароль"
-  ],
-  [
     "Verify to create a passkey",
     "Подтвердите личность, чтобы создать ключ доступа"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "Любой, у кого есть доступ к вашему разблокированному хранилищу, может использовать ваши ключи доступа, даже если сайт требует подтверждения личности."
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -3166,6 +3242,10 @@
   [
     "Enable Device Verification",
     "Включить проверку с помощью устройства"
+  ],
+  [
+    "Open in popup",
+    "Открыть во всплывающем окне"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3258,10 +3338,6 @@
   [
     "Unknown Location",
     "Неизвестное местоположение"
-  ],
-  [
-    "Changes",
-    "Изменения"
   ],
   [
     "Object",
@@ -3384,6 +3460,10 @@
     "Не удалось отправить письмо на {0}."
   ],
   [
+    "Password",
+    "Пароль"
+  ],
+  [
     "URL",
     "URL"
   ],
@@ -3414,6 +3494,10 @@
   [
     "Richtext / Markdown",
     "Форматированный текст / Markdown"
+  ],
+  [
+    "One-Time Password",
+    "Одноразовый пароль"
   ],
   [
     "Website / App",
@@ -3594,10 +3678,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Откройте Padloc, чтобы увидеть хранилища, к которым вам предоставили доступ."
-  ],
-  [
-    "Open Padloc",
-    "Открыть Padloc"
   ],
   [
     "If this was you, no action is needed.",
@@ -3864,174 +3944,6 @@
     "При обработке вашего запроса произошла ошибка. Наша команда уже получила уведомление и решит проблему как можно скорее."
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    "Биометрическая разблокировка недоступна. Сначала включите её в разделе «Настройки > Безопасность»."
-  ],
-  [
-    "Could not start biometric unlock.",
-    "Не удалось запустить биометрическую разблокировку."
-  ],
-  [
-    "Save or cancel your changes before switching views.",
-    "Сохраните или отмените изменения перед переключением режима просмотра."
-  ],
-  [
-    "Please Log In",
-    "Войдите в аккаунт"
-  ],
-  [
-    "Matching items: {0}",
-    "Подходящие записи: {0}"
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    "Подходящие записи: {0} (разблокируйте приложение для просмотра)"
-  ],
-  [
-    "Create New Item",
-    "Создать запись"
-  ],
-  [
-    "Current Tab",
-    "Текущая вкладка"
-  ],
-  [
-    "Fill Field",
-    "Заполнить поле"
-  ],
-  [
-    "Auto Fill",
-    "Автозаполнение"
-  ],
-  [
-    "Fill",
-    "Заполнить"
-  ],
-  [
-    "No matching accounts",
-    "Нет подходящих аккаунтов"
-  ],
-  [
-    "Extension",
-    "Расширение"
-  ],
-  [
-    "Could not open passkey verification.",
-    "Не удалось открыть окно подтверждения личности для ключей доступа."
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "Не удалось переключить режим просмотра. Повторите попытку."
-  ],
-  [
-    "Open Padloc In",
-    "Где открывать Padloc"
-  ],
-  [
-    "Auto-Fill Button",
-    "Кнопка автозаполнения"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "Выберите, где открывать Padloc при нажатии на значок расширения на панели инструментов или выборе пункта «Открыть в Padloc» в меню автозаполнения."
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "Выберите, где открывать Padloc при нажатии на значок расширения на панели инструментов."
-  ],
-  [
-    "Popup",
-    "Всплывающее окно"
-  ],
-  [
-    "Sidebar",
-    "Боковая панель"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "Кнопка автозаполнения появляется рядом с поддерживаемыми полями на странице. С её помощью можно быстро вводить имена пользователей, пароли и коды 2FA, не открывая Padloc."
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "Кнопка автозаполнения появляется рядом с поддерживаемыми полями на странице и открывает Padloc."
-  ],
-  [
-    "Hide Button",
-    "Скрыть кнопку"
-  ],
-  [
-    "Expand on Click",
-    "Разворачивать при нажатии"
-  ],
-  [
-    "Expand on Focus",
-    "Разворачивать при фокусе на поле"
-  ],
-  [
-    "Always",
-    "Всегда"
-  ],
-  [
-    "On focus",
-    "При фокусе"
-  ],
-  [
-    "Autofill From App",
-    "Автозаполнение из приложения"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "Вводите имена пользователей, пароли и коды 2FA в поддерживаемые поля прямо из приложения."
-  ],
-  [
-    "Enable Auto-Fill",
-    "Включить автозаполнение"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "Встроенные формы входа"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "Удалите все разрешения для встроенных форм в этом браузере. Перед заполнением формы из другого источника Padloc снова запросит разрешение."
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "Не удалось удалить разрешения. Повторите попытку."
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "Разрешения для встроенных форм удалены."
-  ],
-  [
-    "Clear Approvals",
-    "Удалить разрешения"
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "Выберите, как Padloc будет подтверждать вашу личность, когда этого требует сайт. Настройка действует только в этом браузере и не меняет способ разблокировки Padloc."
-  ],
-  [
-    "Badge",
-    "Счётчик"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "Показывать число подходящих записей на значке на панели инструментов."
-  ],
-  [
-    "Enable Badge",
-    "Показывать счётчик"
-  ],
-  [
-    "Add Authenticator in Padloc",
-    "Добавить аутентификатор в Padloc"
-  ],
-  [
-    "Show autofill options",
-    "Показать варианты автозаполнения"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Не удалось поделиться файлом. Попробуйте ещё раз. Размер файла не должен превышать 64 МБ."
   ],
@@ -4190,5 +4102,93 @@
   [
     "Notes",
     "Заметки"
+  ],
+  [
+    "Use Passkey",
+    "Использовать ключ доступа"
+  ],
+  [
+    "Fill {0}",
+    "Заполнить поле «{0}»"
+  ],
+  [
+    "No matching items found",
+    "Подходящих записей не найдено"
+  ],
+  [
+    "Create Item",
+    "Создать запись"
+  ],
+  [
+    "Browse Items",
+    "Просмотреть записи"
+  ],
+  [
+    "View Item",
+    "Просмотреть запись"
+  ],
+  [
+    "Open In Padloc",
+    "Открыть в Padloc"
+  ],
+  [
+    "Fill Login",
+    "Вставить данные для входа"
+  ],
+  [
+    "Auto-Fill Incomplete",
+    "Заполнены не все поля"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Форма заполнена частично. Проверьте страницу, прежде чем продолжить."
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    "Не удалось автоматически заполнить поля"
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    "Проверьте страницу и подключение к сети, затем повторите попытку."
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "На эту страницу встроена форма входа из другого источника."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Разрешить этой форме получать данные из следующей записи?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Если выбрать «Всегда разрешать», в этом браузере можно будет подставлять имена пользователей, пароли и коды из этой записи для этой пары сайтов."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Разрешить вход через встроенную форму?"
+  ],
+  [
+    "Allow Once",
+    "Разрешить один раз"
+  ],
+  [
+    "Always Allow",
+    "Всегда разрешать"
+  ],
+  [
+    "Fill password",
+    "Вставить пароль"
+  ],
+  [
+    "Fill code",
+    "Вставить код"
+  ],
+  [
+    "Fill email",
+    "Вставить адрес почты"
+  ],
+  [
+    "Fill username",
+    "Вставить имя пользователя"
   ]
 ]

@@ -1,27 +1,28 @@
-import { loginFrames, permissionKey, sameFrame } from "../src/autofill/frames";
-import { setupCandidate } from "../src/autofill/totp-launcher";
-import { destinations, saveSetup } from "../src/autofill/totp-setup";
+import type { ReactiveController } from "lit";
+import { loginFrames, permissionKey, sameFrame } from "../src/lib/autofill/frames";
+import { setupCandidate } from "../src/content/autofill/totp-launcher";
+import { destinations, saveSetup } from "../src/lib/autofill/totp-setup";
 import { AppState, type App } from "@padloc/core/src/app";
-import { activeTabOrigin, setActiveTab } from "../src/active-tab";
-import { ExtensionPreferences, normalizePreferences } from "../src/preferences";
+import { activeTabOrigin, setActiveTab } from "../src/lib/active-tab";
+import { ExtensionPreferences, normalizePreferences } from "../src/lib/preferences";
 import { Passkey } from "@padloc/core/src/passkey";
 import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 
 import { loginDocument, observeSidebar } from "./login-document";
-import { outline, placement, unchanged } from "../src/autofill/placement";
-import { loginOptions } from "../src/autofill/options";
+import { outline, placement, unchanged } from "../src/content/autofill/placement";
+import { loginOptions } from "../src/lib/autofill/options";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
 import { startFieldDrag } from "@padloc/app/src/lib/field-drag";
 import { Vault } from "@padloc/core/src/vault";
-import { ActionPreview } from "../src/autofill/item-actions";
+import { ActionPreviewController } from "../src/controllers/action-preview";
 import { faviconForUrl, itemIcon } from "@padloc/app/src/lib/item-icon";
-import { canAutofill, detailActions, listActions, tabSuggestions } from "../src/autofill/list";
-import { ShortcutTarget } from "../src/autofill/shortcut";
-import { SidebarTarget, focusedRole } from "../src/autofill/sidebar-target";
-import { prepare } from "../src/autofill/write";
-import { allowsManualIdentifier as allowsText, detectLogin } from "../src/autofill/dom";
+import { canAutofill, detailActions, listActions, tabSuggestions } from "../src/lib/autofill/list";
+import { ShortcutTarget } from "../src/content/autofill/shortcut";
+import { SidebarTarget, focusedRole } from "../src/content/autofill/sidebar-target";
+import { prepare } from "../src/content/autofill/write";
+import { allowsManualIdentifier as allowsText, detectLogin } from "../src/content/autofill/dom";
 
 describe("embedded login destinations", () => {
     const page = "https://account.example.co.uk/";
@@ -465,14 +466,34 @@ describe("active tab list", () => {
         const button = { isConnected: true };
         const hover = (isTrusted: boolean) =>
             ({ isTrusted, pointerType: "mouse", currentTarget: button } as unknown as PointerEvent);
-        const preview = new ActionPreview("detail");
+        let visible = true;
+        let controller!: ReactiveController;
+        const preview = new ActionPreviewController(
+            { addController: (value) => (controller = value) },
+            () => visible,
+            "detail"
+        );
         preview.start(hover(false), action);
         preview.start(hover(true), action);
         preview.run({ stopPropagation() {} } as MouseEvent, action);
         preview.start(hover(true), action);
         button.isConnected = false;
-        preview.check();
+        controller.hostUpdated!();
         assert.deepEqual(calls, ["detail", "clear", "run", "detail", "clear"]);
+
+        calls.length = 0;
+        button.isConnected = true;
+        preview.start(hover(true), action);
+        controller.hostUpdated!();
+        assert.deepEqual(calls, ["detail"]);
+        visible = false;
+        controller.hostUpdated!();
+        preview.start(hover(true), action);
+        visible = true;
+        preview.start(hover(true), action);
+        controller.hostDisconnected!();
+        controller.hostDisconnected!();
+        assert.deepEqual(calls, ["detail", "clear", "detail", "clear"]);
     });
 
     it("only accepts detail actions on the exact read-only item route", () => {

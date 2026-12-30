@@ -13,7 +13,7 @@ if (window.location.search !== "?spinner") {
     (async () => {
         setPlatform(new WebPlatform());
 
-        await import("@padloc/app/src/register-extendables");
+        await import("@padloc/app/src/register-elements");
 
         window.onload = () => {
             const app = document.createElement("pl-app");

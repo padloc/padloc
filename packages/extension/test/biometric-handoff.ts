@@ -1,5 +1,5 @@
 import { strict as assert } from "assert";
-import { BiometricHandoff } from "../src/biometric-handoff";
+import { BiometricHandoff } from "../src/background/biometric-handoff";
 
 function fixture() {
     const session: Record<string, any> = {};

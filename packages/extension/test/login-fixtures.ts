@@ -1,4 +1,4 @@
-import type { Detection } from "../src/autofill/dom";
+import type { Detection } from "../src/content/autofill/dom";
 
 type Outcome = Extract<Detection, { step: string }>["step"] | Extract<Detection, { reason: string }>["reason"];
 

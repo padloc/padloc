@@ -5,7 +5,7 @@ import { runInContext, runInNewContext } from "vm";
 import { JSDOM } from "jsdom";
 import { Account, UnlockedAccount } from "@padloc/core/src/account";
 import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
-import { activatedCeremonyPort, ceremonyPort, pageChannel } from "../src/passkeys/protocol";
+import { activatedCeremonyPort, ceremonyPort, pageChannel } from "../src/lib/passkeys/protocol";
 import { AuthInfo } from "@padloc/core/src/api";
 import { AppState } from "@padloc/core/src/app";
 import { Vault } from "@padloc/core/src/vault";
@@ -13,7 +13,7 @@ import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { Session } from "@padloc/core/src/session";
 import { StubPlatform, setPlatform } from "@padloc/core/src/platform";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
-import { autoLockAlarm, unlockStateKey } from "../src/unlock-state";
+import { autoLockAlarm, unlockStateKey } from "../src/background/unlock-state";
 
 if (Number(process.versions.node.split(".")[0]) < 18) {
     throw new Error("Worker bundle tests require Node.js 18+ for stable WebCrypto support.");

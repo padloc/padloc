@@ -1,18 +1,18 @@
 import { strict as assert } from "assert";
 import { emailFirstFixtures, loginFixtures } from "./login-fixtures";
 import { loginDocument, observeSidebar } from "./login-document";
-import { launcherPlacement } from "../src/autofill/placement";
-import { recognize } from "../src/autofill/detection";
-import { observeLogin } from "../src/autofill/detection/observe";
-import { classifyLogin } from "../src/autofill/detection/intent";
-import { prepare } from "../src/autofill/write";
+import { launcherPlacement } from "../src/content/autofill/placement";
+import { recognize } from "../src/content/autofill/detection";
+import { observeLogin } from "../src/content/autofill/detection/observe";
+import { classifyLogin } from "../src/content/autofill/detection/intent";
+import { prepare } from "../src/content/autofill/write";
 import {
     allowsManualIdentifier as allowsText,
     detectLogin,
     resolveLogin,
     scanLoginForms,
     supportsPasskeyAutofill,
-} from "../src/autofill/dom";
+} from "../src/content/autofill/dom";
 
 describe("login form detection", () => {
     loginDocument();

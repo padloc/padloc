@@ -1,5 +1,5 @@
 import { strict as assert } from "assert";
-import { SafariBiometricKeyStore } from "../src/safari-biometric";
+import { SafariBiometricKeyStore } from "../src/lib/safari-biometric";
 
 function fixture() {
     const local: Record<string, string> = {};

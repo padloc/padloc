@@ -2928,35 +2928,23 @@
     ""
   ],
   [
-    "Auto-Fill Incomplete",
+    "Please Log In",
     ""
   ],
   [
-    "Only part of the form was filled. Check the page before continuing.",
+    "Matching items: {0}",
     ""
   ],
   [
-    "Couldn’t Auto-Fill",
+    "Matching items: {0} (unlock to view)",
     ""
   ],
   [
-    "Check the page and your connection, then try again.",
+    "Add Authenticator in Padloc",
     ""
   ],
   [
-    "Use Passkey",
-    ""
-  ],
-  [
-    "Password",
-    ""
-  ],
-  [
-    "Fill {0}",
-    ""
-  ],
-  [
-    "Open in popup",
+    "Show autofill options",
     ""
   ],
   [
@@ -2964,67 +2952,235 @@
     ""
   ],
   [
-    "No matching items found",
+    "Open Padloc",
     ""
   ],
   [
-    "Create Item",
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
     ""
   ],
   [
-    "Browse Items",
+    "Could not start biometric unlock.",
     ""
   ],
   [
-    "View Item",
+    "Save or cancel your changes before switching views.",
     ""
   ],
   [
-    "Open In Padloc",
+    "Changes",
     ""
   ],
   [
-    "Fill Login",
+    "Create New Item",
     ""
   ],
   [
-    "This page embeds a sign-in form from another origin.",
+    "Current Tab",
     ""
   ],
   [
-    "Allow this form to receive data from the following item?",
+    "Fill Field",
     ""
   ],
   [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Auto Fill",
     ""
   ],
   [
-    "Allow embedded sign-in?",
+    "Sign In",
     ""
   ],
   [
-    "Allow Once",
+    "Fill",
     ""
   ],
   [
-    "Always Allow",
+    "No matching accounts",
     ""
   ],
   [
-    "Fill password",
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
     ""
   ],
   [
-    "Fill code",
+    "Saved passkey to {0}.",
     ""
   ],
   [
-    "Fill email",
+    "Passkey Saved",
     ""
   ],
   [
-    "Fill username",
+    "Open Item",
+    ""
+  ],
+  [
+    "Save Passkey",
+    ""
+  ],
+  [
+    "Save passkey in Padloc?",
+    ""
+  ],
+  [
+    "Use passkey to sign in?",
+    ""
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    ""
+  ],
+  [
+    "Save to",
+    ""
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    ""
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    ""
+  ],
+  [
+    "Working…",
+    ""
+  ],
+  [
+    "Use Another Provider",
+    ""
+  ],
+  [
+    "Extension",
+    ""
+  ],
+  [
+    "Could not open passkey verification.",
+    ""
+  ],
+  [
+    "Passkey Verification",
+    ""
+  ],
+  [
+    "Could not switch views. Please try again.",
+    ""
+  ],
+  [
+    "Open Padloc In",
+    ""
+  ],
+  [
+    "Auto-Fill Button",
+    ""
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    ""
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    ""
+  ],
+  [
+    "Popup",
+    ""
+  ],
+  [
+    "Sidebar",
+    ""
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    ""
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    ""
+  ],
+  [
+    "Hide Button",
+    ""
+  ],
+  [
+    "Expand on Click",
+    ""
+  ],
+  [
+    "Expand on Focus",
+    ""
+  ],
+  [
+    "Always",
+    ""
+  ],
+  [
+    "On focus",
+    ""
+  ],
+  [
+    "Autofill From App",
+    ""
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    ""
+  ],
+  [
+    "Enable Auto-Fill",
+    ""
+  ],
+  [
+    "Embedded Sign-In Forms",
+    ""
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    ""
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    ""
+  ],
+  [
+    "Embedded form approvals cleared.",
+    ""
+  ],
+  [
+    "Clear Approvals",
+    ""
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    ""
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    ""
+  ],
+  [
+    "No extra verification",
+    ""
+  ],
+  [
+    "Use biometric verification",
+    ""
+  ],
+  [
+    "Require Master Password",
+    ""
+  ],
+  [
+    "Badge",
+    ""
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    ""
+  ],
+  [
+    "Enable Badge",
     ""
   ],
   [
@@ -3033,10 +3189,6 @@
   ],
   [
     "Save authenticator in Padloc?",
-    ""
-  ],
-  [
-    "Save to",
     ""
   ],
   [
@@ -3064,66 +3216,6 @@
     ""
   ],
   [
-    "One-Time Password",
-    ""
-  ],
-  [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    ""
-  ],
-  [
-    "Saved passkey to {0}.",
-    ""
-  ],
-  [
-    "Passkey Saved",
-    ""
-  ],
-  [
-    "Open Item",
-    ""
-  ],
-  [
-    "Save Passkey",
-    ""
-  ],
-  [
-    "Sign In",
-    ""
-  ],
-  [
-    "Save passkey in Padloc?",
-    ""
-  ],
-  [
-    "Use passkey to sign in?",
-    ""
-  ],
-  [
-    "No matching passkeys in Padloc.",
-    ""
-  ],
-  [
-    "Anyone with access to this vault can sign in with this passkey.",
-    ""
-  ],
-  [
-    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    ""
-  ],
-  [
-    "Working…",
-    ""
-  ],
-  [
-    "Use Another Provider",
-    ""
-  ],
-  [
-    "Passkey Verification",
-    ""
-  ],
-  [
     "Verify with Device",
     ""
   ],
@@ -3132,23 +3224,7 @@
     ""
   ],
   [
-    "No extra verification",
-    ""
-  ],
-  [
-    "Use biometric verification",
-    ""
-  ],
-  [
-    "Require Master Password",
-    ""
-  ],
-  [
     "Verify to create a passkey",
-    ""
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
     ""
   ],
   [
@@ -3165,6 +3241,10 @@
   ],
   [
     "Enable Device Verification",
+    ""
+  ],
+  [
+    "Open in popup",
     ""
   ],
   [
@@ -3257,10 +3337,6 @@
   ],
   [
     "Unknown Location",
-    ""
-  ],
-  [
-    "Changes",
     ""
   ],
   [
@@ -3384,6 +3460,10 @@
     ""
   ],
   [
+    "Password",
+    ""
+  ],
+  [
     "URL",
     ""
   ],
@@ -3413,6 +3493,10 @@
   ],
   [
     "Richtext / Markdown",
+    ""
+  ],
+  [
+    "One-Time Password",
     ""
   ],
   [
@@ -3593,10 +3677,6 @@
   ],
   [
     "Open Padloc to see the vaults shared with you.",
-    ""
-  ],
-  [
-    "Open Padloc",
     ""
   ],
   [
@@ -3864,174 +3944,6 @@
     ""
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    ""
-  ],
-  [
-    "Could not start biometric unlock.",
-    ""
-  ],
-  [
-    "Save or cancel your changes before switching views.",
-    ""
-  ],
-  [
-    "Please Log In",
-    ""
-  ],
-  [
-    "Matching items: {0}",
-    ""
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    ""
-  ],
-  [
-    "Create New Item",
-    ""
-  ],
-  [
-    "Current Tab",
-    ""
-  ],
-  [
-    "Fill Field",
-    ""
-  ],
-  [
-    "Auto Fill",
-    ""
-  ],
-  [
-    "Fill",
-    ""
-  ],
-  [
-    "No matching accounts",
-    ""
-  ],
-  [
-    "Extension",
-    ""
-  ],
-  [
-    "Could not open passkey verification.",
-    ""
-  ],
-  [
-    "Could not switch views. Please try again.",
-    ""
-  ],
-  [
-    "Open Padloc In",
-    ""
-  ],
-  [
-    "Auto-Fill Button",
-    ""
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    ""
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    ""
-  ],
-  [
-    "Popup",
-    ""
-  ],
-  [
-    "Sidebar",
-    ""
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    ""
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    ""
-  ],
-  [
-    "Hide Button",
-    ""
-  ],
-  [
-    "Expand on Click",
-    ""
-  ],
-  [
-    "Expand on Focus",
-    ""
-  ],
-  [
-    "Always",
-    ""
-  ],
-  [
-    "On focus",
-    ""
-  ],
-  [
-    "Autofill From App",
-    ""
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    ""
-  ],
-  [
-    "Enable Auto-Fill",
-    ""
-  ],
-  [
-    "Embedded Sign-In Forms",
-    ""
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    ""
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    ""
-  ],
-  [
-    "Embedded form approvals cleared.",
-    ""
-  ],
-  [
-    "Clear Approvals",
-    ""
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    ""
-  ],
-  [
-    "Badge",
-    ""
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    ""
-  ],
-  [
-    "Enable Badge",
-    ""
-  ],
-  [
-    "Add Authenticator in Padloc",
-    ""
-  ],
-  [
-    "Show autofill options",
-    ""
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     ""
   ],
@@ -4189,6 +4101,94 @@
   ],
   [
     "Notes",
+    ""
+  ],
+  [
+    "Use Passkey",
+    ""
+  ],
+  [
+    "Fill {0}",
+    ""
+  ],
+  [
+    "No matching items found",
+    ""
+  ],
+  [
+    "Create Item",
+    ""
+  ],
+  [
+    "Browse Items",
+    ""
+  ],
+  [
+    "View Item",
+    ""
+  ],
+  [
+    "Open In Padloc",
+    ""
+  ],
+  [
+    "Fill Login",
+    ""
+  ],
+  [
+    "Auto-Fill Incomplete",
+    ""
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    ""
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    ""
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    ""
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    ""
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    ""
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    ""
+  ],
+  [
+    "Allow embedded sign-in?",
+    ""
+  ],
+  [
+    "Allow Once",
+    ""
+  ],
+  [
+    "Always Allow",
+    ""
+  ],
+  [
+    "Fill password",
+    ""
+  ],
+  [
+    "Fill code",
+    ""
+  ],
+  [
+    "Fill email",
+    ""
+  ],
+  [
+    "Fill username",
     ""
   ]
 ]

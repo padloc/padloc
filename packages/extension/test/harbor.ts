@@ -6,10 +6,14 @@ import jsQR from "jsqr";
 import sharp from "sharp";
 import { loginPair, loginOrigin } from "@padloc/core/src/credential-selection";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
-import { parseSetup } from "../src/autofill/totp-setup";
-import { loginOptions } from "../src/autofill/options";
-import { allowsManualIdentifier as allowsText, detectLogin, supportsPasskeyAutofill } from "../src/autofill/dom";
-import { prepare } from "../src/autofill/write";
+import { parseSetup } from "../src/lib/autofill/totp-setup";
+import { loginOptions } from "../src/lib/autofill/options";
+import {
+    allowsManualIdentifier as allowsText,
+    detectLogin,
+    supportsPasskeyAutofill,
+} from "../src/content/autofill/dom";
+import { prepare } from "../src/content/autofill/write";
 import { loginDocument } from "./login-document";
 
 describe("Harbor sign-in demo", () => {

@@ -2928,104 +2928,260 @@
     "Web"
   ],
   [
-    "Auto-Fill Incomplete",
-    "Automatické vyplnění není úplné"
+    "Please Log In",
+    "Přihlaste se"
   ],
   [
-    "Only part of the form was filled. Check the page before continuing.",
-    "Formulář byl vyplněn jen částečně. Než budete pokračovat, zkontrolujte stránku."
+    "Matching items: {0}",
+    "Odpovídající položky: {0}"
   ],
   [
-    "Couldn’t Auto-Fill",
-    "Automatické vyplnění se nezdařilo"
+    "Matching items: {0} (unlock to view)",
+    "Odpovídající položky: {0} (pro zobrazení odemkněte aplikaci)"
   ],
   [
-    "Check the page and your connection, then try again.",
-    "Zkontrolujte stránku a připojení a zkuste to znovu."
+    "Add Authenticator in Padloc",
+    "Přidat ověřovací prostředek do Padlocu"
   ],
   [
-    "Use Passkey",
-    "Použít přístupový klíč"
-  ],
-  [
-    "Password",
-    "Heslo"
-  ],
-  [
-    "Fill {0}",
-    "Vyplnit {0}"
-  ],
-  [
-    "Open in popup",
-    "Otevřít ve vyskakovacím okně"
+    "Show autofill options",
+    "Zobrazit možnosti automatického vyplňování"
   ],
   [
     "Open in sidebar",
     "Otevřít v postranním panelu"
   ],
   [
-    "No matching items found",
-    "Nebyly nalezeny žádné odpovídající položky"
+    "Open Padloc",
+    "Otevřít Padloc"
   ],
   [
-    "Create Item",
-    "Vytvořit položku"
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biometrické odemykání není dostupné. Nejprve ho zapněte v části Nastavení > Zabezpečení."
   ],
   [
-    "Browse Items",
-    "Procházet položky"
+    "Could not start biometric unlock.",
+    "Biometrické odemykání se nepodařilo spustit."
   ],
   [
-    "View Item",
-    "Zobrazit položku"
+    "Save or cancel your changes before switching views.",
+    "Před přepnutím zobrazení změny uložte nebo zrušte."
   ],
   [
-    "Open In Padloc",
-    "Otevřít v Padlocu"
+    "Changes",
+    "Změny"
   ],
   [
-    "Fill Login",
-    "Vyplnit přihlašovací údaje"
+    "Create New Item",
+    "Vytvořit novou položku"
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "Tato stránka obsahuje vložený přihlašovací formulář z jiného zdroje."
+    "Current Tab",
+    "Aktuální karta"
   ],
   [
-    "Allow this form to receive data from the following item?",
-    "Povolit tomuto formuláři přijímat údaje z následující položky?"
+    "Fill Field",
+    "Vyplnit pole"
   ],
   [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "Možnost „Vždy povolit“ umožní v tomto prohlížeči pro tuto dvojici webů vyplňovat uživatelská jména, hesla a kódy z této položky."
+    "Auto Fill",
+    "Automatické vyplňování"
   ],
   [
-    "Allow embedded sign-in?",
-    "Povolit přihlášení pomocí vloženého formuláře?"
+    "Sign In",
+    "Přihlásit se"
   ],
   [
-    "Allow Once",
-    "Povolit jednou"
+    "Fill",
+    "Vyplnit"
   ],
   [
-    "Always Allow",
-    "Vždy povolit"
+    "No matching accounts",
+    "Žádné odpovídající účty"
   ],
   [
-    "Fill password",
-    "Vyplnit heslo"
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc nemohl požadavek dokončit. Zkontrolujte, zda lze trezor synchronizovat, nebo zvolte jiného poskytovatele."
   ],
   [
-    "Fill code",
-    "Vyplnit kód"
+    "Saved passkey to {0}.",
+    "Přístupový klíč uložen do {0}."
   ],
   [
-    "Fill email",
-    "Vyplnit e-mail"
+    "Passkey Saved",
+    "Přístupový klíč uložen"
   ],
   [
-    "Fill username",
-    "Vyplnit uživatelské jméno"
+    "Open Item",
+    "Otevřít položku"
+  ],
+  [
+    "Save Passkey",
+    "Uložit přístupový klíč"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Uložit přístupový klíč do Padloc?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Přihlásit se pomocí přístupového klíče?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "V Padloc nejsou žádné odpovídající přístupové klíče."
+  ],
+  [
+    "Save to",
+    "Uložit do"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Pomocí tohoto přístupového klíče se může přihlásit každý, kdo má přístup k tomuto trezoru."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Chcete-li uložit novou položku s vlastním názvem, znovu načtěte rozšíření Padloc a obnovte tuto stránku."
+  ],
+  [
+    "Working…",
+    "Zpracovává se…"
+  ],
+  [
+    "Use Another Provider",
+    "Použít jiného poskytovatele"
+  ],
+  [
+    "Extension",
+    "Rozšíření"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Nepodařilo se otevřít ověření pro přístupové klíče."
+  ],
+  [
+    "Passkey Verification",
+    "Ověření pro přístupové klíče"
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Nepodařilo se přepnout zobrazení. Zkuste to znovu."
+  ],
+  [
+    "Open Padloc In",
+    "Kde otevřít Padloc"
+  ],
+  [
+    "Auto-Fill Button",
+    "Tlačítko automatického vyplňování"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Vyberte, kde se má Padloc otevřít po kliknutí na ikonu rozšíření na panelu nástrojů nebo po výběru možnosti „Otevřít v Padlocu“ v nabídce automatického vyplňování."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Vyberte, kde se má Padloc otevřít po kliknutí na ikonu rozšíření na panelu nástrojů."
+  ],
+  [
+    "Popup",
+    "Vyskakovací okno"
+  ],
+  [
+    "Sidebar",
+    "Postranní panel"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Tlačítko automatického vyplňování se zobrazuje vedle podporovaných polí na stránce. Umožňuje rychle vyplnit uživatelská jména, hesla a kódy 2FA bez otevření Padlocu."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Tlačítko automatického vyplňování se zobrazuje vedle podporovaných polí na stránce a otevře Padloc."
+  ],
+  [
+    "Hide Button",
+    "Skrýt tlačítko"
+  ],
+  [
+    "Expand on Click",
+    "Rozbalit po kliknutí"
+  ],
+  [
+    "Expand on Focus",
+    "Rozbalit při zaměření pole"
+  ],
+  [
+    "Always",
+    "Vždy"
+  ],
+  [
+    "On focus",
+    "Při zaměření"
+  ],
+  [
+    "Autofill From App",
+    "Automatické vyplňování z aplikace"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Vyplňujte uživatelská jména, hesla a kódy 2FA do podporovaných polí přímo z aplikace."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Povolit automatické vyplňování"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Vložené přihlašovací formuláře"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Odstraňte všechna povolení pro vložené formuláře v tomto prohlížeči. Před vyplněním formuláře z jiného zdroje vás Padloc znovu požádá o povolení."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Povolení se nepodařilo odstranit. Zkuste to znovu."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Povolení pro vložené formuláře byla odstraněna."
+  ],
+  [
+    "Clear Approvals",
+    "Odstranit povolení"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Každý, kdo má přístup k vašemu odemčenému trezoru, může používat vaše přístupové klíče, i když web vyžaduje ověření."
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Vyberte, jak Padloc ověří vaši totožnost, když to web vyžaduje. Toto nastavení platí pouze pro tento prohlížeč a nemění způsob odemykání Padlocu."
+  ],
+  [
+    "No extra verification",
+    "Bez dalšího ověření"
+  ],
+  [
+    "Use biometric verification",
+    "Použít biometrické ověření"
+  ],
+  [
+    "Require Master Password",
+    "Vyžadovat hlavní heslo"
+  ],
+  [
+    "Badge",
+    "Odznak"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Zobrazovat počet odpovídajících položek na ikoně na panelu nástrojů."
+  ],
+  [
+    "Enable Badge",
+    "Zapnout odznak"
   ],
   [
     "Add Authenticator",
@@ -3034,10 +3190,6 @@
   [
     "Save authenticator in Padloc?",
     "Uložit ověřovací prostředek do Padlocu?"
-  ],
-  [
-    "Save to",
-    "Uložit do"
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
@@ -3064,66 +3216,6 @@
     "Nepodařilo se potvrdit uložení ověřovacího prostředku. Než to zkusíte znovu, zkontrolujte trezor."
   ],
   [
-    "One-Time Password",
-    "Jednorázové heslo"
-  ],
-  [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    "Padloc nemohl požadavek dokončit. Zkontrolujte, zda lze trezor synchronizovat, nebo zvolte jiného poskytovatele."
-  ],
-  [
-    "Saved passkey to {0}.",
-    "Přístupový klíč uložen do {0}."
-  ],
-  [
-    "Passkey Saved",
-    "Přístupový klíč uložen"
-  ],
-  [
-    "Open Item",
-    "Otevřít položku"
-  ],
-  [
-    "Save Passkey",
-    "Uložit přístupový klíč"
-  ],
-  [
-    "Sign In",
-    "Přihlásit se"
-  ],
-  [
-    "Save passkey in Padloc?",
-    "Uložit přístupový klíč do Padloc?"
-  ],
-  [
-    "Use passkey to sign in?",
-    "Přihlásit se pomocí přístupového klíče?"
-  ],
-  [
-    "No matching passkeys in Padloc.",
-    "V Padloc nejsou žádné odpovídající přístupové klíče."
-  ],
-  [
-    "Anyone with access to this vault can sign in with this passkey.",
-    "Pomocí tohoto přístupového klíče se může přihlásit každý, kdo má přístup k tomuto trezoru."
-  ],
-  [
-    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    "Chcete-li uložit novou položku s vlastním názvem, znovu načtěte rozšíření Padloc a obnovte tuto stránku."
-  ],
-  [
-    "Working…",
-    "Zpracovává se…"
-  ],
-  [
-    "Use Another Provider",
-    "Použít jiného poskytovatele"
-  ],
-  [
-    "Passkey Verification",
-    "Ověření pro přístupové klíče"
-  ],
-  [
     "Verify with Device",
     "Ověřit pomocí zařízení"
   ],
@@ -3132,24 +3224,8 @@
     "Ověření se nezdařilo. Zkuste to znovu."
   ],
   [
-    "No extra verification",
-    "Bez dalšího ověření"
-  ],
-  [
-    "Use biometric verification",
-    "Použít biometrické ověření"
-  ],
-  [
-    "Require Master Password",
-    "Vyžadovat hlavní heslo"
-  ],
-  [
     "Verify to create a passkey",
     "Pro vytvoření přístupového klíče ověřte svou totožnost"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "Každý, kdo má přístup k vašemu odemčenému trezoru, může používat vaše přístupové klíče, i když web vyžaduje ověření."
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -3166,6 +3242,10 @@
   [
     "Enable Device Verification",
     "Povolit ověření pomocí zařízení"
+  ],
+  [
+    "Open in popup",
+    "Otevřít ve vyskakovacím okně"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3258,10 +3338,6 @@
   [
     "Unknown Location",
     "Neznámá poloha"
-  ],
-  [
-    "Changes",
-    "Změny"
   ],
   [
     "Object",
@@ -3384,6 +3460,10 @@
     "E-mail se nepodařilo odeslat na adresu {0}."
   ],
   [
+    "Password",
+    "Heslo"
+  ],
+  [
     "URL",
     "URL"
   ],
@@ -3414,6 +3494,10 @@
   [
     "Richtext / Markdown",
     "Formátovaný text / Markdown"
+  ],
+  [
+    "One-Time Password",
+    "Jednorázové heslo"
   ],
   [
     "Website / App",
@@ -3594,10 +3678,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Otevřete Padloc a podívejte se, které trezory s vámi ostatní sdílejí."
-  ],
-  [
-    "Open Padloc",
-    "Otevřít Padloc"
   ],
   [
     "If this was you, no action is needed.",
@@ -3864,174 +3944,6 @@
     "Při zpracování vašeho požadavku se něco pokazilo. Náš tým o problému ví a co nejdříve ho vyřeší!"
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    "Biometrické odemykání není dostupné. Nejprve ho zapněte v části Nastavení > Zabezpečení."
-  ],
-  [
-    "Could not start biometric unlock.",
-    "Biometrické odemykání se nepodařilo spustit."
-  ],
-  [
-    "Save or cancel your changes before switching views.",
-    "Před přepnutím zobrazení změny uložte nebo zrušte."
-  ],
-  [
-    "Please Log In",
-    "Přihlaste se"
-  ],
-  [
-    "Matching items: {0}",
-    "Odpovídající položky: {0}"
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    "Odpovídající položky: {0} (pro zobrazení odemkněte aplikaci)"
-  ],
-  [
-    "Create New Item",
-    "Vytvořit novou položku"
-  ],
-  [
-    "Current Tab",
-    "Aktuální karta"
-  ],
-  [
-    "Fill Field",
-    "Vyplnit pole"
-  ],
-  [
-    "Auto Fill",
-    "Automatické vyplňování"
-  ],
-  [
-    "Fill",
-    "Vyplnit"
-  ],
-  [
-    "No matching accounts",
-    "Žádné odpovídající účty"
-  ],
-  [
-    "Extension",
-    "Rozšíření"
-  ],
-  [
-    "Could not open passkey verification.",
-    "Nepodařilo se otevřít ověření pro přístupové klíče."
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "Nepodařilo se přepnout zobrazení. Zkuste to znovu."
-  ],
-  [
-    "Open Padloc In",
-    "Kde otevřít Padloc"
-  ],
-  [
-    "Auto-Fill Button",
-    "Tlačítko automatického vyplňování"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "Vyberte, kde se má Padloc otevřít po kliknutí na ikonu rozšíření na panelu nástrojů nebo po výběru možnosti „Otevřít v Padlocu“ v nabídce automatického vyplňování."
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "Vyberte, kde se má Padloc otevřít po kliknutí na ikonu rozšíření na panelu nástrojů."
-  ],
-  [
-    "Popup",
-    "Vyskakovací okno"
-  ],
-  [
-    "Sidebar",
-    "Postranní panel"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "Tlačítko automatického vyplňování se zobrazuje vedle podporovaných polí na stránce. Umožňuje rychle vyplnit uživatelská jména, hesla a kódy 2FA bez otevření Padlocu."
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "Tlačítko automatického vyplňování se zobrazuje vedle podporovaných polí na stránce a otevře Padloc."
-  ],
-  [
-    "Hide Button",
-    "Skrýt tlačítko"
-  ],
-  [
-    "Expand on Click",
-    "Rozbalit po kliknutí"
-  ],
-  [
-    "Expand on Focus",
-    "Rozbalit při zaměření pole"
-  ],
-  [
-    "Always",
-    "Vždy"
-  ],
-  [
-    "On focus",
-    "Při zaměření"
-  ],
-  [
-    "Autofill From App",
-    "Automatické vyplňování z aplikace"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "Vyplňujte uživatelská jména, hesla a kódy 2FA do podporovaných polí přímo z aplikace."
-  ],
-  [
-    "Enable Auto-Fill",
-    "Povolit automatické vyplňování"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "Vložené přihlašovací formuláře"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "Odstraňte všechna povolení pro vložené formuláře v tomto prohlížeči. Před vyplněním formuláře z jiného zdroje vás Padloc znovu požádá o povolení."
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "Povolení se nepodařilo odstranit. Zkuste to znovu."
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "Povolení pro vložené formuláře byla odstraněna."
-  ],
-  [
-    "Clear Approvals",
-    "Odstranit povolení"
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "Vyberte, jak Padloc ověří vaši totožnost, když to web vyžaduje. Toto nastavení platí pouze pro tento prohlížeč a nemění způsob odemykání Padlocu."
-  ],
-  [
-    "Badge",
-    "Odznak"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "Zobrazovat počet odpovídajících položek na ikoně na panelu nástrojů."
-  ],
-  [
-    "Enable Badge",
-    "Zapnout odznak"
-  ],
-  [
-    "Add Authenticator in Padloc",
-    "Přidat ověřovací prostředek do Padlocu"
-  ],
-  [
-    "Show autofill options",
-    "Zobrazit možnosti automatického vyplňování"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Soubor se nepodařilo sdílet. Zkuste to znovu. Velikost souboru nesmí překročit 64 MB."
   ],
@@ -4190,5 +4102,93 @@
   [
     "Notes",
     "Poznámky"
+  ],
+  [
+    "Use Passkey",
+    "Použít přístupový klíč"
+  ],
+  [
+    "Fill {0}",
+    "Vyplnit {0}"
+  ],
+  [
+    "No matching items found",
+    "Nebyly nalezeny žádné odpovídající položky"
+  ],
+  [
+    "Create Item",
+    "Vytvořit položku"
+  ],
+  [
+    "Browse Items",
+    "Procházet položky"
+  ],
+  [
+    "View Item",
+    "Zobrazit položku"
+  ],
+  [
+    "Open In Padloc",
+    "Otevřít v Padlocu"
+  ],
+  [
+    "Fill Login",
+    "Vyplnit přihlašovací údaje"
+  ],
+  [
+    "Auto-Fill Incomplete",
+    "Automatické vyplnění není úplné"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Formulář byl vyplněn jen částečně. Než budete pokračovat, zkontrolujte stránku."
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    "Automatické vyplnění se nezdařilo"
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    "Zkontrolujte stránku a připojení a zkuste to znovu."
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "Tato stránka obsahuje vložený přihlašovací formulář z jiného zdroje."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Povolit tomuto formuláři přijímat údaje z následující položky?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Možnost „Vždy povolit“ umožní v tomto prohlížeči pro tuto dvojici webů vyplňovat uživatelská jména, hesla a kódy z této položky."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Povolit přihlášení pomocí vloženého formuláře?"
+  ],
+  [
+    "Allow Once",
+    "Povolit jednou"
+  ],
+  [
+    "Always Allow",
+    "Vždy povolit"
+  ],
+  [
+    "Fill password",
+    "Vyplnit heslo"
+  ],
+  [
+    "Fill code",
+    "Vyplnit kód"
+  ],
+  [
+    "Fill email",
+    "Vyplnit e-mail"
+  ],
+  [
+    "Fill username",
+    "Vyplnit uživatelské jméno"
   ]
 ]

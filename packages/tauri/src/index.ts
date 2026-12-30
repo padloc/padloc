@@ -74,7 +74,7 @@ function createApp() {
         }
     }
 
-    await import("@padloc/app/src/register-extendables");
+    await import("@padloc/app/src/register-elements");
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", createApp);

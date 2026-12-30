@@ -6,10 +6,10 @@ import { WebCryptoProvider } from "@padloc/app/src/lib/crypto";
 import { Passkey } from "@padloc/core/src/passkey";
 import { signAssertion } from "@padloc/core/src/passkeys/authenticator";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
-import { createPasskey } from "../src/passkeys/credential";
-import { checkPassword, registerLocal, checkDevice } from "../src/passkeys/verification";
-import { VerificationStore } from "../src/passkeys/verification-store";
-import { LocalVerification } from "../src/passkeys/local-verification";
+import { createPasskey } from "../src/background/passkeys/credential";
+import { checkPassword, registerLocal, checkDevice } from "../src/background/passkeys/verification";
+import { VerificationStore } from "../src/lib/passkeys/verification-store";
+import { LocalVerification } from "../src/background/passkeys/local-verification";
 
 const origin = "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const challenge = { expectedOrigin: origin, expectedRPID: origin, expectedChallenge: "AQID" };

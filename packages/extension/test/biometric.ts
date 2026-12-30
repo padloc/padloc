@@ -1,7 +1,7 @@
 import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { StartupUnlock } from "@padloc/app/src/lib/startup-unlock";
-import { supportsExtensionBiometrics, waitForPopupFocus } from "../src/biometric";
+import { supportsExtensionBiometrics, waitForPopupFocus } from "../src/lib/biometric";
 
 describe("extension biometric controls", () => {
     it("enables Chromium controls independently of Firefox metadata", () => {

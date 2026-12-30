@@ -1,6 +1,6 @@
 import { JSDOM } from "jsdom";
 import type { Runtime } from "webextension-polyfill";
-import { SidebarTarget } from "../src/autofill/sidebar-target";
+import { SidebarTarget } from "../src/content/autofill/sidebar-target";
 
 export function loginDocument() {
     const originals = new Map<string, PropertyDescriptor | undefined>();

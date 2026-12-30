@@ -1,5 +1,5 @@
 import { strict as assert } from "assert";
-import { FetchSender } from "../src/fetch";
+import { FetchSender } from "../src/background/fetch";
 import { Request, Response } from "@padloc/core/src/transport";
 import { marshal } from "@padloc/core/src/encoding";
 import { ErrorCode } from "@padloc/core/src/error";

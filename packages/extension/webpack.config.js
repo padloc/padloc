@@ -37,12 +37,14 @@ const { name, terms_of_service, web_extension } = require(join(assetsDir, "manif
 const ui = {
     name: "ui",
     entry: {
-        ...(browserTarget === "chromium" ? { "icon-theme": resolve(__dirname, "src/icon-theme-document.ts") } : {}),
-        ...(inlinePicker ? { inline: resolve(__dirname, "src/autofill/frame.ts") } : {}),
-        popup: resolve(__dirname, "src/popup.ts"),
-        content: resolve(__dirname, "src/content.ts"),
-        "passkey-page": resolve(__dirname, "src/passkeys/page.ts"),
-        "passkey-bridge": resolve(__dirname, "src/passkeys/bridge.ts"),
+        ...(browserTarget === "chromium"
+            ? { "icon-theme": resolve(__dirname, "src/pages/icon-theme-document.ts") }
+            : {}),
+        ...(inlinePicker ? { inline: resolve(__dirname, "src/pages/inline/frame.ts") } : {}),
+        popup: resolve(__dirname, "src/pages/index.ts"),
+        content: resolve(__dirname, "src/content/index.ts"),
+        "passkey-page": resolve(__dirname, "src/content/passkeys/page.ts"),
+        "passkey-bridge": resolve(__dirname, "src/content/passkeys/bridge.ts"),
     },
     output: {
         path: outputDir,
@@ -115,7 +117,7 @@ const ui = {
                   new HtmlWebpackPlugin({
                       filename: "inline.html",
                       chunks: ["inline"],
-                      template: resolve(__dirname, "src/autofill/frame.html"),
+                      template: resolve(__dirname, "src/pages/inline/frame.html"),
                   }),
               ]
             : []),
@@ -132,7 +134,7 @@ const ui = {
             (view) =>
                 new HtmlWebpackPlugin({
                     title: name,
-                    template: resolve(__dirname, "src/popup.html"),
+                    template: resolve(__dirname, "src/pages/index.html"),
                     chunks: ["popup"],
                     filename: view + ".html",
                     meta: {
@@ -204,7 +206,7 @@ const background = {
     name: "background",
     dependencies: ["ui"],
     target: "webworker",
-    entry: { background: resolve(__dirname, "src/background.ts") },
+    entry: { background: resolve(__dirname, "src/background/index.ts") },
     output: { ...ui.output, publicPath: "" },
     mode: ui.mode,
     devtool: ui.devtool,

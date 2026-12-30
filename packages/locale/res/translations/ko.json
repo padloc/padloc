@@ -2928,104 +2928,260 @@
     "웹사이트"
   ],
   [
-    "Auto-Fill Incomplete",
-    "일부 필드가 자동 완성되지 않았습니다"
+    "Please Log In",
+    "로그인하세요"
   ],
   [
-    "Only part of the form was filled. Check the page before continuing.",
-    "양식이 일부만 채워졌습니다. 계속하기 전에 페이지를 확인하세요."
+    "Matching items: {0}",
+    "일치하는 항목: {0}개"
   ],
   [
-    "Couldn’t Auto-Fill",
-    "자동 완성 실패"
+    "Matching items: {0} (unlock to view)",
+    "일치하는 항목: {0}개(보려면 잠금 해제)"
   ],
   [
-    "Check the page and your connection, then try again.",
-    "페이지와 네트워크 연결을 확인한 후 다시 시도하세요."
+    "Add Authenticator in Padloc",
+    "Padloc에 인증 수단 추가"
   ],
   [
-    "Use Passkey",
-    "패스키 사용"
-  ],
-  [
-    "Password",
-    "비밀번호"
-  ],
-  [
-    "Fill {0}",
-    "{0} 입력"
-  ],
-  [
-    "Open in popup",
-    "팝업에서 열기"
+    "Show autofill options",
+    "자동 완성 옵션 표시"
   ],
   [
     "Open in sidebar",
     "사이드바에서 열기"
   ],
   [
-    "No matching items found",
-    "일치하는 항목이 없습니다"
+    "Open Padloc",
+    "Padloc 열기"
   ],
   [
-    "Create Item",
-    "항목 만들기"
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "생체 인증 잠금 해제를 사용할 수 없습니다. 먼저 설정 > 보안에서 활성화하세요."
   ],
   [
-    "Browse Items",
-    "항목 찾아보기"
+    "Could not start biometric unlock.",
+    "생체 인증 잠금 해제를 시작하지 못했습니다."
   ],
   [
-    "View Item",
-    "항목 보기"
+    "Save or cancel your changes before switching views.",
+    "보기를 전환하기 전에 변경 사항을 저장하거나 취소하세요."
   ],
   [
-    "Open In Padloc",
-    "Padloc에서 열기"
+    "Changes",
+    "변경 사항"
   ],
   [
-    "Fill Login",
-    "로그인 정보 입력"
+    "Create New Item",
+    "새 항목 만들기"
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "이 페이지에는 출처가 다른 로그인 양식이 삽입되어 있습니다."
+    "Current Tab",
+    "현재 탭"
   ],
   [
-    "Allow this form to receive data from the following item?",
-    "이 양식이 다음 항목의 데이터를 받도록 허용하시겠습니까?"
+    "Fill Field",
+    "필드 입력"
   ],
   [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "‘항상 허용’을 선택하면 이 브라우저에서 이 두 사이트가 함께 사용될 때 이 항목의 사용자 이름, 비밀번호, 코드를 입력할 수 있습니다."
+    "Auto Fill",
+    "자동 완성"
   ],
   [
-    "Allow embedded sign-in?",
-    "삽입된 양식을 통한 로그인을 허용하시겠습니까?"
+    "Sign In",
+    "로그인"
   ],
   [
-    "Allow Once",
-    "한 번만 허용"
+    "Fill",
+    "입력"
   ],
   [
-    "Always Allow",
-    "항상 허용"
+    "No matching accounts",
+    "일치하는 계정 없음"
   ],
   [
-    "Fill password",
-    "비밀번호 입력"
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc에서 요청을 완료할 수 없습니다. 보관함을 동기화할 수 있는지 확인하거나 다른 제공업체를 선택하세요."
   ],
   [
-    "Fill code",
-    "코드 입력"
+    "Saved passkey to {0}.",
+    "{0}에 패스키를 저장했습니다."
   ],
   [
-    "Fill email",
-    "이메일 입력"
+    "Passkey Saved",
+    "패스키 저장 완료"
   ],
   [
-    "Fill username",
-    "사용자 이름 입력"
+    "Open Item",
+    "항목 열기"
+  ],
+  [
+    "Save Passkey",
+    "패스키 저장"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Padloc에 패스키를 저장하시겠습니까?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "패스키로 로그인하시겠습니까?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Padloc에 일치하는 패스키가 없습니다."
+  ],
+  [
+    "Save to",
+    "저장 위치"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "이 보관함에 접근할 수 있는 사람은 누구나 이 패스키로 로그인할 수 있습니다."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "새 항목에 원하는 이름을 지정해 저장하려면 Padloc 확장 프로그램을 다시 로드하고 이 웹사이트를 새로고침하세요."
+  ],
+  [
+    "Working…",
+    "처리 중…"
+  ],
+  [
+    "Use Another Provider",
+    "다른 제공업체 사용"
+  ],
+  [
+    "Extension",
+    "확장 프로그램"
+  ],
+  [
+    "Could not open passkey verification.",
+    "패스키 본인 확인 화면을 열 수 없습니다."
+  ],
+  [
+    "Passkey Verification",
+    "패스키 본인 확인"
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "보기를 전환할 수 없습니다. 다시 시도하세요."
+  ],
+  [
+    "Open Padloc In",
+    "Padloc을 열 위치"
+  ],
+  [
+    "Auto-Fill Button",
+    "자동 완성 버튼"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "도구 모음에서 확장 프로그램 아이콘을 클릭하거나 자동 완성 메뉴에서 ‘Padloc에서 열기’를 선택할 때 Padloc을 열 위치를 선택하세요."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "도구 모음에서 확장 프로그램 아이콘을 클릭할 때 Padloc을 열 위치를 선택하세요."
+  ],
+  [
+    "Popup",
+    "팝업"
+  ],
+  [
+    "Sidebar",
+    "사이드바"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "페이지에서 자동 완성을 지원하는 입력란 옆에 자동 완성 버튼이 표시됩니다. Padloc을 열지 않고도 사용자 이름, 비밀번호, 2FA 코드를 빠르게 입력할 수 있습니다."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "페이지에서 자동 완성을 지원하는 입력란 옆에 자동 완성 버튼이 표시됩니다. 버튼을 누르면 Padloc이 열립니다."
+  ],
+  [
+    "Hide Button",
+    "버튼 숨기기"
+  ],
+  [
+    "Expand on Click",
+    "클릭할 때 펼치기"
+  ],
+  [
+    "Expand on Focus",
+    "입력란에 포커스가 있을 때 펼치기"
+  ],
+  [
+    "Always",
+    "항상"
+  ],
+  [
+    "On focus",
+    "포커스 시"
+  ],
+  [
+    "Autofill From App",
+    "앱에서 자동 완성"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "앱에서 바로 지원되는 입력란에 사용자 이름, 비밀번호, 2FA 코드를 입력합니다."
+  ],
+  [
+    "Enable Auto-Fill",
+    "자동 완성 사용"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "삽입된 로그인 양식"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "이 브라우저에서 삽입된 양식에 부여한 모든 승인을 삭제합니다. 출처가 다른 양식을 채우기 전에 Padloc이 다시 승인을 요청합니다."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "승인을 삭제할 수 없습니다. 다시 시도하세요."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "삽입된 양식에 대한 승인을 삭제했습니다."
+  ],
+  [
+    "Clear Approvals",
+    "승인 삭제"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "잠금이 해제된 보관함에 접근할 수 있는 사람은 누구나 웹사이트에서 본인 확인을 요구하는 경우에도 사용자의 패스키를 사용할 수 있습니다."
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "웹사이트에서 본인 확인을 요구할 때 Padloc이 본인 여부를 확인하는 방법을 선택하세요. 이 설정은 이 브라우저에만 적용되며 Padloc의 잠금을 해제하는 방법에는 영향을 주지 않습니다."
+  ],
+  [
+    "No extra verification",
+    "추가 본인 확인 없음"
+  ],
+  [
+    "Use biometric verification",
+    "생체 인증 사용"
+  ],
+  [
+    "Require Master Password",
+    "마스터 비밀번호 요구"
+  ],
+  [
+    "Badge",
+    "배지"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "도구 모음 아이콘에 일치하는 항목 수를 표시합니다."
+  ],
+  [
+    "Enable Badge",
+    "배지 사용"
   ],
   [
     "Add Authenticator",
@@ -3034,10 +3190,6 @@
   [
     "Save authenticator in Padloc?",
     "인증 수단을 Padloc에 저장하시겠습니까?"
-  ],
-  [
-    "Save to",
-    "저장 위치"
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
@@ -3064,66 +3216,6 @@
     "인증 수단이 저장되었는지 확인할 수 없습니다. 다시 시도하기 전에 보관함을 확인하세요."
   ],
   [
-    "One-Time Password",
-    "일회용 비밀번호"
-  ],
-  [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    "Padloc에서 요청을 완료할 수 없습니다. 보관함을 동기화할 수 있는지 확인하거나 다른 제공업체를 선택하세요."
-  ],
-  [
-    "Saved passkey to {0}.",
-    "{0}에 패스키를 저장했습니다."
-  ],
-  [
-    "Passkey Saved",
-    "패스키 저장 완료"
-  ],
-  [
-    "Open Item",
-    "항목 열기"
-  ],
-  [
-    "Save Passkey",
-    "패스키 저장"
-  ],
-  [
-    "Sign In",
-    "로그인"
-  ],
-  [
-    "Save passkey in Padloc?",
-    "Padloc에 패스키를 저장하시겠습니까?"
-  ],
-  [
-    "Use passkey to sign in?",
-    "패스키로 로그인하시겠습니까?"
-  ],
-  [
-    "No matching passkeys in Padloc.",
-    "Padloc에 일치하는 패스키가 없습니다."
-  ],
-  [
-    "Anyone with access to this vault can sign in with this passkey.",
-    "이 보관함에 접근할 수 있는 사람은 누구나 이 패스키로 로그인할 수 있습니다."
-  ],
-  [
-    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    "새 항목에 원하는 이름을 지정해 저장하려면 Padloc 확장 프로그램을 다시 로드하고 이 웹사이트를 새로고침하세요."
-  ],
-  [
-    "Working…",
-    "처리 중…"
-  ],
-  [
-    "Use Another Provider",
-    "다른 제공업체 사용"
-  ],
-  [
-    "Passkey Verification",
-    "패스키 본인 확인"
-  ],
-  [
     "Verify with Device",
     "기기로 본인 확인"
   ],
@@ -3132,24 +3224,8 @@
     "본인 확인에 실패했습니다. 다시 시도하세요."
   ],
   [
-    "No extra verification",
-    "추가 본인 확인 없음"
-  ],
-  [
-    "Use biometric verification",
-    "생체 인증 사용"
-  ],
-  [
-    "Require Master Password",
-    "마스터 비밀번호 요구"
-  ],
-  [
     "Verify to create a passkey",
     "패스키를 만들려면 본인 확인을 진행하세요"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "잠금이 해제된 보관함에 접근할 수 있는 사람은 누구나 웹사이트에서 본인 확인을 요구하는 경우에도 사용자의 패스키를 사용할 수 있습니다."
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -3166,6 +3242,10 @@
   [
     "Enable Device Verification",
     "기기를 통한 본인 확인 사용"
+  ],
+  [
+    "Open in popup",
+    "팝업에서 열기"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3258,10 +3338,6 @@
   [
     "Unknown Location",
     "알 수 없는 위치"
-  ],
-  [
-    "Changes",
-    "변경 사항"
   ],
   [
     "Object",
@@ -3384,6 +3460,10 @@
     "{0} 주소로 이메일을 보내지 못했습니다."
   ],
   [
+    "Password",
+    "비밀번호"
+  ],
+  [
     "URL",
     "URL"
   ],
@@ -3414,6 +3494,10 @@
   [
     "Richtext / Markdown",
     "서식 있는 텍스트 / Markdown"
+  ],
+  [
+    "One-Time Password",
+    "일회용 비밀번호"
   ],
   [
     "Website / App",
@@ -3594,10 +3678,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Padloc을 열어 공유받은 보관함을 확인하세요."
-  ],
-  [
-    "Open Padloc",
-    "Padloc 열기"
   ],
   [
     "If this was you, no action is needed.",
@@ -3864,174 +3944,6 @@
     "요청을 처리하는 중에 문제가 발생했습니다. 담당 팀에 알렸으며 최대한 빨리 문제를 해결하겠습니다."
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    "생체 인증 잠금 해제를 사용할 수 없습니다. 먼저 설정 > 보안에서 활성화하세요."
-  ],
-  [
-    "Could not start biometric unlock.",
-    "생체 인증 잠금 해제를 시작하지 못했습니다."
-  ],
-  [
-    "Save or cancel your changes before switching views.",
-    "보기를 전환하기 전에 변경 사항을 저장하거나 취소하세요."
-  ],
-  [
-    "Please Log In",
-    "로그인하세요"
-  ],
-  [
-    "Matching items: {0}",
-    "일치하는 항목: {0}개"
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    "일치하는 항목: {0}개(보려면 잠금 해제)"
-  ],
-  [
-    "Create New Item",
-    "새 항목 만들기"
-  ],
-  [
-    "Current Tab",
-    "현재 탭"
-  ],
-  [
-    "Fill Field",
-    "필드 입력"
-  ],
-  [
-    "Auto Fill",
-    "자동 완성"
-  ],
-  [
-    "Fill",
-    "입력"
-  ],
-  [
-    "No matching accounts",
-    "일치하는 계정 없음"
-  ],
-  [
-    "Extension",
-    "확장 프로그램"
-  ],
-  [
-    "Could not open passkey verification.",
-    "패스키 본인 확인 화면을 열 수 없습니다."
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "보기를 전환할 수 없습니다. 다시 시도하세요."
-  ],
-  [
-    "Open Padloc In",
-    "Padloc을 열 위치"
-  ],
-  [
-    "Auto-Fill Button",
-    "자동 완성 버튼"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "도구 모음에서 확장 프로그램 아이콘을 클릭하거나 자동 완성 메뉴에서 ‘Padloc에서 열기’를 선택할 때 Padloc을 열 위치를 선택하세요."
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "도구 모음에서 확장 프로그램 아이콘을 클릭할 때 Padloc을 열 위치를 선택하세요."
-  ],
-  [
-    "Popup",
-    "팝업"
-  ],
-  [
-    "Sidebar",
-    "사이드바"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "페이지에서 자동 완성을 지원하는 입력란 옆에 자동 완성 버튼이 표시됩니다. Padloc을 열지 않고도 사용자 이름, 비밀번호, 2FA 코드를 빠르게 입력할 수 있습니다."
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "페이지에서 자동 완성을 지원하는 입력란 옆에 자동 완성 버튼이 표시됩니다. 버튼을 누르면 Padloc이 열립니다."
-  ],
-  [
-    "Hide Button",
-    "버튼 숨기기"
-  ],
-  [
-    "Expand on Click",
-    "클릭할 때 펼치기"
-  ],
-  [
-    "Expand on Focus",
-    "입력란에 포커스가 있을 때 펼치기"
-  ],
-  [
-    "Always",
-    "항상"
-  ],
-  [
-    "On focus",
-    "포커스 시"
-  ],
-  [
-    "Autofill From App",
-    "앱에서 자동 완성"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "앱에서 바로 지원되는 입력란에 사용자 이름, 비밀번호, 2FA 코드를 입력합니다."
-  ],
-  [
-    "Enable Auto-Fill",
-    "자동 완성 사용"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "삽입된 로그인 양식"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "이 브라우저에서 삽입된 양식에 부여한 모든 승인을 삭제합니다. 출처가 다른 양식을 채우기 전에 Padloc이 다시 승인을 요청합니다."
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "승인을 삭제할 수 없습니다. 다시 시도하세요."
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "삽입된 양식에 대한 승인을 삭제했습니다."
-  ],
-  [
-    "Clear Approvals",
-    "승인 삭제"
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "웹사이트에서 본인 확인을 요구할 때 Padloc이 본인 여부를 확인하는 방법을 선택하세요. 이 설정은 이 브라우저에만 적용되며 Padloc의 잠금을 해제하는 방법에는 영향을 주지 않습니다."
-  ],
-  [
-    "Badge",
-    "배지"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "도구 모음 아이콘에 일치하는 항목 수를 표시합니다."
-  ],
-  [
-    "Enable Badge",
-    "배지 사용"
-  ],
-  [
-    "Add Authenticator in Padloc",
-    "Padloc에 인증 수단 추가"
-  ],
-  [
-    "Show autofill options",
-    "자동 완성 옵션 표시"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "이 파일을 공유하지 못했습니다. 파일 크기가 64 MB 이하인지 확인한 후 다시 시도하세요."
   ],
@@ -4190,5 +4102,93 @@
   [
     "Notes",
     "메모"
+  ],
+  [
+    "Use Passkey",
+    "패스키 사용"
+  ],
+  [
+    "Fill {0}",
+    "{0} 입력"
+  ],
+  [
+    "No matching items found",
+    "일치하는 항목이 없습니다"
+  ],
+  [
+    "Create Item",
+    "항목 만들기"
+  ],
+  [
+    "Browse Items",
+    "항목 찾아보기"
+  ],
+  [
+    "View Item",
+    "항목 보기"
+  ],
+  [
+    "Open In Padloc",
+    "Padloc에서 열기"
+  ],
+  [
+    "Fill Login",
+    "로그인 정보 입력"
+  ],
+  [
+    "Auto-Fill Incomplete",
+    "일부 필드가 자동 완성되지 않았습니다"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "양식이 일부만 채워졌습니다. 계속하기 전에 페이지를 확인하세요."
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    "자동 완성 실패"
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    "페이지와 네트워크 연결을 확인한 후 다시 시도하세요."
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "이 페이지에는 출처가 다른 로그인 양식이 삽입되어 있습니다."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "이 양식이 다음 항목의 데이터를 받도록 허용하시겠습니까?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "‘항상 허용’을 선택하면 이 브라우저에서 이 두 사이트가 함께 사용될 때 이 항목의 사용자 이름, 비밀번호, 코드를 입력할 수 있습니다."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "삽입된 양식을 통한 로그인을 허용하시겠습니까?"
+  ],
+  [
+    "Allow Once",
+    "한 번만 허용"
+  ],
+  [
+    "Always Allow",
+    "항상 허용"
+  ],
+  [
+    "Fill password",
+    "비밀번호 입력"
+  ],
+  [
+    "Fill code",
+    "코드 입력"
+  ],
+  [
+    "Fill email",
+    "이메일 입력"
+  ],
+  [
+    "Fill username",
+    "사용자 이름 입력"
   ]
 ]

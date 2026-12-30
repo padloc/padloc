@@ -2928,104 +2928,260 @@
     "Nettsted"
   ],
   [
-    "Auto-Fill Incomplete",
-    "Autoutfylling ikke fullført"
+    "Please Log In",
+    "Logg inn"
   ],
   [
-    "Only part of the form was filled. Check the page before continuing.",
-    "Bare en del av skjemaet ble fylt ut. Sjekk siden før du fortsetter."
+    "Matching items: {0}",
+    "Samsvarende elementer: {0}"
   ],
   [
-    "Couldn’t Auto-Fill",
-    "Autoutfylling mislyktes"
+    "Matching items: {0} (unlock to view)",
+    "Samsvarende elementer: {0} (lås opp for å se dem)"
   ],
   [
-    "Check the page and your connection, then try again.",
-    "Sjekk siden og tilkoblingen din, og prøv på nytt."
+    "Add Authenticator in Padloc",
+    "Legg til autentiseringsmetode i Padloc"
   ],
   [
-    "Use Passkey",
-    "Bruk passnøkkel"
-  ],
-  [
-    "Password",
-    "Passord"
-  ],
-  [
-    "Fill {0}",
-    "Fyll inn {0}"
-  ],
-  [
-    "Open in popup",
-    "Åpne i sprettoppvindu"
+    "Show autofill options",
+    "Vis alternativer for autoutfylling"
   ],
   [
     "Open in sidebar",
     "Åpne i sidepanelet"
   ],
   [
-    "No matching items found",
-    "Fant ingen samsvarende elementer"
+    "Open Padloc",
+    "Åpne Padloc"
   ],
   [
-    "Create Item",
-    "Opprett element"
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biometrisk opplåsing er ikke tilgjengelig. Aktiver den først under Innstillinger > Sikkerhet."
   ],
   [
-    "Browse Items",
-    "Bla gjennom elementer"
+    "Could not start biometric unlock.",
+    "Kunne ikke starte biometrisk opplåsing."
   ],
   [
-    "View Item",
-    "Vis element"
+    "Save or cancel your changes before switching views.",
+    "Lagre eller forkast endringene før du bytter visning."
   ],
   [
-    "Open In Padloc",
-    "Åpne i Padloc"
+    "Changes",
+    "Endringer"
   ],
   [
-    "Fill Login",
-    "Fyll inn innloggingsdata"
+    "Create New Item",
+    "Opprett nytt element"
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "Denne siden har et innebygd innloggingsskjema fra en annen opprinnelse."
+    "Current Tab",
+    "Gjeldende fane"
   ],
   [
-    "Allow this form to receive data from the following item?",
-    "Vil du la dette skjemaet motta data fra følgende element?"
+    "Fill Field",
+    "Fyll ut felt"
   ],
   [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "Med «Tillat alltid» kan du fylle inn brukernavn, passord og koder fra dette elementet for denne kombinasjonen av to nettsteder i denne nettleseren."
+    "Auto Fill",
+    "Autoutfylling"
   ],
   [
-    "Allow embedded sign-in?",
-    "Tillate innlogging via det innebygde skjemaet?"
+    "Sign In",
+    "Logg inn"
   ],
   [
-    "Allow Once",
-    "Tillat én gang"
+    "Fill",
+    "Fyll ut"
   ],
   [
-    "Always Allow",
-    "Tillat alltid"
+    "No matching accounts",
+    "Ingen samsvarende kontoer"
   ],
   [
-    "Fill password",
-    "Fyll inn passord"
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc kunne ikke fullføre forespørselen. Kontroller at hvelvet kan synkroniseres, eller velg en annen leverandør."
   ],
   [
-    "Fill code",
-    "Fyll inn kode"
+    "Saved passkey to {0}.",
+    "Passnøkkelen er lagret i {0}."
   ],
   [
-    "Fill email",
-    "Fyll inn e-postadresse"
+    "Passkey Saved",
+    "Passnøkkelen er lagret"
   ],
   [
-    "Fill username",
-    "Fyll inn brukernavn"
+    "Open Item",
+    "Åpne element"
+  ],
+  [
+    "Save Passkey",
+    "Lagre passnøkkel"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "Vil du lagre passnøkkelen i Padloc?"
+  ],
+  [
+    "Use passkey to sign in?",
+    "Vil du logge inn med en passnøkkel?"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Ingen samsvarende passnøkler i Padloc."
+  ],
+  [
+    "Save to",
+    "Lagre i"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "Alle med tilgang til hvelvet kan logge inn med denne passnøkkelen."
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "Last inn Padloc-utvidelsen på nytt og oppdater denne nettsiden for å lagre et nytt element med et selvvalgt navn."
+  ],
+  [
+    "Working…",
+    "Jobber…"
+  ],
+  [
+    "Use Another Provider",
+    "Bruk en annen leverandør"
+  ],
+  [
+    "Extension",
+    "Utvidelse"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Kunne ikke åpne bekreftelse av passnøkler."
+  ],
+  [
+    "Passkey Verification",
+    "Bekreftelse av passnøkler"
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Kunne ikke bytte visning. Prøv på nytt."
+  ],
+  [
+    "Open Padloc In",
+    "Åpne Padloc i"
+  ],
+  [
+    "Auto-Fill Button",
+    "Knapp for autoutfylling"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Velg hvor Padloc skal åpnes når du klikker på utvidelsesikonet på verktøylinjen eller velger «Åpne i Padloc» i menyen for autoutfylling."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Velg hvor Padloc skal åpnes når du klikker på utvidelsesikonet på verktøylinjen."
+  ],
+  [
+    "Popup",
+    "Sprettoppvindu"
+  ],
+  [
+    "Sidebar",
+    "Sidepanel"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Knappen for autoutfylling vises ved siden av støttede felt på siden. Du kan raskt fylle inn brukernavn, passord og 2FA-koder uten å åpne Padloc."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Knappen for autoutfylling vises ved siden av støttede felt på siden og åpner Padloc."
+  ],
+  [
+    "Hide Button",
+    "Skjul knapp"
+  ],
+  [
+    "Expand on Click",
+    "Utvid ved klikk"
+  ],
+  [
+    "Expand on Focus",
+    "Utvid ved fokus"
+  ],
+  [
+    "Always",
+    "Alltid"
+  ],
+  [
+    "On focus",
+    "Ved fokus"
+  ],
+  [
+    "Autofill From App",
+    "Autoutfylling fra appen"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Fyll inn brukernavn, passord og 2FA-koder i støttede felt fra appen."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Aktiver autoutfylling"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Innebygde innloggingsskjemaer"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Fjern alle godkjenninger for innebygde skjemaer i denne nettleseren. Padloc spør på nytt før et skjema fra en annen opprinnelse fylles ut."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Kunne ikke fjerne godkjenningene. Prøv på nytt."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Godkjenningene for innebygde skjemaer er fjernet."
+  ],
+  [
+    "Clear Approvals",
+    "Fjern godkjenninger"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Alle med tilgang til det ulåste hvelvet ditt kan bruke passnøklene dine, selv når et nettsted krever bekreftelse."
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Velg hvordan Padloc bekrefter identiteten din når et nettsted krever det. Innstillingen gjelder bare for denne nettleseren og endrer ikke hvordan du låser opp Padloc."
+  ],
+  [
+    "No extra verification",
+    "Ingen ekstra bekreftelse"
+  ],
+  [
+    "Use biometric verification",
+    "Bruk biometrisk bekreftelse"
+  ],
+  [
+    "Require Master Password",
+    "Krev hovedpassord"
+  ],
+  [
+    "Badge",
+    "Merke"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Vis antall samsvarende elementer på ikonet på verktøylinjen."
+  ],
+  [
+    "Enable Badge",
+    "Vis merke"
   ],
   [
     "Add Authenticator",
@@ -3034,10 +3190,6 @@
   [
     "Save authenticator in Padloc?",
     "Lagre autentiseringsmetoden i Padloc?"
-  ],
-  [
-    "Save to",
-    "Lagre i"
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
@@ -3064,66 +3216,6 @@
     "Kunne ikke bekrefte at autentiseringsmetoden ble lagret. Sjekk hvelvet før du prøver på nytt."
   ],
   [
-    "One-Time Password",
-    "Engangspassord"
-  ],
-  [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    "Padloc kunne ikke fullføre forespørselen. Kontroller at hvelvet kan synkroniseres, eller velg en annen leverandør."
-  ],
-  [
-    "Saved passkey to {0}.",
-    "Passnøkkelen er lagret i {0}."
-  ],
-  [
-    "Passkey Saved",
-    "Passnøkkelen er lagret"
-  ],
-  [
-    "Open Item",
-    "Åpne element"
-  ],
-  [
-    "Save Passkey",
-    "Lagre passnøkkel"
-  ],
-  [
-    "Sign In",
-    "Logg inn"
-  ],
-  [
-    "Save passkey in Padloc?",
-    "Vil du lagre passnøkkelen i Padloc?"
-  ],
-  [
-    "Use passkey to sign in?",
-    "Vil du logge inn med en passnøkkel?"
-  ],
-  [
-    "No matching passkeys in Padloc.",
-    "Ingen samsvarende passnøkler i Padloc."
-  ],
-  [
-    "Anyone with access to this vault can sign in with this passkey.",
-    "Alle med tilgang til hvelvet kan logge inn med denne passnøkkelen."
-  ],
-  [
-    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    "Last inn Padloc-utvidelsen på nytt og oppdater denne nettsiden for å lagre et nytt element med et selvvalgt navn."
-  ],
-  [
-    "Working…",
-    "Jobber…"
-  ],
-  [
-    "Use Another Provider",
-    "Bruk en annen leverandør"
-  ],
-  [
-    "Passkey Verification",
-    "Bekreftelse av passnøkler"
-  ],
-  [
     "Verify with Device",
     "Bekreft med enheten"
   ],
@@ -3132,24 +3224,8 @@
     "Bekreftelsen mislyktes. Prøv på nytt."
   ],
   [
-    "No extra verification",
-    "Ingen ekstra bekreftelse"
-  ],
-  [
-    "Use biometric verification",
-    "Bruk biometrisk bekreftelse"
-  ],
-  [
-    "Require Master Password",
-    "Krev hovedpassord"
-  ],
-  [
     "Verify to create a passkey",
     "Bekreft identiteten din for å opprette en passnøkkel"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "Alle med tilgang til det ulåste hvelvet ditt kan bruke passnøklene dine, selv når et nettsted krever bekreftelse."
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -3166,6 +3242,10 @@
   [
     "Enable Device Verification",
     "Aktiver bekreftelse med enheten"
+  ],
+  [
+    "Open in popup",
+    "Åpne i sprettoppvindu"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3258,10 +3338,6 @@
   [
     "Unknown Location",
     "Ukjent sted"
-  ],
-  [
-    "Changes",
-    "Endringer"
   ],
   [
     "Object",
@@ -3384,6 +3460,10 @@
     "Kunne ikke sende e-post til {0}."
   ],
   [
+    "Password",
+    "Passord"
+  ],
+  [
     "URL",
     "URL"
   ],
@@ -3414,6 +3494,10 @@
   [
     "Richtext / Markdown",
     "Formatert tekst / Markdown"
+  ],
+  [
+    "One-Time Password",
+    "Engangspassord"
   ],
   [
     "Website / App",
@@ -3594,10 +3678,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Åpne Padloc for å se hvelvene som er delt med deg."
-  ],
-  [
-    "Open Padloc",
-    "Åpne Padloc"
   ],
   [
     "If this was you, no action is needed.",
@@ -3864,174 +3944,6 @@
     "Noe gikk galt da vi behandlet forespørselen din. Teamet vårt har fått beskjed og vil løse problemet så snart som mulig."
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    "Biometrisk opplåsing er ikke tilgjengelig. Aktiver den først under Innstillinger > Sikkerhet."
-  ],
-  [
-    "Could not start biometric unlock.",
-    "Kunne ikke starte biometrisk opplåsing."
-  ],
-  [
-    "Save or cancel your changes before switching views.",
-    "Lagre eller forkast endringene før du bytter visning."
-  ],
-  [
-    "Please Log In",
-    "Logg inn"
-  ],
-  [
-    "Matching items: {0}",
-    "Samsvarende elementer: {0}"
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    "Samsvarende elementer: {0} (lås opp for å se dem)"
-  ],
-  [
-    "Create New Item",
-    "Opprett nytt element"
-  ],
-  [
-    "Current Tab",
-    "Gjeldende fane"
-  ],
-  [
-    "Fill Field",
-    "Fyll ut felt"
-  ],
-  [
-    "Auto Fill",
-    "Autoutfylling"
-  ],
-  [
-    "Fill",
-    "Fyll ut"
-  ],
-  [
-    "No matching accounts",
-    "Ingen samsvarende kontoer"
-  ],
-  [
-    "Extension",
-    "Utvidelse"
-  ],
-  [
-    "Could not open passkey verification.",
-    "Kunne ikke åpne bekreftelse av passnøkler."
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "Kunne ikke bytte visning. Prøv på nytt."
-  ],
-  [
-    "Open Padloc In",
-    "Åpne Padloc i"
-  ],
-  [
-    "Auto-Fill Button",
-    "Knapp for autoutfylling"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "Velg hvor Padloc skal åpnes når du klikker på utvidelsesikonet på verktøylinjen eller velger «Åpne i Padloc» i menyen for autoutfylling."
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "Velg hvor Padloc skal åpnes når du klikker på utvidelsesikonet på verktøylinjen."
-  ],
-  [
-    "Popup",
-    "Sprettoppvindu"
-  ],
-  [
-    "Sidebar",
-    "Sidepanel"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "Knappen for autoutfylling vises ved siden av støttede felt på siden. Du kan raskt fylle inn brukernavn, passord og 2FA-koder uten å åpne Padloc."
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "Knappen for autoutfylling vises ved siden av støttede felt på siden og åpner Padloc."
-  ],
-  [
-    "Hide Button",
-    "Skjul knapp"
-  ],
-  [
-    "Expand on Click",
-    "Utvid ved klikk"
-  ],
-  [
-    "Expand on Focus",
-    "Utvid ved fokus"
-  ],
-  [
-    "Always",
-    "Alltid"
-  ],
-  [
-    "On focus",
-    "Ved fokus"
-  ],
-  [
-    "Autofill From App",
-    "Autoutfylling fra appen"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "Fyll inn brukernavn, passord og 2FA-koder i støttede felt fra appen."
-  ],
-  [
-    "Enable Auto-Fill",
-    "Aktiver autoutfylling"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "Innebygde innloggingsskjemaer"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "Fjern alle godkjenninger for innebygde skjemaer i denne nettleseren. Padloc spør på nytt før et skjema fra en annen opprinnelse fylles ut."
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "Kunne ikke fjerne godkjenningene. Prøv på nytt."
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "Godkjenningene for innebygde skjemaer er fjernet."
-  ],
-  [
-    "Clear Approvals",
-    "Fjern godkjenninger"
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "Velg hvordan Padloc bekrefter identiteten din når et nettsted krever det. Innstillingen gjelder bare for denne nettleseren og endrer ikke hvordan du låser opp Padloc."
-  ],
-  [
-    "Badge",
-    "Merke"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "Vis antall samsvarende elementer på ikonet på verktøylinjen."
-  ],
-  [
-    "Enable Badge",
-    "Vis merke"
-  ],
-  [
-    "Add Authenticator in Padloc",
-    "Legg til autentiseringsmetode i Padloc"
-  ],
-  [
-    "Show autofill options",
-    "Vis alternativer for autoutfylling"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Kunne ikke dele filen. Prøv igjen. Filer kan ikke være større enn 64 MB."
   ],
@@ -4190,5 +4102,93 @@
   [
     "Notes",
     "Notater"
+  ],
+  [
+    "Use Passkey",
+    "Bruk passnøkkel"
+  ],
+  [
+    "Fill {0}",
+    "Fyll inn {0}"
+  ],
+  [
+    "No matching items found",
+    "Fant ingen samsvarende elementer"
+  ],
+  [
+    "Create Item",
+    "Opprett element"
+  ],
+  [
+    "Browse Items",
+    "Bla gjennom elementer"
+  ],
+  [
+    "View Item",
+    "Vis element"
+  ],
+  [
+    "Open In Padloc",
+    "Åpne i Padloc"
+  ],
+  [
+    "Fill Login",
+    "Fyll inn innloggingsdata"
+  ],
+  [
+    "Auto-Fill Incomplete",
+    "Autoutfylling ikke fullført"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Bare en del av skjemaet ble fylt ut. Sjekk siden før du fortsetter."
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    "Autoutfylling mislyktes"
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    "Sjekk siden og tilkoblingen din, og prøv på nytt."
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "Denne siden har et innebygd innloggingsskjema fra en annen opprinnelse."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Vil du la dette skjemaet motta data fra følgende element?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Med «Tillat alltid» kan du fylle inn brukernavn, passord og koder fra dette elementet for denne kombinasjonen av to nettsteder i denne nettleseren."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Tillate innlogging via det innebygde skjemaet?"
+  ],
+  [
+    "Allow Once",
+    "Tillat én gang"
+  ],
+  [
+    "Always Allow",
+    "Tillat alltid"
+  ],
+  [
+    "Fill password",
+    "Fyll inn passord"
+  ],
+  [
+    "Fill code",
+    "Fyll inn kode"
+  ],
+  [
+    "Fill email",
+    "Fyll inn e-postadresse"
+  ],
+  [
+    "Fill username",
+    "Fyll inn brukernavn"
   ]
 ]

@@ -12,8 +12,8 @@ import { Vault } from "@padloc/core/src/vault";
 import { matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { suite, test } from "mocha";
 import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
-import { PasskeyProvider } from "../src/passkeys/provider";
-import { createPasskey, usePasskey } from "../src/passkeys/credential";
+import { PasskeyProvider } from "../src/background/passkeys/provider";
+import { createPasskey, usePasskey } from "../src/background/passkeys/credential";
 import {
     ApprovalDetails,
     CeremonyResult,
@@ -25,7 +25,7 @@ import {
     passkeyOrigin,
     relyingParty,
     toBase64Url,
-} from "../src/passkeys/protocol";
+} from "../src/lib/passkeys/protocol";
 
 suite("Website passkey credentials", () => {
     test("binds Firefox and Safari requests to the sender origin without relaxing Chromium lifecycle checks", () => {

@@ -2928,104 +2928,260 @@
     "網站"
   ],
   [
-    "Auto-Fill Incomplete",
-    "自動填寫未完成"
+    "Please Log In",
+    "請登入"
   ],
   [
-    "Only part of the form was filled. Check the page before continuing.",
-    "表單只填寫了一部分。請先檢查頁面再繼續。"
+    "Matching items: {0}",
+    "符合的項目：{0} 個"
   ],
   [
-    "Couldn’t Auto-Fill",
-    "自動填寫失敗"
+    "Matching items: {0} (unlock to view)",
+    "符合的項目：{0} 個（解鎖後即可查看）"
   ],
   [
-    "Check the page and your connection, then try again.",
-    "請檢查網頁和網路連線，然後再試一次。"
+    "Add Authenticator in Padloc",
+    "在 Padloc 中新增驗證器"
   ],
   [
-    "Use Passkey",
-    "使用通行密鑰"
-  ],
-  [
-    "Password",
-    "密碼"
-  ],
-  [
-    "Fill {0}",
-    "填入{0}"
-  ],
-  [
-    "Open in popup",
-    "在彈出式視窗中開啟"
+    "Show autofill options",
+    "顯示自動填寫選項"
   ],
   [
     "Open in sidebar",
     "在側邊欄開啟"
   ],
   [
-    "No matching items found",
-    "找不到相符的項目"
+    "Open Padloc",
+    "開啟 Padloc"
   ],
   [
-    "Create Item",
-    "建立項目"
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "無法使用生物辨識解鎖。請先在「設定」→「安全」中啟用此功能。"
   ],
   [
-    "Browse Items",
-    "瀏覽項目"
+    "Could not start biometric unlock.",
+    "無法啟動生物辨識解鎖。"
   ],
   [
-    "View Item",
-    "檢視項目"
+    "Save or cancel your changes before switching views.",
+    "切換檢視模式前，請先儲存或捨棄變更。"
   ],
   [
-    "Open In Padloc",
-    "在 Padloc 中開啟"
+    "Changes",
+    "變更"
   ],
   [
-    "Fill Login",
-    "填入登入資訊"
+    "Create New Item",
+    "建立新項目"
   ],
   [
-    "This page embeds a sign-in form from another origin.",
-    "此網頁嵌入了來自其他來源的登入表單。"
+    "Current Tab",
+    "目前的分頁"
   ],
   [
-    "Allow this form to receive data from the following item?",
-    "允許此表單接收下列項目的資料嗎？"
+    "Fill Field",
+    "填入欄位"
   ],
   [
-    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
-    "選取「一律允許」後，您就能在此瀏覽器中針對這兩個網站的組合，填入此項目的使用者名稱、密碼和驗證碼。"
+    "Auto Fill",
+    "自動填寫"
   ],
   [
-    "Allow embedded sign-in?",
-    "允許透過嵌入式表單登入嗎？"
+    "Sign In",
+    "登入"
   ],
   [
-    "Allow Once",
-    "允許一次"
+    "Fill",
+    "填入"
   ],
   [
-    "Always Allow",
-    "一律允許"
+    "No matching accounts",
+    "找不到相符的帳號"
   ],
   [
-    "Fill password",
-    "填入密碼"
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc 無法完成要求。請確認密碼庫能否同步，或選擇其他提供者。"
   ],
   [
-    "Fill code",
-    "填入驗證碼"
+    "Saved passkey to {0}.",
+    "通行密鑰已儲存至 {0}。"
   ],
   [
-    "Fill email",
-    "填入電子郵件地址"
+    "Passkey Saved",
+    "已儲存通行密鑰"
   ],
   [
-    "Fill username",
-    "填入使用者名稱"
+    "Open Item",
+    "開啟項目"
+  ],
+  [
+    "Save Passkey",
+    "儲存通行密鑰"
+  ],
+  [
+    "Save passkey in Padloc?",
+    "要將通行密鑰儲存到 Padloc 嗎？"
+  ],
+  [
+    "Use passkey to sign in?",
+    "要使用通行密鑰登入嗎？"
+  ],
+  [
+    "No matching passkeys in Padloc.",
+    "Padloc 中沒有相符的通行密鑰。"
+  ],
+  [
+    "Save to",
+    "儲存至"
+  ],
+  [
+    "Anyone with access to this vault can sign in with this passkey.",
+    "所有能存取此密碼庫的人都能使用這把通行密鑰登入。"
+  ],
+  [
+    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
+    "請重新載入 Padloc 擴充功能並重新整理此網站，以自訂名稱儲存新項目。"
+  ],
+  [
+    "Working…",
+    "處理中…"
+  ],
+  [
+    "Use Another Provider",
+    "使用其他提供者"
+  ],
+  [
+    "Extension",
+    "擴充功能"
+  ],
+  [
+    "Could not open passkey verification.",
+    "無法開啟通行密鑰驗證視窗。"
+  ],
+  [
+    "Passkey Verification",
+    "通行密鑰驗證"
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "無法切換檢視模式。請再試一次。"
+  ],
+  [
+    "Open Padloc In",
+    "Padloc 開啟方式"
+  ],
+  [
+    "Auto-Fill Button",
+    "自動填寫按鈕"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "選擇您按一下工具列上的擴充功能圖示，或從自動填寫選單選取「在 Padloc 中開啟」時，要在哪裡開啟 Padloc。"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "選擇您按一下工具列上的擴充功能圖示時，要在哪裡開啟 Padloc。"
+  ],
+  [
+    "Popup",
+    "彈出式視窗"
+  ],
+  [
+    "Sidebar",
+    "側邊欄"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "自動填寫按鈕會顯示在網頁上支援的輸入欄位旁。您不必開啟 Padloc，就能快速填入使用者名稱、密碼和雙因素驗證（2FA）碼。"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "自動填寫按鈕會顯示在網頁上支援的輸入欄位旁，按一下即可開啟 Padloc。"
+  ],
+  [
+    "Hide Button",
+    "隱藏按鈕"
+  ],
+  [
+    "Expand on Click",
+    "按一下時展開"
+  ],
+  [
+    "Expand on Focus",
+    "欄位取得焦點時展開"
+  ],
+  [
+    "Always",
+    "一律顯示"
+  ],
+  [
+    "On focus",
+    "取得焦點時"
+  ],
+  [
+    "Autofill From App",
+    "從應用程式自動填寫"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "直接從應用程式將使用者名稱、密碼和雙因素驗證（2FA）碼填入支援的欄位。"
+  ],
+  [
+    "Enable Auto-Fill",
+    "啟用自動填寫"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "嵌入式登入表單"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "清除此瀏覽器中對嵌入式表單的所有授權。下次填寫來自不同來源的表單前，Padloc 會再次詢問您是否允許。"
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "無法清除授權。請再試一次。"
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "已清除嵌入式表單的授權。"
+  ],
+  [
+    "Clear Approvals",
+    "清除授權"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "任何能存取您已解鎖密碼庫的人都能使用您的通行密鑰，即使網站要求驗證身分也一樣。"
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "選擇網站要求驗證身分時，Padloc 要如何驗證您的身分。此設定僅適用於目前的瀏覽器，不會改變您解鎖 Padloc 的方式。"
+  ],
+  [
+    "No extra verification",
+    "無須額外驗證"
+  ],
+  [
+    "Use biometric verification",
+    "使用生物辨識驗證"
+  ],
+  [
+    "Require Master Password",
+    "要求輸入主密碼"
+  ],
+  [
+    "Badge",
+    "角標"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "在工具列圖示上顯示相符的項目數量。"
+  ],
+  [
+    "Enable Badge",
+    "啟用角標"
   ],
   [
     "Add Authenticator",
@@ -3034,10 +3190,6 @@
   [
     "Save authenticator in Padloc?",
     "要將驗證器儲存到 Padloc 嗎？"
-  ],
-  [
-    "Save to",
-    "儲存至"
   ],
   [
     "Everyone with access to this shared vault will be able to generate codes.",
@@ -3064,66 +3216,6 @@
     "無法確認是否已儲存驗證器。請先檢查您的密碼庫，再試一次。"
   ],
   [
-    "One-Time Password",
-    "一次性密碼"
-  ],
-  [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    "Padloc 無法完成要求。請確認密碼庫能否同步，或選擇其他提供者。"
-  ],
-  [
-    "Saved passkey to {0}.",
-    "通行密鑰已儲存至 {0}。"
-  ],
-  [
-    "Passkey Saved",
-    "已儲存通行密鑰"
-  ],
-  [
-    "Open Item",
-    "開啟項目"
-  ],
-  [
-    "Save Passkey",
-    "儲存通行密鑰"
-  ],
-  [
-    "Sign In",
-    "登入"
-  ],
-  [
-    "Save passkey in Padloc?",
-    "要將通行密鑰儲存到 Padloc 嗎？"
-  ],
-  [
-    "Use passkey to sign in?",
-    "要使用通行密鑰登入嗎？"
-  ],
-  [
-    "No matching passkeys in Padloc.",
-    "Padloc 中沒有相符的通行密鑰。"
-  ],
-  [
-    "Anyone with access to this vault can sign in with this passkey.",
-    "所有能存取此密碼庫的人都能使用這把通行密鑰登入。"
-  ],
-  [
-    "Reload the Padloc extension and refresh this website to save a new item with a custom name.",
-    "請重新載入 Padloc 擴充功能並重新整理此網站，以自訂名稱儲存新項目。"
-  ],
-  [
-    "Working…",
-    "處理中…"
-  ],
-  [
-    "Use Another Provider",
-    "使用其他提供者"
-  ],
-  [
-    "Passkey Verification",
-    "通行密鑰驗證"
-  ],
-  [
     "Verify with Device",
     "使用裝置驗證"
   ],
@@ -3132,24 +3224,8 @@
     "驗證失敗。請再試一次。"
   ],
   [
-    "No extra verification",
-    "無須額外驗證"
-  ],
-  [
-    "Use biometric verification",
-    "使用生物辨識驗證"
-  ],
-  [
-    "Require Master Password",
-    "要求輸入主密碼"
-  ],
-  [
     "Verify to create a passkey",
     "驗證身分以建立通行密鑰"
-  ],
-  [
-    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
-    "任何能存取您已解鎖密碼庫的人都能使用您的通行密鑰，即使網站要求驗證身分也一樣。"
   ],
   [
     "Use your device to verify passkey requests in this browser.",
@@ -3166,6 +3242,10 @@
   [
     "Enable Device Verification",
     "啟用裝置驗證"
+  ],
+  [
+    "Open in popup",
+    "在彈出式視窗中開啟"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3258,10 +3338,6 @@
   [
     "Unknown Location",
     "未知位置"
-  ],
-  [
-    "Changes",
-    "變更"
   ],
   [
     "Object",
@@ -3384,6 +3460,10 @@
     "無法寄送電子郵件至 {0}。"
   ],
   [
+    "Password",
+    "密碼"
+  ],
+  [
     "URL",
     "網址"
   ],
@@ -3414,6 +3494,10 @@
   [
     "Richtext / Markdown",
     "富文字 / Markdown"
+  ],
+  [
+    "One-Time Password",
+    "一次性密碼"
   ],
   [
     "Website / App",
@@ -3594,10 +3678,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "開啟 Padloc 即可查看與您共享的密碼庫。"
-  ],
-  [
-    "Open Padloc",
-    "開啟 Padloc"
   ],
   [
     "If this was you, no action is needed.",
@@ -3864,174 +3944,6 @@
     "處理您的請求時發生錯誤。我們的團隊已收到通知，會盡快解決問題！"
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    "無法使用生物辨識解鎖。請先在「設定」→「安全」中啟用此功能。"
-  ],
-  [
-    "Could not start biometric unlock.",
-    "無法啟動生物辨識解鎖。"
-  ],
-  [
-    "Save or cancel your changes before switching views.",
-    "切換檢視模式前，請先儲存或捨棄變更。"
-  ],
-  [
-    "Please Log In",
-    "請登入"
-  ],
-  [
-    "Matching items: {0}",
-    "符合的項目：{0} 個"
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    "符合的項目：{0} 個（解鎖後即可查看）"
-  ],
-  [
-    "Create New Item",
-    "建立新項目"
-  ],
-  [
-    "Current Tab",
-    "目前的分頁"
-  ],
-  [
-    "Fill Field",
-    "填入欄位"
-  ],
-  [
-    "Auto Fill",
-    "自動填寫"
-  ],
-  [
-    "Fill",
-    "填入"
-  ],
-  [
-    "No matching accounts",
-    "找不到相符的帳號"
-  ],
-  [
-    "Extension",
-    "擴充功能"
-  ],
-  [
-    "Could not open passkey verification.",
-    "無法開啟通行密鑰驗證視窗。"
-  ],
-  [
-    "Could not switch views. Please try again.",
-    "無法切換檢視模式。請再試一次。"
-  ],
-  [
-    "Open Padloc In",
-    "Padloc 開啟方式"
-  ],
-  [
-    "Auto-Fill Button",
-    "自動填寫按鈕"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
-    "選擇您按一下工具列上的擴充功能圖示，或從自動填寫選單選取「在 Padloc 中開啟」時，要在哪裡開啟 Padloc。"
-  ],
-  [
-    "Choose where Padloc should open when you click the extension icon in the toolbar.",
-    "選擇您按一下工具列上的擴充功能圖示時，要在哪裡開啟 Padloc。"
-  ],
-  [
-    "Popup",
-    "彈出式視窗"
-  ],
-  [
-    "Sidebar",
-    "側邊欄"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
-    "自動填寫按鈕會顯示在網頁上支援的輸入欄位旁。您不必開啟 Padloc，就能快速填入使用者名稱、密碼和雙因素驗證（2FA）碼。"
-  ],
-  [
-    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
-    "自動填寫按鈕會顯示在網頁上支援的輸入欄位旁，按一下即可開啟 Padloc。"
-  ],
-  [
-    "Hide Button",
-    "隱藏按鈕"
-  ],
-  [
-    "Expand on Click",
-    "按一下時展開"
-  ],
-  [
-    "Expand on Focus",
-    "欄位取得焦點時展開"
-  ],
-  [
-    "Always",
-    "一律顯示"
-  ],
-  [
-    "On focus",
-    "取得焦點時"
-  ],
-  [
-    "Autofill From App",
-    "從應用程式自動填寫"
-  ],
-  [
-    "Fill supported usernames, passwords and 2FA codes from within the app.",
-    "直接從應用程式將使用者名稱、密碼和雙因素驗證（2FA）碼填入支援的欄位。"
-  ],
-  [
-    "Enable Auto-Fill",
-    "啟用自動填寫"
-  ],
-  [
-    "Embedded Sign-In Forms",
-    "嵌入式登入表單"
-  ],
-  [
-    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
-    "清除此瀏覽器中對嵌入式表單的所有授權。下次填寫來自不同來源的表單前，Padloc 會再次詢問您是否允許。"
-  ],
-  [
-    "Could not clear approvals. Please try again.",
-    "無法清除授權。請再試一次。"
-  ],
-  [
-    "Embedded form approvals cleared.",
-    "已清除嵌入式表單的授權。"
-  ],
-  [
-    "Clear Approvals",
-    "清除授權"
-  ],
-  [
-    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
-    "選擇網站要求驗證身分時，Padloc 要如何驗證您的身分。此設定僅適用於目前的瀏覽器，不會改變您解鎖 Padloc 的方式。"
-  ],
-  [
-    "Badge",
-    "角標"
-  ],
-  [
-    "Show the number of matching items on the toolbar icon.",
-    "在工具列圖示上顯示相符的項目數量。"
-  ],
-  [
-    "Enable Badge",
-    "啟用角標"
-  ],
-  [
-    "Add Authenticator in Padloc",
-    "在 Padloc 中新增驗證器"
-  ],
-  [
-    "Show autofill options",
-    "顯示自動填寫選項"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "無法分享此檔案。請確認檔案大小未超過 64 MB，然後再試一次。"
   ],
@@ -4190,5 +4102,93 @@
   [
     "Notes",
     "筆記"
+  ],
+  [
+    "Use Passkey",
+    "使用通行密鑰"
+  ],
+  [
+    "Fill {0}",
+    "填入{0}"
+  ],
+  [
+    "No matching items found",
+    "找不到相符的項目"
+  ],
+  [
+    "Create Item",
+    "建立項目"
+  ],
+  [
+    "Browse Items",
+    "瀏覽項目"
+  ],
+  [
+    "View Item",
+    "檢視項目"
+  ],
+  [
+    "Open In Padloc",
+    "在 Padloc 中開啟"
+  ],
+  [
+    "Fill Login",
+    "填入登入資訊"
+  ],
+  [
+    "Auto-Fill Incomplete",
+    "自動填寫未完成"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "表單只填寫了一部分。請先檢查頁面再繼續。"
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    "自動填寫失敗"
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    "請檢查網頁和網路連線，然後再試一次。"
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "此網頁嵌入了來自其他來源的登入表單。"
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "允許此表單接收下列項目的資料嗎？"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "選取「一律允許」後，您就能在此瀏覽器中針對這兩個網站的組合，填入此項目的使用者名稱、密碼和驗證碼。"
+  ],
+  [
+    "Allow embedded sign-in?",
+    "允許透過嵌入式表單登入嗎？"
+  ],
+  [
+    "Allow Once",
+    "允許一次"
+  ],
+  [
+    "Always Allow",
+    "一律允許"
+  ],
+  [
+    "Fill password",
+    "填入密碼"
+  ],
+  [
+    "Fill code",
+    "填入驗證碼"
+  ],
+  [
+    "Fill email",
+    "填入電子郵件地址"
+  ],
+  [
+    "Fill username",
+    "填入使用者名稱"
   ]
 ]

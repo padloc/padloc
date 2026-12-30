@@ -1,4 +1,4 @@
-import { createViewSwitcher, persistentRoute } from "../src/view";
+import { createViewSwitcher, persistentRoute } from "../src/lib/view";
 import { strict as assert } from "assert";
 import { Router } from "@padloc/app/src/lib/route";
 const { JSDOM } = require("jsdom");

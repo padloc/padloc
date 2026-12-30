@@ -4,7 +4,7 @@ import { ElectronPlatform } from "./platform";
 (async () => {
     setPlatform(new ElectronPlatform());
 
-    await import("@padloc/app/src/register-extendables");
+    await import("@padloc/app/src/register-elements");
 
     // @ts-ignore
     window.router.basePath = window.location.pathname.replace(/index.html$/, "");

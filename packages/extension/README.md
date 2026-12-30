@@ -42,11 +42,11 @@ Standard builds omit the frame.
 
 ### Form recognition
 
-Keep site heuristics in `src/autofill/detection/`. Its public entry point
-observes a single group of controls and proposes a sign-in step. The DOM scanner
-owns the scan limits, field grouping, destination and visibility checks. The
-writer rechecks the selected controls and original values before each write. A
-recognition result alone cannot authorize a fill.
+Keep site heuristics in `src/content/autofill/detection/`. Its public entry
+point observes a single group of controls and proposes a sign-in step. The DOM
+scanner owns the scan limits, field grouping, destination and visibility checks.
+The writer rechecks the selected controls and original values before each write.
+A recognition result alone cannot authorize a fill.
 
 Run the detector fixtures and mutation checks from the extension directory with
 `npm run test:detection`.
@@ -426,6 +426,25 @@ Enroll each browser separately in Settings → Security → Biometric Unlock, th
 use the fingerprint button on the unlock screen. Biometric unlock requires
 server connectivity. Chromium and Firefox platform verification may use an OS
 PIN instead of biometrics.
+
+## Source layout
+
+-   `src/background/` runs the extension worker, including vault access,
+    autofill requests and passkeys.
+-   `src/content/` runs on websites and contains form detection, field
+    interaction and the passkey bridge.
+-   `src/controllers/` contains Lit controllers for active-tab suggestions,
+    hover previews and the Firefox biometric unlock handoff.
+-   `src/pages/` contains the extension entry points and templates for the
+    popup, sidebar, inline picker and icon theme document.
+-   `src/elements/` defines the extension’s web components. The popup and
+    sidebar load `src/register-elements.ts` to register the extension’s
+    subclasses under the same tags as the shared app.
+-   `src/lib/` holds helpers and shared message types used across these
+    contexts.
+
+`webpack.config.js` maps the entry points to the filenames used by the browser
+manifests.
 
 ## Implementation notes
 

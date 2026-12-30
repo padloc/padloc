@@ -4,7 +4,7 @@ import { CordovaPlatform } from "./platform";
 (async () => {
     setPlatform(new CordovaPlatform());
 
-    await import("@padloc/app/src/register-extendables");
+    await import("@padloc/app/src/register-elements");
 
     window.onload = () => {
         const app = document.createElement("pl-app");
