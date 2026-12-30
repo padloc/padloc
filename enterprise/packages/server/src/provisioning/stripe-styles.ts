@@ -46,7 +46,8 @@ const billingTabs = /* css */ `
 `;
 
 const planButtons = /* css */ `
-    button.negative {
+    button.negative,
+    summary.action-button.negative {
         background: var(--button-negative-background, var(--button-background));
         color: var(--button-negative-color, var(--color-negative));
         border-color: var(--button-negative-border-color, currentColor);
@@ -60,7 +61,7 @@ const planButtons = /* css */ `
         display: none;
     }
     .change-plan > summary,
-    a.plan-action {
+    .plan-action {
         padding: var(--button-padding, 0.7em);
         border: var(--button-border-width) var(--button-border-style) var(--button-border-color);
         border-radius: var(--button-border-radius, 0.5em);
@@ -77,7 +78,7 @@ const planAlignment = /* css */ `
         --plan-heading-height: 1.65rem;
         --plan-icon-gap: 0.75rem;
     }
-    .plan-row summary > pl-icon:first-child {
+    .plan-row > summary > pl-icon:first-child {
         width: var(--plan-icon-width);
         height: var(--plan-heading-height);
         --spacing: var(--plan-icon-gap);
@@ -102,7 +103,7 @@ export const legacyPlanStyles = /* css */ `
     ${planAlignment}
     .plan-list .plan-row { padding: calc(1.5 * var(--spacing)) var(--spacing); }
     .plan-list .plan-row + .plan-row { border-top: 1px solid var(--border-color); }
-    .plan-list .plan-row summary { cursor: pointer; }
+    .plan-list .plan-row > summary { cursor: pointer; }
     .plan-list .plan-row[open] .plan-chevron { transform: rotate(180deg); }
     .plan-list .plan-price { text-align: right; max-width: 5em; }
     .plan-list .plan-line { display: block; }
@@ -184,11 +185,11 @@ export const stripeStyles = /* css */ `
     .plan-row + .plan-row {
         border-top: 1px solid var(--border-color);
     }
-    .plan-row summary,
+    .plan-row > summary,
     .plan-body {
         padding-inline: clamp(0.25em, 1.5cqi, 0.5em);
     }
-    .plan-row summary {
+    .plan-row > summary {
         border-radius: var(--border-radius);
         padding-block: 0.4375em;
         margin-block: var(--spacing);
@@ -196,13 +197,13 @@ export const stripeStyles = /* css */ `
         cursor: pointer;
         list-style: none;
     }
-    .plan-row summary::-webkit-details-marker {
+    .plan-row > summary::-webkit-details-marker {
         display: none;
     }
-    .plan-row summary:hover {
+    .plan-row > summary:hover {
         background: var(--color-shade-1);
     }
-    .plan-row summary:focus-visible {
+    .plan-row > summary:focus-visible {
         outline: 2px solid var(--color-highlight);
         outline-offset: -2px;
     }
@@ -220,7 +221,7 @@ export const stripeStyles = /* css */ `
     .plan-body {
         padding-bottom: 1em;
     }
-    a.plan-action {
+    .plan-action {
         display: block;
         text-align: center;
         font-weight: var(--font-weight-semibold);
@@ -238,7 +239,8 @@ export const stripeStyles = /* css */ `
     .invoice-link .invoice-action {
         color: var(--color-highlight);
     }
-    button.fill-horizontally {
+    button.fill-horizontally,
+    summary.action-button.fill-horizontally {
         padding-inline: 1.1em;
     }
     .tag > pl-icon[icon="members"] {
@@ -250,7 +252,7 @@ export const stripeStyles = /* css */ `
     }
     ${planButtons}
     @media (hover: hover) {
-        button:hover:not(.primary, .negative, [disabled]) {
+        :is(button, summary.action-button):hover:not(.primary, .negative, [disabled]) {
             color: var(--accent);
         }
     }
