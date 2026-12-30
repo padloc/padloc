@@ -68,6 +68,18 @@ export class Watercolor extends LitElement {
             }
         }
 
+        :host([quick]) .orange {
+            --delay: 0s;
+        }
+
+        :host([quick]) .aqua {
+            --delay: 0.07s;
+        }
+
+        :host([quick]) .violet {
+            --delay: 0.14s;
+        }
+
         :host([compact]) .orange {
             width: 58%;
             left: 10%;
@@ -110,6 +122,10 @@ export class Watercolor extends LitElement {
             :host([animate]) .bloom {
                 mask: radial-gradient(circle, black 36%, transparent 51%) center / 190% 190% no-repeat;
                 animation: spread 2.6s cubic-bezier(0.15, 0.55, 0.24, 1) var(--delay) both;
+            }
+
+            :host([animate][quick]) .bloom {
+                animation-duration: 0.6s;
             }
 
             :host([animate][compact]) .bloom {

@@ -17,7 +17,7 @@ if (window.location.search !== "?spinner") {
 
         window.onload = () => {
             const app = document.createElement("pl-app");
-            document.body.appendChild(app);
+            document.body.prepend(app);
         };
     })();
 }

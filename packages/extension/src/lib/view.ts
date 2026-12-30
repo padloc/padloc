@@ -14,8 +14,8 @@ export function canRestorePath(path: string) {
     return /^(items|settings|orgs|generator|report|support)(\/[^?#]*)?$/.test(path);
 }
 
-// Only the one-shot handoff between unlocked views may carry search text,
-// tag names and tab context. Authentication and invite data never belong here.
+// Only the one-shot handoff between unlocked views may carry search text
+// and tag names. Authentication and invite data never belong here.
 export function persistentRoute(route: unknown): ViewRoute {
     if (!route || typeof route !== "object" || !("path" in route) || typeof route.path !== "string")
         return { path: "", params: {} };
@@ -28,7 +28,11 @@ export function persistentRoute(route: unknown): ViewRoute {
     if (path === "unlock" && typeof input.next === "string" && canRestorePath(input.next)) {
         params.next = input.next;
     }
-    if (/^items(\/|$)/.test(params.next || path)) {
+    // Remember the Current Tab list, never the site. Unlock defaults to items.
+    const destination = params.next || path;
+    if ((destination === "items" || destination === "unlock") && input.host === "true") {
+        params.host = "true";
+    } else if (/^items(\/|$)/.test(destination)) {
         for (const key of ["favorites", "attachments", "passkeys", "recent"]) {
             if (input[key] === "true") params[key] = "true";
         }

@@ -8,6 +8,7 @@ import "./recover";
 import "./login-signup";
 import { property, state } from "lit/decorators.js";
 import { css, html, LitElement } from "lit";
+import { keyed } from "lit-html/directives/keyed.js";
 
 export class Start extends Routing(StateMixin(LitElement)) {
     readonly routePattern = /^(start|unlock|login|signup|recover)/;
@@ -18,10 +19,21 @@ export class Start extends Routing(StateMixin(LitElement)) {
     @property({ attribute: false })
     startupUnlock?: StartupUnlock;
 
+    @property({ attribute: false })
+    quickBlooms = false;
+
     @state()
     private _page: string;
 
+    private _bloomKey = 0;
+
+    protected willUpdate(changes: Map<string, unknown>) {
+        // Replay on entry, but let the blooms finish while the start view slides away.
+        if (changes.has("active") && this.active) this._bloomKey++;
+    }
+
     handleRoute([page]: [string]) {
+        this.quickBlooms = false;
         this._page = page;
     }
 
@@ -47,7 +59,10 @@ export class Start extends Routing(StateMixin(LitElement)) {
 
     render() {
         return html`
-            <pl-watercolor start ?animate=${this.active} aria-hidden="true"></pl-watercolor>
+            ${keyed(
+                this._bloomKey,
+                html`<pl-watercolor start animate ?quick=${this.quickBlooms} aria-hidden="true"></pl-watercolor>`
+            )}
             <pl-login-signup
                 class="fullbleed"
                 ?invisible=${!["start", "login", "signup"].includes(this._page)}

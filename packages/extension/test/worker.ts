@@ -112,7 +112,11 @@ function startWorker(
                 toolbar.push(openPanelOnActionClick);
             },
         },
-        sidebarAction: { open: async () => {}, isOpen: async (_details: { windowId: number }) => false },
+        sidebarAction: {
+            open: async () => {},
+            toggle: async () => {},
+            isOpen: async (_details: { windowId: number }) => false,
+        },
         alarms: {
             onAlarm: event(),
             clear: async (name: string) => alarms.delete(name),
@@ -1619,11 +1623,13 @@ describe("built MV3 worker lifecycle", function () {
             assert.deepEqual(instance.toolbar, [true]);
             if (browserTarget === "firefox") {
                 let opened = false;
-                instance.browser.sidebarAction.open = async () => {
-                    opened = true;
+                instance.browser.sidebarAction.toggle = async () => {
+                    opened = !opened;
                 };
                 instance.browser.action.onClicked.emit({});
                 assert.ok(opened);
+                instance.browser.action.onClicked.emit({});
+                assert.equal(opened, false);
             }
             instance.browser.storage.onChanged.emit({ openPadlocIn: { newValue: "popup" } }, "local");
             instance.browser.storage.onChanged.emit({ openPadlocIn: { newValue: "sidebar" } }, "local");
@@ -3550,6 +3556,7 @@ describe(`${browserTarget} MV3 package`, () => {
             assert.match(html, /<meta name="color-scheme" content="light dark"/);
             assert.match(html, /<script src="startup-theme\.js"><\/script>[\s\S]*popup\.js/);
             assert.match(html, /<body class="starting">/);
+            assert.doesNotMatch(html, /spinner/);
         }
         for (const theme of ["dark", "light", "auto", "invalid", null]) {
             const style = { colorScheme: "" };

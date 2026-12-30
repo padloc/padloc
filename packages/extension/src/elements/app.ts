@@ -24,6 +24,7 @@ import { SuggestionsController } from "../controllers/suggestions";
 import type { SidebarNavigation } from "../lib/autofill/protocol";
 import type { ExtensionItemsView } from "./item-elements";
 import type { ExtensionMenu } from "./menu";
+import type { ExtensionStart } from "./start";
 
 const notifyStateChanged = debounce(() => {
     browser.runtime.sendMessage({
@@ -32,6 +33,9 @@ const notifyStateChanged = debounce(() => {
 }, 500);
 
 export class ExtensionApp extends App {
+    @query("pl-start")
+    private _start: ExtensionStart;
+
     @query("pl-menu")
     private _menu: ExtensionMenu;
 
@@ -293,8 +297,6 @@ export class ExtensionApp extends App {
             // Read the snapshot without starting a second popup sync. If
             // needed, the existing unlock screen takes over before approval.
             await this.app.load(false);
-            const spinner = document.querySelector<HTMLElement>(".spinner");
-            if (spinner) spinner.style.display = "none";
             this.classList.add("loaded");
             if (verifyToken) {
                 await verifyInline(verifyToken);
@@ -359,6 +361,8 @@ export class ExtensionApp extends App {
                 await this.app.unlockWithMasterKey(base64ToBytes(unlockState.masterKey));
                 if (epoch !== this._unlockEpoch) {
                     await this._lockPopup();
+                } else {
+                    this._start.quickBlooms = true;
                 }
             }
         }

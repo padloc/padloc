@@ -49,9 +49,6 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
             this.app.fetchAuthInfo();
         }
         this._ready = true;
-        // this.routeChanged();
-        const spinner = document.querySelector(".spinner") as HTMLElement;
-        spinner.style.display = "none";
     }
 
     async handleRoute(
@@ -106,12 +103,6 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
     static styles = [
         shared,
         css`
-            @keyframes fadeIn {
-                from {
-                    opacity: 0;
-                }
-            }
-
             :host {
                 font-family: var(--font-family), var(--font-family-fallback) !important;
                 font-size: var(--font-size-base);
@@ -121,7 +112,6 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
                 position: fixed;
                 width: 100%;
                 height: 100%;
-                animation: fadeIn 0.5s;
                 display: flex;
                 flex-direction: column;
                 background: var(--app-backdrop-background);

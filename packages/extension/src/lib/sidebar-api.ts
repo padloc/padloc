@@ -53,9 +53,9 @@ export function createSidebarApi(
 
 // Install synchronously on worker startup so Firefox retains the toolbar gesture.
 export function listenForSidebarClicks(api: typeof browser, reportError: () => void) {
-    if (process.env.PL_EXTENSION_BROWSER === "firefox" && api.sidebarAction?.open) {
+    if (process.env.PL_EXTENSION_BROWSER === "firefox" && api.sidebarAction?.toggle) {
         api.action.onClicked.addListener(() => {
-            void api.sidebarAction.open().catch(reportError);
+            void api.sidebarAction.toggle().catch(reportError);
         });
     }
 }

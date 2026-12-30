@@ -4,6 +4,21 @@ import { strict as assert } from "assert";
 import { Router } from "@padloc/app/src/lib/route";
 const { JSDOM } = require("jsdom");
 describe("extension fragment routing", () => {
+    it("restores Current Tab without persisting site or search data", () => {
+        const params = { host: "true", url: "https://example.test", search: "private query", tag: "personal" };
+        for (const route of [
+            { path: "items", params: { host: "true" } },
+            { path: "unlock", params: { host: "true" } },
+            { path: "unlock", params: { host: "true", next: "items" } },
+        ]) {
+            const saved = persistentRoute({ path: route.path, params: { ...params, ...route.params } });
+            assert.deepEqual(persistentRoute(saved), route);
+        }
+        for (const host of [undefined, "false", "example.test"]) {
+            assert.deepEqual(persistentRoute({ path: "items", params: { host } }), { path: "items", params: {} });
+        }
+    });
+
     it("only persists durable navigation, including the destination after unlock", () => {
         const params = {
             host: "true",

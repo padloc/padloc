@@ -101,9 +101,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             app.fetchAccount();
             app.fetchAuthInfo();
         }
-        // this.routeChanged();
-        const spinner = document.querySelector(".spinner") as HTMLElement;
-        spinner.style.display = "none";
         this.classList.add("loaded");
     }
 
@@ -200,12 +197,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         shared,
         inviteCountStyles,
         css`
-            @keyframes fadeIn {
-                from {
-                    opacity: 0;
-                }
-            }
-
             :host(:not(.loaded)) {
                 display: none;
             }
@@ -219,7 +210,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 position: fixed;
                 width: 100%;
                 height: 100%;
-                animation: fadeIn 0.5s;
                 display: flex;
                 flex-direction: column;
                 isolation: isolate;
