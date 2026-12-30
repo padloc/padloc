@@ -1724,6 +1724,22 @@
     "无法移动项目"
   ],
   [
+    "Couldn’t Open Link",
+    "无法打开链接"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "浏览器已阻止弹出式窗口。要在新标签页中打开 {0} 吗？"
+  ],
+  [
+    "Open",
+    "打开"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "请在浏览器中允许此网站显示弹出式窗口，然后重试。"
+  ],
+  [
     "Members",
     "成员"
   ],
@@ -3216,10 +3232,6 @@
     "无法向 {0} 发送邮件"
   ],
   [
-    "Open",
-    "打开"
-  ],
-  [
     "Date",
     "日期"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "无法打开此链接。请检查地址后重试。"
-  ],
-  [
-    "Couldn’t Open Link",
-    "无法打开链接"
   ],
   [
     "A QR scan is already running.",

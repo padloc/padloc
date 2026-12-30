@@ -7,6 +7,9 @@ import { customElement, property } from "lit/decorators.js";
 import { shared, content, mixins } from "../styles";
 import { icons } from "../lib/icons";
 import { PlIcon } from "./icon";
+import { singleton } from "../lib/singleton";
+import type { OpenLinkDialog } from "./open-link-dialog";
+import "./open-link-dialog";
 import "./rich-content";
 
 type ShowDialog = (message: RichContent, title: string) => Promise<void>;
@@ -86,6 +89,9 @@ export class ProvisioningContent extends LitElement {
             border: 0;
         }
     `;
+
+    @singleton("pl-open-link-dialog")
+    private _openLinkDialog: OpenLinkDialog;
 
     private _size?: ResizeObserver;
     private _theme?: MutationObserver;
@@ -199,7 +205,9 @@ export class ProvisioningContent extends LitElement {
                     url.protocol === "https:" ||
                     (url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))
                 ) {
-                    openExternalUrl(url.href);
+                    if (openExternalUrl(url.href) === false) {
+                        this._openLinkDialog.confirmOpen(url, summary);
+                    }
                 }
             });
             const label = button || link;

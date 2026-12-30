@@ -722,8 +722,12 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     }
 
     _dialogClose() {
-        this.classList.remove("dialog-open");
-        this.classList.remove("hide-app");
+        const remaining = [...Dialog.openDialogs].filter((dialog) => dialog.open && dialog.isConnected);
+        this.classList.toggle("dialog-open", remaining.length > 0);
+        this.classList.toggle(
+            "hide-app",
+            remaining.some((dialog) => dialog.hideApp)
+        );
     }
 
     async _keydown(event: KeyboardEvent) {

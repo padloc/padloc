@@ -1724,6 +1724,22 @@
     ""
   ],
   [
+    "Couldn’t Open Link",
+    ""
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    ""
+  ],
+  [
+    "Open",
+    ""
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    ""
+  ],
+  [
     "Members",
     ""
   ],
@@ -3216,10 +3232,6 @@
     ""
   ],
   [
-    "Open",
-    ""
-  ],
-  [
     "Date",
     ""
   ],
@@ -3729,10 +3741,6 @@
   ],
   [
     "Unable to open this link. Please check the address and try again.",
-    ""
-  ],
-  [
-    "Couldn’t Open Link",
     ""
   ],
   [

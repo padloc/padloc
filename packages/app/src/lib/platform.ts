@@ -174,8 +174,10 @@ export class WebPlatform extends StubPlatform implements Platform {
         window.open(`mailto:${addr}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`, "_");
     }
 
-    openExternalUrl(url: string) {
-        window.open(url, "_blank");
+    openExternalUrl(url: string): boolean | void {
+        const opened = window.open(url, "_blank");
+        // Electron also returns null when it hands a link to the system browser.
+        if (opened === null && app.state.device.runtime === "web") return false;
     }
 
     async saveFile(name: string, type: string, contents: Uint8Array) {
