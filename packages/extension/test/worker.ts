@@ -2278,7 +2278,9 @@ describe("built MV3 worker lifecycle", function () {
                         'main.locked pl-watercolor[start][compact][animate][aria-hidden="true"]'
                     );
                     assert.equal(blooms?.shadowRoot?.querySelectorAll(".bloom:not(.pigment)").length, 3);
-                    assert.ok(doc.querySelector("main.locked #logo")?.shadowRoot?.querySelector("svg mask"));
+                    assert.ok(
+                        doc.querySelector("main.locked pl-logo#logo[draw]")?.shadowRoot?.querySelector("svg mask")
+                    );
                     assert.ok(doc.querySelector("main.locked header > #close:only-child"));
                     assert.equal(doc.querySelector("#unlock.primary")!.textContent, "Unlock");
                     assert.equal(doc.querySelector("#unlock pl-icon")!.getAttribute("icon"), "unlock");

@@ -29,6 +29,7 @@ import type { InviteRecipientDialog } from "./invite-recipient-dialog";
 import "./report";
 import "./support";
 import "./menu";
+import type { MenuItems } from "./menu";
 import "./popover";
 import { registerPlatformAuthenticator, supportsPlatformAuthenticator } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
@@ -40,7 +41,7 @@ import {
     displayProvisioning,
     getDefaultStatusLabel,
 } from "../lib/provisioning";
-import { tabSuggestions, type ActiveTabActions } from "../lib/item-autofill";
+import type { ItemSuggestions } from "../lib/item-autofill";
 import { ItemsView } from "./items";
 import { wait, throttle } from "@padloc/core/src/util";
 import { auditVaults } from "../lib/audit";
@@ -93,11 +94,8 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     @query("pl-items")
     protected _items: ItemsView;
 
-    @state()
-    protected _activeTabActions?: ActiveTabActions;
-
-    protected get _matchingItems() {
-        return tabSuggestions(this.app, this._activeTabActions);
+    protected get _itemSuggestions(): ItemSuggestions | undefined {
+        return undefined;
     }
 
     protected readonly _startupUnlock = new StartupUnlock(
@@ -363,13 +361,13 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     top: calc(var(--inset-top) + var(--spacing));
                 }
 
-                .views > :not(.menu-scrim, pl-items, pl-settings, pl-org-view, pl-report) {
+                .views > :not(.menu-scrim, pl-items, .settings-view, pl-org-view, pl-report) {
                     background: var(--color-background);
                     border-radius: var(--border-radius-large);
                     box-shadow: var(--panel-shadow);
                 }
 
-                .views > :is(pl-items, pl-settings, pl-org-view, pl-report) {
+                .views > :is(pl-items, .settings-view, pl-org-view, pl-report) {
                     background: transparent;
                     overflow: visible;
                 }
@@ -544,6 +542,14 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         return nothing;
     }
 
+    protected _renderMenuItems(_suggestions?: ItemSuggestions): MenuItems | undefined {
+        return undefined;
+    }
+
+    protected _renderSettings() {
+        return html`<pl-settings class="settings-view" ?hidden=${this._page !== "settings"}></pl-settings>`;
+    }
+
     protected _openVaults() {
         this._closeMenu();
         this.go("items", {});
@@ -647,6 +653,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
     render() {
         const provisioning = app.getAccountProvisioning();
+        const suggestions = this._itemSuggestions;
         return html`
             ${app.offline
                 ? html`
@@ -680,7 +687,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 <div class="wrapper">
                     <pl-menu
                         .extraNavigationAction=${this._extraNavigationAction(true)}
-                        .matchingItemCount=${this._matchingItems.length}
+                        .extraMenuItems=${this._renderMenuItems(suggestions)}
                         ?expanded=${this._menuOpen}
                         @pointerenter=${(e: PointerEvent) => {
                             if (e.pointerType === "mouse") (e.currentTarget as HTMLElement).classList.add("hovering");
@@ -694,14 +701,11 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     ></pl-menu>
 
                     <div class="views">
-                        <pl-settings ?hidden=${this._page !== "settings"}></pl-settings>
+                        ${this._renderSettings()}
 
                         <pl-org-view ?hidden=${this._page !== "orgs"}></pl-org-view>
 
-                        <pl-items
-                            .activeTabActions=${this._activeTabActions}
-                            ?hidden=${this._page !== "items"}
-                        ></pl-items>
+                        <pl-items .suggestions=${suggestions} ?hidden=${this._page !== "items"}></pl-items>
 
                         <pl-generator-view ?hidden=${this._page !== "generator"}></pl-generator-view>
 

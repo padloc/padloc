@@ -57,38 +57,10 @@ export class AuthenticatorInfo extends Serializable {
     @AsSerializable(DeviceInfo)
     device?: DeviceInfo;
 
-    /** Public WebAuthn material for local verification by the enrolling extension. */
-    platformCredential?: PlatformCredential = undefined;
-
-    protected _fromRaw(raw: any) {
-        super._fromRaw(raw);
-        // Earlier servers serialized the full authenticator here. Keep only the public fields.
-        if (raw.state) this.platformCredential = platformCredential(this, raw.state);
-    }
-
     constructor(init: Partial<AuthenticatorInfo> = {}) {
         super();
         Object.assign(this, init);
     }
-}
-
-export interface PlatformCredential {
-    id: string;
-    publicKey: string;
-    rpId: string;
-}
-
-function platformCredential(info: AuthenticatorInfo, state: any): PlatformCredential | undefined {
-    if (
-        info.type !== AuthType.WebAuthnPlatform ||
-        info.status !== AuthenticatorStatus.Active ||
-        !info.purposes.includes(AuthPurpose.AccessKeyStore)
-    )
-        return;
-    const { credentialID: id, credentialPublicKey: publicKey } = state?.registrationInfo || {};
-    const rpId = state?.registrationOptions?.rp?.id;
-    if (typeof id === "string" && typeof publicKey === "string" && typeof rpId === "string")
-        return { id, publicKey, rpId };
 }
 
 export class Authenticator<T = any> extends Serializable {
@@ -115,10 +87,9 @@ export class Authenticator<T = any> extends Serializable {
     state?: T = undefined;
 
     get info() {
-        const { state, ...fields } = this;
-        const info = new AuthenticatorInfo(fields);
-        info.platformCredential = platformCredential(info, state);
-        return info;
+        // Only expose account-facing metadata. Provider state can contain secrets.
+        const { created, lastUsed, id, description, type, purposes, status, device } = this;
+        return new AuthenticatorInfo({ created, lastUsed, id, description, type, purposes, status, device });
     }
 
     constructor(init: Partial<Authenticator> = {}) {

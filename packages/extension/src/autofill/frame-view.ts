@@ -4,7 +4,7 @@ import { ref } from "lit/directives/ref.js";
 import "@padloc/app/src/elements/button";
 import "@padloc/app/src/elements/select";
 import "@padloc/app/src/elements/site-icon";
-import "@padloc/app/src/elements/drawn-logo";
+import "@padloc/app/src/elements/logo";
 import "@padloc/app/src/elements/watercolor";
 import type { Button } from "@padloc/app/src/elements/button";
 import type { Select } from "@padloc/app/src/elements/select";
@@ -115,7 +115,7 @@ export function pickerView(data: InlineData, index: number, launcher: Launcher, 
         return html`
             <pl-watercolor start compact animate aria-hidden="true"></pl-watercolor>
             <header>${close}</header>
-            <pl-drawn-logo id="logo"></pl-drawn-logo>
+            <pl-logo id="logo" draw></pl-logo>
             ${button({ label: data.openLabel, icon: "unlock", primary: true, launch: "unlock" })}
         `;
     if ("emptyLabel" in data)

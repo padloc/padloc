@@ -22,11 +22,7 @@ export type VerifyRequest = {
 // The worker retains the intent and verifies the response. No reusable authorization is issued.
 export class LocalVerification {
     private pending?: { accept: (port: Runtime.Port) => void; cancel: () => void };
-    constructor(
-        private api: typeof browser,
-        private current: (unlockId: string) => Promise<Account | undefined>,
-        private safariEnrolled: () => boolean = () => false
-    ) {}
+    constructor(private api: typeof browser, private current: (unlockId: string) => Promise<Account | undefined>) {}
 
     connect(port: Runtime.Port) {
         if (!port.name.startsWith(verificationPort)) return;
@@ -45,10 +41,7 @@ export class LocalVerification {
     }
 
     async usesSession(account: Account) {
-        return (
-            (await new VerificationStore(this.api.storage.local).mode(account, this.origin, this.safariEnrolled())) ===
-            "session"
-        );
+        return (await new VerificationStore(this.api.storage.local).mode(account, this.origin)) === "session";
     }
 
     async request(
@@ -63,7 +56,7 @@ export class LocalVerification {
         if (!account || ("accountId" in request && account.id !== request.accountId)) return false;
         const store = new VerificationStore(this.api.storage.local);
         const origin = this.origin;
-        const record = await store.read(account, origin, this.safariEnrolled()).catch(() => null);
+        const record = await store.read(account, origin).catch(() => null);
         // Even a session-only policy requires a fresh password to change settings.
         const device = record === "session" ? null : record;
         if (intent?.signal.aborted || account.locked || this.pending) return false;
@@ -72,11 +65,9 @@ export class LocalVerification {
         const path = verificationPath(token);
         const safari = process.env.PL_EXTENSION_BROWSER === "safari";
         const expires = Date.now() + ceremonyTimeout;
-        const enrollmentRp = process.env.PL_EXTENSION_BROWSER === "chromium" ? origin : verificationRp();
         const challenge = {
             expectedOrigin: origin,
-            // Imported credentials retain their original RP while new credentials use this extension.
-            expectedRPID: device && device !== "safari" ? device.rpId : enrollmentRp,
+            expectedRPID: verificationRp(origin),
             expectedChallenge: "",
         };
         let stage: VerificationPrompt["stage"] = "verify";
@@ -130,7 +121,6 @@ export class LocalVerification {
             }
             if (change !== "biometric") return cancel();
             stage = "enroll";
-            challenge.expectedRPID = enrollmentRp;
             send();
         };
         const handle = async (message: any) => {

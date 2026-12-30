@@ -1,5 +1,5 @@
 import { testSite } from "../autofill/test-site";
-import { credentialVaults } from "@padloc/core/src/autofill";
+import { credentialVaults } from "@padloc/core/src/credential-selection";
 import { savePasskey, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { Passkey } from "@padloc/core/src/passkey";
 import type { App } from "@padloc/core/src/app";

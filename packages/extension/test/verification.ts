@@ -1,11 +1,7 @@
 import { strict as assert } from "node:assert";
 import { suite, test } from "mocha";
-import { App } from "@padloc/core/src/app";
-import { AuthInfo } from "@padloc/core/src/api";
-import { KeyStoreEntryInfo } from "@padloc/core/src/key-store";
-import { Account } from "@padloc/core/src/account";
-import { Authenticator, AuthenticatorInfo, AuthenticatorStatus, AuthPurpose, AuthType } from "@padloc/core/src/auth";
 import { getPlatform, setPlatform, StubPlatform } from "@padloc/core/src/platform";
+import { Account } from "@padloc/core/src/account";
 import { WebCryptoProvider } from "@padloc/app/src/lib/crypto";
 import { Passkey } from "@padloc/core/src/passkey";
 import { signAssertion } from "@padloc/core/src/passkeys/authenticator";
@@ -17,7 +13,7 @@ import { LocalVerification } from "../src/passkeys/local-verification";
 
 const origin = "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const challenge = { expectedOrigin: origin, expectedRPID: origin, expectedChallenge: "AQID" };
-const credential = { id: "AQ", publicKey: "Ag", rpId: "vault.example" };
+const credential = { id: "AQ", publicKey: "Ag", rpId: origin };
 const makeAccount = async () => {
     const account = new Account();
     account.id = "account";
@@ -35,9 +31,6 @@ function storage() {
                     .filter((k) => k in records)
                     .map((k) => [k, records[k]])
             ),
-        remove: async (key: string) => {
-            delete records[key];
-        },
         set: async (values: object) => {
             Object.assign(records, values);
         },
@@ -47,13 +40,17 @@ function storage() {
 
 suite("Local passkey verification", () => {
     const previous = getPlatform();
+    const browser = process.env.PL_EXTENSION_BROWSER;
     const env = process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID;
     before(() => {
         setPlatform(Object.assign(new StubPlatform(), { crypto: new WebCryptoProvider() }));
-        process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID = credential.rpId;
+        process.env.PL_EXTENSION_BROWSER = "chromium";
+        process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID = "vault.example";
     });
     after(() => {
         setPlatform(previous);
+        if (browser === undefined) delete process.env.PL_EXTENSION_BROWSER;
+        else process.env.PL_EXTENSION_BROWSER = browser;
         if (env === undefined) delete process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID;
         else process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID = env;
     });
@@ -68,83 +65,39 @@ suite("Local passkey verification", () => {
         assert.equal(await checkPassword(account, "local test password"), false);
     });
 
-    test("extracts only active unlock public keys from new and legacy responses", () => {
-        const auth = new Authenticator({
-            id: "id",
-            type: AuthType.WebAuthnPlatform,
-            status: AuthenticatorStatus.Active,
-            purposes: [AuthPurpose.AccessKeyStore],
-            state: {
-                registrationInfo: { credentialID: credential.id, credentialPublicKey: credential.publicKey },
-                registrationOptions: { rp: { id: credential.rpId }, challenge: "sensitive" },
-            },
-        });
-        for (const raw of [auth.toRaw(), auth.info.toRaw()]) {
-            const info = new AuthenticatorInfo().fromRaw(raw);
-            assert.deepEqual(info.platformCredential, credential);
-            assert.ok(!("state" in info.toRaw()));
-        }
-        assert.ok(!("state" in auth.info.toRaw()));
-        auth.status = AuthenticatorStatus.Revoked;
-        assert.equal(auth.info.platformCredential, undefined);
-        auth.status = AuthenticatorStatus.Active;
-        auth.purposes = [AuthPurpose.Login];
-        assert.equal(auth.info.platformCredential, undefined);
-    });
-
-    test("imports only the enrollment linked to this browser's saved key store during sync", async () => {
-        const account = await makeAccount();
-        const store = new VerificationStore(storage().area as any);
-        const info = new AuthInfo({
-            authenticators: [new AuthenticatorInfo({ id: "device", platformCredential: credential })],
-            keyStoreEntries: [new KeyStoreEntryInfo({ accountId: account.id, id: "entry", authenticatorId: "device" })],
-        });
-        const saved = { keyStoreId: "entry", authenticatorId: "device" };
-        const app = {
-            account,
-            state: { rememberedMasterKey: saved },
-            api: { getAuthInfo: async () => new AuthInfo().fromRaw(info.toRaw()) },
-            setState: () => {},
-            save: async () => {},
-        };
-        const platform = getPlatform();
-        platform.reusePlatformCredential = store.reuse.bind(store);
-        try {
-            await App.prototype.fetchAuthInfo.call(app as unknown as App);
-            assert.deepEqual(await store.read(account, origin), credential);
-            saved.keyStoreId = "other";
-            await App.prototype.fetchAuthInfo.call(app as unknown as App);
-            assert.equal(await store.read(account, origin), null);
-        } finally {
-            delete platform.reusePlatformCredential;
-        }
-    });
-
-    test("scopes imported keys to the account and RP and preserves independent settings", async () => {
+    test("only uses the current account's explicit setting and local verification RP", async () => {
         const { area, records } = storage();
-        const store = new VerificationStore(area as any);
+        const store = new VerificationStore(area);
         const account = await makeAccount();
-        await store.reuse(account, { ...credential, rpId: "unrelated.example" });
-        assert.equal(await store.read(account, origin), null);
-        await store.reuse(account, credential);
+        const key = store.key(account.id);
+        const serverCredential = { ...credential, rpId: "vault.example" };
+        await store.save(account, serverCredential);
+        assert.equal(await store.mode(account, origin), "password");
+        await store.save(account, credential);
         assert.deepEqual(await store.read(account, origin), credential);
-        await store.reuse(account);
-        assert.equal(await store.read(account, origin), null);
-        await store.reuse(account, credential);
-        const other = await makeAccount();
-        other.id = "other";
-        assert.equal(await store.read(other, origin), null);
-        await store.save(account, null);
-        await store.reuse(account, credential);
-        assert.equal(await store.read(account, origin), null);
-        const local = { ...credential, rpId: origin };
-        await store.save(account, local);
-        assert.deepEqual(await store.read(account, origin), local);
         assert.equal(await store.read(account, "another-extension"), null);
-        assert.doesNotMatch(JSON.stringify(records), /publicKey|vault.example/);
-        const keys = Object.keys(records);
-        records[keys[1]] = records[keys[0]];
-        assert.equal(await store.read(account, origin), null);
+        assert.doesNotMatch(JSON.stringify(records), /publicKey|chrome-extension/);
+
+        // A verification record cannot be reassigned to another account, even with the same key.
+        const other = account.clone();
+        other.id = "other";
+        records[store.key(other.id)] = records[key];
+        assert.equal(await store.read(other, origin), null);
+
+        try {
+            process.env.PL_EXTENSION_BROWSER = "firefox";
+            assert.equal(await store.read(account, origin), null);
+            await store.save(account, serverCredential);
+            assert.deepEqual(await store.read(account, origin), serverCredential);
+            process.env.PL_EXTENSION_BROWSER = "safari";
+            assert.equal(await store.mode(account, origin), "password");
+            await store.save(account, "safari");
+            assert.equal(await store.mode(account, origin), "biometric");
+        } finally {
+            process.env.PL_EXTENSION_BROWSER = "chromium";
+        }
+        await store.save(account, null);
+        assert.equal(await store.mode(account, origin), "password");
     });
 
     test("validates real WebAuthn registration and assertions including origin, challenge, RP, signature and UV", async () => {
@@ -214,64 +167,78 @@ suite("Local passkey verification", () => {
         assert.equal(await checkDevice(challenge, device, invalid).catch(() => false), false);
     });
 
-    test("changes verification only after checking the enrolled device or the master password", async () => {
+    test("enrolls locally and requires the device or master password to change verification", async () => {
         const account = await makeAccount();
-        const { area } = storage();
-        const store = new VerificationStore(area as any);
+        const { area, records } = storage();
+        const store = new VerificationStore(area);
+        const api = { runtime: { getURL: () => origin + "/" }, storage: { local: area } };
+        const worker = new LocalVerification(api as any, async () => account);
+        const prompts: any[] = [];
+        let receive!: (value: unknown) => void;
+        const port = {
+            onMessage: { addListener: (cb: typeof receive) => (receive = cb), removeListener: () => {} },
+            onDisconnect: { addListener: () => {}, removeListener: () => {} },
+            postMessage: ({ verification }: any) => prompts.push(verification),
+        };
+        const next = async () => {
+            for (let i = 0; i < 200 && !prompts.length; i++) await new Promise((resolve) => setTimeout(resolve, 10));
+            return prompts.shift();
+        };
+        const manage = (mode: "biometric" | "password" | "session") =>
+            worker.request({ unlockId: "unlock", accountId: account.id, port: port as any, mode });
+
+        const enrollmentResult = manage("biometric");
+        const initial = await next();
+        assert.equal(initial.stage, "verify");
+        assert.equal(initial.deviceId, undefined);
+        receive({ verificationReply: { action: "password", password: "local test password" } });
+        const prompt = await next();
+        assert.equal(prompt.stage, "enroll");
+        assert.equal(prompt.rpId, origin);
+        assert.notEqual(prompt.challenge, initial.challenge);
+        assert.deepEqual(records, {});
+
         let key!: Passkey;
         const registration = await createPasskey(
             {
                 operation: "create",
-                challenge: "AQID",
+                challenge: prompt.challenge,
                 userName: "user",
                 userHandle: "AQ",
                 excludeCredentials: [],
                 credProps: false,
             },
             origin,
-            credential.rpId,
+            prompt.rpId,
             true,
             async (p) => {
                 key = p;
             }
         );
-        const enrollment = await registerLocal(
-            { ...challenge, expectedRPID: credential.rpId },
-            {
-                id: registration.id,
-                rawId: registration.id,
-                type: "public-key",
-                authenticatorAttachment: "platform",
-                response: registration,
-                clientExtensionResults: {},
-            }
-        );
-        await store.save(account, enrollment, true);
-        const api = { runtime: { getURL: () => origin + "/" }, storage: { local: area } };
-        const worker = new LocalVerification(api as any, async () => account);
+        receive({
+            verificationReply: {
+                action: "device",
+                response: {
+                    id: registration.id,
+                    rawId: registration.id,
+                    type: "public-key",
+                    authenticatorAttachment: "platform",
+                    response: registration,
+                    clientExtensionResults: {},
+                },
+            },
+        });
+        assert.equal(await enrollmentResult, true);
+        assert.deepEqual(Object.keys(records), [store.key(account.id)]);
+        const enrollment = await store.read(account, origin);
+        assert.ok(enrollment && typeof enrollment === "object");
+        assert.equal(enrollment.id, registration.id);
         for (const method of ["device", "password"]) {
-            await store.save(account, enrollment);
-            const prompts: any[] = [];
-            let receive!: (value: unknown) => void;
-            const port = {
-                onMessage: { addListener: (cb: typeof receive) => (receive = cb), removeListener: () => {} },
-                onDisconnect: { addListener: () => {}, removeListener: () => {} },
-                postMessage: ({ verification }: any) => prompts.push(verification),
-            };
-            const next = async () => {
-                for (let i = 0; i < 200 && !prompts.length; i++)
-                    await new Promise((resolve) => setTimeout(resolve, 10));
-                return prompts.shift();
-            };
-            const result = worker.request({
-                unlockId: "unlock",
-                accountId: account.id,
-                port: port as any,
-                mode: method === "device" ? "password" : "session",
-            });
+            if (method === "password") await store.save(account, enrollment);
+            const result = manage(method === "device" ? "password" : "session");
             const check = await next();
             assert.equal(check.stage, "verify");
-            assert.equal(check.rpId, credential.rpId);
+            assert.equal(check.rpId, origin);
             assert.equal(check.deviceId, enrollment.id);
             assert.deepEqual(await store.read(account, origin), enrollment);
             receive({ verificationReply: { action: "device", response: {} } });
@@ -284,7 +251,7 @@ suite("Local passkey verification", () => {
                     JSON.stringify({ type: "webauthn.get", origin, challenge: retry.challenge, crossOrigin: false })
                 );
                 const { authenticatorData, signature } = await signAssertion(key, {
-                    rpId: credential.rpId,
+                    rpId: origin,
                     userVerified: true,
                     backedUp: true,
                     clientDataHash: new Uint8Array(await crypto.subtle.digest("SHA-256", clientData)),

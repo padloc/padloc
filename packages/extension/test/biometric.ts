@@ -1,7 +1,7 @@
 import { strict as assert } from "assert";
 import { JSDOM } from "jsdom";
 import { StartupUnlock } from "@padloc/app/src/lib/startup-unlock";
-import { supportsExtensionBiometrics } from "../src/biometric";
+import { supportsExtensionBiometrics, waitForPopupFocus } from "../src/biometric";
 
 describe("extension biometric controls", () => {
     it("enables Chromium controls independently of Firefox metadata", () => {
@@ -61,16 +61,29 @@ describe("automatic biometric unlock", () => {
         }
     });
 
-    it("allows delayed popup focus but never waits indefinitely for sidebar focus", async () => {
+    it("only waits for late focus when the popup opts in", async () => {
         const popup = launch(false);
         const sidebar = launch(false);
         const startup = new StartupUnlock(Promise.resolve(true));
-        const late = new StartupUnlock(Promise.resolve(true)).tryOnce(popup, supported);
+        const popupStartup = new StartupUnlock(Promise.resolve(true));
+        popupStartup.waitForFocus = waitForPopupFocus;
+        const late = popupStartup.tryOnce(popup, supported);
         const background = startup.tryOnce(sidebar, supported);
         popup.document.hasFocus = () => true;
+        sidebar.document.hasFocus = () => true;
         assert.equal(await late, true);
         assert.equal(await background, false);
-        sidebar.document.hasFocus = () => true;
         assert.equal(await startup.tryOnce(sidebar, supported), false);
+    });
+
+    it("cancels the popup wait on user interaction even if focus arrives", async () => {
+        const popup = launch(false);
+        const startup = new StartupUnlock(Promise.resolve(true));
+        startup.waitForFocus = waitForPopupFocus;
+        const pending = startup.tryOnce(popup, supported);
+        popup.dispatchEvent(new popup.Event("pointerdown"));
+        popup.document.hasFocus = () => true;
+        assert.equal(await pending, false);
+        assert.equal(await startup.tryOnce(popup, supported), false);
     });
 });

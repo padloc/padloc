@@ -1,8 +1,8 @@
-// One opportunity per app instance. An unlock screen can be shown many times,
-// including while the extension is still restoring an existing session.
+// One opportunity per app instance, even if the unlock screen appears more than once.
 export class StartupUnlock {
     private attempted = false;
     private _canceled = false;
+    waitForFocus?: (view: Window) => Promise<void>;
 
     constructor(private readonly ready: Promise<boolean>) {}
 
@@ -26,9 +26,7 @@ export class StartupUnlock {
         view.addEventListener("keydown", cancel, true);
         doc.addEventListener("visibilitychange", cancel);
         try {
-            // A toolbar popup can mount just before Chrome gives it focus.
-            // Never leave a focus listener armed on a persistent sidebar.
-            if (!doc.hasFocus()) await new Promise<void>((resolve) => view.setTimeout(resolve, 300));
+            if (!doc.hasFocus() && this.waitForFocus) await this.waitForFocus(view);
             if (!doc.hasFocus() || this.canceled) return false;
             return (await this.ready) && (await supported) && !this.canceled && !doc.hidden && doc.hasFocus();
         } finally {

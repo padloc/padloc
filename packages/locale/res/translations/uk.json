@@ -2608,10 +2608,6 @@
     "Експортувати…"
   ],
   [
-    "Extension",
-    "Розширення"
-  ],
-  [
     "Add Tag",
     "Додати тег"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "Створити новий запис"
+  ],
+  [
+    "Extension",
+    "Розширення"
   ],
   [
     "Could not open passkey verification.",

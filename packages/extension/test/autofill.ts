@@ -14,9 +14,9 @@ import { loginOptions } from "../src/autofill/options";
 import { HoverReveal } from "@padloc/app/src/lib/hover-reveal";
 import { startFieldDrag } from "@padloc/app/src/lib/field-drag";
 import { Vault } from "@padloc/core/src/vault";
-import { tabSuggestions, ActionPreview, detailActions } from "@padloc/app/src/lib/item-autofill";
+import { ActionPreview, detailActions } from "@padloc/app/src/lib/item-autofill";
 import { faviconForUrl, itemIcon } from "@padloc/app/src/lib/item-icon";
-import { canAutofill, listActions } from "../src/autofill/list";
+import { canAutofill, listActions, tabSuggestions } from "../src/autofill/list";
 import { ShortcutTarget } from "../src/autofill/shortcut";
 import { SidebarTarget, focusedRole } from "../src/autofill/sidebar-target";
 import { prepare } from "../src/autofill/write";
@@ -409,20 +409,24 @@ describe("active tab list", () => {
         const context = { browser: { url: origin } };
         const state = { locked: false, context };
         const host = { state, getItemsForUrl: () => [...matches] } as unknown as App;
-        assert.deepEqual(tabSuggestions(host, actions), [entry]);
+        assert.deepEqual(tabSuggestions(host, actions), { items: [entry], actions: actions.rows });
         matches.push(entry);
-        assert.deepEqual(tabSuggestions(host, actions), [entry]);
+        assert.deepEqual(tabSuggestions(host, actions)?.items, [entry]);
+        assert.deepEqual(tabSuggestions(host), { items: [entry] });
         matches.push({ ...entry, item: new VaultItem({ id: "other" }) });
-        assert.equal(tabSuggestions(host, actions).length, 2);
+        assert.equal(tabSuggestions(host, actions)?.items.length, 2);
         state.locked = true;
-        assert.deepEqual(tabSuggestions(host, actions), []);
+        assert.equal(tabSuggestions(host, actions), undefined);
         state.locked = false;
-        matches.length = 0;
         context.browser.url = "https://other.example";
-        assert.deepEqual(tabSuggestions(host, actions), []);
+        assert.deepEqual(tabSuggestions(host, actions), { items: matches });
+        matches.length = 0;
+        assert.deepEqual(tabSuggestions(host, actions), { items: [] });
+        context.browser.url = "";
+        assert.equal(tabSuggestions(host, actions), undefined);
         context.browser.url = origin;
         entry.vault.items.update(new VaultItem({ id: item.id, updated: new Date(item.updated.getTime() + 1) }));
-        assert.deepEqual(tabSuggestions(host, actions), []);
+        assert.deepEqual(tabSuggestions(host, actions)?.items, []);
     });
 
     it("clears mouse previews before an action and on removal, ignoring untrusted hover", () => {
@@ -478,7 +482,7 @@ describe("active tab list", () => {
         );
         const fields = item.fields.map((field) => new Field({ ...field }));
         const displayed = { id: item.id, updated: item.updated.getTime() };
-        const row = detailActions(actions, item, displayed, fields)!;
+        const row = detailActions(actions.rows, item, displayed, fields)!;
         assert.equal(row.suggested, item);
         assert.equal(row.fields.size, 3);
         assert(!row.fields.has(fields[0]));
@@ -495,7 +499,7 @@ describe("active tab list", () => {
             ["pw", "one"],
         ]);
         const single = listActions(app, { ...data, action: "username" }, () => {});
-        assert.equal(detailActions(single, item, displayed, fields)?.suggested, fields[1]);
+        assert.equal(detailActions(single.rows, item, displayed, fields)?.suggested, fields[1]);
         assert.equal(single.rows.get(item)?.suggested, item.fields[1]);
     });
 
@@ -505,13 +509,13 @@ describe("active tab list", () => {
         const fields = item.fields.map((field) => new Field({ ...field }));
         const displayed = { id: item.id, updated: item.updated.getTime() };
         assert.equal(detailActions(undefined, item, displayed, fields), undefined);
-        assert.equal(detailActions(actions, item, undefined, fields), undefined);
-        assert.equal(detailActions(actions, item, { ...displayed, id: "two" }, fields), undefined);
-        assert.equal(detailActions(actions, item, { ...displayed, updated: 0 }, fields), undefined);
-        assert.equal(detailActions(actions, item, displayed, fields.slice(1)), undefined);
-        assert.equal(detailActions(actions, item, displayed, [...fields].reverse()), undefined);
+        assert.equal(detailActions(actions.rows, item, undefined, fields), undefined);
+        assert.equal(detailActions(actions.rows, item, { ...displayed, id: "two" }, fields), undefined);
+        assert.equal(detailActions(actions.rows, item, { ...displayed, updated: 0 }, fields), undefined);
+        assert.equal(detailActions(actions.rows, item, displayed, fields.slice(1)), undefined);
+        assert.equal(detailActions(actions.rows, item, displayed, [...fields].reverse()), undefined);
         fields[1].value = "changed";
-        assert.equal(detailActions(actions, item, displayed, fields), undefined);
+        assert.equal(detailActions(actions.rows, item, displayed, fields), undefined);
         app.getVault = () => undefined;
         actions.rows.get(item)!.login!.run({} as MouseEvent, "detail");
     });
@@ -524,7 +528,7 @@ describe("active tab list", () => {
         const detail = (focused?: "username" | "password", pageFocused = true) => {
             const suggestions = { ...data, focused, bindings: [...data.bindings].reverse() };
             const actions = listActions(app, suggestions, fail, undefined, pageFocused);
-            return detailActions(actions, item, displayed, fields)!;
+            return detailActions(actions.rows, item, displayed, fields)!;
         };
         assert.equal(detail("username").focusedField, fields[1]);
         const password = detail("password");

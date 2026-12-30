@@ -2608,10 +2608,6 @@
     "내보내기…"
   ],
   [
-    "Extension",
-    "확장 프로그램"
-  ],
-  [
     "Add Tag",
     "태그 추가"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "새 항목 만들기"
+  ],
+  [
+    "Extension",
+    "확장 프로그램"
   ],
   [
     "Could not open passkey verification.",

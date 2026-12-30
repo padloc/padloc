@@ -1,6 +1,6 @@
 import { translate as $l } from "@padloc/locale/src/translate";
 import { Field, FieldType, VaultItem } from "../item";
-import { credentialVaults } from "../autofill";
+import { credentialVaults } from "../credential-selection";
 import type { App } from "../app";
 import type { Passkey } from "../passkey";
 

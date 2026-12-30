@@ -1,4 +1,5 @@
 import { translate as $l } from "@padloc/locale/src/translate";
+import { html } from "lit";
 import { authenticate, getPlatformAuthType } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
 import { fieldHover } from "@padloc/app/src/lib/hover-reveal";
@@ -11,6 +12,7 @@ import { bytesToBase64, base64ToBytes } from "@padloc/core/src/encoding";
 import "./settings";
 import { preferences } from "./preferences";
 import { restrictStorageAccess } from "./storage";
+import { waitForPopupFocus } from "./biometric";
 import { VaultItem } from "@padloc/core/src/item";
 import { approvalPopupParam } from "./passkeys/protocol";
 import { PasskeyApprovalDialog, verifyInline } from "./passkeys/dialog";
@@ -26,6 +28,13 @@ const notifyStateChanged = debounce(() => {
 }, 500);
 
 export class ExtensionApp extends SuggestionView {
+    protected _renderSettings() {
+        return html`<pl-extension-settings-view
+            class="settings-view"
+            ?hidden=${this._page !== "settings"}
+        ></pl-extension-settings-view>`;
+    }
+
     private _passkeyApproval?: PasskeyApprovalDialog;
     private _isLocked = true;
     private _isLoggedIn = false;
@@ -226,6 +235,7 @@ export class ExtensionApp extends SuggestionView {
     };
 
     connectedCallback() {
+        if (!isSidebar) this._startupUnlock.waitForFocus = waitForPopupFocus;
         this.addEventListener("before-biometric-auth", this._beforeBiometricAuth);
         browser.runtime.onMessage.addListener(this._onMessage);
         browser.storage.onChanged.addListener(this._onSettingsChanged);

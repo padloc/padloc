@@ -1,15 +1,14 @@
 import { preferences } from "../preferences";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
-import type { LoginAction } from "@padloc/core/src/autofill";
-import type { ActiveTabActions } from "@padloc/app/src/lib/item-autofill";
+import type { LoginAction } from "@padloc/core/src/credential-selection";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { html } from "lit";
 import { alert } from "@padloc/app/src/lib/dialog";
 import { openAutofillSignIn } from "../passkeys/dialog";
 import type { VerificationDialog } from "../passkeys/verify";
 import type { VerificationMessage } from "../passkeys/verification-protocol";
-import { listActions } from "./list";
+import { listActions, type ActiveTabActions } from "./list";
 import { fillWarning } from "./feedback";
 import { matchesItem } from "./options";
 import { sidebarPort, FieldFocus, pickerPort, Suggestions, lifetime, Outcome, FocusCheck } from "./protocol";

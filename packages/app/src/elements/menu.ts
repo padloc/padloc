@@ -20,8 +20,10 @@ import { formatDateFromNow, formatTheme } from "../lib/util";
 import { until } from "lit/directives/until.js";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import "./icon";
-import { matchingSiteIcon } from "./item-icon";
 import { fontWeightWithIcon } from "../styles/mixins";
+
+// Keep the filter registered when its menu entry is hidden so All Vaults stays unselected.
+export type MenuItems = Record<string, TemplateResult | undefined>;
 
 @customElement("pl-menu")
 export class Menu extends Routing(StateMixin(LitElement)) {
@@ -30,8 +32,9 @@ export class Menu extends Routing(StateMixin(LitElement)) {
     @property({ attribute: false })
     extraNavigationAction?: TemplateResult;
 
+    // Each key is the item filter to set when navigating from this entry.
     @property({ attribute: false })
-    matchingItemCount = 0;
+    extraMenuItems?: MenuItems;
 
     @property()
     selected: string;
@@ -41,7 +44,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
     async handleRoute(
         [page, id, subPage]: [string, string, string],
-        { vault, tag, favorites, recent, attachments, passkeys, host }: { [prop: string]: string }
+        { vault, tag, favorites, recent, attachments, passkeys }: { [prop: string]: string }
     ) {
         this._expanded = new Set<string>();
         switch (page) {
@@ -63,8 +66,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     this.selected = "attachments";
                 } else if (passkeys) {
                     this.selected = "passkeys";
-                } else if (host) {
-                    this.selected = "host";
                 } else {
                     this.selected = "items";
                 }
@@ -391,9 +392,9 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
         const count = app.count;
 
-        const currentHost =
-            this.app.state.context.browser?.url &&
-            new URL(this.app.state.context.browser.url).hostname.replace(/^www\./, "");
+        const extraItems = Object.entries(this.extraMenuItems || {});
+        const selectedFilter =
+            this.selected === "items" && extraItems.find(([filter]) => this.router.params[filter] === "true")?.[0];
 
         return html`
             <button class="rail-toggle" aria-label="${$l("Menu")}" @click=${this._openMenu}>
@@ -409,28 +410,26 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
             <pl-scroller class="stretch">
                 <pl-list itemSelector=".menu-item">
-                    ${currentHost && this.matchingItemCount
-                        ? html`
-                              <div
-                                  class="menu-item"
-                                  role="link"
-                                  @click=${() => this._goTo("items", { host: true })}
-                                  aria-selected=${this.selected === "host"}
-                              >
-                                  ${matchingSiteIcon(this.state.context.browser?.url)}
-
-                                  <div class="stretch ellipsis">${currentHost}</div>
-
-                                  <div class="small subtle">${this.matchingItemCount}</div>
-                              </div>
-                          `
-                        : ""}
+                    ${extraItems.map(
+                        ([filter, content]) =>
+                            content &&
+                            html`
+                                <div
+                                    class="menu-item"
+                                    role="link"
+                                    @click=${() => this._goTo("items", { [filter]: "true" })}
+                                    aria-selected=${selectedFilter === filter}
+                                >
+                                    ${content}
+                                </div>
+                            `
+                    )}
 
                     <div
                         class="menu-item"
                         role="link"
                         @click=${() => this._goTo("items", {})}
-                        aria-selected=${this.selected === "items"}
+                        aria-selected=${this.selected === "items" && !selectedFilter}
                     >
                         <pl-icon icon="vaults"></pl-icon>
                         <div class="stretch">${$l("All Vaults")}</div>

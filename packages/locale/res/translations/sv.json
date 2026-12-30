@@ -2608,10 +2608,6 @@
     "Exportera…"
   ],
   [
-    "Extension",
-    "Tillägg"
-  ],
-  [
     "Add Tag",
     "Lägg till tagg"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "Skapa ny post"
+  ],
+  [
+    "Extension",
+    "Tillägg"
   ],
   [
     "Could not open passkey verification.",

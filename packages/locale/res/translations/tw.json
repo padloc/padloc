@@ -2608,10 +2608,6 @@
     "匯出..."
   ],
   [
-    "Extension",
-    "擴充功能"
-  ],
-  [
     "Add Tag",
     "新增標籤"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "建立新項目"
+  ],
+  [
+    "Extension",
+    "擴充功能"
   ],
   [
     "Could not open passkey verification.",

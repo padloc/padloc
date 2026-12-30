@@ -16,12 +16,11 @@ import { VerificationStore } from "./passkeys/verification-store";
 export class ExtensionPlatform extends WebPlatform {
     private verificationStore = new VerificationStore(browser.storage.local);
     passkeyVerification = {
-        mode: (account: Account, enrolled: boolean) => this.verificationStore.mode(account, location.origin, enrolled),
+        mode: (account: Account) => this.verificationStore.mode(account, location.origin),
         subscribe: (id: string, changed: () => void) => {
-            const key = this.verificationStore.key({ id }, false);
-            const imported = this.verificationStore.key({ id }, true);
+            const key = this.verificationStore.key(id);
             const listener = (changes: Record<string, unknown>, area: string) => {
-                if (area === "local" && (key in changes || imported in changes)) changed();
+                if (area === "local" && key in changes) changed();
             };
             browser.storage.onChanged.addListener(listener);
             return () => browser.storage.onChanged.removeListener(listener);
@@ -32,7 +31,6 @@ export class ExtensionPlatform extends WebPlatform {
         },
     };
     storage = new ExtensionLocalStorage();
-    reusePlatformCredential = this.verificationStore.reuse.bind(this.verificationStore);
     clearFrameApprovals =
         process.env.PL_EXTENSION_BROWSER === "chromium"
             ? async () => {

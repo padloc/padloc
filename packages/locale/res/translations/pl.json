@@ -2608,10 +2608,6 @@
     "Eksportuj..."
   ],
   [
-    "Extension",
-    "Rozszerzenie"
-  ],
-  [
     "Add Tag",
     "Dodaj znacznik"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "Utwórz nowy element"
+  ],
+  [
+    "Extension",
+    "Rozszerzenie"
   ],
   [
     "Could not open passkey verification.",

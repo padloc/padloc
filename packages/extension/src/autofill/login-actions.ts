@@ -4,7 +4,7 @@ import type { PasskeyProvider } from "../passkeys/provider";
 import type { ShortcutAction } from "./shortcut";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import type { App } from "@padloc/core/src/app";
-import { credentialVaults, preferredLoginOptions, loginOrigin } from "@padloc/core/src/autofill";
+import { credentialVaults, preferredLoginOptions, loginOrigin } from "@padloc/core/src/credential-selection";
 import { loginOptions, Option } from "./options";
 import { isValidUnlockState, UnlockState } from "../unlock-state";
 import { FillSession, FillTransport } from "./transport";

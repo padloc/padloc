@@ -4,7 +4,7 @@ import { resolve } from "path";
 import { JSDOM } from "jsdom";
 import jsQR from "jsqr";
 import sharp from "sharp";
-import { loginPair, loginOrigin } from "@padloc/core/src/autofill";
+import { loginPair, loginOrigin } from "@padloc/core/src/credential-selection";
 import { Field, FieldType, VaultItem } from "@padloc/core/src/item";
 import { parseSetup } from "../src/autofill/totp-setup";
 import { loginOptions } from "../src/autofill/options";

@@ -1,5 +1,4 @@
 import type { Account } from "@padloc/core/src/account";
-import type { PlatformCredential } from "@padloc/core/src/auth";
 import { getCryptoProvider } from "@padloc/core/src/platform";
 import { base64ToBytes, bytesToBase64, stringToBytes } from "@padloc/core/src/encoding";
 import {
@@ -19,6 +18,12 @@ export async function checkPassword(account: Account, password: string) {
     } finally {
         key.fill(0);
     }
+}
+
+export interface PlatformCredential {
+    id: string;
+    publicKey: string;
+    rpId: string;
 }
 
 export interface Challenge {

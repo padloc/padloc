@@ -1,4 +1,5 @@
 import type { Select } from "@padloc/app/src/elements/select";
+import { Settings } from "@padloc/app/src/elements/settings";
 import "@padloc/app/src/elements/select";
 import { alert } from "@padloc/app/src/lib/dialog";
 import browser from "webextension-polyfill";
@@ -8,7 +9,7 @@ import type { ExtensionPlatform } from "./platform";
 import type { PasskeyVerificationMode } from "./passkeys/verification-protocol";
 import "@padloc/app/src/elements/button";
 import "@padloc/app/src/elements/scroller";
-import { html, LitElement } from "lit";
+import { html, LitElement, nothing } from "lit";
 import { StateMixin } from "@padloc/app/src/mixins/state";
 import { router } from "@padloc/app/src/globals";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -18,6 +19,26 @@ import { shared } from "@padloc/app/src/styles";
 import type { ToggleButton } from "@padloc/app/src/elements/toggle-button";
 import "@padloc/app/src/elements/toggle-button";
 import "@padloc/app/src/elements/icon";
+
+@customElement("pl-extension-settings-view")
+export class ExtensionSettingsView extends Settings {
+    protected get _pages() {
+        return [...super._pages, "extension"];
+    }
+
+    protected _renderMenuItems() {
+        return super._renderMenuItems(this._renderMenuItem("extension", "extension", $l("Extension")));
+    }
+
+    protected _renderPages() {
+        return html`
+            ${super._renderPages()}
+            ${this._page === "extension"
+                ? html`<pl-settings-extension class="fullbleed"></pl-settings-extension>`
+                : nothing}
+        `;
+    }
+}
 
 @customElement("pl-settings-extension")
 export class SettingsExtension extends StateMixin(LitElement) {
@@ -54,7 +75,7 @@ export class SettingsExtension extends StateMixin(LitElement) {
         const platform = this.platform.passkeyVerification;
         if (!platform || !account || account.locked) return;
         const version = ++this._readVersion;
-        const mode = await platform.mode(account, this.app.remembersMasterKey);
+        const mode = await platform.mode(account);
         if (version === this._readVersion && this._watching === account.id) this._mode = mode;
     }
 

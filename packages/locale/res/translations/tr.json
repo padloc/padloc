@@ -2608,10 +2608,6 @@
     "Dışa Aktar..."
   ],
   [
-    "Extension",
-    "Uzantı"
-  ],
-  [
     "Add Tag",
     "Etiket Ekle"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "Yeni Kayıt Oluştur"
+  ],
+  [
+    "Extension",
+    "Uzantı"
   ],
   [
     "Could not open passkey verification.",

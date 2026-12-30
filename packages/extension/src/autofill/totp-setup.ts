@@ -1,6 +1,6 @@
 import type { App } from "@padloc/core/src/app";
 import { parseTotpSetup, normalizeTotpSecret } from "@padloc/core/src/otp";
-import { credentialVaults, loginIdentifiers } from "@padloc/core/src/autofill";
+import { credentialVaults, loginIdentifiers } from "@padloc/core/src/credential-selection";
 import { Field, FieldType } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { testSite } from "./test-site";

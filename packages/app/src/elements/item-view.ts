@@ -5,13 +5,7 @@ import "./item-icon";
 import "./popover";
 import { until } from "lit/directives/until.js";
 import { keyed } from "lit-html/directives/keyed.js";
-import {
-    detailActions,
-    ActionPreview,
-    actionTitle,
-    type ActiveTabActions,
-    type ItemAction,
-} from "../lib/item-autofill";
+import { detailActions, ActionPreview, actionTitle, type ItemSuggestions, type ItemAction } from "../lib/item-autofill";
 import { repeat } from "lit/directives/repeat.js";
 import {
     VaultItemID,
@@ -59,7 +53,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     routePattern = /^items(?:\/([^\/]+)(?:\/([^\/]+))?)?/;
 
     @property({ attribute: false })
-    activeTabActions?: ActiveTabActions;
+    itemActions?: ItemSuggestions["actions"];
 
     private _displayedItem?: { id: string; updated: number };
     private readonly _preview = new ActionPreview("detail");
@@ -501,7 +495,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         const vault = this._vault!;
         const actions = this._editing
             ? undefined
-            : detailActions(this.activeTabActions, this._item, this._displayedItem, this._fields);
+            : detailActions(this.itemActions, this._item, this._displayedItem, this._fields);
 
         const attachments = this._item!.attachments || [];
         const history = this._item!.history || [];

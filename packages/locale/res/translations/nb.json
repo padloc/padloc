@@ -2608,10 +2608,6 @@
     "Eksporter…"
   ],
   [
-    "Extension",
-    "Utvidelse"
-  ],
-  [
     "Add Tag",
     "Legg til tagg"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "Opprett nytt element"
+  ],
+  [
+    "Extension",
+    "Utvidelse"
   ],
   [
     "Could not open passkey verification.",

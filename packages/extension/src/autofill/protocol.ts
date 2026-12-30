@@ -1,5 +1,5 @@
 import { AssertionRequest, isPasskeyRequest } from "../passkeys/protocol";
-import type { LoginAction, LoginStep } from "@padloc/core/src/autofill";
+import type { LoginAction, LoginStep } from "@padloc/core/src/credential-selection";
 
 export const framePort = "padloc-inline-picker";
 export const framePath = "inline.html";

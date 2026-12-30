@@ -10,10 +10,9 @@ import { StateMixin } from "../mixins/state";
 import {
     ActionPreview,
     actionTitle,
-    tabSuggestions,
     type FillTarget,
     type ItemAction,
-    type ActiveTabActions,
+    type ItemSuggestions,
     type ItemActions,
 } from "../lib/item-autofill";
 import { fieldHover } from "../lib/hover-reveal";
@@ -976,7 +975,7 @@ export class ItemsList extends StateMixin(LitElement) {
     filter?: ItemsFilter;
 
     @property({ attribute: false })
-    activeTabActions?: ActiveTabActions;
+    suggestions?: ItemSuggestions;
 
     @state()
     private _previewField?: FillTarget;
@@ -989,11 +988,11 @@ export class ItemsList extends StateMixin(LitElement) {
     }
 
     private get _actions() {
-        return this._activeTab ? this.activeTabActions : undefined;
+        return this._activeTab ? this.suggestions?.actions : undefined;
     }
 
     private get _suggestedField() {
-        const rows = this._actions?.rows;
+        const rows = this._actions;
         if (!rows) return;
         let fallback: FillTarget | undefined;
         for (const { item } of this._listItems) {
@@ -1086,12 +1085,7 @@ export class ItemsList extends StateMixin(LitElement) {
             this._previewField = undefined;
             this._suggestionDismissed = false;
         }
-        if (
-            changes.has("filter") ||
-            (changes.has("activeTabActions") &&
-                (this.activeTabActions?.additionalItems.length ||
-                    changes.get("activeTabActions")?.additionalItems.length))
-        ) {
+        if (changes.has("filter") || (this.filter?.host && changes.has("suggestions"))) {
             this.stateChanged();
         }
     }
@@ -1572,7 +1566,7 @@ export class ItemsList extends StateMixin(LitElement) {
                 [...vault.items].filter((item) => filterByString(filter || "", item)).map((item) => ({ vault, item }))
             );
         } else if (host) {
-            items = tabSuggestions(this.app, this.activeTabActions);
+            if (!this.state.locked && this.suggestions) items = [...this.suggestions.items];
         } else {
             for (const vault of this.state.vaults) {
                 // Filter by vault
@@ -1620,7 +1614,7 @@ export class ItemsList extends StateMixin(LitElement) {
             selected,
             multiSelect: this.multiSelect,
             activeTab: this._activeTab,
-            actions: this._actions?.rows.get(item),
+            actions: this._actions?.get(item),
             highlighted,
             preview: this._preview,
         });

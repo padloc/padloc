@@ -2608,10 +2608,6 @@
     "Извези..."
   ],
   [
-    "Extension",
-    "Проширување"
-  ],
-  [
     "Add Tag",
     "Додај ознака"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "Создај нова ставка"
+  ],
+  [
+    "Extension",
+    "Проширување"
   ],
   [
     "Could not open passkey verification.",

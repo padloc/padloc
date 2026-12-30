@@ -4,7 +4,7 @@ import { fillWarning } from "./feedback";
 import type { VaultItem } from "@padloc/core/src/item";
 import { translate as $l } from "@padloc/locale/src/translate";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
-import { preferredLoginOptions } from "@padloc/core/src/autofill";
+import { preferredLoginOptions } from "@padloc/core/src/credential-selection";
 import { pickerOrigin } from "./options";
 import { FillSession } from "./transport";
 import { framePath, InlineData, InlineRow, lifetime, LoginFrame } from "./protocol";

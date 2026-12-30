@@ -1,10 +1,10 @@
 import { strict as assert } from "node:assert";
 import { suite, test } from "mocha";
 import { Field, FieldType, VaultItem } from "../src/item";
-import { loginPair, loginOrigin, loginOptions, preferredLoginOptions } from "../src/autofill";
+import { loginPair, loginOrigin, loginOptions, preferredLoginOptions } from "../src/credential-selection";
 import { parseTotpSetup } from "../src/otp";
 
-suite("autofill destination", () => {
+suite("login destination", () => {
     test("requires explicit HTTPS origins and preserves non-default ports", () => {
         assert.equal(loginOrigin("EXAMPLE.com"), "https://example.com");
         assert.equal(loginOrigin("https://example.com:443/a"), "https://example.com");

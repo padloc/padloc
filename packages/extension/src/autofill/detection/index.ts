@@ -1,4 +1,4 @@
-import type { LoginStep } from "@padloc/core/src/autofill";
+import type { LoginStep } from "@padloc/core/src/credential-selection";
 import { classifyLogin, type Rejection } from "./intent";
 import { inactiveAuxiliary, inactivePassword, localeSelector, observeLogin, readIdentifier } from "./observe";
 

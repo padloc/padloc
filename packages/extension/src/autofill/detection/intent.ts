@@ -1,4 +1,4 @@
-import type { LoginStep } from "@padloc/core/src/autofill";
+import type { LoginStep } from "@padloc/core/src/credential-selection";
 
 // These hints identify the purpose of a step. They never authorize a target,
 // exclude a competing control or establish that a form is safe to fill.

@@ -1,4 +1,4 @@
-import { credentialVaults } from "@padloc/core/src/autofill";
+import { credentialVaults } from "@padloc/core/src/credential-selection";
 import { strict as assert } from "node:assert";
 import { createHash, createPublicKey, verify } from "node:crypto";
 import { decodeCBOR } from "@levischuck/tiny-cbor";

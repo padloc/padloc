@@ -2,7 +2,7 @@ import { configureToolbar, openToolbarPopup, persistentRoute, routeKey } from ".
 import { chromiumSidePanel } from "./autofill/side-panel";
 import { LoginActions, refreshLoginVault } from "./autofill/login-actions";
 import { LoginPicker } from "./autofill/picker";
-import { credentialVaults, manualRole, matchesLogin, loginOrigin } from "@padloc/core/src/autofill";
+import { credentialVaults, manualRole, matchesLogin, loginOrigin } from "@padloc/core/src/credential-selection";
 import { FillTransport } from "./autofill/transport";
 import { fillWarning } from "./autofill/feedback";
 import { Role, isSidebarDestination } from "./autofill/protocol";
@@ -42,13 +42,10 @@ class ExtensionBackground {
         () => this._update()
     );
     private _biometricHandoff = new BiometricHandoff(browser, uuid);
-    private _verification = new LocalVerification(
-        browser,
-        (id) =>
-            this._run(async () =>
-                (await this._session.restore())?.unlockId === id ? this.app.account || undefined : undefined
-            ),
-        () => this.app.remembersMasterKey
+    private _verification = new LocalVerification(browser, (id) =>
+        this._run(async () =>
+            (await this._session.restore())?.unlockId === id ? this.app.account || undefined : undefined
+        )
     );
     private _passkeys = new PasskeyProvider(
         browser,

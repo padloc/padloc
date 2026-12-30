@@ -1,4 +1,4 @@
-import type { LoginStep, LoginOption } from "@padloc/core/src/autofill";
+import type { LoginStep, LoginOption } from "@padloc/core/src/credential-selection";
 import type { Field, VaultItem } from "@padloc/core/src/item";
 import type { Role, Values } from "./protocol";
 

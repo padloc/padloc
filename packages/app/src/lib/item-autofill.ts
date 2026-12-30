@@ -1,4 +1,3 @@
-import type { App } from "@padloc/core/src/app";
 import type { Vault } from "@padloc/core/src/vault";
 import type { Field, VaultItem } from "@padloc/core/src/item";
 
@@ -21,27 +20,10 @@ export interface ItemActions {
     suggested?: FillTarget;
 }
 
-// The extension owns the short-lived fill session. Keep it out of persisted
-// app state and out of lists other than the active tab's matches.
-export interface ActiveTabActions {
-    rows: Map<VaultItem, ItemActions>;
-    origin: string;
-    additionalItems: { item: VaultItem; vault: Vault }[];
-}
-
-// These are display suggestions only. Related host matches never authorize a fill.
-export function tabSuggestions(app: Pick<App, "state" | "getItemsForUrl">, actions?: ActiveTabActions) {
-    const url = app.state.context.browser?.url;
-    if (!url || app.state.locked) return [];
-    const items = app.getItemsForUrl(url);
-    if (!actions?.additionalItems.length || actions.origin !== url) return items;
-    const seen = new Set(items.map(({ item }) => item));
-    for (const extra of actions.additionalItems) {
-        if (seen.has(extra.item) || extra.vault.items.get(extra.item.id) !== extra.item) continue;
-        items.push(extra);
-        seen.add(extra.item);
-    }
-    return items;
+// Suggestions are for display. Only explicit actions on the exact item are available.
+export interface ItemSuggestions {
+    items: readonly { item: VaultItem; vault: Vault }[];
+    actions?: ReadonlyMap<VaultItem, ItemActions>;
 }
 
 export function actionTitle(action: ItemAction, account?: string) {
@@ -80,12 +62,12 @@ export class ActionPreview {
 // The detail view edits copies. Only associate them with the worker's exact
 // saved fields while the read-only view still displays that revision.
 export function detailActions(
-    actions: ActiveTabActions | undefined,
+    actions: ItemSuggestions["actions"],
     item: VaultItem,
     displayed: { id: string; updated: number } | undefined,
     fields: readonly Field[]
 ): ItemActions | undefined {
-    const row = actions?.rows.get(item);
+    const row = actions?.get(item);
     if (
         !row ||
         displayed?.id !== item.id ||

@@ -1,5 +1,5 @@
 import browser, { Runtime, Tabs } from "webextension-polyfill";
-import { loginOrigin } from "@padloc/core/src/autofill";
+import { loginOrigin } from "@padloc/core/src/credential-selection";
 import { loginFrames, sameFrame, NavigationFrame } from "./frames";
 import type { LoginFrame } from "./protocol";
 

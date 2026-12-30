@@ -2608,10 +2608,6 @@
     "导出..."
   ],
   [
-    "Extension",
-    "扩展"
-  ],
-  [
     "Add Tag",
     "添加标签"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "创建新项目"
+  ],
+  [
+    "Extension",
+    "扩展"
   ],
   [
     "Could not open passkey verification.",

@@ -10,7 +10,7 @@ import {
 } from "../passkeys/protocol";
 import browser, { Runtime, Tabs } from "webextension-polyfill";
 import { fillPort, lifetime, LoginFrame, LoginStep, Outcome, Role, Values } from "./protocol";
-import type { LoginAction } from "@padloc/core/src/autofill";
+import type { LoginAction } from "@padloc/core/src/credential-selection";
 import { pickerOrigin } from "./options";
 import { children, documentTarget, verifyFrame, verifyTopNavigation } from "./frame-navigation";
 import { sameFrame } from "./frames";

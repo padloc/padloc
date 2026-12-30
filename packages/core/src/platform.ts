@@ -4,8 +4,7 @@ import { CryptoProvider } from "./crypto";
 import { Err, ErrorCode } from "./error";
 import { StubCryptoProvider } from "./stub-crypto-provider";
 import { Storage, MemoryStorage } from "./storage";
-import type { Account } from "./account";
-import { AccountStatus, AuthPurpose, AuthType, PlatformCredential } from "./auth";
+import { AccountStatus, AuthPurpose, AuthType } from "./auth";
 import { AccountProvisioning } from "./provisioning";
 import { StartAuthRequestResponse } from "./api";
 import { PBES2Container } from "./container";
@@ -78,9 +77,6 @@ export class StubBiometricKeyStore {
  * Generic interface for various platform APIs
  */
 export interface Platform {
-    /** Refresh a device enrollment from authenticated account data only. */
-    reusePlatformCredential?: (account: Account, credential?: PlatformCredential) => Promise<void>;
-
     /** Copies the given `text` to the system clipboard */
     setClipboard(text: string): Promise<void>;
 

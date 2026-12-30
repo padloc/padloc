@@ -1,7 +1,7 @@
 import { View } from "./view";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
-import type { ActiveTabActions } from "../lib/item-autofill";
+import type { ItemSuggestions } from "../lib/item-autofill";
 import { ItemsList, ItemsFilter } from "./items-list";
 import "./item-view";
 import { customElement, property, query } from "lit/decorators.js";
@@ -22,7 +22,7 @@ export class ItemsView extends Routing(StateMixin(View)) {
     filter?: ItemsFilter;
 
     @property({ attribute: false })
-    activeTabActions?: ActiveTabActions;
+    suggestions?: ItemSuggestions;
 
     @query("pl-items-list")
     private _list: ItemsList;
@@ -95,16 +95,18 @@ export class ItemsView extends Routing(StateMixin(View)) {
     }
 
     render() {
+        // Inactive views skip updates, so release the previous suggestions as the view closes.
+        const suggestions = this.active ? this.suggestions : undefined;
         return html`
             <div style="--list-width: ${this._split.width}%" class="fullbleed pane resizable layout ${
             !!this.selected ? "open" : ""
         }">
-                <pl-items-list .activeTabActions=${this.activeTabActions} .selected=${this.selected || ""} .filter=${
+                <pl-items-list .suggestions=${suggestions} .selected=${this.selected || ""} .filter=${
             this.filter
         }></pl-items-list>
 
                 ${this._split.gutter($l("Vaults & Items"))}
-                <pl-item-view .activeTabActions=${this.activeTabActions}></pl-item-view>
+                <pl-item-view .itemActions=${suggestions?.actions}></pl-item-view>
             </div>
 
             <input id="workaroundInput" inputmode="none" style="position: absolute; z-index: -1; opacity: 0;"></input>

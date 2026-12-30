@@ -2608,10 +2608,6 @@
     "エクスポート…"
   ],
   [
-    "Extension",
-    "拡張機能"
-  ],
-  [
     "Add Tag",
     "タグを追加"
   ],
@@ -3914,6 +3910,10 @@
   [
     "Create New Item",
     "新規アイテムを作成"
+  ],
+  [
+    "Extension",
+    "拡張機能"
   ],
   [
     "Could not open passkey verification.",

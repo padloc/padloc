@@ -1,12 +1,10 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import "./drawn-logo";
-import LogoLight from "assets/logo-light.svg";
-import LogoDark from "assets/logo-dark.svg";
-import { StateMixin } from "../mixins/state";
+import { unsafeHTML } from "lit/directives/unsafe-html.js";
+import logo from "!!raw-loader!assets/logo-draw.svg";
 
 @customElement("pl-logo")
-export class Logo extends StateMixin(LitElement) {
+export class Logo extends LitElement {
     @property({ type: Boolean, reflect: true })
     draw: boolean = false;
 
@@ -17,17 +15,21 @@ export class Logo extends StateMixin(LitElement) {
                 display: block;
             }
 
-            img {
+            svg {
+                display: block;
                 width: 100%;
                 height: 100%;
-                object-fit: contain;
+            }
+
+            /* Show the complete wordmark without the SVG's animated stroke masks. */
+            :host(:not([draw])) svg * {
+                mask: none;
+                animation: none !important;
             }
         `,
     ];
     render() {
-        if (this.draw) {
-            return html`<pl-drawn-logo></pl-drawn-logo>`;
-        }
-        return html`<img src="${this.theme === "dark" ? LogoDark : LogoLight}" />`;
+        // Inline the bundled SVG so each instance inherits its color and owns its animation.
+        return html`${unsafeHTML(logo)}`;
     }
 }

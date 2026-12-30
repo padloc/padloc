@@ -7,7 +7,7 @@ import { html, nothing } from "lit";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { createViewSwitcher } from "./view";
 import { chromiumSidePanel } from "./autofill/side-panel";
-import type { LoginAction } from "@padloc/core/src/autofill";
+import type { LoginAction } from "@padloc/core/src/credential-selection";
 import {
     fieldPort,
     FieldFocus,

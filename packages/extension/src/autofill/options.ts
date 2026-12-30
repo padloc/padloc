@@ -6,9 +6,9 @@ import {
     matchesLogin,
     type LoginOption as Option,
     type LoginStep,
-} from "@padloc/core/src/autofill";
+} from "@padloc/core/src/credential-selection";
 import type { VaultItem } from "@padloc/core/src/item";
-export type { LoginOption as Option } from "@padloc/core/src/autofill";
+export type { LoginOption as Option } from "@padloc/core/src/credential-selection";
 
 // Browser tabs must supply a real URL. Bare hostnames are only for saved fields.
 export function pickerOrigin(url: string) {

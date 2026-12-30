@@ -252,17 +252,20 @@ password. The choice is stored encrypted for the local account and does not
 change vault unlock.
 
 -   **Use biometric verification** uses the local device with a master password
-    fallback. An authenticated sync can reuse an existing biometric unlock
-    enrollment. Safari uses macOS device authentication directly.
+    fallback. Chromium and Firefox enroll a separate platform credential and
+    store its public key encrypted in the extension. Safari uses macOS device
+    authentication directly. Enrollment and verification send no verification
+    data to the Padloc server.
 -   **Require Master Password** uses the master password locally.
 -   **No extra verification** treats the current unlocked session as user
     verification, including when a site requires it. Anyone with access to the
     unlocked vault can approve a sign-in. This mode is opt-in.
 
-When a site requires verification, an unlock for that request is sufficient.
-Otherwise the selected method applies. Preferred or omitted verification adds no
-prompt. The verified flag stays clear when verification is discouraged.
-Verification does not renew the unlock session.
+The default is **Require Master Password**, even when biometric vault unlock is
+enabled. When a site requires verification, an unlock for that request is
+sufficient. Otherwise the selected method applies. Preferred or omitted
+verification adds no prompt. The verified flag stays clear when verification is
+discouraged. Verification does not renew the unlock session.
 
 When the vault is locked, a website sign-in can start biometric unlock once if
 the request follows a trusted button click within two seconds and the page still

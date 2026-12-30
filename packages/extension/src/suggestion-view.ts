@@ -1,10 +1,14 @@
 import browser, { Tabs } from "webextension-polyfill";
+import { html } from "lit";
+import { state } from "lit/decorators.js";
 import { App } from "@padloc/app/src/elements/app";
+import { matchingSiteIcon } from "@padloc/app/src/elements/item-icon";
+import type { ItemSuggestions } from "@padloc/app/src/lib/item-autofill";
 import { preferences } from "./preferences";
 import { Sidebar, isSidebar, viewButton, extensionView } from "./sidebar";
 import { pickerOrigin } from "./autofill/options";
 import { offerSetup } from "./autofill/totp-dialog";
-import { canAutofill, isItemDetail } from "./autofill/list";
+import { canAutofill, isItemDetail, tabSuggestions, type ActiveTabActions } from "./autofill/list";
 import { ListSession } from "./autofill/list-session";
 import type { FieldFocus, SidebarNavigation } from "./autofill/protocol";
 
@@ -16,6 +20,26 @@ export abstract class SuggestionView extends App {
     private _sidebar?: Sidebar;
 
     protected _listSession?: ListSession;
+
+    @state()
+    private _activeTabActions?: ActiveTabActions;
+
+    protected get _itemSuggestions() {
+        return tabSuggestions(this.app, this._activeTabActions);
+    }
+
+    protected _renderMenuItems(suggestions?: ItemSuggestions) {
+        const url = this.state.context.browser?.url;
+        if (!url || !suggestions?.items.length) return { host: undefined };
+        const hostname = new URL(url).hostname.replace(/^www\./, "");
+        return {
+            host: html`
+                ${matchingSiteIcon(url)}
+                <div class="stretch ellipsis">${hostname}</div>
+                <div class="small subtle">${suggestions.items.length}</div>
+            `,
+        };
+    }
 
     protected _extraNavigationAction(wide = false): ReturnType<typeof viewButton> {
         return viewButton(wide);
@@ -36,7 +60,7 @@ export abstract class SuggestionView extends App {
         this._closeMenu();
         this._browsingAll = false;
         this._items?.resetList();
-        const matches = this._matchingItems.length;
+        const matches = this._itemSuggestions?.items.length;
         this.go("items", matches ? { host: "true" } : {});
 
         // A popup probe can expire while browsing another view. The sidebar
@@ -60,7 +84,7 @@ export abstract class SuggestionView extends App {
         } else if (this._browsingAll) {
             this.router.go("items", {}, true);
             if (destination === "createItem") void this._newItem();
-        } else if (destination || this._matchingItems.length) this.router.go("items", { host: "true" }, true);
+        } else if (destination || this._itemSuggestions?.items.length) this.router.go("items", { host: "true" }, true);
         else if (this.router.params.host) this.router.go("items", {}, true);
     }
 
@@ -97,7 +121,7 @@ export abstract class SuggestionView extends App {
                         }
                     }
                 }
-                const firstPasskeyMatch = actions?.additionalItems.length && !this._matchingItems.length;
+                const firstPasskeyMatch = actions?.additionalItems.length && !this._itemSuggestions?.items.length;
                 this._activeTabActions = actions;
                 if (
                     firstPasskeyMatch &&

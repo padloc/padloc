@@ -1,10 +1,37 @@
 import type { App } from "@padloc/core/src/app";
-import { preferredLoginOptions, type LoginAction, type LoginOption } from "@padloc/core/src/autofill";
+import { preferredLoginOptions, type LoginAction, type LoginOption } from "@padloc/core/src/credential-selection";
 import { FieldType, type VaultItem } from "@padloc/core/src/item";
+import type { Vault } from "@padloc/core/src/vault";
 import { translate as $l } from "@padloc/locale/src/translate";
-import type { ActiveTabActions, ItemAction, ItemActions } from "@padloc/app/src/lib/item-autofill";
+import type { ItemAction, ItemActions, ItemSuggestions } from "@padloc/app/src/lib/item-autofill";
 import { Suggestions } from "./protocol";
 import { loginOptions } from "./options";
+
+export interface ActiveTabActions {
+    rows: Map<VaultItem, ItemActions>;
+    origin: string;
+    additionalItems: { item: VaultItem; vault: Vault }[];
+}
+
+// Related hosts are useful for display. Only the current origin's session supplies actions.
+export function tabSuggestions(
+    app: Pick<App, "state" | "getItemsForUrl">,
+    actions?: ActiveTabActions
+): ItemSuggestions | undefined {
+    const url = app.state.context.browser?.url;
+    if (!url || app.state.locked) return;
+    const items = app.getItemsForUrl(url);
+    if (!actions || actions.origin !== url) return { items };
+    if (actions.additionalItems.length) {
+        const seen = new Set(items.map(({ item }) => item));
+        for (const extra of actions.additionalItems) {
+            if (seen.has(extra.item) || extra.vault.items.get(extra.item.id) !== extra.item) continue;
+            items.push(extra);
+            seen.add(extra.item);
+        }
+    }
+    return { items, actions: actions.rows };
+}
 
 export function isItemDetail(path: string) {
     return /^items\/[^/]+$/.test(path);
