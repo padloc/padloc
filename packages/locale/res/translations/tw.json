@@ -1724,6 +1724,22 @@
     "無法移動項目"
   ],
   [
+    "Couldn’t Open Link",
+    "無法開啟連結"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "瀏覽器已封鎖彈出式視窗。要在新分頁中開啟 {0} 嗎？"
+  ],
+  [
+    "Open",
+    "開啟"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "請在瀏覽器中允許此網站顯示彈出式視窗，然後再試一次。"
+  ],
+  [
     "Members",
     "成員"
   ],
@@ -3216,10 +3232,6 @@
     "無法寄送電子郵件至 {0}。"
   ],
   [
-    "Open",
-    "開啟"
-  ],
-  [
     "Date",
     "日期"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "無法開啟此連結。請檢查網址後再試一次。"
-  ],
-  [
-    "Couldn’t Open Link",
-    "無法開啟連結"
   ],
   [
     "A QR scan is already running.",

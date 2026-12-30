@@ -1724,6 +1724,22 @@
     "Não foi possível mover os itens"
   ],
   [
+    "Couldn’t Open Link",
+    "Falha ao abrir a ligação"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "O navegador bloqueou uma janela pop-up. Abrir {0} num novo separador?"
+  ],
+  [
+    "Open",
+    "Abrir"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "Permita janelas pop-up para este site no navegador e tente novamente."
+  ],
+  [
     "Members",
     "Membros"
   ],
@@ -3216,10 +3232,6 @@
     "Não foi possível enviar o e-mail para {0}."
   ],
   [
-    "Open",
-    "Abrir"
-  ],
-  [
     "Date",
     "Data"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "Não foi possível abrir esta ligação. Verifique o endereço e tente novamente."
-  ],
-  [
-    "Couldn’t Open Link",
-    "Falha ao abrir a ligação"
   ],
   [
     "A QR scan is already running.",

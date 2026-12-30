@@ -97,7 +97,8 @@ export interface Platform {
 
     composeEmail(addr: string, subject: string, message: string): Promise<void>;
 
-    openExternalUrl(_url: string): void;
+    /** Returns false if the browser blocked the window. Native handoffs may return nothing. */
+    openExternalUrl(_url: string): boolean | void;
 
     saveFile(name: string, type: string, contents: Uint8Array): Promise<void>;
 

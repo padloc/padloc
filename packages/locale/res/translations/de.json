@@ -1724,6 +1724,22 @@
     "Einträge konnten nicht verschoben werden"
   ],
   [
+    "Couldn’t Open Link",
+    "Link konnte nicht geöffnet werden"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "Dein Browser hat ein Pop-up blockiert. Möchtest du {0} in einem neuen Tab öffnen?"
+  ],
+  [
+    "Open",
+    "Öffnen"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "Erlaube in deinem Browser Pop-ups für diese Website und versuche es erneut."
+  ],
+  [
     "Members",
     "Mitglieder"
   ],
@@ -3216,10 +3232,6 @@
     "E-Mail an {0} konnte nicht gesendet werden."
   ],
   [
-    "Open",
-    "Öffnen"
-  ],
-  [
     "Date",
     "Datum"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "Der Link konnte nicht geöffnet werden. Prüfe die Adresse und versuche es erneut."
-  ],
-  [
-    "Couldn’t Open Link",
-    "Link konnte nicht geöffnet werden"
   ],
   [
     "A QR scan is already running.",

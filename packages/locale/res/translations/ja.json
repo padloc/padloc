@@ -1724,6 +1724,22 @@
     "アイテムを移動できませんでした"
   ],
   [
+    "Couldn’t Open Link",
+    "リンクを開けませんでした"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "ブラウザがポップアップをブロックしました。新しいタブで {0} を開きますか？"
+  ],
+  [
+    "Open",
+    "開く"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "ブラウザでこのサイトのポップアップを許可してから、もう一度お試しください。"
+  ],
+  [
     "Members",
     "メンバー"
   ],
@@ -3216,10 +3232,6 @@
     "{0} にメールを送信できませんでした。"
   ],
   [
-    "Open",
-    "開く"
-  ],
-  [
     "Date",
     "日付"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "このリンクを開けませんでした。アドレスを確認し、もう一度お試しください。"
-  ],
-  [
-    "Couldn’t Open Link",
-    "リンクを開けませんでした"
   ],
   [
     "A QR scan is already running.",

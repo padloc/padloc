@@ -1724,6 +1724,22 @@
     "Impossible de déplacer les éléments"
   ],
   [
+    "Couldn’t Open Link",
+    "Impossible d’ouvrir le lien"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "Votre navigateur a bloqué une fenêtre contextuelle. Ouvrir {0} dans un nouvel onglet ?"
+  ],
+  [
+    "Open",
+    "Ouvrir"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "Autorisez les fenêtres contextuelles pour ce site dans votre navigateur, puis réessayez."
+  ],
+  [
     "Members",
     "Membres"
   ],
@@ -3216,10 +3232,6 @@
     "Impossible d’envoyer l’e-mail à {0}."
   ],
   [
-    "Open",
-    "Ouvrir"
-  ],
-  [
     "Date",
     "Date"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "Impossible d’ouvrir ce lien. Vérifiez l’adresse et réessayez."
-  ],
-  [
-    "Couldn’t Open Link",
-    "Impossible d’ouvrir le lien"
   ],
   [
     "A QR scan is already running.",
