@@ -7,6 +7,7 @@ import { css, html, LitElement, nothing, TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { alert, dialog } from "../lib/dialog";
 import { checkFeatureDisabled } from "../lib/provisioning";
+import { resolveGroupRoute } from "../lib/group-route";
 import { Routing } from "../mixins/routing";
 import { StateMixin } from "../mixins/state";
 import { shared } from "../styles";
@@ -66,6 +67,13 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
         ) {
             this.redirect(`orgs/${id}/members`);
             return;
+        }
+        if (page === "groups" && selected) {
+            const groupId = resolveGroupRoute(org, selected);
+            if (groupId !== selected) {
+                this.redirect(`orgs/${id}/groups${groupId ? "/" + groupId : ""}`);
+                return;
+            }
         }
         if (selected === "new" && (page === "groups" || page === "vaults")) {
             const features = this.app.getOrgFeatures(org);
@@ -201,9 +209,7 @@ export class OrgView extends Routing(StateMixin(LitElement)) {
                 const vaultNames = new Map(org.vaults.map((v) => [v.id, v.name]));
                 rows = org.groups
                     .filter((g) => matches(g.name))
-                    .map((g) =>
-                        this._row(encodeURIComponent(g.name), groupDetails(g, vaultNames, { showMemberCount: true }))
-                    );
+                    .map((g) => this._row(g.id, groupDetails(g, vaultNames, { showMemberCount: true })));
                 break;
             }
             case "invites":

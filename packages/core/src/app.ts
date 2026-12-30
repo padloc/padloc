@@ -2148,19 +2148,19 @@ export class App {
      */
     async updateGroup(
         org: Org,
-        { name }: { name: string },
+        { id }: Pick<Group, "id">,
         {
             members,
             vaults,
             name: newName,
         }: { members?: { email: string }[]; vaults?: { id: VaultID; readonly: boolean }[]; name?: string }
     ) {
-        await this.updateOrg(org.id, async (org) => {
-            const group = org.getGroup(name);
+        const updated = await this.updateOrg(org.id, async (org) => {
+            const group = org.getGroupById(id);
             if (!group) {
                 throw $l("Group not found!");
             }
-            if (newName && newName !== name && org.getGroup(newName)) {
+            if (newName && newName !== group.name && org.getGroup(newName)) {
                 throw $l("Another group with this name already exists!");
             }
             if (newName) {
@@ -2175,7 +2175,7 @@ export class App {
                 group.vaults = vaults;
             }
         });
-        return this.getOrg(org.id)!.groups.find((g) => g.name === (newName || name))!;
+        return updated.getGroupById(id)!;
     }
 
     /**
