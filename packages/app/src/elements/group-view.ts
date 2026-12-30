@@ -35,7 +35,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
     readonly routePattern = /^orgs\/([^\/]+)\/groups(?:\/([^\/]+))?/;
 
     @property()
-    groupName: string;
+    groupId: string;
 
     @property()
     orgId: string;
@@ -45,10 +45,10 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
     }
 
     private get _group() {
-        if (this.groupName === "new") {
+        if (this.groupId === "new") {
             return new Group();
         }
-        return this._org && this._org.groups.find((g) => g.name === this.groupName);
+        return this._org?.getGroupById(this.groupId);
     }
 
     @query("#saveButton")
@@ -78,16 +78,16 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         if (this._searching) this.shadowRoot?.querySelector<Input>("#memberSearch")?.focus();
     }
 
-    async handleRoute([orgId, groupName]: [string, string]) {
-        if (this.orgId !== orgId || this.groupName !== decodeURIComponent(groupName || "")) {
+    async handleRoute([orgId, groupId]: [string, string]) {
+        if (this.orgId !== orgId || this.groupId !== groupId) {
             this._search = "";
             this._searching = false;
         }
         this.orgId = orgId;
-        this.groupName = groupName && decodeURIComponent(groupName);
+        this.groupId = groupId;
         await this.updateComplete;
         this.clearChanges();
-        if (groupName === "new") {
+        if (groupId === "new") {
             this._nameInput.focus();
         }
     }
@@ -104,9 +104,21 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         }));
     }
 
+    private _lastName = "";
+
     protected stateChanged() {
+        const group = this._group;
+        const list = `orgs/${this.orgId}/groups`;
+        if (this.active && this.groupId && !group && this._org && this.router.path === `${list}/${this.groupId}`) {
+            this.redirect(list);
+        }
+
         this._memberEdits.reconcile();
-        if (this._group?.directoryManaged && this._nameInput) this._nameInput.value = this._group.name;
+        if (group && this._nameInput) {
+            // Follow remote renames without overwriting a local name edit.
+            if (group.directoryManaged || this._nameInput.value === this._lastName) this._nameInput.value = group.name;
+            this._lastName = group.name;
+        }
         super.stateChanged();
     }
 
@@ -131,12 +143,13 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
     clearChanges() {
         this._memberEdits.clear();
         this._vaults = this._getCurrentVaults();
-        this._nameInput && (this._nameInput.value = (this._group && this._group.name) || "");
+        this._lastName = this._group?.name || "";
+        if (this._nameInput) this._nameInput.value = this._lastName;
     }
 
     private _cancel() {
         this.clearChanges();
-        if (this.groupName === "new") {
+        if (this.groupId === "new") {
             this.go(`orgs/${this.orgId}/groups`);
         }
     }
@@ -226,33 +239,33 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
             return;
         }
 
-        this._saveButton.start();
+        const { orgId, groupId } = this;
+        const button = this._saveButton;
+        button.start();
 
         try {
-            this._saveButton.success();
-            if (this.groupName === "new") {
+            if (this.groupId === "new") {
                 const group = await app.createGroup(this._org!, this._nameInput.value, this._members, [
                     ...this._vaults,
                 ]);
-                this._saveButton.success();
-                this.go(`orgs/${this._org!.id}/groups/${encodeURIComponent(group.name)}`, undefined, true, true);
+                button.success();
+                if (this.orgId === orgId && this.groupId === groupId) {
+                    this.go(`orgs/${orgId}/groups/${group.id}`, undefined, true, true);
+                }
             } else {
-                const group = await app.updateGroup(
-                    this._org!,
-                    { name: this.groupName },
-                    {
-                        name: this._nameInput.value,
-                        members: this._memberEdits.hasChanges ? this._members : undefined,
-                        vaults: [...this._vaults],
-                    }
-                );
-                this._saveButton.success();
-                this.redirect(`orgs/${this._org!.id}/groups/${encodeURIComponent(group.name)}`);
+                const group = this._group!;
+                await app.updateGroup(this._org!, group, {
+                    name: this._nameInput.value !== group.name ? this._nameInput.value : undefined,
+                    members: this._memberEdits.hasChanges ? this._members : undefined,
+                    vaults: [...this._vaults],
+                });
+                button.success();
+                if (this.orgId === orgId && this.groupId === groupId) this.clearChanges();
             }
 
             this.stateChanged();
         } catch (e) {
-            this._saveButton.fail();
+            button.fail();
             alert(typeof e === "string" ? e : e.message || $l("Something went wrong. Please try again later!"), {
                 title: $l("Couldn’t Save Group"),
                 type: "warning",
@@ -262,6 +275,8 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
     }
 
     private async _removeGroup() {
+        const { orgId, groupId } = this;
+        const button = this._saveButton;
         const confirmed = await confirm(
             $l("Are you sure you want to remove this group from this Space?"),
             $l("Remove"),
@@ -273,18 +288,16 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
             }
         );
 
-        if (confirmed) {
-            this._saveButton.start();
-
+        if (confirmed && this.orgId === orgId && this.groupId === groupId) {
+            button.start();
             try {
-                await app.updateOrg(this._org!.id, async (org) => {
-                    org.groups = org.groups.filter((group) => group.name !== this._group!.name);
+                await app.updateOrg(orgId, async (org) => {
+                    org.groups = org.groups.filter((group) => group.id !== groupId);
                 });
-                this.go(`orgs/${this.orgId}/groups`);
-
-                this._saveButton.success();
+                button.success();
+                this.stateChanged();
             } catch (e) {
-                this._saveButton.fail();
+                button.fail();
                 throw e;
             }
         }
@@ -297,7 +310,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
             [...this._group!.members],
             [...this._group!.vaults]
         );
-        this.go(`orgs/${this._org!.id}/groups/${group.name}`);
+        this.go(`orgs/${this._org!.id}/groups/${group.id}`);
     }
 
     // private async _updateVaultPermissions(_vault: { id: string; readonly: boolean }, _e: Event) {
@@ -371,7 +384,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
 
                     <pl-button
                         class="transparent left-margined"
-                        ?hidden=${!accountIsAdmin || this.groupName === "new" || group.directoryManaged}
+                        ?hidden=${!accountIsAdmin || this.groupId === "new" || group.directoryManaged}
                     >
                         <pl-icon icon="more"></pl-icon>
                     </pl-button>
@@ -424,7 +437,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
 
                 <div
                     class="padded horizontal spacing evenly stretching layout"
-                    ?hidden=${this.groupName !== "new" && !this.hasChanges}
+                    ?hidden=${this.groupId !== "new" && !this.hasChanges}
                 >
                     <pl-button
                         class="primary"

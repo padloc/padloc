@@ -91,6 +91,18 @@ suite("App with Web Crypto", function () {
         assert.equal(restored.getGroup("Design")?.id, group.id);
     });
 
+    test("editing a renamed group never changes the group that reused its old name", async () => {
+        const app = await signup(email, "Owner");
+        const space = await app.createOrg("Example");
+        const original = await app.createGroup(space, "Design", [{ email }], []);
+        await app.updateGroup(space, original, { name: "Research" });
+        const replacement = await app.createGroup(space, "Design", [{ email }], []);
+        const edited = await app.updateGroup(space, original, { name: "Lab" });
+        assert.equal(edited.id, original.id);
+        assert.equal(edited.name, "Lab");
+        assert.equal(app.getOrg(space.id)!.getGroup("Design")!.id, replacement.id);
+    });
+
     test("invites a member and syncs simultaneous additions to a group vault", async () => {
         const owner = await signup(email, "Owner");
         const otherEmail = "member@example.test";

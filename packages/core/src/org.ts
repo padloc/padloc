@@ -364,6 +364,10 @@ export class Org extends SharedContainer implements Storable {
         return [...this.groups].find((g) => g.name === name);
     }
 
+    getGroupById(id: string) {
+        return this.groups.find((group) => group.id === id);
+    }
+
     /** Get all members of a given `group` */
     getMembersForGroup(group: Group): OrgMember[] {
         return (
