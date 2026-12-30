@@ -6,6 +6,7 @@ import { AccountProvisioning, OrgFeatures, OrgProvisioning, ProvisioningStatus }
 import { getIdFromEmail } from "@padloc/core/src/util";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { StripeProvisioner, StripeProvisionerConfig } from "../src/provisioning/stripe";
+import { stripeStyles } from "../src/provisioning/stripe-styles";
 
 async function createProvisioner(storage: MemoryStorage) {
     const config = new StripeProvisionerConfig();
@@ -22,6 +23,41 @@ async function createProvisioner(storage: MemoryStorage) {
 }
 
 suite("Stripe organization provisioning", () => {
+    test("refreshes cached anchor-only plan styles once, even after a recent sync", async () => {
+        const storage = new MemoryStorage();
+        const provisioner = await createProvisioner(storage);
+        provisioner.config.url = "https://example.com";
+        provisioner["_signPortalParams"] = async () => {};
+        const email = "owner@example.com";
+        const customer = { id: "customer", subscriptions: { data: [] } };
+        let refreshes = 0;
+        Object.assign(provisioner["_stripe"].customers, {
+            retrieve: async () => {
+                refreshes++;
+                return customer;
+            },
+            listPaymentMethods: async () => ({ data: [] }),
+        });
+        await storage.save(
+            new AccountProvisioning({
+                id: await getIdFromEmail(email),
+                email,
+                accountId: "owner",
+                billingPage: { type: "html", content: "", styles: "a.plan-action { display: block; }" },
+                metaData: { customer, billingPageVersion: 51, lastSync: Date.now() },
+            })
+        );
+
+        const { account } = await provisioner.getProvisioning({ email });
+        assert.equal(refreshes, 1);
+        assert.equal(account.billingPage?.styles, stripeStyles);
+        assert.equal(account.features.createOrg.message?.styles, stripeStyles);
+        assert.include(account.features.createOrg.message!.content, "Try for 30 days");
+
+        await provisioner.getProvisioning({ email });
+        assert.equal(refreshes, 1);
+    });
+
     test("uses the refreshed subscription for the Family upgrade link after switching to Premium", async () => {
         const storage = new MemoryStorage();
         const provisioner = await createProvisioner(storage);
