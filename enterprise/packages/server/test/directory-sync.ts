@@ -807,6 +807,47 @@ suite("Directory writes", () => {
             assert.equal((await send("GET", "Users?" + query)).status, 400);
     });
 
+    test("Okta can echo the group ID when pushing names and membership changes", async () => {
+        const { send, read } = await setup();
+        const { data: member } = await send("POST", "Users", user);
+        const { data: group } = await send("POST", "Groups", { displayName: "Design" });
+        const patch = (...Operations: object[]) =>
+            send("PATCH", "Groups/" + group.id, {
+                schemas: ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+                Operations,
+            });
+        const rename = { op: "replace", value: { id: group.id, displayName: "Team" } };
+        assert.equal((await patch(rename)).status, 200);
+        const revision = (await read()).revision;
+        assert.equal((await patch(rename)).data.id, group.id);
+        assert.equal((await read()).revision, revision);
+
+        const add = { op: "add", path: "members", value: [{ value: member.id }] };
+        assert.equal((await patch(rename, add)).status, 200);
+        assert.equal((await read()).getGroup("Team")!.members[0].email, email);
+        const remove = { op: "remove", path: 'members[value eq "' + member.id + '"]' };
+        assert.equal((await patch(rename, remove)).status, 200);
+        assert.deepEqual((await read()).getGroup("Team")!.members, []);
+    });
+
+    test("group IDs cannot be changed or removed, even after a valid operation", async () => {
+        const { send, read } = await setup();
+        const { data: group } = await send("POST", "Groups", { displayName: "Design" });
+        const path = "Groups/" + group.id;
+        const revision = (await read()).revision;
+        for (const operation of [
+            { op: "replace", value: { displayName: "Changed", id: "another" } },
+            { op: "replace", path: "id", value: "another" },
+            { op: "remove", path: "id" },
+            { op: "add", path: "id", value: group.id },
+        ]) {
+            const Operations = [{ op: "replace", path: "displayName", value: "Renamed" }, operation];
+            assert.equal((await send("PATCH", path, { Operations })).status, 400);
+        }
+        assert.deepEqual((await send("GET", path)).data, group);
+        assert.equal((await read()).revision, revision);
+    });
+
     test("group patches replace, remove, deduplicate and reject invalid operations atomically", async () => {
         const { send, read, roster } = await setup();
         const { data } = await send("POST", "Users", user);
