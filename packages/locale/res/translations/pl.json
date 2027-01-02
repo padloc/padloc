@@ -1724,6 +1724,22 @@
     "Nie udało się przenieść elementów"
   ],
   [
+    "Couldn’t Open Link",
+    "Nie udało się otworzyć linku"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "Przeglądarka zablokowała wyskakujące okno. Czy otworzyć {0} w nowej karcie?"
+  ],
+  [
+    "Open",
+    "Otwórz"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "Zezwól w przeglądarce na wyskakujące okna dla tej witryny i spróbuj ponownie."
+  ],
+  [
     "Members",
     "Członkowie"
   ],
@@ -3216,10 +3232,6 @@
     "Nie udało się wysłać wiadomości na adres {0}."
   ],
   [
-    "Open",
-    "Otwórz"
-  ],
-  [
     "Date",
     "Data"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "Nie udało się otworzyć tego linku. Sprawdź adres i spróbuj ponownie."
-  ],
-  [
-    "Couldn’t Open Link",
-    "Nie udało się otworzyć linku"
   ],
   [
     "A QR scan is already running.",

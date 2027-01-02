@@ -76,7 +76,8 @@ enum PortalAction {
 }
 
 type BillingInterval = "month" | "year";
-const billingPageVersion = 51;
+// Bump when billing markup or stripeStyles change. Both are cached with the account.
+const billingPageVersion = 52;
 const cardBrands = new Map([
     ["amex", "American Express"],
     ["cartes_bancaires", "Cartes Bancaires"],

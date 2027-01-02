@@ -1724,6 +1724,22 @@
     "Items verplaatsen mislukt"
   ],
   [
+    "Couldn’t Open Link",
+    "Openen van link mislukt"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "Je browser heeft een pop-up geblokkeerd. Wil je {0} openen in een nieuw tabblad?"
+  ],
+  [
+    "Open",
+    "Openen"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "Sta in je browser pop-ups voor deze site toe en probeer het opnieuw."
+  ],
+  [
     "Members",
     "Leden"
   ],
@@ -3216,10 +3232,6 @@
     "Kan geen e-mail verzenden naar {0}."
   ],
   [
-    "Open",
-    "Openen"
-  ],
-  [
     "Date",
     "Datum"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "Kan deze link niet openen. Controleer het adres en probeer het opnieuw."
-  ],
-  [
-    "Couldn’t Open Link",
-    "Openen van link mislukt"
   ],
   [
     "A QR scan is already running.",

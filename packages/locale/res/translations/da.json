@@ -1724,6 +1724,22 @@
     "Kunne ikke flytte elementerne"
   ],
   [
+    "Couldn’t Open Link",
+    "Kunne ikke åbne linket"
+  ],
+  [
+    "Your browser blocked a pop-up. Open {0} in a new tab?",
+    "Din browser blokerede et pop op-vindue. Vil du åbne {0} i en ny fane?"
+  ],
+  [
+    "Open",
+    "Åbn"
+  ],
+  [
+    "Allow pop-ups for this site in your browser, then try again.",
+    "Tillad pop op-vinduer for dette websted i din browser, og prøv igen."
+  ],
+  [
     "Members",
     "Medlemmer"
   ],
@@ -3216,10 +3232,6 @@
     "Kunne ikke sende mail til {0}."
   ],
   [
-    "Open",
-    "Åbn"
-  ],
-  [
     "Date",
     "Dato"
   ],
@@ -3730,10 +3742,6 @@
   [
     "Unable to open this link. Please check the address and try again.",
     "Kunne ikke åbne linket. Kontrollér adressen, og prøv igen."
-  ],
-  [
-    "Couldn’t Open Link",
-    "Kunne ikke åbne linket"
   ],
   [
     "A QR scan is already running.",
