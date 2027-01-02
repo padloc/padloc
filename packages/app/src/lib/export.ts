@@ -9,17 +9,22 @@ export { CSV, PBES2 } from "./import";
 function itemsToTable(items: VaultItem[]) {
     // Array of column names
     let cols = ["name", "tags"];
-    // Column indizes associated with field/column names
-    let colInds: Record<string, number> = {};
+    // Column indizes associated with field names. An item can have several fields with the
+    // same name (e.g. two "URL" fields), so each name gets as many columns as the most
+    // any single item uses: "URL", "URL 2", ...
+    let colInds: Record<string, number[]> = {};
     // Two dimensional array, starting with column names
     let table = [cols];
 
-    // Fill up columns array with distinct field names
+    // Fill up columns array with field names
     for (let item of items) {
+        const counts: Record<string, number> = {};
         for (let field of item.fields) {
-            if (!colInds[field.name]) {
-                colInds[field.name] = cols.length;
-                cols.push(field.name);
+            const n = (counts[field.name] = (counts[field.name] || 0) + 1);
+            const inds = (colInds[field.name] = colInds[field.name] || []);
+            if (inds.length < n) {
+                inds.push(cols.length);
+                cols.push(n === 1 ? field.name : `${field.name} ${n}`);
             }
         }
     }
@@ -44,8 +49,10 @@ function itemsToTable(items: VaultItem[]) {
 
         // Fill up columns with corrensponding field values if the fields exist on the item. All
         // other columns remain empty
-        item.fields.forEach(function (item) {
-            row[colInds[item.name]] = item.value;
+        const counts: Record<string, number> = {};
+        item.fields.forEach(function (field) {
+            const n = (counts[field.name] = (counts[field.name] || 0) + 1);
+            row[colInds[field.name][n - 1]] = field.value;
         });
 
         // Add row to table
