@@ -6,13 +6,12 @@ import {
     PadlocConfig,
     DataStorageConfig,
 } from "@padloc/server/src/config";
-import { ServerConfig as CommunityServerConfig } from "@padloc/core/src/server";
 import { OauthConfig } from "./auth/oauth";
 import { DirectoryProvisionerConfig } from "./provisioning/directory";
 import { OauthProvisionerConfig } from "./provisioning/oauth";
 import { ApiProvisionerConfig } from "./provisioning/api";
 import { StripeProvisionerConfig } from "./provisioning/stripe";
-import { ScimServerConfig } from "./scim";
+import { ScimServerConfig } from "./directory/scim/server";
 import { ChangeLoggerConfig, RequestLoggerConfig } from "./logging";
 import { BetterStackLoggerConfig } from "./logging/better-stack";
 
@@ -44,6 +43,13 @@ export class DirectoryConfig extends Config {
 
     @ConfigParam(ScimServerConfig)
     scim = new ScimServerConfig();
+
+    fromEnv(env: Record<string, string>, prefix = "PL_") {
+        super.fromEnv(env, prefix);
+        // An explicitly empty list starts Enterprise without a SCIM listener.
+        if (env[prefix + "PROVIDERS"] === "") this.providers = [];
+        return this;
+    }
 }
 
 export class ChangeLogConfig extends ChangeLoggerConfig {
@@ -56,11 +62,6 @@ export class RequestLogConfig extends RequestLoggerConfig {
     storage?: DataStorageConfig;
 }
 
-export class ServerConfig extends CommunityServerConfig {
-    @ConfigParam()
-    scimServerUrl = "http://localhost:5000";
-}
-
 export class LoggingConfig extends CommunityLoggingConfig {
     @ConfigParam(BetterStackLoggerConfig)
     betterStack?: BetterStackLoggerConfig;
@@ -69,9 +70,6 @@ export class LoggingConfig extends CommunityLoggingConfig {
 export class EnterpriseConfig extends PadlocConfig {
     @ConfigParam(LoggingConfig)
     logging = new LoggingConfig();
-
-    @ConfigParam(ServerConfig)
-    server = new ServerConfig();
 
     @ConfigParam(AuthConfig)
     auth = new AuthConfig();

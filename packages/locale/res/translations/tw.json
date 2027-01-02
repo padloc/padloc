@@ -288,6 +288,74 @@
     "建立 Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "要為此 Space 啟用 SCIM 目錄同步嗎？您將取得專屬網址，可在 Active Directory 或 LDAP 伺服器上設定以同步及佈建成員。"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "要停用目錄同步嗎？系統將不再自動同步及佈建成員。"
+  ],
+  [
+    "Confirm",
+    "確認"
+  ],
+  [
+    "Enable Directory Sync",
+    "啟用目錄同步"
+  ],
+  [
+    "Disable Directory Sync",
+    "停用目錄同步"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "目前的 SCIM 權杖將立即失效。請在身分識別提供者的設定中輸入新權杖，以恢復同步。"
+  ],
+  [
+    "Rotate SCIM Token",
+    "更換 SCIM 權杖"
+  ],
+  [
+    "Copy {0}",
+    "複製{0}"
+  ],
+  [
+    "Show secret token",
+    "顯示秘密權杖"
+  ],
+  [
+    "Hide secret token",
+    "隱藏秘密權杖"
+  ],
+  [
+    "Recent sync errors",
+    "最近的同步錯誤"
+  ],
+  [
+    "Last directory update",
+    "目錄上次更新時間"
+  ],
+  [
+    "No updates recorded",
+    "尚無更新紀錄"
+  ],
+  [
+    "Directory Sync",
+    "目錄同步"
+  ],
+  [
+    "Tenant URL",
+    "租用戶 URL"
+  ],
+  [
+    "Secret Token",
+    "秘密權杖"
+  ],
+  [
+    "Retry",
+    "重試"
+  ],
+  [
     "Export Data",
     "匯出資料"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "受邀者也需要以下確認碼，請另外傳送給對方："
-  ],
-  [
-    "Confirm",
-    "確認"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "寫入"
   ],
   [
-    "This Space does not have any groups yet.",
-    "此 Space 目前沒有任何群組。"
+    "No groups available.",
+    "沒有可用的群組。"
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "密碼庫"
   ],
   [
+    "Managed by directory sync",
+    "由目錄同步管理"
+  ],
+  [
     "via",
     "透過"
   ],
@@ -1744,22 +1812,6 @@
     "金鑰輪替失敗"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "要為此 Space 啟用 SCIM 目錄同步嗎？您將取得專屬網址，可在 Active Directory 或 LDAP 伺服器上設定以同步及佈建成員。"
-  ],
-  [
-    "Enable Directory Sync",
-    "啟用目錄同步"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "要停用目錄同步嗎？系統將不再自動同步及佈建成員。"
-  ],
-  [
-    "Disable Directory Sync",
-    "停用目錄同步"
-  ],
-  [
     "Security",
     "安全"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "變更 Space 名稱"
-  ],
-  [
-    "Directory Sync",
-    "目錄同步"
-  ],
-  [
-    "SCIM Tenant Url",
-    "SCIM 租用戶 URL"
-  ],
-  [
-    "Tenant URL",
-    "租用戶 URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "SCIM 秘密權杖"
-  ],
-  [
-    "Secret Token",
-    "秘密權杖"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "此 Space 目前沒有任何邀請。"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "此 Space 目前沒有任何群組。"
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "您目前無權建立 Space。"
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "目錄同步需要企業版伺服器。"
+  ],
+  [
     "Could not find provisioning for this Space!",
     "找不到此 Space 的佈建設定！"
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "無法透過更新 Space 來新增密碼庫。"
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "目錄同步需要企業版伺服器。"
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "符合的項目：{0} 個（解鎖後即可查看）"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "目前不支援變更使用者的電子郵件地址。"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "無法分享此檔案。請確認檔案大小未超過 64 MB，然後再試一次。"
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc 無法安全地還原舊版應用程式的本機資料。您的原始資料已保留。請再試一次，若問題仍持續，請聯絡支援團隊。"
-  ],
-  [
-    "Retry",
-    "重試"
   ],
   [
     "Padloc {0} is available. Download and install it?",

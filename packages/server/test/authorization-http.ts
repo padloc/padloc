@@ -83,6 +83,10 @@ const policies: Record<Exclude<keyof API, "handlerDefinitions">, Policy> = {
         "owner or active admin within delegated permissions",
         Object.assign(new Org(), { id: "org" }).toRaw()
     ),
+    getDirectorySettings: session("active Space owner", "org"),
+    updateDirectorySettings: session("active Space owner with directory sync", { orgId: "org" }),
+    rotateDirectoryToken: session("active Space owner with directory sync", "org"),
+    disableDirectorySync: session("active Space owner", "org"),
     deleteOrg: session("owner or server administrator", "org"),
     createVault: session("organization vault manager", { org: { id: "org" } }),
     getVault: session("private owner or assigned reader", "shared"),
@@ -195,6 +199,30 @@ suite("Authorization over HTTP", () => {
 
     test("every registered RPC has exactly one tested policy", () => {
         assert.deepEqual(new API().handlerDefinitions.map((d) => d.method).sort(), Object.keys(policies).sort());
+    });
+
+    test("Community hides unsupported features for both the owner and members", async () => {
+        for (const client of [owner, member]) {
+            const info = await client.getAuthInfo();
+            assert.deepEqual(info.serverCapabilities, ["passkeys"]);
+            assert.ok(info.supportsPasskeys);
+            assert.ok(!info.supportsDirectorySync);
+            const { directorySync, addGroup } = info.provisioning.orgs[0].features;
+            assert.ok(directorySync.hidden && directorySync.disabled);
+            assert.ok(!addGroup.hidden && !addGroup.disabled);
+        }
+    });
+
+    test("retired v3 methods are not registered", async () => {
+        for (const method of [
+            "requestMFACode",
+            "retrieveMFAToken",
+            "initAuth",
+            "createSession",
+            "getBillingProviders",
+        ]) {
+            await assert.rejects(anonymous.call(method, [{ email }]), { code: ErrorCode.INVALID_REQUEST }, method);
+        }
     });
 
     for (const [method, { policy, input, error, admin }] of Object.entries(policies)) {

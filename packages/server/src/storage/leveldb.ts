@@ -2,6 +2,7 @@
 import level from "level";
 import {
     Storage,
+    StorageMutation,
     Storable,
     StorableConstructor,
     StorageListOptions,
@@ -22,6 +23,10 @@ export class LevelDBStorage implements Storage {
 
     constructor(public readonly config: LevelDBStorageConfig) {
         this._db = level(`${this.config.dir}`);
+    }
+
+    async close() {
+        await this._db.close();
     }
 
     async checkHealth() {
@@ -56,6 +61,16 @@ export class LevelDBStorage implements Storage {
         await this._db.del(`${obj.kind}_${obj.id}`);
     }
 
+    async batch(changes: StorageMutation[]) {
+        await this._db.batch(
+            changes.map(({ kind, id, data }) => {
+                const key = kind + "_" + id;
+                return data === null ? { type: "del", key } : { type: "put", key, value: JSON.stringify(data) };
+            }),
+            { sync: true }
+        );
+    }
+
     async clear() {
         throw "not implemented";
     }
@@ -69,11 +84,15 @@ export class LevelDBStorage implements Storage {
             const kind = new cls().kind;
             const sort = orderBy && sortBy(orderBy, orderByDirection || "asc");
 
-            const stream = this._db.createReadStream();
+            // Restrict scans (including startup migrations) to this record kind.
+            const prefix = Buffer.from(kind + "_");
+            const upper = Buffer.from(prefix);
+            upper[upper.length - 1]++;
+            const stream = this._db.createReadStream({ gte: prefix, lt: upper });
 
             stream
                 .on("data", ({ key, value }: { key: string; value: string }) => {
-                    if (key.indexOf(kind + "_") !== 0) {
+                    if (!sort && results.length >= offset + limit) {
                         return;
                     }
                     try {
@@ -81,10 +100,11 @@ export class LevelDBStorage implements Storage {
                         if (!query || filterByQuery(item, query)) {
                             results.push(item);
                         }
-                    } catch (e) {
-                        console.error(
-                            `Failed to load ${key}:${JSON.stringify(JSON.parse(value), null, 4)} (Error: ${e})`
-                        );
+                    } catch (error) {
+                        // A partial result could mark an incomplete migration as finished.
+                        const code = error instanceof Err ? error.code : ErrorCode.ENCODING_ERROR;
+                        reject(new Err(code, `Failed to load ${key}`, { error }));
+                        stream.destroy();
                     }
                 })
                 .on("error", (err: Error) => reject(err))

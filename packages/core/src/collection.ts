@@ -192,9 +192,9 @@ export class VaultItemCollection extends Serializable implements Iterable<VaultI
         }
     }
 
-    protected _toRaw(version: string) {
+    protected _toRaw() {
         return {
-            items: Array.from(this).map((item) => item.toRaw(version)),
+            items: Array.from(this, (item) => item.toRaw()),
             changes: [...this._changes],
             ...(this._passkeyBase.size ? { passkeyBase: [...this._passkeyBase] } : {}),
             ...(this._passkeyOnly.size ? { passkeyOnly: [...this._passkeyOnly] } : {}),

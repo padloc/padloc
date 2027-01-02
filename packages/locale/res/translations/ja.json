@@ -288,6 +288,74 @@
     "Space を作成"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "この Space で SCIM によるディレクトリ同期を有効にしますか？メンバーの同期とプロビジョニングに使用する専用 URL が発行されます。Active Directory または LDAP サーバーに設定してください。"
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "ディレクトリ同期を無効にしますか？メンバーの自動同期とプロビジョニングが停止します。"
+  ],
+  [
+    "Confirm",
+    "確認"
+  ],
+  [
+    "Enable Directory Sync",
+    "ディレクトリ同期を有効にする"
+  ],
+  [
+    "Disable Directory Sync",
+    "ディレクトリ同期を無効にする"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "現在の SCIM トークンは直ちに無効になります。同期を再開するには、ID プロバイダーに新しいトークンを設定してください。"
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM トークンを再発行"
+  ],
+  [
+    "Copy {0}",
+    "{0}をコピー"
+  ],
+  [
+    "Show secret token",
+    "シークレットトークンを表示"
+  ],
+  [
+    "Hide secret token",
+    "シークレットトークンを非表示"
+  ],
+  [
+    "Recent sync errors",
+    "最近の同期エラー"
+  ],
+  [
+    "Last directory update",
+    "ディレクトリの最終更新"
+  ],
+  [
+    "No updates recorded",
+    "更新履歴はありません"
+  ],
+  [
+    "Directory Sync",
+    "ディレクトリ同期"
+  ],
+  [
+    "Tenant URL",
+    "テナント URL"
+  ],
+  [
+    "Secret Token",
+    "シークレットトークン"
+  ],
+  [
+    "Retry",
+    "再試行"
+  ],
+  [
     "Export Data",
     "データをエクスポート"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "次の確認コードも必要です。招待した相手に別途お知らせください。"
-  ],
-  [
-    "Confirm",
-    "確認"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "書き込み"
   ],
   [
-    "This Space does not have any groups yet.",
-    "この Space にはまだグループがありません。"
+    "No groups available.",
+    "利用可能なグループはありません。"
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "保管庫"
   ],
   [
+    "Managed by directory sync",
+    "ディレクトリ同期で管理"
+  ],
+  [
     "via",
     "経由："
   ],
@@ -1744,22 +1812,6 @@
     "鍵の更新に失敗しました"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "この Space で SCIM によるディレクトリ同期を有効にしますか？メンバーの同期とプロビジョニングに使用する専用 URL が発行されます。Active Directory または LDAP サーバーに設定してください。"
-  ],
-  [
-    "Enable Directory Sync",
-    "ディレクトリ同期を有効にする"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "ディレクトリ同期を無効にしますか？メンバーの自動同期とプロビジョニングが停止します。"
-  ],
-  [
-    "Disable Directory Sync",
-    "ディレクトリ同期を無効にする"
-  ],
-  [
     "Security",
     "セキュリティ"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "Space の名前を変更"
-  ],
-  [
-    "Directory Sync",
-    "ディレクトリ同期"
-  ],
-  [
-    "SCIM Tenant Url",
-    "SCIM テナント URL"
-  ],
-  [
-    "Tenant URL",
-    "テナント URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "SCIM シークレットトークン"
-  ],
-  [
-    "Secret Token",
-    "シークレットトークン"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "この Space にはまだ招待がありません。"
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "この Space にはまだグループがありません。"
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "現在、Space を作成する権限がありません。"
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "ディレクトリ同期にはエンタープライズ版のサーバーが必要です。"
+  ],
+  [
     "Could not find provisioning for this Space!",
     "この Space のプロビジョニング情報が見つかりません。"
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Space の更新では保管庫を追加できません。"
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "ディレクトリ同期にはエンタープライズ版のサーバーが必要です。"
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "一致するアイテム：{0} 件（表示するにはロックを解除）"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "現在、ユーザーのメールアドレスの変更には対応していません。"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "このファイルを共有できませんでした。ファイルサイズが 64 MB 以下であることを確認し、もう一度お試しください。"
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc は以前のアプリのローカルデータを安全に復元できませんでした。元のデータは保持されています。もう一度お試しください。問題が続く場合はサポートにお問い合わせください。"
-  ],
-  [
-    "Retry",
-    "再試行"
   ],
   [
     "Padloc {0} is available. Download and install it?",

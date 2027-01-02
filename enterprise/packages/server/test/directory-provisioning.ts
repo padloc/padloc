@@ -1,3 +1,4 @@
+import { UpdateDirectorySettingsParams } from "@padloc/core/src/directory";
 import { strict as assert } from "assert";
 import { IncomingMessage, ServerResponse } from "http";
 import { suite, test } from "mocha";
@@ -7,9 +8,10 @@ import { Org } from "@padloc/core/src/org";
 import { AccountProvisioning, OrgProvisioning, ProvisioningStatus } from "@padloc/core/src/provisioning";
 import { getIdFromEmail } from "@padloc/core/src/util";
 import { init } from "@padloc/server/src/runtime";
+import { EnterpriseController } from "../src/controller";
 import { EnterpriseConfig } from "../src/config";
 import { DirectoryProvisioner } from "../src/provisioning/directory";
-import { ScimServer } from "../src/scim";
+import { ScimServer } from "../src/directory/scim/server";
 import { EnterpriseExtension } from "../src/services";
 
 suite("Directory provisioning scope", () => {
@@ -30,9 +32,9 @@ suite("Directory provisioning scope", () => {
         const scim = provisioner.providers[0] as ScimServer;
         const org = new Org();
         org.id = orgId;
-        org.directory.syncProvider = "scim";
-        org.directory.syncMembers = true;
-        await server.directory!.update(org);
+        const controller = server.makeController({ id: "directory-test" });
+        assert.ok(controller instanceof EnterpriseController);
+        const settings = await controller.directory.update!(new UpdateDirectorySettingsParams({ orgId }));
         await storage.save(org);
         await storage.save(new OrgProvisioning({ orgId }));
 
@@ -41,7 +43,7 @@ suite("Directory provisioning scope", () => {
             const req = Readable.from(body ? [Buffer.from(JSON.stringify(body))] : []) as IncomingMessage;
             req.method = method;
             req.url = `/${orgId}/Users${id ? "/" + id : ""}`;
-            req.headers = { authorization: `Bearer ${org.directory.scim!.secretToken}` };
+            req.headers = { authorization: `Bearer ${settings.secretToken}` };
             let result = "";
             const res = {
                 statusCode: 0,

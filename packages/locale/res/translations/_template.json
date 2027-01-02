@@ -288,6 +288,74 @@
     ""
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    ""
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    ""
+  ],
+  [
+    "Confirm",
+    ""
+  ],
+  [
+    "Enable Directory Sync",
+    ""
+  ],
+  [
+    "Disable Directory Sync",
+    ""
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    ""
+  ],
+  [
+    "Rotate SCIM Token",
+    ""
+  ],
+  [
+    "Copy {0}",
+    ""
+  ],
+  [
+    "Show secret token",
+    ""
+  ],
+  [
+    "Hide secret token",
+    ""
+  ],
+  [
+    "Recent sync errors",
+    ""
+  ],
+  [
+    "Last directory update",
+    ""
+  ],
+  [
+    "No updates recorded",
+    ""
+  ],
+  [
+    "Directory Sync",
+    ""
+  ],
+  [
+    "Tenant URL",
+    ""
+  ],
+  [
+    "Secret Token",
+    ""
+  ],
+  [
+    "Retry",
+    ""
+  ],
+  [
     "Export Data",
     ""
   ],
@@ -793,10 +861,6 @@
   ],
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
-    ""
-  ],
-  [
-    "Confirm",
     ""
   ],
   [
@@ -1440,7 +1504,7 @@
     ""
   ],
   [
-    "This Space does not have any groups yet.",
+    "No groups available.",
     ""
   ],
   [
@@ -1672,6 +1736,10 @@
     ""
   ],
   [
+    "Managed by directory sync",
+    ""
+  ],
+  [
     "via",
     ""
   ],
@@ -1744,22 +1812,6 @@
     ""
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    ""
-  ],
-  [
-    "Enable Directory Sync",
-    ""
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    ""
-  ],
-  [
-    "Disable Directory Sync",
-    ""
-  ],
-  [
     "Security",
     ""
   ],
@@ -1781,26 +1833,6 @@
   ],
   [
     "Change Space Name",
-    ""
-  ],
-  [
-    "Directory Sync",
-    ""
-  ],
-  [
-    "SCIM Tenant Url",
-    ""
-  ],
-  [
-    "Tenant URL",
-    ""
-  ],
-  [
-    "SCIM Secret Token",
-    ""
-  ],
-  [
-    "Secret Token",
     ""
   ],
   [
@@ -1841,6 +1873,10 @@
   ],
   [
     "This Space does not have any invites yet.",
+    ""
+  ],
+  [
+    "This Space does not have any groups yet.",
     ""
   ],
   [
@@ -3516,6 +3552,10 @@
     ""
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    ""
+  ],
+  [
     "Could not find provisioning for this Space!",
     ""
   ],
@@ -3545,10 +3585,6 @@
   ],
   [
     "Cannot add vaults through a Space update.",
-    ""
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
     ""
   ],
   [
@@ -3652,10 +3688,6 @@
     ""
   ],
   [
-    "Updating user emails is not supported at this time",
-    ""
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     ""
   ],
@@ -3665,10 +3697,6 @@
   ],
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
-    ""
-  ],
-  [
-    "Retry",
     ""
   ],
   [

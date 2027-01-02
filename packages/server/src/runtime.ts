@@ -1,3 +1,6 @@
+import { BatchStorage } from "./storage/transaction";
+import { assertDirectorySyncDisabled, deleteDirectoryData } from "./directory";
+import { migrateSpaces } from "./space-migration";
 import { ServerExtension, validateCommunityConfig } from "./extensions";
 import { Server } from "@padloc/core/src/server";
 import { setPlatform } from "@padloc/core/src/platform";
@@ -276,7 +279,18 @@ export async function init(
     setPlatform(new NodePlatform());
 
     const emailSender = await initEmailSender(config.email);
-    const storage = await initDataStorage(config.data);
+    const backend = await initDataStorage(config.data);
+    if (backend instanceof MongoDBStorage) await backend.requireTransactions();
+    const storage: Storage =
+        backend instanceof LevelDBStorage || backend instanceof MemoryStorage ? new BatchStorage(backend) : backend;
+    if (!extension) {
+        try {
+            await assertDirectorySyncDisabled(storage);
+        } catch (error) {
+            if ("close" in backend) await backend.close();
+            throw error;
+        }
+    }
     const logger = await initLogger(config.logging, extension);
     const attachmentStorage = await initAttachmentStorage(config.attachments);
     const services = extension ? await extension.initialize(storage, { dryRun }) : {};
@@ -312,10 +326,14 @@ export async function init(
         geoip,
         services.changeLogger,
         services.requestLogger,
-        services.directory,
-        legacyServer
+        { createController: services.createController, deleteOrgData: (id) => deleteDirectoryData(storage, id) },
+        legacyServer,
+        services.capabilities
     );
 
+    if (!dryRun) {
+        await migrateSpaces(storage);
+    }
     await services.onServerCreated?.(server);
 
     // Skip starting listener if --dryrun flag is present
@@ -323,7 +341,7 @@ export async function init(
         return server;
     }
 
-    const dependencies = [storage, attachmentStorage, ...new Set([emailSender, authEmailSender])];
+    const dependencies = [backend, attachmentStorage, ...new Set([emailSender, authEmailSender])];
     const healthChecks = dependencies.flatMap((dependency) =>
         "checkHealth" in dependency ? [() => dependency.checkHealth()] : []
     );

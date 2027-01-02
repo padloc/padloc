@@ -288,6 +288,74 @@
     "Crea Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Vuoi abilitare la sincronizzazione delle directory tramite SCIM per questo Space? Riceverai un URL univoco da fornire al server Active Directory o LDAP per sincronizzare e configurare i membri."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vuoi disattivare la sincronizzazione delle directory? I membri non verranno più sincronizzati e configurati automaticamente."
+  ],
+  [
+    "Confirm",
+    "Conferma"
+  ],
+  [
+    "Enable Directory Sync",
+    "Attiva sincronizzazione delle directory"
+  ],
+  [
+    "Disable Directory Sync",
+    "Disattiva sincronizzazione delle directory"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Il token SCIM attuale smetterà subito di funzionare. Per riprendere la sincronizzazione, inserisci il nuovo token nelle impostazioni del tuo provider di identità."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Rinnova token SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Copia {0}"
+  ],
+  [
+    "Show secret token",
+    "Mostra token segreto"
+  ],
+  [
+    "Hide secret token",
+    "Nascondi token segreto"
+  ],
+  [
+    "Recent sync errors",
+    "Errori di sincronizzazione recenti"
+  ],
+  [
+    "Last directory update",
+    "Ultimo aggiornamento della directory"
+  ],
+  [
+    "No updates recorded",
+    "Nessun aggiornamento registrato"
+  ],
+  [
+    "Directory Sync",
+    "Sincronizzazione delle directory"
+  ],
+  [
+    "Tenant URL",
+    "URL del tenant"
+  ],
+  [
+    "Secret Token",
+    "Token segreto"
+  ],
+  [
+    "Retry",
+    "Riprova"
+  ],
+  [
     "Export Data",
     "Esporta dati"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "La persona invitata avrà bisogno anche di questo codice di conferma. Comunicalo separatamente:"
-  ],
-  [
-    "Confirm",
-    "Conferma"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "Scrittura"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Questo Space non ha ancora gruppi."
+    "No groups available.",
+    "Nessun gruppo disponibile."
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "Archivi"
   ],
   [
+    "Managed by directory sync",
+    "Gestito dalla sincronizzazione della directory"
+  ],
+  [
     "via",
     "tramite"
   ],
@@ -1744,22 +1812,6 @@
     "Rotazione delle chiavi non riuscita"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Vuoi abilitare la sincronizzazione delle directory tramite SCIM per questo Space? Riceverai un URL univoco da fornire al server Active Directory o LDAP per sincronizzare e configurare i membri."
-  ],
-  [
-    "Enable Directory Sync",
-    "Attiva sincronizzazione delle directory"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Vuoi disattivare la sincronizzazione delle directory? I membri non verranno più sincronizzati e configurati automaticamente."
-  ],
-  [
-    "Disable Directory Sync",
-    "Disattiva sincronizzazione delle directory"
-  ],
-  [
     "Security",
     "Sicurezza"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "Modifica il nome dello Space"
-  ],
-  [
-    "Directory Sync",
-    "Sincronizzazione delle directory"
-  ],
-  [
-    "SCIM Tenant Url",
-    "URL del tenant SCIM"
-  ],
-  [
-    "Tenant URL",
-    "URL del tenant"
-  ],
-  [
-    "SCIM Secret Token",
-    "Token segreto SCIM"
-  ],
-  [
-    "Secret Token",
-    "Token segreto"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Questo Space non ha ancora inviti."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Questo Space non ha ancora gruppi."
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "Al momento non puoi creare uno Space."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "La sincronizzazione delle directory richiede il server Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Configurazione di provisioning non trovata per questo Space."
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Non puoi aggiungere archivi aggiornando uno Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "La sincronizzazione delle directory richiede il server Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "Elementi corrispondenti: {0} (sblocca per visualizzarli)"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "La modifica degli indirizzi email degli utenti non è attualmente supportata."
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Impossibile condividere il file. Riprova. I file non possono superare i 64 MB."
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc non ha potuto ripristinare in modo sicuro i dati locali dell’app precedente. I dati originali sono stati conservati. Riprova o contatta l’assistenza se il problema persiste."
-  ],
-  [
-    "Retry",
-    "Riprova"
   ],
   [
     "Padloc {0} is available. Download and install it?",

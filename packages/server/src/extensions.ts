@@ -1,15 +1,15 @@
 import { AuthServer, AuthType } from "@padloc/core/src/auth";
-import { DirectoryService } from "@padloc/core/src/directory";
 import { ChangeLogger, Logger, RequestLogger } from "@padloc/core/src/logging";
-import { Provisioner } from "@padloc/core/src/provisioning";
-import { Server } from "@padloc/core/src/server";
+import { Provisioner, ServerCapability } from "@padloc/core/src/provisioning";
+import { Server, ServerHooks } from "@padloc/core/src/server";
 import { Storage } from "@padloc/core/src/storage";
 import { EnterpriseLoggingBackend, PadlocConfig } from "./config";
 
 export interface ServerServices {
+    capabilities?: readonly ServerCapability[];
     authServers?: AuthServer[];
     provisioner?: Provisioner;
-    directory?: DirectoryService;
+    createController?: ServerHooks["createController"];
     changeLogger?: ChangeLogger;
     requestLogger?: RequestLogger;
     onServerCreated?(server: Server): void | Promise<void>;
@@ -27,7 +27,7 @@ export interface ServerExtension {
 export function validateCommunityConfig(config: PadlocConfig, env: NodeJS.ProcessEnv = process.env) {
     const enterpriseSetting = Object.keys(env).find(
         (key) =>
-            /^(PL_DIRECTORY_|PL_SERVER_SCIM_SERVER_URL$|PL_AUTH_OAUTH_|PL_LOGGING_BETTER_STACK_)/.test(key) ||
+            /^(PL_DIRECTORY_|PL_AUTH_OAUTH_|PL_LOGGING_BETTER_STACK_)/.test(key) ||
             (key.startsWith("PL_PROVISIONING_") &&
                 key !== "PL_PROVISIONING_BACKEND" &&
                 !key.startsWith("PL_PROVISIONING_BASIC_")) ||

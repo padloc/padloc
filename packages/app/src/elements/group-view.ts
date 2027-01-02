@@ -2,6 +2,7 @@ import { Group, OrgMember } from "@padloc/core/src/org";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { shared } from "../styles";
 import { app } from "../globals";
+import { MembershipEdits } from "../lib/membership-edits";
 import { alert, confirm } from "../lib/dialog";
 import { Routing } from "../mixins/routing";
 import { StateMixin } from "../mixins/state";
@@ -17,17 +18,24 @@ import "./popover";
 import "./list";
 import { Input } from "./input";
 import { orgTabStyles } from "./pill-group";
-import { accessStyles, accessTabs, memberHeading, memberToolbar, membershipRow, vaultAccess } from "./org-access";
+import {
+    accessStyles,
+    accessTabs,
+    directoryLabel,
+    memberHeading,
+    memberToolbar,
+    membershipRow,
+    vaultAccess,
+} from "./org-access";
 import { css, html, LitElement } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
-import { AccountID } from "@padloc/core/src/account";
 
 @customElement("pl-group-view")
 export class GroupView extends Routing(StateMixin(LitElement)) {
     readonly routePattern = /^orgs\/([^\/]+)\/groups(?:\/([^\/]+))?/;
 
     @property()
-    groupName: string;
+    groupId: string;
 
     @property()
     orgId: string;
@@ -37,10 +45,10 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
     }
 
     private get _group() {
-        if (this.groupName === "new") {
+        if (this.groupId === "new") {
             return new Group();
         }
-        return this._org && this._org.groups.find((g) => g.name === this.groupName);
+        return this._org?.getGroupById(this.groupId);
     }
 
     @query("#saveButton")
@@ -52,8 +60,10 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
     @state()
     private _vaults: { id: string; readonly: boolean }[] = [];
 
-    @state()
-    private _members: { email: string; accountId?: AccountID }[] = [];
+    private readonly _memberEdits = new MembershipEdits(
+        () => this._group?.members.map((m) => m.email) || [],
+        () => (this._group && !this._group.directoryManaged ? this._org!.members.map((m) => m.email) : [])
+    );
 
     @state() private _tab: "members" | "vaults" = "members";
 
@@ -68,16 +78,16 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         if (this._searching) this.shadowRoot?.querySelector<Input>("#memberSearch")?.focus();
     }
 
-    async handleRoute([orgId, groupName]: [string, string]) {
-        if (this.orgId !== orgId || this.groupName !== decodeURIComponent(groupName || "")) {
+    async handleRoute([orgId, groupId]: [string, string]) {
+        if (this.orgId !== orgId || this.groupId !== groupId) {
             this._search = "";
             this._searching = false;
         }
         this.orgId = orgId;
-        this.groupName = groupName && decodeURIComponent(groupName);
+        this.groupId = groupId;
         await this.updateComplete;
         this.clearChanges();
-        if (groupName === "new") {
+        if (groupId === "new") {
             this._nameInput.focus();
         }
     }
@@ -86,8 +96,30 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         return (this._org && this._group && this._group.vaults.map((v) => ({ ...v }))) || [];
     }
 
-    private _getCurrentMembers() {
-        return (this._org && this._group && this._group.members.map((m) => ({ ...m }))) || [];
+    private get _members(): Group["members"] {
+        const selected = this._memberEdits.selected;
+        return this._org!.members.filter((m) => selected.has(m.email)).map(({ email, accountId }) => ({
+            email,
+            accountId,
+        }));
+    }
+
+    private _lastName = "";
+
+    protected stateChanged() {
+        const group = this._group;
+        const list = `orgs/${this.orgId}/groups`;
+        if (this.active && this.groupId && !group && this._org && this.router.path === `${list}/${this.groupId}`) {
+            this.redirect(list);
+        }
+
+        this._memberEdits.reconcile();
+        if (group && this._nameInput) {
+            // Follow remote renames without overwriting a local name edit.
+            if (group.directoryManaged || this._nameInput.value === this._lastName) this._nameInput.value = group.name;
+            this._lastName = group.name;
+        }
+        super.stateChanged();
     }
 
     get hasChanges() {
@@ -105,23 +137,19 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                 return !other || other.readonly !== vault.readonly;
             });
 
-        const currentMembers = this._getCurrentMembers();
-        const hasMembersChanged =
-            this._members.length !== currentMembers.length ||
-            this._members.some((member) => !currentMembers.some((m) => m.email === member.email));
-
-        return hasNameChanged || hasVaultsChanged || hasMembersChanged;
+        return hasNameChanged || hasVaultsChanged || this._memberEdits.hasChanges;
     }
 
     clearChanges() {
-        this._members = this._getCurrentMembers();
+        this._memberEdits.clear();
         this._vaults = this._getCurrentVaults();
-        this._nameInput && (this._nameInput.value = (this._group && this._group.name) || "");
+        this._lastName = this._group?.name || "";
+        if (this._nameInput) this._nameInput.value = this._lastName;
     }
 
     private _cancel() {
         this.clearChanges();
-        if (this.groupName === "new") {
+        if (this.groupId === "new") {
             this.go(`orgs/${this.orgId}/groups`);
         }
     }
@@ -131,13 +159,14 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
 
     private _memberHeading = memberHeading((visible) => (this._headingVisible = visible));
 
-    private _renderMembers() {
+    private _renderMembers(selected: Set<string>) {
         const org = this._org!;
+        const managed = this._group!.directoryManaged;
         const query = this._search.trim().toLowerCase();
-        const selected = new Set(this._members.map((m) => m.email));
         const joined: OrgMember[] = [];
         const available: OrgMember[] = [];
         for (const m of org.members) {
+            if (managed && !selected.has(m.email)) continue;
             if (query && !m.name.toLowerCase().includes(query) && !m.email.toLowerCase().includes(query)) continue;
             (selected.has(m.email) ? joined : available).push(m);
         }
@@ -145,7 +174,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         const renderRow = (member: OrgMember | "heading", index: number) => {
             if (member === "heading")
                 return html`<div class="member-row horizontally-padded">${this._memberHeading()}</div>`;
-            const { email, accountId } = member;
+            const { email } = member;
             const active = selected.has(email);
             const details = html`<pl-member-item
                 compact
@@ -160,23 +189,24 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                     details,
                     active,
                     active ? $l("Remove {0} from group", email) : $l("Add {0} to group", email),
-                    () => {
-                        this._members = active
-                            ? this._members.filter((m) => m.email !== email)
-                            : [...this._members, { email, accountId }];
-                    }
+                    managed
+                        ? undefined
+                        : () => {
+                              this._memberEdits.set(email, !active);
+                              this.requestUpdate();
+                          }
                 )}
             </div>`;
         };
         return html`
             ${memberToolbar(
-                this._members.length,
+                selected.size,
                 this._searching,
                 this._search,
                 this._toggleSearch,
                 (value) => (this._search = value),
                 !!available.length,
-                this._headingVisible,
+                !!managed || this._headingVisible,
                 () =>
                     this.shadowRoot
                         ?.querySelector<VirtualList<OrgMember | "heading">>("pl-virtual-list")
@@ -209,36 +239,33 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
             return;
         }
 
-        this._saveButton.start();
+        const { orgId, groupId } = this;
+        const button = this._saveButton;
+        button.start();
 
         try {
-            this._saveButton.success();
-            if (this.groupName === "new") {
-                const group = await app.createGroup(
-                    this._org!,
-                    this._nameInput.value,
-                    [...this._members],
-                    [...this._vaults]
-                );
-                this._saveButton.success();
-                this.go(`orgs/${this._org!.id}/groups/${encodeURIComponent(group.name)}`, undefined, true, true);
+            if (this.groupId === "new") {
+                const group = await app.createGroup(this._org!, this._nameInput.value, this._members, [
+                    ...this._vaults,
+                ]);
+                button.success();
+                if (this.orgId === orgId && this.groupId === groupId) {
+                    this.go(`orgs/${orgId}/groups/${group.id}`, undefined, true, true);
+                }
             } else {
-                const group = await app.updateGroup(
-                    this._org!,
-                    { name: this.groupName },
-                    {
-                        name: this._nameInput.value,
-                        members: [...this._members],
-                        vaults: [...this._vaults],
-                    }
-                );
-                this._saveButton.success();
-                this.redirect(`orgs/${this._org!.id}/groups/${encodeURIComponent(group.name)}`);
+                const group = this._group!;
+                await app.updateGroup(this._org!, group, {
+                    name: this._nameInput.value !== group.name ? this._nameInput.value : undefined,
+                    members: this._memberEdits.hasChanges ? this._members : undefined,
+                    vaults: [...this._vaults],
+                });
+                button.success();
+                if (this.orgId === orgId && this.groupId === groupId) this.clearChanges();
             }
 
-            this.requestUpdate();
+            this.stateChanged();
         } catch (e) {
-            this._saveButton.fail();
+            button.fail();
             alert(typeof e === "string" ? e : e.message || $l("Something went wrong. Please try again later!"), {
                 title: $l("Couldn’t Save Group"),
                 type: "warning",
@@ -248,6 +275,8 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
     }
 
     private async _removeGroup() {
+        const { orgId, groupId } = this;
+        const button = this._saveButton;
         const confirmed = await confirm(
             $l("Are you sure you want to remove this group from this Space?"),
             $l("Remove"),
@@ -259,18 +288,16 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
             }
         );
 
-        if (confirmed) {
-            this._saveButton.start();
-
+        if (confirmed && this.orgId === orgId && this.groupId === groupId) {
+            button.start();
             try {
-                await app.updateOrg(this._org!.id, async (org) => {
-                    org.groups = org.groups.filter((group) => group.name !== this._group!.name);
+                await app.updateOrg(orgId, async (org) => {
+                    org.groups = org.groups.filter((group) => group.id !== groupId);
                 });
-                this.go(`orgs/${this.orgId}/groups`);
-
-                this._saveButton.success();
+                button.success();
+                this.stateChanged();
             } catch (e) {
-                this._saveButton.fail();
+                button.fail();
                 throw e;
             }
         }
@@ -283,7 +310,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
             [...this._group!.members],
             [...this._group!.vaults]
         );
-        this.go(`orgs/${this._org!.id}/groups/${group.name}`);
+        this.go(`orgs/${this._org!.id}/groups/${group.id}`);
     }
 
     // private async _updateVaultPermissions(_vault: { id: string; readonly: boolean }, _e: Event) {
@@ -295,6 +322,12 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
         orgTabStyles,
         accessStyles,
         css`
+            #nameInput[readonly] {
+                --input-padding: 0;
+                --input-border-width: 0;
+                line-height: inherit;
+            }
+
             :host {
                 position: relative;
                 background: var(--color-background);
@@ -316,6 +349,7 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
             `;
         }
 
+        const selected = this._memberEdits.selected;
         const accountIsAdmin = org.isAdmin(app.account!);
 
         return html`
@@ -325,18 +359,33 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                         <pl-icon icon="backward"></pl-icon>
                     </pl-button>
 
-                    <div class="header-title stretch collapse horizontal spacing center-aligning layout">
-                        <pl-icon class="left-margined" icon="group"></pl-icon>
-                        <pl-input
-                            class="transparent skinny stretch collapse"
-                            .placeholder=${$l("Enter Group Name")}
-                            id="nameInput"
-                            @input=${() => this.requestUpdate()}
-                        >
-                        </pl-input>
+                    <div
+                        class="stretch collapse horizontal spacing layout ${group.directoryManaged
+                            ? "padded"
+                            : "center-aligning"}"
+                    >
+                        <pl-icon
+                            class="header-title ${group.directoryManaged ? "" : "left-margined"}"
+                            icon="group"
+                        ></pl-icon>
+                        <div class="stretch collapse">
+                            <pl-input
+                                class="transparent header-title ${group.directoryManaged ? "" : "skinny"}"
+                                .placeholder=${$l("Enter Group Name")}
+                                id="nameInput"
+                                .readonly=${!!group.directoryManaged}
+                                @input=${() => this.requestUpdate()}
+                            ></pl-input>
+                            ${group.directoryManaged
+                                ? html`<div class="small top-half-margined">${directoryLabel()}</div>`
+                                : ""}
+                        </div>
                     </div>
 
-                    <pl-button class="transparent left-margined" ?hidden=${!accountIsAdmin || this.groupName === "new"}>
+                    <pl-button
+                        class="transparent left-margined"
+                        ?hidden=${!accountIsAdmin || this.groupId === "new" || group.directoryManaged}
+                    >
                         <pl-icon icon="more"></pl-icon>
                     </pl-button>
 
@@ -381,19 +430,20 @@ export class GroupView extends Routing(StateMixin(LitElement)) {
                         }
                     },
                     this._tab === "members"
-                        ? this._renderMembers()
+                        ? this._renderMembers(selected)
                         : vaultAccess(org, this._vaults, [], (vaults) => (this._vaults = vaults)),
                     { scroll: this._tab !== "members" }
                 )}
 
                 <div
                     class="padded horizontal spacing evenly stretching layout"
-                    ?hidden=${this.groupName !== "new" && !this.hasChanges}
+                    ?hidden=${this.groupId !== "new" && !this.hasChanges}
                 >
                     <pl-button
                         class="primary"
                         id="saveButton"
-                        ?disabled=${!this._nameInput?.value || (!this._members.length && !this._vaults.length)}
+                        ?disabled=${!this._nameInput?.value ||
+                        (!group.directoryManaged && !selected.size && !this._vaults.length)}
                         @click=${this._save}
                     >
                         ${$l("Save")}

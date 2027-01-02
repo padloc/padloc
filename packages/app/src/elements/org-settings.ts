@@ -1,21 +1,15 @@
-import "./scroller";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { StateMixin } from "../mixins/state";
-import { Routing } from "../mixins/routing";
-import { alert, prompt, confirm } from "../lib/dialog";
+import { html, LitElement, nothing } from "lit";
+import { customElement, property, query } from "lit/decorators.js";
 import { app } from "../globals";
+import { alert, prompt, confirm } from "../lib/dialog";
+import { Routing } from "../mixins/routing";
+import { StateMixin } from "../mixins/state";
 import { shared } from "../styles";
 import { Button } from "./button";
-import "./list";
+import "./directory-settings";
 import "./icon";
-
-import { customElement, property, query } from "lit/decorators.js";
-import { html, LitElement } from "lit";
-import "./drawer";
-import { ToggleButton } from "./toggle-button";
-import { setClipboard } from "../lib/clipboard";
-import { live } from "lit/directives/live.js";
-import { checkFeatureDisabled } from "../lib/provisioning";
+import "./scroller";
 
 @customElement("pl-org-settings")
 export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
@@ -129,60 +123,6 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
         }
     }
 
-    private async _enableDirectorySync() {
-        if (checkFeatureDisabled(app.getOrgFeatures(this._org!).directorySync, this._org!.isOwner(app.account!))) {
-            this.requestUpdate();
-            return;
-        }
-
-        const confirmed = await confirm(
-            $l(
-                "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members."
-            ),
-            $l("Confirm"),
-            $l("Cancel"),
-            { title: $l("Enable Directory Sync"), icon: "refresh" }
-        );
-
-        if (!confirmed) {
-            this.requestUpdate();
-            return;
-        }
-
-        // TODO: In the future, ask if only groups/members should be synchronized
-
-        await app.updateOrg(this._org!.id, async (org) => {
-            org.directory.syncProvider = "scim";
-            org.directory.syncGroups = true;
-            org.directory.syncMembers = true;
-        });
-    }
-
-    private async _disableDirectorySync() {
-        const confirmed = await confirm(
-            $l(
-                "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned."
-            ),
-            $l("Confirm"),
-            $l("Cancel"),
-            { title: $l("Disable Directory Sync"), icon: "refresh" }
-        );
-
-        if (!confirmed) {
-            this.requestUpdate();
-            return;
-        }
-
-        await app.updateOrg(this._org!.id, async (org) => {
-            org.directory.syncProvider = "none";
-        });
-    }
-
-    private async _toggleDirectorySync(e: Event) {
-        const toggle = e.target as ToggleButton;
-        toggle.active ? await this._enableDirectorySync() : await this._disableDirectorySync();
-    }
-
     static styles = [shared];
 
     render() {
@@ -210,7 +150,9 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
 
                 <pl-scroller class="stretch settings-content">
                     <div class="vertical spacing layout vertically-padded">
-                        ${this._renderDirectorySettings()}
+                        ${this.active
+                            ? html`<pl-directory-settings .orgId=${org.id}></pl-directory-settings>`
+                            : nothing}
 
                         <section class="vertically-margined">
                             <h2 class="padded uppercase semibold section-title">${$l("Security")}</h2>
@@ -243,65 +185,6 @@ export class OrgSettingsView extends Routing(StateMixin(LitElement)) {
                         </section>
                     </div>
                 </pl-scroller>
-            </div>
-        `;
-    }
-
-    private _renderDirectorySettings() {
-        const org = this._org!;
-
-        const syncEnabled = org.directory.syncProvider !== "none";
-        const scimUrl = (syncEnabled && org.directory.scim?.url) || "";
-        const scimSecretToken = (syncEnabled && org.directory.scim?.secretToken) || "";
-
-        const feature = app.getOrgFeatures(org).directorySync;
-
-        if (feature.hidden && !syncEnabled) {
-            return;
-        }
-
-        return html`
-            <div class="vertical spacing layout fill-horizontally">
-                <section class="vertically-margined">
-                    <h2 class="padded uppercase semibold section-title">${$l("Directory Sync")}</h2>
-                    <div class="vertical spacing layout">
-                        <pl-toggle-button
-                            .active=${live(syncEnabled)}
-                            .label=${$l("Enable Directory Sync")}
-                            reverse
-                            @change=${this._toggleDirectorySync}
-                        >
-                        </pl-toggle-button>
-
-                        <pl-drawer .collapsed=${!syncEnabled}>
-                            <div class="box">
-                                <div
-                                    class="padded click hover"
-                                    @click=${() => setClipboard(scimUrl, $l("SCIM Tenant Url"))}
-                                >
-                                    <div class="half-padded">
-                                        <div class="tiny blue highlighted">${$l("Tenant URL")}</div>
-                                        <div class="small">
-                                            <code>${scimUrl}</code>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div
-                                    class="padded border-top click hover"
-                                    @click=${() => setClipboard(scimSecretToken, $l("SCIM Secret Token"))}
-                                >
-                                    <div class="half-padded">
-                                        <div class="tiny blue highlighted">${$l("Secret Token")}</div>
-                                        <div class="small">
-                                            <code>${scimSecretToken}</code>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </pl-drawer>
-                    </div>
-                </section>
             </div>
         `;
     }

@@ -70,19 +70,14 @@ Cypress.Commands.add("signup", (email: string) => {
             cy.get("pl-button#submitEmailButton").click({ force: true });
         });
 
-        cy.doWithin(
-            ["pl-app", "pl-prompt-dialog"],
-            () => {
-                cy.getCodeFromEmail()
-                    .should("not.be.null")
-                    .then((code) => {
-                        cy.typeWithin("pl-input", code, { force: true });
-
-                        cy.get("pl-button#confirmButton").click({ force: true });
-                    });
-            },
-            200
-        );
+        cy.doWithin(["pl-app", "pl-prompt-dialog[open]"], () => {
+            cy.getCodeFromEmail()
+                .should("not.be.null")
+                .then((code) => {
+                    cy.typeWithin("pl-input", code);
+                    cy.get("pl-button#confirmButton").click();
+                });
+        });
 
         // Wait for the authentication request to be completed
         cy.url().should("include", "authToken");

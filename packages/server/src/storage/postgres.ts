@@ -1,4 +1,5 @@
-import { Client, ClientConfig, Pool } from "pg";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { Client, ClientConfig, Pool, PoolClient } from "pg";
 import { Storable, StorableConstructor, Storage, StorageListOptions, StorageQuery } from "@padloc/core/src/storage";
 import { ConfigParam } from "@padloc/core/src/config";
 import { Config } from "@padloc/core/src/config";
@@ -72,6 +73,9 @@ function queryToSQL(query: StorageQuery): string {
 
 export class PostgresStorage implements Storage {
     private _pool: Pool;
+    // Cold tables must be created outside the transaction. Reserving one
+    // schema connection avoids pool starvation when every writer holds a client.
+    private schemaPool: Pool;
     private _connection: ClientConfig;
 
     private _ensuredTables = new Map<string, Promise<void>>();
@@ -95,6 +99,11 @@ export class PostgresStorage implements Storage {
                 : undefined,
         };
         this._pool = new Pool(this._connection);
+        this.schemaPool = new Pool({ ...this._connection, max: 1, idleTimeoutMillis: 1000 });
+    }
+
+    async close() {
+        await Promise.all([this._pool.end(), this.schemaPool.end()]);
     }
 
     async checkHealth() {
@@ -111,7 +120,7 @@ export class PostgresStorage implements Storage {
         if (!this._ensuredTables.has(kind)) {
             this._ensuredTables.set(
                 kind,
-                this._pool
+                this.schemaPool
                     .query(
                         `
                             CREATE TABLE IF NOT EXISTS ${kind} (
@@ -121,14 +130,41 @@ export class PostgresStorage implements Storage {
                         `
                     )
                     .then(() => {})
+                    .catch((error) => {
+                        this._ensuredTables.delete(kind);
+                        throw error;
+                    })
             );
         }
         return this._ensuredTables.get(kind);
     }
 
+    private readonly connection = new AsyncLocalStorage<PoolClient>();
+
+    async transaction<T>(work: () => Promise<T>): Promise<T> {
+        if (this.connection.getStore()) return work();
+        const client = await this._pool.connect();
+        try {
+            await client.query("BEGIN ISOLATION LEVEL SERIALIZABLE");
+            const result = await this.connection.run(client, work);
+            await client.query("COMMIT");
+            return result;
+        } catch (error) {
+            await client.query("ROLLBACK");
+            if (error.code === "40001" || error.code === "40P01") throw new Err(ErrorCode.OUTDATED_REVISION);
+            throw error;
+        } finally {
+            client.release();
+        }
+    }
+
+    private get db() {
+        return this.connection.getStore() || this._pool;
+    }
+
     async save<T extends Storable>(obj: T): Promise<void> {
         await this._ensureTable(obj.kind);
-        await this._pool.query(
+        await this.db.query(
             `
             INSERT INTO ${obj.kind} (id, data) values($1, $2) ON CONFLICT (id) DO
                 UPDATE SET data=$2
@@ -142,7 +178,7 @@ export class PostgresStorage implements Storage {
         await this._ensureTable(res.kind);
         const {
             rows: [row],
-        } = await this._pool.query(`SELECT data FROM ${res.kind} WHERE id=$1`, [id]);
+        } = await this.db.query(`SELECT data FROM ${res.kind} WHERE id=$1`, [id]);
         if (!row) {
             throw new Err(ErrorCode.NOT_FOUND, `Cannot find object: ${res.kind}_${id}`);
         }
@@ -151,7 +187,7 @@ export class PostgresStorage implements Storage {
 
     async delete<T extends Storable>(obj: T): Promise<void> {
         await this._ensureTable(obj.kind);
-        await this._pool.query(`DELETE FROM ${obj.kind} WHERE id=$1`, [obj.id]);
+        await this.db.query(`DELETE FROM ${obj.kind} WHERE id=$1`, [obj.id]);
     }
 
     clear(): Promise<void> {
@@ -163,7 +199,15 @@ export class PostgresStorage implements Storage {
         { limit, offset, query: where, orderBy, orderByDirection = "asc" }: StorageListOptions = {}
     ): Promise<T[]> {
         const kind = new cls().kind;
-        await this._ensureTable(kind);
+        // Startup checks can list records before any schema changes are allowed.
+        const pending = this._ensuredTables.get(kind);
+        if (pending) {
+            await pending;
+        } else {
+            const { rows } = await this.db.query("SELECT to_regclass($1) AS name", [kind]);
+            if (!rows[0].name) return [];
+            this._ensuredTables.set(kind, Promise.resolve());
+        }
 
         let query = `SELECT data FROM ${kind}`;
 
@@ -183,7 +227,7 @@ export class PostgresStorage implements Storage {
             query += ` LIMIT ${limit}`;
         }
 
-        const { rows } = await this._pool.query(query);
+        const { rows } = await this.db.query(query);
         return rows.map((row) => new cls().fromRaw(row.data));
     }
 
@@ -194,7 +238,7 @@ export class PostgresStorage implements Storage {
         console.log(sql);
         const {
             rows: [{ count }],
-        } = await this._pool.query(sql);
+        } = await this.db.query(sql);
         return Number(count);
     }
 }

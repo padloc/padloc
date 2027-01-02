@@ -4,7 +4,7 @@ import { Storable } from "./storage";
 import { Serializable, AsDate, AsSerializable, bytesToBase64, stringToBytes, equalBytes } from "./encoding";
 import { Invite, InvitePurpose } from "./invite";
 import { Vault, VaultID } from "./vault";
-import { Org, OrgID, OrgMember, OrgRole, Group, UnlockedOrg, OrgInfo, ActiveOrgMember, OrgMemberStatus } from "./org";
+import { Org, OrgID, OrgMember, OrgRole, Group, UnlockedOrg, OrgInfo, memberAccessor, OrgMemberStatus } from "./org";
 import {
     VaultItem,
     VaultItemID,
@@ -782,7 +782,7 @@ export class App {
         password,
         /** The desired display name */
         name,
-        /** Verification token obtained trough [[completeEmailVerification]] */
+        /** Verified signup token from [[API.startAuthRequest]] */
         authToken,
         /** Information about the [[Invite]] object if signup was initiated through invite link */
         invite,
@@ -1137,7 +1137,7 @@ export class App {
         email,
         /** New master password */
         password,
-        /** Verification token obtained trough [[completeEmailVerification]] */
+        /** Verified recovery token from [[API.startAuthRequest]] */
         verify,
     }: {
         email: string;
@@ -1194,7 +1194,7 @@ export class App {
             org.invites = [];
 
             // Suspend members and create confirmation invites
-            for (const member of org.members.filter((m) => m.id !== account.id)) {
+            for (const member of org.members.filter((m) => m.accountId !== account.id)) {
                 member.status = OrgMemberStatus.Suspended;
                 const invite = new Invite(member.email, "confirm_membership");
                 await invite.initialize(org, this.account!);
@@ -1530,30 +1530,11 @@ export class App {
             result = remoteVault;
         }
 
-        this._migrateFavorites(result);
-
         result.error = undefined;
 
         await this.saveVault(result);
 
         return result;
-    }
-
-    /**
-     * Migrate favorites from "old" favoriting mechanism
-     * @deprecated
-     */
-    private _migrateFavorites(vault: Vault) {
-        if (!this.account) {
-            return;
-        }
-        for (const item of vault.items) {
-            if (item.favorited && item.favorited.includes(this.account.id)) {
-                this.account.favorites.add(item.id);
-                item.favorited = item.favorited.filter((acc) => acc !== this.account!.id);
-                vault.items.update(item);
-            }
-        }
     }
 
     async updateVault({ id }: { id: VaultID }, tries = 0): Promise<Vault | null> {
@@ -1594,7 +1575,7 @@ export class App {
             return vault;
         }
 
-        const accessors = (org ? org.getAccessors(vault) : [account]) as ActiveOrgMember[];
+        const accessors = org ? org.getAccessors(vault).map(memberAccessor) : [account];
         const accessorsChanged =
             vault.accessors.length !== accessors.length ||
             accessors.some((a) => {
@@ -1673,7 +1654,7 @@ export class App {
                 await org.verifyAll(accessors);
 
                 // Update accessors
-                await vault.updateAccessors(accessors);
+                await vault.updateAccessors(accessors.map(memberAccessor));
             } catch (e) {
                 this.getVault(vault.id)!.error = e;
                 return null;
@@ -2153,13 +2134,13 @@ export class App {
         group.name = name;
         group.members = members;
         group.vaults = vaults;
-        await this.updateOrg(org.id, async (org: Org) => {
+        const updated = await this.updateOrg(org.id, async (org: Org) => {
             if (org.getGroup(name)) {
                 throw $l("A group with this name already exists!");
             }
             org.groups.push(group);
         });
-        return group;
+        return updated.getGroup(name)!;
     }
 
     /**
@@ -2167,19 +2148,19 @@ export class App {
      */
     async updateGroup(
         org: Org,
-        { name }: { name: string },
+        { id }: Pick<Group, "id">,
         {
             members,
             vaults,
             name: newName,
         }: { members?: { email: string }[]; vaults?: { id: VaultID; readonly: boolean }[]; name?: string }
     ) {
-        await this.updateOrg(org.id, async (org) => {
-            const group = org.getGroup(name);
+        const updated = await this.updateOrg(org.id, async (org) => {
+            const group = org.getGroupById(id);
             if (!group) {
                 throw $l("Group not found!");
             }
-            if (newName && newName !== name && org.getGroup(newName)) {
+            if (newName && newName !== group.name && org.getGroup(newName)) {
                 throw $l("Another group with this name already exists!");
             }
             if (newName) {
@@ -2194,7 +2175,7 @@ export class App {
                 group.vaults = vaults;
             }
         });
-        return this.getOrg(org.id)!.groups.find((g) => g.name === (newName || name))!;
+        return updated.getGroupById(id)!;
     }
 
     /**
@@ -2228,15 +2209,15 @@ export class App {
 
             // Update assigned groups
             if (groups) {
-                // Remove member from all groups
+                // A retry may see a newer directory roster than the editor did.
+                const selected = new Set(groups);
                 for (const group of org.groups) {
-                    group.members = group.members.filter((m) => m.email !== email);
-                }
-
-                // Add them back to the assigned groups
-                for (const name of groups) {
-                    const group = org.getGroup(name)!;
-                    group.members.push({ email, accountId });
+                    if (group.directoryManaged) continue;
+                    if (!selected.has(group.name)) {
+                        group.members = group.members.filter((m) => m.email !== email);
+                    } else if (!group.members.some((m) => m.email === email)) {
+                        group.members.push({ email, accountId });
+                    }
                 }
             }
 

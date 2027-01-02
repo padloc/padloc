@@ -71,6 +71,7 @@ export class Settings extends StateMixin(Routing(View)) {
     ];
 
     render() {
+        const ownedSpaces = app.orgs.filter((org) => org.isActiveOwner(app.account!));
         return html`
             <div class="fullbleed pane layout ${this._page ? "open" : ""}">
                 <div class="vertical layout menu">
@@ -158,6 +159,23 @@ export class Settings extends StateMixin(Routing(View)) {
                                         : ""}
                                 </div>
                             </pl-list>
+                            ${ownedSpaces.length
+                                ? html`<section class="vertically-margined">
+                                      <h2 class="padded uppercase semibold section-title">${$l("Spaces")}</h2>
+                                      <pl-list>
+                                          ${ownedSpaces.map(
+                                              (org) => html`<div
+                                                  role="link"
+                                                  class="menu-item horizontal layout"
+                                                  @click=${() => this.go(`orgs/${org.id}/settings`)}
+                                              >
+                                                  <pl-icon icon="org"></pl-icon>
+                                                  <div class="stretch ellipsis">${org.name}</div>
+                                              </div>`
+                                          )}
+                                      </pl-list>
+                                  </section>`
+                                : ""}
                         </nav>
                     </pl-scroller>
                 </div>

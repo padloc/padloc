@@ -197,12 +197,14 @@ export function truncate(str: string, len: number) {
     return str.length > len ? str.slice(0, len) + "…" : str;
 }
 
+// Match addresses without changing the address on a signed membership.
+export function emailKey(email: string) {
+    return email.trim().toLocaleLowerCase();
+}
+
 export async function getIdFromEmail(email: string) {
     const id = bytesToHex(
-        await getCryptoProvider().hash(
-            stringToBytes((email || "").trim().toLocaleLowerCase()),
-            new HashParams({ algorithm: "SHA-1" })
-        )
+        await getCryptoProvider().hash(stringToBytes(emailKey(email || "")), new HashParams({ algorithm: "SHA-1" }))
     );
     return id;
 }
@@ -235,11 +237,7 @@ export function removeTrailingSlash(url: string) {
     return url.replace(/(\/*)$/, "");
 }
 
-export function getPath(obj: any, path: string): any {
-    const [prop, ...rest] = path.split(".");
-    const sub = obj[prop];
-    return sub && rest.length ? getPath(sub, rest.join(".")) : sub;
-}
+export { getPath } from "./storage";
 
 export function setPath(obj: any, path: string, value: any) {
     const properties = path.split(".");

@@ -1,32 +1,39 @@
-import { Org, OrgID } from "./org";
+import { Serializable } from "./encoding";
+import type { OrgID } from "./org";
 
-export interface DirectoryUser {
-    externalId?: string;
-    email: string;
-    active: boolean;
-    name?: string;
+/** Only these preferences can be supplied by a client. */
+export class UpdateDirectorySettingsParams extends Serializable {
+    orgId: OrgID = "";
+    syncMembers = true;
+    syncGroups = true;
+
+    constructor(values: Partial<UpdateDirectorySettingsParams> = {}) {
+        super();
+        Object.assign(this, values);
+    }
 }
 
-export interface DirectoryGroup {
-    externalId?: string;
-    name: string;
-    members: DirectoryUser[];
+export interface DirectorySyncError {
+    time: string;
+    operation: string;
+    status?: number;
+    detail: string;
 }
 
-export interface DirectorySubscriber {
-    userCreated(user: DirectoryUser, orgId: OrgID): Promise<void>;
-    userUpdated(user: DirectoryUser, orgId: OrgID, previousEmail?: string): Promise<void>;
-    userDeleted(user: DirectoryUser, orgId: OrgID): Promise<void>;
-
-    groupCreated(group: DirectoryGroup, orgId: OrgID): Promise<void>;
-    groupUpdated(group: DirectoryGroup, orgId: OrgID, previousName?: string): Promise<void>;
-    groupDeleted(group: DirectoryGroup, orgId: OrgID): Promise<void>;
-}
-
-export interface DirectoryProvider {
-    subscribe(sub: DirectorySubscriber): void;
-}
-
-export interface DirectoryService {
-    update(org: Org): Promise<void>;
+/** Returned only by the directory management API. Never part of AppState. */
+export class DirectorySettings extends Serializable {
+    provider = "";
+    connectionId = "";
+    canRotate = false;
+    enabled = false;
+    syncMembers = false;
+    syncGroups = false;
+    url = "";
+    secretToken = "";
+    lastUpdate = "";
+    lastAttempt = "";
+    lastOperation = "";
+    lastOutcome: "" | "changed" | "unchanged" | "error" = "";
+    lastPoll = "";
+    recentErrors: DirectorySyncError[] = [];
 }

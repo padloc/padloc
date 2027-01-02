@@ -288,6 +288,74 @@
     "Space maken"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Wil je adreslijstsynchronisatie via SCIM inschakelen voor deze Space? Je krijgt een unieke URL die je op je Active Directory- of LDAP-server kunt instellen om leden te synchroniseren en automatisch toe te voegen."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Wil je adreslijstsynchronisatie uitschakelen? Leden worden dan niet meer automatisch gesynchroniseerd en toegevoegd."
+  ],
+  [
+    "Confirm",
+    "Bevestigen"
+  ],
+  [
+    "Enable Directory Sync",
+    "Adreslijstsynchronisatie inschakelen"
+  ],
+  [
+    "Disable Directory Sync",
+    "Adreslijstsynchronisatie uitschakelen"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Het huidige SCIM-token werkt meteen niet meer. Stel het nieuwe token in bij je identiteitsprovider om de synchronisatie te hervatten."
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM-token vernieuwen"
+  ],
+  [
+    "Copy {0}",
+    "{0} kopiëren"
+  ],
+  [
+    "Show secret token",
+    "Geheim token tonen"
+  ],
+  [
+    "Hide secret token",
+    "Geheim token verbergen"
+  ],
+  [
+    "Recent sync errors",
+    "Recente synchronisatiefouten"
+  ],
+  [
+    "Last directory update",
+    "Laatste update van adreslijst"
+  ],
+  [
+    "No updates recorded",
+    "Geen updates geregistreerd"
+  ],
+  [
+    "Directory Sync",
+    "Adreslijstsynchronisatie"
+  ],
+  [
+    "Tenant URL",
+    "Tenant-URL"
+  ],
+  [
+    "Secret Token",
+    "Geheim token"
+  ],
+  [
+    "Retry",
+    "Opnieuw proberen"
+  ],
+  [
     "Export Data",
     "Gegevens exporteren"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Deze persoon heeft ook de volgende bevestigingscode nodig. Deel die apart met de ontvanger."
-  ],
-  [
-    "Confirm",
-    "Bevestigen"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "Schrijven"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Deze Space heeft nog geen groepen."
+    "No groups available.",
+    "Geen groepen beschikbaar."
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "Kluizen"
   ],
   [
+    "Managed by directory sync",
+    "Beheerd via adreslijstsynchronisatie"
+  ],
+  [
     "via",
     "via"
   ],
@@ -1744,22 +1812,6 @@
     "Sleutels vernieuwen mislukt"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Wil je adreslijstsynchronisatie via SCIM inschakelen voor deze Space? Je krijgt een unieke URL die je op je Active Directory- of LDAP-server kunt instellen om leden te synchroniseren en automatisch toe te voegen."
-  ],
-  [
-    "Enable Directory Sync",
-    "Adreslijstsynchronisatie inschakelen"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Wil je adreslijstsynchronisatie uitschakelen? Leden worden dan niet meer automatisch gesynchroniseerd en toegevoegd."
-  ],
-  [
-    "Disable Directory Sync",
-    "Adreslijstsynchronisatie uitschakelen"
-  ],
-  [
     "Security",
     "Beveiliging"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "Naam van Space wijzigen"
-  ],
-  [
-    "Directory Sync",
-    "Adreslijstsynchronisatie"
-  ],
-  [
-    "SCIM Tenant Url",
-    "SCIM-tenant-URL"
-  ],
-  [
-    "Tenant URL",
-    "Tenant-URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "Geheim SCIM-token"
-  ],
-  [
-    "Secret Token",
-    "Geheim token"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Deze Space heeft nog geen uitnodigingen."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Deze Space heeft nog geen groepen."
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "Je mag momenteel geen Space maken."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Voor adreslijstsynchronisatie is de Enterprise-server vereist."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Kan de inrichtingsgegevens voor deze Space niet vinden."
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Je kunt geen kluizen toevoegen door een Space bij te werken."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Voor adreslijstsynchronisatie is de Enterprise-server vereist."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "Gevonden items: {0} (ontgrendel om ze te bekijken)"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "Het wijzigen van e-mailadressen van gebruikers wordt momenteel niet ondersteund."
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Kan dit bestand niet delen. Probeer het opnieuw. Bestanden mogen niet groter zijn dan 64 MB."
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc kon de lokale gegevens van de vorige app niet veilig herstellen. Je oorspronkelijke gegevens zijn bewaard. Probeer het opnieuw of neem contact op met de ondersteuning als het probleem aanhoudt."
-  ],
-  [
-    "Retry",
-    "Opnieuw proberen"
   ],
   [
     "Padloc {0} is available. Download and install it?",

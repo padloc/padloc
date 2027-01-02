@@ -1,4 +1,5 @@
-import { MongoClient, Db, Collection, CreateCollectionOptions, ObjectId, Filter, FindOptions } from "mongodb";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { ClientSession, MongoClient, Db, Collection, ObjectId, Filter, FindOptions } from "mongodb";
 import { Storage, Storable, StorableConstructor, StorageListOptions, StorageQuery } from "@padloc/core/src/storage";
 import { Err, ErrorCode } from "@padloc/core/src/error";
 import path from "path";
@@ -95,38 +96,85 @@ export class MongoDBStorage implements Storage {
     }
 
     private async _getCollection(kind: string) {
+        // Let the first write create an ordinary collection in its own transaction.
+        // Creating it separately after a snapshot read causes a write conflict.
+        if (!this.config.maxSize) return this._db.collection<MongoRecord>(kind);
+
         if (!this._collections.has(kind)) {
-            this._collections.set(
-                kind,
-                new Promise(async (resolve, reject) => {
-                    try {
-                        const exists = await this._db.listCollections({ name: kind }).hasNext();
-
-                        if (!exists) {
-                            const opts: CreateCollectionOptions = {
-                                writeConcern: { w: this.config.acknowledgeWrites ? 1 : -1 },
-                            };
-                            if (this.config.maxSize) {
-                                opts.capped = true;
-                                opts.size = this.config.maxSize;
-                                opts.max = this.config.maxDocuments;
-                            }
-                            await this._db.createCollection(kind, opts);
-                        }
-                        resolve(this._db.collection<MongoRecord>(kind));
-                    } catch (e) {
-                        reject(e);
-                    }
-                })
-            );
+            const collection = this._openCappedCollection(kind, this.config.maxSize).catch((error) => {
+                this._collections.delete(kind);
+                throw error;
+            });
+            this._collections.set(kind, collection);
         }
-
         return this._collections.get(kind)!;
+    }
+
+    private async _openCappedCollection(kind: string, size: number) {
+        if (!(await this._db.listCollections({ name: kind }).hasNext())) {
+            try {
+                await this._db.createCollection(kind, {
+                    capped: true,
+                    size,
+                    max: this.config.maxDocuments,
+                    writeConcern: { w: this.config.acknowledgeWrites ? 1 : 0 },
+                });
+            } catch (error) {
+                if (error.codeName !== "NamespaceExists") throw error;
+            }
+        }
+        return this._db.collection<MongoRecord>(kind);
     }
 
     async init() {
         await this._client.connect();
         this._db = this._client.db(this.config.database);
+    }
+
+    async requireTransactions() {
+        try {
+            const { setName, msg } = await this._db.command({ hello: 1 });
+            if (!setName && msg !== "isdbgrid") {
+                throw new Error("PL_DATA_BACKEND=mongodb requires a MongoDB replica set or sharded cluster.");
+            }
+        } catch (error) {
+            await this._client.close();
+            throw error;
+        }
+    }
+
+    private readonly sessions = new AsyncLocalStorage<{ session: ClientSession; tail: Promise<void> }>();
+
+    // The driver requires commands on a transaction session to run sequentially.
+    private async command<T>(fn: (session?: ClientSession) => Promise<T>): Promise<T> {
+        const scope = this.sessions.getStore();
+        if (!scope) return fn();
+        const result = scope.tail.then(() => fn(scope.session));
+        scope.tail = result.then(
+            () => {},
+            () => {}
+        );
+        return result;
+    }
+
+    async transaction<T>(work: () => Promise<T>): Promise<T> {
+        if (this.sessions.getStore()) return work();
+        return this._client.withSession(async (session) => {
+            session.startTransaction({ readConcern: { level: "snapshot" }, writeConcern: { w: "majority" } });
+            try {
+                const result = await this.sessions.run({ session, tail: Promise.resolve() }, work);
+                await session.commitTransaction();
+                return result;
+            } catch (error) {
+                if (session.inTransaction()) await session.abortTransaction();
+                if (error.hasErrorLabel?.("TransientTransactionError")) throw new Err(ErrorCode.OUTDATED_REVISION);
+                throw error;
+            }
+        });
+    }
+
+    async close() {
+        await this._client.close();
     }
 
     async checkHealth() {
@@ -140,7 +188,9 @@ export class MongoDBStorage implements Storage {
     ) {
         const res = cls instanceof Storable ? cls : new cls();
         const collection = await this._getCollection(res.kind);
-        const raw = await collection.findOne({ _id: useObjectId ? new ObjectId(id) : id });
+        const raw = await this.command((session) =>
+            collection.findOne({ _id: useObjectId ? new ObjectId(id) : id }, { session })
+        );
         if (!raw) {
             throw new Err(ErrorCode.NOT_FOUND, `Cannot find object: ${res.kind}_${id}`);
         }
@@ -156,16 +206,21 @@ export class MongoDBStorage implements Storage {
     ) {
         const collection = await this._getCollection(obj.kind);
         const _id = useObjectId ? new ObjectId(obj.id) : obj.id;
-        await collection.replaceOne(
-            { _id },
-            { ...obj.toRaw(), _id },
-            { upsert: true, writeConcern: { w: acknowledge ? 1 : 0 } }
+        // A subsequent snapshot transaction can miss a write acknowledged only by the primary.
+        await this.command((session) =>
+            collection.replaceOne(
+                { _id },
+                { ...obj.toRaw(), _id },
+                { upsert: true, ...(session ? { session } : { writeConcern: { w: acknowledge ? "majority" : 0 } }) }
+            )
         );
     }
 
     async delete<T extends Storable>(obj: T, { useObjectId = false }: { useObjectId?: boolean } = {}) {
         const collection = await this._getCollection(obj.kind);
-        await collection.deleteOne({ _id: useObjectId ? new ObjectId(obj.id) : obj.id });
+        await this.command((session) =>
+            collection.deleteOne({ _id: useObjectId ? new ObjectId(obj.id) : obj.id }, { session })
+        );
     }
 
     async clear() {
@@ -178,7 +233,8 @@ export class MongoDBStorage implements Storage {
     ): Promise<T[]> {
         const kind = new cls().kind;
 
-        const collection = await this._getCollection(kind);
+        // A missing collection already reads as empty. Startup checks must not create it.
+        const collection = this._db.collection<MongoRecord>(kind);
         const filter = query ? queryToMongoFilter(query) : {};
         const options = {
             limit,
@@ -191,9 +247,7 @@ export class MongoDBStorage implements Storage {
             };
         }
 
-        console.log(JSON.stringify(filter, null, 4), options);
-
-        const rows = await collection.find(filter, options).toArray();
+        const rows = await this.command((session) => collection.find(filter, { ...options, session }).toArray());
 
         return rows.map((row) => new cls().fromRaw(row));
     }
@@ -202,6 +256,6 @@ export class MongoDBStorage implements Storage {
         const kind = new cls().kind;
         const collection = await this._getCollection(kind);
         const filter = query ? queryToMongoFilter(query) : {};
-        return collection.countDocuments(filter);
+        return this.command((session) => collection.countDocuments(filter, { session }));
     }
 }

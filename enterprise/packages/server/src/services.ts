@@ -1,7 +1,5 @@
 import { AuthType } from "@padloc/core/src/auth";
-import { ScimSettings } from "@padloc/core/src/org";
-import { bytesToBase64 } from "@padloc/core/src/encoding";
-import { getCryptoProvider } from "@padloc/core/src/platform";
+import { EnterpriseController } from "./controller";
 import { uuid } from "@padloc/core/src/util";
 import { BasicProvisioner } from "@padloc/core/src/provisioning";
 import { Storage } from "@padloc/core/src/storage";
@@ -10,8 +8,11 @@ import { EnterpriseLoggingBackend } from "@padloc/server/src/config";
 import { initDataStorage } from "@padloc/server/src/runtime";
 import { EnterpriseConfig } from "./config";
 import { OauthServer } from "./auth/oauth";
-import { DirectorySync } from "./directory";
-import { ScimServer } from "./scim";
+import { DirectoryStore } from "./directory/store";
+import { DirectorySync } from "./directory/sync";
+import { finishDirectoryMigration } from "./directory/scim/migration";
+import { ScimServer } from "./directory/scim/server";
+import { ScimDirectoryService } from "./directory/scim/service";
 import { DirectoryProvisioner } from "./provisioning/directory";
 import { OauthProvisioner, OauthProvisionerConfig } from "./provisioning/oauth";
 import { ChangeLogger, RequestLogger } from "./logging";
@@ -47,6 +48,7 @@ export class EnterpriseExtension implements ServerExtension {
         ) {
             throw new Error("OAuth requires PL_AUTH_OAUTH_* configuration.");
         }
+        if (config.directory.providers.length > 1) throw new Error("Only one directory provider is supported.");
         for (const provider of config.directory.providers) {
             if (provider !== "scim") {
                 throw new Error(`Unsupported directory provider: ${provider}`);
@@ -54,24 +56,14 @@ export class EnterpriseExtension implements ServerExtension {
         }
 
         const providers = config.directory.providers.map(() => new ScimServer(config.directory.scim, storage));
+        // Owners must be able to disconnect even after the provider has been removed.
+        const directory = providers.length
+            ? new ScimDirectoryService(storage, config.directory.scim.url)
+            : new DirectoryStore(storage);
         const services: ServerServices = {
+            capabilities: directory.update ? ["directorySync"] : [],
             authServers: config.auth.types.includes(AuthType.Oauth) ? [new OauthServer(config.auth.oauth!)] : [],
-            directory: {
-                async update(org) {
-                    if (org.directory.syncProvider !== "scim") {
-                        return;
-                    }
-                    if (!providers.length) {
-                        throw new Error("No SCIM directory provider is configured.");
-                    }
-                    if (!org.directory.scim) {
-                        org.directory.scim = new ScimSettings();
-                        org.directory.scim.secret = await getCryptoProvider().randomBytes(16);
-                        org.directory.scim.secretToken = bytesToBase64(org.directory.scim.secret, true);
-                        org.directory.scim.url = `${config.server.scimServerUrl}/${org.id}`;
-                    }
-                },
-            },
+            createController: (server, context) => new EnterpriseController(server, context, directory),
         };
 
         let startProvisioner: (() => Promise<void>) | undefined;
@@ -105,7 +97,6 @@ export class EnterpriseExtension implements ServerExtension {
             default:
                 throw new Error(`Unsupported provisioning backend: ${config.provisioning.backend}`);
         }
-        provisioner.directorySyncEnabled = providers.length > 0;
         services.provisioner = provisioner;
 
         // Disabling capture must not remove access to previously recorded audit entries.
@@ -117,14 +108,16 @@ export class EnterpriseExtension implements ServerExtension {
             config.requestLog.storage ? await initDataStorage(config.requestLog.storage) : storage,
             config.requestLog
         );
-        // Preserve the existing explicit PL_SERVER_SCIM_SERVER_URL override.
-        if (!process.env.PL_SERVER_SCIM_SERVER_URL) {
-            config.server.scimServerUrl = config.directory.scim.url;
-        }
         const syncId = await uuid();
         services.onServerCreated = async (server) => {
-            new DirectorySync(server.makeController({ id: syncId }), providers);
+            new DirectorySync(
+                server.makeController({ id: syncId }),
+                providers,
+                provisioner instanceof DirectoryProvisioner ? provisioner : undefined
+            );
             if (!dryRun) {
+                // Honor existing suspensions even when starting only to disconnect.
+                await finishDirectoryMigration(storage);
                 await startProvisioner?.();
                 for (const provider of providers) {
                     await provider.init();

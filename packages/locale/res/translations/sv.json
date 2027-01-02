@@ -288,6 +288,74 @@
     "Skapa Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Vill du aktivera katalogsynkronisering via SCIM för detta Space? Du får en unik webbadress som du anger på din Active Directory- eller LDAP-server för att synkronisera och etablera medlemmar."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Vill du inaktivera katalogsynkronisering? Medlemmarna kommer inte längre att synkroniseras och etableras automatiskt."
+  ],
+  [
+    "Confirm",
+    "Bekräfta"
+  ],
+  [
+    "Enable Directory Sync",
+    "Aktivera katalogsynkronisering"
+  ],
+  [
+    "Disable Directory Sync",
+    "Inaktivera katalogsynkronisering"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Din nuvarande SCIM-token slutar fungera direkt. Ange den nya token hos din identitetsleverantör för att återuppta synkroniseringen."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Byt SCIM-token"
+  ],
+  [
+    "Copy {0}",
+    "Kopiera {0}"
+  ],
+  [
+    "Show secret token",
+    "Visa hemlig token"
+  ],
+  [
+    "Hide secret token",
+    "Dölj hemlig token"
+  ],
+  [
+    "Recent sync errors",
+    "Senaste synkroniseringsfel"
+  ],
+  [
+    "Last directory update",
+    "Senaste kataloguppdatering"
+  ],
+  [
+    "No updates recorded",
+    "Inga registrerade uppdateringar"
+  ],
+  [
+    "Directory Sync",
+    "Katalogsynkronisering"
+  ],
+  [
+    "Tenant URL",
+    "URL för klientorganisation"
+  ],
+  [
+    "Secret Token",
+    "Hemlig token"
+  ],
+  [
+    "Retry",
+    "Försök igen"
+  ],
+  [
     "Export Data",
     "Exportera data"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Personen behöver också följande bekräftelsekod. Skicka den separat:"
-  ],
-  [
-    "Confirm",
-    "Bekräfta"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "Skriv"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Det finns inga grupper i detta Space än."
+    "No groups available.",
+    "Inga tillgängliga grupper."
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "Valv"
   ],
   [
+    "Managed by directory sync",
+    "Hanteras via katalogsynkronisering"
+  ],
+  [
     "via",
     "via"
   ],
@@ -1744,22 +1812,6 @@
     "Nyckelbytet misslyckades"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Vill du aktivera katalogsynkronisering via SCIM för detta Space? Du får en unik webbadress som du anger på din Active Directory- eller LDAP-server för att synkronisera och etablera medlemmar."
-  ],
-  [
-    "Enable Directory Sync",
-    "Aktivera katalogsynkronisering"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Vill du inaktivera katalogsynkronisering? Medlemmarna kommer inte längre att synkroniseras och etableras automatiskt."
-  ],
-  [
-    "Disable Directory Sync",
-    "Inaktivera katalogsynkronisering"
-  ],
-  [
     "Security",
     "Säkerhet"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "Ändra namn på Space"
-  ],
-  [
-    "Directory Sync",
-    "Katalogsynkronisering"
-  ],
-  [
-    "SCIM Tenant Url",
-    "URL för SCIM-klientorganisation"
-  ],
-  [
-    "Tenant URL",
-    "URL för klientorganisation"
-  ],
-  [
-    "SCIM Secret Token",
-    "Hemlig SCIM-token"
-  ],
-  [
-    "Secret Token",
-    "Hemlig token"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Det finns inga inbjudningar i detta Space än."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Det finns inga grupper i detta Space än."
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "Du får inte skapa ett Space just nu."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Katalogsynkronisering kräver Enterprise-servern."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Det gick inte att hitta etableringsinställningarna för detta Space."
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Det går inte att lägga till valv genom att uppdatera ett Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Katalogsynkronisering kräver Enterprise-servern."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "Matchande poster: {0} (lås upp för att visa dem)"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "Det går för närvarande inte att ändra användarnas e-postadresser."
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Det gick inte att dela filen. Försök igen. Filer får vara högst 64 MB."
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc kunde inte återställa lokala data från den tidigare appen på ett säkert sätt. Dina ursprungliga data finns kvar. Försök igen eller kontakta supporten om problemet kvarstår."
-  ],
-  [
-    "Retry",
-    "Försök igen"
   ],
   [
     "Padloc {0} is available. Download and install it?",

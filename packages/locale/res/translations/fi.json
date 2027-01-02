@@ -288,6 +288,74 @@
     "Luo Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Haluatko ottaa SCIM-hakemistosynkronoinnin käyttöön tässä Spacessa? Saat yksilöllisen URL-osoitteen, jonka voit syöttää Active Directory- tai LDAP-palvelimelle jäsenten synkronointia ja käyttäjätilien luontia varten."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Haluatko poistaa hakemistosynkronoinnin käytöstä? Jäseniä ei enää synkronoida eikä käyttäjätilejä luoda automaattisesti."
+  ],
+  [
+    "Confirm",
+    "Vahvista"
+  ],
+  [
+    "Enable Directory Sync",
+    "Ota hakemistosynkronointi käyttöön"
+  ],
+  [
+    "Disable Directory Sync",
+    "Poista hakemistosynkronointi käytöstä"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Nykyinen SCIM-tunniste lakkaa toimimasta heti. Jatka synkronointia päivittämällä uusi tunniste tunnistuspalvelusi asetuksiin."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Vaihda SCIM-tunniste"
+  ],
+  [
+    "Copy {0}",
+    "Kopioi {0}"
+  ],
+  [
+    "Show secret token",
+    "Näytä salainen tunniste"
+  ],
+  [
+    "Hide secret token",
+    "Piilota salainen tunniste"
+  ],
+  [
+    "Recent sync errors",
+    "Viimeisimmät synkronointivirheet"
+  ],
+  [
+    "Last directory update",
+    "Hakemiston viimeisin päivitys"
+  ],
+  [
+    "No updates recorded",
+    "Ei kirjattuja päivityksiä"
+  ],
+  [
+    "Directory Sync",
+    "Hakemistosynkronointi"
+  ],
+  [
+    "Tenant URL",
+    "Vuokraajan URL-osoite"
+  ],
+  [
+    "Secret Token",
+    "Salainen tunnus"
+  ],
+  [
+    "Retry",
+    "Yritä uudelleen"
+  ],
+  [
     "Export Data",
     "Vie tiedot"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Kutsuttu tarvitsee myös seuraavan vahvistuskoodin. Toimita se hänelle erikseen:"
-  ],
-  [
-    "Confirm",
-    "Vahvista"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "Kirjoitus"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Tässä Spacessa ei ole vielä ryhmiä."
+    "No groups available.",
+    "Ei käytettävissä olevia ryhmiä."
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "Holvit"
   ],
   [
+    "Managed by directory sync",
+    "Hakemistosynkronoinnin hallinnoima"
+  ],
+  [
     "via",
     "ryhmän kautta:"
   ],
@@ -1744,22 +1812,6 @@
     "Avainten vaihto epäonnistui"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Haluatko ottaa SCIM-hakemistosynkronoinnin käyttöön tässä Spacessa? Saat yksilöllisen URL-osoitteen, jonka voit syöttää Active Directory- tai LDAP-palvelimelle jäsenten synkronointia ja käyttäjätilien luontia varten."
-  ],
-  [
-    "Enable Directory Sync",
-    "Ota hakemistosynkronointi käyttöön"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Haluatko poistaa hakemistosynkronoinnin käytöstä? Jäseniä ei enää synkronoida eikä käyttäjätilejä luoda automaattisesti."
-  ],
-  [
-    "Disable Directory Sync",
-    "Poista hakemistosynkronointi käytöstä"
-  ],
-  [
     "Security",
     "Tietoturva"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "Vaihda Spacen nimi"
-  ],
-  [
-    "Directory Sync",
-    "Hakemistosynkronointi"
-  ],
-  [
-    "SCIM Tenant Url",
-    "SCIM-vuokraajan URL-osoite"
-  ],
-  [
-    "Tenant URL",
-    "Vuokraajan URL-osoite"
-  ],
-  [
-    "SCIM Secret Token",
-    "Salainen SCIM-tunnus"
-  ],
-  [
-    "Secret Token",
-    "Salainen tunnus"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Tässä Spacessa ei ole vielä kutsuja."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Tässä Spacessa ei ole vielä ryhmiä."
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "Et voi luoda Spacea juuri nyt."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Hakemistosynkronointi edellyttää Enterprise-palvelinta."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Tämän Spacen käyttöönottoasetuksia ei löytynyt."
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Holveja ei voi lisätä päivittämällä Spacea."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Hakemistosynkronointi edellyttää Enterprise-palvelinta."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "Vastaavia tietueita: {0} (näet ne avaamalla lukituksen)"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "Käyttäjien sähköpostiosoitteiden muuttamista ei tällä hetkellä tueta."
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Tiedoston jakaminen epäonnistui. Yritä uudelleen. Tiedoston enimmäiskoko on 64 Mt."
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc ei voinut palauttaa aiemman sovelluksen paikallisia tietoja turvallisesti. Alkuperäiset tietosi ovat tallessa. Yritä uudelleen. Jos ongelma jatkuu, ota yhteyttä tukeen."
-  ],
-  [
-    "Retry",
-    "Yritä uudelleen"
   ],
   [
     "Padloc {0} is available. Download and install it?",

@@ -288,6 +288,74 @@
     "Створити Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Увімкнути синхронізацію каталогу через SCIM для цього Space? Ви отримаєте унікальну URL-адресу для налаштування синхронізації та додавання учасників на сервері Active Directory або LDAP."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Вимкнути синхронізацію каталогу? Учасники більше не синхронізуватимуться й не додаватимуться автоматично."
+  ],
+  [
+    "Confirm",
+    "Підтвердити"
+  ],
+  [
+    "Enable Directory Sync",
+    "Увімкнути синхронізацію каталогу"
+  ],
+  [
+    "Disable Directory Sync",
+    "Вимкнути синхронізацію каталогу"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Поточний токен SCIM негайно припинить діяти. Щоб відновити синхронізацію, укажіть новий токен у налаштуваннях постачальника ідентифікаційних даних."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Замінити токен SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Копіювати {0}"
+  ],
+  [
+    "Show secret token",
+    "Показати секретний токен"
+  ],
+  [
+    "Hide secret token",
+    "Приховати секретний токен"
+  ],
+  [
+    "Recent sync errors",
+    "Останні помилки синхронізації"
+  ],
+  [
+    "Last directory update",
+    "Останнє оновлення каталогу"
+  ],
+  [
+    "No updates recorded",
+    "Немає записів про оновлення"
+  ],
+  [
+    "Directory Sync",
+    "Синхронізація каталогу"
+  ],
+  [
+    "Tenant URL",
+    "URL-адреса клієнта"
+  ],
+  [
+    "Secret Token",
+    "Секретний токен"
+  ],
+  [
+    "Retry",
+    "Спробувати ще раз"
+  ],
+  [
     "Export Data",
     "Експортувати дані"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "Запрошеній особі також потрібен цей код підтвердження. Передайте його окремо від запрошення:"
-  ],
-  [
-    "Confirm",
-    "Підтвердити"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "Запис"
   ],
   [
-    "This Space does not have any groups yet.",
-    "У цьому Space ще немає груп."
+    "No groups available.",
+    "Немає доступних груп."
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "Сховища"
   ],
   [
+    "Managed by directory sync",
+    "Керується синхронізацією каталогу"
+  ],
+  [
     "via",
     "через"
   ],
@@ -1744,22 +1812,6 @@
     "Не вдалося замінити ключі"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Увімкнути синхронізацію каталогу через SCIM для цього Space? Ви отримаєте унікальну URL-адресу для налаштування синхронізації та додавання учасників на сервері Active Directory або LDAP."
-  ],
-  [
-    "Enable Directory Sync",
-    "Увімкнути синхронізацію каталогу"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Вимкнути синхронізацію каталогу? Учасники більше не синхронізуватимуться й не додаватимуться автоматично."
-  ],
-  [
-    "Disable Directory Sync",
-    "Вимкнути синхронізацію каталогу"
-  ],
-  [
     "Security",
     "Безпека"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "Змінити назву Space"
-  ],
-  [
-    "Directory Sync",
-    "Синхронізація каталогу"
-  ],
-  [
-    "SCIM Tenant Url",
-    "URL-адреса клієнта SCIM"
-  ],
-  [
-    "Tenant URL",
-    "URL-адреса клієнта"
-  ],
-  [
-    "SCIM Secret Token",
-    "Секретний токен SCIM"
-  ],
-  [
-    "Secret Token",
-    "Секретний токен"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "У цьому Space ще немає запрошень."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "У цьому Space ще немає груп."
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "Зараз у вас немає дозволу створювати Space."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "Для синхронізації каталогу потрібен сервер Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Не знайдено налаштувань надання ресурсів для цього Space!"
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Під час оновлення Space не можна додавати сховища."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "Для синхронізації каталогу потрібен сервер Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "Відповідні записи: {0} (розблокуйте застосунок для перегляду)"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "Зміна електронних адрес користувачів наразі не підтримується."
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Не вдалося поділитися файлом. Спробуйте ще раз. Розмір файлу не має перевищувати 64 МБ."
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc не вдалося безпечно відновити локальні дані з попереднього застосунку. Ваші початкові дані збережено. Спробуйте ще раз. Якщо проблема не зникне, зверніться до служби підтримки."
-  ],
-  [
-    "Retry",
-    "Спробувати ще раз"
   ],
   [
     "Padloc {0} is available. Download and install it?",

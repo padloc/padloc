@@ -3,12 +3,12 @@ import { Server } from "http";
 import { AddressInfo } from "net";
 import { afterEach, beforeEach, suite, test } from "mocha";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
-import { Org, ScimSettings } from "@padloc/core/src/org";
+import { Org } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
-import { OrgProvisioning } from "@padloc/core/src/provisioning";
+import { ScimConfig, ScimDirectory } from "../src/directory/scim/data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { NodePlatform } from "@padloc/server/src/platform/node";
-import { ScimServer, ScimServerConfig } from "../src/scim";
+import { ScimServer, ScimServerConfig } from "../src/directory/scim/server";
 
 suite("SCIM permission matrix", () => {
     const target = new Uint8Array(32).fill(1);
@@ -38,13 +38,12 @@ suite("SCIM permission matrix", () => {
         ] as const) {
             const org = new Org();
             org.id = orgId;
-            org.directory.syncProvider = "scim";
-            org.directory.scim = Object.assign(new ScimSettings(), { secret });
+            await storage.save(Object.assign(new ScimConfig(org.id), { secret }));
             await storage.save(org);
             // Both tenants deliberately use the same local resource IDs.
             const users = [{ id: "user", userName: orgId + "@example.test", active: true, meta: {} }];
             const groups = [{ id: "group", displayName: orgId, members: [], meta: {} }];
-            await storage.save(new OrgProvisioning({ orgId, metaData: { scim: { users, groups } } }));
+            await storage.save(new ScimDirectory(orgId, users, groups));
         }
         scim = new ScimServer(new ScimServerConfig(), storage);
         events = [];
@@ -53,10 +52,10 @@ suite("SCIM permission matrix", () => {
         };
         scim.subscribe({
             userCreated: record("POST Users"),
-            userUpdated: record("PATCH Users"),
+            userUpdated: record("UPDATE Users"),
             userDeleted: record("DELETE Users"),
             groupCreated: record("POST Groups"),
-            groupUpdated: record("PATCH Groups"),
+            groupUpdated: record("UPDATE Groups"),
             groupDeleted: record("DELETE Groups"),
         });
         server = scim["_createServer"]();
@@ -72,7 +71,11 @@ suite("SCIM permission matrix", () => {
     });
 
     async function snapshot(id: string) {
-        return JSON.stringify([(await storage.get(Org, id)).toRaw(), (await storage.get(OrgProvisioning, id)).toRaw()]);
+        return JSON.stringify([
+            (await storage.get(Org, id)).toRaw(),
+            (await storage.get(ScimConfig, id)).toRaw(),
+            (await storage.get(ScimDirectory, id)).toRaw(),
+        ]);
     }
 
     test("a credential change applies to the next HTTP request", async () => {
@@ -84,9 +87,9 @@ suite("SCIM permission matrix", () => {
         };
         assert.equal(await read(target), 200);
         const replacement = new Uint8Array(32).fill(4);
-        const org = await storage.get(Org, "target");
-        org.directory.scim!.secret = replacement;
-        await storage.save(org);
+        const config = await storage.get(ScimConfig, "target");
+        config.secret = replacement;
+        await storage.save(config);
         assert.equal(await read(target), 401);
         assert.equal(await read(replacement), 200);
     });
@@ -96,7 +99,9 @@ suite("SCIM permission matrix", () => {
         const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/target/`;
         for (const [method, path, status] of [
             ["POST", "Unknown", 404],
-            ["PUT", "Users", 405],
+            ["PUT", "Users", 400],
+            ["PUT", "Groups/group", 404],
+            ["OPTIONS", "Users", 405],
         ] as const) {
             const response = await fetch(base + path, {
                 method,
@@ -129,10 +134,12 @@ suite("SCIM permission matrix", () => {
             ["GET", "", undefined, 200],
             ["GET", "/" + id, undefined, 200],
             ["POST", "", create, 201],
+            ["PUT", "/" + id, { userName: "target@example.test", active: false }, 200],
             ["PATCH", "/" + id, patch, 200],
             ["DELETE", "/" + id, undefined, 204],
         ] as const) {
             if (!resource && (method !== "GET" || suffix)) continue;
+            if (method === "PUT" && !users) continue;
             covered.add(method + " /" + resource);
             suite(method + " /" + resource + suffix, () => {
                 for (const { name, token, query, denied } of credentials) {
@@ -160,17 +167,22 @@ suite("SCIM permission matrix", () => {
                                 assert.equal(result.status, denied);
                                 assert.equal(result.Resources, undefined);
                             } else {
-                                const stored = await storage.get(OrgProvisioning, "target");
-                                const { groups, users } = stored.metaData.scim;
+                                const stored = await storage.get(ScimDirectory<any, any>, "target");
+                                const { groups, users } = stored;
                                 assert.deepEqual(
-                                    result.Resources,
-                                    resource ? stored.metaData.scim[collection] : [...groups, ...users]
+                                    suffix ? result : result.Resources,
+                                    suffix
+                                        ? stored[collection][0]
+                                        : resource
+                                        ? stored[collection]
+                                        : [...groups, ...users]
                                 );
                             }
                             return;
                         }
-                        assert.deepEqual(events, [`target:${method} ${resource}`]);
-                        const records = (await storage.get(OrgProvisioning, "target")).metaData.scim[collection];
+                        const update = method === "PATCH" || method === "PUT";
+                        assert.deepEqual(events, [`target:${update ? "UPDATE" : method} ${resource}`]);
+                        const records = (await storage.get(ScimDirectory<any, any>, "target"))[collection];
                         if (method === "POST") {
                             assert.equal(records.length, 2);
                             assert.equal(records[1].id, JSON.parse(text).id);
@@ -178,7 +190,7 @@ suite("SCIM permission matrix", () => {
                                 users ? records[1].userName : records[1].displayName,
                                 users ? "new@example.test" : "New"
                             );
-                        } else if (method === "PATCH") {
+                        } else if (update) {
                             assert.equal(records[0][change.path], change.value);
                         } else {
                             assert.deepEqual(records, []);

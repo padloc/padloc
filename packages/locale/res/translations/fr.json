@@ -288,6 +288,74 @@
     "Créer un Space"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "Voulez-vous activer la synchronisation d’annuaire via SCIM pour ce Space ? Vous recevrez une URL unique à fournir à votre serveur Active Directory ou LDAP pour synchroniser et provisionner les membres."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "Voulez-vous désactiver la synchronisation d’annuaire ? Vos membres ne seront plus synchronisés ni provisionnés automatiquement."
+  ],
+  [
+    "Confirm",
+    "Confirmer"
+  ],
+  [
+    "Enable Directory Sync",
+    "Activer la synchronisation d’annuaire"
+  ],
+  [
+    "Disable Directory Sync",
+    "Désactiver la synchronisation d’annuaire"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "Le jeton SCIM actuel cessera immédiatement de fonctionner. Pour reprendre la synchronisation, renseignez le nouveau jeton auprès de votre fournisseur d’identité."
+  ],
+  [
+    "Rotate SCIM Token",
+    "Renouveler le jeton SCIM"
+  ],
+  [
+    "Copy {0}",
+    "Copier {0}"
+  ],
+  [
+    "Show secret token",
+    "Afficher le jeton secret"
+  ],
+  [
+    "Hide secret token",
+    "Masquer le jeton secret"
+  ],
+  [
+    "Recent sync errors",
+    "Erreurs de synchronisation récentes"
+  ],
+  [
+    "Last directory update",
+    "Dernière mise à jour de l’annuaire"
+  ],
+  [
+    "No updates recorded",
+    "Aucune mise à jour enregistrée"
+  ],
+  [
+    "Directory Sync",
+    "Synchronisation d’annuaire"
+  ],
+  [
+    "Tenant URL",
+    "URL du locataire"
+  ],
+  [
+    "Secret Token",
+    "Jeton secret"
+  ],
+  [
+    "Retry",
+    "Réessayer"
+  ],
+  [
     "Export Data",
     "Exporter les données"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "La personne invitée aura aussi besoin du code de confirmation suivant. Communiquez-le-lui séparément :"
-  ],
-  [
-    "Confirm",
-    "Confirmer"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "Écriture"
   ],
   [
-    "This Space does not have any groups yet.",
-    "Ce Space ne contient encore aucun groupe."
+    "No groups available.",
+    "Aucun groupe disponible."
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "Coffres-forts"
   ],
   [
+    "Managed by directory sync",
+    "Géré par la synchronisation de l’annuaire"
+  ],
+  [
     "via",
     "via"
   ],
@@ -1744,22 +1812,6 @@
     "Échec du renouvellement des clés"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "Voulez-vous activer la synchronisation d’annuaire via SCIM pour ce Space ? Vous recevrez une URL unique à fournir à votre serveur Active Directory ou LDAP pour synchroniser et provisionner les membres."
-  ],
-  [
-    "Enable Directory Sync",
-    "Activer la synchronisation d’annuaire"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "Voulez-vous désactiver la synchronisation d’annuaire ? Vos membres ne seront plus synchronisés ni provisionnés automatiquement."
-  ],
-  [
-    "Disable Directory Sync",
-    "Désactiver la synchronisation d’annuaire"
-  ],
-  [
     "Security",
     "Sécurité"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "Modifier le nom du Space"
-  ],
-  [
-    "Directory Sync",
-    "Synchronisation d’annuaire"
-  ],
-  [
-    "SCIM Tenant Url",
-    "URL du locataire SCIM"
-  ],
-  [
-    "Tenant URL",
-    "URL du locataire"
-  ],
-  [
-    "SCIM Secret Token",
-    "Jeton secret SCIM"
-  ],
-  [
-    "Secret Token",
-    "Jeton secret"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "Ce Space ne contient encore aucune invitation."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "Ce Space ne contient encore aucun groupe."
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "Vous ne pouvez pas créer de Space pour le moment."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "La synchronisation des annuaires nécessite le serveur Enterprise."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "Aucun paramètre de provisionnement trouvé pour ce Space."
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Impossible d’ajouter des coffres-forts lors de la mise à jour d’un Space."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "La synchronisation des annuaires nécessite le serveur Enterprise."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "Éléments correspondants : {0} (déverrouillez pour les voir)"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "La modification des adresses e-mail des utilisateurs n’est pas prise en charge actuellement."
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Impossible de partager ce fichier. Veuillez réessayer. Les fichiers ne doivent pas dépasser 64 Mo."
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc n’a pas pu restaurer en toute sécurité les données locales de l’application précédente. Vos données d’origine ont été conservées. Réessayez ou contactez l’assistance si le problème persiste."
-  ],
-  [
-    "Retry",
-    "Réessayer"
   ],
   [
     "Padloc {0} is available. Download and install it?",

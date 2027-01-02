@@ -10,6 +10,41 @@ management and operational logging remain available here. Deployments using
 enterprise settings should use the enterprise entry point with their existing
 configuration and storage.
 
+Before switching from Enterprise, disable directory sync in every connected
+Space. Community refuses to start while a connection is active, including legacy
+SCIM settings. See
+[Switching to Community](../../enterprise/packages/server/README.md#switching-to-community)
+for the downgrade steps and how to disconnect without a running provider.
+
+## Database migrations
+
+Back up the database and start one server instance to run migrations before
+starting additional instances. Migrations run before the server accepts traffic.
+Dry runs skip them.
+
+Use `runDatabaseMigration` with a stable, unique ID for each step. The server
+records completion in `databasemigration` after the step succeeds. An
+interrupted step runs again on the next startup, so it must tolerate partial
+progress. When restoring a backup, restore these records together with the data
+they describe.
+
+## Storage integration tests
+
+From the repository root, `npm test` runs the shared storage, migration, and
+SCIM tests against memory and LevelDB. To include PostgreSQL 16 and a
+single-node MongoDB 8 replica set, start Docker with Compose support for
+`up --wait` and run one of these commands.
+
+```sh
+npm run test:storage           # All four backends
+npm run test:storage:postgres  # PostgreSQL only
+npm run test:storage:mongodb   # MongoDB only
+```
+
+The runner starts an isolated Compose project on a temporary loopback port,
+creates an empty database per test, and removes the containers and volumes after
+the suite. No application database configuration is required.
+
 ## How to use
 
 ### Through Docker
@@ -150,7 +185,19 @@ TBD
 
 ### Data Storage
 
-TBD
+Both server editions require Padloc 4.0.0 or later data. If a database still
+contains 3.x records, complete the upgrade with a release that supports 3.x
+migrations before starting this server.
+
+With `PL_DATA_BACKEND=mongodb`, both server editions require a MongoDB replica
+set or a sharded cluster for multi-document transactions. Startup and dry runs
+reject standalone MongoDB before migrations or listeners start. This requirement
+also applies when directory sync is disabled. MongoDB used only for logging can
+run standalone.
+
+Keep `PL_DATA_MONGODB_ACKNOWLEDGE_WRITES=true` (the default) so that a new
+transaction can see records saved immediately before it. Acknowledged saves wait
+for majority confirmation.
 
 ### Attachment Storage
 

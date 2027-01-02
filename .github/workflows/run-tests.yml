@@ -57,6 +57,26 @@ jobs:
                   PL_PWA_URL: http://localhost:8080
               run: xvfb-run -a npm run test:e2e
 
+    storage:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        strategy:
+            fail-fast: false
+            matrix:
+                backend: [postgres, mongodb]
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version-file: ".nvmrc"
+                  cache: npm
+            - name: Install server dependencies
+              run: |
+                  npm i -g npm@11.20.0
+                  npm ci --workspace @padloc/core --workspace @padloc/locale --workspace @padloc/server --workspace @padloc/server-enterprise
+            - name: Run storage integration tests
+              run: npm run test:storage:${{ matrix.backend }}
+
     docker:
         runs-on: ubuntu-latest
         strategy:

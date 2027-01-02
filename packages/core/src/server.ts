@@ -27,8 +27,8 @@ import {
     ListResponse,
     ChangeEmailParams,
 } from "./api";
-import { Storage } from "./storage";
-import { DirectoryService } from "./directory";
+import { Storage, inTransaction } from "./storage";
+import { DirectorySettings, UpdateDirectorySettingsParams } from "./directory";
 import { Attachment, AttachmentStorage } from "./attachment";
 import { Session, SessionID } from "./session";
 import { Account, AccountID } from "./account";
@@ -45,7 +45,7 @@ import {
 import { Request, Response } from "./transport";
 import { Err, ErrorCode, serverMessage } from "./error";
 import { Vault, VaultID } from "./vault";
-import { Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
+import { Group, Org, OrgID, OrgMember, OrgMemberStatus, OrgRole } from "./org";
 import { Invite } from "./invite";
 import {
     emailTranslator,
@@ -65,8 +65,7 @@ import { ChangeLogEntry, ChangeLogger, Logger, RequestLogEntry, RequestLogger, V
 import { PBES2Container } from "./container";
 import { KeyStoreEntry } from "./key-store";
 import { Config, ConfigParam } from "./config";
-import { Provisioner, Provisioning, ProvisioningStatus, StubProvisioner } from "./provisioning";
-import { V3Compat } from "./v3-compat";
+import { Provisioner, Provisioning, ProvisioningStatus, ServerCapability, StubProvisioner } from "./provisioning";
 
 /** Server configuration */
 export class ServerConfig extends Config {
@@ -239,7 +238,7 @@ export class Controller extends API {
             auth.sessions.push(session.info);
         }
 
-        ctx.provisioning = await this.provisioner.getProvisioning(auth, session);
+        ctx.provisioning = await this.server.getProvisioning(auth, session);
 
         await Promise.all([this.storage.save(session), this.storage.save(auth)]);
     }
@@ -251,15 +250,13 @@ export class Controller extends API {
             throw new Err(ErrorCode.INVALID_REQUEST);
         }
 
-        const clientVersion = (req.device && req.device.appVersion) || undefined;
-
         const param = req.params && req.params[0];
 
         const input = def.input && param ? new def.input().fromRaw(param) : param;
 
         const result = await (this[def.method as keyof this] as (input: any) => Promise<any>)(input);
 
-        const toRaw = (obj: any) => (obj instanceof Serializable ? obj.toRaw(clientVersion) : obj);
+        const toRaw = (obj: any) => (obj instanceof Serializable ? obj.toRaw() : obj);
 
         return Array.isArray(result) ? result.map(toRaw) : toRaw(result);
     }
@@ -345,7 +342,7 @@ export class Controller extends API {
         data,
     }: StartAuthRequestParams): Promise<StartAuthRequestResponse> {
         const auth = (this.context.auth = await this._getAuth(email));
-        const provisioning = (this.context.provisioning = await this.provisioner.getProvisioning(auth));
+        const provisioning = (this.context.provisioning = await this.server.getProvisioning(auth));
 
         const authenticators = await this._getAuthenticators(auth);
 
@@ -458,17 +455,10 @@ export class Controller extends API {
             request.status = AuthRequestStatus.Verified;
             request.verified = new Date();
             if (request.purpose === AuthPurpose.TestAuthenticator) {
-                // We're merely testing the authenticator, so we can get rid of the
-                // mfa token right away.
-                await this.storage.save(auth);
-                await this._useAuthToken({
-                    email,
-                    requestId: request.id,
-                    ...request,
-                });
+                // A test never needs a token after verification.
+                auth.authRequests = auth.authRequests.filter((r) => r.id !== request.id);
             } else {
                 authenticator.lastUsed = new Date();
-                await this.storage.save(auth);
             }
         } catch (e) {
             request.tries++;
@@ -493,7 +483,7 @@ export class Controller extends API {
         const deviceTrusted =
             auth && this.context.device && auth.trustedDevices.some(({ id }) => id === this.context.device!.id);
 
-        const provisioning = await this.provisioner.getProvisioning(auth);
+        const provisioning = await this.server.getProvisioning(auth);
 
         this.log("account.completeAuthRequest", {
             authRequest: {
@@ -549,7 +539,7 @@ export class Controller extends API {
         authToken,
         asAdmin,
     }: StartCreateSessionParams): Promise<StartCreateSessionResponse> {
-        const auth = await this._getAuth(email);
+        let auth = await this._getAuth(email);
 
         const deviceTrusted =
             auth && this.context.device && auth.trustedDevices.some(({ id }) => id === this.context.device!.id);
@@ -557,13 +547,13 @@ export class Controller extends API {
         if (!deviceTrusted) {
             if (!authToken) {
                 throw new Err(ErrorCode.AUTHENTICATION_REQUIRED);
-            } else {
-                await this._useAuthToken({
-                    email,
-                    token: authToken,
-                    purpose: asAdmin ? AuthPurpose.AdminLogin : AuthPurpose.Login,
-                });
             }
+            // Save the session on the record that already consumed the login token.
+            auth = await this._useAuthToken({
+                email,
+                token: authToken,
+                purpose: asAdmin ? AuthPurpose.AdminLogin : AuthPurpose.Login,
+            });
         }
 
         if (asAdmin && !this._isAdmin(email)) {
@@ -640,7 +630,7 @@ export class Controller extends API {
         // Fetch the account in question
         const acc = (this.context.account = await this.storage.get(Account, account));
         const auth = (this.context.auth = await this._getAuth(acc.email));
-        this.context.provisioning = await this.provisioner.getProvisioning(auth);
+        this.context.provisioning = await this.server.getProvisioning(auth);
 
         // Get the pending SRP context for the given account
         const srpSession = auth.srpSessions.find((s) => s.id === srpId);
@@ -749,23 +739,13 @@ export class Controller extends API {
         this.log("account.revokeSession", { revokedSession: { id, device: session.device } });
     }
 
-    async createAccount({
-        account,
-        auth: { verifier, keyParams },
-        authToken,
-        verify,
-    }: CreateAccountParams): Promise<Account> {
-        // For compatibility with v3 clients, which still use the deprecated `verify` property name
-        if (verify && !authToken) {
-            authToken = verify;
-        }
-
+    async createAccount({ account, auth: { verifier, keyParams }, authToken }: CreateAccountParams): Promise<Account> {
         if (this.config.verifyEmailOnSignup) {
             await this._useAuthToken({ email: account.email, token: authToken, purpose: AuthPurpose.Signup });
         }
 
         const auth = (this.context.auth = await this._getAuth(account.email));
-        this.context.provisioning = await this.provisioner.getProvisioning(auth);
+        this.context.provisioning = await this.server.getProvisioning(auth);
 
         // Make sure that no account with this email exists and that the email is not blocked from signing up
         if (auth.account) {
@@ -832,6 +812,7 @@ export class Controller extends API {
                 org.revision = await uuid();
                 org.members = [
                     new OrgMember({
+                        id: await uuid(),
                         accountId: account.id,
                         email: account.email,
                         status: OrgMemberStatus.Provisioned,
@@ -847,14 +828,14 @@ export class Controller extends API {
         }
 
         return new AuthInfo({
-            serverCapabilities: ["passkeys"],
+            serverCapabilities: [...this.server.capabilities],
             trustedDevices: auth.trustedDevices,
             authenticators: auth.authenticators,
             mfaOrder: auth.mfaOrder,
             sessions: auth.sessions,
             keyStoreEntries: auth.keyStoreEntries,
             invites: auth.invites,
-            provisioning,
+            provisioning: provisioning.forClient(),
         });
     }
 
@@ -893,7 +874,8 @@ export class Controller extends API {
 
         this.log("account.update");
 
-        return account;
+        // Updating membership metadata also replaced the stored Space summaries.
+        return nameChanged && account.orgs.length ? this.storage.get(Account, account.id) : account;
     }
 
     async changeEmail({ authToken, email }: ChangeEmailParams) {
@@ -954,7 +936,7 @@ export class Controller extends API {
 
         // Find the existing auth information for this email address
         const auth = (this.context.auth = await this._getAuth(email));
-        this.context.provisioning = await this.provisioner.getProvisioning(auth);
+        this.context.provisioning = await this.server.getProvisioning(auth);
 
         if (!auth.account) {
             throw new Err(ErrorCode.NOT_FOUND, serverMessage("There is no account with this email address!"));
@@ -986,7 +968,7 @@ export class Controller extends API {
         this.context.device && auth.trustedDevices.push(this.context.device);
 
         // Revoke all sessions
-        auth.sessions.forEach((s) => this.storage.delete(Object.assign(new Session(), s)));
+        await Promise.all(auth.sessions.map((s) => this.storage.delete(Object.assign(new Session(), s))));
 
         // Suspend memberships for all orgs that the account is not the owner of.
         // Since the accounts public key has changed, they will need to go through
@@ -994,9 +976,7 @@ export class Controller extends API {
         for (const { id } of account.orgs) {
             const org = await this.storage.get(Org, id);
             if (!org.isOwner(account)) {
-                const member = org.getMember(account)!;
-                member.status = OrgMemberStatus.Suspended;
-                await this.storage.save(org);
+                await this._suspendMembership(org, account);
             }
         }
 
@@ -1006,6 +986,11 @@ export class Controller extends API {
         this.log("account.recover");
 
         return account;
+    }
+
+    protected async _suspendMembership(org: Org, account: Account) {
+        org.getMember(account)!.status = OrgMemberStatus.Suspended;
+        await this.storage.save(org);
     }
 
     async deleteAccount(id?: AccountID) {
@@ -1037,7 +1022,7 @@ export class Controller extends API {
         await this.storage.delete(Object.assign(new Vault(), { id: account.mainVault }));
 
         // Revoke all sessions
-        await auth.sessions.map((s) => this.storage.delete(Object.assign(new Session(), s)));
+        await Promise.all(auth.sessions.map((s) => this.storage.delete(Object.assign(new Session(), s))));
 
         // Delete auth object
         await this.storage.delete(auth);
@@ -1073,6 +1058,7 @@ export class Controller extends API {
         org.updated = new Date();
         org.members = [
             new OrgMember({
+                id: await uuid(),
                 accountId: account.id,
                 email: account.email,
                 role: OrgRole.Owner,
@@ -1102,17 +1088,70 @@ export class Controller extends API {
 
         this.log("org.get", { org: { name: org.name, id: org.id, owner: org.owner } });
 
-        return this._orgForClient(org, account);
+        return this._orgResponse(org);
     }
 
-    private _orgForClient(org: Org, account: Account): Org {
-        if (!org.directory.scim || (org.isAdmin(account) && !org.isSuspended(account))) {
-            return org;
-        }
+    protected _orgResponse(org: Org): Org | Promise<Org> {
+        return org;
+    }
 
-        const result = org.clone();
-        result.directory.scim = undefined;
-        return result;
+    protected async _validateInvites(_org: Org, _invites: Invite[]) {}
+
+    protected async _prepareOrgEntries(org: Org, members: OrgMember[], groups: Group[]) {
+        // Never persist or trust flags echoed by clients, including older clients
+        // that omit them entirely.
+        const storedMembers = new Map(org.members.map((m) => [m.email, m]));
+        const storedGroups = new Map(org.groups.map((g) => [g.name, g]));
+        for (const member of members) {
+            delete member.directoryManaged;
+            delete member.directorySuspended;
+            const stored = storedMembers.get(member.email);
+            // Confirming a provisioned membership keeps its ID. Replacing a bound account does not.
+            member.id =
+                stored?.id && (!stored.accountId || stored.accountId === member.accountId) ? stored.id : await uuid();
+        }
+        // Legacy clients omit IDs, so match unchanged names first. Only
+        // unclaimed group IDs are eligible for a rename.
+        const byName = new Map(groups.map((group) => [group.name, group]));
+        if (byName.size !== groups.length) throw new Err(ErrorCode.BAD_REQUEST);
+        const renamable = new Set(org.groups.filter((g) => g.id && !byName.has(g.name)).map((g) => g.id));
+        for (const group of groups) {
+            delete group.directoryManaged;
+            const stored = storedGroups.get(group.name);
+            if (stored || !renamable.delete(group.id)) group.id = stored?.id || (await uuid());
+        }
+    }
+
+    protected async _requireActiveOwner(id: OrgID) {
+        const { account, provisioning } = this._requireAuth();
+        if (!id || typeof id !== "string") throw new Err(ErrorCode.BAD_REQUEST);
+        const org = await this.storage.get(Org, id);
+        if (!org.isActiveOwner(account)) throw new Err(ErrorCode.INSUFFICIENT_PERMISSIONS);
+        return { org, provisioning };
+    }
+
+    // The shared client can query availability even on a server without this feature.
+    async getDirectorySettings(id: OrgID) {
+        await this._requireActiveOwner(id);
+        return new DirectorySettings();
+    }
+
+    async updateDirectorySettings(params: UpdateDirectorySettingsParams): Promise<DirectorySettings> {
+        await this._requireActiveOwner(params?.orgId);
+        throw new Err(
+            ErrorCode.NOT_SUPPORTED,
+            serverMessage("Directory synchronization requires the enterprise server.")
+        );
+    }
+
+    async rotateDirectoryToken(id: OrgID): Promise<DirectorySettings> {
+        await this._requireActiveOwner(id);
+        throw new Err(ErrorCode.NOT_SUPPORTED);
+    }
+
+    async disableDirectorySync(id: OrgID): Promise<void> {
+        await this._requireActiveOwner(id);
+        throw new Err(ErrorCode.NOT_SUPPORTED);
     }
 
     private _sameMemberIdentity(stored: OrgMember, incoming: OrgMember) {
@@ -1127,7 +1166,10 @@ export class Controller extends API {
         );
     }
 
-    async updateOrg({
+    async updateOrg(org: Org) {
+        return inTransaction(this.server.storage, () => this._updateOrg(org));
+    }
+    private async _updateOrg({
         id,
         name,
         publicKey,
@@ -1143,7 +1185,6 @@ export class Controller extends API {
         revision,
         minMemberUpdated,
         owner,
-        directory,
     }: Org) {
         const { account, provisioning } = this._requireAuth();
 
@@ -1261,34 +1302,9 @@ export class Controller extends API {
             );
         }
 
-        // SCIM credentials are managed by the server.
-        directory.scim = org.directory.scim;
-
-        if (
-            !this.server.directory &&
-            directory.syncProvider !== "none" &&
-            JSON.stringify(directory.toRaw()) !== JSON.stringify(org.directory.toRaw())
-        ) {
-            throw new Err(
-                ErrorCode.NOT_SUPPORTED,
-                serverMessage("Directory synchronization requires the enterprise server.")
-            );
-        }
-
-        Object.assign(org, {
-            members,
-            groups,
-            vaults,
-            directory,
-        });
-
-        await this.server.directory?.update(org);
-
-        if (org.directory.syncProvider === "none") {
-            org.directory.scim = undefined;
-            org.directory.syncGroups = false;
-            org.directory.syncMembers = false;
-        }
+        await this._prepareOrgEntries(org, members, groups);
+        await this._validateInvites(org, invites);
+        Object.assign(org, { members, groups, vaults });
 
         if (org.owner && owner && org.owner.email !== owner.email) {
             await this.provisioner.orgOwnerChanged(org, org.getMember(org.owner)!, org.getMember(owner)!);
@@ -1435,7 +1451,7 @@ export class Controller extends API {
 
         // Send a notification email to let the new member know they've been added
         for (const member of addedMembers) {
-            if (member.id !== account.id) {
+            if (member.accountId !== account.id) {
                 try {
                     await this.messenger.send(
                         member.email,
@@ -1451,7 +1467,7 @@ export class Controller extends API {
             }
             this.log("org.addMember", {
                 org: orgInfo,
-                member: { accountId: member.id, email: member.email, name: member.name },
+                member: { accountId: member.accountId, email: member.email, name: member.name },
             });
         }
 
@@ -1461,53 +1477,56 @@ export class Controller extends API {
 
         this.log("org.update", { org: orgInfo });
 
-        return this._orgForClient(org, account);
+        return this._orgResponse(org);
     }
 
     async deleteOrg(id: OrgID) {
-        const { account } = this._requireAuth();
+        return inTransaction(this.server.storage, async () => {
+            const { account } = this._requireAuth();
 
-        const org = await this.storage.get(Org, id);
+            const org = await this.storage.get(Org, id);
 
-        if (!org.isOwner(account)) {
-            this._requireAuth(true);
-        }
+            if (!org.isOwner(account)) {
+                this._requireAuth(true);
+            }
 
-        // Check ownership using the stored vault, since the organization may contain stale references.
-        await Promise.all(
-            [...new Set(org.vaults.map(({ id }) => id))].map(async (id) => {
-                let vault: Vault;
-                try {
-                    vault = await this.storage.get(Vault, id);
-                } catch (e) {
-                    if (e.code === ErrorCode.NOT_FOUND) {
-                        return;
+            // Check ownership using the stored vault, since the organization may contain stale references.
+            await Promise.all(
+                [...new Set(org.vaults.map(({ id }) => id))].map(async (id) => {
+                    let vault: Vault;
+                    try {
+                        vault = await this.storage.get(Vault, id);
+                    } catch (e) {
+                        if (e.code === ErrorCode.NOT_FOUND) {
+                            return;
+                        }
+                        throw e;
                     }
-                    throw e;
-                }
 
-                if (vault.org?.id === org.id) {
-                    await this.storage.delete(vault);
-                }
-            })
-        );
-
-        // Remove org from all member accounts
-        await Promise.all(
-            org.members
-                .filter((m) => !!m.accountId)
-                .map(async (member) => {
-                    const acc = await this.storage.get(Account, member.accountId!);
-                    acc.orgs = acc.orgs.filter(({ id }) => id !== org.id);
-                    await this.storage.save(acc);
+                    if (vault.org?.id === org.id) {
+                        await this.storage.delete(vault);
+                    }
                 })
-        );
+            );
 
-        await this.storage.delete(org);
+            // Remove org from all member accounts
+            await Promise.all(
+                org.members
+                    .filter((m) => !!m.accountId)
+                    .map(async (member) => {
+                        const acc = await this.storage.get(Account, member.accountId!);
+                        acc.orgs = acc.orgs.filter(({ id }) => id !== org.id);
+                        await this.storage.save(acc);
+                    })
+            );
 
-        await this.provisioner.orgDeleted(org);
+            await this.server.hooks.deleteOrgData?.(org.id);
+            await this.storage.delete(org);
 
-        this.log("org.delete", { org: { name: org.name, id: org.id, owner: org.owner } });
+            await this.provisioner.orgDeleted(org);
+
+            this.log("org.delete", { org: { name: org.name, id: org.id, owner: org.owner } });
+        });
     }
 
     async getVault(id: VaultID) {
@@ -1534,6 +1553,8 @@ export class Controller extends API {
             org: (org && { id: org.id, name: org.name, owner: org.owner }) || undefined,
         });
 
+        // The Space summary can change independently of the encrypted vault.
+        if (org) vault.org = org.info;
         return vault;
     }
 
@@ -1756,66 +1777,68 @@ export class Controller extends API {
     }
 
     async acceptInvite(invite: Invite) {
-        // Passed invite object need to have *accepted* status
-        if (!invite.accepted) {
-            throw new Err(ErrorCode.BAD_REQUEST);
-        }
+        return inTransaction(this.server.storage, async () => {
+            // Passed invite object need to have *accepted* status
+            if (!invite.accepted) {
+                throw new Err(ErrorCode.BAD_REQUEST);
+            }
 
-        const { account, auth } = this._requireAuth();
+            const { account, auth } = this._requireAuth();
 
-        // Get existing invite object
-        const org = await this.storage.get(Org, invite.org.id);
-        const existing = org.getInvite(invite.id);
+            // Get existing invite object
+            const org = await this.storage.get(Org, invite.org.id);
+            const existing = org.getInvite(invite.id);
+            if (!existing) {
+                throw new Err(ErrorCode.NOT_FOUND);
+            }
+            await this._validateInvites(org, [existing]);
 
-        if (!existing) {
-            throw new Err(ErrorCode.NOT_FOUND);
-        }
-
-        // Only the invite recipient can accept the invite
-        if (existing.email !== account.email) {
-            throw new Err(
-                ErrorCode.INSUFFICIENT_PERMISSIONS,
-                serverMessage("Only the invite recipient can accept the invite.")
-            );
-        }
-
-        if (!existing.accepted && invite.invitedBy) {
-            // Send message to the creator of the invite notifying them that
-            // the recipient has accepted the invite
-            try {
-                await this.messenger.send(
-                    invite.invitedBy.email,
-                    new JoinOrgInviteAcceptedMessage(
-                        {
-                            orgName: org.name,
-                            invitee: invite.invitee.name || invite.invitee.email,
-                            confirmMemberUrl: `${removeTrailingSlash(this.config.clientUrl)}/invite/${org.id}/${
-                                invite.id
-                            }`,
-                        },
-                        await this._recipientLocale(invite.invitedBy.email)
-                    )
+            // Only the invite recipient can accept the invite
+            if (existing.email !== account.email) {
+                throw new Err(
+                    ErrorCode.INSUFFICIENT_PERMISSIONS,
+                    serverMessage("Only the invite recipient can accept the invite.")
                 );
-            } catch (e) {}
-        }
+            }
 
-        // Update invite object
-        org.invites[org.invites.indexOf(existing)] = invite;
+            if (!existing.accepted && invite.invitedBy) {
+                // Send message to the creator of the invite notifying them that
+                // the recipient has accepted the invite
+                try {
+                    await this.messenger.send(
+                        invite.invitedBy.email,
+                        new JoinOrgInviteAcceptedMessage(
+                            {
+                                orgName: org.name,
+                                invitee: invite.invitee.name || invite.invitee.email,
+                                confirmMemberUrl: `${removeTrailingSlash(this.config.clientUrl)}/invite/${org.id}/${
+                                    invite.id
+                                }`,
+                            },
+                            await this._recipientLocale(invite.invitedBy.email)
+                        )
+                    );
+                } catch (e) {}
+            }
 
-        await this.updateMetaData(org);
+            // Update invite object
+            org.invites[org.invites.indexOf(existing)] = invite;
 
-        // Persist changes
-        await this.storage.save(org);
+            await this.updateMetaData(org);
 
-        const summary = auth.invites.find(({ id, orgId }) => id === invite.id && orgId === org.id);
-        if (summary && !summary.accepted) {
-            summary.accepted = true;
-            await this.storage.save(auth);
-        }
+            // Persist changes
+            await this.storage.save(org);
 
-        this.log("org.acceptInvite", {
-            invite: { id: invite.id, email: invite.email, purpose: invite.purpose },
-            org: { id: org.id, name: org.name, owner: org.owner },
+            const summary = auth.invites.find(({ id, orgId }) => id === invite.id && orgId === org.id);
+            if (summary && !summary.accepted) {
+                summary.accepted = true;
+                await this.storage.save(auth);
+            }
+
+            this.log("org.acceptInvite", {
+                invite: { id: invite.id, email: invite.email, purpose: invite.purpose },
+                org: { id: org.id, name: org.name, owner: org.owner },
+            });
         });
     }
 
@@ -1914,7 +1937,7 @@ export class Controller extends API {
 
     async getLegacyData({ email, verify }: GetLegacyDataParams) {
         const auth = (this.context.auth = await this._getAuth(email));
-        this.context.provisioning = await this.provisioner.getProvisioning(auth);
+        this.context.provisioning = await this.server.getProvisioning(auth);
 
         if (verify) {
             await this._useAuthToken({ email, token: verify, purpose: AuthPurpose.GetLegacyData });
@@ -1958,7 +1981,7 @@ export class Controller extends API {
         this.log("account.deleteLegacyAccount");
     }
 
-    async updateMetaData(org: Org) {
+    async updateMetaData(org: Org, preserveMemberNames?: ReadonlySet<string>) {
         org.revision = await uuid();
         org.updated = new Date();
 
@@ -2019,9 +2042,19 @@ export class Controller extends API {
 
                         await this.storage.save(acc);
 
-                        member.name = acc.name;
+                        if (!preserveMemberNames?.has(member.id)) member.name = acc.name;
                         if (member.email !== acc.email) {
                             // Email has changed, so we have to suspend the member
+                            if (org.members.some((other) => other !== member && other.email === acc.email))
+                                throw new Err(ErrorCode.BAD_REQUEST);
+                            for (const group of org.groups) {
+                                for (const ref of group.members) {
+                                    if (ref.accountId === acc.id || (!ref.accountId && ref.email === member.email)) {
+                                        ref.accountId = acc.id;
+                                        ref.email = acc.email;
+                                    }
+                                }
+                            }
                             member.email = acc.email;
                             member.status = OrgMemberStatus.Suspended;
                         }
@@ -2116,11 +2149,11 @@ export class Controller extends API {
     }
 
     async listOrgs(params: ListParams) {
-        const { account } = this._requireAuth(true);
+        this._requireAuth(true);
         const items = await this.storage.list(Org, params);
         const total = await this.storage.count(Org, params.query);
         return new ListResponse<Org>({
-            items: items.map((org) => this._orgForClient(org, account)),
+            items,
             offset: params.offset,
             total,
         });
@@ -2140,7 +2173,7 @@ export class Controller extends API {
         return new ListResponse<RequestLogEntry>({ items, offset: params.offset, total });
     }
 
-    private _requireAuth(asAdmin = false): {
+    protected _requireAuth(asAdmin = false): {
         account: Account;
         session: Session;
         auth: Auth;
@@ -2169,7 +2202,7 @@ export class Controller extends API {
         return { account, session, auth, provisioning };
     }
 
-    protected async _getAuthenticators(auth: Auth) {
+    private async _getAuthenticators(auth: Auth) {
         const purposes = [
             AuthPurpose.Signup,
             AuthPurpose.Login,
@@ -2213,7 +2246,7 @@ export class Controller extends API {
         }
     }
 
-    protected async _getAuth(email: string) {
+    private async _getAuth(email: string) {
         let auth: Auth | null = null;
 
         try {
@@ -2222,18 +2255,6 @@ export class Controller extends API {
             if (e.code !== ErrorCode.NOT_FOUND) {
                 throw e;
             }
-        }
-
-        if (!auth) {
-            // In previous versions the accounts plain email address was used
-            // as the key directly, check if one such entry exists and if so,
-            // take it and migrate it to the new key format.
-            try {
-                auth = await this.storage.get(Auth, email);
-                await auth.init();
-                await this.storage.save(auth);
-                await this.storage.delete(Object.assign(new Auth(), { id: auth.email }));
-            } catch (e) {}
         }
 
         if (!auth) {
@@ -2295,7 +2316,7 @@ export class Controller extends API {
         return auth;
     }
 
-    protected _getAuthServer(type: AuthType) {
+    private _getAuthServer(type: AuthType) {
         const provider = this.authServers.find((prov) => prov.supportsType(type));
         if (!provider) {
             throw new Err(
@@ -2311,13 +2332,11 @@ export class Controller extends API {
         token,
         purpose,
         authenticatorId,
-        requestId,
     }: {
         email: string;
         token: string;
         purpose: AuthPurpose;
         authenticatorId?: string;
-        requestId?: string;
     }) {
         const auth = await this._getAuth(email);
         if (!auth) {
@@ -2327,7 +2346,6 @@ export class Controller extends API {
         const request = auth.authRequests.find(
             (r) =>
                 (typeof authenticatorId === "undefined" || r.authenticatorId === authenticatorId) &&
-                (typeof requestId === "undefined" || r.id === requestId) &&
                 r.token === token &&
                 r.status === AuthRequestStatus.Verified &&
                 r.purpose === purpose
@@ -2340,11 +2358,17 @@ export class Controller extends API {
         auth.authRequests = auth.authRequests.filter((r) => r.id !== request.id);
 
         await this.storage.save(auth);
+        return auth;
     }
 
     private _isAdmin(email: string) {
         return this.config.admins.includes(email);
     }
+}
+
+export interface ServerHooks {
+    createController?(server: Server, context: Context): Controller;
+    deleteOrgData?(id: OrgID): Promise<void>;
 }
 
 /**
@@ -2359,6 +2383,8 @@ export class Controller extends API {
  * them access to encrypted information.
  */
 export class Server {
+    readonly capabilities: ReadonlySet<ServerCapability>;
+
     constructor(
         public config: ServerConfig,
         public storage: Storage,
@@ -2372,14 +2398,23 @@ export class Server {
         public geoip?: GeoIP,
         public changeLogger?: ChangeLogger,
         public requestLogger?: RequestLogger,
-        public directory?: DirectoryService,
-        public legacyServer?: LegacyServer
-    ) {}
+        public readonly hooks: ServerHooks = {},
+        public legacyServer?: LegacyServer,
+        additionalCapabilities: readonly ServerCapability[] = []
+    ) {
+        this.capabilities = new Set<ServerCapability>(["passkeys", ...additionalCapabilities]);
+    }
+
+    /** Apply server restrictions after the backend has resolved the account and Space policies. */
+    async getProvisioning(...args: Parameters<Provisioner["getProvisioning"]>) {
+        const provisioning = await this.provisioner.getProvisioning(...args);
+        return provisioning.withCapabilities(this.capabilities);
+    }
 
     private _requestQueue = new Map<AccountID | OrgID, Promise<void>>();
 
     makeController(ctx: Context) {
-        return new (V3Compat(Controller))(this, ctx);
+        return this.hooks.createController?.(this, ctx) ?? new Controller(this, ctx);
     }
 
     log(type: string, context: Context, data: any = {}) {
@@ -2412,7 +2447,30 @@ export class Server {
             const done = await this._addToQueue(context);
 
             try {
-                res.result = (await controller.process(req)) || null;
+                // Reload authenticated state inside the same transaction as the mutation.
+                const mutations = [
+                    "updateOrg",
+                    "deleteOrg",
+                    "createOrg",
+                    "createVault",
+                    "updateVault",
+                    "deleteVault",
+                    "acceptInvite",
+                    "changeEmail",
+                    "recoverAccount",
+                    "deleteAccount",
+                    "updateAccount",
+                    "updateDirectorySettings",
+                    "rotateDirectoryToken",
+                    "disableDirectorySync",
+                ];
+                if (this.storage.transaction && mutations.includes(req.method)) {
+                    res.result = await inTransaction(this.storage, async () => {
+                        if (context.account) context.account = await this.storage.get(Account, context.account.id);
+                        if (context.auth) context.auth = await this.storage.get(Auth, context.auth.id);
+                        return (await controller.process(req)) || null;
+                    });
+                } else res.result = (await controller.process(req)) || null;
             } finally {
                 done();
             }
@@ -2421,14 +2479,25 @@ export class Server {
                 await context.session.authenticate(res);
             }
         } catch (e) {
-            this._handleError(e, req, res, context);
+            this._handleError(e, this._requestForLogging(req), res, context);
         }
 
         const responseTime = Date.now() - start;
 
-        this.requestLogger?.log(req, responseTime, context);
+        this.requestLogger?.log(this._requestForLogging(req), responseTime, context);
 
         return res;
+    }
+
+    private _requestForLogging(req: Request) {
+        // Old clients may still echo cached directory credentials. Keep the
+        // original signed request intact while excluding them from audit logs.
+        if (req.method === "updateOrg" && req.params?.[0]?.directory) {
+            const org = { ...req.params[0] };
+            delete org.directory;
+            return Object.assign(new Request(), req, { params: [org] });
+        }
+        return req;
     }
 
     private async _addToQueue(context: Context) {

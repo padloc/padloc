@@ -20,6 +20,7 @@ import {
     accessStyles,
     accessTabs,
     accessList,
+    directoryMarker,
     sortedAccessRows,
     renderAccessRow,
     memberHeading,
@@ -175,11 +176,11 @@ export class VaultView extends Routing(StateMixin(LitElement)) {
                 ${$l("This Space does not have any groups yet.")}
             </div>`;
         return accessList(
-            org.groups.map(({ name }) => ({
+            org.groups.map(({ name, directoryManaged }) => ({
                 key: name,
                 label: $l("Access for {0}", name),
                 details: html`<pl-icon class="header-title" icon="group"></pl-icon>
-                    <div class="stretch collapse semibold ellipsis">${name}</div>`,
+                    <div class="stretch collapse semibold ellipsis">${name} ${directoryMarker(directoryManaged)}</div>`,
                 direct: this._groups.find((g) => g.name === name),
                 change: (grant) => {
                     const others = this._groups.filter((g) => g.name !== name);

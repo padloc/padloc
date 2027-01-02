@@ -1,3 +1,4 @@
+import { directoryMarker } from "./org-access";
 import { orgRowStyles } from "./org-row-styles";
 import { Org, OrgMember, OrgMemberStatus, OrgRole } from "@padloc/core/src/org";
 import { translate as $l } from "@padloc/locale/src/translate";
@@ -68,10 +69,15 @@ export class MemberItem extends LitElement {
                 ></pl-icon>
 
                 <div class="stretch collapse">
-                    <div class="semibold ellipsis">${this.member.name.trim() || this.member.email}</div>
+                    <div class="semibold ellipsis">
+                        ${this.member.name.trim() || this.member.email} ${directoryMarker(this.member.directoryManaged)}
+                    </div>
                     <div class="small row-details" title=${assignments.map((g) => g.name).join(", ")}>
                         ${isProvisioned
-                            ? html`<span class="subtle">${$l("Provisioned")}</span>`
+                            ? html`<span class="subtle">
+                                  <pl-icon class="inline" icon="mail" aria-hidden="true"></pl-icon>
+                                  ${$l("Provisioned")}
+                              </span>`
                             : isSuspended
                             ? html`<span class="warning">${$l("Suspended")}</span>`
                             : ""}

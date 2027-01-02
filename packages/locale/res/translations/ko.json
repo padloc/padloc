@@ -288,6 +288,74 @@
     "Space 만들기"
   ],
   [
+    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
+    "이 Space에서 SCIM을 통한 디렉터리 동기화를 사용하시겠습니까? 멤버 동기화 및 프로비저닝을 위해 Active Directory 또는 LDAP 서버에 입력할 고유 URL이 제공됩니다."
+  ],
+  [
+    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
+    "디렉터리 동기화를 사용 중지하시겠습니까? 멤버 자동 동기화 및 프로비저닝이 중지됩니다."
+  ],
+  [
+    "Confirm",
+    "확인"
+  ],
+  [
+    "Enable Directory Sync",
+    "디렉터리 동기화 활성화"
+  ],
+  [
+    "Disable Directory Sync",
+    "디렉터리 동기화 비활성화"
+  ],
+  [
+    "The current SCIM token will stop working immediately. Update your identity provider with the new token to resume synchronization.",
+    "현재 SCIM 토큰은 즉시 무효화됩니다. 동기화를 다시 시작하려면 ID 공급자에서 새 토큰을 설정하세요."
+  ],
+  [
+    "Rotate SCIM Token",
+    "SCIM 토큰 재발급"
+  ],
+  [
+    "Copy {0}",
+    "{0} 복사"
+  ],
+  [
+    "Show secret token",
+    "비밀 토큰 표시"
+  ],
+  [
+    "Hide secret token",
+    "비밀 토큰 숨기기"
+  ],
+  [
+    "Recent sync errors",
+    "최근 동기화 오류"
+  ],
+  [
+    "Last directory update",
+    "마지막 디렉터리 업데이트"
+  ],
+  [
+    "No updates recorded",
+    "기록된 업데이트 없음"
+  ],
+  [
+    "Directory Sync",
+    "디렉터리 동기화"
+  ],
+  [
+    "Tenant URL",
+    "테넌트 URL"
+  ],
+  [
+    "Secret Token",
+    "비밀 토큰"
+  ],
+  [
+    "Retry",
+    "다시 시도"
+  ],
+  [
     "Export Data",
     "데이터 내보내기"
   ],
@@ -794,10 +862,6 @@
   [
     "They will also need the following confirmation code, which you should communicate to them separately:",
     "아래 확인 코드도 필요합니다. 초대받은 사람에게 코드를 별도로 전달하세요."
-  ],
-  [
-    "Confirm",
-    "확인"
   ],
   [
     "Add Member",
@@ -1440,8 +1504,8 @@
     "쓰기"
   ],
   [
-    "This Space does not have any groups yet.",
-    "이 Space에는 아직 그룹이 없습니다."
+    "No groups available.",
+    "사용 가능한 그룹이 없습니다."
   ],
   [
     "Add to group",
@@ -1672,6 +1736,10 @@
     "보관함"
   ],
   [
+    "Managed by directory sync",
+    "디렉터리 동기화로 관리됨"
+  ],
+  [
     "via",
     "경유:"
   ],
@@ -1744,22 +1812,6 @@
     "키 교체 실패"
   ],
   [
-    "Do you want to enable Directory Sync via SCIM for this Space? You will be given a unique URL to provide to your Active Directory or LDAP server for synchronizing and provisioning members.",
-    "이 Space에서 SCIM을 통한 디렉터리 동기화를 사용하시겠습니까? 멤버 동기화 및 프로비저닝을 위해 Active Directory 또는 LDAP 서버에 입력할 고유 URL이 제공됩니다."
-  ],
-  [
-    "Enable Directory Sync",
-    "디렉터리 동기화 활성화"
-  ],
-  [
-    "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
-    "디렉터리 동기화를 사용 중지하시겠습니까? 멤버 자동 동기화 및 프로비저닝이 중지됩니다."
-  ],
-  [
-    "Disable Directory Sync",
-    "디렉터리 동기화 비활성화"
-  ],
-  [
     "Security",
     "보안"
   ],
@@ -1782,26 +1834,6 @@
   [
     "Change Space Name",
     "Space 이름 변경"
-  ],
-  [
-    "Directory Sync",
-    "디렉터리 동기화"
-  ],
-  [
-    "SCIM Tenant Url",
-    "SCIM 테넌트 URL"
-  ],
-  [
-    "Tenant URL",
-    "테넌트 URL"
-  ],
-  [
-    "SCIM Secret Token",
-    "SCIM 비밀 토큰"
-  ],
-  [
-    "Secret Token",
-    "비밀 토큰"
   ],
   [
     "Successfully created {0} invites!",
@@ -1842,6 +1874,10 @@
   [
     "This Space does not have any invites yet.",
     "이 Space에는 아직 초대가 없습니다."
+  ],
+  [
+    "This Space does not have any groups yet.",
+    "이 Space에는 아직 그룹이 없습니다."
   ],
   [
     "Account information",
@@ -3516,6 +3552,10 @@
     "현재 Space를 만들 권한이 없습니다."
   ],
   [
+    "Directory synchronization requires the enterprise server.",
+    "디렉터리 동기화에는 엔터프라이즈 서버가 필요합니다."
+  ],
+  [
     "Could not find provisioning for this Space!",
     "이 Space의 프로비저닝 정보를 찾을 수 없습니다."
   ],
@@ -3546,10 +3586,6 @@
   [
     "Cannot add vaults through a Space update.",
     "Space 업데이트를 통해 보관함을 추가할 수 없습니다."
-  ],
-  [
-    "Directory synchronization requires the enterprise server.",
-    "디렉터리 동기화에는 엔터프라이즈 서버가 필요합니다."
   ],
   [
     "This vault cannot be synchronized because you're suspended from its Space.",
@@ -3652,10 +3688,6 @@
     "일치하는 항목: {0}개(보려면 잠금 해제)"
   ],
   [
-    "Updating user emails is not supported at this time",
-    "현재 사용자 이메일 주소 변경은 지원되지 않습니다."
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "이 파일을 공유하지 못했습니다. 파일 크기가 64 MB 이하인지 확인한 후 다시 시도하세요."
   ],
@@ -3666,10 +3698,6 @@
   [
     "Padloc could not safely restore local data from the previous app. Your original data has been kept. Please retry, or contact support if the problem continues.",
     "Padloc에서 이전 앱의 로컬 데이터를 안전하게 복원하지 못했습니다. 원본 데이터는 그대로 보존되어 있습니다. 다시 시도해 보시고 문제가 계속되면 지원팀에 문의하세요."
-  ],
-  [
-    "Retry",
-    "다시 시도"
   ],
   [
     "Padloc {0} is available. Download and install it?",

@@ -3,12 +3,12 @@ import { suite, test, beforeEach, afterEach } from "mocha";
 import { IncomingMessage, ServerResponse } from "http";
 import { Readable } from "stream";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
-import { Org, ScimSettings } from "@padloc/core/src/org";
+import { Org } from "@padloc/core/src/org";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
-import { OrgProvisioning } from "@padloc/core/src/provisioning";
+import { ScimConfig, ScimDirectory } from "../src/directory/scim/data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { NodePlatform } from "@padloc/server/src/platform/node";
-import { ScimServer, ScimServerConfig } from "../src/scim";
+import { ScimServer, ScimServerConfig } from "../src/directory/scim/server";
 
 suite("SCIM user PATCH", () => {
     const previousPlatform = getPlatform();
@@ -23,19 +23,10 @@ suite("SCIM user PATCH", () => {
         for (const id of ["org-a", "org-b"]) {
             const org = new Org();
             org.id = id;
-            org.directory.syncProvider = "scim";
-            org.directory.scim = Object.assign(new ScimSettings(), { secret });
+            await storage.save(Object.assign(new ScimConfig(org.id), { secret }));
             await storage.save(org);
             await storage.save(
-                new OrgProvisioning({
-                    orgId: id,
-                    metaData: {
-                        scim: {
-                            users: [{ id: "user", name: { formatted: "Original" }, active: true, meta: {} }],
-                            groups: [],
-                        },
-                    },
-                })
+                new ScimDirectory(id, [{ id: "user", name: { formatted: "Original" }, active: true, meta: {} }])
             );
         }
     });
@@ -47,6 +38,7 @@ suite("SCIM user PATCH", () => {
 
     async function patch(Operations: unknown[], org = "org-a") {
         const request = Readable.from([Buffer.from(JSON.stringify({ Operations }))]) as IncomingMessage;
+        request.method = "PATCH";
         request.url = `/${org}/Users/user`;
         request.headers = { authorization: `Bearer ${bytesToBase64(secret)}` };
         const response = {
@@ -54,7 +46,7 @@ suite("SCIM user PATCH", () => {
             setHeader() {},
             end(_body: string) {},
         };
-        await server["_handleScimUsersPatch"](request, response as unknown as ServerResponse);
+        await server["_handleScimRequest"](request, response as unknown as ServerResponse);
         return response.statusCode;
     }
 
@@ -79,16 +71,16 @@ suite("SCIM user PATCH", () => {
             ]),
             400
         );
-        const provisioning = await storage.get(OrgProvisioning, "org-a");
-        assert.equal(provisioning.metaData.scim.users[0].name.formatted, "Original");
+        const directory = await storage.get(ScimDirectory<any>, "org-a");
+        assert.equal(directory.users[0].name.formatted, "Original");
     });
 
     test("accepts supported nested fields and pathless replacements", async () => {
         assert.equal(await patch([{ op: "Replace", path: "name.formatted", value: "Updated" }]), 200);
         assert.equal(await patch([{ op: "replace", value: { active: false, userName: "user@example.com" } }]), 200);
-        const provisioning = await storage.get(OrgProvisioning, "org-a");
-        assert.equal(provisioning.metaData.scim.users[0].name.formatted, "Updated");
-        assert.equal(provisioning.metaData.scim.users[0].active, false);
-        assert.equal(provisioning.metaData.scim.users[0].userName, "user@example.com");
+        const directory = await storage.get(ScimDirectory<any>, "org-a");
+        assert.equal(directory.users[0].name.formatted, "Updated");
+        assert.equal(directory.users[0].active, false);
+        assert.equal(directory.users[0].userName, "user@example.com");
     });
 });

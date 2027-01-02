@@ -138,6 +138,21 @@ export class OrgFeatures extends Serializable {
     itemHistory: OrgFeature = new OrgFeature();
 }
 
+export type ServerCapability = "passkeys" | "directorySync";
+
+type FeatureRequirements<T> = {
+    [K in keyof T as T[K] extends Feature ? K : never]?: ServerCapability;
+};
+
+// Features without a server dependency are governed solely by provisioning.
+const requiredCapabilities: {
+    account: FeatureRequirements<AccountFeatures>;
+    org: FeatureRequirements<OrgFeatures>;
+} = {
+    account: {},
+    org: { directorySync: "directorySync" },
+};
+
 export class AccountProvisioning extends Storable {
     constructor(vals: Partial<AccountProvisioning> = {}) {
         super();
@@ -228,6 +243,51 @@ export class Provisioning extends Serializable {
 
     @AsSerializable(OrgProvisioning)
     orgs: OrgProvisioning[] = [];
+
+    /** Restrict the response without modifying a provisioner's cached or stored policy. */
+    withCapabilities(capabilities: ReadonlySet<ServerCapability>) {
+        const unavailable = <K extends string>(requirements: Partial<Record<K, ServerCapability>>) => {
+            const keys: K[] = [];
+            for (const key in requirements) {
+                const capability = requirements[key];
+                if (capability && !capabilities.has(capability)) keys.push(key);
+            }
+            return keys;
+        };
+        const accountKeys = unavailable(requiredCapabilities.account);
+        const orgKeys = unavailable(requiredCapabilities.org);
+        let { account, orgs } = this;
+        if (accountKeys.length) {
+            const features = new AccountFeatures(account.features);
+            for (const key of accountKeys) {
+                features[key] = Object.assign(new Feature(), features[key], { disabled: true, hidden: true });
+            }
+            account = new AccountProvisioning({ ...account, features });
+        }
+        if (orgKeys.length) {
+            orgs = orgs.map((org) => {
+                const features = new OrgFeatures(org.features);
+                for (const key of orgKeys) {
+                    features[key] = Object.assign(new OrgFeature(), features[key], { disabled: true, hidden: true });
+                }
+                return new OrgProvisioning({ ...org, features });
+            });
+        }
+        return new Provisioning({ account, orgs });
+    }
+
+    /** Legacy directory rosters are server data, even before storage migration. */
+    forClient() {
+        const orgs = this.orgs.map((org) => {
+            if (!org.metaData || !Object.prototype.hasOwnProperty.call(org.metaData, "scim")) {
+                return org;
+            }
+            const metaData = { ...org.metaData };
+            delete metaData.scim;
+            return new OrgProvisioning({ ...org, metaData });
+        });
+        return new Provisioning({ account: this.account, orgs });
+    }
 }
 
 export interface Provisioner {
@@ -293,9 +353,6 @@ export class BasicProvisionerConfig extends Config {
 }
 
 export class BasicProvisioner implements Provisioner {
-    // Enabled by a server composition that supplies directory synchronization.
-    directorySyncEnabled = false;
-
     constructor(
         public readonly storage: Storage,
         public readonly config: BasicProvisionerConfig = new BasicProvisionerConfig()
@@ -329,10 +386,6 @@ export class BasicProvisioner implements Provisioner {
         provisioning.orgs = await Promise.all(
             orgIds.map((orgId) =>
                 this._getOrCreateOrgProvisioning(orgId).then((prov) => {
-                    if (!this.directorySyncEnabled) {
-                        prov.features.directorySync.disabled = true;
-                        prov.features.directorySync.hidden = true;
-                    }
                     // Delete messages meant for owner if this org is not owned by this user
                     if (prov.owner.email !== provisioning.account.email) {
                         for (const feature of Object.values(prov.features)) {

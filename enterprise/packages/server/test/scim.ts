@@ -2,13 +2,14 @@ import { suite, test, beforeEach, afterEach } from "mocha";
 import { assert } from "chai";
 import { request, Server } from "http";
 import { AddressInfo } from "net";
-import { Org, ScimSettings } from "@padloc/core/src/org";
-import { OrgProvisioning } from "@padloc/core/src/provisioning";
+import { Org } from "@padloc/core/src/org";
+import { DirectoryActivity } from "../src/directory/store";
+import { ScimConfig, ScimDirectory } from "../src/directory/scim/data";
 import { MemoryStorage } from "@padloc/core/src/storage";
 import { bytesToBase64 } from "@padloc/core/src/encoding";
 import { getPlatform, setPlatform } from "@padloc/core/src/platform";
 import { NodePlatform } from "@padloc/server/src/platform/node";
-import { ScimServer, ScimServerConfig } from "../src/scim";
+import { ScimServer, ScimServerConfig } from "../src/directory/scim/server";
 
 suite("SCIM GET authentication", () => {
     let server: Server;
@@ -26,12 +27,9 @@ suite("SCIM GET authentication", () => {
         storage = new MemoryStorage();
         org = new Org();
         org.id = "scim-test-org";
-        org.directory.scim = Object.assign(new ScimSettings(), { secret });
+        await storage.save(Object.assign(new ScimConfig(org.id), { secret }));
         await storage.save(org);
-        const provisioning = new OrgProvisioning();
-        provisioning.orgId = org.id;
-        provisioning.metaData = { scim: { users: [user], groups: [group] } };
-        await storage.save(provisioning);
+        await storage.save(new ScimDirectory(org.id, [user], [group]));
         scim = new ScimServer(new ScimServerConfig(), storage);
         // Exercise the production request dispatcher over HTTP without starting a persistent listener.
         server = scim["_createServer"]();
@@ -80,7 +78,8 @@ suite("SCIM GET authentication", () => {
             test(`allows the configured token for ${path}`, async () => {
                 const response = await get(path, bytesToBase64(secret));
                 assert.equal(response.status, 200);
-                assert.deepEqual(response.body.Resources, [record]);
+                if (suffix) assert.deepEqual(response.body, record);
+                else assert.deepEqual(response.body.Resources, [record]);
             });
         }
         test(`rejects a missing token for ${resource}`, async () => {
@@ -100,6 +99,17 @@ suite("SCIM GET authentication", () => {
         assert.equal((await get("/Users", token)).status, 200);
     });
 
+    test("unauthenticated malformed writes cannot add sync errors", async () => {
+        const response = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/${org.id}/Groups`, {
+            method: "POST",
+            headers: { Authorization: "Bearer invalid" },
+            body: "null",
+        });
+        assert.equal(response.status, 401);
+        await response.text();
+        assert.isEmpty(await storage.list(DirectoryActivity));
+    });
+
     test("rejects malformed user and group bodies without disrupting subsequent reads", async () => {
         const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/${org.id}`;
         for (const [method, path, body] of [
@@ -114,7 +124,7 @@ suite("SCIM GET authentication", () => {
         ] as const) {
             const response = await fetch(`${base}/${path}`, {
                 method,
-                headers: { Authorization: "Bearer invalid" },
+                headers: { Authorization: `Bearer ${bytesToBase64(secret)}` },
                 body: JSON.stringify(body),
             });
             assert.equal(response.status, 400);
@@ -132,17 +142,26 @@ suite("SCIM GET authentication", () => {
         const response = await get("/Users", token);
         assert.equal(response.status, 500);
         assert.equal(response.body.detail, "Internal server error");
+        const write = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/${org.id}/Users/user-1`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        assert.equal(write.status, 500);
+        assert.notInclude(await write.text(), "private details");
+        const activity = await storage.get(DirectoryActivity, org.id);
+        assert.equal(activity.recentErrors.length, 1);
+        assert.equal(activity.recentErrors[0].status, 500);
+        assert.notInclude(activity.toJSON(), "private details");
         scim["_getScimOrg"] = lookup;
         assert.equal((await get("/Users", token)).status, 200);
     });
 
     test("rejects reads when SCIM is not configured", async () => {
-        org.directory.scim = undefined;
-        await storage.save(org);
+        await storage.delete(new ScimConfig(org.id));
         assert.equal((await get("/Users", bytesToBase64(secret))).status, 400);
     });
 
-    test("rejects orphaned provisioning data without an organization", async () => {
+    test("rejects orphaned directory data without an organization", async () => {
         await storage.delete(org);
         assert.equal((await get("/Users", bytesToBase64(secret))).status, 404);
     });
