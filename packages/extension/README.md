@@ -22,14 +22,13 @@ Load `packages/extension/dist` as an unpacked extension in
 `chrome://extensions`. Retain the extension's signing key and ID when
 distributing updates.
 
-For a local Chromium experiment, set `PL_EXTENSION_INLINE_PICKER=1` and use a
-loopback `PL_SERVER_URL` when building. Use a synthetic vault. In **Settings →
-Extension → Auto-Fill Button**, choose **Hide Button**, **Expand on Click** or
-**Expand on Focus** (default). Both expansion modes show the icon on recognized
-inputs, even before focus. Sites can trigger focus and observe the frame's
-presence. Only the extension frame receives matching item and field names and
-passkey account labels. With favicons enabled, expanding the picker may request
-the current hostname's icon from DuckDuckGo.
+Chromium builds include the inline picker by default. In **Settings → Extension
+→ Auto-Fill Button**, choose **Hide Button**, **Expand on Click** or **Expand on
+Focus** (default). Both expansion modes show the icon on recognized inputs, even
+before focus. Sites can trigger focus and observe the frame's presence. Only the
+extension frame receives matching item and field names and passkey account
+labels. With favicons enabled, expanding the picker may request the current
+hostname's icon from DuckDuckGo.
 
 The eye icon opens the selected item's details in the preferred view. When there
 is no **Fill Login** action, **Open In Padloc** does the same. For an item that
@@ -37,8 +36,9 @@ supports both methods, the dropdown lists the passkey and password separately.
 Without a compatible item, **Create Item** opens the new item dialog and
 **Browse Items** opens all vaults. When locked, the picker offers **Unlock
 Padloc** regardless of saved matches. Filling requires a click or keyboard
-shortcut. If the picker cannot fit or verify visibility, use the toolbar.
-Standard builds omit the frame.
+shortcut. If the picker cannot fit or verify visibility, use the toolbar. To
+build without the picker, set `PL_EXTENSION_INLINE_PICKER=0` for both the build
+and the worker tests.
 
 ### Form recognition
 
@@ -74,12 +74,11 @@ a loopback Padloc API. Enabling the inline picker alone leaves HTTP autofill
 disabled. For example, with a test API on port 3218, run
 
 ```sh
-PL_SERVER_URL=http://127.0.0.1:3218 PL_EXTENSION_HARBOR=1 PL_EXTENSION_INLINE_PICKER=1 npm run web-extension:build
+PL_SERVER_URL=http://127.0.0.1:3218 PL_EXTENSION_HARBOR=1 npm run web-extension:build
 node packages/server/scripts/passkey-demo/server.mjs
 ```
 
-Omit `PL_EXTENSION_INLINE_PICKER` for toolbar and sidebar testing alone. Use
-`PL_EXTENSION_HARBOR=1` when running the worker tests against this build.
+Use `PL_EXTENSION_HARBOR=1` when running the worker tests against this build.
 
 Load the unpacked test build and open [Harbor](http://localhost:3219/). Unlock
 the test vault and choose **Create passkey**. Save it in Padloc. Choose **Sign
@@ -163,18 +162,19 @@ input on a safe POST form has focus, you can explicitly choose a **Text** field
 in the matching list. Padloc never suggests plain text or includes it in a full
 login.
 
-In standard builds, under **Settings → Extension → Auto-Fill Button**, choose
-**Always** for all recognized visible inputs, **On focus** (default) for the
-focused input, or **Never**. Icon visibility is independent of saved accounts
-and vault lock state.
+In Firefox, Safari and Chromium builds without the inline picker, under
+**Settings → Extension → Auto-Fill Button**, choose **Always** for all
+recognized visible inputs, **On focus** (default) for the focused input, or
+**Never**. Icon visibility is independent of saved accounts and vault lock
+state.
 
-In Chromium, the icon and inline picker follow **Open Padloc In**. Clicking the
-icon while the sidebar is already open returns to the site's matching items
-unless you're editing, selecting multiple items or using a dialog. Moving
-between inputs alone leaves your current view in place. The popup shows fill
-flags on hover or keyboard focus and also serves as a fallback if the sidebar
-cannot open. On Firefox 149 and newer, the icon opens the popup, where **Open in
-sidebar** is available.
+In Chromium, **Open In Padloc** and the standalone field icon follow **Open
+Padloc In**. Clicking the standalone icon while the sidebar is already open
+returns to the site's matching items unless you're editing, selecting multiple
+items or using a dialog. Moving between inputs alone leaves your current view in
+place. The popup shows fill flags on hover or keyboard focus and also serves as
+a fallback if the sidebar cannot open. On Firefox 149 and newer, the icon opens
+the popup, where **Open in sidebar** is available.
 
 With the field icon enabled, press **Alt+Enter** (**⌥↵** on Mac) in an empty
 sign-in field to fill just that field. Padloc advances to the password or, at
@@ -183,10 +183,9 @@ the end of the form, to a single visible submit button when available.
 shortcut submits the form. Tab and Shift+Tab keep their normal behavior.
 
 Keyboard filling requires an unlocked vault and an exact origin match. When
-several logins match, shortcuts work only while the experimental inline picker
-is visible. The shortcuts appear on the corresponding buttons and apply to the
-displayed item. Plain text, one-time codes and passkeys require explicit
-selection.
+several logins match, shortcuts work only while the inline picker is visible.
+The shortcuts appear on the corresponding buttons and apply to the displayed
+item. Plain text, one-time codes and passkeys require explicit selection.
 
 **Settings → Extension → Autofill From App → Enable Auto-Fill** controls
 username, password and 2FA fills in the popup and sidebar. It is on by default.
@@ -369,14 +368,15 @@ Distribution requires the appropriate Apple signing and packaging process.
 
 ### Build configuration
 
-| Variable                          | Description                                    | Default               |
-| --------------------------------- | ---------------------------------------------- | --------------------- |
-| `PL_SERVER_URL`                   | Absolute Padloc API URL                        | `http://0.0.0.0:3000` |
-| `PL_SERVER_PORT`                  | Port when `PL_SERVER_URL` is omitted           | `3000`                |
-| `PL_EXTENSION_BROWSER`            | `chromium`, `firefox`, or `safari`             | `chromium`            |
-| `PL_WEB_EXTENSION_FIREFOX_ID`     | Stable Firefox add-on ID                       | unset                 |
-| `PL_WEB_EXTENSION_WEBAUTHN_RP_ID` | Chromium/Firefox WebAuthn RP host permission   | unset                 |
-| `PL_APPLE_DEVELOPMENT_TEAM`       | Signing team for both generated Safari targets | unset                 |
+| Variable                          | Description                                    | Default                        |
+| --------------------------------- | ---------------------------------------------- | ------------------------------ |
+| `PL_SERVER_URL`                   | Absolute Padloc API URL                        | `http://0.0.0.0:3000`          |
+| `PL_SERVER_PORT`                  | Port when `PL_SERVER_URL` is omitted           | `3000`                         |
+| `PL_EXTENSION_BROWSER`            | `chromium`, `firefox`, or `safari`             | `chromium`                     |
+| `PL_EXTENSION_INLINE_PICKER`      | Include the inline picker (Chromium only)      | `1` on Chromium, `0` otherwise |
+| `PL_WEB_EXTENSION_FIREFOX_ID`     | Stable Firefox add-on ID                       | unset                          |
+| `PL_WEB_EXTENSION_WEBAUTHN_RP_ID` | Chromium/Firefox WebAuthn RP host permission   | unset                          |
+| `PL_APPLE_DEVELOPMENT_TEAM`       | Signing team for both generated Safari targets | unset                          |
 
 Set `PL_WEB_EXTENSION_WEBAUTHN_RP_ID` to the server's WebAuthn RP ID when it
 differs from the API hostname. The server URL determines network permissions and
@@ -386,9 +386,9 @@ bridge and WebAuthn wrapper at document start. Chromium injects only the
 isolated autofill script into HTTPS subframes and uses `webNavigation` to verify
 parent and child document identities before filling. Hiding the button also
 disables the on-page shortcuts and authenticator setup prompt. It leaves site
-access, WebAuthn and extension-initiated fills available. Standard builds expose
-no extension resources to websites. The local Chromium experiment exposes only
-`inline.html`.
+access, WebAuthn and extension-initiated fills available. Chromium exposes only
+the blank `inline.html` frame to HTTPS sites, plus HTTP localhost in Harbor test
+builds. Builds without the picker expose no extension resources to websites.
 
 ## Biometric authentication configuration
 

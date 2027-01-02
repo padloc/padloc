@@ -30,7 +30,8 @@ const buildDirectory =
     process.env.PL_EXTENSION_TEST_DIR ||
     resolve(__dirname, browserTarget === "chromium" ? "../dist" : `../dist-${browserTarget}`);
 const harbor = process.env.PL_EXTENSION_HARBOR === "1";
-const inlinePicker = browserTarget === "chromium" && existsSync(resolve(buildDirectory, "inline.html"));
+// Assert the requested build, so an accidentally omitted picker cannot skip its own tests.
+const inlinePicker = browserTarget === "chromium" && (process.env.PL_EXTENSION_INLINE_PICKER ?? "1") === "1";
 const webcrypto = require("crypto").webcrypto;
 Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true });
 const { WebCryptoProvider } = require("@padloc/app/src/lib/crypto");
@@ -3597,6 +3598,7 @@ describe(`${browserTarget} MV3 package`, () => {
         const resources = (manifest.web_accessible_resources || []).flatMap((group: any) => group.resources);
         assert.deepEqual(resources, inlinePicker ? ["inline.html"] : []);
         for (const weight of [400, 600]) assert.ok(existsSync(resolve(directory, `Nunito-${weight}.woff2`)));
+        assert.equal(existsSync(resolve(directory, "inline.html")), inlinePicker);
         assert.equal(existsSync(resolve(directory, "inline.js")), inlinePicker);
         if (inlinePicker)
             assert.deepEqual(
