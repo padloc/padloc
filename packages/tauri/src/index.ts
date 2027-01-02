@@ -74,7 +74,7 @@ function createApp() {
         }
     }
 
-    await import("@padloc/app/src/elements/app");
+    await import("@padloc/app/src/register-elements");
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", createApp);

@@ -292,6 +292,7 @@ body {
 
 body.theme-dark {
     --input-label-color: var(--color-highlight);
+    --favicon-filter: invert(1) hue-rotate(180deg);
     --violet-boost: 0.48;
     --accent: #ffa37a;
     --access-read-color: #87dda2;

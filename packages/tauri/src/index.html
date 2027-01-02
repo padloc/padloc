@@ -10,7 +10,7 @@
 
         <meta name="color-scheme" content="light dark" />
         <script>
-            // Paint the spinner before the app bundle and settings have loaded.
+            // Paint the background before the app bundle and settings have loaded.
             try {
                 const theme = localStorage.getItem("padloc-startup-theme");
                 if (theme === "light" || theme === "dark") document.documentElement.style.colorScheme = theme;
@@ -40,50 +40,7 @@
                 overscroll-behavior: none;
                 position: fixed;
             }
-
-            @keyframes spin {
-                from {
-                    stroke-dashoffset: 240;
-                }
-
-                to {
-                    stroke-dashoffset: 40;
-                }
-            }
-
-            @keyframes rotate {
-                to {
-                    transform: rotate(360deg);
-                }
-            }
-
-            .spinner {
-                width: 50px;
-                height: 50px;
-                position: absolute;
-                top: 0;
-                right: 0;
-                left: 0;
-                bottom: 0;
-                margin: auto;
-            }
-
-            .spinner circle {
-                fill: none;
-                stroke: currentColor;
-                stroke-linecap: round;
-                stroke-width: 10;
-                stroke-dasharray: 252;
-                transform-origin: center center;
-                will-change: transform;
-                animation: spin 1.5s cubic-bezier(0.44, 0.22, 0.64, 0.86) alternate infinite,
-                    rotate linear 1.2s infinite;
-            }
         </style>
     </head>
-    <body class="starting">
-        <svg viewBox="0 0 100 100" class="spinner">
-            <circle cx="50" cy="50" r="40" />
-        </svg>
-    </body>
+    <body class="starting"></body>
 </html>

@@ -14,15 +14,14 @@ import "./drawer";
 import "./scroller";
 import "./list";
 import "./popover";
-import { customElement, property, state } from "lit/decorators.js";
-import { css, html, LitElement } from "lit";
+import { property, state } from "lit/decorators.js";
+import { css, html, LitElement, nothing, TemplateResult } from "lit";
 import { formatDateFromNow, formatTheme } from "../lib/util";
 import { until } from "lit/directives/until.js";
 import { ProvisioningStatus } from "@padloc/core/src/provisioning";
 import "./icon";
 import { fontWeightWithIcon } from "../styles/mixins";
 
-@customElement("pl-menu")
 export class Menu extends Routing(StateMixin(LitElement)) {
     readonly routePattern = /^([^\/]+)(?:\/([^\/]+)\/([^\/]+))?/;
 
@@ -34,7 +33,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
     async handleRoute(
         [page, id, subPage]: [string, string, string],
-        { vault, tag, favorites, recent, attachments, passkeys, host }: { [prop: string]: string }
+        { vault, tag, favorites, recent, attachments, passkeys }: { [prop: string]: string }
     ) {
         this._expanded = new Set<string>();
         switch (page) {
@@ -56,8 +55,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                     this.selected = "attachments";
                 } else if (passkeys) {
                     this.selected = "passkeys";
-                } else if (host) {
-                    this.selected = "host";
                 } else {
                     this.selected = "items";
                 }
@@ -76,7 +73,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
         await this.updateComplete;
     }
 
-    private _goTo(path: string, params?: any, e?: Event) {
+    protected _goTo(path: string, params?: any, e?: Event) {
         this.dispatchEvent(new CustomEvent("close-menu", { bubbles: true, composed: true }));
         this.go(path, params);
         e && e.stopPropagation();
@@ -372,6 +369,51 @@ export class Menu extends Routing(StateMixin(LitElement)) {
         `;
     }
 
+    protected _renderMenuItems(count: typeof app.count, selected = this.selected) {
+        return html`
+            <div
+                class="menu-item"
+                role="link"
+                @click=${() => this._goTo("items", {})}
+                aria-selected=${selected === "items"}
+            >
+                <pl-icon icon="vaults"></pl-icon>
+                <div class="stretch">${$l("All Vaults")}</div>
+                <div class="small subtle">${count.total}</div>
+            </div>
+
+            <div
+                class="menu-item"
+                role="link"
+                @click=${() => this._goTo("items", { recent: true })}
+                aria-selected=${selected === "recent"}
+            >
+                <pl-icon icon="time"></pl-icon>
+
+                <div class="stretch">${$l("Recently Used")}</div>
+
+                <div class="small subtle">${count.recent}</div>
+            </div>
+
+            <div
+                class="menu-item favorites"
+                role="link"
+                @click=${() => this._goTo("items", { favorites: true })}
+                aria-selected=${selected === "favorites"}
+            >
+                <pl-icon icon="favorite"></pl-icon>
+
+                <div class="stretch">${$l("Favorites")}</div>
+
+                <div class="small subtle">${count.favorites}</div>
+            </div>
+        `;
+    }
+
+    protected _renderFooterAction(): TemplateResult | typeof nothing {
+        return nothing;
+    }
+
     render() {
         const mainVault = app.mainVault;
         const account = app.account;
@@ -379,10 +421,6 @@ export class Menu extends Routing(StateMixin(LitElement)) {
         const tags = app.tags.filter((tag) => !tag.unlisted && !!tag.count);
 
         const count = app.count;
-
-        const currentHost =
-            this.app.state.context.browser?.url &&
-            new URL(this.app.state.context.browser.url).hostname.replace(/^www\./, "");
 
         return html`
             <button class="rail-toggle" aria-label="${$l("Menu")}" @click=${this._openMenu}>
@@ -398,62 +436,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
 
             <pl-scroller class="stretch">
                 <pl-list itemSelector=".menu-item">
-                    ${currentHost
-                        ? html`
-                              <div
-                                  class="menu-item"
-                                  role="link"
-                                  @click=${() => this._goTo("items", { host: true })}
-                                  aria-selected=${this.selected === "host"}
-                                  ?hidden=${!count.currentHost}
-                              >
-                                  <pl-icon icon="web"></pl-icon>
-
-                                  <div class="stretch ellipsis">${currentHost}</div>
-
-                                  <div class="small subtle">${count.currentHost}</div>
-                              </div>
-                          `
-                        : ""}
-
-                    <div
-                        class="menu-item"
-                        role="link"
-                        @click=${() => this._goTo("items", {})}
-                        aria-selected=${this.selected === "items"}
-                    >
-                        <pl-icon icon="vaults"></pl-icon>
-                        <div class="stretch">${$l("All Vaults")}</div>
-                        <div class="small subtle">${count.total}</div>
-                    </div>
-
-                    <div
-                        class="menu-item"
-                        role="link"
-                        class="transparent horizontal center-aligning text-left-aligning spacing layout"
-                        @click=${() => this._goTo("items", { recent: true })}
-                        aria-selected=${this.selected === "recent"}
-                    >
-                        <pl-icon icon="time"></pl-icon>
-
-                        <div class="stretch">${$l("Recently Used")}</div>
-
-                        <div class="small subtle">${count.recent}</div>
-                    </div>
-
-                    <div
-                        class="menu-item favorites"
-                        role="link"
-                        @click=${() => this._goTo("items", { favorites: true })}
-                        aria-selected=${this.selected === "favorites"}
-                    >
-                        <pl-icon icon="favorite"></pl-icon>
-
-                        <div class="stretch">${$l("Favorites")}</div>
-
-                        <div class="small subtle">${count.favorites}</div>
-                    </div>
-
+                    ${this._renderMenuItems(count)}
                     ${mainVault
                         ? html`
                               <div
@@ -726,7 +709,7 @@ export class Menu extends Routing(StateMixin(LitElement)) {
                         ? until(formatDateFromNow(app.state.stats.lastSync), "")
                         : $l("Never")}
                 </pl-popover>
-                ${this._renderInvites()}
+                ${this._renderInvites()} ${this._renderFooterAction()}
             </div>
         `;
     }

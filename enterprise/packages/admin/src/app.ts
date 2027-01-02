@@ -5,7 +5,7 @@ import { Routing } from "@padloc/app/src/mixins/routing";
 import { mixins, shared } from "@padloc/app/src/styles";
 import "@padloc/app/src/elements/button";
 import "@padloc/app/src/elements/icon";
-import "@padloc/app/src/elements/start";
+import { Start } from "@padloc/app/src/elements/start";
 import "@padloc/app/src/elements/logo";
 import { Dialog } from "@padloc/app/src/elements/dialog";
 import "@padloc/app/src/elements/list";
@@ -14,6 +14,8 @@ import { formatTheme } from "@padloc/app/src/lib/util";
 import "./logs";
 import "./accounts";
 import "./orgs";
+
+customElements.define("pl-start", Start);
 
 @customElement("pl-admin-app")
 export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
@@ -47,9 +49,6 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
             this.app.fetchAuthInfo();
         }
         this._ready = true;
-        // this.routeChanged();
-        const spinner = document.querySelector(".spinner") as HTMLElement;
-        spinner.style.display = "none";
     }
 
     async handleRoute(
@@ -104,12 +103,6 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
     static styles = [
         shared,
         css`
-            @keyframes fadeIn {
-                from {
-                    opacity: 0;
-                }
-            }
-
             :host {
                 font-family: var(--font-family), var(--font-family-fallback) !important;
                 font-size: var(--font-size-base);
@@ -119,7 +112,6 @@ export class App extends ServiceWorker(StateMixin(Routing(LitElement))) {
                 position: fixed;
                 width: 100%;
                 height: 100%;
-                animation: fadeIn 0.5s;
                 display: flex;
                 flex-direction: column;
                 background: var(--app-backdrop-background);

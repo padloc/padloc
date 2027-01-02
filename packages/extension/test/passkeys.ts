@@ -1,3 +1,4 @@
+import { credentialVaults } from "@padloc/core/src/credential-selection";
 import { strict as assert } from "node:assert";
 import { createHash, createPublicKey, verify } from "node:crypto";
 import { decodeCBOR } from "@levischuck/tiny-cbor";
@@ -8,14 +9,15 @@ import { Account, UnlockedAccount } from "@padloc/core/src/account";
 import { App } from "@padloc/core/src/app";
 import { Org, OrgMember, OrgMemberStatus } from "@padloc/core/src/org";
 import { Vault } from "@padloc/core/src/vault";
-import { passkeyVaults, matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
+import { matchingPasskeys, registrationItems } from "@padloc/core/src/passkeys/items";
 import { suite, test } from "mocha";
 import { generatePasskey } from "@padloc/core/src/passkeys/authenticator";
-import { PasskeyProvider } from "../src/passkeys/provider";
-import { createPasskey, usePasskey } from "../src/passkeys/credential";
+import { PasskeyProvider } from "../src/background/passkeys/provider";
+import { createPasskey, usePasskey } from "../src/background/passkeys/credential";
 import {
     ApprovalDetails,
     CeremonyResult,
+    activatedCeremonyPort,
     approvalPortPrefix,
     ceremonyPort,
     fromBase64Url,
@@ -23,7 +25,7 @@ import {
     passkeyOrigin,
     relyingParty,
     toBase64Url,
-} from "../src/passkeys/protocol";
+} from "../src/lib/passkeys/protocol";
 
 suite("Website passkey credentials", () => {
     test("binds Firefox and Safari requests to the sender origin without relaxing Chromium lifecycle checks", () => {
@@ -147,7 +149,7 @@ suite("Website passkey credentials", () => {
         assert.equal(verify("sha256", signed, publicKey, fromBase64Url(assertion.signature)), true);
     });
 
-    test("reuses the active vault unlock and cancels approval if the unlock expires or changes", async () => {
+    test("verifies required requests once, reuses only a request-specific unlock and rejects stale approvals", async () => {
         const origin = "https://example.test";
         const { passkey } = await generatePasskey({ rpId: "example.test", userHandle: "AQ", userName: "alex" });
         const vault = Object.assign(new Vault(), { id: "personal" });
@@ -167,17 +169,45 @@ suite("Website passkey credentials", () => {
         try {
             for (const [verification, session] of [
                 ["required", "active"],
+                ["required", "session"],
+                ["preferred", "session"],
+                ["discouraged", "session"],
+                ["required", "mode-changed"],
                 ["preferred", "active"],
                 ["discouraged", "active"],
                 ["required", "locked"],
+                ["required", "locked-click"],
+                ["required", "cancel"],
+                ["required", "during"],
                 ["required", "expired"],
                 ["required", "replaced"],
+                ["preferred", "shared-offline"],
+                ["preferred", "shared-lost"],
+                ["preferred", "shared-revoked"],
+                ["preferred", "shared-current"],
+                ["preferred", "private-offline"],
             ]) {
-                let unlockId: string | undefined = session === "locked" ? undefined : "existing";
+                let refreshes = 0;
+                let allowed = true;
+                Object.assign(vault, { org: session.startsWith("shared-") ? { id: "org" } : undefined });
+                Object.assign(app, {
+                    getOrg: () => ({ canRead: () => allowed, isSuspended: () => false }),
+                    syncVault: async () => {
+                        refreshes++;
+                        if (session.endsWith("-offline") || (session === "shared-lost" && refreshes > 1)) return null;
+                        if (session === "shared-revoked" && refreshes > 1) allowed = false;
+                        return vault;
+                    },
+                });
+                const locked = session === "locked" || session === "locked-click";
+                let unlockId: string | undefined = locked ? undefined : "existing";
+                const sessionMode = session === "session" || session === "mode-changed";
+                let optedIn = sessionMode;
                 let popup = "";
+                let checks = 0;
                 const browser = {
                     runtime: { id: "test", getURL: (path: string) => "chrome-extension://test/" + path },
-                    tabs: { get: async () => ({ active: true, windowId: 1 }) },
+                    tabs: { get: async () => ({ active: true, windowId: 1, url: origin }) },
                     windows: { get: async () => ({ focused: true, id: 1 }) },
                     action: {
                         setPopup: async (options: { popup: string }) => {
@@ -190,7 +220,16 @@ suite("Website passkey credentials", () => {
                     browser as any,
                     app,
                     (fn) => fn(),
-                    async () => unlockId
+                    async () => unlockId,
+                    async (request) => {
+                        checks++;
+                        assert.equal(request.origin, origin);
+                        assert.equal(request.unlockId, "existing");
+                        assert.ok(request.port?.name.startsWith(approvalPortPrefix));
+                        if (session === "during") unlockId = "other";
+                        return session !== "cancel";
+                    },
+                    async () => optedIn
                 );
                 const port = (name: string, sender: object, postMessage: (value: any) => void) => {
                     let send!: (value: unknown) => void;
@@ -210,26 +249,49 @@ suite("Website passkey credentials", () => {
                     return send;
                 };
                 const prompts: boolean[] = [];
+                let clicked = false;
                 function connectPopup() {
                     const url = browser.runtime.getURL(popup);
                     const token = new URL(url).searchParams.get("passkey");
-                    const send = port(approvalPortPrefix + token, { url }, (details: ApprovalDetails) => {
-                        prompts.push(details.locked);
-                        setImmediate(() => {
-                            if (details.locked) {
-                                unlockId = "fresh";
-                                send({ action: "resume", unlockId });
-                            } else {
-                                if (session === "expired") unlockId = undefined;
-                                if (session === "replaced") unlockId = "other";
-                                send({ action: "approve", choice: details.choices[0].id });
+                    let selected: string;
+                    const approve = () => {
+                        if (session === "expired") unlockId = undefined;
+                        if (session === "replaced") unlockId = "other";
+                        if (session === "mode-changed") optedIn = false;
+                        clicked = true;
+                        send({ action: "approve", choice: selected });
+                    };
+                    const send = port(
+                        approvalPortPrefix + token,
+                        { url },
+                        (details: ApprovalDetails | { verified: true }) => {
+                            if ("verified" in details) {
+                                assert.equal(checks, 1);
+                                assert.equal(clicked, false);
+                                return setImmediate(approve);
                             }
-                        });
-                    });
+                            prompts.push(details.locked);
+                            assert.equal(!!details.promptForUnlock, details.locked && session === "locked-click");
+                            if (details.locked)
+                                return setImmediate(() => {
+                                    unlockId = "fresh";
+                                    send({ action: "resume", unlockId });
+                                });
+                            selected = details.choices[0].id;
+                            assert.equal(
+                                !!details.verifyBeforeSignIn,
+                                verification === "required" && !locked && !sessionMode
+                            );
+                            if (details.verifyBeforeSignIn) {
+                                // A premature approval cannot be replayed once verification completes.
+                                queueMicrotask(() => send({ action: "approve", choice: "premature" }));
+                            } else setImmediate(approve);
+                        }
+                    );
                 }
                 const result = await new Promise<CeremonyResult>((resolve) => {
                     const send = port(
-                        ceremonyPort,
+                        session === "locked-click" || session === "active" ? activatedCeremonyPort : ceremonyPort,
                         { tab: { id: 1 }, frameId: 0, origin, documentLifecycle: "active" },
                         resolve
                     );
@@ -237,24 +299,88 @@ suite("Website passkey credentials", () => {
                         operation: "get",
                         challenge: "AQID",
                         allowCredentials: [],
+                        promptForUnlock: true, // A site-supplied flag has no authority.
                         userVerification: verification,
                     });
                 });
-                if (session === "expired" || session === "replaced") {
+                assert.equal(checks, verification === "required" && !locked && !sessionMode ? 1 : 0);
+                if (session === "shared-offline") {
+                    assert.equal(result.status, "native");
+                    assert.deepEqual(prompts, []);
+                    continue;
+                }
+                if (session.startsWith("shared-")) {
+                    assert.equal(refreshes, 2);
+                    if (session !== "shared-current") {
+                        assert.ok(clicked);
+                        assert.equal(result.status, "cancel");
+                        continue;
+                    }
+                }
+                if (["expired", "replaced", "during", "cancel", "mode-changed"].includes(session)) {
                     assert.equal(result.status, "cancel");
                     continue;
                 }
+                assert.ok(clicked);
                 assert.equal(result.status, "success");
-                assert.deepEqual(prompts, session === "locked" ? [true, false] : [false]);
+                assert.deepEqual(prompts, locked ? [true, false] : [false]);
                 assert.equal(
                     fromBase64Url(result.credential.authenticatorData)[32],
-                    verification === "discouraged" ? 0x19 : 0x1d
+                    verification === "required" || (sessionMode && verification === "preferred") ? 0x1d : 0x19
                 );
             }
         } finally {
             if (previous === undefined) delete process.env.PL_EXTENSION_BROWSER;
             else process.env.PL_EXTENSION_BROWSER = previous;
         }
+    });
+
+    test("conditional sign-in rechecks the exact RP, selected account, vault access and unlock after sync", async () => {
+        const { passkey } = await generatePasskey({ rpId: "login.example", userHandle: "AQ", userName: "user" });
+        const vault = Object.assign(new Vault(), { id: "vault" });
+        vault.items.update(new VaultItem({ id: "item", name: "Login", passkeys: [passkey] }));
+        let unlock = "first";
+        let sync = () => {};
+        const app = {
+            vaults: [vault],
+            account: { id: "account", locked: false, mainVault: { id: "vault" }, passkeyLastUsed: new Map() },
+            syncVault: async () => {
+                sync();
+                return vault;
+            },
+        } as unknown as App;
+        const provider = new PasskeyProvider(
+            {} as any,
+            app,
+            (fn) => fn(),
+            async () => unlock
+        );
+        const origin = "https://login.example";
+        const request = { operation: "get" as const, challenge: "AQID", allowCredentials: [], rpId: "login.example" };
+        const [choice] = provider.conditionalChoices(origin, request);
+        assert.equal(choice.name, "user");
+        assert.deepEqual(provider.conditionalChoices("https://sub.login.example", request), []);
+        assert.deepEqual(provider.conditionalChoices(origin, { ...request, allowCredentials: ["BA"] }), []);
+        const sign = () => provider.approveConditional(origin, request, choice.key, "first", () => true, choice);
+        for (const stale of [
+            { ...choice, updated: choice.updated + 1 },
+            { ...choice, name: "different" },
+        ]) {
+            assert.equal(
+                await provider.approveConditional(origin, request, choice.key, "first", () => true, stale),
+                undefined
+            );
+        }
+        assert.equal((await sign())?.assertion.id, passkey.credentialId);
+        sync = () => {
+            unlock = "second";
+        };
+        assert.equal(await sign(), undefined);
+        unlock = "first";
+        sync = () => {
+            app.vaults.splice(0);
+        };
+        assert.equal(await sign(), undefined);
     });
 
     test("matches credentials individually within a single item and respects RP and credential filters", () => {
@@ -332,16 +458,16 @@ suite("Website passkey credentials", () => {
         });
         app.setState({ account, orgs: [org], vaults });
         assert.deepEqual(
-            passkeyVaults(app).map((v) => v.id),
+            credentialVaults(app).map((v) => v.id),
             ["private", "read", "write"]
         );
         assert.deepEqual(
-            passkeyVaults(app, true).map((v) => v.id),
+            credentialVaults(app, true).map((v) => v.id),
             ["private", "write"]
         );
         member.status = OrgMemberStatus.Suspended;
         assert.deepEqual(
-            passkeyVaults(app).map((v) => v.id),
+            credentialVaults(app).map((v) => v.id),
             ["private"]
         );
     });

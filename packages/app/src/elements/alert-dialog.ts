@@ -57,19 +57,6 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
             .dialog-body .horizontally-margined:has(pl-provisioning-content) {
                 margin-inline: 0;
             }
-
-            :host([hide-icon]) .info-icon {
-                display: none;
-            }
-
-            :host([hide-icon]) .info-text,
-            :host([hide-icon]) .info-title {
-                text-align: center;
-            }
-
-            .info-text:not(.small) {
-                font-size: var(--font-size-default);
-            }
         `,
     ];
 
@@ -77,15 +64,13 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         const { message, dialogTitle, options, icon, vertical } = this;
 
         return html`
-            ${dialogTitle ? this.renderHeader(dialogTitle, icon || "info-round") : ""}
+            ${this.renderHeader(dialogTitle, icon || "info-round")}
             <div class="dialog-body" ?hidden=${!message}>
                 <div class="padded">
                     ${message
                         ? html`
                               <div class="horizontally-margined horizontal layout">
-                                  ${!dialogTitle && icon ? html` <pl-icon class="big" icon="${icon}"></pl-icon> ` : ""}
-
-                                  <div class="stretch fit-horizontally ${!dialogTitle && icon ? "left-margined" : ""}">
+                                  <div class="stretch fit-horizontally">
                                       <div style="word-break: break-word;">${message}</div>
                                   </div>
                               </div>
@@ -121,7 +106,7 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         type = "info",
         preventDismiss = false,
         vertical = false,
-        icon = this._icon(type),
+        icon,
         preventAutoClose,
         maxWidth,
         width,
@@ -130,13 +115,13 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         doneHandler = undefined,
     }: AlertOptions = {}): Promise<number> {
         this.message = message;
-        this.dialogTitle = title;
+        this.dialogTitle = title?.trim() || this._defaultTitle(type);
         this.type = type;
         this.preventDismiss = preventDismiss;
         this.options = options;
         this.cancelIndex = cancelIndex;
         this.vertical = vertical;
-        this.icon = icon;
+        this.icon = type === "success" || icon === undefined ? this._icon(type) : icon;
         if (typeof preventAutoClose !== "undefined") {
             this.preventAutoClose = preventAutoClose;
         }
@@ -159,7 +144,21 @@ export class AlertDialog extends Dialog<AlertOptions, number> {
         return promise;
     }
 
-    private _icon(type: string) {
+    private _defaultTitle(type: AlertType) {
+        switch (type) {
+            case "success":
+                return $l("Success");
+            case "warning":
+                return $l("Something Went Wrong");
+            case "question":
+            case "destructive":
+                return $l("Confirm");
+            default:
+                return process.env.PL_APP_NAME || "Padloc";
+        }
+    }
+
+    private _icon(type: AlertType) {
         switch (type) {
             case "info":
                 return "info-round";

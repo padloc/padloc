@@ -1,5 +1,6 @@
 import { translate as $l } from "@padloc/locale/src/translate";
 import { Field, FieldType, VaultItem } from "../item";
+import { credentialVaults } from "../credential-selection";
 import type { App } from "../app";
 import type { Passkey } from "../passkey";
 
@@ -43,28 +44,13 @@ export function registrationItems(items: Iterable<VaultItem>, rpId: string, user
         .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function passkeyVaults(app: App, write = false) {
-    const account = app.account;
-    if (!account || account.locked) return [];
-    return app.vaults
-        .filter((vault) => {
-            if (vault.error) return false;
-            if (vault.org) {
-                const org = app.getOrg(vault.org.id);
-                if (!org?.canRead(vault, account) || org.isSuspended(account)) return false;
-            } else if (vault.id !== account.mainVault.id) return false;
-            return !write || app.isEditable(vault);
-        })
-        .sort((a, b) => Number(!!a.org) - Number(!!b.org));
-}
-
 /** Resolve permissions again at approval time and confirm sync before reporting success. */
 export async function savePasskey(
     app: App,
     passkey: Passkey,
     target: { vaultId: string; itemId: string } | { vaultId: string; name: string; origin: string }
 ) {
-    const vault = passkeyVaults(app, true).find(({ id }) => id === target.vaultId);
+    const vault = credentialVaults(app, true).find(({ id }) => id === target.vaultId);
     if (!vault || !app.authInfo?.supportsPasskeys) throw new Error("Cannot register a passkey in this vault");
     const destination = "itemId" in target;
     const id = destination ? target.itemId : crypto.randomUUID();

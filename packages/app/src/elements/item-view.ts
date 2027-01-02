@@ -30,23 +30,21 @@ import { Input } from "./input";
 import { TagsInput } from "./tags-input";
 import { MoveItemsDialog } from "./move-items-dialog";
 import { FieldElement, fieldHeaderStyles } from "./field";
-import "./field";
 import { GeneratorDialog } from "./generator-dialog";
-import { AttachmentDialog } from "./attachment-dialog";
+import type { AttachmentDialog } from "./attachment-dialog";
 import { UploadDialog } from "./upload-dialog";
 import { QRDialog } from "./qr-dialog";
 import "./scroller";
 import "./button";
 import "./list";
 import "./attachment";
-import { customElement, property, query, queryAll, state } from "lit/decorators.js";
-import { nothing, css, html, LitElement } from "lit";
+import { property, query, queryAll, state } from "lit/decorators.js";
+import { nothing, css, html, LitElement, type TemplateResult } from "lit";
 import { checkFeatureDisabled } from "../lib/provisioning";
 import { auditVaults } from "../lib/audit";
 import { Popover } from "./popover";
 import { historyByline, HistoryEntryDialog, historyRestoreLabel } from "./history-entry-dialog";
 
-@customElement("pl-item-view")
 export class ItemView extends Routing(StateMixin(LitElement)) {
     routePattern = /^items(?:\/([^\/]+)(?:\/([^\/]+))?)?/;
 
@@ -63,7 +61,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         return this._editing;
     }
 
-    private get _item() {
+    protected get _item() {
         const found = (this.itemId && app.getItem(this.itemId)) || null;
         return found && found.item;
     }
@@ -82,10 +80,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     }
 
     @state()
-    private _editing: boolean = false;
+    protected _editing: boolean = false;
 
     @state()
-    private _fields: Field[] = [];
+    protected _fields: Field[] = [];
 
     @state()
     private _passkeyOrder?: string[];
@@ -109,7 +107,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
     private _addFieldPopover: Popover;
 
     @queryAll("pl-field")
-    private _fieldInputs: FieldElement[];
+    protected _fieldInputs: FieldElement[];
 
     @query("input[type='file']")
     private _fileInput: HTMLInputElement;
@@ -415,6 +413,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
     }
 
+    protected _renderItemActions(): TemplateResult | typeof nothing {
+        return nothing;
+    }
+
     render() {
         if (app.state.locked || !this._item || !this._vault) {
             return html`
@@ -427,7 +429,6 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
 
         const vault = this._vault!;
-
         const attachments = this._item!.attachments || [];
         const history = this._item!.history || [];
         // A full history may have dropped the original version.
@@ -602,6 +603,8 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
 
                 <pl-scroller class="stretch">
                     <div class="vertical layout fill-vertically content">
+                        ${this._renderItemActions()}
+
                         <div class="vertically-margined">
                             <h2 class="section-title section-header">
                                 <pl-icon icon="tags" class="inline small light"></pl-icon>
@@ -648,8 +651,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
                                             @dragstart=${(e: DragEvent) => this._dragstart(e, index)}
                                             @drop=${(e: DragEvent) => this._drop(e)}
                                             @edit=${() => this.edit("editField", index)}
-                                        >
-                                        </pl-field>
+                                        ></pl-field>
                                     `
                                 )}
                             </pl-list>
@@ -932,6 +934,10 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         this.go(`items/${this.itemId}`, undefined, true, true);
     }
 
+    protected _copyFields(item: VaultItem) {
+        return item.fields.map((field) => new Field({ ...field }));
+    }
+
     private async _itemChanged() {
         this._passkeyOrder = undefined;
         this._removedPasskeys = new Set();
@@ -940,7 +946,7 @@ export class ItemView extends Routing(StateMixin(LitElement)) {
         }
         if (this._item) {
             this._nameInput.value = this._item.name;
-            this._fields = this._item.fields.map((f) => new Field({ ...f }));
+            this._fields = this._copyFields(this._item);
             this._tagsInput.tags = [...this._item.tags];
             this._expiresAfter = this._item.expiresAfter;
         } else {

@@ -13,11 +13,11 @@ if (window.location.search !== "?spinner") {
     (async () => {
         setPlatform(new WebPlatform());
 
-        await import("@padloc/app/src/elements/app");
+        await import("@padloc/app/src/register-elements");
 
         window.onload = () => {
             const app = document.createElement("pl-app");
-            document.body.appendChild(app);
+            document.body.prepend(app);
         };
     })();
 }

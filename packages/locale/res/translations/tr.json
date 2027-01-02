@@ -4,12 +4,16 @@
     "Tamam"
   ],
   [
+    "Success",
+    "Başarılı"
+  ],
+  [
     "Something Went Wrong",
     "Bir şeyler ters gitti"
   ],
   [
-    "Menu",
-    "Menü"
+    "Confirm",
+    "Onayla"
   ],
   [
     "Vaults & Items",
@@ -26,6 +30,10 @@
   [
     "Create Shared Space",
     "Paylaşılan bir Space oluştur"
+  ],
+  [
+    "Menu",
+    "Menü"
   ],
   [
     "Security Report",
@@ -244,22 +252,6 @@
     "Oluştur"
   ],
   [
-    "Current Tab",
-    "Geçerli Sekme"
-  ],
-  [
-    "Username",
-    "Kullanıcı Adı"
-  ],
-  [
-    "Password",
-    "Parola"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Lütfen Space adını girin."
   ],
@@ -294,10 +286,6 @@
   [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Dizin eşitlemeyi devre dışı bırakmak istiyor musunuz? Üyeleriniz artık otomatik olarak eşitlenmeyecek ve sağlanmayacak."
-  ],
-  [
-    "Confirm",
-    "Onayla"
   ],
   [
     "Enable Directory Sync",
@@ -1112,12 +1100,32 @@
     "Geçersiz QR Kodu"
   ],
   [
+    "Open",
+    "Aç"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Bu bağlantı açılamadı. Lütfen adresi kontrol edip tekrar deneyin."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Bağlantı Açılamadı"
+  ],
+  [
+    "Open Note",
+    "Notu aç"
+  ],
+  [
     "New Item",
     "Yeni Kayıt"
   ],
   [
     "copied",
     "kopyalandı"
+  ],
+  [
+    "Open Preview",
+    "Önizlemeyi aç"
   ],
   [
     "No Fields",
@@ -1792,16 +1800,8 @@
     "Kayıtlar Taşınamadı"
   ],
   [
-    "Couldn’t Open Link",
-    "Bağlantı Açılamadı"
-  ],
-  [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
     "Tarayıcınız bir açılır pencereyi engelledi. {0} yeni sekmede açılsın mı?"
-  ],
-  [
-    "Open",
-    "Aç"
   ],
   [
     "Allow pop-ups for this site in your browser, then try again.",
@@ -2230,22 +2230,6 @@
   [
     "Reveal masked values such as passwords and credit card numbers when you hover over them.",
     "Parolalar ve kredi kartı numaraları gibi gizlenmiş değerlerin üzerine geldiğinizde bunları gösterir."
-  ],
-  [
-    "Extension",
-    "Uzantı"
-  ],
-  [
-    "Badge",
-    "Rozet"
-  ],
-  [
-    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Bu seçenek etkinleştirildiğinde uzantı simgesi, mevcut sekmede eşleşen kayıtların (eğer varsa) sayısını içeren bir rozet gösterir. NOT: Bu ayar değiştirildiğinde etki etmesi bir dakikayı bulabilir."
-  ],
-  [
-    "Enable Badge",
-    "Rozeti Etkinleştir"
   ],
   [
     "Please enter your current password!",
@@ -2936,16 +2920,88 @@
     "Kimlik doğrulama isteği reddedildi. Lütfen bir sonraki kodun görüntülenmesini bekleyin."
   ],
   [
+    "Username",
+    "Kullanıcı Adı"
+  ],
+  [
     "Website",
     "Web Sitesi"
   ],
   [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    "Padloc isteği tamamlayamadı. Kasanın eşitlenebildiğini kontrol edin veya başka bir sağlayıcı seçin."
+    "Please Log In",
+    "Lütfen giriş yapın"
+  ],
+  [
+    "Matching items: {0}",
+    "Eşleşen kayıt sayısı: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Eşleşen kayıt sayısı: {0} (görüntülemek için kilidi açın)"
+  ],
+  [
+    "Add Authenticator in Padloc",
+    "Padloc’a doğrulayıcı ekle"
+  ],
+  [
+    "Show autofill options",
+    "Otomatik doldurma seçeneklerini göster"
+  ],
+  [
+    "Open in sidebar",
+    "Kenar çubuğunda aç"
+  ],
+  [
+    "Open Padloc",
+    "Padloc’u aç"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biyometrik kilit açma kullanılamıyor. Önce Ayarlar > Güvenlik bölümünden etkinleştirin."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Biyometrik kilit açma başlatılamadı."
+  ],
+  [
+    "Current Tab",
+    "Geçerli Sekme"
+  ],
+  [
+    "Save or cancel your changes before switching views.",
+    "Görünümü değiştirmeden önce değişikliklerinizi kaydedin veya iptal edin."
+  ],
+  [
+    "Changes",
+    "Değişiklikler"
   ],
   [
     "Create New Item",
     "Yeni Kayıt Oluştur"
+  ],
+  [
+    "Fill Field",
+    "Alanı doldur"
+  ],
+  [
+    "Auto Fill",
+    "Otomatik doldurma"
+  ],
+  [
+    "Sign In",
+    "Giriş Yap"
+  ],
+  [
+    "Fill",
+    "Doldur"
+  ],
+  [
+    "No matching accounts",
+    "Eşleşen hesap yok"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc isteği tamamlayamadı. Kasanın eşitlenebildiğini kontrol edin veya başka bir sağlayıcı seçin."
   ],
   [
     "Saved passkey to {0}.",
@@ -2962,10 +3018,6 @@
   [
     "Save Passkey",
     "Geçiş Anahtarını Kaydet"
-  ],
-  [
-    "Sign In",
-    "Giriş Yap"
   ],
   [
     "Save passkey in Padloc?",
@@ -2998,6 +3050,202 @@
   [
     "Use Another Provider",
     "Başka Sağlayıcı Kullan"
+  ],
+  [
+    "Extension",
+    "Uzantı"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Geçiş anahtarı doğrulaması açılamadı."
+  ],
+  [
+    "Passkey Verification",
+    "Geçiş anahtarı doğrulaması"
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Görünüm değiştirilemedi. Lütfen tekrar deneyin."
+  ],
+  [
+    "Open Padloc In",
+    "Padloc’un açılacağı yer"
+  ],
+  [
+    "Auto-Fill Button",
+    "Otomatik doldurma düğmesi"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Araç çubuğundaki uzantı simgesine tıkladığınızda veya otomatik doldurma menüsünden “Padloc’ta aç” seçeneğini belirlediğinizde Padloc’un nerede açılacağını seçin."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Araç çubuğundaki uzantı simgesine tıkladığınızda Padloc’un nerede açılacağını seçin."
+  ],
+  [
+    "Popup",
+    "Açılır pencere"
+  ],
+  [
+    "Sidebar",
+    "Kenar çubuğu"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Otomatik doldurma düğmesi, sayfadaki desteklenen alanların yanında görünür. Padloc’u açmadan kullanıcı adlarını, parolaları ve 2FA kodlarını hızla doldurabilirsiniz."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Otomatik doldurma düğmesi, sayfadaki desteklenen alanların yanında görünür ve Padloc’u açar."
+  ],
+  [
+    "Hide Button",
+    "Düğmeyi gizle"
+  ],
+  [
+    "Expand on Click",
+    "Tıklayınca genişlet"
+  ],
+  [
+    "Expand on Focus",
+    "Alana odaklanınca genişlet"
+  ],
+  [
+    "Always",
+    "Her zaman"
+  ],
+  [
+    "On focus",
+    "Odaklanınca"
+  ],
+  [
+    "Autofill From App",
+    "Uygulamadan otomatik doldurma"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Desteklenen alanlara kullanıcı adlarını, parolaları ve 2FA kodlarını doğrudan uygulamadan girin."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Otomatik doldurmayı etkinleştir"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Gömülü giriş formları"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Bu tarayıcıda gömülü formlara verilen tüm izinleri kaldırın. Padloc, farklı bir kaynaktan gelen bir formu doldurmadan önce yeniden izin isteyecek."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "İzinler kaldırılamadı. Lütfen tekrar deneyin."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Gömülü form izinleri kaldırıldı."
+  ],
+  [
+    "Clear Approvals",
+    "İzinleri kaldır"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Kilidi açık kasanıza erişebilen herkes, bir web sitesi doğrulama gerektirse bile geçiş anahtarlarınızı kullanabilir."
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Bir web sitesi gerektirdiğinde Padloc’un kimliğinizi nasıl doğrulayacağını seçin. Bu ayar yalnızca bu tarayıcı için geçerlidir ve Padloc’un kilidini açma şeklinizi değiştirmez."
+  ],
+  [
+    "No extra verification",
+    "Ek doğrulama yok"
+  ],
+  [
+    "Use biometric verification",
+    "Biyometrik doğrulama kullan"
+  ],
+  [
+    "Require Master Password",
+    "Ana parola iste"
+  ],
+  [
+    "Badge",
+    "Rozet"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Araç çubuğundaki simgede eşleşen kayıt sayısını göster."
+  ],
+  [
+    "Enable Badge",
+    "Rozeti Etkinleştir"
+  ],
+  [
+    "Add Authenticator",
+    "Doğrulayıcı ekle"
+  ],
+  [
+    "Save authenticator in Padloc?",
+    "Doğrulayıcı Padloc’a kaydedilsin mi?"
+  ],
+  [
+    "Everyone with access to this shared vault will be able to generate codes.",
+    "Bu paylaşılan kasaya erişebilen herkes kod üretebilecek."
+  ],
+  [
+    "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
+    "Padloc desteklenen bir kurulum anahtarı okuyamadı. Doğrulayıcının SHA-1 kullandığını ve her 30 saniyede bir altı basamaklı kod ürettiğini kontrol edin."
+  ],
+  [
+    "No editable vault is available for this authenticator.",
+    "Bu doğrulayıcı için düzenleyebileceğiniz bir kasa yok."
+  ],
+  [
+    "Could not refresh the shared vault. Try again.",
+    "Paylaşılan kasa yenilenemedi. Tekrar deneyin."
+  ],
+  [
+    "The page or item changed. Start setup again.",
+    "Sayfa veya kayıt değişti. Kurulumu yeniden başlatın."
+  ],
+  [
+    "Could not confirm the authenticator was saved. Check your vault before trying again.",
+    "Doğrulayıcının kaydedildiği doğrulanamadı. Tekrar denemeden önce kasanızı kontrol edin."
+  ],
+  [
+    "Verify with Device",
+    "Cihazla doğrula"
+  ],
+  [
+    "Verification failed. Please try again.",
+    "Doğrulama başarısız oldu. Lütfen tekrar deneyin."
+  ],
+  [
+    "Verify to create a passkey",
+    "Geçiş anahtarı oluşturmak için kimliğinizi doğrulayın"
+  ],
+  [
+    "Use your device to verify passkey requests in this browser.",
+    "Bu tarayıcıdaki geçiş anahtarı isteklerini doğrulamak için cihazınızı kullanın."
+  ],
+  [
+    "Enter your master password to change verification settings.",
+    "Doğrulama ayarlarını değiştirmek için ana parolanızı girin."
+  ],
+  [
+    "Verify with Master Password",
+    "Ana parolayla doğrula"
+  ],
+  [
+    "Enable Device Verification",
+    "Cihazla doğrulamayı etkinleştir"
+  ],
+  [
+    "Open in popup",
+    "Açılır pencerede aç"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3090,10 +3338,6 @@
   [
     "Unknown Location",
     "Bilinmeyen Konum"
-  ],
-  [
-    "Changes",
-    "Değişiklikler"
   ],
   [
     "Object",
@@ -3214,6 +3458,14 @@
   [
     "Failed to send email to {0}",
     "{0} adresine e-posta gönderilemedi."
+  ],
+  [
+    "Password",
+    "Parola"
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3426,10 +3678,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Sizinle paylaşılan kasaları görmek için Padloc’u açın."
-  ],
-  [
-    "Open Padloc",
-    "Padloc’u aç"
   ],
   [
     "If this was you, no action is needed.",
@@ -3696,26 +3944,6 @@
     "İsteğiniz işlenirken bir hata oluştu. Ekibimiz bilgilendirildi ve sorunu en kısa sürede çözecek!"
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    "Biyometrik kilit açma kullanılamıyor. Önce Ayarlar > Güvenlik bölümünden etkinleştirin."
-  ],
-  [
-    "Could not start biometric unlock.",
-    "Biyometrik kilit açma başlatılamadı."
-  ],
-  [
-    "Please Log In",
-    "Lütfen giriş yapın"
-  ],
-  [
-    "Matching items: {0}",
-    "Eşleşen kayıt sayısı: {0}"
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    "Eşleşen kayıt sayısı: {0} (görüntülemek için kilidi açın)"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Bu dosya paylaşılamadı. Dosya boyutunun 64 MB’ı aşmadığından emin olup tekrar deneyin."
   ],
@@ -3754,10 +3982,6 @@
   [
     "Update Failed",
     "Güncelleme Başarısız"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Bu bağlantı açılamadı. Lütfen adresi kontrol edip tekrar deneyin."
   ],
   [
     "A QR scan is already running.",
@@ -3878,5 +4102,93 @@
   [
     "Notes",
     "Notlar"
+  ],
+  [
+    "Use Passkey",
+    "Geçiş anahtarı kullan"
+  ],
+  [
+    "Fill {0}",
+    "{0} alanını doldur"
+  ],
+  [
+    "No matching items found",
+    "Eşleşen kayıt bulunamadı"
+  ],
+  [
+    "Create Item",
+    "Kayıt oluştur"
+  ],
+  [
+    "Browse Items",
+    "Kayıtlara göz at"
+  ],
+  [
+    "View Item",
+    "Kaydı görüntüle"
+  ],
+  [
+    "Open In Padloc",
+    "Padloc’ta aç"
+  ],
+  [
+    "Fill Login",
+    "Giriş bilgilerini doldur"
+  ],
+  [
+    "Auto-Fill Incomplete",
+    "Otomatik doldurma yarım kaldı"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Form kısmen dolduruldu. Devam etmeden önce sayfayı kontrol edin."
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    "Otomatik doldurma başarısız oldu"
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    "Sayfayı ve bağlantınızı kontrol edip tekrar deneyin."
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "Bu sayfada farklı bir kaynaktan gelen gömülü bir giriş formu var."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Bu formun aşağıdaki kayıttan veri almasına izin verilsin mi?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "“Her zaman izin ver” seçeneği, bu tarayıcıda aynı iki site birlikte kullanıldığında bu kayıttaki kullanıcı adlarını, parolaları ve kodları doldurmanızı sağlar."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Gömülü form üzerinden girişe izin verilsin mi?"
+  ],
+  [
+    "Allow Once",
+    "Bir kez izin ver"
+  ],
+  [
+    "Always Allow",
+    "Her zaman izin ver"
+  ],
+  [
+    "Fill password",
+    "Parolayı doldur"
+  ],
+  [
+    "Fill code",
+    "Kodu doldur"
+  ],
+  [
+    "Fill email",
+    "E-postayı doldur"
+  ],
+  [
+    "Fill username",
+    "Kullanıcı adını doldur"
   ]
 ]

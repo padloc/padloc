@@ -1,6 +1,6 @@
 import "./watercolor";
-import { css, html, LitElement } from "lit";
-import { customElement, property, state, query } from "lit/decorators.js";
+import { css, html, LitElement, nothing, TemplateResult } from "lit";
+import { property, state, query } from "lit/decorators.js";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { VaultItem } from "@padloc/core/src/item";
 import { shared, mixins } from "../styles";
@@ -14,12 +14,11 @@ import { ServiceWorker } from "../mixins/service-worker";
 import { alert, confirm, prompt, dialog } from "../lib/dialog";
 import { Dialog } from "./dialog";
 import { CreateOrgDialog } from "./create-org-dialog";
-import { CreateItemDialog } from "./create-item-dialog";
-import { TOTPElement } from "./totp";
+import type { CreateItemDialog } from "./create-item-dialog";
+import { startFieldDrag } from "../lib/field-drag";
+import { StartupUnlock } from "../lib/startup-unlock";
 import "./icon";
-import "./start";
 import "./org-view";
-import "./settings";
 import "./import-dialog";
 import "./generator-view";
 import { inviteActions, inviteCountStyles } from "./invite-actions";
@@ -27,7 +26,6 @@ import "./invite-recipient-dialog";
 import type { InviteRecipientDialog } from "./invite-recipient-dialog";
 import "./report";
 import "./support";
-import "./menu";
 import "./popover";
 import { registerPlatformAuthenticator, supportsPlatformAuthenticator } from "@padloc/core/src/platform";
 import { AuthPurpose } from "@padloc/core/src/auth";
@@ -39,12 +37,11 @@ import {
     displayProvisioning,
     getDefaultStatusLabel,
 } from "../lib/provisioning";
-import { ItemsView } from "./items";
+import type { ItemsView } from "./items";
 import { wait, throttle } from "@padloc/core/src/util";
 import { auditVaults } from "../lib/audit";
 import { stringToBase64 } from "@padloc/core/src/encoding";
 
-@customElement("pl-app")
 export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLock(Routing(LitElement)))))) {
     @property({ attribute: false })
     readonly routePattern = /^([^\/]*)(?:\/([^\/]+))?/;
@@ -91,10 +88,11 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     @query("pl-items")
     protected _items: ItemsView;
 
-    constructor() {
-        super();
-        this.load();
-    }
+    protected readonly _startupUnlock = new StartupUnlock(
+        this.load().then(
+            () => app.state.loggedIn && app.state.locked && app.remembersMasterKey && router.path !== "recover"
+        )
+    );
 
     async load() {
         await app.load();
@@ -103,9 +101,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             app.fetchAccount();
             app.fetchAuthInfo();
         }
-        // this.routeChanged();
-        const spinner = document.querySelector(".spinner") as HTMLElement;
-        spinner.style.display = "none";
         this.classList.add("loaded");
     }
 
@@ -202,12 +197,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         shared,
         inviteCountStyles,
         css`
-            @keyframes fadeIn {
-                from {
-                    opacity: 0;
-                }
-            }
-
             :host(:not(.loaded)) {
                 display: none;
             }
@@ -221,7 +210,6 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 position: fixed;
                 width: 100%;
                 height: 100%;
-                animation: fadeIn 0.5s;
                 display: flex;
                 flex-direction: column;
                 isolation: isolate;
@@ -429,7 +417,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     cursor: pointer;
                 }
 
-                .phone-nav button > pl-icon {
+                .phone-nav button > :is(pl-icon, pl-site-icon) {
                     font-size: calc((1em + var(--font-size-large)) / 2);
                 }
 
@@ -438,8 +426,18 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                     cursor: default;
                 }
 
+                @media (hover: hover) {
+                    .phone-nav button:enabled:hover {
+                        background: var(--color-shade-1);
+                    }
+
+                    .phone-nav button[aria-current="page"]:enabled:hover {
+                        background: color-mix(in srgb, var(--accent) 10%, var(--peach));
+                    }
+                }
+
                 .phone-nav button[aria-current="page"],
-                .phone-nav button:active {
+                .phone-nav button:enabled:active {
                     color: var(--accent);
                     background: var(--peach);
                 }
@@ -496,9 +494,23 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         `,
     ];
 
-    private _phoneNav() {
-        const account = app.account;
-        if (!account || app.state.locked) return html``;
+    protected _openVaults() {
+        this._closeMenu();
+        this.go("items", {});
+    }
+
+    protected _vaultsButton(selected: boolean) {
+        return html`<button
+            aria-label=${$l("Vaults & Items")}
+            aria-current=${selected ? "page" : "false"}
+            @click=${this._openVaults}
+        >
+            <pl-icon icon="vaults"></pl-icon>
+        </button>`;
+    }
+
+    protected _libraryButtons(navigate: (path: string) => void) {
+        const account = app.account!;
         const managedOrgs = app.orgs.filter((org) => org.isAdmin(account));
         const invites = inviteActions();
         const { status, features } = app.getAccountProvisioning();
@@ -506,6 +518,60 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         const showCreate =
             !managedOrgs.length && status === ProvisioningStatus.Active && !createOrg.hidden && !createOrg.disabled;
         const showPicker = managedOrgs.length > 1 || invites.length > 0 || showCreate;
+        return html`
+            ${this._vaultsButton(this._page === "items")}
+            <button
+                aria-label=${invites.length ? `${$l("Spaces")}, ${$l("Invites")} (${invites.length})` : $l("Spaces")}
+                ?disabled=${!managedOrgs.length && !showPicker}
+                aria-current=${this._page === "orgs" ? "page" : "false"}
+                aria-haspopup=${showPicker ? "menu" : "false"}
+                @click=${() => {
+                    this._menuOpen = false;
+                    if (!showPicker && managedOrgs.length === 1) navigate(`orgs/${managedOrgs[0].id}/members`);
+                }}
+            >
+                <pl-icon icon="org"></pl-icon>
+                ${invites.length
+                    ? html`<span class="invite-count tiny bold left-half-margined">${invites.length}</span>`
+                    : null}
+            </button>
+            ${showPicker
+                ? html`<pl-popover hide-on-click .preferAlignment=${["top", "top-left"]}>
+                      <pl-list class="small org-options">
+                          ${managedOrgs.map(
+                              (org) => html` <div
+                                  class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                  @click=${() => navigate(`orgs/${org.id}/members`)}
+                              >
+                                  <pl-icon icon="org"></pl-icon><span class="ellipsis">${org.name}</span>
+                              </div>`
+                          )}
+                          ${invites.map(
+                              ({ path, label }) => html` <div
+                                  class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                  @click=${() => navigate(path)}
+                              >
+                                  <pl-icon icon="mail"></pl-icon>${label}
+                              </div>`
+                          )}
+                          ${showCreate
+                              ? html`
+                                    <div
+                                        class="popover-padded list-item center-aligning spacing horizontal layout hover click"
+                                        @click=${this._createOrg}
+                                    >
+                                        <pl-icon icon="org"></pl-icon><span>${$l("Create Shared Space")}</span>
+                                    </div>
+                                `
+                              : null}
+                      </pl-list>
+                  </pl-popover>`
+                : null}
+        `;
+    }
+
+    protected _phoneNav(extra?: TemplateResult | typeof nothing) {
+        if (!app.account || app.state.locked) return html``;
         const reportCount = app.count.report;
         const current = (...pages: string[]) => (pages.includes(this._page) ? "page" : "false");
         const navigate = (path: string) => {
@@ -517,62 +583,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 <button aria-label=${$l("Menu")} aria-expanded=${this._menuOpen} @click=${this._toggleMenu}>
                     <pl-icon icon="menu"></pl-icon>
                 </button>
-                <button
-                    aria-label=${$l("Vaults & Items")}
-                    aria-current=${current("items")}
-                    @click=${() => navigate("items")}
-                >
-                    <pl-icon icon="vaults"></pl-icon>
-                </button>
-                <button
-                    aria-label=${invites.length
-                        ? `${$l("Spaces")}, ${$l("Invites")} (${invites.length})`
-                        : $l("Spaces")}
-                    ?disabled=${!managedOrgs.length && !showPicker}
-                    aria-current=${current("orgs")}
-                    aria-haspopup=${showPicker ? "menu" : "false"}
-                    @click=${() => {
-                        this._menuOpen = false;
-                        if (!showPicker && managedOrgs.length === 1) navigate(`orgs/${managedOrgs[0].id}/members`);
-                    }}
-                >
-                    <pl-icon icon="org"></pl-icon>
-                    ${invites.length
-                        ? html`<span class="invite-count tiny bold left-half-margined">${invites.length}</span>`
-                        : null}
-                </button>
-                ${showPicker
-                    ? html`<pl-popover hide-on-click .preferAlignment=${["top", "top-left"]}>
-                          <pl-list class="small org-options">
-                              ${managedOrgs.map(
-                                  (org) => html` <div
-                                      class="popover-padded list-item center-aligning spacing horizontal layout hover click"
-                                      @click=${() => navigate(`orgs/${org.id}/members`)}
-                                  >
-                                      <pl-icon icon="org"></pl-icon><span class="ellipsis">${org.name}</span>
-                                  </div>`
-                              )}
-                              ${invites.map(
-                                  ({ path, label }) => html` <div
-                                      class="popover-padded list-item center-aligning spacing horizontal layout hover click"
-                                      @click=${() => navigate(path)}
-                                  >
-                                      <pl-icon icon="mail"></pl-icon>${label}
-                                  </div>`
-                              )}
-                              ${showCreate
-                                  ? html`
-                                        <div
-                                            class="popover-padded list-item center-aligning spacing horizontal layout hover click"
-                                            @click=${this._createOrg}
-                                        >
-                                            <pl-icon icon="org"></pl-icon><span>${$l("Create Shared Space")}</span>
-                                        </div>
-                                    `
-                                  : null}
-                          </pl-list>
-                      </pl-popover>`
-                    : null}
+                ${this._libraryButtons(navigate)}
                 <button
                     aria-label=${reportCount ? `${$l("Security Report")} (${reportCount})` : $l("Security Report")}
                     aria-current=${current("report")}
@@ -591,6 +602,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
                 >
                     <pl-icon icon="settings"></pl-icon>
                 </button>
+                ${extra}
             </nav>
         `;
     }
@@ -622,7 +634,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
 
             <pl-watercolor aria-hidden="true"></pl-watercolor>
             <div class="main">
-                <pl-start id="startView" active></pl-start>
+                <pl-start id="startView" .startupUnlock=${this._startupUnlock} active></pl-start>
 
                 <div class="wrapper">
                     <pl-menu
@@ -666,6 +678,7 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
     }
 
     async stateChanged() {
+        if (!app.state.locked) this._startupUnlock.cancel();
         super.stateChanged();
 
         const provisioning = app.getAccountProvisioning();
@@ -687,6 +700,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
             this.classList.toggle("menu-open", this._menuOpen);
         }
 
+        this._applyTheme();
+    }
+
+    protected _applyTheme() {
         const theme = this.theme;
         document.body.classList.toggle("theme-dark", theme === "dark");
         document.body.classList.toggle("theme-light", theme === "light");
@@ -709,9 +726,9 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         this._menuOpen = !this._menuOpen;
     }
 
-    _closeMenu(e: MouseEvent) {
+    _closeMenu(e?: MouseEvent) {
         this._menuOpen = false;
-        e.preventDefault();
+        e?.preventDefault();
     }
 
     _dialogOpen(e: CustomEvent) {
@@ -875,16 +892,10 @@ export class App extends ServiceWorker(StateMixin(AutoSync(ErrorHandling(AutoLoc
         });
     }
 
-    protected async _fieldDragged({
+    protected _fieldDragged({
         detail: { event, item, index },
     }: CustomEvent<{ item: VaultItem; index: number; event: DragEvent }>) {
-        const field = item.fields[index];
-        const target = event.target as HTMLElement;
-        target.classList.add("dragging");
-        target.addEventListener("dragend", () => target.classList.remove("dragging"), { once: true });
-        const totp: TOTPElement | null = (target.querySelector("pl-totp") ||
-            target.shadowRoot?.querySelector("pl-totp")) as TOTPElement | null;
-        event.dataTransfer!.setData("text/plain", field.type === "totp" && totp ? totp.token : field.value);
+        startFieldDrag(event, item.fields[index]);
     }
 
     private _scheduleRunAudits = throttle(() => {

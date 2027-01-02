@@ -2,15 +2,13 @@ import { View } from "./view";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
 import { ItemsList, ItemsFilter } from "./items-list";
-import "./item-view";
-import { customElement, property, query } from "lit/decorators.js";
+import { property, query } from "lit/decorators.js";
 import { PaneSplit } from "./pane-split";
 import { html } from "lit";
 import { wait } from "@padloc/core/src/util";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { AuditType } from "@padloc/core/src/item";
 
-@customElement("pl-items")
 export class ItemsView extends Routing(StateMixin(View)) {
     routePattern = /^items(?:\/([^\/]+))?/;
 
@@ -21,24 +19,37 @@ export class ItemsView extends Routing(StateMixin(View)) {
     filter?: ItemsFilter;
 
     @query("pl-items-list")
-    private _list: ItemsList;
+    protected _list: ItemsList;
 
-    private _split = new PaneSplit(this, "itemListWidthPercent");
+    get selecting() {
+        return !!this._list?.multiSelect;
+    }
 
-    async handleRoute(
-        [id]: [string],
-        { vault, tag, favorites, attachments, passkeys, recent, host, search, report }: { [prop: string]: string }
-    ) {
-        this.filter = {
+    private _split: PaneSplit = new PaneSplit(this, "itemListWidthPercent");
+
+    protected _getFilter({
+        vault,
+        tag,
+        favorites,
+        attachments,
+        passkeys,
+        recent,
+        report,
+    }: Record<string, string>): ItemsFilter {
+        return {
             vault,
             tag,
             favorites: favorites === "true",
             attachments: attachments === "true",
             passkeys: passkeys === "true",
             recent: recent === "true",
-            host: host === "true",
             report: report as AuditType,
         };
+    }
+
+    async handleRoute([id]: [string], params: Record<string, string>) {
+        const { search } = params;
+        this.filter = this._getFilter(params);
         this.selected = id;
 
         if (this.active) {
@@ -47,42 +58,31 @@ export class ItemsView extends Routing(StateMixin(View)) {
             } else {
                 this._list?.cancelSearch();
             }
-        }
-
-        // WEIRD workaround for a bug that caused problems with drag & drop on fields within the list
-        // directly after unlocking the app (appears only in Chrome).
-        // Somehow the page seems to enter a strange state where drag & drop events are not handled properly;
-        // Focusing a text field seems to resolve that state for some reason
-        if (this.active) {
             await this.updateComplete;
-            await wait(100);
-            const workaroundInput = this.renderRoot.querySelector("#workaroundInput") as HTMLInputElement;
-            workaroundInput?.focus();
-            await wait(100);
-            workaroundInput?.blur();
+            await this._prepareDrag();
         }
     }
 
     async updated(changes: Map<string, unknown>) {
-        // WEIRD workaround for a bug that caused problems with drag & drop on fields within the list
-        // directly after unlocking the app (appears only in Chrome).
-        // Somehow the page seems to enter a strange state where drag & drop events are not handled properly;
-        // Focusing a text field seems to resolve that state for some reason
-        if (changes.has("active") && this.active) {
-            await wait(100);
-            const workaroundInput = this.renderRoot.querySelector("#workaroundInput") as HTMLInputElement;
-            workaroundInput?.focus();
-            await wait(100);
-            workaroundInput?.blur();
-        }
+        if (changes.has("active") && this.active) await this._prepareDrag();
+    }
+
+    // Chrome sometimes ignores field drags directly after unlock until an input has been focused.
+    protected async _prepareDrag() {
+        await wait(100);
+        const input = this.renderRoot.querySelector<HTMLInputElement>("#workaroundInput");
+        input?.focus();
+        await wait(100);
+        input?.blur();
     }
 
     search() {
         this._list.search();
     }
 
-    cancelSearch() {
-        this._list.cancelSearch();
+    resetList() {
+        if (this.selecting) this._list.cancelMultiSelect();
+        if (this.active) this._list?.cancelSearch();
     }
 
     render() {

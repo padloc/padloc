@@ -2,7 +2,13 @@
 import "@padloc/core/src/platform";
 import { MemoryStorage, Storable } from "@padloc/core/src/storage";
 import { strict as assert } from "assert";
-import { autoLockAlarm, isValidUnlockState, lockDeadline, UnlockStateStore, UnlockState } from "../src/unlock-state";
+import {
+    autoLockAlarm,
+    isValidUnlockState,
+    lockDeadline,
+    UnlockStateStore,
+    UnlockState,
+} from "../src/background/unlock-state";
 
 describe("MV3 unlock state", () => {
     const now = 1000000;

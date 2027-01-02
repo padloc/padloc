@@ -4,12 +4,16 @@
     "OK"
   ],
   [
+    "Success",
+    "Onnistui"
+  ],
+  [
     "Something Went Wrong",
     "Jokin meni pieleen"
   ],
   [
-    "Menu",
-    "Valikko"
+    "Confirm",
+    "Vahvista"
   ],
   [
     "Vaults & Items",
@@ -26,6 +30,10 @@
   [
     "Create Shared Space",
     "Luo jaettu Space"
+  ],
+  [
+    "Menu",
+    "Valikko"
   ],
   [
     "Security Report",
@@ -244,22 +252,6 @@
     "Luo"
   ],
   [
-    "Current Tab",
-    "Nykyinen välilehti"
-  ],
-  [
-    "Username",
-    "Käyttäjätunnus"
-  ],
-  [
-    "Password",
-    "Salasana"
-  ],
-  [
-    "URL",
-    "URL"
-  ],
-  [
     "Please enter a Space name!",
     "Anna Spacelle nimi."
   ],
@@ -294,10 +286,6 @@
   [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Haluatko poistaa hakemistosynkronoinnin käytöstä? Jäseniä ei enää synkronoida eikä käyttäjätilejä luoda automaattisesti."
-  ],
-  [
-    "Confirm",
-    "Vahvista"
   ],
   [
     "Enable Directory Sync",
@@ -1112,12 +1100,32 @@
     "Virheellinen QR-koodi"
   ],
   [
+    "Open",
+    "Avaa"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Linkkiä ei voitu avata. Tarkista osoite ja yritä uudelleen."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Linkkiä ei voitu avata"
+  ],
+  [
+    "Open Note",
+    "Avaa muistiinpano"
+  ],
+  [
     "New Item",
     "Uusi tietue"
   ],
   [
     "copied",
     "kopioitu"
+  ],
+  [
+    "Open Preview",
+    "Avaa esikatselu"
   ],
   [
     "No Fields",
@@ -1792,16 +1800,8 @@
     "Tietueiden siirto epäonnistui"
   ],
   [
-    "Couldn’t Open Link",
-    "Linkkiä ei voitu avata"
-  ],
-  [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
     "Selaimesi esti ponnahdusikkunan. Avataanko {0} uudessa välilehdessä?"
-  ],
-  [
-    "Open",
-    "Avaa"
   ],
   [
     "Allow pop-ups for this site in your browser, then try again.",
@@ -2230,22 +2230,6 @@
   [
     "Reveal masked values such as passwords and credit card numbers when you hover over them.",
     "Näytä piilotetut arvot, kuten salasanat ja luottokorttinumerot, kun viet osoittimen niiden päälle."
-  ],
-  [
-    "Extension",
-    "Laajennus"
-  ],
-  [
-    "Badge",
-    "Numeromerkki"
-  ],
-  [
-    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Kun asetus on käytössä, laajennuksen kuvakkeessa näkyy nykyistä välilehteä vastaavien tietueiden määrä, jos niitä on. HUOMAA: Asetuksen muutoksen voimaantulo voi kestää minuutin."
-  ],
-  [
-    "Enable Badge",
-    "Näytä numeromerkki"
   ],
   [
     "Please enter your current password!",
@@ -2936,16 +2920,88 @@
     "Todennuspyyntö hylättiin. Odota seuraavan aikavälin alkua."
   ],
   [
+    "Username",
+    "Käyttäjätunnus"
+  ],
+  [
     "Website",
     "Verkkosivusto"
   ],
   [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    "Padloc ei voinut suorittaa pyyntöä loppuun. Tarkista, että holvin voi synkronoida, tai valitse toinen palveluntarjoaja."
+    "Please Log In",
+    "Kirjaudu sisään"
+  ],
+  [
+    "Matching items: {0}",
+    "Vastaavia tietueita: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Vastaavia tietueita: {0} (näet ne avaamalla lukituksen)"
+  ],
+  [
+    "Add Authenticator in Padloc",
+    "Lisää todennussovellus Padlociin"
+  ],
+  [
+    "Show autofill options",
+    "Näytä automaattisen täytön vaihtoehdot"
+  ],
+  [
+    "Open in sidebar",
+    "Avaa sivupalkissa"
+  ],
+  [
+    "Open Padloc",
+    "Avaa Padloc"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Biometrinen lukituksen avaus ei ole käytettävissä. Ota se ensin käyttöön kohdassa Asetukset > Tietoturva."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Biometristä lukituksen avausta ei voitu käynnistää."
+  ],
+  [
+    "Current Tab",
+    "Nykyinen välilehti"
+  ],
+  [
+    "Save or cancel your changes before switching views.",
+    "Tallenna tai hylkää muutokset ennen näkymän vaihtamista."
+  ],
+  [
+    "Changes",
+    "Muutokset"
   ],
   [
     "Create New Item",
     "Luo uusi tietue"
+  ],
+  [
+    "Fill Field",
+    "Täytä kenttä"
+  ],
+  [
+    "Auto Fill",
+    "Automaattinen täyttö"
+  ],
+  [
+    "Sign In",
+    "Kirjaudu sisään"
+  ],
+  [
+    "Fill",
+    "Täytä"
+  ],
+  [
+    "No matching accounts",
+    "Ei vastaavia tilejä"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc ei voinut suorittaa pyyntöä loppuun. Tarkista, että holvin voi synkronoida, tai valitse toinen palveluntarjoaja."
   ],
   [
     "Saved passkey to {0}.",
@@ -2962,10 +3018,6 @@
   [
     "Save Passkey",
     "Tallenna pääsyavain"
-  ],
-  [
-    "Sign In",
-    "Kirjaudu sisään"
   ],
   [
     "Save passkey in Padloc?",
@@ -2998,6 +3050,202 @@
   [
     "Use Another Provider",
     "Käytä toista palveluntarjoajaa"
+  ],
+  [
+    "Extension",
+    "Laajennus"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Pääsyavainten vahvistusta ei voitu avata."
+  ],
+  [
+    "Passkey Verification",
+    "Pääsyavainten vahvistus"
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Näkymää ei voitu vaihtaa. Yritä uudelleen."
+  ],
+  [
+    "Open Padloc In",
+    "Padlocin avautumispaikka"
+  ],
+  [
+    "Auto-Fill Button",
+    "Automaattisen täytön painike"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Valitse, missä Padloc avautuu, kun napsautat laajennuksen kuvaketta työkalupalkissa tai valitset automaattisen täytön valikosta ”Avaa Padlocissa”."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Valitse, missä Padloc avautuu, kun napsautat laajennuksen kuvaketta työkalupalkissa."
+  ],
+  [
+    "Popup",
+    "Ponnahdusikkuna"
+  ],
+  [
+    "Sidebar",
+    "Sivupalkki"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Automaattisen täytön painike näkyy sivulla tuettujen kenttien vieressä. Voit täyttää käyttäjätunnukset, salasanat ja 2FA-koodit nopeasti avaamatta Padlocia."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Automaattisen täytön painike näkyy sivulla tuettujen kenttien vieressä ja avaa Padlocin."
+  ],
+  [
+    "Hide Button",
+    "Piilota painike"
+  ],
+  [
+    "Expand on Click",
+    "Laajenna napsautettaessa"
+  ],
+  [
+    "Expand on Focus",
+    "Laajenna, kun kenttä aktivoituu"
+  ],
+  [
+    "Always",
+    "Aina"
+  ],
+  [
+    "On focus",
+    "Kohdistettaessa"
+  ],
+  [
+    "Autofill From App",
+    "Automaattinen täyttö sovelluksesta"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Täytä käyttäjätunnukset, salasanat ja 2FA-koodit tuettuihin kenttiin suoraan sovelluksesta."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Ota automaattinen täyttö käyttöön"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Upotetut kirjautumislomakkeet"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Poista kaikki tässä selaimessa upotetuille lomakkeille annetut luvat. Padloc pyytää luvan uudelleen ennen kuin se täyttää eri alkuperää olevan lomakkeen."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Lupia ei voitu poistaa. Yritä uudelleen."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Upotettujen lomakkeiden luvat on poistettu."
+  ],
+  [
+    "Clear Approvals",
+    "Poista luvat"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Kuka tahansa, jolla on pääsy lukitsemattomaan holviisi, voi käyttää pääsyavaimiasi, vaikka sivusto edellyttäisi henkilöllisyyden vahvistamista."
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Valitse, miten Padloc vahvistaa henkilöllisyytesi, kun sivusto edellyttää sitä. Asetus koskee vain tätä selainta eikä muuta tapaa, jolla avaat Padlocin lukituksen."
+  ],
+  [
+    "No extra verification",
+    "Ei lisävahvistusta"
+  ],
+  [
+    "Use biometric verification",
+    "Käytä biometristä vahvistusta"
+  ],
+  [
+    "Require Master Password",
+    "Vaadi pääsalasana"
+  ],
+  [
+    "Badge",
+    "Numeromerkki"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Näytä vastaavien tietueiden määrä työkalupalkin kuvakkeessa."
+  ],
+  [
+    "Enable Badge",
+    "Näytä numeromerkki"
+  ],
+  [
+    "Add Authenticator",
+    "Lisää todennussovellus"
+  ],
+  [
+    "Save authenticator in Padloc?",
+    "Tallennetaanko todennussovellus Padlociin?"
+  ],
+  [
+    "Everyone with access to this shared vault will be able to generate codes.",
+    "Kaikki, joilla on pääsy tähän jaettuun holviin, voivat luoda koodeja."
+  ],
+  [
+    "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
+    "Padloc ei voinut lukea tuettua määritysavainta. Tarkista, että todennussovellus käyttää SHA-1-algoritmia ja luo kuusinumeroisen koodin 30 sekunnin välein."
+  ],
+  [
+    "No editable vault is available for this authenticator.",
+    "Tälle todennussovellukselle ei ole saatavilla holvia, jota voit muokata."
+  ],
+  [
+    "Could not refresh the shared vault. Try again.",
+    "Jaettua holvia ei voitu päivittää. Yritä uudelleen."
+  ],
+  [
+    "The page or item changed. Start setup again.",
+    "Sivu tai tietue on muuttunut. Aloita määritys uudelleen."
+  ],
+  [
+    "Could not confirm the authenticator was saved. Check your vault before trying again.",
+    "Todennussovelluksen tallennusta ei voitu vahvistaa. Tarkista holvisi ennen kuin yrität uudelleen."
+  ],
+  [
+    "Verify with Device",
+    "Vahvista laitteella"
+  ],
+  [
+    "Verification failed. Please try again.",
+    "Vahvistus epäonnistui. Yritä uudelleen."
+  ],
+  [
+    "Verify to create a passkey",
+    "Vahvista henkilöllisyytesi pääsyavaimen luomista varten"
+  ],
+  [
+    "Use your device to verify passkey requests in this browser.",
+    "Vahvista tämän selaimen pääsyavainpyynnöt laitteellasi."
+  ],
+  [
+    "Enter your master password to change verification settings.",
+    "Muuta vahvistusasetuksia antamalla pääsalasanasi."
+  ],
+  [
+    "Verify with Master Password",
+    "Vahvista pääsalasanalla"
+  ],
+  [
+    "Enable Device Verification",
+    "Ota laitevahvistus käyttöön"
+  ],
+  [
+    "Open in popup",
+    "Avaa ponnahdusikkunassa"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3090,10 +3338,6 @@
   [
     "Unknown Location",
     "Tuntematon sijainti"
-  ],
-  [
-    "Changes",
-    "Muutokset"
   ],
   [
     "Object",
@@ -3214,6 +3458,14 @@
   [
     "Failed to send email to {0}",
     "Sähköpostin lähetys osoitteeseen {0} epäonnistui."
+  ],
+  [
+    "Password",
+    "Salasana"
+  ],
+  [
+    "URL",
+    "URL"
   ],
   [
     "Date",
@@ -3426,10 +3678,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Avaa Padloc, niin näet kanssasi jaetut holvit."
-  ],
-  [
-    "Open Padloc",
-    "Avaa Padloc"
   ],
   [
     "If this was you, no action is needed.",
@@ -3696,26 +3944,6 @@
     "Pyynnön käsittelyssä tapahtui virhe. Tiimimme on saanut ilmoituksen ja korjaa ongelman mahdollisimman pian."
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    "Biometrinen lukituksen avaus ei ole käytettävissä. Ota se ensin käyttöön kohdassa Asetukset > Tietoturva."
-  ],
-  [
-    "Could not start biometric unlock.",
-    "Biometristä lukituksen avausta ei voitu käynnistää."
-  ],
-  [
-    "Please Log In",
-    "Kirjaudu sisään"
-  ],
-  [
-    "Matching items: {0}",
-    "Vastaavia tietueita: {0}"
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    "Vastaavia tietueita: {0} (näet ne avaamalla lukituksen)"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Tiedoston jakaminen epäonnistui. Yritä uudelleen. Tiedoston enimmäiskoko on 64 Mt."
   ],
@@ -3754,10 +3982,6 @@
   [
     "Update Failed",
     "Päivitys epäonnistui"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Linkkiä ei voitu avata. Tarkista osoite ja yritä uudelleen."
   ],
   [
     "A QR scan is already running.",
@@ -3878,5 +4102,93 @@
   [
     "Notes",
     "Muistiinpanot"
+  ],
+  [
+    "Use Passkey",
+    "Käytä pääsyavainta"
+  ],
+  [
+    "Fill {0}",
+    "Täytä {0}"
+  ],
+  [
+    "No matching items found",
+    "Vastaavia tietueita ei löytynyt"
+  ],
+  [
+    "Create Item",
+    "Luo tietue"
+  ],
+  [
+    "Browse Items",
+    "Selaa tietueita"
+  ],
+  [
+    "View Item",
+    "Näytä tietue"
+  ],
+  [
+    "Open In Padloc",
+    "Avaa Padlocissa"
+  ],
+  [
+    "Fill Login",
+    "Täytä kirjautumistiedot"
+  ],
+  [
+    "Auto-Fill Incomplete",
+    "Automaattinen täyttö jäi kesken"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Lomake täytettiin vain osittain. Tarkista sivu ennen jatkamista."
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    "Automaattinen täyttö epäonnistui"
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    "Tarkista sivu ja verkkoyhteytesi ja yritä uudelleen."
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "Tälle sivulle on upotettu kirjautumislomake, jonka alkuperä on eri kuin sivun."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Saako tämä lomake vastaanottaa tietoja seuraavasta tietueesta?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Kun valitset ”Salli aina”, voit täyttää tämän tietueen käyttäjätunnuksia, salasanoja ja koodeja tässä selaimessa tälle sivustoparille."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Sallitaanko kirjautuminen upotetulla lomakkeella?"
+  ],
+  [
+    "Allow Once",
+    "Salli kerran"
+  ],
+  [
+    "Always Allow",
+    "Salli aina"
+  ],
+  [
+    "Fill password",
+    "Täytä salasana"
+  ],
+  [
+    "Fill code",
+    "Täytä koodi"
+  ],
+  [
+    "Fill email",
+    "Täytä sähköpostiosoite"
+  ],
+  [
+    "Fill username",
+    "Täytä käyttäjätunnus"
   ]
 ]

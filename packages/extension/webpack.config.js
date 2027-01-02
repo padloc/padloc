@@ -9,9 +9,22 @@ const { version } = require("./package.json");
 
 const serverUrl = process.env.PL_SERVER_URL || `http://0.0.0.0:${process.env.PL_SERVER_PORT || 3000}`;
 const browserTarget = process.env.PL_EXTENSION_BROWSER || "chromium";
+const harbor = process.env.PL_EXTENSION_HARBOR === "1";
+const inlinePicker =
+    process.env.PL_EXTENSION_INLINE_PICKER === undefined
+        ? browserTarget === "chromium"
+        : process.env.PL_EXTENSION_INLINE_PICKER === "1";
+const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(new URL(serverUrl).hostname);
+if (harbor && process.env.NODE_ENV === "production") throw new Error("Harbor requires a development build.");
+if (inlinePicker && browserTarget !== "chromium") throw new Error("The inline picker requires Chromium.");
+if (process.env.PL_EXTENSION_AUTOFILL_DEBUG === "1" && (!loopback || process.env.NODE_ENV === "production")) {
+    throw new Error("Autofill diagnostics require a development build and a loopback test server.");
+}
 const browserManifest = createManifest({
     browserTarget,
     serverUrl,
+    inlinePicker,
+    harbor,
     firefoxId: process.env.PL_WEB_EXTENSION_FIREFOX_ID,
     webauthnRpId: process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID,
 });
@@ -25,11 +38,15 @@ const { name, terms_of_service, web_extension } = require(join(assetsDir, "manif
 const ui = {
     name: "ui",
     entry: {
-        ...(browserTarget === "chromium" ? { "icon-theme": resolve(__dirname, "src/icon-theme-document.ts") } : {}),
-        popup: resolve(__dirname, "src/popup.ts"),
-        content: resolve(__dirname, "src/content.ts"),
-        "passkey-page": resolve(__dirname, "src/passkeys/page.ts"),
-        "passkey-bridge": resolve(__dirname, "src/passkeys/bridge.ts"),
+        ...(browserTarget === "chromium"
+            ? { "icon-theme": resolve(__dirname, "src/pages/icon-theme-document.ts") }
+            : {}),
+        ...(inlinePicker ? { inline: resolve(__dirname, "src/pages/inline/frame.ts") } : {}),
+        "startup-theme": resolve(__dirname, "src/pages/startup-theme.ts"),
+        popup: resolve(__dirname, "src/pages/index.ts"),
+        content: resolve(__dirname, "src/content/index.ts"),
+        "passkey-page": resolve(__dirname, "src/content/passkeys/page.ts"),
+        "passkey-bridge": resolve(__dirname, "src/content/passkeys/bridge.ts"),
     },
     output: {
         path: outputDir,
@@ -38,6 +55,8 @@ const ui = {
         publicPath: "/",
     },
     mode: "development",
+    // Serializable.kind uses class names in storage keys and API payloads.
+    optimization: { minimize: false },
     devtool: "source-map",
     stats: "minimal",
     resolve: {
@@ -76,7 +95,16 @@ const ui = {
             PL_GEOIP_ATTRIBUTION_URL: "",
             PL_APP_NAME: name,
             PL_EXTENSION_BROWSER: browserTarget,
+            PL_EXTENSION_AUTOFILL_DEBUG: "0",
+            PL_EXTENSION_INLINE_PICKER: inlinePicker ? "1" : "0",
+            PL_EXTENSION_HARBOR: "0",
             PL_WEB_EXTENSION_FIREFOX_ID: process.env.PL_WEB_EXTENSION_FIREFOX_ID || "",
+            PL_WEB_EXTENSION_WEBAUTHN_RP_ID: process.env.PL_WEB_EXTENSION_WEBAUTHN_RP_ID || "",
+            PL_FIREFOX_VERIFICATION_ORIGIN: process.env.PL_WEB_EXTENSION_FIREFOX_ID
+                ? require("./scripts/firefox-webauthn-origin").firefoxWebAuthnOrigin(
+                      process.env.PL_WEB_EXTENSION_FIREFOX_ID
+                  )
+                : "",
             PL_SERVER_URL: serverUrl,
             PL_BILLING_ENABLED: null,
             PL_BILLING_DISABLE_PAYMENT: null,
@@ -88,6 +116,15 @@ const ui = {
             PL_TERMS_OF_SERVICE: terms_of_service,
         }),
         new CleanWebpackPlugin(),
+        ...(inlinePicker
+            ? [
+                  new HtmlWebpackPlugin({
+                      filename: "inline.html",
+                      chunks: ["inline"],
+                      template: resolve(__dirname, "src/pages/inline/frame.html"),
+                  }),
+              ]
+            : []),
         ...(browserTarget === "chromium"
             ? [
                   new HtmlWebpackPlugin({
@@ -97,28 +134,35 @@ const ui = {
                   }),
               ]
             : []),
-        new HtmlWebpackPlugin({
-            title: name,
-            template: resolve(__dirname, "src/popup.html"),
-            chunks: ["popup"],
-            filename: "popup.html",
-            meta: {
-                "Content-Security-Policy": {
-                    "http-equiv": "Content-Security-Policy",
-                    content: extensionCsp,
-                },
-            },
-        }),
+        ...(browserTarget === "safari" ? ["popup"] : ["popup", "sidebar"]).map(
+            (view) =>
+                new HtmlWebpackPlugin({
+                    title: name,
+                    // Preserve light-dark() in the startup theme.
+                    minify: false,
+                    template: resolve(__dirname, "src/pages/index.html"),
+                    chunks: ["popup"],
+                    filename: view + ".html",
+                    meta: {
+                        "Content-Security-Policy": {
+                            "http-equiv": "Content-Security-Policy",
+                            content: extensionCsp,
+                        },
+                    },
+                })
+        ),
         {
             apply(compiler) {
+                if (harbor && compiler.options.mode !== "development")
+                    throw new Error("Harbor requires a development build.");
                 compiler.hooks.emit.tapPromise("Web Extension Manifest", async (compilation) => {
                     const jsonString = JSON.stringify(
                         {
                             ...browserManifest,
                             version: `${process.env.PL_VENDOR_VERSION || version}.${process.env.RELEASE_BUILD || "0"}`,
-                            ...(browserTarget === "safari"
-                                ? {}
-                                : { version_name: process.env.PL_VENDOR_VERSION || version }),
+                            ...(browserTarget === "chromium"
+                                ? { version_name: process.env.PL_VENDOR_VERSION || version }
+                                : {}),
                             name: web_extension?.name || name,
                             description: web_extension?.description || `${name} Browser Extension`,
                         },
@@ -168,9 +212,10 @@ const background = {
     name: "background",
     dependencies: ["ui"],
     target: "webworker",
-    entry: { background: resolve(__dirname, "src/background.ts") },
+    entry: { background: resolve(__dirname, "src/background/index.ts") },
     output: { ...ui.output, publicPath: "" },
     mode: ui.mode,
+    optimization: ui.optimization,
     devtool: ui.devtool,
     stats: ui.stats,
     resolve: ui.resolve,

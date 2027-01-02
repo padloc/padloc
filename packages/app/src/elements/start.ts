@@ -2,23 +2,38 @@ import "./watercolor";
 import { shared, mixins } from "../styles";
 import { StateMixin } from "../mixins/state";
 import { Routing } from "../mixins/routing";
+import type { StartupUnlock } from "../lib/startup-unlock";
 import "./unlock";
 import "./recover";
 import "./login-signup";
-import { customElement, property, state } from "lit/decorators.js";
+import { property, state } from "lit/decorators.js";
 import { css, html, LitElement } from "lit";
+import { keyed } from "lit-html/directives/keyed.js";
 
-@customElement("pl-start")
 export class Start extends Routing(StateMixin(LitElement)) {
     readonly routePattern = /^(start|unlock|login|signup|recover)/;
 
     @property({ type: Boolean })
     asAdmin = false;
 
+    @property({ attribute: false })
+    startupUnlock?: StartupUnlock;
+
+    @property({ attribute: false })
+    quickBlooms = false;
+
     @state()
     private _page: string;
 
+    private _bloomKey = 0;
+
+    protected willUpdate(changes: Map<string, unknown>) {
+        // Replay on entry, but let the blooms finish while the start view slides away.
+        if (changes.has("active") && this.active) this._bloomKey++;
+    }
+
     handleRoute([page]: [string]) {
+        this.quickBlooms = false;
         this._page = page;
     }
 
@@ -44,14 +59,21 @@ export class Start extends Routing(StateMixin(LitElement)) {
 
     render() {
         return html`
-            <pl-watercolor start ?animate=${this.active} aria-hidden="true"></pl-watercolor>
+            ${keyed(
+                this._bloomKey,
+                html`<pl-watercolor start animate ?quick=${this.quickBlooms} aria-hidden="true"></pl-watercolor>`
+            )}
             <pl-login-signup
                 class="fullbleed"
                 ?invisible=${!["start", "login", "signup"].includes(this._page)}
                 .asAdmin=${this.asAdmin}
             ></pl-login-signup>
 
-            <pl-unlock class="fullbleed" ?invisible=${this._page !== "unlock"}></pl-unlock>
+            <pl-unlock
+                class="fullbleed"
+                .startupUnlock=${this.startupUnlock}
+                ?invisible=${this._page !== "unlock"}
+            ></pl-unlock>
 
             <pl-recover class="fullbleed" ?invisible=${this._page !== "recover"}></pl-recover>
         `;

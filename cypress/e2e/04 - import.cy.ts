@@ -1,4 +1,20 @@
 describe("Import data", () => {
+    // Passwords only reveal on trusted mouse input. Chromium expects coordinates
+    // in the runner viewport, including the offset and scale of the app iframe.
+    function hover($target: JQuery<HTMLElement>) {
+        const app = $target[0].ownerDocument.defaultView!;
+        const frame = window.top!.document.querySelector("iframe.aut-iframe")!.getBoundingClientRect();
+        const { x, y } = Cypress.dom.getElementCoordinatesByPosition($target, "center").fromElViewport;
+        return Cypress.automation("remote:debugger:protocol", {
+            command: "Input.dispatchMouseEvent",
+            params: {
+                type: "mouseMoved",
+                x: frame.left + x * (frame.width / app.innerWidth),
+                y: frame.top + y * (frame.height / app.innerHeight),
+            },
+        });
+    }
+
     it("replaces a failed selection, reviews columns and saves only the confirmed file", () => {
         cy.signup(`import-${Math.floor(Math.random() * 1e8)}@example.com`);
         cy.contains("pl-button", "Import Data").click();
@@ -121,8 +137,13 @@ describe("Import data", () => {
             password()
                 .should("not.contain.text", "private-value")
                 .trigger("pointerenter", { pointerType: "mouse", force: true });
-            password().should("contain.text", "private-value").trigger("pointerleave", { force: true });
             password().should("not.contain.text", "private-value");
+            if (Cypress.isBrowser({ family: "chromium" })) {
+                password().then(hover);
+                password().should("contain.text", "private-value");
+                multiSelect().then(hover);
+                password().should("not.contain.text", "private-value");
+            }
             multiSelect().click();
             row("Skip").click("left");
             multiSelect().click();

@@ -1,16 +1,26 @@
 const manifest = require("./src/manifest.json");
 
-function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
+function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId, inlinePicker, harbor }) {
     if (!["chromium", "firefox", "safari"].includes(browserTarget)) {
         throw new Error("PL_EXTENSION_BROWSER must be chromium, firefox or safari");
     }
     const server = new URL(serverUrl);
+    if (harbor && (browserTarget !== "chromium" || !["127.0.0.1", "localhost", "[::1]"].includes(server.hostname))) {
+        throw new Error("Harbor requires Chromium and a loopback test server.");
+    }
     const matches = ["https://*/*", "http://localhost/*"];
     const result = {
         ...manifest,
         content_scripts: [
             { matches, js: ["passkey-bridge.js"], run_at: "document_start" },
             { matches, js: ["passkey-page.js"], run_at: "document_start", world: "MAIN" },
+            // Only the isolated autofill script may run in HTTPS child documents.
+            {
+                matches: ["https://*/*"],
+                js: ["content.js"],
+                run_at: "document_start",
+                ...(browserTarget === "chromium" ? { all_frames: true } : {}),
+            },
         ],
         host_permissions: [
             `${server.protocol}//${server.hostname}/*`,
@@ -21,12 +31,25 @@ function createManifest({ browserTarget, serverUrl, firefoxId, webauthnRpId }) {
         },
     };
     if (browserTarget === "chromium") {
-        result.permissions = [...manifest.permissions, "offscreen"];
+        result.permissions = [...manifest.permissions, "offscreen", "sidePanel", "webNavigation", "favicon"];
+        if (harbor)
+            result.content_scripts.push({
+                matches: ["http://localhost/*"],
+                js: ["content.js"],
+                run_at: "document_start",
+            });
+        if (inlinePicker) {
+            result.web_accessible_resources = [
+                { resources: ["inline.html"], matches: harbor ? matches : ["https://*/*"] },
+            ];
+        }
+        result.side_panel = { default_path: "sidebar.html" };
     } else {
         delete result.minimum_chrome_version;
     }
     if (browserTarget === "firefox") {
-        result.background = { scripts: ["background.js"], persistent: false };
+        result.sidebar_action = { default_panel: "sidebar.html", open_at_install: false };
+        result.background = { scripts: ["background.js"] };
         result.browser_specific_settings = {
             gecko: { strict_min_version: "128.0", ...(firefoxId ? { id: firefoxId } : {}) },
         };

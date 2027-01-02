@@ -87,7 +87,9 @@ export class Authenticator<T = any> extends Serializable {
     state?: T = undefined;
 
     get info() {
-        return new AuthenticatorInfo(this);
+        // Only expose account-facing metadata. Provider state can contain secrets.
+        const { created, lastUsed, id, description, type, purposes, status, device } = this;
+        return new AuthenticatorInfo({ created, lastUsed, id, description, type, purposes, status, device });
     }
 
     constructor(init: Partial<Authenticator> = {}) {

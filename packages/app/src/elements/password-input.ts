@@ -24,11 +24,18 @@ export class PasswordInput extends Input {
         `,
     ];
 
+    _keydown(event: KeyboardEvent) {
+        // Buttons inside the input handle their own Enter key.
+        if (event.key === "Enter" && event.composedPath()[0] !== this._inputElement) return;
+        super._keydown(event);
+    }
+
     _renderAfter() {
         return html`
             <pl-button class="slim right-half-margined transparent round" @click=${this._toggleMasked}>
                 <pl-icon icon="${this.type === "password" ? "show" : "hide"}"> </pl-icon>
             </pl-button>
+            ${super._renderAfter()}
         `;
     }
 

@@ -1,28 +1,30 @@
 import { vaultLabel } from "./vault-label";
 import "./drawer";
 import "./search-input";
-import { VaultItem, Field, Tag, TagInfo, AuditType, FieldType } from "@padloc/core/src/item";
+import { VaultItem, Field, Tag, TagInfo, AuditType, FieldType, openFieldUrl } from "@padloc/core/src/item";
 import { Vault, VaultID } from "@padloc/core/src/vault";
 import { translate as $l } from "@padloc/locale/src/translate";
 import { debounce, wait } from "@padloc/core/src/util";
 import { AttachmentInfo } from "@padloc/core/src/attachment";
 import { StateMixin } from "../mixins/state";
+import { fieldHover } from "../lib/hover-reveal";
 import { setClipboard } from "../lib/clipboard";
 import { app, router } from "../globals";
-import { dialog, confirm } from "../lib/dialog";
+import { alert, dialog, confirm } from "../lib/dialog";
 import { mixins, shared } from "../styles";
 import { until } from "lit/directives/until.js";
-import { fileIcon, fileSize, formatDateFromNow } from "../lib/util";
+import { fileIcon, fileSize, formatDateFromNow, isTouch } from "../lib/util";
 import { Input } from "./input";
 import { MoveItemsDialog } from "./move-items-dialog";
-import { AttachmentDialog } from "./attachment-dialog";
+import type { AttachmentDialog } from "./attachment-dialog";
 import "./icon";
 import "./virtual-list";
 import "./totp";
 import "./button";
-import { customElement, property, query, queryAll, state } from "lit/decorators.js";
-import { css, html, LitElement, nothing } from "lit";
+import { property, query, queryAll, state } from "lit/decorators.js";
+import { css, html, LitElement, nothing, type TemplateResult } from "lit";
 import { cache } from "lit/directives/cache.js";
+import { ref } from "lit/directives/ref.js";
 import { Button } from "./button";
 import "./item-icon";
 import { iconForAudit, noItemsTextForAudit, titleTextForAudit } from "../lib/audit";
@@ -46,7 +48,6 @@ export interface ItemsFilter {
     attachments?: boolean;
     passkeys?: boolean;
     recent?: boolean;
-    host?: boolean;
     report?: AuditType;
 }
 
@@ -62,7 +63,6 @@ function filterByString(fs: string, rec: VaultItem) {
     return searchTerms.every((searchTerm) => content.includes(searchTerm));
 }
 
-@customElement("pl-vault-item-list-item")
 export class VaultItemListItem extends LitElement {
     @property({ attribute: false })
     item: VaultItem;
@@ -94,12 +94,17 @@ export class VaultItemListItem extends LitElement {
     @state()
     private _revealedField?: Field;
 
-    private _maskField() {
-        this._revealedField = undefined;
+    protected _startHover(event: PointerEvent, field: Field) {
+        if (this.revealOnHover && field.def.mask && event.pointerType === "mouse" && event.isTrusted)
+            void fieldHover.start(this, (visible) => (this._revealedField = visible ? field : undefined));
+    }
+
+    protected _endHover(_event?: PointerEvent) {
+        fieldHover.end(this);
     }
 
     willUpdate(changes: Map<string, unknown>) {
-        if (changes.has("item") || changes.has("showFields") || changes.has("revealOnHover")) this._maskField();
+        if (changes.has("item") || changes.has("showFields") || changes.has("revealOnHover")) this._endHover();
     }
 
     @state()
@@ -112,10 +117,10 @@ export class VaultItemListItem extends LitElement {
     private _attachmentDialog: AttachmentDialog;
 
     @query(".item-fields")
-    private _scroller: HTMLDivElement;
+    protected _scroller: HTMLDivElement;
 
     @queryAll(".item-field")
-    private _fields: NodeListOf<HTMLDivElement>;
+    private _fields: NodeListOf<HTMLElement>;
 
     @query(".move-left-button")
     private _moveLeftButton: Button;
@@ -134,13 +139,13 @@ export class VaultItemListItem extends LitElement {
     }
 
     disconnectedCallback() {
-        this._maskField();
+        this._endHover();
         this._fieldResize.disconnect();
         super.disconnectedCallback();
     }
 
     updated(changes: Map<string, unknown>) {
-        if (this.preview && this.showFields && changes.has("item")) this._scroller.scrollLeft = 0;
+        if (this.showFields && changes.has("item")) this._scroller.scrollLeft = 0;
         this._scroll();
     }
 
@@ -169,37 +174,60 @@ export class VaultItemListItem extends LitElement {
         this._scroller.scrollLeft = field ? field.offsetLeft - buttonLeft - buttonWidth + scrollerLeft : 0;
     }
 
-    private async _copyField({ item }: ListItem, index: number, e: Event) {
-        e.stopPropagation();
-        if (this.preview) return;
-
+    private _fieldAction(item: VaultItem, index: number) {
         const field = item.fields[index];
 
-        if (field.type === FieldType.Note) {
-            const value = await this._noteDialog.show(field.value);
-            if (value !== field.value) {
-                field.value = value;
-                await app.updateItem(item, { fields: item.fields });
-            }
-            return;
-        }
+        if (field.type === FieldType.Url)
+            return {
+                icon: "web",
+                label: $l("Open"),
+                run: async () => {
+                    if (openFieldUrl(field.value)) {
+                        app.updateLastUsed(item);
+                    } else {
+                        await alert($l("Unable to open this link. Please check the address and try again."), {
+                            title: $l("Couldn’t Open Link"),
+                            type: "warning",
+                        });
+                    }
+                },
+            };
 
-        setClipboard(await field.transform(), `${item.name} / ${field.name}`);
-        const fieldEl = e.target as HTMLElement;
-        fieldEl.classList.add("copied");
-        setTimeout(() => fieldEl.classList.remove("copied"), 1000);
-        app.updateLastUsed(item);
-        this.dispatchEvent(
-            new CustomEvent("field-clicked", { detail: { item, index }, composed: true, bubbles: true })
-        );
+        if (field.type === FieldType.Note)
+            return {
+                icon: "note",
+                label: $l("Open Note"),
+                run: async () => {
+                    const value = await this._noteDialog.show(field.value);
+                    if (value !== field.value) {
+                        field.value = value;
+                        await app.updateItem(item, { fields: item.fields });
+                    }
+                },
+            };
+
+        return {
+            icon: "copy",
+            label: $l("Copy"),
+            run: async (e: MouseEvent) => {
+                const fieldEl = e.currentTarget as HTMLElement;
+                setClipboard(await field.transform(), `${item.name} / ${field.name}`);
+                fieldEl.classList.add("copied");
+                setTimeout(() => fieldEl.classList.remove("copied"), 1000);
+                app.updateLastUsed(item);
+                this.dispatchEvent(
+                    new CustomEvent("field-clicked", { detail: { item, index }, composed: true, bubbles: true })
+                );
+            },
+        };
     }
 
-    private async _dragFieldStart({ item }: ListItem, index: number, event: DragEvent) {
+    protected _dragFieldStart(index: number, event: DragEvent) {
+        const { item } = this;
         this.dispatchEvent(
             new CustomEvent("field-dragged", { detail: { item, index, event }, composed: true, bubbles: true })
         );
-        app.updateLastUsed(item);
-        return true;
+        if (!event.defaultPrevented) app.updateLastUsed(item);
     }
 
     private _openAttachment(a: AttachmentInfo, item: VaultItem, e: MouseEvent) {
@@ -221,17 +249,24 @@ export class VaultItemListItem extends LitElement {
                 margin: 0.25em var(--row-inset, 0em) 0 0.5em;
             }
 
+            .field-strip {
+                position: relative;
+                display: flow-root;
+                margin-top: 0.25em;
+            }
+
             .item-fields {
                 position: relative;
                 display: flex;
                 overflow-x: auto;
+                overflow-y: hidden;
                 -webkit-overflow-scrolling: touch;
                 scroll-behavior: smooth;
                 pointer-events: auto;
                 /* Inset the viewport, keeping the first field aligned with the item name. */
                 --edge: calc(0.5em - var(--row-inset, 0em));
                 padding: 0 var(--edge) 0 calc(2.5em + var(--edge));
-                margin: 0.25em calc(-1 * var(--edge)) 0;
+                margin: 0 calc(-1 * var(--edge));
             }
 
             .item-fields:is([can-scroll-left], [can-scroll-right]) {
@@ -262,7 +297,8 @@ export class VaultItemListItem extends LitElement {
                 cursor: pointer;
                 position: relative;
                 flex: 1;
-                border-radius: 0.5em;
+                --field-radius: 0.5em;
+                border-radius: var(--field-radius);
                 max-width: calc(60%);
                 opacity: 0.999;
                 font-size: var(--font-size-small);
@@ -270,6 +306,87 @@ export class VaultItemListItem extends LitElement {
                 border-width: var(--items-list-item-field-border-width, 1px);
                 border-color: var(--items-list-item-field-border-color, var(--border-color));
                 /* scroll-snap-align: start end; */
+            }
+
+            .item-fields[data-flags] {
+                /* Extend the horizontal scrollport over the header without moving the fields or arrows. */
+                --flag-room: 1.6em;
+                padding-top: var(--flag-room);
+                margin-top: calc(-1 * var(--flag-room));
+                pointer-events: none;
+            }
+
+            .item-fields[data-flags] .item-field {
+                pointer-events: auto;
+            }
+
+            .item-field:is([data-highlighted], [data-hover-flag]:hover) {
+                opacity: 1;
+                z-index: 0;
+            }
+
+            .item-field:is([data-highlighted], [data-hover-flag]:hover) .item-field-label {
+                box-sizing: border-box;
+                height: 100%;
+                border-radius: inherit;
+                box-shadow: inset 0 0 0 var(--button-primary-border-width) var(--button-primary-border-color);
+                background: color-mix(in srgb, var(--color-highlight) 9%, var(--color-background));
+            }
+
+            .field-flag {
+                position: absolute;
+                pointer-events: none;
+                z-index: -1;
+                inset-inline: 0;
+                /* Continue behind the field as far as the bottom of its top corners. */
+                bottom: calc(100% - var(--field-radius));
+                padding: 0.2em 0.6em calc(0.2em + var(--field-radius));
+                border-radius: var(--field-radius) var(--field-radius) 0 0;
+                border: var(--button-primary-border-width) var(--button-primary-border-style)
+                    var(--button-primary-border-color);
+                border-bottom: 0;
+                text-align: center;
+                font-weight: var(--button-primary-font-weight);
+                line-height: 1.2;
+                color: var(--button-primary-color);
+                background: linear-gradient(var(--button-primary-background) 0 0), var(--color-background);
+            }
+
+            @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+                /* A masked scrollport would isolate the flag from the item header behind it. */
+                .item-fields:has([data-highlighted], [data-hover-flag]:hover) {
+                    -webkit-mask-image: none;
+                    mask-image: none;
+                }
+
+                .field-flag {
+                    background: linear-gradient(var(--button-primary-background) 0 0),
+                        color-mix(in srgb, var(--color-background) 55%, transparent);
+                    -webkit-backdrop-filter: blur(2px);
+                    backdrop-filter: blur(2px);
+                }
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                .field-flag {
+                    animation: slide-out 160ms ease-out;
+                }
+            }
+
+            @keyframes slide-out {
+                from {
+                    transform: translateY(100%);
+                }
+            }
+
+            .item-field:focus-visible {
+                outline: 2px solid var(--color-highlight);
+                outline-offset: -2px;
+            }
+
+            .item-field[data-hover-flag]:not(:hover) .field-flag,
+            .item-field.copied .field-flag {
+                display: none;
             }
 
             .item-field:not(:last-child) {
@@ -467,10 +584,55 @@ export class VaultItemListItem extends LitElement {
         `;
     }
 
-    private _renderFields() {
-        const { item, vault } = this;
+    protected _flag(icon: string, label: string) {
+        return html`<span aria-hidden="true" class="field-flag uppercase ellipsis">
+            <pl-icon class="inline right-half-margined" icon=${icon}></pl-icon>${label}
+        </span>`;
+    }
+
+    protected _renderFieldValue(f: Field) {
+        return html`<div class="item-field-label">
+            <div class="tiny item-field-name ellipsis">
+                <pl-icon class="inline" icon="${f.icon}"></pl-icon>
+                ${f.name || $l("Unnamed")}
+            </div>
+            ${f.type === "totp"
+                ? html`<pl-totp class="item-field-value" .secret=${f.value}></pl-totp>`
+                : f.value
+                ? html` <div class="item-field-value">${f.format(this._revealedField !== f)}</div>`
+                : html`<div class="item-field-value faded">[${$l("empty")}]</div>`}
+        </div>`;
+    }
+
+    protected _renderField(field: Field, index: number, canHover: boolean) {
+        const action = this._fieldAction(this.item, index);
         return html`
-            <div class="relative">
+            <div
+                class="item-field hover click"
+                ?data-hover-flag=${canHover}
+                ?data-flagged=${this.auditType &&
+                this.item.auditResults.some((result) => result.type === this.auditType && result.fieldIndex === index)}
+                @pointerenter=${(event: PointerEvent) => this._startHover(event, field)}
+                @pointerleave=${this._endHover}
+                @pointercancel=${this._endHover}
+                @click=${(event: MouseEvent) => {
+                    event.stopPropagation();
+                    if (!this.preview) return action.run(event);
+                }}
+                draggable=${this.preview ? "false" : "true"}
+                @dragstart=${this.preview ? nothing : (event: DragEvent) => this._dragFieldStart(index, event)}
+            >
+                ${canHover ? this._flag(action.icon, action.label) : nothing} ${this._renderFieldValue(field)}
+                <div class="copied-message"><pl-icon icon="check" class="inline"></pl-icon> ${$l("copied")}</div>
+            </div>
+        `;
+    }
+
+    protected _renderFields(actions?: TemplateResult) {
+        const { item } = this;
+        const canHover = !this.preview && !isTouch() && !this.auditType;
+        return html`
+            <div class="field-strip">
                 <pl-button
                     class="small round skinny move-left-button"
                     ?invisible=${!this._canScrollLeft}
@@ -489,56 +651,21 @@ export class VaultItemListItem extends LitElement {
 
                 <div
                     class="item-fields hide-scrollbar"
+                    ?data-flags=${!!actions || canHover}
                     ?can-scroll-left=${this._canScrollLeft}
                     ?can-scroll-right=${this._canScrollRight}
                     @scroll=${this._scroll}
                 >
-                    ${item.fields.map((f: Field, i: number) => {
-                        return html`
-                            <div
-                                class="item-field hover click"
-                                ?data-flagged=${this.auditType &&
-                                item.auditResults.some(
-                                    (result) => result.type === this.auditType && result.fieldIndex === i
-                                )}
-                                @pointerenter=${(e: PointerEvent) => {
-                                    if (this.revealOnHover && f.def.mask && e.pointerType === "mouse")
-                                        this._revealedField = f;
-                                }}
-                                @pointerleave=${this._maskField}
-                                @pointercancel=${this._maskField}
-                                @click=${(e: MouseEvent) => this._copyField({ vault, item }, i, e)}
-                                draggable=${this.preview ? "false" : "true"}
-                                @dragstart=${this.preview
-                                    ? nothing
-                                    : (e: DragEvent) => this._dragFieldStart({ vault, item }, i, e)}
-                            >
-                                <div class="item-field-label">
-                                    <div class="tiny item-field-name ellipsis">
-                                        <pl-icon class="inline" icon="${f.icon}"></pl-icon>
-                                        ${f.name || $l("Unnamed")}
-                                    </div>
-                                    ${f.type === "totp"
-                                        ? html`<pl-totp class="item-field-value" .secret=${f.value}></pl-totp>`
-                                        : f.value
-                                        ? html` <div class="item-field-value">
-                                              ${f.format(this._revealedField !== f)}
-                                          </div>`
-                                        : html`<div class="item-field-value faded">[${$l("empty")}]</div>`}
-                                </div>
-
-                                <div class="copied-message">
-                                    <pl-icon icon="check" class="inline"></pl-icon> ${$l("copied")}
-                                </div>
-                            </div>
-                        `;
-                    })}
+                    ${actions ?? nothing}
+                    ${item.fields.map((field, index) => this._renderField(field, index, canHover))}
                     ${item.attachments.map(
                         (a) => html`
                             <div
                                 class="item-field hover click"
+                                ?data-hover-flag=${canHover}
                                 @click=${(e: MouseEvent) => this._openAttachment(a, item, e)}
                             >
+                                ${canHover ? this._flag("show", $l("Open Preview")) : nothing}
                                 <div class="item-field-label">
                                     <div class="tiny item-field-name ellipsis">
                                         <pl-icon class="inline" icon="attachment"></pl-icon>
@@ -631,6 +758,12 @@ export const vaultItemRowStyles = css`
     }
 `;
 
+interface RowOptions {
+    interactive?: boolean;
+    showFields?: boolean;
+    configure?: (row: VaultItemListItem) => void;
+}
+
 export function vaultItemRow(
     { item, vault, warning }: ListItem,
     onSelect: () => void,
@@ -639,12 +772,20 @@ export function vaultItemRow(
         multiSelect = false,
         auditType,
         preview = false,
-    }: { selected?: boolean; multiSelect?: boolean; auditType?: AuditType; preview?: boolean } = {}
+        interactive = false,
+        showFields = app.settings.showItemListFields,
+        configure,
+    }: RowOptions & {
+        selected?: boolean;
+        multiSelect?: boolean;
+        preview?: boolean;
+        auditType?: AuditType;
+    } = {}
 ) {
     const readOnly = preview && !multiSelect;
     return html`
         <div
-            role=${readOnly ? "listitem" : preview ? "checkbox" : "option"}
+            role=${readOnly ? "listitem" : preview ? "checkbox" : interactive ? "group" : "option"}
             aria-selected=${preview ? nothing : selected}
             aria-checked=${preview && multiSelect ? selected : nothing}
             aria-label="${item.name}"
@@ -668,7 +809,12 @@ export function vaultItemRow(
                 .auditType=${auditType}
                 .preview=${preview}
                 .revealOnHover=${preview || (!auditType && app.settings.unmaskListFieldsOnHover)}
-                .showFields=${preview || !!auditType || app.settings.showItemListFields}
+                .showFields=${preview || !!auditType || showFields}
+                ${configure
+                    ? ref((row) => {
+                          if (row instanceof VaultItemListItem) configure(row);
+                      })
+                    : nothing}
                 ?inert=${!!auditType}
                 .multiSelect=${multiSelect}
                 .selected=${selected}
@@ -679,7 +825,6 @@ export function vaultItemRow(
     `;
 }
 
-@customElement("pl-items-list")
 export class ItemsList extends StateMixin(LitElement) {
     @property()
     selected: string = "";
@@ -691,22 +836,13 @@ export class ItemsList extends StateMixin(LitElement) {
     filter?: ItemsFilter;
 
     @state()
-    private _listItems: ListItem[] = [];
-    // @property()
-    // private _firstVisibleIndex: number = 0;
-    // @property()
-    // private _lastVisibleIndex: number = 0;
+    protected _listItems: ListItem[] = [];
 
-    // @query("#main")
-    // private _main: HTMLElement;
     @query("#filterInput")
-    private _filterInput: Input;
+    protected _filterInput: Input;
 
     @state()
-    private _filterShowing: boolean = false;
-
-    // private _cachedBounds: DOMRect | ClientRect | null = null;
-    // private _selected = new Map<string, ListItem>();
+    protected _filterShowing: boolean = false;
 
     @dialog("pl-move-items-dialog")
     private _moveItemsDialog: MoveItemsDialog;
@@ -717,7 +853,14 @@ export class ItemsList extends StateMixin(LitElement) {
     private _multiSelect = new Map<string, ListItem>();
 
     private _updateItems = debounce(() => {
-        this._listItems = this._getItems();
+        const items = this._getItems();
+        items.sort((a, b) => {
+            const x = a.item.name.toLowerCase();
+            const y = b.item.name.toLowerCase();
+            return x > y ? 1 : x < y ? -1 : 0;
+        });
+
+        this._listItems = items;
     }, 50);
 
     private _updateFilterParam() {
@@ -753,10 +896,8 @@ export class ItemsList extends StateMixin(LitElement) {
         this._updateItems();
     }
 
-    updated(changes: Map<string, any>) {
-        if (changes.has("filter")) {
-            this.stateChanged();
-        }
+    updated(changes: Map<string, unknown>) {
+        if (changes.has("filter")) this.stateChanged();
     }
 
     async search(val?: string, focus = true) {
@@ -823,10 +964,6 @@ export class ItemsList extends StateMixin(LitElement) {
         this.requestUpdate();
     }
 
-    // firstUpdated() {
-    //     this._resizeHandler();
-    // }
-
     static styles = [
         shared,
         vaultItemRowStyles,
@@ -842,10 +979,6 @@ export class ItemsList extends StateMixin(LitElement) {
             header {
                 overflow: visible;
                 --input-focus-color: transparent;
-            }
-
-            .header-icon {
-                height: 1.3em;
             }
 
             main {
@@ -893,20 +1026,9 @@ export class ItemsList extends StateMixin(LitElement) {
         `,
     ];
 
-    render() {
-        const {
-            favorites,
-            recent,
-            attachments,
-            passkeys,
-            host,
-            vault: vaultId,
-            tag,
-            report: audit,
-        } = this.filter || {};
-        const placeholder = this._listItems.length
-            ? {}
-            : this._filterShowing
+    protected _placeholder() {
+        const { favorites, recent, attachments, passkeys, vault: vaultId, report: audit } = this.filter || {};
+        return this._filterShowing
             ? {
                   icon: "search",
                   text: $l("Your search did not match any items."),
@@ -945,11 +1067,14 @@ export class ItemsList extends StateMixin(LitElement) {
                   icon: "vaults",
                   text: $l("You don't have any items yet."),
               };
+    }
 
+    protected _heading(): { title: string; superTitle: string; icon: string | TemplateResult } {
+        const { favorites, recent, attachments, passkeys, vault: vaultId, tag, report: audit } = this.filter || {};
         const vault = vaultId && app.getVault(vaultId);
         const org = vault && vault.org && app.getOrg(vault.org.id);
 
-        const heading = favorites
+        return favorites
             ? { title: $l("Favorites"), superTitle: "", icon: "favorite" }
             : recent
             ? { title: $l("Recently Used"), superTitle: "", icon: "time" }
@@ -957,13 +1082,6 @@ export class ItemsList extends StateMixin(LitElement) {
             ? { title: $l("Attachments"), superTitle: "", icon: "attachment" }
             : passkeys
             ? { title: $l("Passkeys"), superTitle: "", icon: "passkey" }
-            : host
-            ? {
-                  title: new URL(this.state.context.browser?.url!).hostname.replace(/^www\./, ""),
-                  superTitle: "",
-                  icon: "web",
-                  iconUrl: this.state.context.browser?.favIconUrl,
-              }
             : vault
             ? { title: vault.name, superTitle: org ? org.name : "", icon: "vaults" }
             : tag
@@ -971,7 +1089,11 @@ export class ItemsList extends StateMixin(LitElement) {
             : audit
             ? { title: titleTextForAudit(audit), superTitle: "", icon: iconForAudit(audit) }
             : { title: $l("All Vaults"), superTitle: "", icon: "vaults" };
+    }
 
+    render() {
+        const placeholder = this._listItems.length ? undefined : this._placeholder();
+        const heading = this._heading();
         return html`
             <header class="padded spacing horizontal start-aligning layout" ?hidden=${this.multiSelect}>
                 <pl-button
@@ -982,9 +1104,9 @@ export class ItemsList extends StateMixin(LitElement) {
                     <div
                         class="half-margined fill-horizontally horizontal spacing start-aligning layout text-left-aligning"
                     >
-                        ${heading.iconUrl
-                            ? html` <img .src=${heading.iconUrl} class="header-icon" /> `
-                            : html` <pl-icon icon="${heading.icon}"></pl-icon> `}
+                        ${typeof heading.icon === "string"
+                            ? html`<pl-icon icon=${heading.icon}></pl-icon>`
+                            : heading.icon}
                         <div class="stretch collapse">
                             ${heading.superTitle
                                 ? html`<div class="tiny regular company-name ellipsis">${heading.superTitle}</div>`
@@ -1058,32 +1180,12 @@ export class ItemsList extends StateMixin(LitElement) {
             </pl-drawer>
 
             <main>
-                <pl-virtual-list
-                    itemSelector=".list-item"
-                    role="listbox"
-                    class="fullbleed"
-                    .data=${this._listItems}
-                    .renderItem=${((item: ListItem, i: number) => this._renderItem(item, i)) as any}
-                    .guard=${(({ item, vault }: ListItem) => [
-                        item.name,
-                        item.tags,
-                        app.settings.showItemListFields,
-                        app.settings.unmaskListFieldsOnHover,
-                        item.fields,
-                        vault,
-                        item.id === this.selected,
-                        this.multiSelect,
-                        this._multiSelect.has(item.id),
-                    ]) as any}
-                ></pl-virtual-list>
+                ${this._renderList()}
 
-                <div
-                    class="fullbleed centering double-padded text-centering vertical layout"
-                    ?hidden=${!placeholder.text}
-                >
-                    <pl-icon icon=${placeholder.icon || ""} class="enormous thin subtle"></pl-icon>
+                <div class="fullbleed centering double-padded text-centering vertical layout" ?hidden=${!placeholder}>
+                    <pl-icon icon=${placeholder?.icon || ""} class="enormous thin subtle"></pl-icon>
 
-                    <div class="subtle">${placeholder.text}</div>
+                    <div class="subtle">${placeholder?.text}</div>
 
                     <div class="double-margined spacing vertical layout" style="min-width: 12em;">
                         <pl-button
@@ -1108,39 +1210,6 @@ export class ItemsList extends StateMixin(LitElement) {
             </main>
         `;
     }
-
-    // @listen("resize", window)
-    // _resizeHandler() {
-    //     this._cachedBounds = null;
-    // }
-    //
-    // private _scrollToIndex(i: number) {
-    //     const el = this.$(`pl-item-item[index="${i}"]`);
-    //     if (el) {
-    //         this._main.scrollTop = el.offsetTop - 6;
-    //     }
-    // }
-    //
-    // private _scrollToSelected() {
-    //     const selected = this._selected.values()[0];
-    //     const i = this._listItems.indexOf(selected);
-    //     if (i !== -1 && (i < this._firstVisibleIndex || i > this._lastVisibleIndex)) {
-    //         this._scrollToIndex(i);
-    //     }
-    // }
-
-    // private async _animateItems(delay = 100) {
-    //     await this.updateComplete;
-    //     this._main.style.opacity = "0";
-    //     setTimeout(() => {
-    //         this._scrollHandler();
-    //         const elements = Array.from(this.$$(".list-item"));
-    //         const animated = elements.slice(this._firstVisibleIndex, this._lastVisibleIndex + 1);
-    //
-    //         animateCascade(animated, { clear: true });
-    //         this._main.style.opacity = "1";
-    //     }, delay);
-    // }
 
     private async _deleteItems() {
         let selected = [...this._multiSelect.values()];
@@ -1213,17 +1282,8 @@ export class ItemsList extends StateMixin(LitElement) {
         }
     }
 
-    private _getItems(): ListItem[] {
-        const {
-            vault: vaultId,
-            tag,
-            favorites,
-            attachments,
-            passkeys,
-            recent,
-            host,
-            report: audit,
-        } = this.filter || {};
+    protected _getItems(): ListItem[] {
+        const { vault: vaultId, tag, favorites, attachments, passkeys, recent, report: audit } = this.filter || {};
         const filter = (this._filterInput && this._filterInput.value) || "";
         const recentThreshold = new Date(Date.now() - app.settings.recentLimit * 24 * 60 * 60 * 1000);
 
@@ -1233,8 +1293,6 @@ export class ItemsList extends StateMixin(LitElement) {
             items = this.state.vaults.flatMap((vault) =>
                 [...vault.items].filter((item) => filterByString(filter || "", item)).map((item) => ({ vault, item }))
             );
-        } else if (host) {
-            items = this.app.getItemsForUrl(this.app.state.context.browser?.url!);
         } else {
             for (const vault of this.state.vaults) {
                 // Filter by vault
@@ -1265,19 +1323,40 @@ export class ItemsList extends StateMixin(LitElement) {
             }
         }
 
-        items.sort((a, b) => {
-            const x = a.item.name.toLowerCase();
-            const y = b.item.name.toLowerCase();
-            return x > y ? 1 : x < y ? -1 : 0;
-        });
-
         return items;
     }
 
-    private _renderItem(li: ListItem, _index: number) {
+    protected _renderList(options: RowOptions = {}, dependencies: unknown[] = []) {
+        return html`<pl-virtual-list
+            itemSelector=".list-item"
+            role=${options.interactive ? "region" : "listbox"}
+            class="fullbleed"
+            .data=${this._listItems}
+            .renderItem=${(item: ListItem) => this._renderItem(item, options)}
+            .guard=${({ item, vault }: ListItem) => [
+                item.name,
+                item.tags,
+                options.interactive,
+                options.showFields ?? app.settings.showItemListFields,
+                ...dependencies,
+                app.settings.unmaskListFieldsOnHover,
+                item.fields,
+                vault,
+                item.id === this.selected,
+                this.multiSelect,
+                this._multiSelect.has(item.id),
+            ]}
+        ></pl-virtual-list>`;
+    }
+
+    private _renderItem(li: ListItem, options: RowOptions) {
         const { item } = li;
         const selected = this.multiSelect ? this._multiSelect.has(item.id) : item.id === this.selected;
 
-        return vaultItemRow(li, () => this.selectItem(li), { selected, multiSelect: this.multiSelect });
+        return vaultItemRow(li, () => this.selectItem(li), {
+            selected,
+            multiSelect: this.multiSelect,
+            ...options,
+        });
     }
 }

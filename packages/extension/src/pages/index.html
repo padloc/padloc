@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title><%= htmlWebpackPlugin.options.title %></title>
+        <meta charset="UTF-8" />
+        <meta name="color-scheme" content="light dark" />
+        <script src="startup-theme.js"></script>
+
+        <style>
+            html,
+            html body.starting {
+                background: Canvas;
+                color: CanvasText;
+                background: light-dark(#fff, #181b22);
+                color: light-dark(#126861, #81dcd3);
+            }
+
+            body {
+                background: var(--app-backdrop-background);
+                color: var(--app-backdrop-color);
+                width: 360px;
+                height: 600px;
+                margin: 0;
+                overscroll-behavior: none;
+            }
+        </style>
+    </head>
+    <body class="starting"></body>
+</html>

@@ -221,6 +221,10 @@ export const icons: Record<string, TemplateResult> = {
     <path d="M18 14.5V22m0-4h3m-3 3h2" />`,
     password: svg`<path d="M12 3v18M4 7l16 10M4 17 20 7" />`,
     phone: svg`<path d="m4 3 4-1 3 6-3 2a13 13 0 0 0 6 6l2-3 6 3-1 4c-1 4-10 0-14-4S0 4 4 3Z" />`,
+    popup: svg`<path d="M4 5h16" />
+    <path
+        d="M6.5 10H12l2.5-2.5L17 10h.5a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 17.5v-6A1.5 1.5 0 0 1 6.5 10Z"
+    />`,
     qrcode: svg`<rect x="3" y="3" width="6" height="6" rx="1.5" />
     <rect x="15" y="3" width="6" height="6" rx="1.5" />
     <rect x="3" y="15" width="6" height="6" rx="1.5" />
@@ -247,6 +251,8 @@ export const icons: Record<string, TemplateResult> = {
     <path d="m8 10 7-4M8 14l7 4" />`,
     show: svg`<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
     <circle cx="12" cy="12" r="3" />`,
+    sidebar: svg`<rect x="5" y="6" width="14" height="12" rx="1.5" />
+    <path d="M14 6v12" />`,
     strikethrough: svg`<path d="M18 6C16 1 6 2 6 7c0 3 3 4 6 5M6 18c2 5 12 4 12-1M3 12h18" />`,
     success: svg`<circle cx="12" cy="12" r="9" />
     <path d="m8 12 2.5 2.5L16 9" />`,

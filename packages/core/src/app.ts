@@ -74,8 +74,6 @@ export class Settings extends Serializable {
     unmaskListFieldsOnHover = false;
     /** Toggle favicons */
     favicons = true;
-    /** Enable badge on web extension icon */
-    extensionBadge = true;
     /** Unmask Fields on hover */
     unmaskFieldsOnHover = true;
 }
@@ -198,14 +196,6 @@ export class StoredMasterKey extends SimpleContainer {
     keyStoreId: string = "";
 }
 
-export interface AppContext {
-    browser?: {
-        title?: string;
-        url?: string;
-        favIconUrl?: string;
-    };
-}
-
 /** Application state */
 export class AppState extends Storable {
     id = "app-state";
@@ -250,8 +240,6 @@ export class AppState extends Storable {
 
     @AsSerializable(StoredMasterKey)
     rememberedMasterKey: StoredMasterKey | null = null;
-
-    context: AppContext = {};
 
     @AsSerializable(Index)
     index: Index = new Index();
@@ -460,9 +448,6 @@ export class App {
             passkeys: 0,
             recent: 0,
             total: 0,
-            currentHost: this.state.context.browser?.url
-                ? this.getItemsForUrl(this.state.context.browser.url).length
-                : 0,
             report: 0,
         };
 
@@ -1413,10 +1398,10 @@ export class App {
     }
 
     /** Synchronize the given [[Vault]] */
-    async syncVault(vault: { id: VaultID; name?: string; revision?: string }): Promise<Vault> {
+    async syncVault(vault: { id: VaultID; name?: string; revision?: string }): Promise<Vault | null> {
         // Edits saved while locking stay local until a later sync can upload them.
         if (this._locking || this.state.locked) {
-            return this.getVault(vault.id)!;
+            return this.getVault(vault.id) || null;
         }
         return this._queueSync(vault, (vault: { id: VaultID }) => this._syncVault(vault));
     }

@@ -104,7 +104,10 @@ export class VirtualList<T> extends List {
 
         const testEl = document.createElement("div");
         testEl.style.position = "absolute";
-        testEl.style.opacity = "0";
+        // The measurement row overlaps the first real row for one render.
+        // It must never intercept a press or become a duplicate focus target.
+        testEl.inert = true;
+        testEl.style.visibility = "hidden";
         testEl.style.width = "300px";
         render(this.renderItem(this.data[0], 0), testEl);
         this.appendChild(testEl);

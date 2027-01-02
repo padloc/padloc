@@ -4,12 +4,16 @@
     "OK"
   ],
   [
+    "Success",
+    "Gotowe"
+  ],
+  [
     "Something Went Wrong",
     "Coś poszło nie tak"
   ],
   [
-    "Menu",
-    "Menu"
+    "Confirm",
+    "Potwierdź"
   ],
   [
     "Vaults & Items",
@@ -26,6 +30,10 @@
   [
     "Create Shared Space",
     "Utwórz wspólny Space"
+  ],
+  [
+    "Menu",
+    "Menu"
   ],
   [
     "Security Report",
@@ -244,22 +252,6 @@
     "Utwórz"
   ],
   [
-    "Current Tab",
-    "Bieżąca karta"
-  ],
-  [
-    "Username",
-    "Nazwa użytkownika"
-  ],
-  [
-    "Password",
-    "Hasło"
-  ],
-  [
-    "URL",
-    "Adres URL"
-  ],
-  [
     "Please enter a Space name!",
     "Wpisz nazwę Space."
   ],
@@ -294,10 +286,6 @@
   [
     "Do you want to disable Directory Sync? Your members will no longer be automatically synchronized and provisioned.",
     "Wyłączyć synchronizację katalogów? Członkowie nie będą już automatycznie synchronizowani ani dodawani."
-  ],
-  [
-    "Confirm",
-    "Potwierdź"
   ],
   [
     "Enable Directory Sync",
@@ -1112,12 +1100,32 @@
     "Nieprawidłowy kod QR"
   ],
   [
+    "Open",
+    "Otwórz"
+  ],
+  [
+    "Unable to open this link. Please check the address and try again.",
+    "Nie udało się otworzyć tego linku. Sprawdź adres i spróbuj ponownie."
+  ],
+  [
+    "Couldn’t Open Link",
+    "Nie udało się otworzyć linku"
+  ],
+  [
+    "Open Note",
+    "Otwórz notatkę"
+  ],
+  [
     "New Item",
     "Nowy element"
   ],
   [
     "copied",
     "skopiowano"
+  ],
+  [
+    "Open Preview",
+    "Otwórz podgląd"
   ],
   [
     "No Fields",
@@ -1792,16 +1800,8 @@
     "Nie udało się przenieść elementów"
   ],
   [
-    "Couldn’t Open Link",
-    "Nie udało się otworzyć linku"
-  ],
-  [
     "Your browser blocked a pop-up. Open {0} in a new tab?",
     "Przeglądarka zablokowała wyskakujące okno. Czy otworzyć {0} w nowej karcie?"
-  ],
-  [
-    "Open",
-    "Otwórz"
   ],
   [
     "Allow pop-ups for this site in your browser, then try again.",
@@ -2230,22 +2230,6 @@
   [
     "Reveal masked values such as passwords and credit card numbers when you hover over them.",
     "Pokazuj ukryte wartości, takie jak hasła i numery kart kredytowych, po najechaniu na nie kursorem."
-  ],
-  [
-    "Extension",
-    "Rozszerzenie"
-  ],
-  [
-    "Badge",
-    "Plakietka"
-  ],
-  [
-    "If this option is enabled, the extension icon will show a badge with the number of matching items (if any) for the currently active tab. NOTE: Changing this setting can take up to a minute to take effect.",
-    "Jeśli ta opcja jest włączona, ikona rozszerzenia będzie wyświetlać plakietkę z liczbą pasujących elementów (jeśli istnieją) dla aktualnie aktywnej karty. UWAGA: Zastosowanie zmiany tego ustawienia może potrwać do minuty."
-  ],
-  [
-    "Enable Badge",
-    "Włącz plakietkę"
   ],
   [
     "Please enter your current password!",
@@ -2936,16 +2920,88 @@
     "Odrzucono żądanie uwierzytelnienia. Poczekaj na następny kod."
   ],
   [
+    "Username",
+    "Nazwa użytkownika"
+  ],
+  [
     "Website",
     "Strona internetowa"
   ],
   [
-    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
-    "Padloc nie może zrealizować żądania. Sprawdź, czy sejf może się synchronizować, lub wybierz innego dostawcę."
+    "Please Log In",
+    "Zaloguj się"
+  ],
+  [
+    "Matching items: {0}",
+    "Pasujące elementy: {0}"
+  ],
+  [
+    "Matching items: {0} (unlock to view)",
+    "Pasujące elementy: {0} (odblokuj aplikację, aby je zobaczyć)"
+  ],
+  [
+    "Add Authenticator in Padloc",
+    "Dodaj autentykator w Padloc"
+  ],
+  [
+    "Show autofill options",
+    "Pokaż opcje autouzupełniania"
+  ],
+  [
+    "Open in sidebar",
+    "Otwórz na pasku bocznym"
+  ],
+  [
+    "Open Padloc",
+    "Otwórz Padloc"
+  ],
+  [
+    "Biometric unlock is not available. Enable it in Settings > Security first.",
+    "Odblokowanie biometryczne jest niedostępne. Najpierw włącz je w sekcji Ustawienia > Bezpieczeństwo."
+  ],
+  [
+    "Could not start biometric unlock.",
+    "Nie udało się uruchomić odblokowania biometrycznego."
+  ],
+  [
+    "Current Tab",
+    "Bieżąca karta"
+  ],
+  [
+    "Save or cancel your changes before switching views.",
+    "Zapisz lub odrzuć zmiany przed zmianą widoku."
+  ],
+  [
+    "Changes",
+    "Zmiany"
   ],
   [
     "Create New Item",
     "Utwórz nowy element"
+  ],
+  [
+    "Fill Field",
+    "Wypełnij pole"
+  ],
+  [
+    "Auto Fill",
+    "Autouzupełnianie"
+  ],
+  [
+    "Sign In",
+    "Zaloguj się"
+  ],
+  [
+    "Fill",
+    "Wypełnij"
+  ],
+  [
+    "No matching accounts",
+    "Brak pasujących kont"
+  ],
+  [
+    "Padloc could not complete the request. Check that the vault can sync, or choose another provider.",
+    "Padloc nie może zrealizować żądania. Sprawdź, czy sejf może się synchronizować, lub wybierz innego dostawcę."
   ],
   [
     "Saved passkey to {0}.",
@@ -2962,10 +3018,6 @@
   [
     "Save Passkey",
     "Zapisz klucz dostępu"
-  ],
-  [
-    "Sign In",
-    "Zaloguj się"
   ],
   [
     "Save passkey in Padloc?",
@@ -2998,6 +3050,202 @@
   [
     "Use Another Provider",
     "Użyj innego dostawcy"
+  ],
+  [
+    "Extension",
+    "Rozszerzenie"
+  ],
+  [
+    "Could not open passkey verification.",
+    "Nie udało się otworzyć okna weryfikacji kluczy dostępu."
+  ],
+  [
+    "Passkey Verification",
+    "Weryfikacja kluczy dostępu"
+  ],
+  [
+    "Could not switch views. Please try again.",
+    "Nie udało się zmienić widoku. Spróbuj ponownie."
+  ],
+  [
+    "Open Padloc In",
+    "Otwieraj Padloc w"
+  ],
+  [
+    "Auto-Fill Button",
+    "Przycisk autouzupełniania"
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar or select \"Open In Padloc\" from the autofill menu.",
+    "Wybierz, gdzie ma się otwierać Padloc po kliknięciu ikony rozszerzenia na pasku narzędzi lub wybraniu opcji „Otwórz w Padloc” z menu autouzupełniania."
+  ],
+  [
+    "Choose where Padloc should open when you click the extension icon in the toolbar.",
+    "Wybierz, gdzie ma się otwierać Padloc po kliknięciu ikony rozszerzenia na pasku narzędzi."
+  ],
+  [
+    "Popup",
+    "Okno podręczne"
+  ],
+  [
+    "Sidebar",
+    "Pasek boczny"
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page, allowing you to quickly auto-fill usernames, passwords and 2FA codes without opening Padloc.",
+    "Przycisk autouzupełniania pojawia się obok obsługiwanych pól na stronie. Pozwala szybko wpisywać nazwy użytkowników, hasła i kody 2FA bez otwierania aplikacji Padloc."
+  ],
+  [
+    "The auto-fill button appears next to supported input fields on the page and opens Padloc.",
+    "Przycisk autouzupełniania pojawia się obok obsługiwanych pól na stronie i otwiera aplikację Padloc."
+  ],
+  [
+    "Hide Button",
+    "Ukryj przycisk"
+  ],
+  [
+    "Expand on Click",
+    "Rozwiń po kliknięciu"
+  ],
+  [
+    "Expand on Focus",
+    "Rozwiń po uaktywnieniu pola"
+  ],
+  [
+    "Always",
+    "Zawsze"
+  ],
+  [
+    "On focus",
+    "Po zaznaczeniu"
+  ],
+  [
+    "Autofill From App",
+    "Autouzupełnianie z aplikacji"
+  ],
+  [
+    "Fill supported usernames, passwords and 2FA codes from within the app.",
+    "Wstawiaj nazwy użytkowników, hasła i kody 2FA do obsługiwanych pól bezpośrednio z aplikacji."
+  ],
+  [
+    "Enable Auto-Fill",
+    "Włącz autouzupełnianie"
+  ],
+  [
+    "Embedded Sign-In Forms",
+    "Osadzone formularze logowania"
+  ],
+  [
+    "Forget all approvals for embedded forms in this browser. Padloc will ask again before filling on another origin.",
+    "Usuń wszystkie zgody na wypełnianie osadzonych formularzy w tej przeglądarce. Padloc ponownie poprosi o zgodę przed wypełnieniem formularza z innego źródła."
+  ],
+  [
+    "Could not clear approvals. Please try again.",
+    "Nie udało się usunąć zgód. Spróbuj ponownie."
+  ],
+  [
+    "Embedded form approvals cleared.",
+    "Usunięto zgody na wypełnianie osadzonych formularzy."
+  ],
+  [
+    "Clear Approvals",
+    "Usuń zgody"
+  ],
+  [
+    "Anyone with access to your unlocked vault can use your passkeys, even when a website requires verification.",
+    "Każdy, kto ma dostęp do Twojego odblokowanego sejfu, może używać Twoich kluczy dostępu, nawet gdy witryna wymaga weryfikacji."
+  ],
+  [
+    "Choose how Padloc verifies you when a website requires it. This setting applies only to this browser and does not change how you unlock Padloc.",
+    "Wybierz, jak Padloc ma weryfikować Twoją tożsamość, gdy wymaga tego witryna. To ustawienie dotyczy tylko tej przeglądarki i nie zmienia sposobu odblokowywania aplikacji Padloc."
+  ],
+  [
+    "No extra verification",
+    "Bez dodatkowej weryfikacji"
+  ],
+  [
+    "Use biometric verification",
+    "Używaj weryfikacji biometrycznej"
+  ],
+  [
+    "Require Master Password",
+    "Wymagaj hasła głównego"
+  ],
+  [
+    "Badge",
+    "Plakietka"
+  ],
+  [
+    "Show the number of matching items on the toolbar icon.",
+    "Pokaż liczbę pasujących elementów na ikonie na pasku narzędzi."
+  ],
+  [
+    "Enable Badge",
+    "Włącz plakietkę"
+  ],
+  [
+    "Add Authenticator",
+    "Dodaj autentykator"
+  ],
+  [
+    "Save authenticator in Padloc?",
+    "Zapisać autentykator w Padloc?"
+  ],
+  [
+    "Everyone with access to this shared vault will be able to generate codes.",
+    "Każdy, kto ma dostęp do tego udostępnionego sejfu, będzie mógł generować kody."
+  ],
+  [
+    "Padloc couldn’t read a supported setup key. Check that the authenticator uses SHA-1 and six digits every 30 seconds.",
+    "Padloc nie mógł odczytać obsługiwanego klucza konfiguracji. Sprawdź, czy autentykator używa algorytmu SHA-1 i generuje sześciocyfrowy kod co 30 sekund."
+  ],
+  [
+    "No editable vault is available for this authenticator.",
+    "Brak sejfu, który możesz edytować i w którym można zapisać ten autentykator."
+  ],
+  [
+    "Could not refresh the shared vault. Try again.",
+    "Nie udało się odświeżyć udostępnionego sejfu. Spróbuj ponownie."
+  ],
+  [
+    "The page or item changed. Start setup again.",
+    "Strona lub element uległy zmianie. Rozpocznij konfigurację od nowa."
+  ],
+  [
+    "Could not confirm the authenticator was saved. Check your vault before trying again.",
+    "Nie udało się potwierdzić zapisania autentykatora. Sprawdź sejf przed kolejną próbą."
+  ],
+  [
+    "Verify with Device",
+    "Zweryfikuj za pomocą urządzenia"
+  ],
+  [
+    "Verification failed. Please try again.",
+    "Weryfikacja nie powiodła się. Spróbuj ponownie."
+  ],
+  [
+    "Verify to create a passkey",
+    "Zweryfikuj swoją tożsamość, aby utworzyć klucz dostępu"
+  ],
+  [
+    "Use your device to verify passkey requests in this browser.",
+    "Użyj urządzenia do weryfikacji żądań dotyczących kluczy dostępu w tej przeglądarce."
+  ],
+  [
+    "Enter your master password to change verification settings.",
+    "Wpisz hasło główne, aby zmienić ustawienia weryfikacji."
+  ],
+  [
+    "Verify with Master Password",
+    "Zweryfikuj hasłem głównym"
+  ],
+  [
+    "Enable Device Verification",
+    "Włącz weryfikację za pomocą urządzenia"
+  ],
+  [
+    "Open in popup",
+    "Otwórz w oknie podręcznym"
   ],
   [
     "There was something wrong with this request. Please try again!",
@@ -3090,10 +3338,6 @@
   [
     "Unknown Location",
     "Nieznana lokalizacja"
-  ],
-  [
-    "Changes",
-    "Zmiany"
   ],
   [
     "Object",
@@ -3214,6 +3458,14 @@
   [
     "Failed to send email to {0}",
     "Nie udało się wysłać wiadomości na adres {0}."
+  ],
+  [
+    "Password",
+    "Hasło"
+  ],
+  [
+    "URL",
+    "Adres URL"
   ],
   [
     "Date",
@@ -3426,10 +3678,6 @@
   [
     "Open Padloc to see the vaults shared with you.",
     "Otwórz Padloc, aby zobaczyć udostępnione Ci sejfy."
-  ],
-  [
-    "Open Padloc",
-    "Otwórz Padloc"
   ],
   [
     "If this was you, no action is needed.",
@@ -3696,26 +3944,6 @@
     "Podczas przetwarzania żądania wystąpił błąd. Nasz zespół został powiadomiony i jak najszybciej rozwiąże problem!"
   ],
   [
-    "Biometric unlock is not available. Enable it in Settings > Security first.",
-    "Odblokowanie biometryczne jest niedostępne. Najpierw włącz je w sekcji Ustawienia > Bezpieczeństwo."
-  ],
-  [
-    "Could not start biometric unlock.",
-    "Nie udało się uruchomić odblokowania biometrycznego."
-  ],
-  [
-    "Please Log In",
-    "Zaloguj się"
-  ],
-  [
-    "Matching items: {0}",
-    "Pasujące elementy: {0}"
-  ],
-  [
-    "Matching items: {0} (unlock to view)",
-    "Pasujące elementy: {0} (odblokuj aplikację, aby je zobaczyć)"
-  ],
-  [
     "Unable to share this file. Please try again. Files must be no larger than 64 MB.",
     "Nie udało się udostępnić pliku. Spróbuj ponownie. Rozmiar pliku nie może przekraczać 64 MB."
   ],
@@ -3754,10 +3982,6 @@
   [
     "Update Failed",
     "Aktualizacja nie powiodła się"
-  ],
-  [
-    "Unable to open this link. Please check the address and try again.",
-    "Nie udało się otworzyć tego linku. Sprawdź adres i spróbuj ponownie."
   ],
   [
     "A QR scan is already running.",
@@ -3878,5 +4102,93 @@
   [
     "Notes",
     "Notatki"
+  ],
+  [
+    "Use Passkey",
+    "Użyj klucza dostępu"
+  ],
+  [
+    "Fill {0}",
+    "Wstaw {0}"
+  ],
+  [
+    "No matching items found",
+    "Nie znaleziono pasujących elementów"
+  ],
+  [
+    "Create Item",
+    "Utwórz element"
+  ],
+  [
+    "Browse Items",
+    "Przeglądaj elementy"
+  ],
+  [
+    "View Item",
+    "Wyświetl element"
+  ],
+  [
+    "Open In Padloc",
+    "Otwórz w Padloc"
+  ],
+  [
+    "Fill Login",
+    "Wstaw dane logowania"
+  ],
+  [
+    "Auto-Fill Incomplete",
+    "Nie uzupełniono wszystkich pól"
+  ],
+  [
+    "Only part of the form was filled. Check the page before continuing.",
+    "Wypełniono tylko część formularza. Sprawdź stronę, zanim przejdziesz dalej."
+  ],
+  [
+    "Couldn’t Auto-Fill",
+    "Autouzupełnianie nie powiodło się"
+  ],
+  [
+    "Check the page and your connection, then try again.",
+    "Sprawdź stronę i połączenie, a następnie spróbuj ponownie."
+  ],
+  [
+    "This page embeds a sign-in form from another origin.",
+    "Na tej stronie osadzono formularz logowania z innego źródła."
+  ],
+  [
+    "Allow this form to receive data from the following item?",
+    "Czy zezwolić temu formularzowi na otrzymanie danych z poniższego elementu?"
+  ],
+  [
+    "Always Allow lets you fill usernames, passwords and codes from this item on this pair of sites in this browser.",
+    "Opcja „Zawsze zezwalaj” pozwala w tej przeglądarce wstawiać nazwy użytkowników, hasła i kody z tego elementu dla tej pary witryn."
+  ],
+  [
+    "Allow embedded sign-in?",
+    "Zezwolić na logowanie przez osadzony formularz?"
+  ],
+  [
+    "Allow Once",
+    "Zezwól raz"
+  ],
+  [
+    "Always Allow",
+    "Zawsze zezwalaj"
+  ],
+  [
+    "Fill password",
+    "Wstaw hasło"
+  ],
+  [
+    "Fill code",
+    "Wstaw kod"
+  ],
+  [
+    "Fill email",
+    "Wstaw adres e-mail"
+  ],
+  [
+    "Fill username",
+    "Wstaw nazwę użytkownika"
   ]
 ]

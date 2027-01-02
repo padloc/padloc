@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="2630" viewBox="0 0 960 2630">
-    <rect width="960" height="2630" fill="#f3f5f7" />
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="2740" viewBox="0 0 960 2740">
+    <rect width="960" height="2740" fill="#f3f5f7" />
     <text x="24" y="42" font-family="sans-serif" font-size="24" fill="#253a49">Padloc Icons · UI inventory</text>
     <rect x="12" y="68" width="148" height="100" rx="8" fill="white" />
     <g
@@ -1466,12 +1466,12 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <rect x="3" y="3" width="6" height="6" rx="1.5" />
-        <rect x="15" y="3" width="6" height="6" rx="1.5" />
-        <rect x="3" y="15" width="6" height="6" rx="1.5" />
-        <path d="M6 6h.1M18 6h.1M6 18h.1M13 13h4v4h4v4h-8v-4M21 13v1" />
+        <path d="M4 5h16" />
+        <path
+            d="M6.5 10H12l2.5-2.5L17 10h.5a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 17.5v-6A1.5 1.5 0 0 1 6.5 10Z"
+        />
     </g>
-    <text x="718" y="1908" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">qrcode</text>
+    <text x="718" y="1908" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">popup</text>
     <rect x="802" y="1828" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(858 1844) scale(1.5)"
@@ -1482,10 +1482,12 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2-2.5 4M12 16.5v.2" />
+        <rect x="3" y="3" width="6" height="6" rx="1.5" />
+        <rect x="15" y="3" width="6" height="6" rx="1.5" />
+        <rect x="3" y="15" width="6" height="6" rx="1.5" />
+        <path d="M6 6h.1M18 6h.1M6 18h.1M13 13h4v4h4v4h-8v-4M21 13v1" />
     </g>
-    <text x="876" y="1908" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">question</text>
+    <text x="876" y="1908" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">qrcode</text>
     <rect x="12" y="1938" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(68 1954) scale(1.5)"
@@ -1496,9 +1498,10 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <path d="M20 9a8.3 8.3 0 0 0-14-4L3 8m0-5v5h5M4 15a8.3 8.3 0 0 0 14 4l3-3m0 5v-5h-5" />
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2-2.5 4M12 16.5v.2" />
     </g>
-    <text x="86" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">refresh</text>
+    <text x="86" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">question</text>
     <rect x="170" y="1938" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(226 1954) scale(1.5)"
@@ -1509,10 +1512,9 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M7 12h10" />
+        <path d="M20 9a8.3 8.3 0 0 0-14-4L3 8m0-5v5h5M4 15a8.3 8.3 0 0 0 14 4l3-3m0 5v-5h-5" />
     </g>
-    <text x="244" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">remove</text>
+    <text x="244" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">refresh</text>
     <rect x="328" y="1938" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(384 1954) scale(1.5)"
@@ -1523,12 +1525,26 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <path d="M9 4 3 10l6 6M3 10h11a6.5 6.5 0 0 1 6.5 6.5V20" />
+        <circle cx="12" cy="12" r="9" />
+        <path d="M7 12h10" />
     </g>
-    <text x="402" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">restore</text>
+    <text x="402" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">remove</text>
     <rect x="486" y="1938" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(542 1954) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M9 4 3 10l6 6M3 10h11a6.5 6.5 0 0 1 6.5 6.5V20" />
+    </g>
+    <text x="560" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">restore</text>
+    <rect x="644" y="1938" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(700 1954) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1540,10 +1556,10 @@
             d="m8 6 2.7-4a1.5 1.5 0 0 1 2.6 0L16 7m-4-1 4 1 1-4M19 11l2 4a1.5 1.5 0 0 1-1.3 2.2H14m3-3-3 3 3 3M9 17H4.3A1.5 1.5 0 0 1 3 14.8L6 10m1 4-1-4-4 1"
         />
     </g>
-    <text x="560" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">reused</text>
-    <rect x="644" y="1938" width="148" height="100" rx="8" fill="white" />
+    <text x="718" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">reused</text>
+    <rect x="802" y="1938" width="148" height="100" rx="8" fill="white" />
     <g
-        transform="translate(700 1954) scale(1.5)"
+        transform="translate(858 1954) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1554,10 +1570,10 @@
         <circle cx="10.5" cy="10.5" r="6.5" />
         <path d="m15.5 15.5 4.5 4.5" />
     </g>
-    <text x="718" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">search</text>
-    <rect x="802" y="1938" width="148" height="100" rx="8" fill="white" />
+    <text x="876" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">search</text>
+    <rect x="12" y="2048" width="148" height="100" rx="8" fill="white" />
     <g
-        transform="translate(858 1954) scale(1.5)"
+        transform="translate(68 2064) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1571,10 +1587,10 @@
         />
         <circle cx="12" cy="12" r="3" />
     </g>
-    <text x="876" y="2018" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">settings</text>
-    <rect x="12" y="2048" width="148" height="100" rx="8" fill="white" />
+    <text x="86" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">settings</text>
+    <rect x="170" y="2048" width="148" height="100" rx="8" fill="white" />
     <g
-        transform="translate(68 2064) scale(1.5)"
+        transform="translate(226 2064) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1587,21 +1603,7 @@
         <circle cx="18" cy="19" r="3" />
         <path d="m8 10 7-4M8 14l7 4" />
     </g>
-    <text x="86" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">share</text>
-    <rect x="170" y="2048" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(226 2064) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-        <circle cx="12" cy="12" r="3" />
-    </g>
-    <text x="244" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">show</text>
+    <text x="244" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">share</text>
     <rect x="328" y="2048" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(384 2064) scale(1.5)"
@@ -1612,11 +1614,10 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <path d="M18 6C16 1 6 2 6 7c0 3 3 4 6 5M6 18c2 5 12 4 12-1M3 12h18" />
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
     </g>
-    <text x="402" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">
-        strikethrough
-    </text>
+    <text x="402" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">show</text>
     <rect x="486" y="2048" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(542 2064) scale(1.5)"
@@ -1627,10 +1628,10 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <circle cx="12" cy="12" r="9" />
-        <path d="m8 12 2.5 2.5L16 9" />
+        <rect x="5" y="6" width="14" height="12" rx="1.5" />
+        <path d="M14 6v12" />
     </g>
-    <text x="560" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">success</text>
+    <text x="560" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">sidebar</text>
     <rect x="644" y="2048" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(700 2064) scale(1.5)"
@@ -1641,12 +1642,41 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <path d="M8 16c0-3-3-4-3-8a7 7 0 0 1 14 0c0 4-3 5-3 8H8ZM8 19h8M10 22h4M12 16v-6m-3-2 3 2 3-2" />
+        <path d="M18 6C16 1 6 2 6 7c0 3 3 4 6 5M6 18c2 5 12 4 12-1M3 12h18" />
     </g>
-    <text x="718" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">suggestion</text>
+    <text x="718" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">
+        strikethrough
+    </text>
     <rect x="802" y="2048" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(858 2064) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 2.5 2.5L16 9" />
+    </g>
+    <text x="876" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">success</text>
+    <rect x="12" y="2158" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(68 2174) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M8 16c0-3-3-4-3-8a7 7 0 0 1 14 0c0 4-3 5-3 8H8ZM8 19h8M10 22h4M12 16v-6m-3-2 3 2 3-2" />
+    </g>
+    <text x="86" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">suggestion</text>
+    <rect x="170" y="2158" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(226 2174) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1659,10 +1689,10 @@
         <rect x="17" y="11" width="5" height="7" rx="1.25" />
         <path d="M11 21h3" />
     </g>
-    <text x="876" y="2128" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">support</text>
-    <rect x="12" y="2158" width="148" height="100" rx="8" fill="white" />
+    <text x="244" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">support</text>
+    <rect x="328" y="2158" width="148" height="100" rx="8" fill="white" />
     <g
-        transform="translate(68 2174) scale(1.5)"
+        transform="translate(384 2174) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1675,10 +1705,10 @@
         />
         <circle cx="7" cy="7" r="1" />
     </g>
-    <text x="86" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">tag</text>
-    <rect x="170" y="2158" width="148" height="100" rx="8" fill="white" />
+    <text x="402" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">tag</text>
+    <rect x="486" y="2158" width="148" height="100" rx="8" fill="white" />
     <g
-        transform="translate(226 2174) scale(1.5)"
+        transform="translate(542 2174) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1694,33 +1724,7 @@
             <circle cx="7" cy="7" r="1" />
         </g>
     </g>
-    <text x="244" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">tags</text>
-    <rect x="328" y="2158" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(384 2174) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <path d="M8 2h8M10 2v6L3 19a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3L14 8V2M7 14h10M9 18h.1M14 19h.1" />
-    </g>
-    <text x="402" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">test</text>
-    <rect x="486" y="2158" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(542 2174) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <path d="M3 4h18M12 4v17M8 21h8M3 4v3M21 4v3" />
-    </g>
-    <text x="560" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">text</text>
+    <text x="560" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">tags</text>
     <rect x="644" y="2158" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(700 2174) scale(1.5)"
@@ -1731,10 +1735,9 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 3v18M12 6a6 6 0 0 1 0 12Z" />
+        <path d="M8 2h8M10 2v6L3 19a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3L14 8V2M7 14h10M9 18h.1M14 19h.1" />
     </g>
-    <text x="718" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">theme-auto</text>
+    <text x="718" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">test</text>
     <rect x="802" y="2158" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(858 2174) scale(1.5)"
@@ -1745,9 +1748,9 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z" />
+        <path d="M3 4h18M12 4v17M8 21h8M3 4v3M21 4v3" />
     </g>
-    <text x="876" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">theme-dark</text>
+    <text x="876" y="2238" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">text</text>
     <rect x="12" y="2268" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(68 2284) scale(1.5)"
@@ -1758,10 +1761,10 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1" />
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3v18M12 6a6 6 0 0 1 0 12Z" />
     </g>
-    <text x="86" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">theme-light</text>
+    <text x="86" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">theme-auto</text>
     <rect x="170" y="2268" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(226 2284) scale(1.5)"
@@ -1772,13 +1775,42 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 6v7l4 2" />
+        <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z" />
     </g>
-    <text x="244" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">time</text>
+    <text x="244" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">theme-dark</text>
     <rect x="328" y="2268" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(384 2284) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1" />
+    </g>
+    <text x="402" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">
+        theme-light
+    </text>
+    <rect x="486" y="2268" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(542 2284) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 6v7l4 2" />
+    </g>
+    <text x="560" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">time</text>
+    <rect x="644" y="2268" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(700 2284) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1790,10 +1822,10 @@
         <rect x="2" y="7" width="20" height="14" rx="1.5" />
         <rect x="9" y="10" width="6" height="4" rx=".75" />
     </g>
-    <text x="402" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">tools</text>
-    <rect x="486" y="2268" width="148" height="100" rx="8" fill="white" />
+    <text x="718" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">tools</text>
+    <rect x="802" y="2268" width="148" height="100" rx="8" fill="white" />
     <g
-        transform="translate(542 2284) scale(1.5)"
+        transform="translate(858 2284) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1807,35 +1839,7 @@
         <circle cx="17" cy="16" r="5" />
         <path d="M17 13.5V16l2 1" />
     </g>
-    <text x="560" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">totp</text>
-    <rect x="644" y="2268" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(700 2284) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <rect x="5" y="10" width="14" height="11" rx="1.5" />
-        <path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3" />
-    </g>
-    <text x="718" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">unlock</text>
-    <rect x="802" y="2268" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(858 2284) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 17V7m-4 4 4-4 4 4" />
-    </g>
-    <text x="876" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">update</text>
+    <text x="876" y="2348" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">totp</text>
     <rect x="12" y="2378" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(68 2394) scale(1.5)"
@@ -1846,12 +1850,40 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <path d="M12 16V3m-5 5 5-5 5 5M3 16v5h18v-5" />
+        <rect x="5" y="10" width="14" height="11" rx="1.5" />
+        <path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3" />
     </g>
-    <text x="86" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">upload</text>
+    <text x="86" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">unlock</text>
     <rect x="170" y="2378" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(226 2394) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 17V7m-4 4 4-4 4 4" />
+    </g>
+    <text x="244" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">update</text>
+    <rect x="328" y="2378" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(384 2394) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M12 16V3m-5 5 5-5 5 5M3 16v5h18v-5" />
+    </g>
+    <text x="402" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">upload</text>
+    <rect x="486" y="2378" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(542 2394) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1864,35 +1896,7 @@
         <circle cx="5" cy="8" r="2" />
         <rect x="17" y="3" width="4" height="4" rx="1" />
     </g>
-    <text x="244" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">usb</text>
-    <rect x="328" y="2378" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(384 2394) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <circle cx="12" cy="7" r="4" />
-        <path d="M4 21v-2a8 6 0 0 1 16 0v2" />
-    </g>
-    <text x="402" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">user</text>
-    <rect x="486" y="2378" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(542 2394) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <circle cx="8" cy="7" r="3.5" />
-        <path d="M2 21v-2a6 6 0 0 1 12 0v2m2-13 2 2 4-5" />
-    </g>
-    <text x="560" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">user-check</text>
+    <text x="560" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">usb</text>
     <rect x="644" y="2378" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(700 2394) scale(1.5)"
@@ -1903,13 +1907,41 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <circle cx="8" cy="7" r="3.5" />
-        <path d="M2 21v-2a6 6 0 0 1 12 0v2m3-14 5 5m0-5-5 5" />
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21v-2a8 6 0 0 1 16 0v2" />
     </g>
-    <text x="718" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">user-times</text>
+    <text x="718" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">user</text>
     <rect x="802" y="2378" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(858 2394) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="8" cy="7" r="3.5" />
+        <path d="M2 21v-2a6 6 0 0 1 12 0v2m2-13 2 2 4-5" />
+    </g>
+    <text x="876" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">user-check</text>
+    <rect x="12" y="2488" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(68 2504) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="8" cy="7" r="3.5" />
+        <path d="M2 21v-2a6 6 0 0 1 12 0v2m3-14 5 5m0-5-5 5" />
+    </g>
+    <text x="86" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">user-times</text>
+    <rect x="170" y="2488" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(226 2504) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1921,10 +1953,10 @@
         <circle cx="12" cy="12" r="4" />
         <path d="M12 8v2M16 12h-2M12 16v-2M8 12h2M3 8h2M3 16h2" />
     </g>
-    <text x="876" y="2458" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">vault</text>
-    <rect x="12" y="2488" width="148" height="100" rx="8" fill="white" />
+    <text x="244" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">vault</text>
+    <rect x="328" y="2488" width="148" height="100" rx="8" fill="white" />
     <g
-        transform="translate(68 2504) scale(1.5)"
+        transform="translate(384 2504) scale(1.5)"
         fill="none"
         stroke="#253a49"
         color="#253a49"
@@ -1937,33 +1969,7 @@
         <circle cx="9" cy="15" r="3" />
         <path d="M9 12v1M12 15h-1M9 18v-1M6 15h1" />
     </g>
-    <text x="86" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">vaults</text>
-    <rect x="170" y="2488" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(226 2504) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <path d="m10.2 4-8 14a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3l-8-14a2.1 2.1 0 0 0-3.6 0ZM12 9v5M12 17v.5" />
-    </g>
-    <text x="244" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">warning</text>
-    <rect x="328" y="2488" width="148" height="100" rx="8" fill="white" />
-    <g
-        transform="translate(384 2504) scale(1.5)"
-        fill="none"
-        stroke="#253a49"
-        color="#253a49"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <path d="M5 3h14l-2 7a5.2 5.2 0 0 1-10 0L5 3ZM12 14v7M8 21h8M12 3l-2 4 3 2-2 4" />
-    </g>
-    <text x="402" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">weak</text>
+    <text x="402" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">vaults</text>
     <rect x="486" y="2488" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(542 2504) scale(1.5)"
@@ -1974,10 +1980,9 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z" />
+        <path d="m10.2 4-8 14a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3l-8-14a2.1 2.1 0 0 0-3.6 0ZM12 9v5M12 17v.5" />
     </g>
-    <text x="560" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">web</text>
+    <text x="560" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">warning</text>
     <rect x="644" y="2488" width="148" height="100" rx="8" fill="white" />
     <g
         transform="translate(700 2504) scale(1.5)"
@@ -1988,7 +1993,34 @@
         stroke-linecap="round"
         stroke-linejoin="round"
     >
+        <path d="M5 3h14l-2 7a5.2 5.2 0 0 1-10 0L5 3ZM12 14v7M8 21h8M12 3l-2 4 3 2-2 4" />
+    </g>
+    <text x="718" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">weak</text>
+    <rect x="802" y="2488" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(858 2504) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z" />
+    </g>
+    <text x="876" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">web</text>
+    <rect x="12" y="2598" width="148" height="100" rx="8" fill="white" />
+    <g
+        transform="translate(68 2614) scale(1.5)"
+        fill="none"
+        stroke="#253a49"
+        color="#253a49"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
         <path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0M12 20v.2" />
     </g>
-    <text x="718" y="2568" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">wifi</text>
+    <text x="86" y="2678" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#253a49">wifi</text>
 </svg>
