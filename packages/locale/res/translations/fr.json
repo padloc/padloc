@@ -632,6 +632,66 @@
     "Restaurer la version"
   ],
   [
+    "Custom CSV",
+    "CSV personnalisé"
+  ],
+  [
+    "Import Data",
+    "Importer des données"
+  ],
+  [
+    "Select File",
+    "Choisir un fichier"
+  ],
+  [
+    "Choose file",
+    "Choisir un fichier"
+  ],
+  [
+    "No items found in this file.",
+    "Aucun élément trouvé dans ce fichier."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Les pièces jointes et les clés d’accès sont exclues. Après avoir vérifié les éléments importés, supprimez le fichier d’export non chiffré."
+  ],
+  [
+    "Show Preview",
+    "Voir l’aperçu"
+  ],
+  [
+    "Import Preview",
+    "Aperçu de l’importation"
+  ],
+  [
+    "Select Items",
+    "Sélectionner des éléments"
+  ],
+  [
+    "Select All",
+    "Tout sélectionner"
+  ],
+  [
+    "Deselect All",
+    "Tout désélectionner"
+  ],
+  [
+    "Import",
+    "Importer"
+  ],
+  [
+    "Import 1 Item",
+    "Importer 1 élément"
+  ],
+  [
+    "Import {0} Items",
+    "Importer {0} éléments"
+  ],
+  [
+    "Back",
+    "Retour"
+  ],
+  [
     "Generates rotating codes",
     "Génère des codes temporaires"
   ],
@@ -640,8 +700,8 @@
     "Ignorer cette colonne"
   ],
   [
-    "Import Data",
-    "Importer des données"
+    "Column {0}",
+    "Colonne {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +710,10 @@
   [
     "First row contains field names",
     "La première ligne contient les noms des champs"
+  ],
+  [
+    "Show sample values",
+    "Afficher des exemples de valeurs"
   ],
   [
     "Name Column",
@@ -664,10 +728,6 @@
     "Aucun"
   ],
   [
-    "Column {0}",
-    "Colonne {0}"
-  ],
-  [
     "Field Name",
     "Nom du champ"
   ],
@@ -680,8 +740,8 @@
     "Type du champ"
   ],
   [
-    "Import {0} Items",
-    "Importer {0} éléments"
+    "This file does not match the selected format.",
+    "Ce fichier ne correspond pas au format sélectionné."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +750,10 @@
   [
     "Wrong Password",
     "Mauvais mot de passe"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Impossible de lire ce fichier. Vérifiez le format d’export et utilisez un fichier non chiffré pour les autres gestionnaires de mots de passe."
   ],
   [
     "Successfully imported {0} items.",
@@ -1062,6 +1126,10 @@
   [
     "This item has no fields.",
     "Cet élément n’a pas de champs."
+  ],
+  [
+    "Excluded from import",
+    "Exclu de l’importation"
   ],
   [
     "Your search did not match any items.",
@@ -2736,96 +2804,12 @@
     "Les éléments expirés n’ont pas été mis à jour dans le délai fixé. Renouvelez-les dès que possible."
   ],
   [
-    "One-Time Password",
-    "Mot de passe à usage unique"
-  ],
-  [
-    "Card Number",
-    "Numéro de carte"
-  ],
-  [
-    "Card Owner",
-    "Titulaire de la carte"
-  ],
-  [
-    "Valid Until",
-    "Valable jusqu’au"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "La localisation par adresse IP est approximative et peut être inexacte."
   ],
   [
     "Encrypted Container",
     "Conteneur chiffré"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Impossible d’analyser le fichier .csv."
-  ],
-  [
-    "No rows found in .csv file.",
-    "Aucune ligne trouvée dans le fichier .csv."
-  ],
-  [
-    "Notes",
-    "Notes"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Impossible d’analyser le fichier .1pux."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Impossible d’analyser le fichier .json de Bitwarden."
-  ],
-  [
-    "Other Username",
-    "Autre nom d’utilisateur"
-  ],
-  [
-    "Cardholder Name",
-    "Nom du titulaire de la carte"
-  ],
-  [
-    "Expiry Date",
-    "Date d’expiration"
-  ],
-  [
-    "Zip Code",
-    "Code postal"
-  ],
-  [
-    "Full Name",
-    "Nom complet"
-  ],
-  [
-    "Phone Number",
-    "Numéro de téléphone"
-  ],
-  [
-    "Address 1",
-    "Adresse 1"
-  ],
-  [
-    "Address 2",
-    "Adresse 2"
-  ],
-  [
-    "City",
-    "Ville"
-  ],
-  [
-    "Country",
-    "Pays"
-  ],
-  [
-    "State",
-    "État ou province"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3228,10 @@
     "Numéro de la carte de crédit"
   ],
   [
+    "Phone Number",
+    "Numéro de téléphone"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3244,10 @@
     "Texte enrichi / Markdown"
   ],
   [
+    "One-Time Password",
+    "Mot de passe à usage unique"
+  ],
+  [
     "Website / App",
     "Site web / Application"
   ],
@@ -3266,6 +3258,22 @@
   [
     "Credit Card",
     "Carte de crédit"
+  ],
+  [
+    "Card Number",
+    "Numéro de carte"
+  ],
+  [
+    "Card Owner",
+    "Titulaire de la carte"
+  ],
+  [
+    "Valid Until",
+    "Valable jusqu’au"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3304,16 @@
     "Passeport"
   ],
   [
+    "Full Name",
+    "Nom complet"
+  ],
+  [
     "Passport Number",
     "Numéro de passeport"
+  ],
+  [
+    "Country",
+    "Pays"
   ],
   [
     "Birthdate",
@@ -3818,5 +3834,49 @@
   [
     "TOTP Authentication",
     "Authentification TOTP"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Impossible d’analyser le fichier .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Aucune ligne trouvée dans le fichier .csv."
+  ],
+  [
+    "Other Username",
+    "Autre nom d’utilisateur"
+  ],
+  [
+    "Cardholder Name",
+    "Nom du titulaire de la carte"
+  ],
+  [
+    "Expiry Date",
+    "Date d’expiration"
+  ],
+  [
+    "Zip Code",
+    "Code postal"
+  ],
+  [
+    "Address 1",
+    "Adresse 1"
+  ],
+  [
+    "Address 2",
+    "Adresse 2"
+  ],
+  [
+    "City",
+    "Ville"
+  ],
+  [
+    "State",
+    "État ou province"
+  ],
+  [
+    "Notes",
+    "Notes"
   ]
 ]

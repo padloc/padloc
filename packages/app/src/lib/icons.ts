@@ -287,6 +287,7 @@ export const icons: Record<string, TemplateResult> = {
     <path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3" />`,
     update: svg`<circle cx="12" cy="12" r="9" />
     <path d="M12 17V7m-4 4 4-4 4 4" />`,
+    upload: svg`<path d="M12 16V3m-5 5 5-5 5 5M3 16v5h18v-5" />`,
     usb: svg`<path d="M12 18V2m-2.5 3L12 2l2.5 3M12 15H9a4 4 0 0 1-4-4v-1M12 12h3a4 4 0 0 0 4-4V7" />
     <circle cx="12" cy="20" r="2" />
     <circle cx="5" cy="8" r="2" />

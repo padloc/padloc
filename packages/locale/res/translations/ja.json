@@ -632,6 +632,66 @@
     "このバージョンを復元"
   ],
   [
+    "Custom CSV",
+    "カスタム CSV"
+  ],
+  [
+    "Import Data",
+    "データをインポート"
+  ],
+  [
+    "Select File",
+    "ファイルを選択"
+  ],
+  [
+    "Choose file",
+    "ファイルを選択"
+  ],
+  [
+    "No items found in this file.",
+    "このファイルにアイテムが見つかりませんでした。"
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "添付ファイルとパスキーは対象外です。インポートしたアイテムを確認したら、暗号化されていないエクスポートファイルを削除してください。"
+  ],
+  [
+    "Show Preview",
+    "プレビューを表示"
+  ],
+  [
+    "Import Preview",
+    "インポートのプレビュー"
+  ],
+  [
+    "Select Items",
+    "アイテムを選択"
+  ],
+  [
+    "Select All",
+    "すべて選択"
+  ],
+  [
+    "Deselect All",
+    "選択をすべて解除"
+  ],
+  [
+    "Import",
+    "インポート"
+  ],
+  [
+    "Import 1 Item",
+    "1件のアイテムをインポート"
+  ],
+  [
+    "Import {0} Items",
+    "{0}件のアイテムをインポート"
+  ],
+  [
+    "Back",
+    "戻る"
+  ],
+  [
     "Generates rotating codes",
     "一定間隔で変わるコードを生成します"
   ],
@@ -640,8 +700,8 @@
     "この列をスキップ"
   ],
   [
-    "Import Data",
-    "データをインポート"
+    "Column {0}",
+    "列 {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +710,10 @@
   [
     "First row contains field names",
     "最初の行にフィールド名が含まれる"
+  ],
+  [
+    "Show sample values",
+    "サンプル値を表示"
   ],
   [
     "Name Column",
@@ -664,10 +728,6 @@
     "なし"
   ],
   [
-    "Column {0}",
-    "列 {0}"
-  ],
-  [
     "Field Name",
     "フィールド名"
   ],
@@ -680,8 +740,8 @@
     "フィールドの種類"
   ],
   [
-    "Import {0} Items",
-    "{0}件のアイテムをインポート"
+    "This file does not match the selected format.",
+    "ファイルが選択した形式と一致しません。"
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +750,10 @@
   [
     "Wrong Password",
     "パスワードが違います"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "ファイルを読み込めませんでした。エクスポート形式を確認してください。他のパスワードマネージャーからは暗号化されていないファイルを使用してください。"
   ],
   [
     "Successfully imported {0} items.",
@@ -1062,6 +1126,10 @@
   [
     "This item has no fields.",
     "このアイテムにはフィールドがありません。"
+  ],
+  [
+    "Excluded from import",
+    "インポート対象外"
   ],
   [
     "Your search did not match any items.",
@@ -2736,96 +2804,12 @@
     "設定した日数が経過しても更新されなかったアイテムは期限切れとなります。これらのアイテムの情報はできるだけ早く更新してください。"
   ],
   [
-    "One-Time Password",
-    "ワンタイムパスワード"
-  ],
-  [
-    "Card Number",
-    "カード番号"
-  ],
-  [
-    "Card Owner",
-    "カード名義人"
-  ],
-  [
-    "Valid Until",
-    "有効期限"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "IP アドレスに基づく位置情報は推定であり、実際の場所と異なる場合があります。"
   ],
   [
     "Encrypted Container",
     "暗号化コンテナ"
-  ],
-  [
-    "Failed to parse .csv file.",
-    ".csv ファイルを解析できませんでした。"
-  ],
-  [
-    "No rows found in .csv file.",
-    ".csv ファイルにデータ行がありません。"
-  ],
-  [
-    "Notes",
-    "メモ"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    ".1pux ファイルを解析できませんでした。"
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Bitwarden の .json ファイルを解析できませんでした。"
-  ],
-  [
-    "Other Username",
-    "その他のユーザー名"
-  ],
-  [
-    "Cardholder Name",
-    "カード名義人の氏名"
-  ],
-  [
-    "Expiry Date",
-    "有効期限"
-  ],
-  [
-    "Zip Code",
-    "郵便番号"
-  ],
-  [
-    "Full Name",
-    "氏名"
-  ],
-  [
-    "Phone Number",
-    "電話番号"
-  ],
-  [
-    "Address 1",
-    "住所1"
-  ],
-  [
-    "Address 2",
-    "住所2"
-  ],
-  [
-    "City",
-    "市区町村"
-  ],
-  [
-    "Country",
-    "国"
-  ],
-  [
-    "State",
-    "都道府県・州"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3228,10 @@
     "クレジットカード番号"
   ],
   [
+    "Phone Number",
+    "電話番号"
+  ],
+  [
     "PIN",
     "暗証番号"
   ],
@@ -3256,6 +3244,10 @@
     "リッチテキスト / Markdown"
   ],
   [
+    "One-Time Password",
+    "ワンタイムパスワード"
+  ],
+  [
     "Website / App",
     "ウェブサイト / アプリ"
   ],
@@ -3266,6 +3258,22 @@
   [
     "Credit Card",
     "クレジットカード"
+  ],
+  [
+    "Card Number",
+    "カード番号"
+  ],
+  [
+    "Card Owner",
+    "カード名義人"
+  ],
+  [
+    "Valid Until",
+    "有効期限"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3304,16 @@
     "パスポート"
   ],
   [
+    "Full Name",
+    "氏名"
+  ],
+  [
     "Passport Number",
     "パスポート番号"
+  ],
+  [
+    "Country",
+    "国"
   ],
   [
     "Birthdate",
@@ -3818,5 +3834,49 @@
   [
     "TOTP Authentication",
     "TOTP 認証"
+  ],
+  [
+    "Failed to parse .csv file.",
+    ".csv ファイルを解析できませんでした。"
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv ファイルにデータ行がありません。"
+  ],
+  [
+    "Other Username",
+    "その他のユーザー名"
+  ],
+  [
+    "Cardholder Name",
+    "カード名義人の氏名"
+  ],
+  [
+    "Expiry Date",
+    "有効期限"
+  ],
+  [
+    "Zip Code",
+    "郵便番号"
+  ],
+  [
+    "Address 1",
+    "住所1"
+  ],
+  [
+    "Address 2",
+    "住所2"
+  ],
+  [
+    "City",
+    "市区町村"
+  ],
+  [
+    "State",
+    "都道府県・州"
+  ],
+  [
+    "Notes",
+    "メモ"
   ]
 ]

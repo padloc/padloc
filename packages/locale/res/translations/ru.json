@@ -632,6 +632,66 @@
     "Восстановить версию"
   ],
   [
+    "Custom CSV",
+    "Пользовательский CSV"
+  ],
+  [
+    "Import Data",
+    "Импорт данных"
+  ],
+  [
+    "Select File",
+    "Выбрать файл"
+  ],
+  [
+    "Choose file",
+    "Выбрать файл"
+  ],
+  [
+    "No items found in this file.",
+    "В этом файле нет записей."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Вложения и ключи доступа не импортируются. После проверки импортированных записей удалите незашифрованный файл экспорта."
+  ],
+  [
+    "Show Preview",
+    "Предпросмотр"
+  ],
+  [
+    "Import Preview",
+    "Предпросмотр импорта"
+  ],
+  [
+    "Select Items",
+    "Выбрать элементы"
+  ],
+  [
+    "Select All",
+    "Выбрать все"
+  ],
+  [
+    "Deselect All",
+    "Снять выделение"
+  ],
+  [
+    "Import",
+    "Импортировать"
+  ],
+  [
+    "Import 1 Item",
+    "Импортировать 1 запись"
+  ],
+  [
+    "Import {0} Items",
+    "Импортировать {0} записей"
+  ],
+  [
+    "Back",
+    "Назад"
+  ],
+  [
     "Generates rotating codes",
     "Генерирует временные коды"
   ],
@@ -640,8 +700,8 @@
     "Пропустить этот столбец"
   ],
   [
-    "Import Data",
-    "Импорт данных"
+    "Column {0}",
+    "Столбец {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +710,10 @@
   [
     "First row contains field names",
     "Первая строка содержит названия полей"
+  ],
+  [
+    "Show sample values",
+    "Показать примеры значений"
   ],
   [
     "Name Column",
@@ -664,10 +728,6 @@
     "Нет"
   ],
   [
-    "Column {0}",
-    "Столбец {0}"
-  ],
-  [
     "Field Name",
     "Название поля"
   ],
@@ -680,8 +740,8 @@
     "Тип поля"
   ],
   [
-    "Import {0} Items",
-    "Импортировать {0} записей"
+    "This file does not match the selected format.",
+    "Файл не соответствует выбранному формату."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +750,10 @@
   [
     "Wrong Password",
     "Неверный пароль"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Не удалось прочитать файл. Проверьте формат экспорта. Для других менеджеров паролей используйте незашифрованный файл."
   ],
   [
     "Successfully imported {0} items.",
@@ -1062,6 +1126,10 @@
   [
     "This item has no fields.",
     "У этой записи нет полей."
+  ],
+  [
+    "Excluded from import",
+    "Исключено из импорта"
   ],
   [
     "Your search did not match any items.",
@@ -2736,96 +2804,12 @@
     "Срок действия записи истекает, если с момента её последнего обновления прошло заданное число дней. Обновите просроченные записи как можно скорее."
   ],
   [
-    "One-Time Password",
-    "Одноразовый пароль"
-  ],
-  [
-    "Card Number",
-    "Номер карты"
-  ],
-  [
-    "Card Owner",
-    "Владелец карты"
-  ],
-  [
-    "Valid Until",
-    "Действительна до"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "Местоположение определяется по IP-адресу и может быть неточным."
   ],
   [
     "Encrypted Container",
     "Зашифрованный контейнер"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Не удалось обработать файл .csv."
-  ],
-  [
-    "No rows found in .csv file.",
-    "В файле .csv нет строк."
-  ],
-  [
-    "Notes",
-    "Заметки"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Не удалось обработать файл .1pux."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Не удалось обработать файл .json из Bitwarden."
-  ],
-  [
-    "Other Username",
-    "Другое имя пользователя"
-  ],
-  [
-    "Cardholder Name",
-    "Имя держателя карты"
-  ],
-  [
-    "Expiry Date",
-    "Срок действия"
-  ],
-  [
-    "Zip Code",
-    "Почтовый индекс"
-  ],
-  [
-    "Full Name",
-    "Полное имя"
-  ],
-  [
-    "Phone Number",
-    "Номер телефона"
-  ],
-  [
-    "Address 1",
-    "Адрес, строка 1"
-  ],
-  [
-    "Address 2",
-    "Адрес, строка 2"
-  ],
-  [
-    "City",
-    "Город"
-  ],
-  [
-    "Country",
-    "Страна"
-  ],
-  [
-    "State",
-    "Штат или регион"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3228,10 @@
     "Номер кредитной карты"
   ],
   [
+    "Phone Number",
+    "Номер телефона"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3244,10 @@
     "Форматированный текст / Markdown"
   ],
   [
+    "One-Time Password",
+    "Одноразовый пароль"
+  ],
+  [
     "Website / App",
     "Сайт / приложение"
   ],
@@ -3266,6 +3258,22 @@
   [
     "Credit Card",
     "Банковская карта"
+  ],
+  [
+    "Card Number",
+    "Номер карты"
+  ],
+  [
+    "Card Owner",
+    "Владелец карты"
+  ],
+  [
+    "Valid Until",
+    "Действительна до"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3304,16 @@
     "Паспорт"
   ],
   [
+    "Full Name",
+    "Полное имя"
+  ],
+  [
     "Passport Number",
     "Номер паспорта"
+  ],
+  [
+    "Country",
+    "Страна"
   ],
   [
     "Birthdate",
@@ -3818,5 +3834,49 @@
   [
     "TOTP Authentication",
     "Аутентификация TOTP"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Не удалось обработать файл .csv."
+  ],
+  [
+    "No rows found in .csv file.",
+    "В файле .csv нет строк."
+  ],
+  [
+    "Other Username",
+    "Другое имя пользователя"
+  ],
+  [
+    "Cardholder Name",
+    "Имя держателя карты"
+  ],
+  [
+    "Expiry Date",
+    "Срок действия"
+  ],
+  [
+    "Zip Code",
+    "Почтовый индекс"
+  ],
+  [
+    "Address 1",
+    "Адрес, строка 1"
+  ],
+  [
+    "Address 2",
+    "Адрес, строка 2"
+  ],
+  [
+    "City",
+    "Город"
+  ],
+  [
+    "State",
+    "Штат или регион"
+  ],
+  [
+    "Notes",
+    "Заметки"
   ]
 ]

@@ -632,6 +632,66 @@
     "還原版本"
   ],
   [
+    "Custom CSV",
+    "自訂 CSV"
+  ],
+  [
+    "Import Data",
+    "匯入資料"
+  ],
+  [
+    "Select File",
+    "選擇檔案"
+  ],
+  [
+    "Choose file",
+    "選擇檔案"
+  ],
+  [
+    "No items found in this file.",
+    "此檔案中找不到任何項目。"
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "不會匯入附件和通行密鑰。確認匯入的項目後，請刪除未加密的匯出檔案。"
+  ],
+  [
+    "Show Preview",
+    "顯示預覽"
+  ],
+  [
+    "Import Preview",
+    "匯入預覽"
+  ],
+  [
+    "Select Items",
+    "選取項目"
+  ],
+  [
+    "Select All",
+    "全選"
+  ],
+  [
+    "Deselect All",
+    "取消全選"
+  ],
+  [
+    "Import",
+    "匯入"
+  ],
+  [
+    "Import 1 Item",
+    "匯入 1 個項目"
+  ],
+  [
+    "Import {0} Items",
+    "匯入 {0} 個項目"
+  ],
+  [
+    "Back",
+    "返回"
+  ],
+  [
     "Generates rotating codes",
     "產生定時更新的驗證碼"
   ],
@@ -640,8 +700,8 @@
     "略過此欄"
   ],
   [
-    "Import Data",
-    "匯入資料"
+    "Column {0}",
+    "第 {0} 欄"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +710,10 @@
   [
     "First row contains field names",
     "第一列包含欄位名稱"
+  ],
+  [
+    "Show sample values",
+    "顯示範例值"
   ],
   [
     "Name Column",
@@ -664,10 +728,6 @@
     "無"
   ],
   [
-    "Column {0}",
-    "第 {0} 欄"
-  ],
-  [
     "Field Name",
     "欄位名稱"
   ],
@@ -680,8 +740,8 @@
     "欄位類型"
   ],
   [
-    "Import {0} Items",
-    "匯入 {0} 個項目"
+    "This file does not match the selected format.",
+    "此檔案與所選格式不符。"
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +750,10 @@
   [
     "Wrong Password",
     "密碼錯誤"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "無法讀取此檔案。請確認匯出格式，並使用其他密碼管理員匯出的未加密檔案。"
   ],
   [
     "Successfully imported {0} items.",
@@ -1062,6 +1126,10 @@
   [
     "This item has no fields.",
     "此項目沒有欄位。"
+  ],
+  [
+    "Excluded from import",
+    "已從匯入中排除"
   ],
   [
     "Your search did not match any items.",
@@ -2736,96 +2804,12 @@
     "若項目在設定的天數內未更新，超過到期日後就會被視為已到期。請盡快更新這些項目的資料。"
   ],
   [
-    "One-Time Password",
-    "一次性密碼"
-  ],
-  [
-    "Card Number",
-    "卡號"
-  ],
-  [
-    "Card Owner",
-    "卡片擁有者"
-  ],
-  [
-    "Valid Until",
-    "有效期"
-  ],
-  [
-    "CVC",
-    "安全碼"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "根據 IP 位址推估的位置僅供參考，可能不準確。"
   ],
   [
     "Encrypted Container",
     "加密容器"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "無法剖析 .csv 檔案。"
-  ],
-  [
-    "No rows found in .csv file.",
-    ".csv 檔案中找不到任何資料列。"
-  ],
-  [
-    "Notes",
-    "筆記"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "無法剖析 .1pux 檔案。"
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "無法剖析 Bitwarden 的 .json 檔案。"
-  ],
-  [
-    "Other Username",
-    "其他使用者名稱"
-  ],
-  [
-    "Cardholder Name",
-    "持卡人姓名"
-  ],
-  [
-    "Expiry Date",
-    "到期日"
-  ],
-  [
-    "Zip Code",
-    "郵遞區號"
-  ],
-  [
-    "Full Name",
-    "全名"
-  ],
-  [
-    "Phone Number",
-    "電話號碼"
-  ],
-  [
-    "Address 1",
-    "地址 1"
-  ],
-  [
-    "Address 2",
-    "地址 2"
-  ],
-  [
-    "City",
-    "城市"
-  ],
-  [
-    "Country",
-    "國家"
-  ],
-  [
-    "State",
-    "州／省"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3228,10 @@
     "信用卡卡號"
   ],
   [
+    "Phone Number",
+    "電話號碼"
+  ],
+  [
     "PIN",
     "PIN 碼"
   ],
@@ -3256,6 +3244,10 @@
     "富文字 / Markdown"
   ],
   [
+    "One-Time Password",
+    "一次性密碼"
+  ],
+  [
     "Website / App",
     "網站 / 應用程式"
   ],
@@ -3266,6 +3258,22 @@
   [
     "Credit Card",
     "信用卡"
+  ],
+  [
+    "Card Number",
+    "卡號"
+  ],
+  [
+    "Card Owner",
+    "卡片擁有者"
+  ],
+  [
+    "Valid Until",
+    "有效期"
+  ],
+  [
+    "CVC",
+    "安全碼"
   ],
   [
     "Bank Account",
@@ -3296,8 +3304,16 @@
     "護照"
   ],
   [
+    "Full Name",
+    "全名"
+  ],
+  [
     "Passport Number",
     "護照號碼"
+  ],
+  [
+    "Country",
+    "國家"
   ],
   [
     "Birthdate",
@@ -3818,5 +3834,49 @@
   [
     "TOTP Authentication",
     "TOTP 驗證"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "無法剖析 .csv 檔案。"
+  ],
+  [
+    "No rows found in .csv file.",
+    ".csv 檔案中找不到任何資料列。"
+  ],
+  [
+    "Other Username",
+    "其他使用者名稱"
+  ],
+  [
+    "Cardholder Name",
+    "持卡人姓名"
+  ],
+  [
+    "Expiry Date",
+    "到期日"
+  ],
+  [
+    "Zip Code",
+    "郵遞區號"
+  ],
+  [
+    "Address 1",
+    "地址 1"
+  ],
+  [
+    "Address 2",
+    "地址 2"
+  ],
+  [
+    "City",
+    "城市"
+  ],
+  [
+    "State",
+    "州／省"
+  ],
+  [
+    "Notes",
+    "筆記"
   ]
 ]

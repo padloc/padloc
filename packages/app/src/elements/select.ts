@@ -134,6 +134,18 @@ export class Select<T = any> extends LitElement {
                 min-width: 0;
             }
 
+            .option-grid {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                align-items: center;
+                gap: calc(0.5 * var(--spacing)) var(--spacing);
+                min-width: 0;
+            }
+
+            .option-grid > .tag-list {
+                grid-column: 2 / -1;
+            }
+
             option {
                 border-radius: var(--border-radius);
                 font-weight: 400;
@@ -214,7 +226,10 @@ export class Select<T = any> extends LitElement {
         const { options, selectedIndex, label, icon } = this;
 
         const rich = CSS.supports("appearance", "base-select") && CSS.supports("selector(select::picker(select))");
-        const fallback = !rich && options[selectedIndex]?.content;
+        // Native selectedcontent clones the option on selection, but can miss
+        // updates to its contents while the selected index stays the same.
+        const selected = options[selectedIndex]?.content;
+        const fallback = !rich && selected;
 
         return html`
             ${label
@@ -231,7 +246,9 @@ export class Select<T = any> extends LitElement {
                     @keydown=${this._onKeyDown}
                     @change=${() => this._changed()}
                 >
-                    ${rich ? html`<button type="button"><selectedcontent></selectedcontent></button>` : nothing}
+                    ${rich
+                        ? html`<button type="button">${selected ?? html`<selectedcontent></selectedcontent>`}</button>`
+                        : nothing}
                     ${options.map(
                         ({ label, content, disabled, value, color }) =>
                             html`

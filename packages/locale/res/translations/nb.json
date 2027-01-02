@@ -632,6 +632,66 @@
     "Gjenopprett versjon"
   ],
   [
+    "Custom CSV",
+    "Egendefinert CSV"
+  ],
+  [
+    "Import Data",
+    "Importer data"
+  ],
+  [
+    "Select File",
+    "Velg fil"
+  ],
+  [
+    "Choose file",
+    "Velg fil"
+  ],
+  [
+    "No items found in this file.",
+    "Fant ingen elementer i denne filen."
+  ],
+  [
+    "Attachments and passkeys are excluded. After checking your imported items, delete the unencrypted export.",
+    "Vedlegg og passnøkler importeres ikke. Slett den ukrypterte eksporten når du har kontrollert de importerte elementene."
+  ],
+  [
+    "Show Preview",
+    "Vis forhåndsvisning"
+  ],
+  [
+    "Import Preview",
+    "Forhåndsvisning av import"
+  ],
+  [
+    "Select Items",
+    "Velg elementer"
+  ],
+  [
+    "Select All",
+    "Velg alle"
+  ],
+  [
+    "Deselect All",
+    "Fjern alle valg"
+  ],
+  [
+    "Import",
+    "Importer"
+  ],
+  [
+    "Import 1 Item",
+    "Importer 1 element"
+  ],
+  [
+    "Import {0} Items",
+    "Importer {0} elementer"
+  ],
+  [
+    "Back",
+    "Tilbake"
+  ],
+  [
     "Generates rotating codes",
     "Genererer koder som endres jevnlig"
   ],
@@ -640,8 +700,8 @@
     "Hopp over denne kolonnen"
   ],
   [
-    "Import Data",
-    "Importer data"
+    "Column {0}",
+    "Kolonne {0}"
   ],
   [
     "Choose the correct column names and types for each column below.",
@@ -650,6 +710,10 @@
   [
     "First row contains field names",
     "Første rad inneholder feltnavn"
+  ],
+  [
+    "Show sample values",
+    "Vis eksempelverdier"
   ],
   [
     "Name Column",
@@ -664,10 +728,6 @@
     "Ingen"
   ],
   [
-    "Column {0}",
-    "Kolonne {0}"
-  ],
-  [
     "Field Name",
     "Feltnavn"
   ],
@@ -680,8 +740,8 @@
     "Felttype"
   ],
   [
-    "Import {0} Items",
-    "Importer {0} elementer"
+    "This file does not match the selected format.",
+    "Filen samsvarer ikke med det valgte formatet."
   ],
   [
     "This file is protected by a password.",
@@ -690,6 +750,10 @@
   [
     "Wrong Password",
     "Feil passord"
+  ],
+  [
+    "Could not read this file. Check the export format and use an unencrypted file for other password managers.",
+    "Kunne ikke lese filen. Sjekk eksportformatet og bruk en ukryptert fil fra andre passordbehandlere."
   ],
   [
     "Successfully imported {0} items.",
@@ -1062,6 +1126,10 @@
   [
     "This item has no fields.",
     "Dette elementet har ingen felter."
+  ],
+  [
+    "Excluded from import",
+    "Utelatt fra import"
   ],
   [
     "Your search did not match any items.",
@@ -2736,96 +2804,12 @@
     "Utløpte elementer er ikke oppdatert innen det angitte antallet dager. Oppdater dem så snart som mulig."
   ],
   [
-    "One-Time Password",
-    "Engangspassord"
-  ],
-  [
-    "Card Number",
-    "Kortnummer"
-  ],
-  [
-    "Card Owner",
-    "Kortholder"
-  ],
-  [
-    "Valid Until",
-    "Gyldig til"
-  ],
-  [
-    "CVC",
-    "CVC"
-  ],
-  [
     "IP-based locations are approximate and may be inaccurate.",
     "Stedsangivelser basert på IP-adresser er omtrentlige og kan være unøyaktige."
   ],
   [
     "Encrypted Container",
     "Kryptert beholder"
-  ],
-  [
-    "Failed to parse .csv file.",
-    "Kunne ikke lese CSV-filen."
-  ],
-  [
-    "No rows found in .csv file.",
-    "Fant ingen rader i CSV-filen."
-  ],
-  [
-    "Notes",
-    "Notater"
-  ],
-  [
-    "Failed to parse .1pux file.",
-    "Kunne ikke lese .1pux-filen."
-  ],
-  [
-    "Failed to parse Bitwarden .json file.",
-    "Kunne ikke lese JSON-filen fra Bitwarden."
-  ],
-  [
-    "Other Username",
-    "Annet brukernavn"
-  ],
-  [
-    "Cardholder Name",
-    "Kortholderens navn"
-  ],
-  [
-    "Expiry Date",
-    "Utløpsdato"
-  ],
-  [
-    "Zip Code",
-    "Postnummer"
-  ],
-  [
-    "Full Name",
-    "Fullt navn"
-  ],
-  [
-    "Phone Number",
-    "Telefonnummer"
-  ],
-  [
-    "Address 1",
-    "Adresse 1"
-  ],
-  [
-    "Address 2",
-    "Adresse 2"
-  ],
-  [
-    "City",
-    "By"
-  ],
-  [
-    "Country",
-    "Land"
-  ],
-  [
-    "State",
-    "Delstat"
   ],
   [
     "{0} on {1}",
@@ -3244,6 +3228,10 @@
     "Kredittkortnummer"
   ],
   [
+    "Phone Number",
+    "Telefonnummer"
+  ],
+  [
     "PIN",
     "PIN"
   ],
@@ -3256,6 +3244,10 @@
     "Formatert tekst / Markdown"
   ],
   [
+    "One-Time Password",
+    "Engangspassord"
+  ],
+  [
     "Website / App",
     "Nettsted / app"
   ],
@@ -3266,6 +3258,22 @@
   [
     "Credit Card",
     "Kredittkort"
+  ],
+  [
+    "Card Number",
+    "Kortnummer"
+  ],
+  [
+    "Card Owner",
+    "Kortholder"
+  ],
+  [
+    "Valid Until",
+    "Gyldig til"
+  ],
+  [
+    "CVC",
+    "CVC"
   ],
   [
     "Bank Account",
@@ -3296,8 +3304,16 @@
     "Pass"
   ],
   [
+    "Full Name",
+    "Fullt navn"
+  ],
+  [
     "Passport Number",
     "Passnummer"
+  ],
+  [
+    "Country",
+    "Land"
   ],
   [
     "Birthdate",
@@ -3818,5 +3834,49 @@
   [
     "TOTP Authentication",
     "TOTP-autentisering"
+  ],
+  [
+    "Failed to parse .csv file.",
+    "Kunne ikke lese CSV-filen."
+  ],
+  [
+    "No rows found in .csv file.",
+    "Fant ingen rader i CSV-filen."
+  ],
+  [
+    "Other Username",
+    "Annet brukernavn"
+  ],
+  [
+    "Cardholder Name",
+    "Kortholderens navn"
+  ],
+  [
+    "Expiry Date",
+    "Utløpsdato"
+  ],
+  [
+    "Zip Code",
+    "Postnummer"
+  ],
+  [
+    "Address 1",
+    "Adresse 1"
+  ],
+  [
+    "Address 2",
+    "Adresse 2"
+  ],
+  [
+    "City",
+    "By"
+  ],
+  [
+    "State",
+    "Delstat"
+  ],
+  [
+    "Notes",
+    "Notater"
   ]
 ]

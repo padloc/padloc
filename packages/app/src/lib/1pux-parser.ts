@@ -151,7 +151,7 @@ export async function parse1PuxFile(fileContents: ArrayBuffer): Promise<OnePuxEx
 
 type RowData = {
     name: string;
-    tags: string;
+    tags: string[];
     url: string;
     username: string;
     password: string;
@@ -176,7 +176,7 @@ type ExtraField = { name: string; value: string; type: ExtraFieldType };
 function parseFieldTypeToExtraFieldType(field: OnePuxItemDetailsLoginField): ExtraFieldType {
     if (field.designation === "username") {
         return "username";
-    } else if (field.designation === "password") {
+    } else if (field.designation === "password" || field.fieldType === "P") {
         return "password";
     } else if (field.fieldType === "E") {
         return "email";
@@ -193,7 +193,7 @@ export function parseToRowData(item: OnePuxItem["item"], defaultTags?: string[])
 
     const rowData: RowData = {
         name: item.overview.title,
-        tags: [...(defaultTags || []), ...(item.overview.tags || [])].join(","),
+        tags: [...(defaultTags || []), ...(item.overview.tags || [])],
         url: item.overview.url || "",
         username: "",
         password: "",
@@ -202,12 +202,12 @@ export function parseToRowData(item: OnePuxItem["item"], defaultTags?: string[])
     };
 
     // Skip documents
-    if (item.details.documentAttributes && item.details.loginFields.length === 0) {
+    if (item.details.documentAttributes && !item.details.loginFields?.length) {
         return;
     }
 
     // Extract username, password, and some extraFields
-    item.details.loginFields.forEach((field) => {
+    item.details.loginFields?.forEach((field) => {
         if (field.designation === "username") {
             rowData.username = field.value;
         } else if (field.designation === "password") {
@@ -230,13 +230,14 @@ export function parseToRowData(item: OnePuxItem["item"], defaultTags?: string[])
     });
 
     // Extract some more extraFields
-    item.details.sections.forEach((section) => {
+    item.details.sections?.forEach((section) => {
         section.fields.forEach((field) => {
             let value = "";
             let type: ExtraFieldType = "text";
 
             if (field.value.concealed) {
-                value = field.value.concealed || "";
+                value = field.value.concealed;
+                type = "password";
             } else if (field.value.reference) {
                 value = field.value.reference || "";
             } else if (field.value.string) {

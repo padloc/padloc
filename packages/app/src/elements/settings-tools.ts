@@ -5,31 +5,18 @@ import { StateMixin } from "../mixins/state";
 import { router } from "../globals";
 import { dialog } from "../lib/dialog";
 import { translate as $l } from "@padloc/locale/src/translate";
-import { customElement, query } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { shared } from "../styles";
 import { ImportDialog } from "./import-dialog";
 import { ExportDialog } from "./export-dialog";
 
 @customElement("pl-settings-tools")
 export class SettingsTools extends StateMixin(LitElement) {
-    @query("input[type='file']")
-    private _fileInput: HTMLInputElement;
-
     @dialog("pl-import-dialog")
     private _importDialog: ImportDialog;
 
     @dialog("pl-export-dialog")
     private _exportDialog: ExportDialog;
-
-    private async _import() {
-        this._fileInput.click();
-    }
-
-    private async _importFile() {
-        const file = this._fileInput.files![0];
-        await this._importDialog.show(file);
-        this._fileInput.value = "";
-    }
 
     private _export() {
         this._exportDialog.show();
@@ -56,7 +43,7 @@ export class SettingsTools extends StateMixin(LitElement) {
                     <section class="vertically-margined">
                         <h2 class="padded uppercase semibold section-title">${$l("Import / Export")}</h2>
                         <div class="vertical spacing layout">
-                            <pl-button @click=${() => this._import()}>
+                            <pl-button @click=${() => this._importDialog.show()}>
                                 <pl-icon icon="import" class="right-margined"></pl-icon>
                                 <div>${$l("Import...")}</div>
                             </pl-button>
@@ -69,13 +56,6 @@ export class SettingsTools extends StateMixin(LitElement) {
                     </section>
                 </pl-scroller>
             </div>
-
-            <input
-                type="file"
-                accept="text/plain,.csv,.pls,.set,.pbes2,.1pux,.json"
-                hidden
-                @change=${() => this._importFile()}
-            />
         `;
     }
 }
